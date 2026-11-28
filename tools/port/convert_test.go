@@ -218,6 +218,19 @@ func TestConvertTrapTextOverlay(t *testing.T) {
 	}
 }
 
+// A trap value of the overlay comes after standalone's, with its own trap and text.
+func TestConvertTrapValueOverlay(t *testing.T) {
+	overlay := Overlay{TrapValues: []ExtraTrap{{Value: "15", Trap: "off-by-one", Text: "Count the lamps once more."}}}
+	got, _ := convertOne(t, example("lamps-4"), metres, overlay)
+	want := "- value: \"15\"\n              trap: \"off-by-one\"\n              text: \"Count the lamps once more.\""
+	if !strings.Contains(got, want) {
+		t.Errorf("the task lacks the overlay's trap value:\n%s", got)
+	}
+	if strings.Index(got, `value: "15"`) < strings.LastIndex(got, `value: "16"`) {
+		t.Errorf("the overlay's trap value is not after standalone's:\n%s", got)
+	}
+}
+
 func TestConvertRefuses(t *testing.T) {
 	for _, test := range []struct {
 		name    string
@@ -238,6 +251,16 @@ func TestConvertRefuses(t *testing.T) {
 			"longer than 16"},
 		{"a text rewritten of no value", func(_ *Example, _ *BatchTask, o *Overlay) { o.TrapTexts = map[string]string{"99": "x"} },
 			"rewrites the text of 99"},
+		{"a trap value of the overlay equal to an option", func(_ *Example, _ *BatchTask, o *Overlay) {
+			o.TrapValues = []ExtraTrap{{Value: "8", Trap: "off-by-one", Text: "x"}}
+		}, "its overlay's trap value 8 is the value of option"},
+		{"a trap value of the overlay that is no number", func(_ *Example, _ *BatchTask, o *Overlay) {
+			o.TrapValues = []ExtraTrap{{Value: "eight", Trap: "off-by-one", Text: "x"}}
+		}, `its overlay's trap value "eight" is no value of the check number`},
+		{"a trap value of the overlay on a choice", func(e *Example, _ *BatchTask, o *Overlay) {
+			e.Question = "Which of these is it?"
+			o.TrapValues = []ExtraTrap{{Value: "99", Trap: "off-by-one", Text: "x"}}
+		}, "its overlay adds trap values, and its answer is a choice"},
 		{"a skill the batch does not know", func(e *Example, _ *BatchTask, _ *Overlay) { e.Topic = "logic.sets" },
 			"says nothing of its skill logic-sets"},
 		{"two options alike in a choice", func(e *Example, _ *BatchTask, _ *Overlay) {

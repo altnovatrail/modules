@@ -336,6 +336,19 @@ func answerOf(ex Example, task BatchTask, overlay Overlay, lenient bool) (answer
 	if err := unusedTexts(ex.ID, overlay, used); err != nil {
 		return answer{}, err
 	}
+	for _, extra := range overlay.TrapValues {
+		wrongKind, value, err := valueOf(extra.Value, nil)
+		if err != nil || wrongKind == "" || value != extra.Value || (kind == "fraction" && wrongKind != "fraction") {
+			return answer{}, fmt.Errorf("%s: its overlay's trap value %q is no value of the check %s, as the module writes it", ex.ID, extra.Value, kind)
+		}
+		for _, other := range slices.Sorted(maps.Keys(seen)) {
+			if same(value, other) {
+				return answer{}, fmt.Errorf("%s: its overlay's trap value %s is the value of option %s too", ex.ID, value, seen[other])
+			}
+		}
+		seen[value] = "of its overlay"
+		values = append(values, mapping{{"value", value}, {"trap", extra.Trap}, {"text", extra.Text}})
+	}
 	if len(values) > 0 {
 		check = append(check, pair{"trap_values", values})
 	}
@@ -365,6 +378,9 @@ const (
 // a question that names it. A survey, lenient, has no overlay, and writes such a text and counts
 // it.
 func chosen(ex Example, overlay Overlay, lenient bool, how writing) (answer, error) {
+	if len(overlay.TrapValues) > 0 {
+		return answer{}, fmt.Errorf("%s: its overlay adds trap values, and its answer is a choice of standalone's options", ex.ID)
+	}
 	key := ex.Options[ex.CorrectAnswer]
 	namesKey := func(text string) bool { return names(text, key) }
 	if how == timeByHand {
