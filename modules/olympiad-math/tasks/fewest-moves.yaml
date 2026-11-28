@@ -35,6 +35,8 @@ template:
   parameters:
     coins: {from: 5, to: 9}
     per_move: {from: 3, to: 7}
+  derived:
+    product: coins * per_move
   constraint: coins % 2 == 1 and per_move % 2 == 1 and per_move < coins and coins % per_move != 0
   solver:
     program: |
@@ -97,6 +99,9 @@ items:
             - value: "{coins}"
               trap: stopped-early
               text: "{coins} moves would work too, but fewer moves are already enough."
+            - value: "{product}"
+              trap: wrong-operation
+              text: Multiplying {coins} by {per_move} does not count moves. Think about how many times each coin is turned.
     simpler_case: Try 4 coins heads up, with 1 coin turned in a move. How many moves does it take?
 solution:
   - text: Every coin must be turned an odd number of times. Count the turns that the moves give, and see how few moves can give each coin an odd number.

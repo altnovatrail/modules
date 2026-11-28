@@ -37,6 +37,7 @@ template:
     red: "3 * eaten // 2"
     others: "9 * eaten // 2"
     all_red: "4 * eaten"
+    left: "5 * eaten"
   constraint: eaten % 2 == 0
   solver:
     program: |
@@ -88,6 +89,9 @@ items:
             - value: "{all_red}"
               trap: ignored-condition
               text: That takes the {eaten} eaten apples as all the red apples, but not all of them were eaten.
+            - value: "{left}"
+              trap: answered-other-question
+              text: That is how many apples are left after {eaten} are eaten, not how many were there at first.
     simpler_case: Try a basket where 50% of the apples are red, and after 2 red apples are eaten a third of the apples left are red. How many apples were there?
 solution:
   - text: The apples that are not red stay. At first there are 3 of them for every red apple, and later 9 for every red apple. So the {eaten} eaten apples are 2/9 of the others, and there are {others} other apples and {red} red ones, {apples} apples at first.

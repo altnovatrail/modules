@@ -74,6 +74,17 @@ type Overlay struct {
 	AnswerForm string `yaml:"answer_form,omitempty"`
 	// TrapTexts are keyed by the trap value as the module writes it: "5", not "5 m".
 	TrapTexts map[string]string `yaml:"trap_texts,omitempty"`
+	// TrapValues are wrong values a person adds after standalone's, so that a number's options
+	// shown behind their button are five: each a mistake of its own, as the module writes it.
+	TrapValues []ExtraTrap `yaml:"trap_values,omitempty"`
+}
+
+// ExtraTrap is a wrong value of a number that standalone's options lack: its trap of the module's
+// catalog and the words to the learner who writes it.
+type ExtraTrap struct {
+	Value string `yaml:"value"`
+	Trap  string `yaml:"trap"`
+	Text  string `yaml:"text"`
 }
 
 var commit = regexp.MustCompile(`^[0-9a-f]{40}$`)

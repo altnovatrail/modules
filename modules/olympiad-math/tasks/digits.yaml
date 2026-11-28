@@ -5,7 +5,8 @@
 # Its capital DIGIT_SUM is the number that the statement shows; SMALLEST and LARGEST stay the
 # three-digit numbers, as in the reference task. The sums from 3 to 7 keep the count small enough to
 # list. The trap values are derived numbers: the sum itself, the count that forgets the number whose
-# first digit is the sum, and the count that lets a number start with 0.
+# first digit is the sum, the count that lets a number start with 0, and the count that leaves out
+# every number with a 0 among its digits.
 # The solver carries this notice:
 # MIT License
 #
@@ -35,6 +36,7 @@ template:
   derived:
     forgot_last: digit_sum * (digit_sum + 1) // 2 - 1
     with_zero: (digit_sum + 1) * (digit_sum + 2) // 2
+    no_zero: (digit_sum - 1) * (digit_sum - 2) // 2
   solver:
     program: |
       # For "how many numbers" with a property of their digits: go through every
@@ -85,6 +87,9 @@ items:
             - value: "{with_zero}"
               trap: ignored-condition
               text: A three-digit number cannot start with 0.
+            - value: "{no_zero}"
+              trap: missed-case
+              text: You left out the numbers with a 0 among their digits. Only the first digit cannot be 0.
     simpler_case: Try three-digit numbers whose digits add up to 1. How many are there?
 solution:
   - text: Go through the first digit from 1 to {digit_sum}. The other two digits share what is left, and each way of sharing it gives one number.
