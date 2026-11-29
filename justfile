@@ -7,20 +7,24 @@
 # The calls of module-kit follow the forms of its CLI:
 #
 #   module-kit check <module>
+#   module-kit check-course <course>
 #   module-kit build <module> <folder>
 #   module-kit index (--previous <module-index.json> | --first) --tag vX.Y.Z
-#       (--withdrawals <withdrawals.yaml> | --no-withdrawals) --out <file> <package folder>...
+#       (--withdrawals <withdrawals.yaml> | --no-withdrawals) (--courses <folder> | --no-courses)
+#       --out <file> <package folder>...
 #   module-kit diff [--json] (--index <module-index.json> | --first) [--published <package folder>]... <module>
 #
-# where build's folder does not exist or is empty; index's --out does not exist yet, its flags come
-# before its packages, folders that build wrote, with device/, and of each pair exactly one is given;
+# where check-course's <course> is a course file; build's folder does not exist or is empty;
+# index's --out does not exist yet, its flags come before its packages, folders that build wrote,
+# with device/, its --courses folder holds course files named <name>.yaml alone, and of each pair
+# exactly one is given;
 # diff's <module> is a module's folder or a package that build wrote, its --index an index that
 # release-verify has accepted, and each --published a package as files, without device/, which diff
 # finds by the digest of its inventory.json and checks by the chain of digests. Any other call is a
 # usage error with the status 2. Every command exits with 0 when it accepts, 1 when the format
 # refuses its input, with the ID of each rule broken, and 2 when it could not do its work.
 # test/modules-check.test.mjs and test/published.test.mjs hold check, build and diff to these
-# forms, and test/release-files.test.mjs index.
+# forms, test/courses.test.mjs check-course, and test/release-files.test.mjs index.
 
 # The published versions are the index of the newest release of modules, after release-verify, and
 # the package of each version of every module, withdrawn ones too, from the release its entry names.
@@ -35,6 +39,10 @@ modules-check:
     shopt -s nullglob dotglob
     entries=(modules/*)
     if { [ ! -e modules ] && [ ! -L modules ]; } || { [ -d modules ] && [ ! -L modules ] && [ "${#entries[@]}" -eq 0 ]; }; then
+        if [ -e courses ] || [ -L courses ]; then
+            echo "courses/: a course names modules of modules/, which holds none" >&2
+            exit 1
+        fi
         echo "modules/: no modules yet"
         exit 0
     fi
@@ -271,6 +279,15 @@ _unpack archive dir:
 # folder, so no modules/ is the tree with no module. The module-kit on the PATH must be the one
 # MODULE_KIT_VERSION of the Dockerfile pins: a container not rebuilt after a raise of it would
 # check with another CLI than CI's.
+# courses/, when it is there, holds course files alone, each <name>.yaml, regular, not named with a
+# dot, and each passes module-kit check-course; with no module in modules/ it is refused, since a
+# course names modules. Once every module and course file passes, each
+# course is tried in a module index of the packages built here, with that course alone, so that its
+# ID must be novatrail/<name> and the index rules that read the tree — every module of the course in
+# it, no course ID a module's — hold before a merge, not first in the release. Against a published
+# index, all the courses are tried in an index built on it too: a course changed at a version it
+# published, or a version not above its published ones, is refused here as the release would refuse
+# it. A trial index names the tag v0.0.0 and is thrown away.
 [private]
 _modules-check published:
     #!/usr/bin/env bash
@@ -289,6 +306,10 @@ _modules-check published:
         exit 2
     fi
     if [ ! -e modules ] && [ ! -L modules ]; then
+        if [ -e courses ] || [ -L courses ]; then
+            echo "courses/: a course names modules of modules/, which holds none" >&2
+            exit 1
+        fi
         echo "modules/: no modules yet"
         exit 0
     fi
@@ -297,10 +318,15 @@ _modules-check published:
         exit 1
     fi
     packages=$(mktemp -d)
-    trap 'rm -rf "$packages"' EXIT
+    trials=$(mktemp -d)
+    trap 'rm -rf "$packages" "$trials"' EXIT
     shopt -s nullglob dotglob
     entries=(modules/*)
     if [ "${#entries[@]}" -eq 0 ]; then
+        if [ -e courses ] || [ -L courses ]; then
+            echo "courses/: a course names modules of modules/, which holds none" >&2
+            exit 1
+        fi
         echo "modules/: no modules yet"
         exit 0
     fi
@@ -364,6 +390,78 @@ _modules-check published:
         fi
         module-kit diff "${args[@]}" "${packages}/${name}" || fail $?
     done
+    if [ ! -e courses ] && [ ! -L courses ]; then
+        exit "$worst"
+    fi
+    if [ -L courses ] || [ ! -d courses ]; then
+        echo "courses: not a folder; it holds the course files" >&2
+        fail 1
+        exit "$worst"
+    fi
+    courses=()
+    for path in courses/*; do
+        name=${path#courses/}
+        if [[ "$name" == .* ]] || [[ "$name" != *.yaml ]] || [ -L "$path" ] || [ ! -f "$path" ]; then
+            echo "${path}: courses/ holds the course files alone, each a file <name>.yaml, and nothing named with a dot" >&2
+            fail 1
+            continue
+        fi
+        status=0
+        module-kit check-course "$path" || status=$?
+        if [ "$status" -ne 0 ]; then
+            fail "$status"
+            continue
+        fi
+        courses+=("$path")
+    done
+    files=(courses/*)
+    if [ "$worst" -ne 0 ] && [ "${#files[@]}" -gt 0 ]; then
+        echo "courses/: no course is tried in a module index, since a module or a course file is refused" >&2
+    fi
+    if [ "$worst" -ne 0 ] || [ "${#courses[@]}" -eq 0 ]; then
+        exit "$worst"
+    fi
+    built=("${packages}"/*)
+    for path in "${courses[@]}"; do
+        name=${path#courses/}
+        name=${name%.yaml}
+        one="${trials}/${name}"
+        mkdir -p "${one}/courses"
+        cp "$path" "${one}/courses/"
+        status=0
+        module-kit index --first --tag v0.0.0 --no-withdrawals --courses "${one}/courses" \
+            --out "${one}/module-index.json" "${built[@]}" > "${one}/index.out" || status=$?
+        if [ "$status" -ne 0 ]; then
+            cat "${one}/index.out"
+            echo "${path}: the course does not stand in a module index of the modules of modules/" >&2
+            fail "$status"
+            continue
+        fi
+        if ! id=$(jq -er '.courses | keys | select(length == 1) | .[0]' "${one}/module-index.json"); then
+            echo "${path}: the trial index module-kit built names no one course" >&2
+            fail 2
+            continue
+        fi
+        if [ "$id" != "novatrail/${name}" ]; then
+            echo "${path}: the course's ID is ${id}, and the course in courses/${name}.yaml is novatrail/${name}" >&2
+            fail 1
+            continue
+        fi
+        echo "${path}: ${id} stands in a module index of the modules of modules/"
+    done
+    if [ "$worst" -ne 0 ] || [ "${compare[0]}" != --index ]; then
+        exit "$worst"
+    fi
+    status=0
+    module-kit index --previous "${compare[1]}" --tag v0.0.0 --no-withdrawals --courses courses \
+        --out "${trials}/module-index.json" "${built[@]}" > "${trials}/index.out" || status=$?
+    if [ "$status" -ne 0 ]; then
+        cat "${trials}/index.out"
+        echo "courses/: the courses do not stand in a module index built on the published one" >&2
+        fail "$status"
+    else
+        echo "courses/: the courses stand in a module index built on the published one"
+    fi
     exit "$worst"
 
 # What the gate of sim reads, for the job "Gate" of ci.yml: the published versions as
@@ -953,7 +1051,7 @@ _match-people module package rows:
         seeds+=(--seed "$seed")
     done < <(cut -d "$us" -f 3 "$rows" | { grep . || true; } | sort -u)
     if [ "${#seeds[@]}" -eq 0 ]; then seeds=(--seed 0); fi
-    if ! module-kit index --first --tag v0.0.0 --no-withdrawals --out "${work}/module-index.json" "$package" > /dev/null \
+    if ! module-kit index --first --tag v0.0.0 --no-withdrawals --no-courses --out "${work}/module-index.json" "$package" > /dev/null \
         || ! module-kit open --index "${work}/module-index.json" --latest "${work}/module-index.json" "${seeds[@]}" \
             --out "${work}/open" "$package" > /dev/null; then
         echo "_match-people: module-kit cannot open the package of ${module}, so its samples of people are not held to it" >&2
@@ -994,10 +1092,11 @@ _match-people module package rows:
 # vX.Y.Z; previous the read-only path of module-index.json of the newest release, which
 # release-verify accepted before the build, relative to where the recipe is called, or "" for the
 # first release, told to module-kit index by --first; no withdrawals.yaml is told by
-# --no-withdrawals, so nothing is left unsaid. Every module is checked by _modules-check
-# and built, since with no git the recipe cannot tell which changed. index keeps each entry of the
-# previous index as it was and refuses another digest for a version it names
-# (module-index.one-package), so an archive goes out only for a package whose entry names this
+# --no-withdrawals, and no courses/ by --no-courses, so nothing is left unsaid. Every module and
+# every course file is checked by _modules-check, and every module built, since with no git the
+# recipe cannot tell which changed. index keeps each entry of the previous index as it was and
+# refuses another digest for a version it names (module-index.one-package), and another course for
+# a version of a course it names (module-index.one-course), so an archive goes out only for a package whose entry names this
 # release: sha256-<hex>.tar.gz, by its package_digest, the sha256 of its inventory.json, with the
 # package's files at the archive's root, no top folder, no ./ and nothing else. The archive is the
 # same bytes on every runner: names sorted, no owner, one mode and time for every entry, and no name
@@ -1033,6 +1132,11 @@ release-files version previous:
     else
         withdrawals=(--no-withdrawals)
     fi
+    if [ -e courses ] || [ -L courses ]; then
+        courses=(--courses courses)
+    else
+        courses=(--no-courses)
+    fi
     shopt -s nullglob dotglob
     entries=(modules/*)
     if [ -L modules ] || [ ! -d modules ] || [ "${#entries[@]}" -eq 0 ]; then
@@ -1041,9 +1145,10 @@ release-files version previous:
     fi
     work=$(mktemp -d)
     trap 'rm -rf "$work"' EXIT
-    # The tree, the pinned CLI, check and the ID of each module, by the one copy of those rules:
-    # _modules-check, against no published version. The comparison with them is CI's, on this same
-    # commit; what a release needs of it, index holds: one-package and version-above.
+    # The tree, the pinned CLI, check and the ID of each module and course, by the one copy of
+    # those rules: _modules-check, against no published version. The comparison with them is CI's,
+    # on this same commit; what a release needs of it, index holds: one-package, version-above,
+    # one-course and course-version-above.
     mkdir "${work}/published"
     echo "release-files checks the modules; the published versions are CI's to compare with" > "${work}/published/first"
     {{quote(just_executable())}} _modules-check "${work}/published"
@@ -1055,7 +1160,9 @@ release-files version previous:
         packages+=("$package")
     done
     index="${work}/dist/module-index.json"
-    module-kit index "${against[@]}" --tag "$version" "${withdrawals[@]}" --out "$index" "${packages[@]}"
+    module-kit index "${against[@]}" --tag "$version" "${withdrawals[@]}" "${courses[@]}" --out "$index" "${packages[@]}"
+    jq -r --arg tag "$version" '.courses // {} | to_entries[] | .key as $id | .value | to_entries[]
+        | select(.value.release == $tag) | "release-files: the course \($id) \(.key), in the index"' "$index"
     for package in "${packages[@]}"; do
         id=$(jq -er '.id | strings' "${package}/inventory.json")
         module=$(jq -er '.version | strings' "${package}/inventory.json")

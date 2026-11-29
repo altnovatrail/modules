@@ -21,6 +21,9 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const EXAMPLES = join(ROOT, "spec", "format", "examples", "module", "valid");
 export const VECTORS = join(ROOT, "spec", "format", "vectors", "rules");
 
+// The format version of the spec submodule, which a course of the tests names.
+export const FORMAT = readFileSync(join(ROOT, "spec", "format", "VERSION"), "utf8").trim();
+
 // A new folder that the test's after() removes.
 export function temporaryFolder(t) {
   const folder = mkdtempSync(join(tmpdir(), "modules-test-"));
@@ -97,6 +100,19 @@ export function addModule(repo, source, name, id = `novatrail/${name}`) {
   return folder;
 }
 
+// A course file courses/<name>.yaml of a repository, of the format version of the spec submodule:
+// a grade for each module ID given, from 1, its ID novatrail/<name> unless given, and the version
+// and title given.
+export function addCourse(repo, name, modules, { id = `novatrail/${name}`, version = "1.0.0", title = "A course" } = {}) {
+  mkdirSync(join(repo, "courses"), { recursive: true });
+  const file = join(repo, "courses", `${name}.yaml`);
+  const grades = modules.flatMap((module, i) => [`  - grade: ${i + 1}`, `    module: ${module}`]);
+  const lines = [`module_format_version: "${FORMAT}"`, `id: ${id}`, `version: "${version}"`, `title: ${title}`];
+  lines.push("description: A course of the tests.", "subject: mathematics", "languages:", "  explanation: en", "grades:");
+  writeFileSync(file, [...lines, ...grades, ""].join("\n"));
+  return file;
+}
+
 // A recipe of the justfile in folder, run from there, with the environment given on top of this
 // process's, and input on its stdin.
 export function run(folder, recipe, args = [], env = {}, input = "") {
@@ -123,9 +139,10 @@ export function check(t, repo, env = {}, published = firstRelease(t)) {
 
 // The published versions of a made-up release, as _published writes them: the packages that
 // module-kit build makes of the modules given, the index that module-kit index builds of them for
-// the tag, and packages/sha256-<hex>/ with the three files of each package. A real index, but not a
-// signed one: release-verify is no part of these tests.
-export function published(t, modules, tag = "v0.1.0") {
+// the tag, with the course files of the folder courses when it is given, and packages/sha256-<hex>/
+// with the three files of each package. A real index, but not a signed one: release-verify is no
+// part of these tests.
+export function published(t, modules, tag = "v0.1.0", courses = null) {
   const folder = temporaryFolder(t);
   const built = [];
   mkdirSync(join(folder, "built"));
@@ -134,7 +151,8 @@ export function published(t, modules, tag = "v0.1.0") {
     mustRun("module-kit", ["build", module, out]);
     built.push(out);
   }
-  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", "--out", join(folder, "module-index.json"), ...built]);
+  const course = courses ? ["--courses", courses] : ["--no-courses"];
+  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", ...course, "--out", join(folder, "module-index.json"), ...built]);
   const index = JSON.parse(readFileSync(join(folder, "module-index.json"), "utf8"));
   for (const out of built) {
     const inventory = JSON.parse(readFileSync(join(out, "inventory.json"), "utf8"));
@@ -158,7 +176,8 @@ export function mustRun(command, args, options = {}) {
 // as a line of JSON: its arguments, and for build whether the folder was there already. --version
 // says the tag STUB_VERSION names, the pinned one unless given. check, build and diff exit with the
 // status that STUB_CHECK_STATUS, STUB_BUILD_STATUS and STUB_DIFF_STATUS name for the module's folder
-// name — the last argument's for diff —, 0 otherwise; index writes nothing and exits with
+// name — the last argument's for diff —, 0 otherwise; check-course with the status STUB_CHECK_STATUS
+// names for the course file's name; index writes nothing and exits with
 // STUB_INDEX_STATUS, 2 unless given; build writes an inventory.json that names
 // novatrail/<folder name>, as a package of that module would, and no ID for a folder name
 // STUB_NO_ID lists.
@@ -184,7 +203,7 @@ appendFileSync(process.env.STUB_LOG, JSON.stringify(call) + "\\n");
 const statuses = (name, of = args[1]) => JSON.parse(process.env[name] || "{}")[basename(of)] ?? 0;
 if (args[0] === "diff") process.exit(statuses("STUB_DIFF_STATUS", args[args.length - 1]));
 if (args[0] === "index") process.exit(Number(process.env.STUB_INDEX_STATUS || 2));
-if (args[0] === "check") process.exit(statuses("STUB_CHECK_STATUS"));
+if (args[0] === "check" || args[0] === "check-course") process.exit(statuses("STUB_CHECK_STATUS"));
 if (args[0] === "build") {
   const status = statuses("STUB_BUILD_STATUS");
   if (status !== 0) process.exit(status);

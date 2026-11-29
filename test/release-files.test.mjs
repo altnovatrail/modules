@@ -13,7 +13,7 @@ import { createHash } from "node:crypto";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { EXAMPLES, JUST, PINNED, ROOT, addModule, mustRun, repository, run, stubModuleKit, temporaryFolder } from "./helpers.mjs";
+import { EXAMPLES, FORMAT, JUST, PINNED, ROOT, addCourse, addModule, mustRun, repository, run, stubModuleKit, temporaryFolder } from "./helpers.mjs";
 
 // The names a file of dist/ may have, as the shared release.yml checks them.
 const SAFE = /^[A-Za-z0-9_+][A-Za-z0-9._+-]*$/;
@@ -269,17 +269,56 @@ test("index is called in the form module-kit documents, and its refusal is the r
   const [build, index] = calls.slice(3);
   assert.deepEqual(build.args.slice(0, 2), ["build", "modules/smallest"]);
   assert.equal(build.existed, false);
-  assert.deepEqual(index.args.slice(0, 7), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml"]);
-  assert.equal(index.args[7], "--out");
-  assert.match(index.args[8], /\/dist\/module-index\.json$/);
-  assert.deepEqual(index.args.slice(9), [build.args[2]]);
+  assert.deepEqual(index.args.slice(0, 8), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml", "--no-courses"]);
+  assert.equal(index.args[8], "--out");
+  assert.match(index.args[9], /\/dist\/module-index\.json$/);
+  assert.deepEqual(index.args.slice(10), [build.args[2]]);
   assert.equal(existsSync(join(repo, "dist")), false);
 
   const first = stubModuleKit(t);
   mustRun("rm", [join(repo, "withdrawals.yaml")]);
   const result = run(repo, "release-files", ["v0.1.0", ""], { ...first.env, STUB_INDEX_STATUS: "2" });
   assert.equal(result.status, 2);
-  assert.deepEqual(first.calls()[4].args.slice(0, 5), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals"]);
+  assert.deepEqual(first.calls()[4].args.slice(0, 6), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals", "--no-courses"]);
+});
+
+test("a course goes into the index of the release that first publishes it, with no archive, and the next keeps it", (t) => {
+  const { repo } = releasable(t, ["smallest"]);
+  addCourse(repo, "line", ["novatrail/smallest"]);
+  const first = release(repo, "v0.1.0");
+  assert.deepEqual(first.index.courses, {
+    "novatrail/line": {
+      "1.0.0": {
+        module_format_version: FORMAT,
+        release: "v0.1.0",
+        course: {
+          module_format_version: FORMAT,
+          id: "novatrail/line",
+          version: "1.0.0",
+          title: "A course",
+          description: "A course of the tests.",
+          subject: "mathematics",
+          languages: { explanation: "en" },
+          grades: [{ grade: 1, module: "novatrail/smallest" }],
+        },
+      },
+    },
+  });
+  assert.match(first.result.stdout, /^release-files: the course novatrail\/line 1\.0\.0, in the index$/m);
+  assert.deepEqual(first.files, ["LICENSE", "module-index.json", archiveOf(first.index.modules["novatrail/smallest"]["0.1.0"].package_digest)].sort());
+
+  const second = release(repo, "v0.1.1", keep(t, repo));
+  assert.deepEqual(second.index.courses, first.index.courses);
+  assert.doesNotMatch(second.result.stdout, /^release-files: the course/m);
+});
+
+test("a course that names a module the release lacks is refused by module-index.course-modules, and leaves no dist/", (t) => {
+  const { repo } = releasable(t, ["smallest"]);
+  addCourse(repo, "line", ["novatrail/smallest", "novatrail/missing"]);
+  const result = run(repo, "release-files", ["v0.1.0", ""]);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stdout, /module-index\.course-modules/);
+  assert.equal(existsSync(join(repo, "dist")), false);
 });
 
 test("release-files takes two arguments, as the shared release.yml with previous-file gives them", (t) => {
