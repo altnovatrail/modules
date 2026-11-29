@@ -622,8 +622,8 @@ The module `novatrail/check-board` is a small module of maths in Russian for adu
 The course `novatrail/olympiad-tasks`, «Olympiad tasks», is `courses/olympiad-tasks.yaml`: grades 1 to 6, and at each grade N the module `novatrail/olympiad-tasks-N`, `modules/olympiad-tasks-N/`. It is new content, written from nothing: `novatrail/olympiad-math`, the olympiad maths of MathTrail, is no grade of it and stays as it is.
 
 - **The course file** is in English, `evolving` — its authors let AI write its tasks from the idea of each class of tasks, and the learner's app marks it so —, with the six grades in ascending order. A grade names its module by ID alone: the platform takes each module's version from the index.
-- **The six modules** are stubs, the same but for their grade, so that the course can be connected, shown and solved before its tasks are written:
-  - the manifest: in English, for children under 13 and for adults, for its one grade, with one band of that grade, and the rung templates of `novatrail/english-essays`, which hold no digit;
+- **The six modules** are stubs, the same but for their grade and their tagline, so that the course can be connected, shown and solved before its tasks are written:
+  - the manifest: in English, for children under 13 and for adults, for its one grade, with one band of that grade, a `tagline` of its own, which names what the grade is to teach and the learner's app shows on the grade's tile of the course, and the rung templates of `novatrail/english-essays`; neither holds a digit;
   - the skill graph: one skill, `verdict`, with no prerequisite and no anchor skill;
   - one task, `tasks/hello-world.yaml`, on a sheet, with one answer slot bound `choice`: the learner taps an option, so no AI reads the sheet, and the leak check does not search for a key the learner sees;
   - `LICENSE`, the text of Apache-2.0; no `NOTICE`, no eval set, no lesson.
