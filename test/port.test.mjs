@@ -12,7 +12,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { ROOT, mustRun, run, temporaryFolder } from "./helpers.mjs";
+import { FORMAT, ROOT, mustRun, run, temporaryFolder } from "./helpers.mjs";
 
 const PARTS = join(ROOT, "spec", "format", "examples");
 
@@ -162,7 +162,7 @@ test("the port's tasks and its picture of a row pass module-kit check, with no w
   assert.match(result.stdout, /port: 4 tasks written/);
 
   const checked = mustRun("module-kit", ["check", module]);
-  assert.match(checked.stdout, /the module breaks no rule of the format 0\.4/);
+  assert.match(checked.stdout, new RegExp(`the module breaks no rule of the format ${FORMAT.replaceAll(".", "\\.")}`));
   assert.doesNotMatch(checked.stdout, /warning/);
 
   assert.match(readFileSync(join(module, "tasks", "flags-1.yaml"), "utf8"), /^unknown: "How long the rope is between the first flag and the last\."\nleading_question: "How many gaps lie between the first flag and the last\?"\ncanvas:/m,

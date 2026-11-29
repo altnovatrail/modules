@@ -98,7 +98,7 @@ test("a person's sample of a template is held to the instance of its seed", (t) 
   const module = addModule(repo, join(EXAMPLES, "with-templates"), "maths");
   const work = temporaryFolder(t);
   mustRun("module-kit", ["build", module, join(work, "package")]);
-  mustRun("module-kit", ["index", "--first", "--tag", "v0.0.0", "--no-withdrawals", "--out", join(work, "index.json"), join(work, "package")]);
+  mustRun("module-kit", ["index", "--first", "--tag", "v0.0.0", "--no-withdrawals", "--no-courses", "--out", join(work, "index.json"), join(work, "package")]);
   // Seeds past 2^53 too, which a comparison of numbers would take for one another.
   const big = ["18446744073709551614", "18446744073709551615"];
   mustRun("module-kit", ["open", "--index", join(work, "index.json"), "--latest", join(work, "index.json"), "--seed", "3", ...big.flatMap((seed) => ["--seed", seed]), "--out", join(work, "open"), join(work, "package")]);
