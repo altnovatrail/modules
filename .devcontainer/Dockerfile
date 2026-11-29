@@ -139,11 +139,11 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # same on every architecture, so it has one sum. Like module-kit, it is how this container
 # differs from spec's, Dependabot does not see it, and the tag and the sum are raised by hand,
 # together.
-ARG CANVAS_VERSION=v0.3.6
+ARG CANVAS_VERSION=v0.4.0
 # The sum, as above: the one SHA256SUMS of the canvas release lists for the generator, one file for
 # every architecture. The helper below is the toolchain-core stage's, written again as the
 # devcontainer stage writes it: a change to one is a change to all three.
-ARG CANVAS_SYNTHETIC_SHA256=bc7ff50b1d007b9f0b45b059efae995a10efeed6b07a5222656358becfd540a8
+ARG CANVAS_SYNTHETIC_SHA256=cdc6ca5625878fdab04f6cfa77338ec08d0d40a20e4cfa63f129c6ee3fd1a155
 
 RUN workdir="$(mktemp -d)"; \
     fetch() { \
