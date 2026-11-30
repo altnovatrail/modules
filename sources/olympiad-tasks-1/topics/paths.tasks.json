@@ -1,0 +1,3874 @@
+[
+  {
+    "id": "paths-snail-down-left-down",
+    "topic": "paths",
+    "difficulty": 1,
+    "statement": "The snail crawls one square for each arrow on the strip. Which letter is it on at the end?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.snail",
+      "start": {
+        "at": [
+          1,
+          3
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 3,
+        "marks": [
+          {
+            "at": [
+              2,
+              2
+            ],
+            "label": "A"
+          },
+          {
+            "at": [
+              3,
+              2
+            ],
+            "label": "B"
+          },
+          {
+            "at": [
+              3,
+              3
+            ],
+            "label": "C"
+          },
+          {
+            "at": [
+              3,
+              1
+            ],
+            "label": "D"
+          },
+          {
+            "at": [
+              2,
+              3
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "commands": [
+        "down",
+        "left",
+        "down"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "E"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "One more down arrow is left."
+      },
+      null,
+      {
+        "trap": "skipped-a-step",
+        "text": "The left arrow moves it too."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "There is just one left arrow."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Every arrow on the strip counts."
+      }
+    ],
+    "solution": "Down takes the snail one square lower. Left takes it one square to the left. Down again takes it to the bottom row. It is on B.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.snail",
+      "start": {
+        "at": [
+          1,
+          3
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 3,
+        "marks": [
+          {
+            "at": [
+              3,
+              2
+            ],
+            "label": "B"
+          }
+        ],
+        "path": [
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "commands": [
+        "down",
+        "left",
+        "down"
+      ]
+    },
+    "unknown": "The letter the snail is on after the strip.",
+    "leading_question": "Which square is the snail on after the first arrow?",
+    "simpler_case": "The snail does one arrow: left. Which square is it on?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "it is on B",
+      "on B"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "3ff864612aac2d6eb42c97ae1f541793b39a4c0ecc68323af6a0745d55d01bd0",
+        "note": "chose B, the key is B: 1: B — From the snail: down to E, left to A, down to B. | 2: B — From the top right: down to E, left to A, down to B.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "3ff864612aac2d6eb42c97ae1f541793b39a4c0ecc68323af6a0745d55d01bd0",
+        "note": "original; tone: ok; A short ends-at strip of three arrows on a 3 by 3 board, the easiest step of the idea's second example; its own board and letters, unlike the reference hedgehog-arrows and the other strips of the topic."
+      }
+    }
+  },
+  {
+    "id": "paths-frog-toy-rooms",
+    "topic": "paths",
+    "difficulty": 1,
+    "statement": "The frog hops from room to room through gaps in the walls. Which toy can it reach?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.frog"
+          },
+          "",
+          {
+            "thing": "toy.drum"
+          }
+        ],
+        [
+          {
+            "thing": "toy.kite"
+          },
+          "",
+          {
+            "thing": "toy.balloon"
+          }
+        ],
+        [
+          {
+            "thing": "toy.soccer-ball"
+          },
+          "",
+          {
+            "thing": "toy.teddy"
+          }
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            2
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "bottom"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "reaches"
+    },
+    "givens": {
+      "walker": "animal.frog"
+    },
+    "options": [
+      {
+        "thing": "toy.soccer-ball"
+      },
+      {
+        "thing": "toy.kite"
+      },
+      {
+        "thing": "toy.drum"
+      },
+      {
+        "thing": "toy.balloon"
+      },
+      {
+        "thing": "toy.teddy"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "judged-by-look",
+        "text": "A wall parts the frog and the kite."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Can you trace a way to the drum?"
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "The balloon's rooms never join the frog's."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Follow the gaps: they never reach the teddy."
+      }
+    ],
+    "solution": "Out of the frog's room there is one gap, on its right. Through it the way runs down two rooms and then left, to the football. The kite is beside the frog, but their wall has no gap. The drum, the balloon and the teddy share rooms this way never enters. So the frog reaches the football.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.frog"
+          },
+          "",
+          {
+            "thing": "toy.drum"
+          }
+        ],
+        [
+          {
+            "thing": "toy.kite"
+          },
+          "",
+          {
+            "thing": "toy.balloon"
+          }
+        ],
+        [
+          {
+            "thing": "toy.soccer-ball"
+          },
+          "",
+          {
+            "thing": "toy.teddy"
+          }
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            2
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "bottom"
+        }
+      ],
+      "path": {
+        "through": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "Which toy the frog can reach.",
+    "leading_question": "Which gap can the frog go through first?",
+    "simpler_case": "Two rooms share a wall with no gap. The frog is in one, a drum in the other. Can it reach the drum?",
+    "techniques": [
+      "point",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "reach the football",
+      "the football"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a5ff1d52a0b14065d120a535336e44448c22f9ec6a3aca9a183d6692af4ba000",
+        "note": "chose A, the key is A: 1: A — The frog goes through the gap on the right of its room into the middle column, which is open from top to bottom, down to the bottom middle room, then through the gap on the left into the football room. The kite room is closed on every side, and the wall to the right column has no gap. | 2: A — From the frog's room a gap leads right into the middle column; the middle column is open top to bottom and has a gap into the football's room. The long wall on the right closes off drum, balloon and teddy, and the kite's room has no gap.; reading: ok; the gaps are clear in the picture."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a5ff1d52a0b14065d120a535336e44448c22f9ec6a3aca9a183d6692af4ba000",
+        "note": "original; tone: ok; A common which-thing-can-it-reach maze. Like the reference paths-rabbit-rooms and the idea's example 1 it is a 3 by 3 maze with the walker in a corner, but its way (right, down the middle, left at the bottom) and the toys are its own; the kite beside the frog behind a wall is the idea's own trap. Its option is the thing toy.soccer-ball, which the solution and the leak phrases call a football: the word the child sees has to be football, not soccer."
+      }
+    }
+  },
+  {
+    "id": "paths-penguin-open-board",
+    "topic": "paths",
+    "difficulty": 1,
+    "statement": "Each step moves the penguin one square up, down, left or right. What is the fewest steps to the fish?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          {
+            "thing": "animal.fish"
+          }
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.penguin"
+          },
+          "",
+          ""
+        ]
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-steps"
+    },
+    "givens": {
+      "walker": "animal.penguin",
+      "goal": "animal.fish"
+    },
+    "options": [
+      {
+        "number": 2
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 6
+      }
+    ],
+    "key": 2,
+    "units": [
+      "step",
+      "steps"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "A step never goes on a slant."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Go on until it reaches the fish."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "The penguin's own square is no step."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "There is a shorter way."
+      }
+    ],
+    "solution": "The fish is 2 squares up and 2 squares to the right. Up, up, right, right: that is 2 + 2 = 4 steps.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          {
+            "thing": "animal.fish"
+          }
+        ],
+        [
+          "",
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.penguin"
+          },
+          "",
+          ""
+        ]
+      ],
+      "path": {
+        "through": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "The fewest steps from the penguin to the fish.",
+    "leading_question": "How many squares up is the fish, and how many to the right?",
+    "simpler_case": "The fish is one square up from the penguin. How many steps is that?",
+    "techniques": [
+      "point",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "four steps",
+      "4 steps"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "4528c0b58fdd62ac8768a99aa2217202556afb4ab6fd5154a9fe2ee953156407",
+        "note": "chose C, the key is C: 1: C — The fish is 2 squares right and 2 up from the penguin: 4 steps. | 2: C — The fish is 2 squares up and 2 squares right of the penguin: 4 steps.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "4528c0b58fdd62ac8768a99aa2217202556afb4ab6fd5154a9fe2ee953156407",
+        "note": "original; known problem: A common type (fewest steps on an open grid, two up and two across); no one problem retold.; tone: ok; The plain first step of fewest-steps, with no rock and no wall; no other task of the topic asks it. Its own."
+      }
+    }
+  },
+  {
+    "id": "paths-bee-flower-strip",
+    "topic": "paths",
+    "difficulty": 2,
+    "statement": "Each arrow moves the bee one square that way. The bee does every arrow. Where does it land?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.bee",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "things": [
+          {
+            "at": [
+              2,
+              3
+            ],
+            "thing": "nature.tulip"
+          },
+          {
+            "at": [
+              3,
+              2
+            ],
+            "thing": "nature.rose"
+          },
+          {
+            "at": [
+              3,
+              3
+            ],
+            "thing": "nature.sunflower"
+          },
+          {
+            "at": [
+              4,
+              3
+            ],
+            "thing": "nature.clover"
+          },
+          {
+            "at": [
+              2,
+              2
+            ],
+            "thing": "veg.mushroom"
+          }
+        ]
+      },
+      "commands": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "down"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "thing": "nature.tulip"
+      },
+      {
+        "thing": "nature.sunflower"
+      },
+      {
+        "thing": "nature.rose"
+      },
+      {
+        "thing": "nature.clover"
+      },
+      {
+        "thing": "veg.mushroom"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Do the last arrow too."
+      },
+      null,
+      {
+        "trap": "skipped-a-step",
+        "text": "Touch both right arrows."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the up arrows again."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Follow the strip to its end."
+      }
+    ],
+    "solution": "Up, up: the bee is two squares higher. Right, right: it passes the mushroom and reaches the tulip. Down: one square down, on the sunflower. The answer is the sunflower.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.bee",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "things": [
+          {
+            "at": [
+              3,
+              3
+            ],
+            "thing": "nature.sunflower"
+          }
+        ],
+        "path": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      },
+      "commands": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "down"
+      ]
+    },
+    "unknown": "What the bee lands on.",
+    "leading_question": "Where is the bee after the two up arrows?",
+    "simpler_case": "The bee does two arrows: up, right. Where does it land?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the sunflower",
+      "on the sunflower"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "dc5665e2dd34a6014bac8c64f6edf6be292d613be2bc81e83bdbf0f516f021f3",
+        "note": "original; tone: ok; Arrows ending on a thing, not a letter; its own board and program."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "dc5665e2dd34a6014bac8c64f6edf6be292d613be2bc81e83bdbf0f516f021f3",
+        "note": "chose B, the key is B: 1: B — Up, up to the left square of the mushroom row, right to the mushroom, right to the tulip, down to the sunflower. | 2: B — Up, up to the left square of the mushroom row, right to the mushroom, right to the tulip, down to the sunflower.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "paths-dog-rock-hedge",
+    "topic": "paths",
+    "difficulty": 2,
+    "statement": "Leo's dog walks up, down, left or right. It cannot climb over rocks. Which toy can the dog get to?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.dog"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.kite"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.teddy"
+          }
+        ],
+        [
+          "",
+          {
+            "thing": "toy.drum"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.yo-yo"
+          },
+          {
+            "thing": "toy.balloon"
+          }
+        ]
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "reaches"
+    },
+    "givens": {
+      "walker": "animal.dog"
+    },
+    "options": [
+      {
+        "thing": "toy.kite"
+      },
+      {
+        "thing": "toy.teddy"
+      },
+      {
+        "thing": "toy.yo-yo"
+      },
+      {
+        "thing": "toy.drum"
+      },
+      {
+        "thing": "toy.balloon"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "judged-by-look",
+        "text": "The kite is high up, past the rocks."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "A rock stands in the way."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Look for a way round the rocks."
+      },
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "Rocks close off that corner."
+      }
+    ],
+    "solution": "A line of rocks runs down the middle, and two rocks lie at the bottom left. The dog can only walk in the six squares on the left. The drum is there. The answer is the drum.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.dog"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.kite"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.teddy"
+          }
+        ],
+        [
+          "",
+          {
+            "thing": "toy.drum"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "toy.yo-yo"
+          },
+          {
+            "thing": "toy.balloon"
+          }
+        ]
+      ],
+      "path": {
+        "through": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "Which toy the dog can reach.",
+    "leading_question": "Which squares can the dog walk on?",
+    "simpler_case": "A rock lies between a dog and a ball, in a row of three. Can the dog get to the ball?",
+    "techniques": [
+      "point",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "the drum",
+      "gets the drum"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "ee81100c5c416b63709bcd88afa48f606ef74d8d832643107c804a78e280ca39",
+        "note": "original; tone: ok; Which toy the dog reaches past a hedge of rocks; its own board."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "ee81100c5c416b63709bcd88afa48f606ef74d8d832643107c804a78e280ca39",
+        "note": "chose D, the key is D: 1: D — Rocks fill the third column from the top down to the drum row and the bottom row's left two squares, so the dog stays in the top-left six squares, where the drum is. | 2: D — Rocks fill the third column from the top three rows and the first two squares of the bottom row, so the dog only reaches the drum.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "paths-duck-bread-strip",
+    "topic": "paths",
+    "difficulty": 2,
+    "statement": "The duck wants the bread. It must keep off the rocks. Which strip of arrows takes it there?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.duck",
+      "start": {
+        "at": [
+          1,
+          4
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 4,
+        "target": {
+          "at": [
+            3,
+            2
+          ],
+          "thing": "food.bread"
+        },
+        "obstacles": [
+          {
+            "at": [
+              2,
+              3
+            ]
+          },
+          {
+            "at": [
+              3,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-program"
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "left",
+            "left",
+            "down"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "left",
+            "left",
+            "down"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "down",
+            "left",
+            "left"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "left",
+            "left",
+            "left",
+            "down",
+            "down"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "left",
+            "left",
+            "down",
+            "down"
+          ]
+        }
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Its second square is a rock."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The duck ends one row too high."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Going straight down meets a rock."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "One left arrow too many."
+      },
+      null
+    ],
+    "solution": "Trace each strip. A meets the rock below and to the left, C the rock in the bottom corner. B ends above the bread, D left of it. E goes left 2 along the top, then down 2, and meets no rock. The answer is E.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.duck",
+      "start": {
+        "at": [
+          1,
+          4
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 4,
+        "target": {
+          "at": [
+            3,
+            2
+          ],
+          "thing": "food.bread"
+        },
+        "obstacles": [
+          {
+            "at": [
+              2,
+              3
+            ]
+          },
+          {
+            "at": [
+              3,
+              4
+            ]
+          }
+        ],
+        "path": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "commands": [
+        "left",
+        "left",
+        "down",
+        "down"
+      ]
+    },
+    "unknown": "Which strip takes the duck to the bread with no rock on the way.",
+    "leading_question": "Which squares does each strip pass over?",
+    "simpler_case": "A rock is just below the duck. Is down a good first arrow?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the answer is E",
+      "E is safe"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b7f028a500b9778d0614745a4f5c8310ceee16b96e090518c99b780ef105b05d",
+        "note": "chose E, the key is E: 1: E — Left, left, down, down goes from the duck past no rock to the bread; A and C hit rocks, B and D stop on empty squares. | 2: E — Left, left, down, down goes past the top row to the bread with no rock. A and C hit a rock; B and D stop on the wrong square.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b7f028a500b9778d0614745a4f5c8310ceee16b96e090518c99b780ef105b05d",
+        "note": "original; tone: ok; A which-program task going down and left, with its own board (3 by 4, two rocks) and its own wrong strips; unlike the idea's fourth example and the reference turtle-strawberry-program, which go up and right. Every trap word names the square to look at."
+      }
+    }
+  },
+  {
+    "id": "paths-goat-apple-rock-bar",
+    "topic": "paths",
+    "difficulty": 2,
+    "statement": "Two rocks stand in the middle of the field. The goat steps up, down, left or right, never onto a rock. What is the fewest steps to the apple?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.goat"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          {
+            "thing": "fruit.apple"
+          }
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-steps"
+    },
+    "givens": {
+      "walker": "animal.goat",
+      "goal": "fruit.apple"
+    },
+    "options": [
+      {
+        "number": 6
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 8
+      }
+    ],
+    "key": 0,
+    "units": [
+      "step",
+      "steps"
+    ],
+    "traps": [
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "Rocks block the straight way across."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Keep going until the goat reaches the apple."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count moves, not squares."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "Up first runs into a rock."
+      }
+    ],
+    "solution": "The rocks fill the middle column in the top two rows. So the goat goes down 1, right 3 along the bottom, up 1 and right 1. That is 1 + 3 + 1 + 1 = 6 steps.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.goat"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          {
+            "thing": "fruit.apple"
+          }
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "path": {
+        "through": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "The fewest steps from the goat to the apple.",
+    "leading_question": "Where can the goat get past the rocks?",
+    "simpler_case": "A goat and an apple are 2 squares apart in a row, with nothing between. How many steps is that?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "six steps",
+      "6 steps"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "5c25074072897d4270545e18e961dd3cecccc4dc4d89df808948d05fe98eb3b1",
+        "note": "chose A, the key is A: 1: A — The rocks block the top and middle rows in the middle column, so the goat goes down 1, right 4 and up 1: 6 steps. | 2: A — The rocks block the middle column in the top two rows, so the goat goes down 1, right 4, up 1: 6 steps.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "5c25074072897d4270545e18e961dd3cecccc4dc4d89df808948d05fe98eb3b1",
+        "note": "original; tone: ok; Fewest steps round a bar of two rocks on a 3 by 5 board: the common go-round-the-rocks type of the idea's third example and paths-mouse-round-rocks, with its own board and numbers. Key 6 checked (down, right 3, up, right); every trap text and solution line is true of the picture: 4 is the straight way through the rocks, 7 counts the 7 squares of the way, and going up first meets the rock at row 1, column 3. Within the limits (3 by 5, 6 steps). Small point outside this gate: the first sentence, 'Two rocks stand in the middle of the field', tells what the picture shows."
+      }
+    }
+  },
+  {
+    "id": "paths-owl-seven-arrows",
+    "topic": "paths",
+    "difficulty": 3,
+    "statement": "The owl follows the strip from the first arrow to the last. Each arrow is one square. At which letter does it stop?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.owl",
+      "start": {
+        "at": [
+          1,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "marks": [
+          {
+            "at": [
+              4,
+              2
+            ],
+            "label": "A"
+          },
+          {
+            "at": [
+              4,
+              4
+            ],
+            "label": "B"
+          },
+          {
+            "at": [
+              3,
+              3
+            ],
+            "label": "C"
+          },
+          {
+            "at": [
+              4,
+              3
+            ],
+            "label": "D"
+          },
+          {
+            "at": [
+              3,
+              2
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "commands": [
+        "right",
+        "right",
+        "down",
+        "down",
+        "left",
+        "down",
+        "right"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "E"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Do the last arrow too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Do the left arrow too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Count the down arrows again."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Follow the strip to its end."
+      }
+    ],
+    "solution": "Right, right: two squares right. Down, down: two squares down. Left: one back. Down: one more down. Right: one right. The owl stops at D.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.owl",
+      "start": {
+        "at": [
+          1,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "marks": [
+          {
+            "at": [
+              4,
+              3
+            ],
+            "label": "D"
+          }
+        ],
+        "path": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "commands": [
+        "right",
+        "right",
+        "down",
+        "down",
+        "left",
+        "down",
+        "right"
+      ]
+    },
+    "unknown": "The letter where the owl stops.",
+    "leading_question": "Where is the owl after the two down arrows?",
+    "simpler_case": "The owl follows three arrows: right, down, left. Where does it stop?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "stops at D",
+      "it is at D"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b1191437f5c0acbb04982488dc79348041823e0cef7d8a3044abb5bb909df113",
+        "note": "original; tone: ok; A program of seven arrows; its own board and marks."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b1191437f5c0acbb04982488dc79348041823e0cef7d8a3044abb5bb909df113",
+        "note": "chose D, the key is D: 1: D — Right, right, down, down to C, left to E, down to A, right to D. | 2: D — Right, right, down, down to C, left to E, down to A, right to D.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "paths-hen-corn-maze",
+    "topic": "paths",
+    "difficulty": 3,
+    "statement": "The hen walks through the gaps in the walls. Which food can she get to?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.hen"
+          },
+          {
+            "thing": "fruit.blueberries"
+          },
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "veg.corn"
+          },
+          {
+            "thing": "food.bread"
+          },
+          ""
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "fruit.grapes"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "fruit.strawberry"
+          },
+          "",
+          ""
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "bottom"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "reaches"
+    },
+    "givens": {
+      "walker": "animal.hen"
+    },
+    "options": [
+      {
+        "thing": "fruit.blueberries"
+      },
+      {
+        "thing": "food.bread"
+      },
+      {
+        "thing": "fruit.grapes"
+      },
+      {
+        "thing": "fruit.strawberry"
+      },
+      {
+        "thing": "veg.corn"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "judged-by-look",
+        "text": "It is near, but a wall is between."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "No gap joins it to the hen's rooms."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "A wall stands left of the grapes."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "A wall stands above the strawberry."
+      },
+      null
+    ],
+    "solution": "From the hen go down, down, then right. Then go up: the way ends at the corn. The blueberries are next door, but behind a wall. The other food is in rooms the hen cannot get into. The answer is the corn.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.hen"
+          },
+          {
+            "thing": "fruit.blueberries"
+          },
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "veg.corn"
+          },
+          {
+            "thing": "food.bread"
+          },
+          ""
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "fruit.grapes"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "fruit.strawberry"
+          },
+          "",
+          ""
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            4
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "bottom"
+        }
+      ],
+      "path": {
+        "through": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "Which food the hen can reach.",
+    "leading_question": "Which rooms can the hen get into from her own room?",
+    "simpler_case": "A hen's room has one gap, into a room with bread. Can she reach the bread?",
+    "techniques": [
+      "point",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "the corn",
+      "gets the corn"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "f90aa3d33c278e9b65e9d9a167613517a2715f5e49d4578b0c960c70ee2760ca",
+        "note": "chose E, the key is E: 1: E — From the hen the way goes down the left column, right in the third row, and up into the corn's square; every other food is walled off. | 2: E — From the hen the only way is down the left column and through the gap into the row of the corn, then up to the corn; walls close off the blueberries, bread, grapes and strawberry.; reading: ok; the small gaps in the walls need careful looking"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "f90aa3d33c278e9b65e9d9a167613517a2715f5e49d4578b0c960c70ee2760ca",
+        "note": "original; tone: ok; Maze of rooms, 'which food can she reach': the type of the idea's first example and paths-rabbit-rooms (next-door food behind a wall), but its own 4 by 4 maze and way (down, down, right, up). Checked against the doors: the hen's rooms are column 1 and the corn's two rooms; blueberries, bread, grapes and strawberry all lie in the other part. The wall left of the grapes, the wall above the strawberry and the wall between the hen and the blueberries are all drawn. Every solution line is true, and the corn's room is a dead end."
+      }
+    }
+  },
+  {
+    "id": "paths-panda-ball-safe-strip",
+    "topic": "paths",
+    "difficulty": 3,
+    "statement": "The panda must not step on a rock. Which strip of arrows brings it to the ball?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.panda",
+      "start": {
+        "at": [
+          1,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            4,
+            3
+          ],
+          "thing": "toy.basketball"
+        },
+        "obstacles": [
+          {
+            "at": [
+              2,
+              2
+            ]
+          },
+          {
+            "at": [
+              3,
+              3
+            ]
+          },
+          {
+            "at": [
+              4,
+              1
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-program"
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "down",
+            "down",
+            "right",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "down",
+            "down",
+            "down",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "down",
+            "right",
+            "down",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "down",
+            "right",
+            "right",
+            "down"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "down",
+            "down",
+            "right",
+            "down"
+          ]
+        }
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Look at the corner square of the way."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Check the second square of the way."
+      },
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "It ends well, but check every square."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "This strip stops one square short."
+      }
+    ],
+    "solution": "Try each strip with your finger. A steps on the rock in the corner, B on the top rock, D on the middle rock. E stops beside the ball. C goes down 2, right 1, down 1, right 1: no rock. The answer is C.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.panda",
+      "start": {
+        "at": [
+          1,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            4,
+            3
+          ],
+          "thing": "toy.basketball"
+        },
+        "obstacles": [
+          {
+            "at": [
+              2,
+              2
+            ]
+          },
+          {
+            "at": [
+              3,
+              3
+            ]
+          },
+          {
+            "at": [
+              4,
+              1
+            ]
+          }
+        ],
+        "path": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      "commands": [
+        "down",
+        "down",
+        "right",
+        "down",
+        "right"
+      ]
+    },
+    "unknown": "Which strip brings the walker to the ball with no rock on the way.",
+    "leading_question": "Which square of each strip's way could be a rock?",
+    "simpler_case": "A rock is just below the walker. Is down a safe first arrow?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the answer is C",
+      "C is safe"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "035556aa20fa66077daf597dcd7a05c1974037a7c3e80a933e49a112d1aeac33",
+        "note": "chose C, the key is C: 1: C — Down, down, right, down, right misses every rock and ends on the ball; A, B and D hit rocks, E stops short. | 2: C — Down, down, right, down, right misses every rock and stops on the ball. A and B hit a rock, D hits the middle rock, and E stops one square short.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "035556aa20fa66077daf597dcd7a05c1974037a7c3e80a933e49a112d1aeac33",
+        "note": "original; tone: ok; Which strip avoids three rocks on a 4 by 4 board, going down and right; two of its rocks stand on the idea's fourth example's cells ([2,2] and [3,3]), but the board, the start, the goal and the five strips are its own."
+      }
+    }
+  },
+  {
+    "id": "paths-monkey-banana-rock-ring",
+    "topic": "paths",
+    "difficulty": 3,
+    "statement": "The banana sits in a ring of rocks with one way in. The monkey steps up, down, left or right. What is the fewest steps to the banana?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.monkey"
+          },
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "fruit.banana"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-steps"
+    },
+    "givens": {
+      "walker": "animal.monkey",
+      "goal": "fruit.banana"
+    },
+    "options": [
+      {
+        "number": 4
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 12
+      }
+    ],
+    "key": 2,
+    "units": [
+      "step",
+      "steps"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "The monkey has to go round the ring."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The monkey is not in the ring yet."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Leave out the square the monkey starts on."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "Going right first is the long way."
+      }
+    ],
+    "solution": "The way into the ring is at its bottom. Go down the left edge 4 squares, right 2 along the bottom row, then up 2 into the ring. That is 4 + 2 + 2 = 8 steps.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.monkey"
+          },
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "fruit.banana"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "path": {
+        "through": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "The fewest steps from the monkey to the banana.",
+    "leading_question": "Where is the way into the ring of rocks?",
+    "simpler_case": "A rock lies between a monkey and a banana in one row. How many steps go round it?",
+    "techniques": [
+      "count-in-order",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "eight steps",
+      "8 steps"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "419512bd566016c07b265ae2b093eb65e50a57527f1755b59f65b857febb0a7d",
+        "note": "chose C, the key is C: 1: C — The way in is from below; the monkey goes down 4, right 2, up 2: 8 steps. | 2: C — The only way into the ring is from below. Down 4 to the bottom left, right 2, then up 2 into the banana square: 8 steps.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "419512bd566016c07b265ae2b093eb65e50a57527f1755b59f65b857febb0a7d",
+        "note": "original; tone: ok; A goal inside a ring of rocks with one way in, at the far side from the walker: a step no other task of the topic takes. Its own."
+      }
+    }
+  },
+  {
+    "id": "paths-horse-walls-program",
+    "topic": "paths",
+    "difficulty": 4,
+    "statement": "The horse cannot pass through a wall or step on the rock. Which program brings it to the carrot?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.horse",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            1,
+            4
+          ],
+          "thing": "veg.carrot"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              3
+            ]
+          }
+        ],
+        "walls": [
+          [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-program"
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            "up",
+            "up",
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "right",
+            "right",
+            "up",
+            "up",
+            "up"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "up",
+            "up",
+            "up",
+            "right",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "right",
+            "right",
+            "up",
+            "up"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "up",
+            "right",
+            "right",
+            "up",
+            "up"
+          ]
+        }
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "A wall blocks the second up arrow."
+      },
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "A wall stands just before the carrot."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The horse stops one square short."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Check each square for the rock."
+      }
+    ],
+    "solution": "A goes through the wall above the horse. C goes through the wall beside the carrot. E steps on the rock. D stops under the carrot. B goes right 3 along the bottom, then up 3 by the edge: no wall, no rock. The answer is B.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.horse",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            1,
+            4
+          ],
+          "thing": "veg.carrot"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              3
+            ]
+          }
+        ],
+        "walls": [
+          [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        ],
+        "path": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "commands": [
+        "right",
+        "right",
+        "right",
+        "up",
+        "up",
+        "up"
+      ]
+    },
+    "unknown": "Which program brings the horse to the carrot.",
+    "leading_question": "Where are the walls, and which strips cross one?",
+    "simpler_case": "A wall stands right above the horse. Is up a good first arrow?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the answer is B",
+      "B is safe"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "1c6bf116412cf73420fc01f20aa08fa82abc39f053f696fc39e627a343a4caed",
+        "note": "original; tone: ok; Which program avoids walls and a rock; walls make it its own."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "1c6bf116412cf73420fc01f20aa08fa82abc39f053f696fc39e627a343a4caed",
+        "note": "chose B, the key is B: 1: B — Right three times along the bottom, then up three times along the right edge reaches the carrot; A crosses the wall over the horse, C crosses the wall beside the carrot, D stops short, E steps on the rock. | 2: B — Right three along the bottom and up three on the right reaches the carrot without the rock or a wall; A and C cross a wall, E hits the rock, D stops below the carrot.; reading: ok; 'program' is a hard word for grade 1, the pictures make it clear"
+      }
+    }
+  },
+  {
+    "id": "paths-fox-grapes-two-ways",
+    "topic": "paths",
+    "difficulty": 4,
+    "statement": "A step moves the fox from one room into the next. It goes only through gaps. What is the fewest steps to the grapes?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          "",
+          {
+            "thing": "fruit.grapes"
+          }
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.fox"
+          },
+          "",
+          "",
+          ""
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            3,
+            4
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            3,
+            3
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            2,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "right"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-steps"
+    },
+    "givens": {
+      "walker": "animal.fox",
+      "goal": "fruit.grapes"
+    },
+    "options": [
+      {
+        "number": 6
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 12
+      }
+    ],
+    "key": 3,
+    "units": [
+      "step",
+      "steps"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Walls stand in the straight way."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Go on until the fox meets the grapes."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "The way along the bottom is longer."
+      },
+      null,
+      {
+        "trap": "first-found-not-best",
+        "text": "A trip to a dead end adds steps."
+      }
+    ],
+    "solution": "Two ways reach the grapes. Along the bottom and up through the middle takes 10 steps. The other way goes right 1, up 1, left 1, up 2, then right 3 along the top. That is 8 steps.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          "",
+          {
+            "thing": "fruit.grapes"
+          }
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          {
+            "thing": "animal.fox"
+          },
+          "",
+          "",
+          ""
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            4,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            3
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            4,
+            4
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            3,
+            4
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            3,
+            3
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "left"
+        },
+        {
+          "cell": [
+            2,
+            2
+          ],
+          "side": "top"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "right"
+        }
+      ],
+      "path": {
+        "through": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "The fewest steps from the fox to the grapes.",
+    "leading_question": "Which rooms can the fox reach in one step, and which in two?",
+    "simpler_case": "The fox's room has a gap into the next room, where the grapes are. How many steps is that?",
+    "techniques": [
+      "count-in-order",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "eight steps",
+      "8 steps"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a6e2b60f8c455e894fa9a52d9edc4ae20a98c80e3ca746026185ad7564849a33",
+        "note": "chose D, the key is D: 1: D — The grapes' room opens only to its left; the shortest way goes right along the bottom, up the right side, through the middle rooms, up to the top row and right: 8 steps (going up the left side is also 8). | 2: D — Following the gaps: right, up, left, up, up to the top-left room, then right, right, right to the grapes: 8 steps. The shorter way along the bottom and up the right side is blocked by walls.; reading: ok; the gaps are small and a child needs care to see which walls are open | ok; the gaps are clear, but the maze takes care to trace"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a6e2b60f8c455e894fa9a52d9edc4ae20a98c80e3ca746026185ad7564849a33",
+        "note": "original; known problem: A common type (the shortest way through a maze of rooms); no one problem retold.; tone: ok; The idea's fifth example's step (two ways, the one that looks right is longer) in a maze of its own, 4 by 4, with a dead end and keys 8 against 10, where the example's 3 by 3 gives 4 against 8. Its own."
+      }
+    }
+  },
+  {
+    "id": "paths-crab-eight-arrows",
+    "topic": "paths",
+    "difficulty": 4,
+    "statement": "Zainab gives the crab a strip of eight arrows. Each arrow moves it one square. Where does the crab stop?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.crab",
+      "start": {
+        "at": [
+          5,
+          1
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "marks": [
+          {
+            "at": [
+              1,
+              3
+            ],
+            "label": "A"
+          },
+          {
+            "at": [
+              2,
+              3
+            ],
+            "label": "B"
+          },
+          {
+            "at": [
+              1,
+              2
+            ],
+            "label": "C"
+          },
+          {
+            "at": [
+              1,
+              4
+            ],
+            "label": "D"
+          },
+          {
+            "at": [
+              2,
+              4
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "commands": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "up",
+        "left",
+        "up"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "E"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Do the last arrow too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Touch every right arrow on the strip."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Do the left arrow too."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Two arrows are still to do."
+      }
+    ],
+    "solution": "Up 2, right 3, up 1, left 1, up 1. Tick each arrow as you go. The crab stops at A.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.crab",
+      "start": {
+        "at": [
+          5,
+          1
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "marks": [
+          {
+            "at": [
+              1,
+              3
+            ],
+            "label": "A"
+          }
+        ],
+        "path": [
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "commands": [
+        "up",
+        "up",
+        "right",
+        "right",
+        "right",
+        "up",
+        "left",
+        "up"
+      ]
+    },
+    "unknown": "The letter where the crab stops.",
+    "leading_question": "Where is the crab after the three right arrows?",
+    "simpler_case": "The crab follows up, right, left. Where does it stop?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "stops at A",
+      "it is at A"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "cce403043f7595290712a0c24efb83c9bdf63bb7373a59866f0bb6aa1bd5fbcc",
+        "note": "original; tone: ok; A program of eight arrows on 5 by 5; its own."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "cce403043f7595290712a0c24efb83c9bdf63bb7373a59866f0bb6aa1bd5fbcc",
+        "note": "chose A, the key is A: 1: A — Reading the arrows in order, top row then bottom row: up, up, right, right, right, up to E, left to B, up to A. | 2: A — Up, up, right, right, right, up to E, left to B, up to A.; reading: ok; read column by column the arrows also end on A | ok; the strip is in two rows, read left to right then the second row (read by columns it also ends at A)"
+      }
+    }
+  },
+  {
+    "id": "paths-bear-honey-up-then-frame",
+    "topic": "paths",
+    "difficulty": 5,
+    "statement": "A frame means: do its arrows as many times as it shows. The bear must not step on a rock. Which program takes it to the honey?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.bear",
+      "start": {
+        "at": [
+          5,
+          5
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "target": {
+          "at": [
+            1,
+            2
+          ],
+          "thing": "food.honey"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "at": [
+              5,
+              3
+            ]
+          },
+          {
+            "at": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-program"
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            {
+              "repeat": 3,
+              "do": [
+                "left",
+                "up"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            {
+              "repeat": 3,
+              "do": [
+                "up",
+                "left"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "left",
+            "left",
+            "left",
+            "up",
+            "up",
+            "up",
+            "up"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            {
+              "repeat": 2,
+              "do": [
+                "left",
+                "up"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            {
+              "repeat": 3,
+              "do": [
+                "left",
+                "up"
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "No first up: it stops under the honey."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Its second step up lands on a rock."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Its second step left lands on a rock."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "One time round the frame too few."
+      },
+      null
+    ],
+    "solution": "Follow each program square by square. A has no first up, so the bear stops under the honey. B steps on the rock above the bear. C steps on the rock to its left. D does the frame only twice and stops short. E goes up, then left and up three times, and meets no rock. The answer is E.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.bear",
+      "start": {
+        "at": [
+          5,
+          5
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "target": {
+          "at": [
+            1,
+            2
+          ],
+          "thing": "food.honey"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "at": [
+              5,
+              3
+            ]
+          },
+          {
+            "at": [
+              2,
+              4
+            ]
+          }
+        ],
+        "path": [
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      "commands": [
+        "up",
+        {
+          "repeat": 3,
+          "do": [
+            "left",
+            "up"
+          ]
+        }
+      ]
+    },
+    "unknown": "Which program takes the bear to the honey with no rock on the way.",
+    "leading_question": "Where is the bear after the first arrow and one time round the frame?",
+    "simpler_case": "A frame holds left, up, done 2 times. Where does the bear go?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the answer is E",
+      "E is safe"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "0c80d3a61d79b5f9ea5a92c49cf8b2b1c4687aa2385150ab8f98f720854e98d2",
+        "note": "chose E, the key is E: 1: E — Up to the square above the bear, then three times left-up: left, up, left, up, left, up, which passes no rock and ends on the honey. A stops one row short, B steps on the rock above the bear, C hits the rock at the bottom, D repeats only twice. | 2: E — E: up, then three times left-up: the bear goes up, left, up, left, up, left, up and ends on the honey, never on a rock. A stops one row short, B steps up onto the rock right above the bear, C walks left onto the bottom rock, D repeats only twice and stops short.; reading: ok; the child must read the small number in the frame's loop sign (3 or 2) | ok; the small number in the frame's loop sign (2 or 3) must be read carefully"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "0c80d3a61d79b5f9ea5a92c49cf8b2b1c4687aa2385150ab8f98f720854e98d2",
+        "note": "original; known problem: A common which-program type with a repeat block, as in children's coding puzzles; no one problem retold.; tone: ok; Its own board (start bottom right, honey at row 1 column 2, three rocks) and options: one arrow before the frame, the frame (left, up) three times, with two wrong programs that end on the honey over a rock. Nearest in the pool is paths-robot-frame-three-times (a frame of two arrows three times on a 5 by 5 board, then one arrow), but that one traces a given program to a letter from the bottom left; this one chooses the safe program, the frame goes the other way and the extra arrow comes first. Checked square by square: A ends at [2,2], under the honey; B's second step, up, lands on the rock at [3,5]; C's second step left lands on the rock at [5,3]; D ends at [2,3], one round short; E reaches [1,2] and touches no rock, the key. Every program stays on the board, only E arrives safely, the solution's path matches E, and each trap's words are true. The earlier breach is mended: each frame now holds two arrows, at difficulty 5, as the idea's Not allowed asks; at most 7 arrows and 7 steps, a 5 by 5 board with no marks."
+      }
+    }
+  },
+  {
+    "id": "paths-robot-frame-three-times",
+    "topic": "paths",
+    "difficulty": 5,
+    "statement": "Sami's robot does the two arrows in the frame 3 times. Then it does the last arrow. On which letter does it stop?",
+    "scene": {
+      "kind": "commands",
+      "walker": "toy.robot",
+      "start": {
+        "at": [
+          5,
+          1
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "marks": [
+          {
+            "at": [
+              3,
+              4
+            ],
+            "label": "A"
+          },
+          {
+            "at": [
+              4,
+              3
+            ],
+            "label": "B"
+          },
+          {
+            "at": [
+              2,
+              4
+            ],
+            "label": "C"
+          },
+          {
+            "at": [
+              5,
+              2
+            ],
+            "label": "D"
+          },
+          {
+            "at": [
+              2,
+              5
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "commands": [
+        {
+          "repeat": 3,
+          "do": [
+            "up",
+            "right"
+          ]
+        },
+        "right"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "E"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "off-by-one",
+        "text": "Do the frame three times."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "The frame's arrows repeat."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Do the last arrow too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Do the arrows in the frame first."
+      },
+      null
+    ],
+    "solution": "The frame is up, right. Once: up 1, right 1. Twice: up 2, right 2. Three times: up 3, right 3. Then one more right. The robot stops at E.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "toy.robot",
+      "start": {
+        "at": [
+          5,
+          1
+        ]
+      },
+      "board": {
+        "rows": 5,
+        "cols": 5,
+        "marks": [
+          {
+            "at": [
+              2,
+              5
+            ],
+            "label": "E"
+          }
+        ],
+        "path": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "commands": [
+        {
+          "repeat": 3,
+          "do": [
+            "up",
+            "right"
+          ]
+        },
+        "right"
+      ]
+    },
+    "unknown": "The letter where the robot stops.",
+    "leading_question": "Where is the robot after the frame is done once?",
+    "simpler_case": "The robot does up, right 2 times. Where is it then?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "stops at E",
+      "it is at E"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "dce06c97e022a32a3e906bde20b960da27f6162b6eea58d00abe948e76f33ec8",
+        "note": "original; tone: ok; A repeat frame of two arrows done three times; its own, within the idea's limit for difficulty 5."
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "dce06c97e022a32a3e906bde20b960da27f6162b6eea58d00abe948e76f33ec8",
+        "note": "chose E, the key is E: 1: E — Up and right three times goes diagonally to C; one more right lands on E. | 2: E — Up then right, three times, climbs from the robot to C, then the last right arrow moves to E.; reading: ok; the repeat frame with the 3 may need explaining to a six-year-old, the statement does | ok; the repeat sign with 3 needs to be known"
+      }
+    }
+  }
+]
