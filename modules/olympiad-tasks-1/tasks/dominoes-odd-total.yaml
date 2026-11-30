@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/dominoes.reference.json:
+# edit the source and build again, never this file.
+id: dominoes-odd-total
+statement:
+  - text: Four tiles have the same number of dots in all. Which tile does not?
+  - picture: pictures/dominoes-odd-total.png
+    alt: "(A) 1 domino tile in a row, apart, lying flat, from left to right. Tile 1: 2 dots on the left half and 4 dots on the right half. (B) 1 domino tile in a row, apart, lying flat, from left to right. Tile 1: 6 dots on the left half and the right half blank. (C) 1 domino tile in a row, apart, lying flat, from left to right. Tile 1: 3 dots on the left half and 3 dots on the right half. (D) 1 domino tile in a row, apart, lying flat, from left to right. Tile 1: 1 dot on the left half and 3 dots on the right half. (E) 1 domino tile in a row, apart, lying flat, from left to right. Tile 1: 5 dots on the left half and 1 dot on the right half."
+    width: 814
+    height: 174
+unknown: The tile whose dots differ from the others.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: Count the dots of both halves.
+            - value: B
+              trap: judged-by-look
+              text: Add the halves; a blank one adds none.
+            - value: C
+              trap: judged-by-look
+              text: A double can match the others too.
+            - value: E
+              trap: judged-by-look
+              text: Add both halves, not the big one.
+    simpler_case: "Three tiles: 1 and 2, 0 and 3, 2 and 2. Which has a different number of dots?"
+leading_question: How many dots does each tile have in all?
+techniques:
+  - count-in-order
+leak_phrases:
+  - D has 4
+  - D is different
+solution:
+  - text: "Add the halves of each tile: A 6, B 6, C 6, D 4, E 6. Only D does not have 6 dots."
+skills:
+  primary:
+    - dominoes
+band: grade-1
+difficulty: 3

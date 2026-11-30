@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.reference.json:
+# edit the source and build again, never this file.
+id: count-objects-fewest-vegetable
+statement:
+  - text: Look at all three baskets. Which kind is there the fewest of?
+  - picture: pictures/count-objects-fewest-vegetable.png
+    alt: "3 groups, from left to right: a basket with 5 carrots and 1 tomato; a basket with 4 tomatoes and 2 potatoes; a basket with 2 potatoes and 2 carrots."
+    width: 588
+    height: 172
+unknown: Which vegetable there is the fewest of in the three baskets.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tomato
+          - Potato
+          - Carrot
+          - It cannot be told
+          - The same of each kind
+        check:
+          kind: choice
+          key: Potato
+          trap_values:
+            - value: Tomato
+              trap: one-clue-only
+              text: Count the tomatoes in every basket.
+            - value: Carrot
+              trap: reversed-relation
+              text: There are the most of those.
+            - value: It cannot be told
+              trap: missed-case
+              text: Add up each kind over all baskets.
+            - value: The same of each kind
+              trap: things-not-kinds
+              text: Count the vegetables, not the baskets.
+    simpler_case: One basket holds 1 pear and 3 apples. Another holds 3 pears. Which fruit is there fewest of?
+leading_question: How many tomatoes are there in the three baskets together?
+techniques:
+  - draw
+  - count-in-order
+leak_phrases:
+  - fewest potatoes
+  - potatoes are the fewest
+solution:
+  - text: "Count each kind in all three baskets. Carrots: 5 + 2 = 7. Tomatoes: 1 + 4 = 5. Potatoes: 2 + 2 = 4. There are the fewest potatoes."
+  - picture: pictures/count-objects-fewest-vegetable-solution.png
+    alt: "3 groups, from left to right: a group with 7 carrots; a group with 5 tomatoes; a group with 4 potatoes."
+    width: 524
+    height: 120
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 4

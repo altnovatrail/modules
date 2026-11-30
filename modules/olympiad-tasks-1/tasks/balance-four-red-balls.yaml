@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-four-red-balls
+statement:
+  - text: Four red balls look alike, but one is a bit heavier. The rest weigh the same. Which ball is the heavy one?
+  - picture: pictures/balance-four-red-balls.png
+    alt: "2 balances. Balance 1: on the left pan 1 red ball A, on the right pan 1 red ball B; the pans are level. Balance 2: on the left pan 1 red ball A and 1 red ball C, on the right pan 1 red ball B and 1 red ball D; the right pan is lower."
+    width: 614
+    height: 206
+unknown: Which ball is the heavy one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Red ball A
+          - Red ball B
+          - Red ball C
+          - Red ball D
+          - It cannot be told
+        check:
+          kind: choice
+          key: Red ball D
+          trap_values:
+            - value: Red ball A
+              trap: one-clue-only
+              text: A balances B on the first balance.
+            - value: Red ball B
+              trap: one-clue-only
+              text: B balances A on the first balance.
+            - value: Red ball C
+              trap: misread-balance
+              text: C is on the higher pan.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The two balances do decide it.
+    simpler_case: Three balls look alike, and one is heavier. A and B balance. Which ball is heavier?
+leading_question: Which balls does a level balance rule out?
+techniques:
+  - point
+leak_phrases:
+  - D is heavier
+  - D is the heavy ball
+solution:
+  - text: Balance 1 is level, so A and B weigh the same, and neither is the heavy ball. Balance 2 tips to the right, so the heavy ball is B or D. B is not heavy, so D is the heavy ball.
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 5

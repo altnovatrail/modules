@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/matchsticks.reference.json:
+# edit the source and build again, never this file.
+id: matchsticks-two-plus-five-fix
+statement:
+  - text: Sara laid a sum with sticks, but it is wrong. Move one stick to a new place in the sum. Do not take any away. Which sum is right then?
+  - picture: pictures/matchsticks-two-plus-five-fix.png
+    alt: "Matches laid out as 2 + 5 = 8, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; +: one match across and one upright through it; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 8: top, upper left, upper right, middle, lower left, lower right, bottom."
+    width: 410
+    height: 140
+unknown: Which right sum one moved stick makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5 + 3 = 8"
+          - "3 + 5 = 8"
+          - "2 + 5 = 8"
+          - "2 + 5 = 7"
+          - "2 + 3 = 5"
+        check:
+          kind: choice
+          key: "3 + 5 = 8"
+          trap_values:
+            - value: "5 + 3 = 8"
+              trap: not-one-move
+              text: Both numbers before the sign would change.
+            - value: "2 + 5 = 8"
+              trap: ignored-condition
+              text: That sum is still not right.
+            - value: "2 + 5 = 7"
+              trap: not-one-move
+              text: Too many sticks leave the last number.
+            - value: "2 + 3 = 5"
+              trap: not-one-move
+              text: That changes two numbers, not one stick.
+    simpler_case: Move one stick of a 5 to make a 3. Which stick moves?
+leading_question: Which number could change into another with the same sticks?
+techniques:
+  - try
+  - act-it-out
+leak_phrases:
+  - "3 + 5 = 8"
+  - the 2 becomes a 3
+solution:
+  - text: "2 + 5 is 7, not 8. Take the lower left stick of the 2. Put it at the lower right: the 2 becomes a 3. Now the sum says 3 + 5 = 8, and that is right."
+  - picture: pictures/matchsticks-two-plus-five-fix-solution.png
+    alt: "Matches laid out as 3 + 5 = 8, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; +: one match across and one upright through it; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 8: top, upper left, upper right, middle, lower left, lower right, bottom. Coloured matches: red at the lower right of the 3, the 1st symbol. Empty places drawn dashed, with no match in them: the lower left of the 3, the 1st symbol."
+    width: 410
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-1
+difficulty: 5

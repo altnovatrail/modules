@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-kite-hidden-coin
+statement:
+  - text: The coins in the hand pay for the kite exactly. What number is on the coin with a question mark?
+  - picture: pictures/coins-kite-hidden-coin.png
+    alt: "Goods on a shelf, each with a price tag: a kite: price 12. On an open hand: 1 yellow coin of 5, 1 yellow coin of 2 and 1 yellow coin with a question mark instead of the value."
+    width: 254
+    height: 320
+unknown: The number on the coin with a question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "2"
+              trap: number-from-text
+              text: That coin is already in the hand.
+            - value: "7"
+              trap: wrong-operation
+              text: Take the coins you see from the price.
+            - value: "10"
+              trap: counted-items-not-values
+              text: Each coin is worth its number.
+            - value: "12"
+              trap: number-from-text
+              text: That is the price of the kite.
+    simpler_case: A ball costs 6. A hand holds a coin of 5 and a hidden coin. They pay exactly. What is the hidden coin?
+leading_question: How much are the coins you can read worth?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - hidden coin is a coin of 5
+  - question mark is 5
+solution:
+  - text: "The kite costs 12. The coins you can read make 5 + 2 = 7. Count up from 7 to 12: 8, 9, 10, 11, 12. That is 5, so the hidden coin is a coin of 5."
+  - picture: pictures/coins-kite-hidden-coin-solution.png
+    alt: "Goods on a shelf, each with a price tag: a kite: price 12. On an open hand: 2 yellow coins of 5 and 1 yellow coin of 2."
+    width: 254
+    height: 320
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 4

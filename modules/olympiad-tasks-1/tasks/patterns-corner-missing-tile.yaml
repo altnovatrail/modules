@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/patterns.reference.json:
+# edit the source and build again, never this file.
+id: patterns-corner-missing-tile
+statement:
+  - text: One tile is missing from the row. Both the corner's place and its colour follow a rule. Which tile goes where the question mark is?
+  - picture: pictures/patterns-corner-missing-tile.png
+    alt: "A row of 6 square tiles, apart, from left to right. Tile 1: white, with the red top-left quarter. Tile 2: white, with the yellow top-right quarter. Tile 3: a question mark. Tile 4: white, with the red bottom-left quarter. Tile 5: white, with the yellow top-left quarter. Tile 6: white, with the blue top-right quarter."
+    width: 624
+    height: 109
+  - picture: pictures/patterns-corner-missing-tile-options.png
+    alt: "(A) A row of 1 square tile, touching, from left to right. Tile 1: white, with the red bottom-right quarter. (B) A row of 1 square tile, touching, from left to right. Tile 1: white, with the blue top-left quarter. (C) A row of 1 square tile, touching, from left to right. Tile 1: white, with the yellow top-right quarter. (D) A row of 1 square tile, touching, from left to right. Tile 1: white, with the blue bottom-right quarter. (E) A row of 1 square tile, touching, from left to right. Tile 1: white, with the blue bottom-left quarter."
+    width: 814
+    height: 174
+unknown: Which tile is missing from the row.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: The corner is right, but check its colour.
+            - value: B
+              trap: wrong-way-turn
+              text: The corner moves the other way round.
+            - value: C
+              trap: last-seen
+              text: That copies the tile just before.
+            - value: E
+              trap: off-by-one
+              text: The corner moves one step each time.
+    simpler_case: Tiles go red, blue, ?, blue. Which colour is missing?
+leading_question: Which colours come again and again, and in what order?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - blue corner
+solution:
+  - text: The colours go red, yellow, blue, again and again, so the missing tile is blue. The corner moves one step round each time, so it sits one step on from the tile before it.
+  - picture: pictures/patterns-corner-missing-tile-solution.png
+    alt: "A row of 6 square tiles, apart, from left to right. Tile 1: white, with the red top-left quarter. Tile 2: white, with the yellow top-right quarter. Tile 3: white, with the blue bottom-right quarter. Tile 4: white, with the red bottom-left quarter. Tile 5: white, with the yellow top-left quarter. Tile 6: white, with the blue top-right quarter."
+    width: 624
+    height: 109
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 3

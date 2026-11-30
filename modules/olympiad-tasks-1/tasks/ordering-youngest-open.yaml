@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-youngest-open
+statement:
+  - text: Mia is older than Raj. Ben is younger than Mia. Ola is older than Mia. Who is the youngest?
+givens:
+  - Mia is older than Raj.
+  - Ben is younger than Mia.
+  - Ola is older than Mia.
+unknown: Who is the youngest of the four children.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mia
+          - Raj
+          - Ben
+          - Ola
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Mia
+              trap: one-clue-only
+              text: Look at the clues about Raj and Ben.
+            - value: Raj
+              trap: guessed-undecided
+              text: Ben may be younger than Raj.
+            - value: Ben
+              trap: guessed-undecided
+              text: Raj may be younger than Ben.
+            - value: Ola
+              trap: reversed-relation
+              text: Ola is older than Mia.
+    simpler_case: Mia is older than Raj. Raj is older than Ben. Who is the youngest?
+leading_question: Which clue tells whether Raj or Ben is older?
+techniques:
+  - chain
+  - try
+leak_phrases:
+  - cannot be told
+  - cannot tell
+solution:
+  - text: Ola is older than Mia. Mia is older than Raj and older than Ben. So Ola is the oldest, and Mia comes next. No clue compares Raj and Ben, so either of them may be the youngest. It cannot be told.
+  - picture: pictures/ordering-youngest-open-solution.png
+    alt: "Orange stairs of 4 steps going up from left to right. The steps are marked, from the bottom up: ?, ?, Mia, Ola."
+    width: 342
+    height: 166
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 4

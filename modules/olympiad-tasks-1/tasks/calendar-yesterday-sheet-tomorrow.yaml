@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-yesterday-sheet-tomorrow
+statement:
+  - text: The sheet is from yesterday. Which day of the week is tomorrow?
+  - picture: pictures/calendar-yesterday-sheet-tomorrow.png
+    alt: "A torn-off calendar sheet: 20, Saturday."
+    width: 164
+    height: 210
+unknown: The day of the week tomorrow.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Saturday
+          - Monday
+          - Sunday
+          - Tuesday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Friday
+              trap: reversed-relation
+              text: Tomorrow comes after, so count on.
+            - value: Saturday
+              trap: wrong-start
+              text: That is yesterday, the day on the sheet.
+            - value: Sunday
+              trap: stopped-early
+              text: That is today. Go one more day.
+            - value: Tuesday
+              trap: off-by-one
+              text: Go one day at a time.
+    simpler_case: Today is Monday. Which day is tomorrow?
+leading_question: If yesterday was Saturday, which day is today?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - tomorrow is Monday
+solution:
+  - text: The sheet shows Saturday, and that was yesterday. So today is Sunday, and tomorrow is Monday.
+  - picture: pictures/calendar-yesterday-sheet-tomorrow-solution.png
+    alt: "A strip of 3 days in a row, from the left: Saturday 20, Sunday 21, Monday 22. The 22nd is coloured yellow."
+    width: 240
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 1

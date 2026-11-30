@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-puzzle-three-hours
+statement:
+  - text: Ada starts a puzzle at the time on the clock. She works on it for 3 hours. At what time does she stop?
+  - picture: pictures/clocks-puzzle-three-hours.png
+    alt: "A clock with the numbers 1 to 12, showing 9:00: the minute hand points at 12, the hour hand points at 9."
+    width: 196
+    height: 202
+givens:
+  - She works for 3 hours
+unknown: The time when Ada stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:00"
+          - "6:00"
+          - "11:00"
+          - "1:00"
+          - "3:00"
+        check:
+          kind: choice
+          key: "12:00"
+          trap_values:
+            - value: "6:00"
+              trap: reversed-relation
+              text: She stops later, so count on.
+            - value: "11:00"
+              trap: off-by-one
+              text: Do not count the hour you start on.
+            - value: "1:00"
+              trap: off-by-one
+              text: That is one hop too far.
+            - value: "3:00"
+              trap: answered-other-question
+              text: That is how long, not the time.
+    simpler_case: The clock shows 2 o'clock. What time is it 1 hour later?
+leading_question: What time does the clock show now?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "12 o'clock"
+  - twelve o'clock
+solution:
+  - text: "The clock shows 9 o'clock. Hop on 3 hours: 10, 11, 12. She stops at 12 o'clock."
+  - picture: pictures/clocks-puzzle-three-hours-solution.png
+    alt: "A clock with the numbers 1 to 12, showing 12:00: the minute hand points at 12, the hour hand points at 12."
+    width: 196
+    height: 202
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 2

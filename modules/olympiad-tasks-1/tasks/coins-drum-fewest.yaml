@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-drum-fewest
+statement:
+  - text: You pay for the drum exactly with coins from the purse. What is the smallest number of coins you can use?
+  - picture: pictures/coins-drum-fewest.png
+    alt: "Goods on a shelf, each with a price tag: a drum: price 12. In a purse: 2 yellow coins of 5, 3 yellow coins of 2 and 2 yellow coins of 1."
+    width: 278
+    height: 336
+unknown: The fewest coins from the purse that pay for the drum exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Check that the coins make the price exactly.
+            - value: "4"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "5"
+              trap: first-found-not-best
+              text: Try the biggest coins first.
+            - value: "12"
+              trap: number-from-text
+              text: That is the price, not the coins.
+    simpler_case: A ball costs 7. A purse holds coins of 5, 2, 1 and 1. What is the fewest coins that pay exactly?
+leading_question: Which coins would you take first?
+techniques:
+  - try
+  - count-in-order
+leak_phrases:
+  - three coins pay
+  - "5, 5 and 2"
+solution:
+  - text: "Take the biggest coins first. Two coins of 5 make 10. A coin of 2 makes 12. That is 3 coins: 5, 5 and 2. Two coins cannot make 12."
+  - picture: pictures/coins-drum-fewest-solution.png
+    alt: "Goods on a shelf, each with a price tag: a drum: price 12. Money: 2 yellow coins of 5 and 1 yellow coin of 2."
+    width: 182
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 5

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/pieces.reference.json:
+# edit the source and build again, never this file.
+id: pieces-square-of-nine-pair
+statement:
+  - text: Two of these pieces together cover the board. There is no gap and no overlap. Which two?
+  - picture: pictures/pieces-square-of-nine-pair.png
+    alt: "5 pieces cut from squared paper, drawn apart in a row from the left. Piece A: red, 4 squares, 2 rows by 3 columns from the top left (row 1: column 1, column 2, column 3; row 2: column 3). Piece B: blue, 5 squares, 3 rows by 2 columns from the top left (row 1: column 1, column 2; row 2: column 1, column 2; row 3: column 1). Piece C: yellow, a 2 by 2 rectangle of 4 squares (2 rows of 2). Piece D: green, 4 squares, 2 rows by 3 columns from the top left (row 1: column 1, column 2, column 3; row 2: column 2). Piece E: purple, 5 squares, 3 rows by 3 columns from the top left (row 1: column 2; row 2: column 1, column 2, column 3; row 3: column 2). Below them, a board to cover: a 3 by 3 rectangle of 9 squares (3 rows of 3)."
+    width: 612
+    height: 317
+unknown: Which two pieces cover the board.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A and B
+          - B and C
+          - B and D
+          - A and E
+          - C and D
+        check:
+          kind: choice
+          key: A and B
+          trap_values:
+            - value: B and C
+              trap: half-checked
+              text: Nine squares, but try laying them.
+            - value: B and D
+              trap: half-checked
+              text: Nine squares, but a gap stays open.
+            - value: A and E
+              trap: half-checked
+              text: Nine squares, but the shapes do not fit.
+            - value: C and D
+              trap: off-by-one
+              text: Count all the squares of both pieces.
+    simpler_case: "A board of 2 rows of 2. Which two pieces cover it: two of 2 squares, or one of 3 and one of 2?"
+leading_question: How many squares does the board have, and which pieces add up to that?
+techniques:
+  - count-in-order
+  - try
+leak_phrases:
+  - A and B
+  - B and A
+solution:
+  - text: "The board has 9 squares, so the two pieces have 4 and 5 squares. Lay B in the top left corner, as it is drawn. Turn A a quarter: it fills the right side and the bottom. The answer is A and B."
+  - picture: pictures/pieces-square-of-nine-pair-solution.png
+    alt: "A grid of 9 square tiles, touching, 3 rows of up to 3, row by row from the top left. Row 1, tile 1: blue, plain. Row 1, tile 2: blue, plain. Row 1, tile 3: red, plain. Row 2, tile 1: blue, plain. Row 2, tile 2: blue, plain. Row 2, tile 3: red, plain. Row 3, tile 1: blue, plain. Row 3, tile 2: red, plain. Row 3, tile 3: red, plain."
+    width: 282
+    height: 282
+skills:
+  primary:
+    - pieces
+band: grade-1
+difficulty: 5

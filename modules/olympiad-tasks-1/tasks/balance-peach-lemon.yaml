@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-peach-lemon
+statement:
+  - text: Which fruit is the lightest?
+  - picture: pictures/balance-peach-lemon.png
+    alt: "2 balances. Balance 1: on the left pan 1 peach, on the right pan 1 lemon; the right pan is lower. Balance 2: on the left pan 1 peach, on the right pan 1 strawberry; the left pan is lower."
+    width: 612
+    height: 206
+unknown: Which fruit is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lemon
+          - Peach
+          - They weigh the same
+          - It cannot be told
+          - Strawberry
+        check:
+          kind: choice
+          key: Strawberry
+          trap_values:
+            - value: Lemon
+              trap: reversed-relation
+              text: The lemon is the heaviest fruit.
+            - value: Peach
+              trap: one-clue-only
+              text: Look at the second balance too.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: The peach joins the two balances.
+    simpler_case: A lemon is heavier than a peach. Which of the two is lighter?
+leading_question: Which fruit is on both balances?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - strawberry is the lightest
+solution:
+  - text: "Balance 1: the lemon is heavier than the peach. Balance 2: the peach is heavier than the strawberry. So the strawberry is the lightest."
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 2
