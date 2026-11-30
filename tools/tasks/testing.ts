@@ -24,8 +24,15 @@ export const GRADE_1 = {
   module: join(ROOT, "modules", "olympiad-tasks-1"),
 };
 
+/**
+ * The tasks of balance as the tests know them: a copy of the topic's files, held still so that a test
+ * does not change as the author reviews the topic or its pool grows.
+ */
+const TESTDATA = join(ROOT, "tools", "tasks", "testdata");
+const BALANCE_FILES = ["balance.reference.json", "balance.tasks.json"];
+
 const tasksOf = (file: string) =>
-  JSON.parse(readFileSync(join(GRADE_1.source, "topics", file), "utf8")) as SourceTask[];
+  JSON.parse(readFileSync(join(TESTDATA, file), "utf8")) as SourceTask[];
 
 /** The tasks of the topic balance of grade 1: its reference tasks, then the rest of its pool. */
 export const BALANCE = {
@@ -98,14 +105,14 @@ export function temporary(t: { after: (fn: () => void) => void }): string {
 
 /**
  * A copy of the source of grade 1 in a temporary folder with the tasks of the topic balance alone,
- * so that a test of the whole source does not change as the other topics gain tasks.
+ * those the tests hold still, so that a test of the whole source does not change as the topics do.
  */
 export function balanceSource(t: { after: (fn: () => void) => void }): string {
   const source = join(temporary(t), "olympiad-tasks-1");
   cpSync(GRADE_1.source, source, { recursive: true });
   const topics = join(source, "topics");
-  for (const name of readdirSync(topics))
-    if (name.endsWith(".json") && !name.startsWith("balance.")) rmSync(join(topics, name));
+  for (const name of readdirSync(topics)) if (name.endsWith(".json")) rmSync(join(topics, name));
+  for (const name of BALANCE_FILES) cpSync(join(TESTDATA, name), join(topics, name));
   return source;
 }
 

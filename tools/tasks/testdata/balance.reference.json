@@ -1,0 +1,376 @@
+[
+  {
+    "id": "balance-pear-apple",
+    "topic": "balance",
+    "difficulty": 1,
+    "statement": "Which fruit is heavier?",
+    "scene": {
+      "kind": "balance",
+      "scales": [
+        {
+          "left": [
+            "fruit.pear"
+          ],
+          "right": [
+            "fruit.apple"
+          ],
+          "tilt": "left"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "heaviest"
+    },
+    "options": [
+      {
+        "thing": "fruit.pear"
+      },
+      {
+        "thing": "fruit.apple"
+      },
+      {
+        "text": "They weigh the same"
+      },
+      {
+        "undecided": true
+      },
+      {
+        "thing": "fruit.banana"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "misread-balance",
+        "text": "The lower pan holds the heavier fruit."
+      },
+      {
+        "trap": "misread-balance",
+        "text": "The balance is not level."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "The balance tips, so it tells."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "There is no banana on the balance."
+      }
+    ],
+    "solution": "The left pan is lower, and the pear is on it. The lower pan holds the heavier thing, so the pear is heavier.",
+    "unknown": "Which fruit is heavier.",
+    "leading_question": "Which pan of the balance is lower?",
+    "simpler_case": "A balance tips to the left. Which pan holds the heavier thing?",
+    "techniques": [
+      "point"
+    ],
+    "leak_phrases": [
+      "pear is heavier"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "6f2861ed6c01604c9f7e8aa24d86f7fea0af97adf3fcf1d99795798a21644d1e",
+      "idea": "d06a6bc73bc9f93fc4fab7105a2ec00dcdc1d1338a393555ae74635a75e0fe80",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "balance-cat-rabbit-mouse",
+    "topic": "balance",
+    "difficulty": 2,
+    "statement": "Which animal is the lightest?",
+    "scene": {
+      "kind": "balance",
+      "scales": [
+        {
+          "left": [
+            "animal.cat"
+          ],
+          "right": [
+            "animal.rabbit"
+          ],
+          "tilt": "left",
+          "label": "1"
+        },
+        {
+          "left": [
+            "animal.rabbit"
+          ],
+          "right": [
+            "animal.mouse"
+          ],
+          "tilt": "left",
+          "label": "2"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "lightest"
+    },
+    "options": [
+      {
+        "thing": "animal.cat"
+      },
+      {
+        "thing": "animal.mouse"
+      },
+      {
+        "thing": "animal.rabbit"
+      },
+      {
+        "text": "They weigh the same"
+      },
+      {
+        "undecided": true
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "reversed-relation",
+        "text": "The cat is the heaviest animal."
+      },
+      null,
+      {
+        "trap": "one-clue-only",
+        "text": "Look at the second balance too."
+      },
+      {
+        "trap": "misread-balance",
+        "text": "Both balances tip."
+      },
+      {
+        "trap": "one-clue-only",
+        "text": "Join the balances through the rabbit."
+      }
+    ],
+    "solution": "Balance 1: the cat is heavier than the rabbit. Balance 2: the rabbit is heavier than the mouse. So the mouse is the lightest.",
+    "unknown": "Which animal is the lightest.",
+    "leading_question": "Which animal is on both balances?",
+    "simpler_case": "A cat is heavier than a rabbit. Which of the two is lighter?",
+    "techniques": [
+      "point",
+      "chain"
+    ],
+    "leak_phrases": [
+      "mouse is the lightest"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "6f2861ed6c01604c9f7e8aa24d86f7fea0af97adf3fcf1d99795798a21644d1e",
+      "idea": "d06a6bc73bc9f93fc4fab7105a2ec00dcdc1d1338a393555ae74635a75e0fe80",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "balance-melon-apples",
+    "topic": "balance",
+    "difficulty": 3,
+    "statement": "How many apples weigh as much as the watermelon?",
+    "scene": {
+      "kind": "balance",
+      "scales": [
+        {
+          "left": [
+            "fruit.watermelon"
+          ],
+          "right": [
+            "fruit.pear",
+            "fruit.pear",
+            "fruit.pear"
+          ],
+          "tilt": "level",
+          "label": "1"
+        },
+        {
+          "left": [
+            "fruit.pear"
+          ],
+          "right": [
+            "fruit.apple",
+            "fruit.apple"
+          ],
+          "tilt": "level",
+          "label": "2"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "how-many",
+      "of": "fruit.apple",
+      "balance": [
+        "fruit.watermelon"
+      ]
+    },
+    "options": [
+      {
+        "number": 3
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      }
+    ],
+    "key": 2,
+    "units": [
+      "apple",
+      "apples"
+    ],
+    "traps": [
+      {
+        "trap": "counted-the-picture-not-the-question",
+        "text": "Those are pears. Each pear is two apples."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Do not add the numbers. Swap each pear."
+      },
+      null,
+      {
+        "trap": "one-clue-only",
+        "text": "That is for one pear only."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Swap all the pears for apples."
+      }
+    ],
+    "solution": "Balance 2: one pear weighs as much as 2 apples. Balance 1: the watermelon weighs as much as 3 pears. Each pear is 2 apples, so 3 pears are 2 + 2 + 2 = 6 apples.",
+    "solution_scene": {
+      "kind": "balance",
+      "scales": [
+        {
+          "left": [
+            "fruit.watermelon"
+          ],
+          "right": [
+            "fruit.apple",
+            "fruit.apple",
+            "fruit.apple",
+            "fruit.apple",
+            "fruit.apple",
+            "fruit.apple"
+          ],
+          "tilt": "level"
+        }
+      ]
+    },
+    "unknown": "How many apples weigh as much as the watermelon.",
+    "leading_question": "How many apples weigh as much as one pear?",
+    "simpler_case": "One pear weighs as much as two apples. How many apples weigh as much as two pears?",
+    "techniques": [
+      "swap"
+    ],
+    "leak_phrases": [
+      "six apples"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "6f2861ed6c01604c9f7e8aa24d86f7fea0af97adf3fcf1d99795798a21644d1e",
+      "idea": "d06a6bc73bc9f93fc4fab7105a2ec00dcdc1d1338a393555ae74635a75e0fe80",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "balance-gift-or-teddy",
+    "topic": "balance",
+    "difficulty": 4,
+    "statement": "Which toy is the heaviest?",
+    "scene": {
+      "kind": "balance",
+      "scales": [
+        {
+          "left": [
+            "toy.gift"
+          ],
+          "right": [
+            "toy.blocks",
+            "toy.blocks"
+          ],
+          "tilt": "right",
+          "label": "1"
+        },
+        {
+          "left": [
+            "toy.teddy"
+          ],
+          "right": [
+            "toy.blocks"
+          ],
+          "tilt": "left",
+          "label": "2"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "heaviest"
+    },
+    "options": [
+      {
+        "thing": "toy.gift"
+      },
+      {
+        "thing": "toy.blocks"
+      },
+      {
+        "thing": "toy.teddy"
+      },
+      {
+        "undecided": true
+      },
+      {
+        "text": "They weigh the same"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Nothing compares the gift with the teddy."
+      },
+      {
+        "trap": "one-clue-only",
+        "text": "The teddy bear is heavier than a brick."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The gift may be heavier than the teddy."
+      },
+      null,
+      {
+        "trap": "misread-balance",
+        "text": "Both balances tip."
+      }
+    ],
+    "solution": "Balance 1: two bricks are heavier than the gift. Balance 2: the teddy bear is heavier than one brick. The gift may be heavier than the teddy bear or lighter. It cannot be told.",
+    "unknown": "Which toy is the heaviest.",
+    "leading_question": "Does any balance put the gift against the teddy bear?",
+    "simpler_case": "A cat is heavier than a mouse. Is the cat heavier than a dog?",
+    "techniques": [
+      "point",
+      "chain"
+    ],
+    "leak_phrases": [
+      "cannot be told"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "6f2861ed6c01604c9f7e8aa24d86f7fea0af97adf3fcf1d99795798a21644d1e",
+      "idea": "d06a6bc73bc9f93fc4fab7105a2ec00dcdc1d1338a393555ae74635a75e0fe80",
+      "date": "2026-11-30"
+    }
+  }
+]

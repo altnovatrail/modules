@@ -31,7 +31,7 @@ const BALANCE = TESTING_BALANCE.all;
 const run = (source: string, module: string, options = {}) =>
   runGates(loadPool(source, module), options);
 
-// The tasks of balance, its reference tasks and the rest of its pool, under the idea of balance, pass
+// The tasks of balance the tests hold, its reference tasks and the rest of its pool, under the idea of balance, pass
 // every gate of a task and of the pool. G7 has its own test, with module-kit; G14 waits for the
 // author.
 test("the tasks of balance pass the gates of a task and of the pool under their idea", (t) => {

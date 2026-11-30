@@ -30,7 +30,6 @@ import { proofTask, SourceError } from "./source.ts";
 import {
   BALANCE,
   balanceSource,
-  GRADE_1,
   made,
   manifestOf,
   ROOT,
@@ -290,8 +289,8 @@ test("two builds of the source give the same bytes", (t) => {
   assert.equal(first.files.size, 22, "10 tasks, their 10 pictures and 2 of their solutions");
 });
 
-test("the lock holds the sums of each picture's SVG and PNG, and of nothing else", () => {
-  const { files, lock } = build(GRADE_1.source, "grade-1", true);
+test("the lock holds the sums of each picture's SVG and PNG, and of nothing else", (t) => {
+  const { files, lock } = build(balanceSource(t), "grade-1", true);
   const sums = JSON.parse(lock) as Record<string, { svg_sha256: string; png_sha256: string }>;
   const pngs = [...files.keys()].filter((path) => path.startsWith("media/"));
   assert.deepEqual(
