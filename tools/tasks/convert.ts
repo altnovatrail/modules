@@ -44,8 +44,17 @@ export type Drawn = {
   height: number;
 };
 
-/** A task converted: the YAML of tasks/<id>.yaml and the pictures it shows. */
-export type Converted = { id: string; yaml: string; pictures: Drawn[] };
+/**
+ * A task converted: the YAML of tasks/<id>.yaml and the pictures it shows, with the text of its
+ * statement and the words of its five options in the order of the source, as the YAML writes them.
+ */
+export type Converted = {
+  id: string;
+  yaml: string;
+  pictures: Drawn[];
+  statement: string;
+  options: string[];
+};
 
 /**
  * What a build writes: each file by its path from the module's folder, and the lock's text; the
@@ -206,7 +215,13 @@ export function convertTask(placed: Placed, module: string, band: string): Conve
     `Written by tools/tasks/convert.ts from sources/${module}/${file}:`,
     "edit the source and build again, never this file.",
   ];
-  return { id: task.id, yaml: document(value, comment), pictures };
+  return {
+    id: task.id,
+    yaml: document(value, comment),
+    pictures,
+    statement: task.statement,
+    options: texts,
+  };
 }
 
 /**

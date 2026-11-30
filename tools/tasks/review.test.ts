@@ -32,7 +32,7 @@ test("a task's digest is of what it says, not of where it comes from or what AI 
     digestOf({
       ...task,
       made: { ...task.made, agent: "another" },
-      gates: { blind: { passed: true, agent: "a", date: "2026-11-30" } },
+      gates: { blind: { passed: true, agent: "a", date: "2026-11-30", digest: "0".repeat(64) } },
     }),
     digest,
   );

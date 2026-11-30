@@ -28,8 +28,6 @@ const GATES = {
   G14: "автор",
 };
 
-const AI = { blind: "решение вслепую", originality: "оригинальность" };
-
 const state = {
   list: null,
   current: null,
@@ -137,6 +135,28 @@ function findingItem(finding) {
     el("span", { class: "gate", text: `${finding.gate} ${GATES[finding.gate] ?? ""}` }),
     finding.message,
     finding.failing ? " — валит проверку" : "",
+  );
+}
+
+/** A gate AI runs: its result on the task's present text, or none, and one an edit has voided. */
+function aiItem({ gate, result, voided }) {
+  const label = el("span", { class: "gate", text: `${gate} ${GATES[gate] ?? ""}` });
+  if (result)
+    return el(
+      "li",
+      { class: result.passed ? null : "failing" },
+      label,
+      `${result.passed ? "прошла" : "не прошла"} — ${result.agent}, ${result.date}`,
+      result.note ? el("span", { class: "ai-note", text: result.note }) : null,
+    );
+  return el(
+    "li",
+    { class: "muted" },
+    label,
+    voided
+      ? `итог ${voided.date} снят: задачу правили после него — прогоните ворота снова`
+      : "итога ещё нет",
+    voided?.note ? el("span", { class: "ai-note", text: voided.note }) : null,
   );
 }
 
@@ -410,20 +430,7 @@ function renderTask(task) {
       ? [el("li", { class: "muted", text: "Ворота ничего не нашли." })]
       : findings.map(findingItem)),
   );
-  const ai = Object.entries(task.ai);
-  field(root, "ai").replaceChildren(
-    ...(ai.length === 0
-      ? [el("li", { class: "muted", text: "Итогов ещё нет." })]
-      : ai.map(([name, gate]) =>
-          el(
-            "li",
-            { class: gate.passed ? null : "failing" },
-            el("span", { class: "gate", text: AI[name] ?? name }),
-            `${gate.passed ? "прошла" : "не прошла"} — ${gate.agent}, ${gate.date}`,
-            gate.note ? `: ${gate.note}` : "",
-          ),
-        )),
-  );
+  field(root, "ai").replaceChildren(...task.ai.map(aiItem));
   const raw = field(root, "raw-box");
   raw.hidden = task.valid;
   if (!task.valid) {

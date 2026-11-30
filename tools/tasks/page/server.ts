@@ -13,7 +13,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { moduleKitOnPath } from "../gates/format.ts";
-import { fileVerdict, type Verdict } from "../review.ts";
+import { fileVerdict, today, type Verdict } from "../review.ts";
 import { SourceError } from "../source.ts";
 import { type Drawings, fingerprint, type GateOptions, readView, type View } from "./view.ts";
 
@@ -32,12 +32,6 @@ const STATIC: Record<string, { file: string; type: string }> = {
 
 /** The largest verdict the page takes, in bytes. */
 const LIMIT = 64 * 1024;
-
-/** The day of a verdict, YYYY-MM-DD, by the machine's clock and time zone. */
-export function today(now = new Date()): string {
-  const two = (n: number) => String(n).padStart(2, "0");
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-}
 
 /** What the page is served from. */
 export type Setup = {

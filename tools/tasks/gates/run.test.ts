@@ -13,6 +13,7 @@ import {
   gatedSource,
   MIRROR_IDEA,
   mirrorTask,
+  passedAI,
   ROOT,
   reviewed,
   sourceTask,
@@ -26,9 +27,6 @@ import { runGates } from "./run.ts";
 import { limitsOf, readThresholds } from "./thresholds.ts";
 
 const BALANCE = TESTING_BALANCE.all;
-
-const PASSED = { blind: { passed: true, agent: "a test", date: "2026-11-30" } };
-const AI = { ...PASSED, originality: { passed: true, agent: "a test", date: "2026-11-30" } };
 
 const run = (source: string, module: string, options = {}) =>
   runGates(loadPool(source, module), options);
@@ -76,13 +74,14 @@ test("a task of picture options passes the gates of a task and is converted as t
   const tasks = [0, 1, 2, 3, 4].map((by) => {
     const turn = <T>(list: readonly T[]) => list.map((_, i) => list[(i + by) % 5]!);
     const task = mirrorTask();
-    return mirrorTask({
-      id: `card-in-mirror-${by}`,
-      options: turn(task.options),
-      traps: turn(task.traps),
-      key: (task.key + 5 - by) % 5,
-      gates: AI,
-    });
+    return passedAI(
+      mirrorTask({
+        id: `card-in-mirror-${by}`,
+        options: turn(task.options),
+        traps: turn(task.traps),
+        key: (task.key + 5 - by) % 5,
+      }),
+    );
   });
   const { source, module } = gatedSource(
     t,
@@ -115,7 +114,7 @@ test("a task of picture options passes the gates of a task and is converted as t
 });
 
 test("a finding fails the run only of a good task, and of a pool or module only once all of it is good", (t) => {
-  const good = sourceTask({ id: "good", gates: AI });
+  const good = passedAI(sourceTask({ id: "good" }));
   const waiting = sourceTask({ id: "waiting", statement: "Which of the fruit is heavier?" });
   const { source, module } = gatedSource(t, { balance: [good, waiting] }, { approved: false });
   reviewed(source, [good]);
@@ -128,7 +127,10 @@ test("a finding fails the run only of a good task, and of a pool or module only 
       ["G14", "waiting", false],
     ],
   );
-  const bad = { ...good, statement: "Which fruit is heavier? Say it: the pear is heavier." };
+  const bad = passedAI({
+    ...good,
+    statement: "Which fruit is heavier? Say it: the pear is heavier.",
+  });
   writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify([bad, waiting]));
   reviewed(source, [bad]);
   report = run(source, module);
@@ -140,27 +142,17 @@ test("a finding fails the run only of a good task, and of a pool or module only 
   assert.equal(report.tasks.find((r) => r.id === "good")!.verdict!.verdict, "good");
 
   writeFileSync(join(module, "skill-graph.yaml"), "skills:\n  balance: {}\n");
-  writeFileSync(
-    join(source, "topics", "balance.tasks.json"),
-    JSON.stringify([
-      {
-        ...good,
-        show_picture: false,
-        statement: "A pear and an apple are on a balance. Which fruit is heavier?",
-      },
-    ]),
-  );
+  const unpictured = passedAI({
+    ...good,
+    show_picture: false,
+    statement: "A pear and an apple are on a balance. Which fruit is heavier?",
+  });
+  writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify([unpictured]));
   rmSync(join(source, "review"), { recursive: true });
   report = run(source, module);
   const share = report.findings.find((f) => f.gate === "G12");
   assert.deepEqual(share && [share.topic, share.task, share.failing], ["", null, false]);
-  reviewed(source, [
-    {
-      ...good,
-      show_picture: false,
-      statement: "A pear and an apple are on a balance. Which fruit is heavier?",
-    },
-  ]);
+  reviewed(source, [unpictured]);
   report = run(source, module);
   assert.deepEqual(
     report.findings.filter((f) => f.failing).map((f) => f.message),
@@ -294,7 +286,7 @@ test("the gates of one topic report that topic and the module alone", (t) => {
 });
 
 test("G7 is module-kit's check, each breach in its task, the others in the module", (t) => {
-  const { source, module } = gatedSource(t, { balance: [sourceTask({ gates: AI })] });
+  const { source, module } = gatedSource(t, { balance: [passedAI(sourceTask())] });
   const bin = join(temporary(t), "module-kit");
   writeFileSync(
     bin,
@@ -399,10 +391,10 @@ test("G8 compares with MathTrail's tasks where their folder is given", (t) => {
 test("the report is a table of the topics, the findings and the notes, as text or JSON, and the run's status", (t) => {
   const { source, module } = gatedSource(
     t,
-    { balance: [sourceTask({ gates: AI }), sourceTask({ id: "late" })] },
+    { balance: [passedAI(sourceTask()), sourceTask({ id: "late" })] },
     { approved: false },
   );
-  reviewed(source, [sourceTask({ gates: AI })]);
+  reviewed(source, [passedAI(sourceTask())]);
   const ok = main([source, module], { PATH: "" });
   assert.equal(ok.status, 0, ok.err);
   assert.match(ok.out, /^The gates of test-module: 2 tasks in 1 topic, 1 of them good\n/);

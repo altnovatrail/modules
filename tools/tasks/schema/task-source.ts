@@ -18,8 +18,11 @@ export type SourceTrap = { trap: string; text: string };
 /** Where a task comes from: none of it enters the module. */
 export type Made = { agent: string; prompt: string; idea: string; date: string };
 
-/** The result of a gate that AI runs. */
-export type Gate = { passed: boolean; agent: string; date: string; note?: string };
+/**
+ * The result of a gate that AI runs, on the text of the task whose digest it holds, as the
+ * author's verdict holds one: on another digest it is no result.
+ */
+export type Gate = { passed: boolean; agent: string; date: string; digest: string; note?: string };
 
 /** A task of a module's source, one of the array of sources/<module>/topics/<topic>.tasks.json. */
 export type SourceTask = {

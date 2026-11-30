@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { type Converted, convertTask, optionTexts } from "../convert.ts";
 import { loadPool, type Pool } from "../gates/load.ts";
 import { type Found, type Report, runGates, type TopicRow } from "../gates/run.ts";
-import { proofOf, solverFor } from "../gates/task.ts";
+import { AI_GATES, proofOf, resultOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
@@ -27,6 +27,12 @@ export type Shown = { url: string; alt: string; width: number; height: number };
 
 /** An option of a task: its words on the button, whether it is the key, and its trap. */
 export type ShownOption = { text: string; key: boolean; trap: string | null; says: string | null };
+
+/**
+ * A gate AI runs, G10 or G11, as the page shows it for a task: its result on the task's present
+ * text, or none, and a result given to another text, which an edit has voided.
+ */
+export type AiView = { gate: string; name: string; result: Gate | null; voided: Gate | null };
 
 /** A task as the page shows it. */
 export type TaskView = {
@@ -65,8 +71,8 @@ export type TaskView = {
   units: string[];
   question: unknown;
   made: unknown;
-  /** The results of the gates AI runs, by name, as the task records them. */
-  ai: Record<string, Gate>;
+  /** The gates AI runs, in their order, each with its result. */
+  ai: AiView[];
   /** What the gates found in the task, but for the author's verdict, which status is. */
   findings: Found[];
   /** Why the converter cannot write the task. */
@@ -194,6 +200,14 @@ function solverOf(task: SourceTask, pool: Pool): TaskView["solver"] {
   return { name: chosen.name, proved: false, answer: null, why: proof.why, reads: proof.reads };
 }
 
+function aiOf(task: SourceTask, valid: boolean): AiView[] {
+  return Object.entries(AI_GATES).map(([gate, name]) => {
+    const result = valid ? (resultOf(task, name) ?? null) : null;
+    const held = valid ? (task.gates?.[name] ?? null) : null;
+    return { gate, name, result, voided: result ? null : held };
+  });
+}
+
 function optionsOf(task: SourceTask): ShownOption[] {
   const texts = optionTexts(task.options, "", []);
   return texts.map((words, i) => {
@@ -286,7 +300,7 @@ export function readView(
       units: list(task.units),
       question: task.question ?? null,
       made: task.made ?? null,
-      ai: task.gates ?? {},
+      ai: aiOf(task, valid),
       findings,
       problems: [],
       raw: valid ? null : task,

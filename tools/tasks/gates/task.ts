@@ -14,8 +14,8 @@ import {
 } from "@altnovatrail/picture-kit";
 import { alike, optionTexts } from "../convert.ts";
 import type { Status, Verdict } from "../review.ts";
-import { canonical } from "../review.ts";
-import type { SourceTask, SourceTrap } from "../schema/task-source.ts";
+import { canonical, digestOf } from "../review.ts";
+import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
 import { choicesOf, offeredOf, proofTask, solverOptions } from "../source.ts";
 import type { Catalogue, Idea } from "./idea.ts";
 import {
@@ -491,17 +491,32 @@ export function options(task: SourceTask, limits: Limits): string[] {
 export const AI_GATES = { G10: "blind", G11: "originality" } as const;
 
 /**
- * G10 or G11: the result of a gate AI runs, which a task records in gates: a failure is found in
- * every task, and a task the author found good has the gate's result, a pass.
+ * The result of a gate AI runs that a task records in gates, when it was given on the task's
+ * present text; one given on another text is none, since the edit may have changed what the agent
+ * judged.
+ */
+export function resultOf(task: SourceTask, name: string): Gate | undefined {
+  const gate = task.gates?.[name];
+  return gate && gate.digest === digestOf(task) ? gate : undefined;
+}
+
+/**
+ * G10 or G11: the result of a gate AI runs, which a task records in gates on its present text: a
+ * failure is found in every task, and a task the author found good has the gate's result, a pass.
  */
 export function recorded(task: SourceTask, name: string, status: Status): string[] {
-  const gate = task.gates?.[name];
+  const gate = resultOf(task, name);
   if (gate && !gate.passed)
     return [
       `gates.${name}: failed by ${gate.agent} on ${gate.date}${gate.note ? `: ${gate.note}` : ""}`,
     ];
-  if (!gate && status === "good") return [`gates.${name}: no result recorded`];
-  return [];
+  if (gate || status !== "good") return [];
+  const old = task.gates?.[name];
+  return [
+    old
+      ? `gates.${name}: the result of ${old.date} was on another text; run the gate again`
+      : `gates.${name}: no result recorded`,
+  ];
 }
 
 /** G14: the author's verdict on the task's present text is good. */

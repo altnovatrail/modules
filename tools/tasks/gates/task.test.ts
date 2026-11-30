@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { describe } from "@altnovatrail/picture-kit";
-import type { SourceTask } from "../schema/task-source.ts";
+import { digestOf } from "../review.ts";
+import type { Gate, SourceTask } from "../schema/task-source.ts";
 import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, sourceTask } from "../testing.ts";
 import type { Idea } from "./idea.ts";
 import { ideaOf } from "./idea.ts";
@@ -19,6 +20,7 @@ import {
   proofOf,
   reading,
   recorded,
+  resultOf,
   scenes,
   scenesOf,
   shownAlts,
@@ -509,11 +511,17 @@ test("G6 passes five options told apart with a short trap each, and finds what i
   ]);
 });
 
+/** The task with the result of one gate AI runs on its present text. */
+function judged(task: SourceTask, name: string, change: Partial<Gate> = {}): SourceTask {
+  const gate = { passed: true, agent: "b", date: "2026-11-30", digest: digestOf(task), ...change };
+  return { ...task, gates: { ...task.gates, [name]: gate } };
+}
+
 test("G10 and G11 find a failed gate in any task, and a missing one in a good task", () => {
-  const task = sourceTask({
-    gates: {
-      blind: { passed: false, agent: "a model", date: "2026-11-30", note: "Read it as the apple." },
-    },
+  const task = judged(sourceTask(), "blind", {
+    passed: false,
+    agent: "a model",
+    note: "Read it as the apple.",
   });
   assert.deepEqual(recorded(task, "blind", "none"), [
     "gates.blind: failed by a model on 2026-11-30: Read it as the apple.",
@@ -522,22 +530,24 @@ test("G10 and G11 find a failed gate in any task, and a missing one in a good ta
   assert.deepEqual(recorded(sourceTask(), "originality", "good"), [
     "gates.originality: no result recorded",
   ]);
-  assert.deepEqual(
-    recorded(
-      sourceTask({ gates: { originality: { passed: true, agent: "b", date: "2026-11-30" } } }),
-      "originality",
-      "good",
-    ),
-    [],
-  );
-  assert.deepEqual(
-    recorded(
-      sourceTask({ gates: { blind: { passed: false, agent: "b", date: "2026-11-30" } } }),
-      "blind",
-      "good",
-    ),
-    ["gates.blind: failed by b on 2026-11-30"],
-  );
+  assert.deepEqual(recorded(judged(sourceTask(), "originality"), "originality", "good"), []);
+  assert.deepEqual(recorded(judged(sourceTask(), "blind", { passed: false }), "blind", "good"), [
+    "gates.blind: failed by b on 2026-11-30",
+  ]);
+});
+
+test("G10 and G11 take a result only on the text it was given to", () => {
+  const passed = judged(sourceTask(), "blind");
+  assert.equal(resultOf(passed, "blind"), passed.gates!.blind);
+  assert.equal(resultOf(passed, "originality"), undefined);
+  const edited = { ...passed, statement: "Which fruit is lighter?" };
+  assert.equal(resultOf(edited, "blind"), undefined);
+  assert.deepEqual(recorded(edited, "blind", "good"), [
+    "gates.blind: the result of 2026-11-30 was on another text; run the gate again",
+  ]);
+  assert.deepEqual(recorded(edited, "blind", "none"), []);
+  const failed = { ...judged(sourceTask(), "blind", { passed: false }), statement: "Which?" };
+  assert.deepEqual(recorded(failed, "blind", "none"), []);
 });
 
 test("G14 says where a task stands with the author", () => {

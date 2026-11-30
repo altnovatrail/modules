@@ -75,6 +75,12 @@ export function sourceTask(change: Partial<SourceTask> = {}): SourceTask {
   };
 }
 
+/** The task with both gates AI runs passed on its present text, as just tasks record writes them. */
+export function passedAI(task: SourceTask): SourceTask {
+  const gate = { passed: true, agent: "a test", date: "2026-11-30", digest: digestOf(task) };
+  return { ...task, gates: { blind: gate, originality: gate } };
+}
+
 /** A new temporary folder, removed after the test. */
 export function temporary(t: { after: (fn: () => void) => void }): string {
   const folder = mkdtempSync(join(tmpdir(), "tasks-test-"));

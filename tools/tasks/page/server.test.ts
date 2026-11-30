@@ -4,10 +4,10 @@ import { request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 import { test } from "node:test";
-import { digestOf, REVIEW } from "../review.ts";
+import { digestOf, REVIEW, today } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { gatedSource, sourceTask } from "../testing.ts";
-import { argsOf, HOST, PORT, Reviewer, reviewServer, serve, today } from "./server.ts";
+import { argsOf, HOST, PORT, Reviewer, reviewServer, serve } from "./server.ts";
 
 type Answer = { status: number; type: string; text: string; json: () => unknown; bytes: Buffer };
 

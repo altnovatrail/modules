@@ -21,4 +21,4 @@ its tasks; read the course's `course.md`, the module's `rules.md` and the topic'
 
 Answer as JSON, one item a task: `{"id", "original": true or false, "known_problem": null or its
 name and source, "tone": "ok" or what is wrong, "note"}`. The gate passes a task that is original
-and whose tone is ok.
+and whose tone is `"ok"`; `just tasks record` writes the results into the tasks.

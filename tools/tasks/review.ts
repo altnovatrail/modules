@@ -25,6 +25,12 @@ const SCHEMA: object = JSON.parse(
 
 const validate = new Ajv2020({ allErrors: true }).compile(SCHEMA);
 
+/** The day of a verdict or of a gate's result, YYYY-MM-DD, by the machine's clock and time zone. */
+export function today(now = new Date()): string {
+  const two = (n: number) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+}
+
 /** A verdict of the author, as review/<topic>.json holds it. */
 export type Verdict = {
   id: string;

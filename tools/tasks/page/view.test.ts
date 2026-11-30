@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { topicOfFile } from "../source.ts";
-import { BALANCE_IDEA, gatedSource, MADE, sourceTask } from "../testing.ts";
+import { BALANCE_IDEA, gatedSource, MADE, passedAI, sourceTask } from "../testing.ts";
 import { type Drawings, fingerprint, MEDIA, readView } from "./view.ts";
 
 const scene = (tilt: string) => ({
@@ -214,5 +214,32 @@ test("a topic's reference tasks come first, marked, and a task of an older idea 
     mended.tasks.get("pool-one")!.findings,
     view.tasks.get("pool-one")!.findings,
     "no gate finds more in a task of an older idea",
+  );
+});
+
+test("the gates AI runs are shown with their results on the present text, and a voided one as such", (t) => {
+  const passed = passedAI(sourceTask({ id: "passed" }));
+  const edited = { ...passedAI(sourceTask({ id: "edited" })), difficulty: 2 };
+  const { source, module } = gatedSource(t, {
+    balance: [passed, edited, sourceTask({ id: "none" })],
+  });
+  const view = readView(source, module);
+  assert.deepEqual(view.tasks.get("passed")!.ai, [
+    { gate: "G10", name: "blind", result: passed.gates!.blind!, voided: null },
+    { gate: "G11", name: "originality", result: passed.gates!.originality!, voided: null },
+  ]);
+  assert.deepEqual(
+    view.tasks.get("edited")!.ai.map((a) => [a.gate, a.result, a.voided?.date]),
+    [
+      ["G10", null, "2026-11-30"],
+      ["G11", null, "2026-11-30"],
+    ],
+  );
+  assert.deepEqual(
+    view.tasks.get("none")!.ai.map((a) => [a.result, a.voided]),
+    [
+      [null, null],
+      [null, null],
+    ],
   );
 });

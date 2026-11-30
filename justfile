@@ -1442,9 +1442,15 @@ tasks-fonts:
 # task as the learner sees it, with the gates' findings, and the author's verdict on it filed into
 # the source's review/<topic>.json; it runs until it is stopped. stamp <file> [<id> ...], of a file
 # of the source's topics/, writes the sha256 of tools/tasks/prompts/write.md and of the topic's idea
-# into made.prompt and made.idea of the tasks a writer has just put there, or of those IDs.
-# Build a module's tasks and pictures from its source, run its gates, serve its review page, or
-# stamp the tasks a writer wrote.
+# into made.prompt and made.idea of the tasks a writer has just put there, or of those IDs. learner
+# --topic <topic> <folder> writes into a new folder what the learner sees of each task of the
+# topic, for the blind solve of G10 — 001/, 002/, … with statement.txt, options.txt and the PNG of
+# the statement and of the picture options —, and the map of the numbers to the tasks beside it,
+# <folder>.map.json. record <results.json> --agent <agent> [--map <map.json>] writes the results the
+# agents of tools/tasks/prompts/blind.md or originality.md answered into gates.blind or
+# gates.originality of their tasks, each on the text the agent judged.
+# Build a module's tasks and pictures from its source, run its gates, serve its review page, stamp
+# the tasks a writer wrote, write the learner's view of a topic, or record the AI gates' results.
 [positional-arguments]
 tasks command module *options:
     #!/usr/bin/env bash
@@ -1454,7 +1460,9 @@ tasks command module *options:
         gates) program=tools/tasks/gates/main.ts ;;
         review) program=tools/tasks/page/server.ts ;;
         stamp) program=tools/tasks/stamp.ts ;;
-        *) echo "tasks: the command is build, gates, review or stamp, not \"$1\"" >&2; exit 2 ;;
+        learner) program=tools/tasks/learner.ts ;;
+        record) program=tools/tasks/record.ts ;;
+        *) echo "tasks: the command is build, gates, review, stamp, learner or record, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
@@ -1464,9 +1472,16 @@ tasks command module *options:
         echo "tasks: stamp $2 needs a file of tasks of sources/$2/topics/" >&2
         exit 2
     fi
+    if [ "$1" = record ] && [ $# -lt 3 ]; then
+        echo "tasks: record $2 needs a file of the results of an AI gate" >&2
+        exit 2
+    fi
     {{ quote(just_executable()) }} _tasks-install
     if [ "$1" = stamp ]; then
         exec node "$program" "sources/$2/topics/$3" "${@:4}"
+    fi
+    if [ "$1" = record ]; then
+        exec node "$program" "sources/$2" "${@:3}"
     fi
     node "$program" "sources/$2" "modules/$2" "${@:3}"
 
