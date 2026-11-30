@@ -22,7 +22,7 @@ import { SceneError, type Thing, wordOf } from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
-import { LETTERS, type Placed, readSource, SourceError } from "./source.ts";
+import { choicesOf, LETTERS, type Placed, readSource, SourceError } from "./source.ts";
 import { document, type Yaml } from "./yaml.ts";
 
 /** The text of the option "it cannot be told". */
@@ -176,7 +176,7 @@ export function convertTask(placed: Placed, module: string, band: string): Conve
     into.push(part(picture));
   };
   if (task.show_picture) add(statement, task.id, task.scene, "scene");
-  const scenes = task.options.flatMap((option) => ("scene" in option ? [option.scene] : []));
+  const scenes = choicesOf(task.options);
   if (scenes.length === 1)
     problems.push(`${where}options: a picture of choices draws two scenes or more`);
   if (scenes.length > 1)

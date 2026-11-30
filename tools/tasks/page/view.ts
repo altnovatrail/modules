@@ -176,7 +176,7 @@ function solverOf(task: SourceTask, pool: Pool): TaskView["solver"] {
       name: chosen.name,
       proved: false,
       answer: null,
-      why: "the solver refuses the scene, the question or the givens",
+      why: "the solver refuses the scene, the question, the givens or the options",
       reads: [],
     };
   if (proof.proved)

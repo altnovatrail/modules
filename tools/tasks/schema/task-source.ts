@@ -29,8 +29,22 @@ export type SourceTask = {
   statement: string;
   scene?: Scene;
   show_picture: boolean;
-  question: { ask: string; [member: string]: unknown };
-  givens?: Record<string, unknown>;
+  /** The solver reads the options and picture options from options: neither member copies them. */
+  question: {
+    ask: string;
+    among?: never;
+    choices?: never;
+    option?: never;
+    options?: never;
+    [member: string]: unknown;
+  };
+  givens?: {
+    among?: never;
+    choices?: never;
+    option?: never;
+    options?: never;
+    [member: string]: unknown;
+  };
   facts?: string[];
   options: SourceOption[];
   key: number;

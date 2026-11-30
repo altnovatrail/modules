@@ -26,7 +26,7 @@ import {
 } from "./convert.ts";
 import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
-import { SourceError } from "./source.ts";
+import { proofTask, SourceError } from "./source.ts";
 import { GRADE_1, made, manifestOf, ROOT, reviewed, sourceTask, temporary } from "./testing.ts";
 
 const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
@@ -186,6 +186,32 @@ test("scene options are one picture of choices, and the options are their letter
   assert.match(
     refusal(sourceTask({ options: [scene("left"), ...numbers(1, 2, 3, 4)] })),
     /options: a picture of choices draws two scenes or more/,
+  );
+});
+
+test("the picture of choices draws the scenes the solver reads, in the order of their letters", () => {
+  const task = sourceTask({
+    id: "which-balance",
+    options: [scene("level"), { undecided: true }, scene("right"), scene("left"), { number: 3 }],
+  });
+  const { yaml, pictures } = convert(task);
+  const given = proofTask(task, "balance");
+  const drawn = pictures.find((p) => p.path === "pictures/which-balance-options.png")!;
+  assert.equal(drawn.svg, render({ kind: "choices", options: given.choices }, noto).svg);
+  assert.deepEqual(
+    given.choices,
+    [scene("level"), scene("right"), scene("left")].map((o) => o.scene),
+  );
+  assert.deepEqual(given.options, [
+    { letter: "A" },
+    { undecided: true },
+    { letter: "B" },
+    { letter: "C" },
+    { number: 3 },
+  ]);
+  assert.match(
+    yaml,
+    /options:\n {10}- A\n {10}- It cannot be told\n {10}- B\n {10}- C\n {10}- "3"\n/,
   );
 });
 

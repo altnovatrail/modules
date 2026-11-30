@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { describe } from "@altnovatrail/picture-kit";
 import type { SourceTask } from "../schema/task-source.ts";
-import { PEAR_APPLE, sourceTask } from "../testing.ts";
+import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, sourceTask } from "../testing.ts";
 import type { Idea } from "./idea.ts";
+import { ideaOf } from "./idea.ts";
 import {
   alt,
   author,
@@ -20,7 +21,6 @@ import {
   shownAlts,
   solverFor,
   thingWords,
-  turned,
   unnamed,
 } from "./task.ts";
 import type { Limits } from "./thresholds.ts";
@@ -177,31 +177,50 @@ test("G3 finds no idea, no solver, a key the solver does not prove, and an unrea
   ]);
 });
 
-test("the options turn with their traps, the key and a picture of choices that is the scene", () => {
-  const options = [
-    scene("left"),
-    scene("right"),
-    scene("level"),
-    { undecided: true as const },
-    { truth: true },
-  ];
-  const choices = {
-    kind: "choices",
-    options: options.slice(0, 3).map((o) => (o as { scene: object }).scene),
+const MIRROR = ideaOf(MIRROR_IDEA.split("---")[1]!, "mirror-and-turn") as Idea;
+
+/** The task with its options, traps and key moved by a number of places, as a writer may order them. */
+function moved(task: SourceTask, by: number): SourceTask {
+  const turn = <T>(list: readonly T[]) => list.map((_, i) => list[(i + by) % list.length]!);
+  return {
+    ...task,
+    options: turn(task.options),
+    traps: turn(task.traps),
+    key: (task.key + 5 - by) % 5,
   };
-  const task = sourceTask({ scene: choices as NonNullable<SourceTask["scene"]>, options, key: 2 });
-  const once = turned(task, 1);
-  assert.deepEqual(once.options, [...options.slice(1), options[0]]);
-  assert.deepEqual(once.traps, [...task.traps.slice(1), task.traps[0]]);
-  assert.equal(once.key, 1);
-  assert.deepEqual((once.scene as unknown as { options: unknown[] }).options, [
-    choices.options[1],
-    choices.options[2],
-    choices.options[0],
+}
+
+/** The answer the solver proves for a task of the idea of mirrors, if it proves one. */
+function answer(task: SourceTask): unknown {
+  const found = proofOf(task, MIRROR);
+  return found?.proved ? found.answer : found;
+}
+
+test("G3 proves a key among picture options by its letter, in whatever order the options stand", () => {
+  for (let by = 0; by < 5; by++) {
+    const task = moved(mirrorTask(), by);
+    assert.deepEqual(proof(task, MIRROR), [], `moved by ${by}`);
+    assert.deepEqual(answer(task), { letter: "ABCDE"[task.key] });
+  }
+  assert.deepEqual(answer(mirrorTask()), { letter: "B" });
+  assert.match(
+    proof(mirrorTask({ key: 2, traps: [...mirrorTask().traps].reverse() }), MIRROR).join(),
+    /^key: options\[1\] matches, not options\[2\]$/,
+  );
+  const unlike = mirrorTask();
+  unlike.options[2] = unlike.options[1]!;
+  assert.match(proof(unlike, MIRROR).join(), /^choices\[2\]: looks the same as choices\[1\]/);
+  assert.equal(proofOf(unlike, MIRROR), undefined);
+});
+
+test("G3 refuses a scene that copies the picture options, but not a scene of other choices", () => {
+  const scenes = mirrorTask().options.map((o) => (o as { scene: object }).scene);
+  const copy = mirrorTask({ scene: { kind: "choices", options: scenes } });
+  assert.deepEqual(proof(copy, MIRROR), [
+    "scene: copies the picture options, which the solver reads from the scene options; the statement's picture is another scene",
   ]);
-  const plain = turned(sourceTask(), 2);
-  assert.equal(plain.key, 3);
-  assert.deepEqual(plain.scene, PEAR_APPLE);
+  const other = mirrorTask({ scene: { kind: "choices", options: scenes.slice(0, 2) } });
+  assert.match(proof(other, MIRROR).join(), /^unproved: /);
 });
 
 test("G3 holds a key 'it cannot be told' to two candidates of the solver among the options", () => {

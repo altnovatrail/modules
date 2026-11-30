@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import type { Option, Task } from "@altnovatrail/picture-kit";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
-import type { SourceOption, SourceTask } from "./schema/task-source.ts";
+import type { Scene, SourceOption, SourceTask } from "./schema/task-source.ts";
 
 /** The suffix of a topic's file of tasks in topics/. */
 export const TASKS = ".tasks.json";
@@ -110,6 +110,14 @@ export function readSource(folder: string): Source {
 export const LETTERS = "ABCDE";
 
 /**
+ * The scenes of a task's picture options, its scene options in the order of their letters: what
+ * the solver reads as the task's choices, and what the converter draws as its picture of choices.
+ */
+export function choicesOf(options: readonly SourceOption[]): Scene[] {
+  return options.flatMap((option) => ("scene" in option ? [option.scene] : []));
+}
+
+/**
  * The option as picture-kit's solvers read it: a scene option is the letter it has in the picture
  * of choices, by its place among the scene options; any other option is itself.
  */
@@ -118,14 +126,26 @@ export function solverOptions(options: readonly SourceOption[]): Option[] {
   return options.map((option) => ("scene" in option ? { letter: LETTERS[scenes++]! } : option));
 }
 
-/** The task as picture-kit's checkTask reads it, by the topic's solver. */
+/**
+ * What a task offers its solver: its options as the solver reads them, and the scenes of its
+ * picture options, the choices, in the order of their letters — none when it has no scene option.
+ */
+export function offeredOf(task: SourceTask): { options: Option[]; choices?: Scene[] } {
+  const choices = choicesOf(task.options);
+  return { options: solverOptions(task.options), ...(choices.length === 0 ? {} : { choices }) };
+}
+
+/**
+ * The task as picture-kit's checkTask reads it, by the topic's solver: its options, each scene
+ * option a letter and its scene among the choices, which checkTask turns with the options itself.
+ */
 export function proofTask(task: SourceTask, solver: string): Task {
   return {
     solver,
     ...(task.scene === undefined ? {} : { scene: task.scene }),
     question: task.question,
     ...(task.givens === undefined ? {} : { givens: task.givens }),
-    options: solverOptions(task.options),
+    ...offeredOf(task),
     key: task.key,
   };
 }

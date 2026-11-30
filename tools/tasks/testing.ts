@@ -183,3 +183,74 @@ export function gatedSource(
   );
   return folders;
 }
+
+/** A card of picture-kit's figure after its own change, shown as a picture option. */
+const card = (colors: string[], at: string) => ({
+  kind: "figure",
+  card: { shape: "square", cut: "vertical", colors, marks: [{ at, dot: "blue" }] },
+  show: "result",
+});
+
+/** The header of an idea of mirrors, whose solver answers by the letter of a picture option. */
+export const MIRROR_IDEA = [
+  "---",
+  "id: mirror-and-turn",
+  "title: Mirrors and turns",
+  "prerequisites: []",
+  "kinds: [figure, choices]",
+  "picture: 100",
+  "solver: figure",
+  "questions: [mirror-image, turned]",
+  "answer: choice",
+  "---",
+  "",
+  "## Idea",
+  "A card is held to a mirror.",
+  "",
+].join("\n");
+
+/**
+ * A task of picture options that the figure solver proves: the card in a mirror, its five options
+ * scenes of the card, the key the second, B.
+ */
+export function mirrorTask(change: Partial<SourceTask> = {}): SourceTask {
+  return sourceTask({
+    id: "card-in-mirror",
+    topic: "mirror-and-turn",
+    statement: "A mirror stands to the right of the card. Which card is in the mirror?",
+    scene: {
+      kind: "figure",
+      card: {
+        shape: "square",
+        cut: "vertical",
+        colors: ["red", "white"],
+        marks: [{ at: "top-right", dot: "blue" }],
+      },
+      flip: "horizontal",
+      show: "ask",
+    },
+    question: { ask: "mirror-image" },
+    options: [
+      { scene: card(["red", "white"], "top-right") },
+      { scene: card(["white", "red"], "top-left") },
+      { scene: card(["white", "red"], "top-right") },
+      { scene: card(["white", "red"], "bottom-left") },
+      { scene: card(["red", "white"], "bottom-right") },
+    ],
+    key: 1,
+    traps: [
+      { trap: "unchanged", text: "The mirror changes the card." },
+      null,
+      { trap: "half-checked", text: "The dot moves too." },
+      { trap: "turn-for-mirror", text: "That card is turned, not mirrored." },
+      { trap: "wrong-axis", text: "The mirror stands to the right." },
+    ],
+    solution: "The mirror swaps left and right: white on the left, the dot at the top left.",
+    unknown: "Which card the mirror shows.",
+    leading_question: "Which side of the card is next to the mirror?",
+    simpler_case: "A red dot is on the left of a card. Where is it in a mirror?",
+    techniques: ["point"],
+    leak_phrases: [],
+    ...change,
+  });
+}

@@ -3,10 +3,21 @@ import { spawnSync } from "node:child_process";
 import { chmodSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { noto, render } from "@altnovatrail/picture-kit";
+import { build } from "../convert.ts";
 import { digestOf } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { SourceError } from "../source.ts";
-import { GRADE_1, gatedSource, ROOT, reviewed, sourceTask, temporary } from "../testing.ts";
+import {
+  GRADE_1,
+  gatedSource,
+  MIRROR_IDEA,
+  mirrorTask,
+  ROOT,
+  reviewed,
+  sourceTask,
+  temporary,
+} from "../testing.ts";
 import { moduleKitOnPath } from "./format.ts";
 import { loadPool, valid } from "./load.ts";
 import { main, text } from "./main.ts";
@@ -55,6 +66,51 @@ test("the tasks of balance pass the gates of a task and of the pool under their 
     "G8: not compared with MathTrail's tasks: MATHTRAIL_EXAMPLES names no folder of them",
     "G12: the module's share of pictures is held once it has a skill graph and every skill has tasks",
   ]);
+});
+
+// A task of picture options goes from its source through the gates of a task and into the module:
+// the solver proves the key by its letter, and the converter draws the scenes in that order. The five
+// orders of one task are near duplicates of one another, which G8 finds.
+test("a task of picture options passes the gates of a task and is converted as the solver read it", (t) => {
+  const tasks = [0, 1, 2, 3, 4].map((by) => {
+    const turn = <T>(list: readonly T[]) => list.map((_, i) => list[(i + by) % 5]!);
+    const task = mirrorTask();
+    return mirrorTask({
+      id: `card-in-mirror-${by}`,
+      options: turn(task.options),
+      traps: turn(task.traps),
+      key: (task.key + 5 - by) % 5,
+      gates: AI,
+    });
+  });
+  const { source, module } = gatedSource(
+    t,
+    { "mirror-and-turn": tasks },
+    { ideas: { "mirror-and-turn": MIRROR_IDEA } },
+  );
+  const report = run(source, module, { topic: "mirror-and-turn" });
+  const found = report.findings
+    .filter((f) => f.task !== undefined && f.gate !== "G8")
+    .map((f) => `${f.gate} ${f.task}: ${f.message}`);
+  assert.deepEqual(found, []);
+  const output = build(source, "grade-1");
+  assert.deepEqual(output.problems, []);
+  const mirrored = mirrorTask().options[1];
+  for (const task of tasks) {
+    const yaml = output.files.get(`tasks/${task.id}.yaml`)!.toString();
+    assert.deepEqual(task.options[task.key], mirrored, task.id);
+    assert.match(
+      yaml,
+      new RegExp(`check:\\n {10}kind: choice\\n {10}key: ${"ABCDE"[task.key]}\\n`),
+    );
+    const scenes = task.options.map((o) => (o as { scene: object }).scene);
+    const { alt } = render({ kind: "choices", options: scenes }, noto);
+    assert.ok(
+      yaml.includes(`- picture: pictures/${task.id}-options.png\n    alt: "${alt}"`),
+      task.id,
+    );
+    assert.ok(output.files.has(`media/pictures/${task.id}-options.png`), task.id);
+  }
 });
 
 test("a finding fails the run only of a good task, and of a pool or module only once all of it is good", (t) => {

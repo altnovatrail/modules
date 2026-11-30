@@ -15,8 +15,8 @@ import {
 import { alike, optionTexts } from "../convert.ts";
 import type { Status, Verdict } from "../review.ts";
 import { canonical } from "../review.ts";
-import type { Scene, SourceOption, SourceTask, SourceTrap } from "../schema/task-source.ts";
-import { proofTask, solverOptions } from "../source.ts";
+import type { SourceTask, SourceTrap } from "../schema/task-source.ts";
+import { choicesOf, offeredOf, proofTask, solverOptions } from "../source.ts";
 import type { Catalogue, Idea } from "./idea.ts";
 import { numbers, readingGrade, sentences, words } from "./text.ts";
 import type { Limits } from "./thresholds.ts";
@@ -63,17 +63,13 @@ export function catalogue(task: SourceTask, known: Known): string[] {
 export function scenesOf(task: SourceTask): { where: string; scene: unknown }[] {
   const out: { where: string; scene: unknown }[] = [];
   if (task.scene) out.push({ where: "scene", scene: task.scene });
-  const options = optionScenes(task.options);
+  const options = choicesOf(task.options);
   task.options.forEach((option, i) => {
     if ("scene" in option) out.push({ where: `options[${i}].scene`, scene: option.scene });
   });
   if (options.length > 1) out.push({ where: "options", scene: { kind: "choices", options } });
   if (task.solution_scene) out.push({ where: "solution_scene", scene: task.solution_scene });
   return out;
-}
-
-function optionScenes(options: readonly SourceOption[]): Scene[] {
-  return options.flatMap((option) => ("scene" in option ? [option.scene] : []));
 }
 
 /** G2: picture-kit draws every scene of the task. */
@@ -106,68 +102,64 @@ export function solverFor(
   };
 }
 
-/** The solver's proof of the task's question, or none when the task gives the solver what it refuses. */
+/**
+ * The solver's proof of the task's question, given what the task offers — its options and the
+ * scenes of its picture options —, or none when the task gives the solver what it refuses.
+ */
 export function proofOf(task: SourceTask, idea: Idea | undefined): Proof | undefined {
   const chosen = solverFor(task, idea);
   if (!("name" in chosen)) return undefined;
   try {
-    return prove(chosen.name, task.scene, task.question, task.givens);
+    return prove(chosen.name, task.scene, task.question, task.givens, offeredOf(task));
   } catch {
     return undefined;
   }
 }
 
 /**
- * The task with its options turned by a number of places: the option at place i goes to place
- * i - by, its trap with it, and the key with its option. A picture of choices that is the task's
- * scene, of the task's scene options in their order, turns with them.
+ * A scene that copies the task's picture options: a picture of choices of its scene options in
+ * their order. The solver reads the picture options from the options, and the converter draws them
+ * once, under the statement; a copy would show them twice and stay put when the options turn.
  */
-export function turned(task: SourceTask, by: number): SourceTask {
-  const n = task.options.length;
-  const turn = <T>(list: readonly T[]) => list.map((_, i) => list[(i + by) % n]!);
-  const options = turn(task.options);
-  let { scene } = task;
-  if (
-    scene?.kind === "choices" &&
-    canonical(scene.options) === canonical(optionScenes(task.options))
-  )
-    scene = { ...scene, options: optionScenes(options) };
-  return {
-    ...task,
-    ...(scene === undefined ? {} : { scene }),
-    options,
-    traps: turn(task.traps),
-    key: (task.key - by + n) % n,
-  };
+function copiesChoices(task: SourceTask): boolean {
+  const choices = choicesOf(task.options);
+  const { scene } = task;
+  return scene?.kind === "choices" && canonical(scene.options) === canonical(choices);
 }
 
 /**
- * G3: the topic's solver proves the key by picture-kit's checkTask — every fact of the scene read,
- * exactly one option matching, the key — and does so with the options in every order they can be
- * turned to; a key "it cannot be told" stands on two candidates of the solver or more among the
- * options.
+ * G3: the scene is no copy of the picture options; the topic's solver proves the key by
+ * picture-kit's checkTask, which reads every fact of the scene and finds exactly one option
+ * matching, the key, in every order the options can be turned to, each picture option's scene
+ * moving with its option and lettered anew; and a key "it cannot be told" stands on two candidates
+ * of the solver or more among the options.
  */
 export function proof(task: SourceTask, idea: Idea | undefined): string[] {
+  if (copiesChoices(task))
+    return [
+      "scene: copies the picture options, which the solver reads from the scene options; the statement's picture is another scene",
+    ];
   const chosen = solverFor(task, idea);
   if (!("name" in chosen)) return [`unproved: ${chosen.why}`];
   const problems = checkTask(proofTask(task, chosen.name));
   if (problems.length > 0) return problems;
-  const out: string[] = [];
-  for (let by = 1; by < task.options.length; by++) {
-    const wrong = checkTask(proofTask(turned(task, by), chosen.name));
-    if (wrong.length > 0) out.push(`with the options turned by ${by}: ${wrong.join("; ")}`);
-  }
   const key = task.options[task.key]!;
-  const found = prove(chosen.name, task.scene, task.question, task.givens);
-  if ("undecided" in key && !found.proved) {
-    const options = solverOptions(task.options).filter((o): o is Value => !("undecided" in o));
-    const among = found.candidates.filter((c) => options.some((o) => sameValue(o, c)));
-    if (among.length < 2)
-      out.push(
-        `the key is "it cannot be told", and ${among.length} of the solver's candidates is an option, not two or more`,
-      );
-  }
-  return out;
+  if (!("undecided" in key)) return [];
+  // checkTask has passed with the key "it cannot be told", which matches only a proof not proved.
+  const found = prove(
+    chosen.name,
+    task.scene,
+    task.question,
+    task.givens,
+    offeredOf(task),
+  ) as Extract<Proof, { proved: false }>;
+  const options = solverOptions(task.options).filter((o): o is Value => !("undecided" in o));
+  const among = found.candidates.filter((c) => options.some((o) => sameValue(o, c)));
+  if (among.length < 2)
+    return [
+      `the key is "it cannot be told", and ${among.length} of the solver's candidates is an option, not two or more`,
+    ];
+  return [];
 }
 
 type Leaf = { path: (string | number)[]; value: string | number | boolean };
@@ -276,7 +268,7 @@ export function shownAlts(task: SourceTask): string[] {
   const out: string[] = [];
   if (task.show_picture && task.scene && check(task.scene).length === 0)
     out.push(describe(task.scene));
-  const options = optionScenes(task.options);
+  const options = choicesOf(task.options);
   const choices = { kind: "choices", options };
   if (options.length > 1 && check(choices).length === 0) out.push(describe(choices));
   return out;

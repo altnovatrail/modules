@@ -4,8 +4,16 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { checkTask } from "@altnovatrail/picture-kit";
 import type { SourceTask } from "./schema/task-source.ts";
-import { proofTask, readSource, SourceError, schemaProblems, solverOptions } from "./source.ts";
-import { GRADE_1, made, sourceTask } from "./testing.ts";
+import {
+  choicesOf,
+  offeredOf,
+  proofTask,
+  readSource,
+  SourceError,
+  schemaProblems,
+  solverOptions,
+} from "./source.ts";
+import { GRADE_1, made, mirrorTask, sourceTask } from "./testing.ts";
 
 const BALANCE = JSON.parse(
   readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
@@ -85,6 +93,44 @@ test("a scene option is, for the solver, its letter in the picture of choices", 
   assert.deepEqual(Object.keys(proofTask(task, "order")), ["solver", "question", "options", "key"]);
   task.givens = { weights: [1, 2] };
   assert.deepEqual(proofTask(task, "order").givens, { weights: [1, 2] });
+  assert.deepEqual(offeredOf(task), { options: task.options });
+});
+
+test("a task's picture options are its choices, in the order of their letters", () => {
+  const scene = (tilt: string) => ({
+    kind: "balance",
+    scales: [{ left: ["fruit.pear"], right: ["fruit.apple"], tilt }],
+  });
+  const options = [{ scene: scene("left") }, { number: 2 }, { scene: scene("right") }];
+  assert.deepEqual(choicesOf(options), [scene("left"), scene("right")]);
+  const task = mirrorTask();
+  const given = proofTask(task, "figure");
+  assert.deepEqual(
+    given.options,
+    ["A", "B", "C", "D", "E"].map((letter) => ({ letter })),
+  );
+  assert.deepEqual(
+    given.choices,
+    task.options.map((o) => (o as { scene: object }).scene),
+  );
+  assert.deepEqual(checkTask(given), []);
+  assert.deepEqual(checkTask({ ...given, choices: [...given.choices!].reverse() }), [
+    "key: options[3] matches, not options[1]",
+  ]);
+});
+
+test("the schema refuses a copy of the options in the question or the givens", () => {
+  for (const member of ["among", "choices", "option", "options"]) {
+    const asked = sourceTask({ question: { ask: "heaviest", [member]: [] } });
+    assert.match(
+      problemsOf(asked).join("\n"),
+      /\/0\/question: property name must be valid/,
+      member,
+    );
+    const given = sourceTask({ givens: { [member]: [] } });
+    assert.match(problemsOf(given).join("\n"), /\/0\/givens: property name must be valid/, member);
+  }
+  assert.deepEqual(problemsOf(sourceTask({ givens: { weights: [1] } })), []);
 });
 
 test("a source is its topics' tasks, each in the file of its topic", (t) => {
