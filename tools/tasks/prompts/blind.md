@@ -19,4 +19,8 @@ For each task:
 
 Answer as JSON, one item a task: `{"id": the task's number, "chosen": its letter in options.txt,
 "why", "second_readings": [], "reading": "ok" or what stops a child}`. `just tasks record` compares
-`chosen` with the key; the gate passes when they agree and no second reading stands.
+`chosen` with the key; the gate passes when they agree and `second_readings` is empty. So put in
+`second_readings` only a reading that stands: one under which a fair child would choose another
+option, or would reach your answer without the skill the task asks for. A remark that changes
+neither — a reading that ends at the same option, a detail of the picture that misleads no one, a
+word a child may need help with — goes in `reading` (or `why`), not in `second_readings`.
