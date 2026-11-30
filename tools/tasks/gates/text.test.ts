@@ -3,8 +3,11 @@ import { test } from "node:test";
 import {
   americanWords,
   askedWord,
+  countPhrases,
   countsAt,
+  holdsPhrase,
   jaccard,
+  longestRun,
   numbers,
   numberWord,
   readingGrade,
@@ -120,4 +123,28 @@ test("an American word is found in the singular and a regular plural, with its B
     { word: "gray", british: "grey" },
   ]);
   assert.deepEqual(americanWords("A constructor and toString", american), []);
+});
+
+test("a phrase stands in a text only as words of its own", () => {
+  assert.equal(holdsPhrase("The clock shows 11:00.", "1:00"), false);
+  assert.equal(holdsPhrase("At 1:00, then 11:00.", "1:00"), true);
+  assert.equal(holdsPhrase("She has 18 balls", "8 balls"), false);
+  assert.equal(holdsPhrase("She has 8 Balls.", "8 balls"), true);
+  assert.equal(holdsPhrase("a (b) c", "(b)"), true);
+  assert.equal(holdsPhrase("anything", " "), false);
+});
+
+test("the counts a text names are each number with the word right after it", () => {
+  assert.deepEqual(
+    countPhrases("A jar holds 2 red, 3 blue and 4 green balls. Pia wants two blue."),
+    ["2 red", "3 blue", "4 green", "2 blue"],
+  );
+  assert.deepEqual(countPhrases("Take 3 of the 4, 5 6 7."), []);
+  assert.deepEqual(longestRun(["a", "b", "c", "d"], ["x", "b", "c", "y", "a", "b", "c", "d"]), [
+    "a",
+    "b",
+    "c",
+    "d",
+  ]);
+  assert.deepEqual(longestRun(["a"], []), []);
 });

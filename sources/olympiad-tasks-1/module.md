@@ -23,6 +23,15 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
   child can, what makes a task harder, five examples, the mistakes, the ways, how to explain it,
   the pictures and what is not allowed. The skill graph takes the titles and the prerequisites from
   the headers, and the two are kept the same.
+- `read_off` names the questions whose answer the child reads off the picture, where reading
+  it is the skill: G4 lets their key stand in the picture's words, and G13 holds them to a quarter
+  of the topic's tasks. A question stands by its name when every task that asks it is read off, as
+  `read-time` of clocks. Where the idea makes only some of them read-off, it stands with its
+  condition: `read_off: [{how-many: alt-counts-key}]` makes a task of `how-many` read-off only where
+  the picture's words count the thing asked by the key — "a tree: 9 apples and 3 birds" for how many
+  apples, so `how-many` of one kind in one group —, and not where the key is a sum of kinds or
+  groups that the words never say. `alt-counts-key` is the one condition the gates know so far; a
+  new one is a change of the gates, `tools/tasks/gates/idea.ts`.
 - The mistakes of every topic are one catalogue, `mistakes.md`, and the ways one, `ways.md`; the
   module's `traps.yaml` and `techniques.yaml` carry the same IDs in the module's own words. A task
   names only their IDs.

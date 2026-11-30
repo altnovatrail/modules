@@ -8,7 +8,7 @@ import { bandOf } from "../convert.ts";
 import type { Filed, Status } from "../review.ts";
 import { isReference, SourceError } from "../source.ts";
 import { comparedTask, duplicates, mathtrailTasks, moduleTasks } from "./duplicates.ts";
-import { checkFormat } from "./format.ts";
+import { checkFormat, convertAll } from "./format.ts";
 import { type Entry, type Finding, GATES, type GateName, type Pool, valid } from "./load.ts";
 import { balance, difficulties, modulePictures, pictured, pictures, readOff } from "./pool.ts";
 import {
@@ -121,24 +121,22 @@ export function runGates(pool: Pool, options: Options = {}): Report {
         message: `review/${verdict.topic}.json: a verdict ${verdict.verdict} on a task the source does not hold`,
       });
 
-  if (options.moduleKit) {
-    try {
-      const found = checkFormat(
-        pool.moduleFolder,
-        pool.module,
-        bandOf(pool.moduleFolder),
-        live,
-        options.moduleKit,
-      );
+  try {
+    const { converted, refused } = convertAll(live, pool.module, bandOf(pool.moduleFolder));
+    for (const entry of live) add("G7", entry, refused.get(entry.task.id) ?? []);
+    if (options.moduleKit) {
+      const found = checkFormat(pool.moduleFolder, converted, options.moduleKit);
       for (const entry of live) add("G7", entry, found.tasks.get(entry.task.id) ?? []);
       for (const message of found.module)
         findings.push({ gate: "G7", topic: "", task: null, message });
-    } catch (error) {
-      if (!(error instanceof SourceError)) throw error;
-      for (const message of error.problems)
-        findings.push({ gate: "G7", topic: "", task: null, message });
     }
-  } else notes.push("G7: module-kit is not on the PATH, so module-kit did not check the format");
+  } catch (error) {
+    if (!(error instanceof SourceError)) throw error;
+    for (const message of error.problems)
+      findings.push({ gate: "G7", topic: "", task: null, message });
+  }
+  if (!options.moduleKit)
+    notes.push("G7: module-kit is not on the PATH, so module-kit did not check the format");
 
   const mathtrail = mathtrailTasks(options.mathtrail);
   notes.push(
@@ -148,11 +146,14 @@ export function runGates(pool: Pool, options: Options = {}): Report {
   );
   const others = [...moduleTasks(pool.moduleFolder), ...(mathtrail ?? [])];
   const near = duplicates(
-    live.map((entry) => ({
-      compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
-      good: entry.status === "good",
-      threshold: limitsOf(pool.thresholds, entry.task.topic).duplicate_similarity,
-    })),
+    live.map((entry) => {
+      const limits = limitsOf(pool.thresholds, entry.task.topic);
+      return {
+        compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
+        good: entry.status === "good",
+        likeness: { similarity: limits.duplicate_similarity, counts: limits.duplicate_counts },
+      };
+    }),
     others,
   );
   for (const entry of live) add("G8", entry, near.get(entry.task.id) ?? []);

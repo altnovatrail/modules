@@ -1,5 +1,6 @@
-// G7, the format: module-kit's check of the module with every task of the source in it, each breach
-// of a rule found in the task whose file or picture breaks it, and the others in the module.
+// G7, the format: what the converter refuses in a task, each problem in its task, and module-kit's
+// check of the module with every task of the source in it, each breach of a rule found in the task
+// whose file or picture breaks it, and the others in the module.
 
 import { spawnSync } from "node:child_process";
 import {
@@ -13,7 +14,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join, relative } from "node:path";
-import { convertTask, OWNED } from "../convert.ts";
+import { type Converted, convertTask, OWNED } from "../convert.ts";
 import { type Placed, SourceError } from "../source.ts";
 
 /** The module-kit on the PATH, as the stage toolchain-core holds it; none when it is not there. */
@@ -65,15 +66,32 @@ export function breaches(
   return found;
 }
 
+/** The tasks the converter turns into the module's, and the problems of each it refuses, by its ID: a build's words. */
+export function convertAll(
+  tasks: readonly Placed[],
+  module: string,
+  band: string,
+): { converted: Converted[]; refused: Map<string, string[]> } {
+  const converted: Converted[] = [];
+  const refused = new Map<string, string[]>();
+  for (const placed of tasks) {
+    try {
+      converted.push(convertTask(placed, module, band));
+    } catch (error) {
+      if (!(error instanceof SourceError)) throw error;
+      refused.set(placed.task.id, [...error.problems]);
+    }
+  }
+  return { converted, refused };
+}
+
 /**
- * The module in moduleFolder, with every task of tasks that converts in place of its own, checked
- * by the module-kit at bin, in a temporary folder.
+ * The module in moduleFolder, with the converted tasks in place of its own, checked by the
+ * module-kit at bin, in a temporary folder.
  */
 export function checkFormat(
   moduleFolder: string,
-  module: string,
-  band: string,
-  tasks: readonly Placed[],
+  tasks: readonly Converted[],
   bin: string,
 ): FormatFound {
   const root = mkdtempSync(join(tmpdir(), "tasks-gates-"));
@@ -86,14 +104,7 @@ export function checkFormat(
     });
     const pictures = new Map<string, string>();
     mkdirSync(join(folder, "tasks"), { recursive: true });
-    for (const placed of tasks) {
-      let converted: ReturnType<typeof convertTask>;
-      try {
-        converted = convertTask(placed, module, band);
-      } catch (error) {
-        if (error instanceof SourceError) continue;
-        throw error;
-      }
+    for (const converted of tasks) {
       writeFileSync(join(folder, "tasks", `${converted.id}.yaml`), converted.yaml);
       for (const picture of converted.pictures) {
         const path = `media/${picture.path}`;

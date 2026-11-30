@@ -22,6 +22,7 @@ import {
   americanWords,
   askedWord,
   countsAt,
+  holdsPhrase,
   numbers,
   readingGrade,
   sentences,
@@ -211,9 +212,17 @@ const OTHER_STRINGS = ["left", "right", "level", "red", "blue", "green", "A", "B
  * The facts of a scene, among those a proof read, that its words do not name. A fact is named when
  * changing it — a number by one, a truth to the other, a word to another word the scene holds or
  * to a few common ones — to a value picture-kit still draws changes picture-kit's words for the
- * scene; a fact no such change keeps drawable is not judged.
+ * scene; a fact no such change keeps drawable is not judged. Given answers, the solver's answer on
+ * a scene, nor is a fact whose drawable changes all leave the answer as it is: it belongs to the
+ * drawing alone, as the gap of a gear apart from the others, or where a sheet of a pile lies while
+ * every overlap stays.
  */
-export function unnamed(scene: unknown, reads: readonly string[]): string[] {
+export function unnamed(
+  scene: unknown,
+  reads: readonly string[],
+  answers?: (scene: unknown) => string,
+): string[] {
+  const answer = answers?.(scene);
   const alt = describe(scene);
   const strings = leavesOf(scene, [], [])
     .map((leaf) => leaf.value)
@@ -231,6 +240,7 @@ export function unnamed(scene: unknown, reads: readonly string[]): string[] {
             : [...new Set([...strings, ...OTHER_STRINGS])].filter((s) => s !== v);
       let drawable = false;
       let named = false;
+      let matters = answers === undefined;
       for (const to of tries) {
         const other = changed(scene, leaf.path, to);
         if (check(other).length > 0) continue;
@@ -239,8 +249,9 @@ export function unnamed(scene: unknown, reads: readonly string[]): string[] {
           named = true;
           break;
         }
+        if (answers && answers(other) !== answer) matters = true;
       }
-      if (drawable && !named)
+      if (drawable && !named && matters)
         out.push(
           leaf.path
             .map((s) => (typeof s === "number" ? `[${s}]` : `.${s}`))
@@ -280,6 +291,35 @@ export function shownAlts(task: SourceTask): string[] {
   const choices = { kind: "choices", options };
   if (options.length > 1 && check(choices).length === 0) out.push(describe(choices));
   return out;
+}
+
+/**
+ * What the solver answers on a scene in place of the task's, given the task's question, givens and
+ * options: its answer, the candidates it could not tell apart, or that it refused.
+ */
+export function answerOn(task: SourceTask, name: string, scene: unknown): string {
+  try {
+    const found = prove(name, scene, task.question, task.givens, offeredOf(task));
+    return canonical(found.proved ? { answer: found.answer } : { candidates: found.candidates });
+  } catch {
+    return "refused";
+  }
+}
+
+/**
+ * Whether the task's question is read off its picture, as the topic's idea says: a question of its
+ * read_off, in every task, or, with the condition alt-counts-key, where the words of the statement's
+ * picture count the thing the statement's "how many" asks for by the key.
+ */
+export function readsOff(task: SourceTask, idea: Idea | undefined): boolean {
+  const entry = idea?.readOff.find((r) => r.ask === task.question.ask);
+  if (!entry) return false;
+  if (entry.when === undefined) return true;
+  const key = task.options[task.key];
+  const word = askedWord(task.statement);
+  if (!key || !("number" in key) || word === undefined) return false;
+  if (!task.show_picture || !task.scene || check(task.scene).length > 0) return false;
+  return countsAt(describe(task.scene), key.number, word) > 0;
 }
 
 const UNDECIDED_WORDS = /\b(?:cannot|can not|can't) (?:be told|tell)\b/i;
@@ -379,8 +419,17 @@ function numberLeaks(
 export function alt(task: SourceTask, idea: Idea | undefined): string[] {
   const out: string[] = [];
   const found = proofOf(task, idea);
-  if (task.show_picture && task.scene && found && check(task.scene).length === 0)
-    for (const fact of unnamed(task.scene, found.reads))
+  const solver = solverFor(task, idea);
+  if (
+    task.show_picture &&
+    task.scene &&
+    found &&
+    check(task.scene).length === 0 &&
+    "name" in solver
+  )
+    for (const fact of unnamed(task.scene, found.reads, (scene) =>
+      answerOn(task, solver.name, scene),
+    ))
       out.push(`the alt does not name ${fact}, a fact the solver read`);
   if (!task.show_picture && found && task.scene) {
     const said = [task.statement, ...(task.facts ?? [])].join(" ").toLowerCase();
@@ -397,24 +446,19 @@ export function alt(task: SourceTask, idea: Idea | undefined): string[] {
     { what: "the statement", text: task.statement },
     ...alts.map((text) => ({ what: "the alt", text })),
   ];
-  if (!idea?.readOff.includes(task.question.ask)) {
+  if (!readsOff(task, idea)) {
     const key = task.options[task.key]!;
     if ("number" in key) out.push(...numberLeaks(task, key.number, texts, found?.reads));
     for (const { what, text } of texts) {
       if ("undecided" in key && UNDECIDED_WORDS.test(text))
         out.push(`${what} holds the key, that it cannot be told`);
-      if (
-        "text" in key &&
-        words(key.text).length > 1 &&
-        text.toLowerCase().includes(key.text.toLowerCase())
-      )
+      if ("text" in key && words(key.text).length > 1 && holdsPhrase(text, key.text))
         out.push(`${what} holds the key, "${key.text}"`);
     }
   }
   task.leak_phrases.forEach((phrase, i) => {
     for (const { what, text } of texts)
-      if (text.toLowerCase().includes(phrase.toLowerCase()))
-        out.push(`leak_phrases[${i}]: "${phrase}" stands in ${what}`);
+      if (holdsPhrase(text, phrase)) out.push(`leak_phrases[${i}]: "${phrase}" stands in ${what}`);
   });
   return [...new Set(out)];
 }

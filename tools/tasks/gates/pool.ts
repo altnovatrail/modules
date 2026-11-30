@@ -4,6 +4,7 @@
 
 import type { SourceTask } from "../schema/task-source.ts";
 import type { Idea } from "./idea.ts";
+import { readsOff } from "./task.ts";
 import type { Limits } from "./thresholds.ts";
 
 /** The share, in percent, of tasks for which holds is true; none of no tasks. */
@@ -14,9 +15,9 @@ export function share(tasks: readonly SourceTask[], holds: (task: SourceTask) =>
 /** The share of tasks whose statement shows a picture. */
 export const pictured = (tasks: readonly SourceTask[]) => share(tasks, (t) => t.show_picture);
 
-/** The share of tasks whose question the topic reads off the picture. */
+/** The share of tasks whose question the topic's idea reads off the picture, by readsOff. */
 export const readOff = (tasks: readonly SourceTask[], idea: Idea | undefined) =>
-  share(tasks, (t) => idea?.readOff.includes(t.question.ask) ?? false);
+  share(tasks, (t) => readsOff(t, idea));
 
 const percent = (value: number) => `${Math.round(value)}%`;
 

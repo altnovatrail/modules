@@ -314,6 +314,34 @@ test("G7 is module-kit's check, each breach in its task, the others in the modul
   );
 });
 
+// The converter refuses a task the other gates may pass — units with an option that is no number —,
+// and a build would refuse it: G7 finds it in the task, in the converter's words, with module-kit
+// or without it.
+test("G7 finds what the converter refuses in a task, in the converter's words", (t) => {
+  const numbers = [1, 2, 3, 4].map((number) => ({ number }));
+  const never = sourceTask({
+    id: "never",
+    statement: "How many pears?",
+    question: { ask: "how-many", of: "fruit.pear" },
+    options: [...numbers, { text: "never" }],
+    units: ["pear", "pears"],
+  });
+  const { source, module } = gatedSource(t, { balance: [never] });
+  const message =
+    "topics/balance.tasks.json: never: units: only five numbers are written with units";
+  const found = (report: ReturnType<typeof run>) =>
+    report.findings.filter((f) => f.gate === "G7").map((f) => [f.task, f.message]);
+  assert.deepEqual(found(run(source, module)), [["never", message]]);
+  const bin = join(temporary(t), "module-kit");
+  writeFileSync(bin, "#!/bin/sh\nexit 0\n");
+  chmodSync(bin, 0o755);
+  assert.deepEqual(found(run(source, module, { moduleKit: bin })), [["never", message]]);
+  assert.throws(
+    () => build(source, "grade-1"),
+    (error: SourceError) => error.problems.includes(message),
+  );
+});
+
 // A reference task is a task of its topic: G8 compares it with the pool and the other reference
 // tasks, and a pool's task with both, never a task with itself; G9 counts it among its topic's.
 test("reference tasks are tasks of their topic to every gate", (t) => {

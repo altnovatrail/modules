@@ -1,6 +1,7 @@
 // G8, near duplicates: a task of the source, a reference task or another, is too like another task of
 // the source, a task of another module of this repository or a task of MathTrail for grades 1–2,
-// by the word trigrams of what the learner reads, or by the scene its picture is drawn from.
+// by the word trigrams of what the learner reads, by the counts it names in the same order, or by
+// the scene its picture is drawn from.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -9,9 +10,12 @@ import { parse } from "yaml";
 import { canonical } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { shownAlts } from "./task.ts";
-import { jaccard, trigrams } from "./text.ts";
+import { countPhrases, jaccard, longestRun, trigrams } from "./text.ts";
 
-/** What a task gives to compare: where it is from, its statement, its pictures' words, its scene's digest. */
+/**
+ * What a task gives to compare: where it is from, its statement, its pictures' words, the counts
+ * both name, its scene's digest.
+ */
 export type Compared = {
   from: string;
   id: string;
@@ -19,6 +23,10 @@ export type Compared = {
   alt: Set<string>;
   /** The trigrams of the statement and the pictures' words together, as the learner reads them. */
   all: Set<string>;
+  /** The counts the statement names, in their order: 2 red, 3 blue. */
+  told: string[];
+  /** The counts the pictures' words name, in their order. */
+  shown: string[];
   scene?: string;
 };
 
@@ -29,6 +37,8 @@ function compared(from: string, id: string, statement: string, alt: string, scen
     statement: trigrams(statement),
     alt: trigrams(alt),
     all: trigrams(`${statement} ${alt}`),
+    told: countPhrases(statement),
+    shown: countPhrases(alt),
     ...(scene === undefined
       ? {}
       : { scene: createHash("sha256").update(canonical(scene)).digest("hex") }),
@@ -40,12 +50,33 @@ export function comparedTask(from: string, task: SourceTask): Compared {
   return compared(from, task.id, task.statement, shownAlts(task).join(" "), task.scene);
 }
 
+/** How alike two tasks may be: the Jaccard index of their trigrams, and the counts they name in a row. */
+export type Likeness = { similarity: number; counts: number };
+
 /**
- * Whether two tasks are near duplicates: the same scene; or, when both show a picture, statements
- * and pictures' words each alike at the threshold; or else what the learner reads alike.
+ * The longest run of counts two tasks name in the same order where one tells its scene in words:
+ * statement against statement, and a picture's words against the statement of a task that shows
+ * none. Two pictures' words are not held to it: picture-kit words every picture of a kind alike.
  */
-export function near(a: Compared, b: Compared, threshold: number): string | undefined {
+function sharedCounts(a: Compared, b: Compared): string[] {
+  const runs = [longestRun(a.told, b.told)];
+  if (b.shown.length === 0) runs.push(longestRun(a.shown, b.told));
+  if (a.shown.length === 0) runs.push(longestRun(a.told, b.shown));
+  return runs.reduce((best, run) => (run.length > best.length ? run : best));
+}
+
+/**
+ * Whether two tasks are near duplicates: the same scene; the same counts, likeness.counts of them or
+ * more, named one after another in the same order where one tells its scene in words — "2 red, 3
+ * blue and 4 green" —; or, when both show a picture, statements and pictures' words each alike at
+ * the threshold of similarity; or else what the learner reads alike.
+ */
+export function near(a: Compared, b: Compared, likeness: Likeness): string | undefined {
   if (a.scene !== undefined && a.scene === b.scene) return "draws the same scene";
+  const run = sharedCounts(a, b);
+  if (run.length >= likeness.counts)
+    return `names the same counts in the same order, ${run.join(", ")},`;
+  const threshold = likeness.similarity;
   if (a.alt.size > 0 && b.alt.size > 0) {
     const s = jaccard(a.statement, b.statement);
     const p = jaccard(a.alt, b.alt);
@@ -63,20 +94,23 @@ export function near(a: Compared, b: Compared, threshold: number): string | unde
  * when both are —, and against others.
  */
 export function duplicates(
-  pool: readonly { compared: Compared; good: boolean; threshold: number }[],
+  pool: readonly { compared: Compared; good: boolean; likeness: Likeness }[],
   others: readonly Compared[],
 ): Map<string, string[]> {
   const out = new Map<string, string[]>();
   const add = (id: string, message: string) => out.set(id, [...(out.get(id) ?? []), message]);
   pool.forEach((a, i) => {
     for (const b of pool.slice(i + 1)) {
-      const why = near(a.compared, b.compared, Math.min(a.threshold, b.threshold));
+      const why = near(a.compared, b.compared, {
+        similarity: Math.min(a.likeness.similarity, b.likeness.similarity),
+        counts: Math.min(a.likeness.counts, b.likeness.counts),
+      });
       if (!why) continue;
       if (!a.good || b.good) add(a.compared.id, `${why} as ${b.compared.id} of ${b.compared.from}`);
       if (!b.good || a.good) add(b.compared.id, `${why} as ${a.compared.id} of ${a.compared.from}`);
     }
     for (const other of others) {
-      const why = near(a.compared, other, a.threshold);
+      const why = near(a.compared, other, a.likeness);
       if (why) add(a.compared.id, `${why} as ${other.id} of ${other.from}`);
     }
   });

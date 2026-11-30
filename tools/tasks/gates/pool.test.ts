@@ -27,7 +27,7 @@ const IDEA: Idea = {
   picture: 100,
   solvers: ["balance"],
   questions: ["heaviest", "heavier"],
-  readOff: ["heavier"],
+  readOff: [{ ask: "heavier" }],
 };
 
 /** Ten tasks: each difficulty twice, the key at each place twice, every picture shown. */

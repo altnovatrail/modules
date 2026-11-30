@@ -10,6 +10,7 @@ import type { Idea } from "./idea.ts";
 import { ideaOf } from "./idea.ts";
 import {
   alt,
+  answerOn,
   author,
   catalogue,
   countsOfFacts,
@@ -19,6 +20,7 @@ import {
   proof,
   proofOf,
   reading,
+  readsOff,
   recorded,
   resultOf,
   scenes,
@@ -36,7 +38,7 @@ const IDEA: Idea = {
   picture: 100,
   solvers: ["balance"],
   questions: ["heaviest", "lightest", "how-many", "heavier"],
-  readOff: ["heavier"],
+  readOff: [{ ask: "heavier" }],
 };
 
 const LIMITS: Limits = {
@@ -49,6 +51,7 @@ const LIMITS: Limits = {
   trap_digits: false,
   picture_spread: 10,
   duplicate_similarity: 0.7,
+  duplicate_counts: 3,
   read_off_share: 25,
   pool_minimum: 10,
   key_position_share: 30,
@@ -288,13 +291,53 @@ test("the alt names a fact when changing the fact changes the alt", () => {
   assert.deepEqual(unnamed(PEAR_APPLE, ["scales[0]"]), []);
   const labelled = { kind: "balance", scales: [{ ...PEAR_APPLE.scales[0]!, label: "1" }] };
   assert.deepEqual(unnamed(labelled, ["scales[0]"]), ["scales[0].label"]);
-  assert.deepEqual(alt(sourceTask({ scene: labelled }), IDEA), [
-    "the alt does not name scales[0].label, a fact the solver read",
-  ]);
+  const byLabel = (scene: unknown) => (scene as typeof labelled).scales[0]!.label;
+  assert.deepEqual(unnamed(labelled, ["scales[0]"], byLabel), ["scales[0].label"]);
+  assert.deepEqual(
+    unnamed(labelled, ["scales[0]"], () => "the same"),
+    [],
+    "no change of the label changes the answer",
+  );
+  assert.deepEqual(alt(sourceTask({ scene: labelled }), IDEA), []);
   assert.deepEqual(
     unnamed({ kind: "balance", scales: [{ left: [], right: [], tilt: "level" }] }, ["scales"]),
     [],
   );
+});
+
+test("G4 passes a number of the drawing alone, which changes neither the alt nor the answer", () => {
+  const gears = (gap: number) => ({
+    kind: "gears",
+    gears: [
+      { id: "Y", teeth: 12, color: "yellow", turn: "clockwise" },
+      { id: "B", teeth: 10, color: "blue", next: "Y", at: "right" },
+      { id: "R", teeth: 12, color: "red", next: "B", at: "right" },
+      { id: "O", teeth: 10, color: "orange", next: "B", at: "down", gap },
+    ],
+  });
+  const idea: Idea = {
+    ...IDEA,
+    id: "alternation",
+    solvers: ["gears"],
+    questions: ["how-many-same-way"],
+  };
+  const task = sourceTask({
+    topic: "alternation",
+    statement: "The yellow gear turns as the arrow shows. How many other gears turn the same way?",
+    scene: gears(3),
+    question: { ask: "how-many-same-way" },
+    options: numbers(1, 2, 3, 0, 4),
+    leak_phrases: [],
+  });
+  const reads = proofOf(task, idea)!.reads;
+  assert.deepEqual(
+    unnamed(gears(3), reads),
+    ["gears[3].gap"],
+    "the alt is the same at gaps 2 to 5",
+  );
+  assert.deepEqual(alt(task, idea), []);
+  assert.equal(answerOn(task, "gears", gears(3)), answerOn(task, "gears", gears(2)));
+  assert.equal(answerOn(task, "no-such-solver", gears(3)), "refused");
 });
 
 test("G4 passes an alt that names every fact and a statement and alt with no key or leak", () => {
@@ -305,7 +348,11 @@ test("G4 passes an alt that names every fact and a statement and alt with no key
 test("G4 finds a key a number in the alt or the statement, unless the topic reads it off the picture", () => {
   const read = ducks(3, 1, [1, 2, 3, 4, 5], 2);
   assert.deepEqual(alt(read, IDEA), ["the alt holds the key, 3, as a count of chicks"]);
-  assert.deepEqual(alt(read, { ...IDEA, readOff: ["how-many"] }), []);
+  assert.deepEqual(alt(read, { ...IDEA, readOff: [{ ask: "how-many" }] }), []);
+  assert.deepEqual(
+    alt(read, { ...IDEA, readOff: [{ ask: "how-many", when: "alt-counts-key" }] }),
+    [],
+  );
   const told = {
     ...ducks(3, 2, [2, 3, 4, 5, 6], 4),
     statement: "Two ducks weigh as much as 6 chicks. How many chicks?",
@@ -392,6 +439,76 @@ test("G4 finds a key 'it cannot be told' or of two words in what the learner rea
   assert.ok(alt(same, IDEA).includes('the statement holds the key, "They weigh the same"'));
   const leak = sourceTask({ leak_phrases: ["1 pear"] });
   assert.deepEqual(alt(leak, IDEA), ['leak_phrases[0]: "1 pear" stands in the alt']);
+});
+
+test("G4 finds a key of two words or a leak phrase only as words of their own", () => {
+  const clock = (statement: string) =>
+    sourceTask({
+      statement,
+      options: [
+        { thing: "fruit.pear" },
+        { thing: "fruit.apple" },
+        { text: "1:00" },
+        { undecided: true },
+        { thing: "fruit.banana" },
+      ],
+      key: 2,
+      traps: [
+        { trap: "x", text: "x" },
+        { trap: "x", text: "x" },
+        null,
+        { trap: "x", text: "x" },
+        { trap: "x", text: "x" },
+      ],
+      leak_phrases: ["11:00 sharp"],
+    });
+  assert.deepEqual(
+    alt(clock("It was 11:00. Which is heavier, 11 pears or one?"), IDEA).filter(
+      (m) => !m.includes("fact"),
+    ),
+    [],
+  );
+  assert.deepEqual(
+    alt(clock("At 1:00, which is heavier?"), IDEA).filter((m) => !m.includes("fact")),
+    ['the statement holds the key, "1:00"'],
+  );
+});
+
+test("a question is read off as the idea says: by its name, or where the alt counts the key", () => {
+  const fruit = (of: string | string[], statement: string, key: number) =>
+    sourceTask({
+      topic: "count-objects",
+      statement,
+      scene: {
+        kind: "groups",
+        groups: [
+          {
+            holder: "tree",
+            items: [
+              { thing: "fruit.apple", count: 4 },
+              { thing: "fruit.pear", count: 2 },
+            ],
+          },
+        ],
+      },
+      question: { ask: "how-many", of },
+      options: numbers(key, 1, 3, 5, 7),
+      key: 0,
+    });
+  const idea: Idea = { ...IDEA, readOff: [{ ask: "how-many", when: "alt-counts-key" }] };
+  const apples = fruit("fruit.apple", "How many apples are on the tree?", 4);
+  const both = fruit(["fruit.apple", "fruit.pear"], "How many fruits are on the tree?", 6);
+  assert.equal(readsOff(apples, idea), true, "the alt says 4 apples");
+  assert.equal(readsOff(both, idea), false, "the alt says 4 apples and 2 pears, never 6 fruits");
+  assert.equal(readsOff(both, { ...idea, readOff: [{ ask: "how-many" }] }), true);
+  assert.equal(readsOff(apples, { ...idea, readOff: [] }), false);
+  assert.equal(readsOff({ ...apples, show_picture: false }, idea), false);
+  assert.equal(readsOff({ ...apples, statement: "Count the apples." }, idea), false);
+  assert.equal(readsOff({ ...apples, key: 2 }, idea), false, "the key 3 is no count of the alt");
+  assert.equal(
+    readsOff({ ...apples, options: [{ text: "4" }, ...apples.options.slice(1)] }, idea),
+    false,
+  );
 });
 
 test("G4 with no picture shown finds a thing of the scene the statement does not name", () => {

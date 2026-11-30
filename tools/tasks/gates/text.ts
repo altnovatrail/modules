@@ -200,3 +200,47 @@ export function americanWords(
     return form === undefined ? [] : [{ word, british: american[form]! }];
   });
 }
+
+/**
+ * Whether a text holds a phrase as words of its own, ignoring case: no letter or digit right before
+ * or after it, so "1:00" stands in "at 1:00." and not in "11:00", nor "8 balls" in "18 balls".
+ */
+export function holdsPhrase(text: string, phrase: string): boolean {
+  const escaped = phrase.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (escaped === "") return false;
+  return new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, "iu").test(text);
+}
+
+/**
+ * The counts a text names, in its order: each number, in digits or in words, with the word right
+ * after it in its clause when that is no number and no function word, in the singular — "2 red, 3 blue and 4 green
+ * balls" is 2 red, 3 blue, 4 green. A scene told in words is these counts.
+ */
+export function countPhrases(text: string): string[] {
+  const out: string[] = [];
+  for (const clause of clauses(text))
+    clause.forEach((token, i) => {
+      const n = numberOf(token);
+      if (n === undefined) return;
+      const next = clause[i + 1];
+      if (
+        next !== undefined &&
+        numberOf(next) === undefined &&
+        !FUNCTION_WORDS.has(next.toLowerCase())
+      )
+        out.push(`${n} ${singular(next)}`);
+    });
+  return out;
+}
+
+/** The longest run of items two lists share in the same order, one after another. */
+export function longestRun(a: readonly string[], b: readonly string[]): string[] {
+  let best: string[] = [];
+  for (let i = 0; i < a.length; i++)
+    for (let j = 0; j < b.length; j++) {
+      let n = 0;
+      while (i + n < a.length && j + n < b.length && a[i + n] === b[j + n]) n++;
+      if (n > best.length) best = a.slice(i, i + n);
+    }
+  return best;
+}

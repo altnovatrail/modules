@@ -26,6 +26,7 @@ export type Limits = {
   trap_digits: boolean;
   picture_spread: number;
   duplicate_similarity: number;
+  duplicate_counts: number;
   read_off_share: number;
   pool_minimum: number;
   key_position_share: number;

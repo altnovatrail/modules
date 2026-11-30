@@ -7,6 +7,17 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
 
+/**
+ * The conditions under which a question is read off the picture in one task and not in another,
+ * each by its name in an idea's header: alt-counts-key, when the words of the statement's picture
+ * count the thing the statement's "how many" asks for by the key — "9 apples" of a tree of apples
+ * and birds, not the sum of its apples, pears and bananas.
+ */
+export const READ_OFF_WHEN = ["alt-counts-key"] as const;
+
+/** A question read off the picture: in every task that asks it, or only in one that meets when. */
+export type ReadOff = { ask: string; when?: (typeof READ_OFF_WHEN)[number] };
+
 /** What the gates read of a topic's idea. */
 export type Idea = {
   id: string;
@@ -18,7 +29,7 @@ export type Idea = {
   solvers: string[];
   questions: string[];
   /** The questions whose answer is read off the picture: reading it is the skill. */
-  readOff: string[];
+  readOff: ReadOff[];
 };
 
 const LOCAL_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
@@ -38,7 +49,8 @@ function names(value: unknown): value is string[] {
 /**
  * The idea a header gives, or what is wrong with it: an id that is the file's, picture a share from
  * 0 to 100, solver a name or a list of names, kinds and questions lists of names, and read_off,
- * when given, a list of the topic's questions.
+ * when given, a list of the topic's questions, each by its name or as a mapping of its name to a
+ * condition of READ_OFF_WHEN, `{how-many: alt-counts-key}`.
  */
 export function ideaOf(header: string, topic: string): Idea | string[] {
   let value: unknown;
@@ -59,10 +71,13 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
   if (!names(solvers) || solvers.length === 0)
     problems.push("solver: must be a solver's name or a list of them");
   if (!names(questions)) problems.push("questions: must be a list of questions");
-  const readOff = read_off ?? [];
-  if (!names(readOff)) problems.push("read_off: must be a list of the topic's questions");
+  const readOff = readOffOf(read_off ?? []);
+  if (readOff === undefined)
+    problems.push(
+      `read_off: must be a list of the topic's questions, each a name or a name with its condition, ${READ_OFF_WHEN.join(" or ")}`,
+    );
   else if (names(questions))
-    for (const ask of readOff.filter((q) => !questions.includes(q)))
+    for (const { ask } of readOff.filter((q) => !questions.includes(q.ask)))
       problems.push(`read_off: ${ask} is none of the topic's questions`);
   if (problems.length > 0) return problems;
   return {
@@ -71,8 +86,27 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
     picture: picture as number,
     solvers: solvers as string[],
     questions: questions as string[],
-    readOff: readOff as string[],
+    readOff: readOff as ReadOff[],
   };
+}
+
+/** The questions of read_off, each a name or a mapping of one name to its condition; none when it is no such list. */
+function readOffOf(value: unknown): ReadOff[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const out: ReadOff[] = [];
+  for (const item of value) {
+    if (typeof item === "string") {
+      out.push({ ask: item });
+      continue;
+    }
+    const entries: [string, unknown][] =
+      item !== null && typeof item === "object" ? Object.entries(item) : [];
+    const [ask, when] = entries[0] ?? ["", undefined];
+    const known = READ_OFF_WHEN.find((w) => w === when);
+    if (entries.length !== 1 || known === undefined) return undefined;
+    out.push({ ask, when: known });
+  }
+  return out;
 }
 
 /**

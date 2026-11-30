@@ -22,17 +22,19 @@ const other = sourceTask({
   },
 });
 
+const L = { similarity: 0.7, counts: 3 };
+
 test("two tasks are near duplicates by their scene, or by both their words and their pictures' words", () => {
   const a = comparedTask("the pool", pear);
   assert.equal(
-    near(a, comparedTask("the pool", { ...pear, id: "again" }), 0.7),
+    near(a, comparedTask("the pool", { ...pear, id: "again" }), L),
     "draws the same scene",
   );
-  assert.equal(near(a, comparedTask("the pool", other), 0.7), undefined);
+  assert.equal(near(a, comparedTask("the pool", other), L), undefined);
   const sameWords = comparedTask("the pool", { ...other, statement: pear.statement });
-  assert.equal(near(a, sameWords, 0.7), undefined, "alike words, but not alike pictures");
+  assert.equal(near(a, sameWords, L), undefined, "alike words, but not alike pictures");
   assert.match(
-    near(a, sameWords, 0.1)!,
+    near(a, sameWords, { ...L, similarity: 0.1 })!,
     /^reads alike, 1\.00 in its statement and 0\.\d\d in its pictures$/,
   );
   const told = comparedTask("the pool", {
@@ -41,8 +43,33 @@ test("two tasks are near duplicates by their scene, or by both their words and t
     scene: undefined as never,
   });
   const { scene: _scene, ...words } = told;
-  assert.match(near(told, { ...words, id: "b" }, 0.7)!, /^reads alike, 1\.00$/);
-  assert.equal(near(told, comparedTask("x", { ...other, show_picture: false }), 0.7), undefined);
+  assert.match(near(told, { ...words, id: "b" }, L)!, /^reads alike, 1\.00$/);
+  assert.equal(near(told, comparedTask("x", { ...other, show_picture: false }), L), undefined);
+});
+
+test("two tasks are near duplicates by the counts one tells its scene with, in the same order", () => {
+  const told = (statement: string, show_picture = false) =>
+    comparedTask("the pool", { ...pear, statement, show_picture, scene: undefined as never });
+  const jar = told("A jar holds 2 red, 3 blue and 4 green balls. How many to be sure?");
+  const box = told("A box has 2 red, 3 blue and 4 green pencils. How many must you take?");
+  assert.equal(
+    near(jar, box, L),
+    "names the same counts in the same order, 2 red, 3 blue, 4 green,",
+  );
+  assert.equal(near(jar, told("A box has 4 green, 3 blue and 2 red pencils."), L), undefined);
+  assert.equal(near(jar, box, { ...L, counts: 4 }), undefined);
+  const shown = {
+    ...comparedTask("the pool", pear),
+    shown: ["2 red", "3 blue", "4 green"],
+  };
+  assert.match(
+    near(shown, box, L)!,
+    /^names the same counts/,
+    "a picture's words against words alone",
+  );
+  assert.match(near(box, shown, L)!, /^names the same counts/);
+  const otherShown = { ...comparedTask("the pool", other), shown: shown.shown };
+  assert.equal(near(shown, otherShown, L), undefined, "two pictures' words");
 });
 
 test("a pair of the pool is found in each of its tasks that is not good, and in both when both are", () => {
@@ -51,7 +78,7 @@ test("a pair of the pool is found in each of its tasks that is not good, and in 
     [pear, twin].map((task, i) => ({
       compared: comparedTask("the pool", task),
       good: good[i]!,
-      threshold: 0.7,
+      likeness: L,
     }));
   const found = (good: [boolean, boolean]) => [...duplicates(pool(good), []).keys()];
   assert.deepEqual(found([false, false]), ["pear-apple", "twin"]);
@@ -67,8 +94,8 @@ test("a pair of the source names where each of its tasks is from, a reference ta
   const reference = { ...pear, id: "pear-reference" };
   const found = duplicates(
     [
-      { compared: comparedTask("the references", reference), good: false, threshold: 0.7 },
-      { compared: comparedTask("the pool", pear), good: false, threshold: 0.7 },
+      { compared: comparedTask("the references", reference), good: false, likeness: L },
+      { compared: comparedTask("the pool", pear), good: false, likeness: L },
     ],
     [],
   );
@@ -79,7 +106,7 @@ test("a pair of the source names where each of its tasks is from, a reference ta
 });
 
 test("a task of the source is compared with others beyond it", () => {
-  const a = [{ compared: comparedTask("the pool", pear), good: false, threshold: 0.7 }];
+  const a = [{ compared: comparedTask("the pool", pear), good: false, likeness: L }];
   const elsewhere = { ...comparedTask("olympiad-math", pear), id: "x" };
   assert.deepEqual(duplicates(a, [elsewhere]).get("pear-apple"), [
     "draws the same scene as x of olympiad-math",

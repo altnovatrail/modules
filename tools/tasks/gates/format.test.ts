@@ -3,7 +3,7 @@ import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { test } from "node:test";
 import { manifestOf, sourceTask, temporary } from "../testing.ts";
-import { breaches, checkFormat, moduleKitOnPath } from "./format.ts";
+import { breaches, checkFormat, convertAll, moduleKitOnPath } from "./format.ts";
 
 test("module-kit is found on the PATH, where it is executable", (t) => {
   const dir = temporary(t);
@@ -63,25 +63,15 @@ test("the format is module-kit's check of the module with every task that conver
     id: "broken",
     options: [{ scene: { kind: "balance" } }, ...sourceTask().options.slice(1)],
   });
-  const found = checkFormat(
-    module,
-    "test-module",
-    "grade-1",
-    [place(), place(broken)],
-    fakeModuleKit(temporary(t), 1),
-  );
+  const { converted, refused } = convertAll([place(), place(broken)], "test-module", "grade-1");
+  assert.deepEqual([...refused.keys()], ["broken"]);
+  const found = checkFormat(module, converted, fakeModuleKit(temporary(t), 1));
   assert.deepEqual(Object.fromEntries(found.tasks), {
     "pear-apple": ["#/id: task.rule: a breach", "media.rule: a picture"],
   });
   assert.deepEqual(found.module, []);
-  const failed = checkFormat(
-    module,
-    "test-module",
-    "grade-1",
-    [place()],
-    fakeModuleKit(temporary(t), 2),
-  );
+  const failed = checkFormat(module, converted, fakeModuleKit(temporary(t), 2));
   assert.deepEqual(failed.module, ["module-kit could not check the module: exit 2"]);
-  const missing = checkFormat(module, "test-module", "grade-1", [], join(temporary(t), "none"));
+  const missing = checkFormat(module, [], join(temporary(t), "none"));
   assert.match(missing.module.join(), /module-kit could not check the module: spawnSync .* ENOENT/);
 });

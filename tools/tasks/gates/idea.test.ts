@@ -18,7 +18,7 @@ test("an idea gives its kinds, share of pictures, solvers, questions and questio
     picture: 100,
     solvers: ["balance"],
     questions: ["heaviest", "lightest", "how-many", "heavier"],
-    readOff: ["heavier"],
+    readOff: [{ ask: "heavier" }],
   });
   const many = ideaOf(
     "id: paths\nkinds: [grid]\npicture: 100\nsolver: [grid, commands]\nquestions: [reaches]  # a comment\n",
@@ -32,6 +32,14 @@ test("an idea gives its kinds, share of pictures, solvers, questions and questio
     questions: ["reaches"],
     readOff: [],
   });
+  const counted = ideaOf(
+    "id: c\nkinds: [groups]\npicture: 100\nsolver: groups\nquestions: [how-many, read]\nread_off: [{how-many: alt-counts-key}, read]\n",
+    "c",
+  );
+  assert.deepEqual((counted as { readOff: unknown }).readOff, [
+    { ask: "how-many", when: "alt-counts-key" },
+    { ask: "read" },
+  ]);
 });
 
 test("a header is refused for what it lacks or gets wrong", () => {
@@ -43,11 +51,29 @@ test("a header is refused for what it lacks or gets wrong", () => {
       "picture: must be a share from 0 to 100",
       "solver: must be a solver's name or a list of them",
       "questions: must be a list of questions",
-      "read_off: must be a list of the topic's questions",
+      "read_off: must be a list of the topic's questions, each a name or a name with its condition, alt-counts-key",
     ],
   );
   assert.deepEqual(
     ideaOf("id: a\nkinds: []\npicture: 1\nsolver: s\nquestions: [q]\nread_off: [r]\n", "a"),
+    ["read_off: r is none of the topic's questions"],
+  );
+  for (const wrong of ["[{q: sometimes}]", "[{q: alt-counts-key, r: alt-counts-key}]", "[3]"])
+    assert.deepEqual(
+      ideaOf(
+        `id: a\nkinds: []\npicture: 1\nsolver: s\nquestions: [q, r]\nread_off: ${wrong}\n`,
+        "a",
+      ),
+      [
+        "read_off: must be a list of the topic's questions, each a name or a name with its condition, alt-counts-key",
+      ],
+      wrong,
+    );
+  assert.deepEqual(
+    ideaOf(
+      "id: a\nkinds: []\npicture: 1\nsolver: s\nquestions: [q]\nread_off: [{r: alt-counts-key}]\n",
+      "a",
+    ),
     ["read_off: r is none of the topic's questions"],
   );
   assert.deepEqual(ideaOf("- a list", "a"), ["the header is no mapping"]);
