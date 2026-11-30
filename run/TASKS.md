@@ -7,14 +7,6 @@ Open tasks outside the current epic, each as its body, in Russian.
 
 ## Tasks outside an epic
 
-#### T112. Каркас `olympiad-tasks-1` 2.0.0 и замыслы 21 темы
-
-- **Цель:** у модуля 1 класса — манифест 2.0.0, граф 21 навыка, ловушки, приёмы, шаги и замысел каждой темы, прочитанный автором.
-- **Сделать:** `manifest.yaml` 2.0.0 — `retired_skills` для `hello`, ID `hello-world` больше не используется, без цифр в tagline, description и шаблонах ступеней; `skill-graph.yaml` — 21 навык с предпосылками и ярусами; `traps.yaml` из «Mistakes» тем, своими словами; `techniques.yaml` из «Ways»; `solving-steps.yaml`; `sources/olympiad-tasks/course.md` — правила курса, доли картинок по классам; `sources/olympiad-tasks-1/module.md` и `rules.md`; 21 замысел `topics/<id>.md`.
-- **Мой шаг:** прочитать замыслы.
-- **Как проверить:** `just modules-check`; `just -f spec/justfile docs-check-repo`.
-- **Разделы:** R44.
-
 #### T113. Эталонные задачи
 
 - **Цель:** у каждой темы 3–5 эталонных задач, которые задают стиль генерации и входят в модуль.
