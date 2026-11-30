@@ -1,4 +1,6 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { describe } from "@altnovatrail/picture-kit";
 import type { SourceTask } from "../schema/task-source.ts";
@@ -9,6 +11,7 @@ import {
   alt,
   author,
   catalogue,
+  countsOfFacts,
   type Known,
   options,
   pathOf,
@@ -47,6 +50,7 @@ const LIMITS: Limits = {
   read_off_share: 25,
   pool_minimum: 10,
   key_position_share: 30,
+  american_words: { cookie: "biscuit", candy: "sweet", color: "colour", truck: "lorry" },
 };
 
 const KNOWN: Known = {
@@ -298,13 +302,82 @@ test("G4 passes an alt that names every fact and a statement and alt with no key
 
 test("G4 finds a key a number in the alt or the statement, unless the topic reads it off the picture", () => {
   const read = ducks(3, 1, [1, 2, 3, 4, 5], 2);
-  assert.deepEqual(alt(read, IDEA), ["the alt holds the key, 3"]);
+  assert.deepEqual(alt(read, IDEA), ["the alt holds the key, 3, as a count of chicks"]);
   assert.deepEqual(alt(read, { ...IDEA, readOff: ["how-many"] }), []);
   const told = {
     ...ducks(3, 2, [2, 3, 4, 5, 6], 4),
     statement: "Two ducks weigh as much as 6 chicks. How many chicks?",
   };
-  assert.deepEqual(alt(told, IDEA), ["the statement holds the key, 6"]);
+  assert.deepEqual(alt(told, IDEA), ["the statement holds the key, 6, as a count of chicks"]);
+});
+
+/** A task of a topic example: its statement, scene shown, question, givens, options and key. */
+type Example = Pick<
+  SourceTask,
+  "statement" | "scene" | "question" | "givens" | "options" | "key"
+> & {
+  topic: string;
+  example: number;
+  solver: string;
+};
+
+const EXAMPLES: Example[] = JSON.parse(
+  readFileSync(join(import.meta.dirname, "key-examples.json"), "utf8"),
+);
+
+function exampleTask(example: Example, change: Partial<SourceTask> = {}): [SourceTask, Idea] {
+  const { topic, example: _n, solver, ...task } = example;
+  const idea: Idea = {
+    id: topic,
+    kinds: [],
+    picture: 100,
+    solvers: [solver],
+    questions: [task.question.ask],
+    readOff: [],
+  };
+  return [sourceTask({ topic, ...task, traps: [], leak_phrases: [], ...change }), idea];
+}
+
+for (const example of EXAMPLES)
+  test(`G4 passes ${example.topic} ${example.example}, whose key stands only as an input or another count`, () => {
+    const [task, idea] = exampleTask(example);
+    assert.deepEqual(
+      alt(task, idea).filter((m) => m.includes("holds the key")),
+      [],
+    );
+  });
+
+test("G4 finds a number key that the statement gives as the count asked, unless the givens hold it", () => {
+  const cuts = EXAMPLES.find((e) => e.topic === "posts-and-gaps")!;
+  const [told, idea] = exampleTask(cuts, {
+    statement: "Grandpa cuts a long stick into 6 pieces. He makes 5 cuts. How many cuts?",
+    show_picture: false,
+  });
+  assert.deepEqual(alt(told, idea), ["the statement holds the key, 5, as a count of cuts"]);
+  const given = exampleTask(cuts, {
+    statement: "Grandpa makes 5 cuts in 6 pieces. How many cuts?",
+    givens: { pieces: 6, cuts: 5 },
+    show_picture: false,
+  });
+  assert.deepEqual(
+    alt(...given).filter((m) => m.includes("holds the key")),
+    [],
+  );
+});
+
+test("G4 finds a count the alt makes of the thing asked, but not one a fact the solver read makes", () => {
+  const cubes = EXAMPLES.find((e) => e.topic === "cubes-and-dice")!;
+  const [task, idea] = exampleTask(cubes);
+  const reads = proofOf(task, idea)!.reads;
+  assert.equal(countsOfFacts(task.scene, reads, 3, "places"), 0);
+  const dominoes = EXAMPLES.find((e) => e.topic === "dominoes" && e.example === 2)!;
+  const [chain, chainIdea] = exampleTask(dominoes);
+  assert.equal(countsOfFacts(chain.scene, proofOf(chain, chainIdea)!.reads, 2, "dots"), 1);
+  const duck = {
+    kind: "balance",
+    scales: [{ left: ["animal.duck"], right: ["animal.chick", "animal.chick"], tilt: "level" }],
+  };
+  assert.equal(countsOfFacts(duck, ["scales[0]"], 2, "chicks"), 0);
 });
 
 test("G4 finds a key 'it cannot be told' or of two words in what the learner reads, and a leak phrase", () => {
@@ -358,6 +431,26 @@ test("G5 passes a short statement of small numbers, and finds long sentences, bi
   assert.match(reading(hard, LIMITS).join(), /reads at grade \d+\.\d by Flesch–Kincaid, above 3/);
   assert.deepEqual(reading(long, { ...LIMITS, words_per_sentence: 20, words_per_statement: 10 }), [
     "the statement has 20 words, more than 10",
+  ]);
+});
+
+test("G5 finds an American word in the statement, a fact or an option, naming the British one", () => {
+  const american = sourceTask({
+    statement: "Which cookie is heavier?",
+    facts: ["The candies are red."],
+    options: [
+      { thing: "fruit.pear" },
+      { thing: "transport.truck" },
+      { text: "The same color" },
+      { undecided: true },
+      { number: 2 },
+    ],
+  });
+  assert.deepEqual(reading(american, LIMITS), [
+    `the statement: "cookie" is American; the module writes British English, "biscuit"`,
+    `facts[0]: "candies" is American; the module writes British English, "sweet"`,
+    `options[1]: "Truck" is American; the module writes British English, "lorry"`,
+    `options[2]: "color" is American; the module writes British English, "colour"`,
   ]);
 });
 

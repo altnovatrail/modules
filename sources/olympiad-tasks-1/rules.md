@@ -36,7 +36,9 @@ force.
 - The picture shows the facts, never the key step: no balance that answers the question, no clock
   already turned, no count already made. The statement does not repeat what the picture shows.
 - The picture's words, which `picture-kit` writes, name every fact the solver reads, and never the
-  key, but for a question of the idea's `read_off`, where reading the picture is the skill. Such
+  key, but for a question of the idea's `read_off`, where reading the picture is the skill. A
+  number key may stand as a fact the learner reads — a domino's half, a label, a given —, never as
+  the count the question asks for: no "4 triangles" when it asks how many triangles. Such
   tasks are at most a quarter of a topic's.
 - Only the kinds of the idea's header, and only objects a child of six knows by sight.
 
@@ -63,4 +65,6 @@ force.
   reference tasks, `olympiad-math` and MathTrail.
 - A unit of weight, a real currency, a minute that is not o'clock or half past, a month's order, a
   year or an age: they belong to later grades.
-- American spelling: the module writes British English, colour and grey.
+- American words and spelling: the module writes British English — biscuit, sweets, ladybird,
+  lorry, colour, grey. `american_words` of `gates.json` lists the American words with the British
+  one for each, and the reading gate refuses one in the statement, a fact or an option.

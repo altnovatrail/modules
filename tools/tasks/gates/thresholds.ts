@@ -29,6 +29,8 @@ export type Limits = {
   read_off_share: number;
   pool_minimum: number;
   key_position_share: number;
+  /** Words of American English, each with the British word the module writes in its place. */
+  american_words: Record<string, string>;
 };
 
 /** The thresholds of a module, as gates.json holds them. */

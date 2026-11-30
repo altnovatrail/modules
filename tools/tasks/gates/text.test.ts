@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  americanWords,
+  askedWord,
+  countsAt,
   jaccard,
   numbers,
   numberWord,
   readingGrade,
   sentences,
+  singular,
   syllables,
   trigrams,
   words,
@@ -78,4 +82,42 @@ test("two texts are alike by their word trigrams", () => {
   assert.equal(jaccard(a, trigrams("How many chicks are there?")), 0);
   assert.equal(jaccard(new Set(), new Set()), 0);
   assert.equal(jaccard(new Set(["a", "b"]), new Set(["b", "c"])), 1 / 3);
+});
+
+test("a regular plural is read in the singular", () => {
+  assert.deepEqual(
+    ["Cubes", "boxes", "candies", "matches", "glass", "bus", "fish", "cut", "days"].map(singular),
+    ["cube", "box", "candy", "match", "glass", "bus", "fish", "cut", "day"],
+  );
+});
+
+test("the thing a statement asks to count follows its how many", () => {
+  assert.equal(askedWord("A duck swims. How many small triangles can you see?"), "triangles");
+  assert.equal(askedWord("How many more animals are in pond B than in pond A?"), "animals");
+  assert.equal(askedWord("How many fish are in the pond?"), "fish");
+  assert.equal(askedWord("How many bands make a square?"), "bands");
+  assert.equal(askedWord("How many must you take to be sure?"), undefined);
+  assert.equal(askedWord("Which card goes in the circle?"), undefined);
+});
+
+test("a text counts a word by a number standing before it, two other words at most between", () => {
+  assert.equal(countsAt("There are 4 small triangles.", 4, "triangles"), 1);
+  assert.equal(countsAt("Three cubes long and three cubes high", 3, "cube"), 2);
+  assert.equal(countsAt("A brown log with 5 cut lines across it", 5, "cuts"), 1);
+  assert.equal(countsAt("2 groups: a group with 5 dogs", 2, "dogs"), 0);
+  assert.equal(countsAt("a tulip (5), a tulip (6)", 5, "tulips"), 0);
+  assert.equal(countsAt("cards: 1, 2 and 3 dots", 2, "dots"), 0);
+  assert.equal(countsAt("4 of the big triangles", 4, "triangles"), 0);
+  assert.equal(countsAt("2 3 dots", 2, "dots"), 0);
+  assert.equal(countsAt("C (1.5, 4) and 4 very big red triangles", 4, "triangles"), 0);
+});
+
+test("an American word is found in the singular and a regular plural, with its British word", () => {
+  const american = { cookie: "biscuit", fries: "chips", gray: "grey" };
+  assert.deepEqual(americanWords("Two cookies, Fries and a gray cat; cooking.", american), [
+    { word: "cookies", british: "biscuit" },
+    { word: "Fries", british: "chips" },
+    { word: "gray", british: "grey" },
+  ]);
+  assert.deepEqual(americanWords("A constructor and toString", american), []);
 });

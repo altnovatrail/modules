@@ -18,7 +18,15 @@ import { canonical } from "../review.ts";
 import type { SourceTask, SourceTrap } from "../schema/task-source.ts";
 import { choicesOf, offeredOf, proofTask, solverOptions } from "../source.ts";
 import type { Catalogue, Idea } from "./idea.ts";
-import { numbers, readingGrade, sentences, words } from "./text.ts";
+import {
+  americanWords,
+  askedWord,
+  countsAt,
+  numbers,
+  readingGrade,
+  sentences,
+  words,
+} from "./text.ts";
 import type { Limits } from "./thresholds.ts";
 
 /** What G1 checks a task against: its topic's idea, the module's catalogues, the pool's IDs. */
@@ -276,11 +284,97 @@ export function shownAlts(task: SourceTask): string[] {
 
 const UNDECIDED_WORDS = /\b(?:cannot|can not|can't) (?:be told|tell)\b/i;
 
+/** The number a leaf of a scene, a question or givens holds: a number, or digits, as a label "5". */
+function numberIn(value: Leaf["value"]): number | undefined {
+  if (typeof value === "number") return value;
+  return typeof value === "string" && /^\d+$/.test(value) ? Number(value) : undefined;
+}
+
+/** The numbers of the question and the givens: what the statement tells the learner to work from. */
+function toldNumbers(task: SourceTask): Set<number> {
+  const out = new Set<number>();
+  for (const leaf of leavesOf([task.question, task.givens ?? null], [], [])) {
+    const value = numberIn(leaf.value);
+    if (value !== undefined) out.add(value);
+  }
+  return out;
+}
+
+/**
+ * How many times picture-kit's words for a scene count a word by the number n because a fact the
+ * solver read holds n: each such fact, changed to the nearest value picture-kit still draws, takes
+ * away the counts it made. A count no read fact makes — "3 chicks" of three chicks drawn — is
+ * picture-kit's own, a result, not an input.
+ */
+export function countsOfFacts(
+  scene: unknown,
+  reads: readonly string[],
+  n: number,
+  word: string,
+): number {
+  const before = countsAt(describe(scene), n, word);
+  let made = 0;
+  for (const read of reads) {
+    const path = pathOf(read);
+    for (const leaf of leavesOf(at(scene, path), path, [])) {
+      if (numberIn(leaf.value) !== n) continue;
+      const tries = [n + 1, n - 1, n + 2].map((to) =>
+        typeof leaf.value === "number" ? to : String(to),
+      );
+      for (const to of tries) {
+        const other = changed(scene, leaf.path, to);
+        if (check(other).length > 0) continue;
+        made += Math.max(0, before - countsAt(describe(other), n, word));
+        break;
+      }
+    }
+  }
+  return made;
+}
+
+/**
+ * The places where what the learner reads names a number key as the answer: a count of the thing
+ * the statement's "how many" asks for by the key — "4 small triangles" for how many triangles —,
+ * in the statement unless the key is a number the question or the givens hold, in the alt of the
+ * statement's picture unless every such count is a fact the solver read, as "2 dots on the left
+ * half" of a domino. A key that stands as another count, a label or a place — "2 groups", "tulip
+ * (5)", "(4, 0)" — is no leak; nor is any number of a question that asks no "how many" of a thing,
+ * which the blind solve of G10 judges.
+ */
+function numberLeaks(
+  task: SourceTask,
+  key: number,
+  texts: { what: string; text: string }[],
+  reads: readonly string[] | undefined,
+): string[] {
+  const word = askedWord(task.statement);
+  if (word === undefined) return [];
+  const told = toldNumbers(task).has(key);
+  const sceneAlt =
+    task.show_picture && task.scene && check(task.scene).length === 0
+      ? describe(task.scene)
+      : undefined;
+  const out: string[] = [];
+  for (const { what, text } of texts) {
+    const count = countsAt(text, key, word);
+    if (count === 0) continue;
+    const input =
+      what === "the statement"
+        ? told
+        : text === sceneAlt &&
+          reads !== undefined &&
+          countsOfFacts(task.scene, reads, key, word) >= count;
+    if (!input) out.push(`${what} holds the key, ${key}, as a count of ${word}`);
+  }
+  return out;
+}
+
 /**
  * G4: the alternative text of the statement's picture names every fact the solver read, and with no
  * picture shown the statement names every thing; neither the statement nor an alternative text
- * holds the key — a number, two words or more, "it cannot be told" — unless the topic reads the
- * question's answer off the picture; and no leak phrase stands in either.
+ * names the key — a number as the count the question asks for, two words or more, "it cannot be
+ * told" — unless the topic reads the question's answer off the picture; and no leak phrase stands
+ * in either.
  */
 export function alt(task: SourceTask, idea: Idea | undefined): string[] {
   const out: string[] = [];
@@ -305,9 +399,8 @@ export function alt(task: SourceTask, idea: Idea | undefined): string[] {
   ];
   if (!idea?.readOff.includes(task.question.ask)) {
     const key = task.options[task.key]!;
+    if ("number" in key) out.push(...numberLeaks(task, key.number, texts, found?.reads));
     for (const { what, text } of texts) {
-      if ("number" in key && numbers(text).includes(key.number))
-        out.push(`${what} holds the key, ${key.number}`);
       if ("undecided" in key && UNDECIDED_WORDS.test(text))
         out.push(`${what} holds the key, that it cannot be told`);
       if (
@@ -329,7 +422,9 @@ export function alt(task: SourceTask, idea: Idea | undefined): string[] {
 /**
  * G5: a learner of the module reads the statement alone — words in a sentence and in the statement,
  * the largest number in it, its facts and its options, and its Flesch–Kincaid grade, the module's
- * and the topic's words and the words of the things it shows counted as one syllable.
+ * and the topic's words and the words of the things it shows counted as one syllable —, and reads
+ * British English: no word of american_words in the statement, a fact or an option as the converter
+ * writes it, a thing by picture-kit's word.
  */
 export function reading(task: SourceTask, limits: Limits): string[] {
   const out: string[] = [];
@@ -354,6 +449,14 @@ export function reading(task: SourceTask, limits: Limits): string[] {
     out.push(
       `the statement reads at grade ${grade.toFixed(1)} by Flesch–Kincaid, above ${limits.reading_grade}`,
     );
+  const read = [
+    { where: "the statement", text: task.statement },
+    ...(task.facts ?? []).map((text, i) => ({ where: `facts[${i}]`, text })),
+    ...optionTexts(task.options, "", []).map((text, i) => ({ where: `options[${i}]`, text })),
+  ];
+  for (const { where, text } of read)
+    for (const { word, british } of americanWords(text, limits.american_words))
+      out.push(`${where}: "${word}" is American; the module writes British English, "${british}"`);
   return out;
 }
 

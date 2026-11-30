@@ -113,3 +113,90 @@ export function jaccard(a: ReadonlySet<string>, b: ReadonlySet<string>): number 
   for (const item of a) if (b.has(item)) shared++;
   return shared / (a.size + b.size - shared);
 }
+
+/**
+ * Words that end the words of a thing: a verb that asks, an article, a preposition, a conjunction,
+ * a pronoun. "How many must you take" names no thing, and "3 green balls and 2" counts balls.
+ */
+const FUNCTION_WORDS = new Set(
+  (
+    "a an the and or but of in on at to for from with by into onto under over as than then " +
+    "is are was were be been do does did can could must will would should may might has have had " +
+    "there here it its you he she they we i his her their them this that these those not no each"
+  ).split(" "),
+);
+
+/** A word in the singular where its plural is regular — cubes, boxes, candies —, in lower case. */
+export function singular(word: string): string {
+  const w = word.toLowerCase();
+  if (/[^aeiou]ies$/.test(w)) return `${w.slice(0, -3)}y`;
+  if (/(?:ch|sh|ss|x|z)es$/.test(w)) return w.slice(0, -2);
+  if (/[^su]s$/.test(w) && w.length > 3) return w.slice(0, -1);
+  return w;
+}
+
+/** The number a word of a text is, in digits or in words; none for any other word. */
+function numberOf(word: string): number | undefined {
+  return /^\d+$/.test(word) ? Number(word) : numberWord(word);
+}
+
+/** The clauses of a text, between its marks of punctuation, each as its words. */
+function clauses(text: string): string[][] {
+  return text.split(/[,;:!?()"“”]|\.(?!\d)/u).map(words);
+}
+
+/**
+ * The word of the thing a statement asks to count: after "how many", and "more", "fewer" or
+ * "less", the first of the next words up to a function word that is a plural in -s, or the first
+ * of them — dots, small triangles, fish; none where the question is no "how many" or counts no
+ * named thing, as "How many must you take?".
+ */
+export function askedWord(statement: string): string | undefined {
+  for (const clause of clauses(statement)) {
+    const lower = clause.map((word) => word.toLowerCase());
+    const at = lower.findIndex((word, i) => word === "how" && lower[i + 1] === "many");
+    if (at < 0) continue;
+    let i = at + 2;
+    if (["more", "fewer", "less"].includes(lower[i] ?? "")) i++;
+    const span: string[] = [];
+    for (; i < lower.length && span.length < 3 && !FUNCTION_WORDS.has(lower[i]!); i++)
+      span.push(lower[i]!);
+    return span.find((word) => /[^su]s$/.test(word)) ?? span[0];
+  }
+  return undefined;
+}
+
+/**
+ * How many times a text counts a word by a number: the number, in digits or in words, then at
+ * most two other words of its clause that are no number and no function word, then the word, in
+ * the singular or the plural — "4 small triangles", "three cubes high", "5 cut lines" for cuts.
+ */
+export function countsAt(text: string, number: number, word: string): number {
+  const thing = singular(word);
+  let count = 0;
+  for (const clause of clauses(text))
+    clause.forEach((token, i) => {
+      if (numberOf(token) !== number) return;
+      for (const next of clause.slice(i + 1, i + 4)) {
+        if (numberOf(next) !== undefined || FUNCTION_WORDS.has(next.toLowerCase())) return;
+        if (singular(next) === thing) {
+          count++;
+          return;
+        }
+      }
+    });
+  return count;
+}
+
+/** The words of a text that a map of American words holds, as they stand or in the singular, each with the British word. */
+export function americanWords(
+  text: string,
+  american: Readonly<Record<string, string>>,
+): { word: string; british: string }[] {
+  return words(text).flatMap((word) => {
+    const lower = word.toLowerCase();
+    const forms = [lower, lower.replace(/s$/, ""), lower.replace(/es$/, ""), singular(lower)];
+    const form = forms.find((f) => Object.hasOwn(american, f));
+    return form === undefined ? [] : [{ word, british: american[form]! }];
+  });
+}
