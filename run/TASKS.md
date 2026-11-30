@@ -7,14 +7,6 @@ Open tasks outside the current epic, each as its body, in Russian.
 
 ## Tasks outside an epic
 
-#### T108. TypeScript в `modules`: писатель задач и его проверки
-
-- **Цель:** в `modules` можно писать и проверять код на TypeScript — писатель задач `tools/tasks/` с `@altnovatrail/picture-kit` из npm — и рисовать PNG одинаково на любой машине.
-- **Почему:** решение spec о модуле 1 класса курса «Олимпиадные задачи»: модуль пишут агенты ИИ из замыслов тем при подготовке, писатель задач живёт здесь, картинки — PNG при подготовке.
-- **Сделать:** запись R44 — второй язык репозитория и его границы; `package.json` и lock точных версий (Node — версия контейнера), tsc, Biome, `node --test` с lcov для Codecov; рецепты `just` и задача CI; лицензии — проверка npm и названное исключение растеризатора (`@resvg/resvg-js`, MPL-2.0, инструмент разработки, в пакеты модулей не входит); `release-verify-npm` для `@altnovatrail/picture-kit`; шрифт Golos Text (OFL-1.1) — входной файл по адресу на коммите с sha256, как Noto в `picture-kit`; проба: PNG сцен галереи `picture-kit` на amd64 и arm64 — байт в байт или нет; итог пробы — в `docs/measurements.md`.
-- **Как проверить:** `just test`; новый рецепт проверок TypeScript; `just -f spec/justfile docs-check-repo`.
-- **Разделы:** решение spec о модуле 1 класса; `.claude/rules/ci.md`.
-
 #### T109. Источник модуля и преобразователь
 
 - **Цель:** из источника `sources/<module>/` программа пишет задачи YAML формата 0.5 и картинки PNG модуля, байт в байт одинаково при повторе.
