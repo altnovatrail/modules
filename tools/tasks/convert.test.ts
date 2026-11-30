@@ -27,7 +27,16 @@ import {
 import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
 import { proofTask, SourceError } from "./source.ts";
-import { GRADE_1, made, manifestOf, ROOT, reviewed, sourceTask, temporary } from "./testing.ts";
+import {
+  BALANCE,
+  GRADE_1,
+  made,
+  manifestOf,
+  ROOT,
+  reviewed,
+  sourceTask,
+  temporary,
+} from "./testing.ts";
 
 const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
@@ -289,9 +298,7 @@ test("the lock holds the sums of each picture's SVG and PNG, and of nothing else
   );
   for (const path of pngs)
     assert.equal(sums[path.slice("media/".length)]!.png_sha256, sha256(files.get(path)!));
-  const tasks = JSON.parse(
-    readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
-  ) as SourceTask[];
+  const tasks = BALANCE.all;
   for (const task of tasks)
     assert.equal(
       sums[`pictures/${task.id}.png`]!.svg_sha256,
@@ -403,9 +410,7 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   cpSync(join(ROOT, "LICENSE"), join(module, "LICENSE"));
   const output = build(GRADE_1.source, bandOf(module), true);
   write(output, temporary(t), module);
-  const tasks = JSON.parse(
-    readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
-  ) as SourceTask[];
+  const tasks = BALANCE.all;
   const traps = [
     ...new Set(tasks.flatMap((task) => task.traps.flatMap((trap) => (trap ? [trap.trap] : [])))),
   ];

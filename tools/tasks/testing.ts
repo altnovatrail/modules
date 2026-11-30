@@ -1,7 +1,7 @@
 // What the tests of the writer of tasks share: a task of a source to vary, a source folder and a
 // module folder made in a temporary folder, and the source of grade 1 that this repository holds.
 
-import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { digestOf, REVIEW, type Verdict } from "./review.ts";
@@ -14,6 +14,16 @@ export const ROOT = resolve(import.meta.dirname, "..", "..");
 export const GRADE_1 = {
   source: join(ROOT, "sources", "olympiad-tasks-1"),
   module: join(ROOT, "modules", "olympiad-tasks-1"),
+};
+
+const tasksOf = (file: string) =>
+  JSON.parse(readFileSync(join(GRADE_1.source, "topics", file), "utf8")) as SourceTask[];
+
+/** The tasks of the topic balance of grade 1: its reference tasks, then the rest of its pool. */
+export const BALANCE = {
+  reference: tasksOf("balance.reference.json"),
+  pool: tasksOf("balance.tasks.json"),
+  all: [...tasksOf("balance.reference.json"), ...tasksOf("balance.tasks.json")],
 };
 
 export const MADE = {
@@ -106,8 +116,9 @@ export function reviewed(
 
 /**
  * A source of the module "test-module" and its module folder with the manifest of grade 1, in a
- * temporary folder: each topic's tasks as its file, retired.json when retired is given, and, unless
- * approved is false, the author's verdict good on every task.
+ * temporary folder: each topic's tasks as its file, topics/<topic>.tasks.json — or, by a key
+ * <topic>.reference, its reference tasks as topics/<topic>.reference.json —, retired.json when
+ * retired is given, and, unless approved is false, the author's verdict good on every task.
  */
 export function made(
   t: { after: (fn: () => void) => void },
@@ -120,7 +131,14 @@ export function made(
   const module = join(root, "modules", "test-module");
   mkdirSync(join(source, "topics"), { recursive: true });
   for (const [topic, tasks] of Object.entries(topics))
-    writeFileSync(join(source, "topics", `${topic}.tasks.json`), JSON.stringify(tasks));
+    writeFileSync(
+      join(
+        source,
+        "topics",
+        topic.endsWith(".reference") ? `${topic}.json` : `${topic}.tasks.json`,
+      ),
+      JSON.stringify(tasks),
+    );
   if (retired !== undefined) writeFileSync(join(source, "retired.json"), JSON.stringify(retired));
   if (approved)
     reviewed(

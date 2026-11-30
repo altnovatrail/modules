@@ -34,10 +34,11 @@ export function text(report: Report): string {
     `The gates of ${report.module}: ${tasks} tasks in ${report.topics.length} ${report.topics.length === 1 ? "topic" : "topics"}, ${good} of them good`,
     "",
     ...pad([
-      ["topic", "tasks", "good", "passed", "pictures", "read-off", "failed by gate"],
+      ["topic", "tasks", "references", "good", "passed", "pictures", "read-off", "failed by gate"],
       ...report.topics.map((t) => [
         t.topic,
         String(t.tasks),
+        String(t.references),
         String(t.good),
         String(t.passed),
         `${t.pictures}%${t.picture_target === null ? "" : ` of ${t.picture_target}%`}`,

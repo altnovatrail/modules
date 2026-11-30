@@ -27,14 +27,14 @@ test("every package is pinned to an exact version", () => {
   }
 });
 
-// The recipe refuses what it cannot do before it installs a package: the converter, the gates and
-// the review page themselves are tested by tools/tasks/convert.test.ts, tools/tasks/gates/*.test.ts
-// and tools/tasks/page/*.test.ts.
-test("just tasks builds, runs the gates and serves the review only, and only of a module with a source", (t) => {
+// The recipe refuses what it cannot do before it installs a package: the converter, the gates, the
+// review page and the stamp themselves are tested by tools/tasks/convert.test.ts,
+// tools/tasks/gates/*.test.ts, tools/tasks/page/*.test.ts and tools/tasks/stamp.test.ts.
+test("just tasks builds, runs the gates, serves the review and stamps only, and only of a module with a source", (t) => {
   const repo = repository(t);
   const other = run(repo, "tasks", ["draw", "olympiad-tasks-1"]);
   assert.equal(other.status, 2);
-  assert.match(other.stderr, /tasks: the command is build, gates or review, not "draw"/);
+  assert.match(other.stderr, /tasks: the command is build, gates, review or stamp, not "draw"/);
   mkdirSync(join(repo, "modules", "olympiad-tasks-1"), { recursive: true });
   const unsourced = run(repo, "tasks", ["build", "olympiad-tasks-1"]);
   assert.equal(unsourced.status, 2);
@@ -45,6 +45,10 @@ test("just tasks builds, runs the gates and serves the review only, and only of 
   const unreviewed = run(repo, "tasks", ["review", "olympiad-tasks-1"]);
   assert.equal(unreviewed.status, 2);
   assert.match(unreviewed.stderr, /tasks: olympiad-tasks-1 needs a source/);
+  mkdirSync(join(repo, "sources", "olympiad-tasks-1"), { recursive: true });
+  const unnamed = run(repo, "tasks", ["stamp", "olympiad-tasks-1"]);
+  assert.equal(unnamed.status, 2);
+  assert.match(unnamed.stderr, /tasks: stamp olympiad-tasks-1 needs a file of tasks of sources\/olympiad-tasks-1\/topics\//);
 });
 
 test("just tasks-sources has nothing to check without sources", (t) => {

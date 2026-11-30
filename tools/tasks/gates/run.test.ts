@@ -16,6 +16,7 @@ import {
   ROOT,
   reviewed,
   sourceTask,
+  BALANCE as TESTING_BALANCE,
   temporary,
 } from "../testing.ts";
 import { moduleKitOnPath } from "./format.ts";
@@ -24,9 +25,7 @@ import { main, text } from "./main.ts";
 import { runGates } from "./run.ts";
 import { limitsOf, readThresholds } from "./thresholds.ts";
 
-const BALANCE = JSON.parse(
-  readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
-) as SourceTask[];
+const BALANCE = TESTING_BALANCE.all;
 
 const PASSED = { blind: { passed: true, agent: "a test", date: "2026-11-30" } };
 const AI = { ...PASSED, originality: { passed: true, agent: "a test", date: "2026-11-30" } };
@@ -34,13 +33,14 @@ const AI = { ...PASSED, originality: { passed: true, agent: "a test", date: "202
 const run = (source: string, module: string, options = {}) =>
   runGates(loadPool(source, module), options);
 
-// The tasks of balance, under the idea of balance, pass every gate of a task and of the pool. G7 has
-// its own test, with module-kit; G14 waits for the author.
+// The tasks of balance, its reference tasks and the rest of its pool, under the idea of balance, pass
+// every gate of a task and of the pool. G7 has its own test, with module-kit; G14 waits for the
+// author.
 test("the tasks of balance pass the gates of a task and of the pool under their idea", (t) => {
   const idea = readFileSync(join(GRADE_1.source, "topics", "balance.md"), "utf8");
   const { source, module } = gatedSource(
     t,
-    { balance: BALANCE },
+    { "balance.reference": TESTING_BALANCE.reference, balance: TESTING_BALANCE.pool },
     { approved: false, ideas: { balance: idea } },
   );
   const report = run(source, module);
@@ -53,6 +53,7 @@ test("the tasks of balance pass the gates of a task and of the pool under their 
     {
       topic: "balance",
       tasks: 10,
+      references: 4,
       good: 0,
       passed: 0,
       failed: { G14: 10 },
@@ -321,6 +322,52 @@ test("G7 is module-kit's check, each breach in its task, the others in the modul
   );
 });
 
+// A reference task is a task of its topic: G8 compares it with the pool and the other reference
+// tasks, and a pool's task with both, never a task with itself; G9 counts it among its topic's.
+test("reference tasks are tasks of their topic to every gate", (t) => {
+  const { source, module } = gatedSource(
+    t,
+    {
+      "balance.reference": [sourceTask(), sourceTask({ id: "twin-reference" })],
+      balance: [sourceTask({ id: "twin-pool" })],
+    },
+    { approved: false },
+  );
+  const report = run(source, module);
+  const g8 = (task: string) =>
+    report.findings.filter((f) => f.gate === "G8" && f.task === task).map((f) => f.message);
+  assert.deepEqual(g8("pear-apple"), [
+    "draws the same scene as twin-reference of the references",
+    "draws the same scene as twin-pool of the pool",
+  ]);
+  assert.deepEqual(g8("twin-pool"), [
+    "draws the same scene as pear-apple of the references",
+    "draws the same scene as twin-reference of the references",
+  ]);
+  const row = report.topics.find((r) => r.topic === "balance")!;
+  assert.equal(row.tasks, 3);
+  assert.equal(row.references, 2);
+  assert.deepEqual(
+    report.tasks.map((r) => [r.id, r.reference]),
+    [
+      ["pear-apple", true],
+      ["twin-reference", true],
+      ["twin-pool", false],
+    ],
+  );
+  const pool = [2, 3, 4, 5, 2, 3, 4, 5, 2, 3].map((difficulty, i) =>
+    sourceTask({ id: `pool-${i}`, difficulty }),
+  );
+  const g9 = (topics: Record<string, SourceTask[]>) => {
+    const made = gatedSource(t, topics, { approved: false });
+    return run(made.source, made.module)
+      .findings.filter((f) => f.gate === "G9")
+      .map((f) => f.message);
+  };
+  assert.deepEqual(g9({ balance: pool }), ["no task of difficulty 1"]);
+  assert.deepEqual(g9({ balance: pool, "balance.reference": [sourceTask()] }), []);
+});
+
 test("G8 compares with MathTrail's tasks where their folder is given", (t) => {
   const { source, module } = gatedSource(t, {
     balance: [
@@ -359,7 +406,7 @@ test("the report is a table of the topics, the findings and the notes, as text o
   const ok = main([source, module], { PATH: "" });
   assert.equal(ok.status, 0, ok.err);
   assert.match(ok.out, /^The gates of test-module: 2 tasks in 1 topic, 1 of them good\n/);
-  assert.match(ok.out, /\nbalance\s+2\s+1\s+1\s+100% of 100%\s+0%\s+G8 1, G14 1\n/);
+  assert.match(ok.out, /\nbalance\s+2\s+0\s+1\s+1\s+100% of 100%\s+0%\s+G8 1, G14 1\n/);
   assert.match(ok.out, /\n {2}wait {2}G14 {2}late: no verdict of the author yet\n/);
   assert.match(ok.out, /\nNotes:\n {2}G7: /);
   assert.match(ok.out, /The gates pass\.\n$/);
@@ -378,6 +425,7 @@ test("the report is a table of the topics, the findings and the notes, as text o
     "id",
     "topic",
     "file",
+    "reference",
     "status",
     "digest",
     "verdict",

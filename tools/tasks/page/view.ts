@@ -1,7 +1,9 @@
 // What the review page shows of a module's source: every task as the learner sees it — its
 // statement, its pictures with their words, its five options with the words of each trap — and
 // what the author judges it by — the key, the solution and its picture, the solver's proof, what
-// helps, and what the gates found —, with a row of each topic. It is read from the source again
+// helps, and what the gates found —, with a row of each topic. A topic's reference tasks come first,
+// each marked as one, and a task written by an older idea of its topic than the present one is
+// marked so. It is read from the source again
 // whenever a file it reads changes, and the pictures of a text already drawn are kept.
 
 import { createHash } from "node:crypto";
@@ -14,7 +16,8 @@ import { proofOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
-import { type Placed, SourceError, TASKS } from "../source.ts";
+import { isReference, type Placed, SourceError, topicOfFile } from "../source.ts";
+import { ideaDigest } from "../stamp.ts";
 
 /** What a run of the gates is given beyond the pool, as the gates' own run takes it. */
 export type GateOptions = { moduleKit?: string | undefined; mathtrail?: string | undefined };
@@ -30,6 +33,10 @@ export type TaskView = {
   id: string;
   topic: string;
   file: string;
+  /** Whether it is a reference task of its topic, by the file it stands in. */
+  reference: boolean;
+  /** Whether it was written by an idea of its topic other than the present one, by made.idea. */
+  olderIdea: boolean;
   status: Status;
   digest: string;
   /** Whether the schema takes the task; the page shows the raw task of one it refuses. */
@@ -72,6 +79,8 @@ export type TaskView = {
 export type Row = {
   id: string;
   topic: string;
+  reference: boolean;
+  olderIdea: boolean;
   status: Status;
   difficulty: number | null;
   /** The findings of the gates, but for the author's verdict. */
@@ -97,11 +106,6 @@ export type View = {
 
 /** Where the page fetches a picture of media/pictures/ from. */
 export const MEDIA = "/media/";
-
-/** The topic of a file of tasks, topics/<topic>.tasks.json. */
-export function topicOfFile(file: string): string {
-  return file.slice("topics/".length, -TASKS.length);
-}
 
 function files(folder: string, from: string, out: string[]): string[] {
   if (!existsSync(folder)) return out;
@@ -244,15 +248,24 @@ export function readView(
   const tasks = new Map<string, TaskView>();
   const rows: Row[] = [];
   const reported = new Map(report.tasks.map((row) => [row.id, row]));
+  const ideas = new Map<string, string | undefined>();
+  const ideaOf = (topic: string) => {
+    if (!ideas.has(topic)) ideas.set(topic, ideaDigest(sourceFolder, topic));
+    return ideas.get(topic);
+  };
   for (const entry of pool.entries) {
     const { task, file, valid, status, digest } = entry;
     const row = reported.get(task.id);
     const findings = (row?.findings ?? []).filter((f) => f.gate !== "G14");
     const topic = typeof task.topic === "string" ? task.topic : topicOfFile(file);
+    const idea = (task.made as { idea?: unknown } | undefined)?.idea;
+    const present = ideaOf(topic);
     const view: TaskView = {
       id: task.id,
       topic,
       file,
+      reference: isReference(file),
+      olderIdea: typeof idea === "string" && present !== undefined && idea !== present,
       status,
       digest,
       valid,
@@ -294,6 +307,8 @@ export function readView(
       rows.push({
         id: task.id,
         topic,
+        reference: view.reference,
+        olderIdea: view.olderIdea,
         status,
         difficulty: view.difficulty,
         findings: findings.length,

@@ -10,7 +10,6 @@ import {
   mathtrailTasks,
   moduleTasks,
   near,
-  referenceTasks,
 } from "./duplicates.ts";
 
 const pear = sourceTask();
@@ -64,30 +63,27 @@ test("a pair of the pool is found in each of its tasks that is not good, and in 
   ]);
 });
 
-test("a task of the pool is compared with the others, but for itself among the reference tasks", () => {
+test("a pair of the source names where each of its tasks is from, a reference task or the pool", () => {
+  const reference = { ...pear, id: "pear-reference" };
+  const found = duplicates(
+    [
+      { compared: comparedTask("the references", reference), good: false, threshold: 0.7 },
+      { compared: comparedTask("the pool", pear), good: false, threshold: 0.7 },
+    ],
+    [],
+  );
+  assert.deepEqual(found.get("pear-apple"), [
+    "draws the same scene as pear-reference of the references",
+  ]);
+  assert.deepEqual(found.get("pear-reference"), ["draws the same scene as pear-apple of the pool"]);
+});
+
+test("a task of the source is compared with others beyond it", () => {
   const a = [{ compared: comparedTask("the pool", pear), good: false, threshold: 0.7 }];
-  const reference = comparedTask("reference", pear);
-  assert.equal(duplicates(a, [reference]).size, 0);
-  const elsewhere = { ...reference, from: "olympiad-math", id: "x" };
+  const elsewhere = { ...comparedTask("olympiad-math", pear), id: "x" };
   assert.deepEqual(duplicates(a, [elsewhere]).get("pear-apple"), [
     "draws the same scene as x of olympiad-math",
   ]);
-});
-
-test("the reference tasks are each topic's file of them", (t) => {
-  const source = temporary(t);
-  assert.deepEqual(referenceTasks(source), []);
-  mkdirSync(join(source, "topics"));
-  writeFileSync(
-    join(source, "topics", "balance.reference.json"),
-    JSON.stringify([pear, { id: 1 }]),
-  );
-  writeFileSync(join(source, "topics", "coins.reference.json"), "{");
-  writeFileSync(join(source, "topics", "dice.reference.json"), "{}");
-  assert.deepEqual(
-    referenceTasks(source).map((c) => [c.from, c.id]),
-    [["reference", "pear-apple"]],
-  );
 });
 
 test("the other modules' tasks are their statements' texts and pictures' words", (t) => {
@@ -131,6 +127,7 @@ test("MathTrail's tasks are those of grades 1–2 of its examples, where the fol
     ]),
   );
   writeFileSync(join(folder, "other.json"), "{}");
+  writeFileSync(join(folder, "broken.json"), "{");
   assert.deepEqual(
     mathtrailTasks(folder)!.map((c) => [c.from, c.id]),
     [["MathTrail", "g1"]],

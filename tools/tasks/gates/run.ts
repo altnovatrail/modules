@@ -6,14 +6,8 @@
 
 import { bandOf } from "../convert.ts";
 import type { Filed, Status } from "../review.ts";
-import { SourceError } from "../source.ts";
-import {
-  comparedTask,
-  duplicates,
-  mathtrailTasks,
-  moduleTasks,
-  referenceTasks,
-} from "./duplicates.ts";
+import { isReference, SourceError } from "../source.ts";
+import { comparedTask, duplicates, mathtrailTasks, moduleTasks } from "./duplicates.ts";
 import { checkFormat } from "./format.ts";
 import { type Entry, type Finding, GATES, type GateName, type Pool, valid } from "./load.ts";
 import { balance, difficulties, modulePictures, pictured, pictures, readOff } from "./pool.ts";
@@ -48,6 +42,8 @@ export type TaskRow = {
   id: string;
   topic: string;
   file: string;
+  /** Whether it is a reference task of its topic, by the file it stands in. */
+  reference: boolean;
   status: Status;
   digest: string;
   verdict?: Filed;
@@ -58,6 +54,8 @@ export type TaskRow = {
 export type TopicRow = {
   topic: string;
   tasks: number;
+  /** The reference tasks among them. */
+  references: number;
   good: number;
   /** The tasks no gate found anything in. */
   passed: number;
@@ -148,14 +146,10 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       ? `G8: compared with ${mathtrail.length} tasks of MathTrail for grades 1–2`
       : "G8: not compared with MathTrail's tasks: MATHTRAIL_EXAMPLES names no folder of them",
   );
-  const others = [
-    ...referenceTasks(pool.sourceFolder),
-    ...moduleTasks(pool.moduleFolder),
-    ...(mathtrail ?? []),
-  ];
+  const others = [...moduleTasks(pool.moduleFolder), ...(mathtrail ?? [])];
   const near = duplicates(
     live.map((entry) => ({
-      compared: comparedTask("the pool", entry.task),
+      compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
       good: entry.status === "good",
       threshold: limitsOf(pool.thresholds, entry.task.topic).duplicate_similarity,
     })),
@@ -222,6 +216,7 @@ function report(
         id: e.task.id,
         topic: e.task.topic,
         file: e.file,
+        reference: isReference(e.file),
         status: e.status,
         digest: e.digest,
         ...(verdict ? { verdict } : {}),
@@ -242,6 +237,7 @@ function report(
       return {
         topic,
         tasks: own.length,
+        references: own.filter((r) => r.reference).length,
         good: own.filter((r) => r.status === "good").length,
         passed: own.filter((r) => r.findings.length === 0).length,
         failed,

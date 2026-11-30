@@ -1,23 +1,23 @@
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkTask } from "@altnovatrail/picture-kit";
-import type { SourceTask } from "./schema/task-source.ts";
 import {
   choicesOf,
+  isReference,
   offeredOf,
   proofTask,
   readSource,
   SourceError,
   schemaProblems,
   solverOptions,
+  topicFiles,
+  topicOfFile,
 } from "./source.ts";
-import { GRADE_1, made, mirrorTask, sourceTask } from "./testing.ts";
+import { made, mirrorTask, sourceTask, BALANCE as TESTING_BALANCE } from "./testing.ts";
 
-const BALANCE = JSON.parse(
-  readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
-) as SourceTask[];
+const BALANCE = TESTING_BALANCE.all;
 
 /** The problems of one task alone by the schema. */
 const problemsOf = (task: unknown) => schemaProblems([task], "");
@@ -147,6 +147,49 @@ test("a source is its topics' tasks, each in the file of its topic", (t) => {
       ["topics/balance.tasks.json", "pear-apple"],
       ["topics/coins.tasks.json", "coins-one"],
     ],
+  );
+});
+
+test("a topic's reference tasks are tasks of the source, first of their topic, known by their file", (t) => {
+  const { source } = made(t, {
+    balance: [sourceTask({ id: "pool-one" })],
+    "balance.reference": [sourceTask()],
+    "a-b": [sourceTask({ id: "ab-one", topic: "a-b" })],
+  });
+  writeFileSync(join(source, "topics", "balance.md"), "an idea, no file of tasks");
+  const read = readSource(source);
+  assert.deepEqual(
+    read.tasks.map((p) => [p.file, p.task.id, isReference(p.file), topicOfFile(p.file)]),
+    [
+      ["topics/a-b.tasks.json", "ab-one", false, "a-b"],
+      ["topics/balance.reference.json", "pear-apple", true, "balance"],
+      ["topics/balance.tasks.json", "pool-one", false, "balance"],
+    ],
+  );
+  assert.deepEqual(
+    topicFiles(join(source, "topics")).map((file) => [file.name, file.topic, file.reference]),
+    [
+      ["a-b.tasks.json", "a-b", false],
+      ["balance.reference.json", "balance", true],
+      ["balance.tasks.json", "balance", false],
+    ],
+  );
+  assert.deepEqual(topicFiles(join(source, "missing")), []);
+});
+
+test("an ID is the source's once, a reference task's or another's, and a reference task stands in its topic's file", (t) => {
+  const { source } = made(t, {
+    balance: [sourceTask()],
+    "balance.reference": [sourceTask(), sourceTask({ id: "in-coins", topic: "coins" })],
+  });
+  const problems = refused(source);
+  assert.match(
+    problems,
+    /topics\/balance\.tasks\.json: pear-apple: the ID is also a task's of topics\/balance\.reference\.json/,
+  );
+  assert.match(
+    problems,
+    /topics\/balance\.reference\.json: in-coins: its topic coins is not the file's, balance/,
   );
 });
 

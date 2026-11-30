@@ -83,17 +83,19 @@ function filters() {
     topic: $("topic").value,
     status: $("status").value,
     findings: $("findings").checked,
+    references: $("references").checked,
   };
 }
 
 function filtered() {
   if (!state.list) return [];
-  const { topic, status, findings } = filters();
+  const { topic, status, findings, references } = filters();
   return state.list.rows.filter(
     (row) =>
       (topic === "" || row.topic === topic) &&
       (status === "" || row.status === status) &&
-      (!findings || row.findings > 0),
+      (!findings || row.findings > 0) &&
+      (!references || row.reference),
   );
 }
 
@@ -107,8 +109,10 @@ function renderTotals() {
   const { rows, topics, module } = state.list;
   $("module").textContent = module ? `— ${module}` : "";
   const c = counts(rows);
+  const references = rows.filter((row) => row.reference).length;
   $("totals").textContent =
-    `${rows.length} задач в ${topics.length} темах: годится ${c.good}, исправить ${c.fix}, ` +
+    `${rows.length} задач, из них эталонов ${references}, в ${topics.length} темах: ` +
+    `годится ${c.good}, исправить ${c.fix}, ` +
     `выбросить ${c.drop}, устарел ${c.stale}, без вердикта ${c.none}`;
 }
 
@@ -120,7 +124,7 @@ function renderTopics() {
     select.append(
       el("option", {
         value: topic.topic,
-        text: `${topic.topic} — ${topic.tasks} (годится ${topic.good})`,
+        text: `${topic.topic} — ${topic.tasks}, эталонов ${topic.references} (годится ${topic.good})`,
       }),
     );
   select.value = state.list.topics.some((t) => t.topic === chosen) ? chosen : "";
@@ -145,7 +149,9 @@ function renderTopicCard() {
   if (row) {
     const target = row.picture_target === null ? "" : ` при цели ${percent(row.picture_target)}`;
     parts.push(
-      el("p", { text: `Задач: ${row.tasks}, годится: ${row.good}, без замечаний: ${row.passed}` }),
+      el("p", {
+        text: `Задач: ${row.tasks}, эталонов: ${row.references}, годится: ${row.good}, без замечаний: ${row.passed}`,
+      }),
       el("p", { text: `С картинкой: ${percent(row.pictures)}${target}` }),
       el("p", { text: `Ответ читается с картинки: ${percent(row.read_off)}` }),
     );
@@ -183,7 +189,19 @@ function renderRows() {
             "aria-current": row.id === state.current ? "true" : "false",
           },
           el("span", { class: `badge ${row.status}`, text: STATUS[row.status] }),
-          el("span", { class: "id", text: row.id }),
+          el(
+            "span",
+            { class: "id" },
+            row.id,
+            row.reference ? el("span", { class: "badge reference", text: "эталон" }) : null,
+            row.olderIdea
+              ? el("span", {
+                  class: "badge older",
+                  title: "Написана по старому замыслу темы",
+                  text: "старый замысел",
+                })
+              : null,
+          ),
           row.findings > 0
             ? el("span", {
                 class: "badge findings",
@@ -346,6 +364,11 @@ function renderTask(task) {
     ["ID", task.id],
     ["Тема", task.topic],
     ["Файл", task.file],
+    ["Вид", task.reference ? "эталон темы" : "задача пула"],
+    [
+      "Замысел",
+      task.olderIdea ? "написана по старому замыслу темы: замысел с тех пор изменился" : null,
+    ],
     ["Ключ", answer ? answer.text : null],
     ["Сложность", task.difficulty === null ? null : String(task.difficulty)],
     ["Неизвестное", task.unknown],
@@ -557,7 +580,7 @@ async function start() {
   document.addEventListener("keydown", onKey);
   document.addEventListener("click", onClick);
   document.addEventListener("submit", onSubmit);
-  for (const id of ["topic", "status", "findings"])
+  for (const id of ["topic", "status", "findings", "references"])
     $(id).addEventListener("change", () => {
       renderTopicCard();
       renderRows();

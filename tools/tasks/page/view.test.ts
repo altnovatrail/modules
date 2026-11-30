@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
-import { gatedSource, sourceTask } from "../testing.ts";
-import { type Drawings, fingerprint, MEDIA, readView, topicOfFile } from "./view.ts";
+import { topicOfFile } from "../source.ts";
+import { BALANCE_IDEA, gatedSource, MADE, sourceTask } from "../testing.ts";
+import { type Drawings, fingerprint, MEDIA, readView } from "./view.ts";
 
 const scene = (tilt: string) => ({
   scene: { kind: "balance", scales: [{ left: ["fruit.pear"], right: ["fruit.apple"], tilt }] },
@@ -37,6 +39,8 @@ test("a task is shown as the learner sees it, with what the author judges it by"
     {
       id: "pear-apple",
       topic: "balance",
+      reference: false,
+      olderIdea: true,
       status: "none",
       difficulty: 1,
       findings: view.tasks.get("pear-apple")!.findings.length,
@@ -172,4 +176,43 @@ test("the fingerprint changes with a file of the source or of the module, not wi
 
 test("a file of tasks names its topic", () => {
   assert.equal(topicOfFile("topics/balance.tasks.json"), "balance");
+  assert.equal(topicOfFile("topics/balance.reference.json"), "balance");
+  assert.equal(topicOfFile("balance.reference.json"), "balance");
+});
+
+test("a topic's reference tasks come first, marked, and a task of an older idea is marked so", (t) => {
+  const present = createHash("sha256").update(BALANCE_IDEA).digest("hex");
+  const { source, module } = gatedSource(
+    t,
+    {
+      balance: [sourceTask({ id: "pool-one", made: { ...MADE, idea: present } })],
+      "balance.reference": [sourceTask({ made: { ...MADE, idea: present } })],
+      coins: [sourceTask({ id: "coins-one", topic: "coins" })],
+    },
+    { approved: false },
+  );
+  const view = readView(source, module);
+  assert.deepEqual(view.problems, []);
+  assert.deepEqual(
+    view.rows.map((r) => [r.id, r.reference, r.olderIdea]),
+    [
+      ["pear-apple", true, false],
+      ["pool-one", false, false],
+      ["coins-one", false, false],
+    ],
+    "coins has no idea, so no task of it is of an older one",
+  );
+  assert.equal(view.tasks.get("pear-apple")!.reference, true);
+  assert.equal(view.topics.find((r) => r.topic === "balance")!.references, 1);
+  writeFileSync(join(source, "topics", "balance.md"), `${BALANCE_IDEA}\nMended.\n`);
+  const mended = readView(source, module);
+  assert.deepEqual(
+    mended.rows.map((r) => r.olderIdea),
+    [true, true, false],
+  );
+  assert.deepEqual(
+    mended.tasks.get("pool-one")!.findings,
+    view.tasks.get("pool-one")!.findings,
+    "no gate finds more in a task of an older idea",
+  );
 });

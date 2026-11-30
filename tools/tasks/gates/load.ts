@@ -1,12 +1,12 @@
-// The pool the gates run on: every task of a module's source, the tasks its schema refuses among
-// them, each with where it stands with the author, and what the gates read beside them — the
+// The pool the gates run on: every task of a module's source, its reference tasks and the tasks its
+// schema refuses among them, each with where it stands with the author, and what the gates read beside them — the
 // thresholds, the topics' ideas, the module's catalogues and skill graph.
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { digestOf, type Filed, readReviews, type Status, statusOf } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
-import { type Placed, SourceError, schemaProblems, TASKS } from "../source.ts";
+import { type Placed, SourceError, schemaProblems, topicFiles } from "../source.ts";
 import { type Catalogue, type Idea, readCatalogue, readIdeas, readSkills } from "./idea.ts";
 import { readThresholds, type Thresholds } from "./thresholds.ts";
 
@@ -45,9 +45,9 @@ export type Pool = {
   module: string;
   sourceFolder: string;
   moduleFolder: string;
-  /** Every task, in the order of the topics' files and of each file. */
+  /** Every task, by topic, its reference tasks first, and in the order of each file. */
   entries: Entry[];
-  /** The topics that have a file of tasks. */
+  /** The topics that have a file of tasks or of reference tasks. */
   topics: string[];
   /** What the gates found in reading: a file or task the schema refuses, a broken idea. */
   findings: Finding[];
@@ -88,17 +88,11 @@ export function loadPool(sourceFolder: string, moduleFolder: string): Pool {
     else problems.push("retired.json: must be an array of task IDs");
   }
   const folder = join(sourceFolder, "topics");
-  const files = existsSync(folder)
-    ? readdirSync(folder)
-        .filter((name) => name.endsWith(TASKS))
-        .sort()
-    : [];
   const raw: { task: SourceTask; file: string; valid: boolean }[] = [];
   const topics: string[] = [];
-  for (const name of files) {
+  for (const { name, topic } of topicFiles(folder)) {
     const file = `topics/${name}`;
-    const topic = name.slice(0, -TASKS.length);
-    topics.push(topic);
+    if (!topics.includes(topic)) topics.push(topic);
     let value: unknown;
     try {
       value = json(join(folder, name));

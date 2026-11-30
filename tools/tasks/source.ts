@@ -1,6 +1,7 @@
 // A module's source, sources/<module>/ beside its folder modules/<module>/: the tasks of each topic,
-// topics/<topic>.tasks.json, valid against schema/task-source.schema.json, and retired.json, the
-// task IDs the module had and never gives again. The source never enters a package.
+// its reference tasks, topics/<topic>.reference.json, and the rest of its pool,
+// topics/<topic>.tasks.json, both valid against schema/task-source.schema.json; and retired.json,
+// the task IDs the module had and never gives again. The source never enters a package.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -8,8 +9,46 @@ import type { Option, Task } from "@altnovatrail/picture-kit";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import type { Scene, SourceOption, SourceTask } from "./schema/task-source.ts";
 
-/** The suffix of a topic's file of tasks in topics/. */
+/** The suffix of a topic's file of tasks in topics/, the tasks of its pool but for the reference tasks. */
 export const TASKS = ".tasks.json";
+
+/**
+ * The suffix of a topic's file of reference tasks in topics/: the first tasks of the topic, which set
+ * the style of the others. A task is a reference task by the file it stands in, and by nothing else.
+ */
+export const REFERENCE = ".reference.json";
+
+/** Whether the task of a file of tasks, topics/<file>, is a reference task. */
+export function isReference(file: string): boolean {
+  return file.endsWith(REFERENCE);
+}
+
+/** A file of tasks in topics/: its name, its topic, and whether its tasks are reference tasks. */
+export type TopicFile = { name: string; topic: string; reference: boolean };
+
+/**
+ * The files of tasks of the source's folder topics/, by topic and, of a topic, its reference tasks
+ * first: the order every list of the tasks follows.
+ */
+export function topicFiles(topics: string): TopicFile[] {
+  if (!existsSync(topics)) return [];
+  return readdirSync(topics)
+    .flatMap((name) => {
+      const suffix = [REFERENCE, TASKS].find((end) => name.endsWith(end));
+      return suffix
+        ? [{ name, topic: name.slice(0, -suffix.length), reference: suffix === REFERENCE }]
+        : [];
+    })
+    .sort((a, b) =>
+      a.topic === b.topic ? Number(b.reference) - Number(a.reference) : a.topic < b.topic ? -1 : 1,
+    );
+}
+
+/** The topic of a file of tasks, topics/<topic>.tasks.json or topics/<topic>.reference.json. */
+export function topicOfFile(file: string): string {
+  const name = file.slice(file.lastIndexOf("/") + 1);
+  return name.slice(0, -(isReference(name) ? REFERENCE : TASKS).length);
+}
 
 /** The schema every topic's file of tasks is valid against. */
 export const SCHEMA: object = JSON.parse(
@@ -43,7 +82,10 @@ export function schemaProblems(value: unknown, where: string): string[] {
   return [...new Set((validate.errors ?? []).map((e) => `${where}${said(e)}`))];
 }
 
-/** A task with the file it stands in, from the source's folder: topics/<topic>.tasks.json. */
+/**
+ * A task with the file it stands in, from the source's folder: topics/<topic>.tasks.json, or
+ * topics/<topic>.reference.json for a reference task.
+ */
 export type Placed = { task: SourceTask; file: string };
 
 /** A module's source, read and checked: its module's folder name and every task, by topic file. */
@@ -60,8 +102,8 @@ function json(path: string, where: string, problems: string[]): unknown {
 
 /**
  * readSource reads the source in folder and refuses it, with every problem, unless every file of
- * tasks is valid against the schema, each task stands in the file of its topic, and no two tasks,
- * nor a task and an ID of retired.json, share an ID.
+ * tasks, of reference tasks or not, is valid against the schema, each task stands in a file of its
+ * topic, and no two tasks of any file, nor a task and an ID of retired.json, share an ID.
  */
 export function readSource(folder: string): Source {
   const problems: string[] = [];
@@ -74,14 +116,9 @@ export function readSource(folder: string): Source {
     else if (ids !== undefined) problems.push("retired.json: must be an array of task IDs");
   }
   const topics = join(folder, "topics");
-  const files = existsSync(topics)
-    ? readdirSync(topics)
-        .filter((name) => name.endsWith(TASKS))
-        .sort()
-    : [];
   const tasks: Placed[] = [];
   const seen = new Map<string, string>();
-  for (const name of files) {
+  for (const { name, topic } of topicFiles(topics)) {
     const file = `topics/${name}`;
     const value = json(join(topics, name), file, problems);
     if (value === undefined) continue;
@@ -90,7 +127,6 @@ export function readSource(folder: string): Source {
       problems.push(...wrong);
       continue;
     }
-    const topic = name.slice(0, -TASKS.length);
     for (const task of value as SourceTask[]) {
       if (task.topic !== topic)
         problems.push(`${file}: ${task.id}: its topic ${task.topic} is not the file's, ${topic}`);

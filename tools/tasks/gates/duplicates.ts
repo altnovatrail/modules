@@ -1,6 +1,6 @@
-// G8, near duplicates: a task of the pool is too like another of the pool, a reference task of its
-// topic, a task of another module of this repository or a task of MathTrail for grades 1–2, by the
-// word trigrams of what the learner reads, or by the scene its picture is drawn from.
+// G8, near duplicates: a task of the source, a reference task or another, is too like another task of
+// the source, a task of another module of this repository or a task of MathTrail for grades 1–2,
+// by the word trigrams of what the learner reads, or by the scene its picture is drawn from.
 
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -58,8 +58,9 @@ export function near(a: Compared, b: Compared, threshold: number): string | unde
 }
 
 /**
- * The near duplicates of each task of the pool, by its ID: against the others of the pool — a pair
- * is found in each of its tasks that is not good, and in both when both are —, and against others.
+ * The near duplicates of each task of the source, by its ID: against the others of the source, the
+ * reference tasks among them — a pair is found in each of its tasks that is not good, and in both
+ * when both are —, and against others.
  */
 export function duplicates(
   pool: readonly { compared: Compared; good: boolean; threshold: number }[],
@@ -71,11 +72,10 @@ export function duplicates(
     for (const b of pool.slice(i + 1)) {
       const why = near(a.compared, b.compared, Math.min(a.threshold, b.threshold));
       if (!why) continue;
-      if (!a.good || b.good) add(a.compared.id, `${why} as ${b.compared.id} of the pool`);
-      if (!b.good || a.good) add(b.compared.id, `${why} as ${a.compared.id} of the pool`);
+      if (!a.good || b.good) add(a.compared.id, `${why} as ${b.compared.id} of ${b.compared.from}`);
+      if (!b.good || a.good) add(b.compared.id, `${why} as ${a.compared.id} of ${a.compared.from}`);
     }
     for (const other of others) {
-      if (other.from === "reference" && other.id === a.compared.id) continue;
       const why = near(a.compared, other, a.threshold);
       if (why) add(a.compared.id, `${why} as ${other.id} of ${other.from}`);
     }
@@ -89,24 +89,6 @@ function json(path: string): unknown {
   } catch {
     return undefined;
   }
-}
-
-/** The reference tasks of the source's topics, topics/<topic>.reference.json, each to compare. */
-export function referenceTasks(sourceFolder: string): Compared[] {
-  const folder = join(sourceFolder, "topics");
-  if (!existsSync(folder)) return [];
-  return readdirSync(folder)
-    .filter((name) => name.endsWith(".reference.json"))
-    .sort()
-    .flatMap((name) => {
-      const tasks = json(join(folder, name));
-      if (!Array.isArray(tasks)) return [];
-      return tasks.flatMap((task: SourceTask) =>
-        typeof task?.id === "string" && typeof task.statement === "string"
-          ? [comparedTask("reference", task)]
-          : [],
-      );
-    });
 }
 
 type Part = { text?: unknown; alt?: unknown };
