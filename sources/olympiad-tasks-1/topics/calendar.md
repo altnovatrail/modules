@@ -33,14 +33,14 @@ The seven days of the week always come in the same order, Monday to Sunday and t
 ## Examples
 1. **Difficulty 1.** "The sheet shows today. The party was the day before yesterday. On which day of the week was it?"
    Picture: `calendar`, style `sheets`: one sheet, day 9, weekday Wed. Solution picture: a `strip` from Monday the 7th, three days, with the 7th marked.
-   Answer: Mon (Monday). Options: Mon, Tue, Wed, Thu, Fri.
-   Trap: Tue (stopped-early: gives yesterday); Fri (reversed-relation: counts two days on).
-   Given: `{"ask": "weekday-before"}`, givens `{"days": 2}` (the sheet is today); options text "Mon", "Tue", "Wed", "Thu", "Fri".
+   Answer: Monday. Options: Monday, Tuesday, Wednesday, Thursday, Friday.
+   Trap: Tuesday (stopped-early: gives yesterday); Friday (reversed-relation: counts two days on).
+   Given: `{"ask": "weekday-before"}`, givens `{"days": 2}` (the sheet is today); options text "Monday", "Tuesday", "Wednesday", "Thursday", "Friday".
 2. **Difficulty 2.** "A kite marks the day of the kite party. Which day of the week is it?"
    Picture: `calendar`, style `month`, month June, first Sat, days 30, marks: the 12th with a kite. A read-off task.
-   Answer: Wed (Wednesday). Options: Mon, Tue, Wed, Thu, Sat.
-   Trap: Sat (wrong-start: gives the weekday of the 1st); Tue (wrong-part: reads the column next to the date).
-   Given: `{"ask": "weekday-of-date"}`, givens none (the one mark names the date); options text "Mon", "Tue", "Wed", "Thu", "Sat".
+   Answer: Wednesday. Options: Monday, Tuesday, Wednesday, Thursday, Saturday.
+   Trap: Saturday (wrong-start: gives the weekday of the 1st); Tuesday (wrong-part: reads the column next to the date).
+   Given: `{"ask": "weekday-of-date"}`, givens none (the one mark names the date); options text "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday".
 3. **Difficulty 3.** "Today is the 3rd of the month. Granny comes 7 days after today. On which date does she come?"
    No picture. Hidden scene: `calendar`, style `sheets`, two sheets: day 3 (today), and a sheet with `ask` "day". Solution picture: a `strip` from the 3rd, eight days, with the 10th marked.
    Answer: 10. Options: 4, 7, 9, 10, 11.
@@ -53,9 +53,9 @@ The seven days of the week always come in the same order, Monday to Sunday and t
    Given: `{"ask": "date-after"}`, givens `{"days": 14, "from": {"weekday": "Sat", "nth": 1}}`; number options.
 5. **Difficulty 5.** "Tomorrow is Monday. Bee's party is 9 days after today. On what day is it?"
    No picture. Hidden scene: `calendar`, style `sheets`: day 8, weekday Mon (tomorrow); day 16, `ask` "weekday". Solution picture: a `strip` from Sunday the 7th, ten days, with the 16th marked.
-   Answer: Tue (today is Sunday; a week on is Sunday again; two more days give Tuesday). Options: Sun, Mon, Tue, Wed, Thu.
-   Trap: Wed (wrong-start: counts the 9 days from tomorrow); Mon (off-by-one: counts today as one of the 9 days).
-   Given: `{"ask": "weekday-after"}`, givens `{"days": 9, "is": "tomorrow"}` (the first sheet is tomorrow; the count runs from today); options text "Sun", "Mon", "Tue", "Wed", "Thu".
+   Answer: Tuesday (today is Sunday; a week on is Sunday again; two more days give Tuesday). Options: Sunday, Monday, Tuesday, Wednesday, Thursday.
+   Trap: Wednesday (wrong-start: counts the 9 days from tomorrow); Monday (off-by-one: counts today as one of the 9 days).
+   Given: `{"ask": "weekday-after"}`, givens `{"days": 9, "is": "tomorrow"}` (the first sheet is tomorrow; the count runs from today); options text "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday".
 
 ## Mistakes
 - stopped-early: gives yesterday for the day before yesterday, or stops after the first week.
@@ -86,9 +86,9 @@ Say the days like a song: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday
 - The solution picture is a `strip` from today to the asked day with the asked day marked, or the month's page with the asked date marked in colour.
 
 ## Questions
-- `weekday-after` (calendar): the weekday some days after today, the week going round; question members none; givens `{"days": n}`, and `{"sheet": i}` (the index of the sheet the statement names, the first when left out) and `{"is": "today" | "yesterday" | "tomorrow"}` (what that sheet is, today when left out); reads torn-off sheets only, the named sheet with its weekday and the sheet asking "weekday", if one does, whose date must be the day counted to; a month page or a strip is refused; answers `{text}` of the weekday's three letters, "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", so the options are text "Mon", … The month page names its columns the same way; a torn-off sheet writes the weekday in full.
-- `weekday-before` (calendar): the weekday some days before today; question members none; givens as for `weekday-after`; reads the sheets as `weekday-after`; answers `{text: "Mon"}`, …
-- `weekday-of-date` (calendar): the weekday of a date on a month's page; question members none; givens none when the page marks one date, or asks one date with `ask`, else `{"date": d}`; reads a month page only (not a strip or sheets), its whole page and the mark on the date; answers `{text: "Mon"}`, …
+- `weekday-after` (calendar): the weekday some days after today, the week going round; question members none; givens `{"days": n}`, and `{"sheet": i}` (the index of the sheet the statement names, the first when left out) and `{"is": "today" | "yesterday" | "tomorrow"}` (what that sheet is, today when left out); reads torn-off sheets only, the named sheet with its weekday and the sheet asking "weekday", if one does, whose date must be the day counted to; a month page or a strip is refused; answers `{text}` of the weekday's whole name, "Monday" to "Sunday", so the options are text "Monday", …, as a child reads them. A scene names a weekday by its three letters, "Mon", and a month page heads its columns so; a torn-off sheet writes the weekday in full.
+- `weekday-before` (calendar): the weekday some days before today; question members none; givens as for `weekday-after`; reads the sheets as `weekday-after`; answers `{text: "Monday"}`, …
+- `weekday-of-date` (calendar): the weekday of a date on a month's page; question members none; givens none when the page marks one date, or asks one date with `ask`, else `{"date": d}`; reads a month page only (not a strip or sheets), its whole page and the mark on the date; answers `{text: "Monday"}`, …
 - `date-after` (calendar): the date some days after a day; question members none; on torn-off sheets givens `{"days": n}` with `sheet` and `is` as for `weekday-after`, the count running from today, reading the named sheet's `day` and the sheet asking "day", if one does, whose weekday must agree; on a month page or a strip givens `{"days": n, "from": d}` or `{"days": n, "from": {"weekday": "Sat", "nth": 1}}` (the nth of that weekday, 1 to 5; on a strip only when it has `first`), the date counted to within the dates the page or strip shows; answers `{number}`, so number options.
 
 ## Not allowed

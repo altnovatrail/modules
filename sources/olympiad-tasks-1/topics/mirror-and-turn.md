@@ -148,8 +148,7 @@ and there are two holes, one on each side of the fold, the same distance from it
 - layers draws `sheets` in the order they were put down, the first at the
   bottom, each with `shape`, `color`, `at`, `size`; options are colour words,
   or labels when the sheets have them. Unlabelled sheets each have a colour of
-  their own, and none is grey: the answer is the colour's id, which writes grey
-  "gray"; a pile with a grey sheet labels its sheets.
+  their own; the answer is the colour's word, "grey" for the grey sheet.
 - choices draws the picture options (A)–(E), one scene each: the task gives
   them as its `choices`, and the question holds none.
 - Never drawn in the statement: the result of the change, the unfolded sheet,
