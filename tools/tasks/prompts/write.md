@@ -26,6 +26,9 @@ author reads every task. Write so that the author has nothing to mend.
 The first three to five tasks of a topic. They set its style, enter the module, and the duplicates
 gate keeps the pool from copying them. Write them from the idea's examples and from MathTrail's
 ideas of the grade, never from their words: a new story, new things, new numbers, the same skill.
+An example with its nouns swapped is a copy: the gate of originality refuses a task that keeps an
+example's frame — its sentences' shape, its numbers or key, its set of options, its traps in the
+same order. Take what the example teaches and build another situation that teaches it.
 Together they cover the idea's ladder from difficulty 1 up, its main questions, and at least two of
 its kinds where it has two; at least one of them has no picture where the idea's share is below
 100 %.
