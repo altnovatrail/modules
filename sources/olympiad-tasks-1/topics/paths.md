@@ -8,6 +8,7 @@ solver: [grid, commands]
 questions: [reaches, ends-at, which-program, fewest-steps]
 read_off: []
 answer: both
+limits: {arrows-in-frame: 2, repeat-frames: {most: 0, until: 4}, arrows: 8, board-side: 5}
 ---
 
 ## Idea

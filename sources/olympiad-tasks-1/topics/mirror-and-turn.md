@@ -8,6 +8,7 @@ solver: [figure, fold, overlay, layers]
 questions: [mirror-image, turned, unfolded, seen-together, layer-order]
 read_off: [layer-order]
 answer: choice
+limits: {folds: 2}
 ---
 
 ## Idea

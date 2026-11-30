@@ -8,6 +8,7 @@ solver: enumerate
 questions: [how-many-pairs, how-many-routes, how-many-pairs-within, which-is-missing, how-many-orders]
 read_off: []
 answer: both
+limits: {key: 12}
 ---
 
 ## Idea
@@ -88,6 +89,7 @@ a rule ("not on the left end") takes some ways away.
 - ignored-condition: forgets a rule of the statement ("not on the left end", "one thing on its head"), or picks a way already shown.
 - half-checked: keeps one of two rules and forgets the other.
 - number-from-text: answers with a number the statement or the picture gives.
+- counted-the-picture-not-the-question: counts the bits of road drawn, not the ways from start to end.
 
 ## Ways
 - list-in-order: fixes the first thing and lists every partner, then the next first thing. The goal for pairs and orders.

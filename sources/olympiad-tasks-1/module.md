@@ -19,7 +19,8 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
   `just tasks build olympiad-tasks-1` writes from the tasks the author found good; the lessons,
   written by hand once the pools are steady.
 - A skill for each topic, by the topic's ID. Its idea is `topics/<topic>.md`: the header — title,
-  prerequisites, kinds of picture, share of pictures, solvers, questions, `read_off` — and what the
+  prerequisites, kinds of picture, share of pictures, solvers, questions, `read_off`, `limits`,
+  `told` — and what the
   child can, what makes a task harder, five examples, the mistakes, the ways, how to explain it,
   the pictures and what is not allowed. The skill graph takes the titles and the prerequisites from
   the headers, and the two are kept the same.
@@ -32,9 +33,21 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
   apples, so `how-many` of one kind in one group —, and not where the key is a sum of kinds or
   groups that the words never say. `alt-counts-key` is the one condition the gates know so far; a
   new one is a change of the gates, `tools/tasks/gates/idea.ts`.
+- `limits` gives the gates, G15, the numbers "Not allowed" bounds in words: a mapping of each
+  measure to the most it may be, `{cubes-in-building: 10}`, or to `{most, from, until}` within those
+  difficulties, `{repeat-frames: {most: 0, until: 4}}` — no repeat frame below difficulty 5. A
+  measure is code, `tools/tasks/gates/limits.ts`, which says what each counts; `asks:` and a
+  question of the topic counts 1 where a task asks that question, so `{asks:move-one: {most: 0,
+  until: 3}}` keeps that question to difficulties 4 and 5. `told` lists the rules the ladder tells
+  in the statement only up to a difficulty, each a regular expression of the rule's words and the
+  highest difficulty that may tell it: `[{says: '\bshares?\b.*\bsticks?\b', until: 2}]`. The words
+  of the idea stay what the writer reads; the header holds the same limits for the gates, and the
+  two are kept the same.
 - The mistakes of every topic are one catalogue, `mistakes.md`, and the ways one, `ways.md`; the
-  module's `traps.yaml` and `techniques.yaml` carry the same IDs in the module's own words. A task
-  names only their IDs.
+  module's `traps.yaml` and `techniques.yaml` carry the same IDs in the module's own words, a trap's
+  `skills` the topics of its line in `mistakes.md`. A topic's idea lists in its section Mistakes the
+  traps its tasks may use, and G1 holds each wrong option to them: a mistake the topic's children
+  really make goes into the idea and the catalogue first. A task names only their IDs.
 
 ## The topics, by tier
 The tiers come from the prerequisites, as the format computes them.

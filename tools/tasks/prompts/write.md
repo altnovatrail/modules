@@ -48,8 +48,9 @@ kinds each drawn, and the questions read off the picture within the module's sha
 3. Write the statement for a child of the grade reading alone, within `rules.md`'s limits. The
    picture shows the facts and never the key step; the statement does not repeat what it shows.
    With no picture, the statement gives every fact.
-4. Write the five options: the key, and four wrong options each a trap of the catalogue the child
-   would really fall into, each with its words to the child — kind, no digit, naming what to look
+4. Write the five options: the key, and four wrong options each a trap the child would really fall
+   into, one of the idea's Mistakes — no other trap of the catalogue: where none fits an option,
+   choose another option, not another trap —, each with its words to the child — kind, no digit, naming what to look
    at. Place the key so that the topic's places stay even.
 5. Write `solution`, `unknown`, `leading_question`, `simpler_case`, `techniques`, `leak_phrases`
    (every phrase that would give the answer away, the key in words included), and `facts` where the

@@ -8,6 +8,7 @@ solver: groups
 questions: [how-many, how-many-kinds, how-many-parts, which-thing-most, which-thing-fewest, which-holder-most, which-holder-fewest, which-holder-holds]
 read_off: [{how-many: alt-counts-key}]
 answer: both
+limits: {kind-in-all: 20}
 ---
 
 ## Idea

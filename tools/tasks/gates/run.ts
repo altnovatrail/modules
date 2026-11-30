@@ -9,8 +9,10 @@ import type { Filed, Status } from "../review.ts";
 import { isReference, SourceError } from "../source.ts";
 import { comparedTask, duplicates, mathtrailTasks, moduleTasks } from "./duplicates.ts";
 import { checkFormat, convertAll } from "./format.ts";
+import { withinLimits } from "./limits.ts";
 import { type Entry, type Finding, GATES, type GateName, type Pool, valid } from "./load.ts";
 import { balance, difficulties, modulePictures, pictured, pictures, readOff } from "./pool.ts";
+import { solutionAgrees } from "./solution.ts";
 import {
   AI_GATES,
   alt,
@@ -109,6 +111,8 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       add("G6", entry, optionsGate(task, limits));
       for (const [gate, name] of Object.entries(AI_GATES))
         add(gate as GateName, entry, recorded(task, name, entry.status));
+      add("G15", entry, withinLimits(task, idea));
+      add("G16", entry, solutionAgrees(task));
     }
     add("G14", entry, author(entry.status, pool.verdicts.get(task.id)));
   }
@@ -151,7 +155,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       return {
         compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
         good: entry.status === "good",
-        likeness: { similarity: limits.duplicate_similarity, counts: limits.duplicate_counts },
+        likeness: {
+          similarity: limits.duplicate_similarity,
+          counts: limits.duplicate_counts,
+          retold: { numbers: limits.retold_numbers, places: limits.retold_places },
+        },
       };
     }),
     others,

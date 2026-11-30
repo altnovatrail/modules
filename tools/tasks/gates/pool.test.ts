@@ -28,6 +28,8 @@ const IDEA: Idea = {
   solvers: ["balance"],
   questions: ["heaviest", "heavier"],
   readOff: [{ ask: "heavier" }],
+  limits: [],
+  told: [],
 };
 
 /** Ten tasks: each difficulty twice, the key at each place twice, every picture shown. */

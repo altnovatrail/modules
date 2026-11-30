@@ -8,6 +8,7 @@ solver: pigeonhole
 questions: [sure-k-of, sure-one-of-each]
 read_off: []
 answer: both
+limits: {colours: 3, of-a-kind: 12}
 ---
 
 ## Idea
@@ -85,6 +86,7 @@ help. The numbers stay small, so the child can act out the unlucky handful.
 - off-by-one: adds one ball too many or too few to the unluckiest handful.
 - counted-the-picture-not-the-question: answers with all the balls in the jar.
 - ignored-condition: answers for one ball when two are asked, or for any colour when one is named.
+- number-from-text: answers with the count of one colour the picture shows, such as the four green balls.
 
 ## Ways
 - act-it-out: takes balls out of a bag with eyes shut, or "unlucky" ones by hand on purpose. Good in grade 1.

@@ -8,6 +8,7 @@ solver: [pyramid, magic, target]
 questions: [brick, slot, score, impossible-total, which-holder-most, which-holder-fewest]
 read_off: []
 answer: number
+limits: {wall-rows: 3, boards: 4, darts: 4}
 ---
 
 ## Idea
@@ -93,6 +94,8 @@ some totals can never come out. All numbers stay within 20.
 - ignored-condition: drops a fact of the task, such as that two darts may hit one ring.
 - off-by-one: counts on one too few or one too many when adding, such as 8 and 6 as 13.
 - stopped-early: gives a part of the sum, such as 12 take away one corner, instead of finishing.
+- judged-by-look: picks a board by where its darts sit, such as one dart in the centre or darts on the outer ring, not by adding their points.
+- reversed-relation: names the board with the fewest points when the most is asked, or the other way round.
 
 ## Ways
 - point: puts two fingers on two bricks side by side and says their sum for the brick above. Good for every wall.

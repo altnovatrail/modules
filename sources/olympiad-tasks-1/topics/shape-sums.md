@@ -8,6 +8,7 @@ solver: shapes
 questions: [value, row-value]
 read_off: []
 answer: number
+limits: {shape-kinds: 3, shape-rows: 4}
 ---
 
 ## Idea
@@ -84,6 +85,8 @@ stay within 20.
 - stopped-early: gives the first shape it found, not the one asked.
 - missed-case: leaves out one of the same shapes when adding or taking away.
 - counted-items-not-values: counts a shape as 1, or reads two shapes as the number 2, instead of using its number.
+- answered-other-question: uses another shape's number than the one asked, or gives a row's total for the shape's number.
+- off-by-one: misses or adds one when it shares a total into equal parts, as 6 for half of 14.
 
 ## Ways
 - try: tries 1, 2, 3… for the shape until the row adds up. Good for a shape twice or three times.

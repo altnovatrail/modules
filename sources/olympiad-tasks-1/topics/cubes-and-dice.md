@@ -8,6 +8,7 @@ solver: [cubes, die]
 questions: [how-many-cubes, cubes-to-complete, opposite-face, seen-pips, hidden-pips]
 read_off: [seen-pips]
 answer: number
+limits: {cubes-in-building: 10}
 ---
 
 ## Idea
@@ -87,6 +88,7 @@ without turning it over. The statement says where the cubes stand ("in one row",
 - ignored-condition: puts a cube where the statement says none stands.
 - wrong-part: makes 7 with a face that is not the one across from the face asked.
 - number-from-text: answers with the 7 of the rule.
+- double-count: counts a cube twice, as where two towers stand side by side.
 
 ## Ways
 - count-in-order: counts tower by tower, top to bottom, and says each tower's height. The goal for counting.

@@ -8,6 +8,7 @@ solver: pieces
 questions: [fills-gap, how-many-cover, odd-one-out, which-pair]
 read_off: []
 answer: both
+limits: {pieces: 5, piece-squares: 5, board-squares: 9}
 ---
 
 ## Idea

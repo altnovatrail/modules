@@ -8,6 +8,7 @@ solver: domino
 questions: [most-pips, chain-half, odd-one-out, missing-tile, hidden-half]
 read_off: [most-pips]
 answer: both
+limits: {tiles-in-row: 5, tiles-in-chain: 6}
 ---
 
 ## Idea
@@ -82,6 +83,10 @@ what a cloud hides. Counting stays within 20.
 - reversed-relation: answers the fewest when the most is asked, or the other way.
 - stopped-early: stops at a step on the way, such as the dots of both clouds together.
 - answered-other-question: gives a count the question does not ask, such as the dots in sight.
+- number-from-text: answers with the total the statement gives, not the dots under the cloud.
+- wrong-operation: adds the dots in sight to the total where it should take them away.
+- off-by-one: counts the dots in sight as a step when it counts on to the total, so finds one too many.
+- skipped-a-step: shares the total between the clouds without first taking away the dots in sight.
 
 ## Ways
 - count-in-order: counts the halves from left to right and writes each total under its tile. The goal for totals.

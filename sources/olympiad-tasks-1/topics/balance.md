@@ -8,6 +8,7 @@ solver: balance
 questions: [heaviest, lightest, how-many]
 read_off: []
 answer: both
+limits: {balances: 2}
 ---
 
 ## Idea
@@ -87,11 +88,16 @@ kilograms: the balances are the only facts.
    C (misread-balance: chose a ball of the high pan).
 
 ## Mistakes
-- misread-balance: takes the higher pan for the heavier side, or a level balance for a tipped one.
+- misread-balance: takes the higher pan for the heavier side, a level balance for a tipped one, or a tipped balance for one that tells nothing.
 - reversed-relation: gives the heaviest when the question asks for the lightest, or the other way round.
 - one-clue-only: answers from one balance and ignores the other.
 - wrong-operation: adds the numbers of two balances (2 + 3) instead of doubling or swapping.
 - counted-the-picture-not-the-question: counts the things on a pan when the question asks about two of the other thing.
+- off-by-one: takes one thing too many or too few off a pan when it swaps or takes away, as 5 - 2 carrots where one carrot sits beside the rabbit.
+- number-from-text: answers with a count the picture shows, such as the two pineapples, not the number worked out.
+- judged-by-look: takes the pan with more or bigger things for the heavier, not the lower pan.
+- missed-case: leaves a thing on a pan out of the count, such as the notebook packed with the books or one of two apples beside the melon.
+- guessed-undecided: picks one of the things that may be heaviest when the balances do not decide.
 
 ## Ways
 - point: points at each balance and says "heavier" at the lower pan, then reads it as a sentence: "the cat is heavier than the hen". Good in every task.
@@ -116,9 +122,10 @@ its place, then put three pears in place of each pineapple, and count the pears.
   number, never the letter of a picture, so "which balance shows it" and rows
   in order are not asked. Options are things, numbers, "It cannot be told",
   and texts such as "They weigh the same" that never answer.
-- A task whose answer is a thing has five options; when the balances hold only
-  two or three things, the others are "It cannot be told", "They weigh the
-  same" or a thing on no balance.
+- A task whose answer is a thing has five options, each wrong one a mistake of
+  Mistakes; when the balances hold only two or three things, the others are "It
+  cannot be told", "They weigh the same" or a third thing weighed on the
+  balances — two things on one pan —, never a thing on no balance.
 - Every task shows its picture; the statement does not repeat what the balances
   show, and gives only what they cannot ("one ball is heavier, the others weigh
   the same").

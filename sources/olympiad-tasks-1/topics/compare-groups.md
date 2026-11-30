@@ -8,6 +8,7 @@ solver: groups
 questions: [difference, which-holder-most, which-holder-fewest, to-equal]
 read_off: []
 answer: both
+limits: {things-in-all: 20}
 ---
 
 ## Idea
@@ -82,6 +83,8 @@ topic owns every difference; counting one group is count-objects.
 - ignored-condition: forgets the change a move makes to one of the groups: adds the moved things to one group and leaves the other as it was.
 - reversed-relation: names the group with fewer when the question asks for more, or the other way round.
 - kind-too-narrow: compares one kind in each group when the question compares all the things.
+- off-by-one: misses or adds one when it counts on from the smaller group or counts a group, so a group one bigger or smaller looks like the answer.
+- one-clue-only: compares the kinds in one group and leaves out the other group.
 
 ## Ways
 - point: joins each thing of one group to one of the other with a finger or a line; the ones left over are the difference. Good from the first task.

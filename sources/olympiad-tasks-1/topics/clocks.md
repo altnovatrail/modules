@@ -8,6 +8,7 @@ solver: clock
 questions: [read-time, which-clock, later-by, earlier-by, how-long, next-clock]
 read_off: [read-time, which-clock]
 answer: both
+limits: {clocks: 4, marks-only-faces: {most: 0, until: 3}}
 ---
 
 ## Idea

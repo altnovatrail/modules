@@ -1,11 +1,13 @@
 // The ideas of a module's topics, sources/<module>/topics/<topic>.md, by the header each opens with
 // between two lines of ---: its ID, the share of its tasks that show a picture, its solvers, the
-// questions they answer and those whose answer is read off the picture; and the module's catalogues
-// of traps and techniques, by which a task's trap and technique IDs are known.
+// questions they answer and those whose answer is read off the picture, its limits and the rules it
+// tells only up to a difficulty; the mistakes its body lists; and the module's catalogues of traps
+// and techniques, by which a task's trap and technique IDs are known.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { type Limit, measureOf, type Told } from "./limits.ts";
 
 /**
  * The conditions under which a question is read off the picture in one task and not in another,
@@ -30,6 +32,12 @@ export type Idea = {
   questions: string[];
   /** The questions whose answer is read off the picture: reading it is the skill. */
   readOff: ReadOff[];
+  /** What "Not allowed" bounds in numbers, each a measure of the gates at most a number. */
+  limits: Limit[];
+  /** The rules the ladder tells in the statement only up to a difficulty. */
+  told: Told[];
+  /** The traps of the topic, the IDs its section Mistakes lists; none when the idea has no such section. */
+  mistakes?: string[];
 };
 
 const LOCAL_ID = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
@@ -50,7 +58,10 @@ function names(value: unknown): value is string[] {
  * The idea a header gives, or what is wrong with it: an id that is the file's, picture a share from
  * 0 to 100, solver a name or a list of names, kinds and questions lists of names, and read_off,
  * when given, a list of the topic's questions, each by its name or as a mapping of its name to a
- * condition of READ_OFF_WHEN, `{how-many: alt-counts-key}`.
+ * condition of READ_OFF_WHEN, `{how-many: alt-counts-key}`; limits, when given, a mapping of
+ * measures of limits.ts — or asks: and a question of the topic — to the most each may be, and told,
+ * when given, a list of rules, each a regular expression of its words and the highest difficulty
+ * whose statement may tell it.
  */
 export function ideaOf(header: string, topic: string): Idea | string[] {
   let value: unknown;
@@ -61,7 +72,10 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
   }
   if (value === null || typeof value !== "object" || Array.isArray(value))
     return ["the header is no mapping"];
-  const { id, kinds, picture, solver, questions, read_off } = value as Record<string, unknown>;
+  const { id, kinds, picture, solver, questions, read_off, limits, told } = value as Record<
+    string,
+    unknown
+  >;
   const problems: string[] = [];
   if (id !== topic) problems.push(`id: must be the file's topic, ${topic}`);
   if (!names(kinds)) problems.push("kinds: must be a list of kinds of picture-kit");
@@ -79,6 +93,8 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
   else if (names(questions))
     for (const { ask } of readOff.filter((q) => !questions.includes(q.ask)))
       problems.push(`read_off: ${ask} is none of the topic's questions`);
+  const bounds = limitsOf(limits ?? {}, names(questions) ? questions : [], problems);
+  const rules = toldOf(told ?? [], problems);
   if (problems.length > 0) return problems;
   return {
     id: topic,
@@ -87,7 +103,87 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
     solvers: solvers as string[],
     questions: questions as string[],
     readOff: readOff as ReadOff[],
+    limits: bounds,
+    told: rules,
   };
+}
+
+function difficulty(value: unknown): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= 1 && value <= 5;
+}
+
+/**
+ * The limits of a header: a mapping of each measure, by its name, to the most it may be, a whole
+ * number, or to {most, from?, until?}, the most within the difficulties from and until.
+ */
+function limitsOf(value: unknown, questions: readonly string[], problems: string[]): Limit[] {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    problems.push("limits: must be a mapping of measures to the most each may be");
+    return [];
+  }
+  const out: Limit[] = [];
+  for (const [measure, bound] of Object.entries(value)) {
+    if (!measureOf(measure, questions)) {
+      problems.push(
+        `limits: ${measure} is no measure of the gates, nor asks: and a question of the topic`,
+      );
+      continue;
+    }
+    const { most, from, until, ...rest } =
+      typeof bound === "number" ? { most: bound } : ((bound ?? {}) as Record<string, unknown>);
+    if (
+      typeof most !== "number" ||
+      !Number.isInteger(most) ||
+      most < 0 ||
+      Object.keys(rest).length > 0 ||
+      (from !== undefined && !difficulty(from)) ||
+      (until !== undefined && !difficulty(until))
+    ) {
+      problems.push(
+        `limits: ${measure} must be a whole number, or {most, from, until} with difficulties from 1 to 5`,
+      );
+      continue;
+    }
+    out.push({
+      measure,
+      most,
+      ...(from === undefined ? {} : { from: from as number }),
+      ...(until === undefined ? {} : { until: until as number }),
+    });
+  }
+  return out;
+}
+
+/** The rules of a header's told: a list of {says, until}, says a regular expression of the rule's words. */
+function toldOf(value: unknown, problems: string[]): Told[] {
+  const wrong = "told: must be a list of {says, until}: a regular expression and a difficulty";
+  if (!Array.isArray(value)) {
+    problems.push(wrong);
+    return [];
+  }
+  const out: Told[] = [];
+  for (const item of value) {
+    const { says, until, ...rest } = (item ?? {}) as Record<string, unknown>;
+    let valid = typeof says === "string" && difficulty(until) && Object.keys(rest).length === 0;
+    if (valid)
+      try {
+        new RegExp(says as string, "iu");
+      } catch {
+        valid = false;
+      }
+    if (valid) out.push({ says: says as string, until: until as number });
+    else problems.push(wrong);
+  }
+  return out;
+}
+
+/** The IDs the section Mistakes of an idea lists; none when it has no such section. */
+export function mistakesOf(text: string): string[] | undefined {
+  const lines = text.split(/\r?\n/);
+  const at = lines.findIndex((line) => /^##\s+Mistakes\s*$/.test(line));
+  if (at < 0) return undefined;
+  const end = lines.findIndex((line, i) => i > at && /^#{1,2}\s/.test(line));
+  return markdownIds(lines.slice(at + 1, end < 0 ? undefined : end).join("\n"));
 }
 
 /** The questions of read_off, each a name or a mapping of one name to its condition; none when it is no such list. */
@@ -126,11 +222,13 @@ export function readIdeas(sourceFolder: string): {
     : [];
   for (const name of files.sort()) {
     const topic = name.slice(0, -".md".length);
-    const header = frontMatter(readFileSync(join(folder, name), "utf8"));
+    const text = readFileSync(join(folder, name), "utf8");
+    const header = frontMatter(text);
     if (header === undefined) continue;
     const idea = ideaOf(header, topic);
+    const mistakes = mistakesOf(text);
     if (Array.isArray(idea)) problems.set(topic, idea);
-    else ideas.set(topic, idea);
+    else ideas.set(topic, mistakes === undefined ? idea : { ...idea, mistakes });
   }
   return { ideas, problems };
 }

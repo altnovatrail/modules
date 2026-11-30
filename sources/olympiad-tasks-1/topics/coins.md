@@ -88,6 +88,7 @@ up to 20; the money is no real currency, only numbers.
 - judged-by-look: picks the purse with the biggest coin, not the most money.
 - wrong-operation: adds the price and the coin when the question asks what comes back, or adds the coins shown when the question asks for the one missing.
 - number-from-text: answers with the price, the total or a coin the picture shows.
+- off-by-one: counts the price itself when it counts up to the coin paid, so gets one too many back.
 
 ## Ways
 - count-in-order: counts on from the biggest coin: "5, 10, 12, 13". Good for every total.

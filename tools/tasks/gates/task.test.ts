@@ -39,6 +39,8 @@ const IDEA: Idea = {
   solvers: ["balance"],
   questions: ["heaviest", "lightest", "how-many", "heavier"],
   readOff: [{ ask: "heavier" }],
+  limits: [],
+  told: [],
 };
 
 const LIMITS: Limits = {
@@ -52,6 +54,8 @@ const LIMITS: Limits = {
   picture_spread: 10,
   duplicate_similarity: 0.7,
   duplicate_counts: 3,
+  retold_numbers: 3,
+  retold_places: 4,
   read_off_share: 25,
   pool_minimum: 10,
   key_position_share: 30,
@@ -122,6 +126,20 @@ test("G1 finds an unknown topic, question, trap or technique, a missing catalogu
       "the module has no catalogue of techniques: techniques.yaml of the module, or ways.md",
     ],
   );
+});
+
+test("G1 finds a trap that is none of the mistakes of its topic's idea, where it lists them", () => {
+  const idea = KNOWN.idea!;
+  const listed = {
+    ...KNOWN,
+    idea: { ...idea, mistakes: ["higher-is-heavier", "level-as-tipped"] },
+  };
+  assert.deepEqual(catalogue(sourceTask(), listed), [
+    "traps[3]: ignored-condition is none of the mistakes of topics/balance.md",
+    "traps[4]: ignored-condition is none of the mistakes of topics/balance.md",
+  ]);
+  const all = ["higher-is-heavier", "level-as-tipped", "ignored-condition"];
+  assert.deepEqual(catalogue(sourceTask(), { ...KNOWN, idea: { ...idea, mistakes: all } }), []);
 });
 
 const scene = (tilt: string) => ({
@@ -383,6 +401,8 @@ function exampleTask(example: Example, change: Partial<SourceTask> = {}): [Sourc
     solvers: [solver],
     questions: [task.question.ask],
     readOff: [],
+    limits: [],
+    told: [],
   };
   return [sourceTask({ topic, ...task, traps: [], leak_phrases: [], ...change }), idea];
 }

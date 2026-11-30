@@ -27,6 +27,8 @@ export type Limits = {
   picture_spread: number;
   duplicate_similarity: number;
   duplicate_counts: number;
+  retold_numbers: number;
+  retold_places: number;
   read_off_share: number;
   pool_minimum: number;
   key_position_share: number;

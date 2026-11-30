@@ -8,6 +8,7 @@ solver: [gears, pattern, parity]
 questions: [turn-of, same-way-as, how-many-same-way, how-many-of, lands-on, ring-size]
 read_off: []
 answer: both
+limits: {gears-in-chain: 6}
 ---
 
 ## Idea

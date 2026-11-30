@@ -8,6 +8,7 @@ solver: countfig
 questions: [count-triangles, count-squares]
 read_off: []
 answer: number
+limits: {key: 8, largest-option: 12}
 ---
 
 ## Idea

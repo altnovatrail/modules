@@ -8,6 +8,8 @@ solver: matchsticks
 questions: [how-many-matches, count-squares, move-one]
 read_off: [how-many-matches]
 answer: both
+limits: {asks:move-one: {most: 0, until: 3}}
+told: [{says: '\bshares?\b.*\bsticks?\b', until: 2}]
 ---
 
 ## Idea
@@ -89,6 +91,8 @@ statement says "sticks".
 - double-count: counts a side two squares share twice, four sticks for each square.
 - ignored-condition: counts a square that has lost a side.
 - not-one-move: adds or takes away a stick, or moves two, where one stick moves.
+- wrong-shape: counts a long shape of two or three squares, or three squares round a corner, as one more square.
+- off-by-one: stops one square short of the row asked, or goes one square past it.
 
 ## Ways
 - count-in-order: counts the sticks lying across first, then those standing up. Good for every shape.

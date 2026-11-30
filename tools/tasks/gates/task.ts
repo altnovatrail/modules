@@ -40,7 +40,10 @@ export type Known = {
   twice: ReadonlySet<string>;
 };
 
-/** G1: the topic has an idea that asks the question, every trap and technique is the module's, and the ID is new. */
+/**
+ * G1: the topic has an idea that asks the question, every trap and technique is the module's, each
+ * trap among the mistakes the idea lists where it lists them, and the ID is new.
+ */
 export function catalogue(task: SourceTask, known: Known): string[] {
   const out: string[] = [];
   const { idea } = known;
@@ -55,6 +58,8 @@ export function catalogue(task: SourceTask, known: Known): string[] {
   for (const [i, id] of traps)
     if (known.traps && !known.traps.ids.has(id))
       out.push(`traps[${i}]: ${id} is no trap of ${known.traps.file}`);
+    else if (idea?.mistakes && !idea.mistakes.includes(id))
+      out.push(`traps[${i}]: ${id} is none of the mistakes of topics/${task.topic}.md`);
   if (task.techniques.length > 0 && !known.techniques)
     out.push(
       "the module has no catalogue of techniques: techniques.yaml of the module, or ways.md",

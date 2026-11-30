@@ -27,6 +27,8 @@ export const GATES = {
   G12: "pictures",
   G13: "balance",
   G14: "author",
+  G15: "limits",
+  G16: "solution",
 } as const;
 
 export type GateName = keyof typeof GATES;

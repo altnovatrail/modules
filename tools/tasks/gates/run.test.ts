@@ -9,6 +9,7 @@ import { digestOf } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { readSource, SourceError } from "../source.ts";
 import {
+  BALANCE_IDEA,
   GRADE_1,
   gatedSource,
   MIRROR_IDEA,
@@ -414,6 +415,68 @@ test("G8 compares with MathTrail's tasks where their folder is given", (t) => {
     report.findings.filter((f) => f.gate === "G8").map((f) => f.message),
     ["reads alike, 1.00 as m1 of MathTrail"],
   );
+});
+
+test("G8 finds a task of MathTrail's retold, by the source's thresholds", (t) => {
+  const { source, module } = gatedSource(t, {
+    balance: [sourceTask({ statement: "The pans hang at 2, 3 and 4. Which fruit is heavier?" })],
+  });
+  const mathtrail = temporary(t);
+  writeFileSync(
+    join(mathtrail, "logic.json"),
+    JSON.stringify([
+      {
+        id: "m2",
+        grade_level: "1-2",
+        question: "Weights 2, 3 and 4 lie on a shelf. Which is the heaviest?",
+        options: { A: "Pear", B: "Apple" },
+        correct_answer: "A",
+      },
+    ]),
+  );
+  assert.deepEqual(
+    run(source, module, { mathtrail })
+      .findings.filter((f) => f.gate === "G8")
+      .map((f) => f.message),
+    [
+      "names the same numbers in the same order, 2, 3, 4, with the same key, pear, as m2 of MathTrail",
+    ],
+  );
+});
+
+test("G15 holds a task to its idea's limits, and G16 its solution to the solution's picture", (t) => {
+  const limited = BALANCE_IDEA.replace("answer: both\n", "answer: both\nlimits: {balances: 0}\n");
+  const { source, module } = gatedSource(
+    t,
+    {
+      balance: [
+        sourceTask({
+          solution: "Go right 2, then up 1. The pear is on the lower pan, so it is heavier.",
+          solution_scene: {
+            kind: "grid",
+            rows: 3,
+            cols: 3,
+            path: {
+              through: [
+                [2, 0],
+                [1, 0],
+                [1, 1],
+                [1, 2],
+              ],
+            },
+          },
+        } as Partial<SourceTask>),
+      ],
+    },
+    { ideas: { balance: limited } },
+  );
+  const found = run(source, module)
+    .findings.filter((f) => f.gate === "G15" || f.gate === "G16")
+    .map((f) => `${f.gate} ${f.task}: ${f.message}`);
+  assert.deepEqual(found, [
+    "G15 pear-apple: balances: 1, more than the idea's 0 (the balances)",
+    "G16 pear-apple: the solution walks right 2, up 1, and its picture draws up 1, right 2",
+  ]);
 });
 
 test("the report is a table of the topics, the findings and the notes, as text or JSON, and the run's status", (t) => {

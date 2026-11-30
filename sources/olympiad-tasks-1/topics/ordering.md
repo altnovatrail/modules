@@ -8,6 +8,7 @@ solver: order
 questions: [first, last, at-place, place-of, line-length]
 read_off: []
 answer: both
+limits: {in-order: 4, line-from-both-ends: 6, clues: 4}
 ---
 
 ## Idea
@@ -96,6 +97,9 @@ a place from both ends of a line; posts-and-gaps does not ask it.
 - double-count: counts the child in the middle once from each end.
 - number-from-text: answers with a number the statement says (second, 4).
 - passed-takes-ahead: thinks passing a runner puts you ahead of the runner in front of them too.
+- wrong-operation: takes one place from the other, 5 - 2, where the places from both ends are added and the shared one taken once.
+- off-by-one: counts the thing at the front of the line as a place, or leaves the child asked out of the count, and lands one place off.
+- answered-other-question: gives the place of another child the task names, not the one asked.
 
 ## Ways
 - chain: writes the names as a chain "Ana > Mei > Raj" and reads the ends. The goal for three or four children.
