@@ -110,7 +110,8 @@ modules/                     the repository root
 │                            schema/ — the schemas of a task of a source, of the verdicts and of the
 │                            thresholds —, and fonts/ — Golos Text and its OFL.txt
 ├── sources/<module>/        the source a module's tasks and pictures are written from: topics/, review/,
-│                            gates.json, retired.json, pictures.lock.json; never in a package
+│                            module.md, rules.md, gates.json, retired.json, pictures.lock.json; never in a package
+├── sources/olympiad-tasks/  course.md, the rules of every grade of the course Olympiad tasks
 ├── package.json, package-lock.json, .npmrc, tsconfig.json, biome.json, licenses.json
 │                            the npm packages of tools/tasks, exact, and their checks
 ├── .gitattributes           modules/** -text
@@ -631,7 +632,13 @@ The module `novatrail/check-board` is a small module of maths in Russian for adu
 The course `novatrail/olympiad-tasks`, «Olympiad tasks», is `courses/olympiad-tasks.yaml`: grades 1 to 6, and at each grade N the module `novatrail/olympiad-tasks-N`, `modules/olympiad-tasks-N/`. It is new content, written from nothing: `novatrail/olympiad-math`, the olympiad maths of MathTrail, is no grade of it and stays as it is.
 
 - **The course file** is in English, `evolving` — its authors let AI write its tasks from the idea of each class of tasks, and the learner's app marks it so —, with the six grades in ascending order. A grade names its module by ID alone: the platform takes each module's version from the index.
-- **The six modules** are stubs, the same but for their grade and their tagline, so that the course can be connected, shown and solved before its tasks are written:
+- **Grade 1**, `novatrail/olympiad-tasks-1` from 2.0.0, is written from its source, `sources/olympiad-tasks-1/`, by the writer of tasks below:
+  - the manifest: as a stub's, with a description and rung templates of its own, all with no number;
+  - the skill graph: a skill for each of the 21 topics of the source, by the topic's ID, its title and prerequisites those of the idea's header, `verdict`, no anchor skill; the prerequisites give three tiers, named Foundations, Rules and Hard problems; the stub's skill `hello` is retired with no skill in its place, and its task's ID `hello-world` stands in `retired.json`;
+  - `traps.yaml` and `techniques.yaml`, the IDs of the source's `mistakes.md` and `ways.md` in the module's own words, a trap's skills the topics that catch it, and `solving-steps.yaml`: understand, look at the picture, plan, and check before tapping, since a tapped option is sent at once;
+  - the tasks and their pictures, only those the author has found good; until the first, the module has no task, which the format allows to a module of no fixed set: `module-kit` checks and builds it, its package has no tasks, and the test of five options holds it to nothing;
+  - the rules the writer agents obey are prose beside the source: `sources/olympiad-tasks/course.md` for every grade — the share of pictures, the reading by grade, the tone, British spelling —, and `module.md` and `rules.md` of the grade's source; `just tasks-sources` passes over a folder of `sources/` with no module of its name.
+- **Grades 2 to 6** are stubs, the same but for their grade and their tagline, so that the course can be connected, shown and solved before their tasks are written:
   - the manifest: in English, for children under 13 and for adults, for its one grade, with one band of that grade, a `tagline` of its own, which names what the grade is to teach and the learner's app shows on the grade's tile of the course, and the rung templates of `novatrail/english-essays`; neither holds a digit;
   - the skill graph: one skill, `verdict`, with no prerequisite and no anchor skill;
   - one task, `tasks/hello-world.yaml`, on a sheet, with one answer slot bound `choice`: the learner taps an option, so no AI reads the sheet, and the leak check does not search for a key the learner sees;

@@ -1,7 +1,7 @@
 ---
 id: enumeration
 title: How many ways
-prerequisites: [count-objects]
+prerequisites: [figure-counting]
 kinds: [groups, choices, map]
 picture: 60
 solver: enumerate

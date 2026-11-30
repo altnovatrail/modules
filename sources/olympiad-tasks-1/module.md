@@ -1,0 +1,62 @@
+# Olympiad tasks, grade 1: the module
+
+For the agents that write, check and mend the tasks of `novatrail/olympiad-tasks-1`, and for the
+author. The rules of the whole course are `../olympiad-tasks/course.md`; the guard rails of this
+grade are `rules.md` beside this file; the thresholds of its gates are `gates.json`.
+
+## Who it is for
+- A child in the first year of school, about six or seven, who likes puzzles, and an adult who
+  solves beside the child.
+- The child reads short sentences alone, counts to 20, and adds and takes away within 20. The child
+  does not yet multiply or divide, tell minutes on a clock but o'clock and half past, name the months
+  in order, or read a long text.
+- An olympiad task of grade 1 asks for one idea beyond counting — read the lower pan, count the
+  gaps, think of the unluckiest way — and is solved on the sheet in a few steps.
+
+## What it holds
+- The module is `modules/olympiad-tasks-1/`: the manifest, the skill graph, the trap catalog, the
+  technique catalog and the solving steps, written by hand; `tasks/` and `media/pictures/`, which
+  `just tasks build olympiad-tasks-1` writes from the tasks the author found good; the lessons,
+  written by hand once the pools are steady.
+- A skill for each topic, by the topic's ID. Its idea is `topics/<topic>.md`: the header — title,
+  prerequisites, kinds of picture, share of pictures, solvers, questions, `read_off` — and what the
+  child can, what makes a task harder, five examples, the mistakes, the ways, how to explain it,
+  the pictures and what is not allowed. The skill graph takes the titles and the prerequisites from
+  the headers, and the two are kept the same.
+- The mistakes of every topic are one catalogue, `mistakes.md`, and the ways one, `ways.md`; the
+  module's `traps.yaml` and `techniques.yaml` carry the same IDs in the module's own words. A task
+  names only their IDs.
+
+## The topics, by tier
+The tiers come from the prerequisites, as the format computes them.
+
+- **Foundations**, needing no other topic: count-objects, Counting in a picture; balance, Which is
+  heavier; patterns, What comes next; pieces, Which piece fits; paths, Mazes, paths and commands.
+- **Rules**, needing a foundation: compare-groups, More, fewer, the same; posts-and-gaps, Posts and
+  gaps; shape-sums, Shapes stand for numbers; number-puzzles, Pyramids, magic figures, targets;
+  ordering, Who is first, who is taller; clocks, Clock times; calendar, Days of the week;
+  figure-counting, How many triangles or squares; mirror-and-turn, Mirrors, folds and turns;
+  dominoes, Dominoes and dots.
+- **Hard problems**, needing a rule: coins, Paying with coins; enumeration, How many ways;
+  alternation, Taking turns; sure-to-get, Sure to get; cubes-and-dice, Cubes and dice; matchsticks,
+  Matchstick shapes.
+
+The shares of pictures of the topics' headers come to about 88 % over equal pools, above the
+course's 85 % for grade 1.
+
+## How many tasks
+- About 20 tasks a topic, some 420 in all, each difficulty from 1 to 5 present in a topic,
+  most of them at 2 and 3.
+- First three to five reference tasks a topic, `topics/<topic>.reference.json`, written from the
+  idea's examples in the agent's own words. The author reads them first: they set the style, they
+  enter the module, and the duplicates gate keeps the other tasks from copying them.
+- Then the topic's tasks, `topics/<topic>.tasks.json`, a few more than the pool needs, since some
+  will not pass.
+
+## The author's verdict
+- The author reads every task on the review page: what the child sees, the key, the words of each
+  trap, the solution and its picture, what the solver read, and the gates' notes.
+- A verdict is `good`, `fix` with a note, or `drop`, in `review/<topic>.json`, on the task's text by
+  its digest. Only a good task on its present text enters the module; a fixed task waits for a new
+  verdict; a dropped one leaves the source and its ID is retired, `retired.json`.
+- A topic whose tasks fail more than about a third of the time has its idea mended first.

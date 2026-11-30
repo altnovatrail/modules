@@ -1,7 +1,7 @@
 ---
 id: ordering
 title: Who is first, who is taller
-prerequisites: []
+prerequisites: [balance]
 kinds: [line]
 picture: 60
 solver: order
