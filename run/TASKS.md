@@ -7,13 +7,6 @@ Open tasks outside the current epic, each as its body, in Russian.
 
 ## Tasks outside an epic
 
-#### T118. Писатель задач — на API решателей `picture-kit` 0.2.0
-
-- **Цель:** писатель задач и ворота передают решателю варианты задачи и сцены вариантов-картинок так, как их ждёт `picture-kit` 0.2.0.
-- **Сделать:** `proofTask` даёт `choices` — сцены вариантов по порядку букв; `proofOf` и `prove` ворот передают `{options, choices}`; повороты вариантов доказывает `checkTask` — свой цикл G3 и копия сцены при повороте уходят; схема источника без `among`, `givens.options`, `givens.choices`, `question.choices`; задачи «Весов» проходят ворота.
-- **Как проверить:** `just tasks-test`; `just tasks gates olympiad-tasks-1`.
-- **Разделы:** R44.
-
 #### T113. Эталонные задачи
 
 - **Цель:** у каждой темы 3–5 эталонных задач, которые задают стиль генерации и входят в модуль.
