@@ -1462,7 +1462,8 @@ tasks command module *options:
 # What the job "Tasks" of ci.yml runs on the sources: for each module with a folder in sources/,
 # build --check — the module holds what its source gives, and no task without the author's verdict
 # good on its present text — and its gates. A failure does not stop the others; the recipe exits
-# with the greatest status of them.
+# with the greatest status of them. A folder with no module of its name, sources/olympiad-tasks/,
+# holds the rules of a course, which the sources of its modules follow, and no task.
 # Check every module's tasks against its source, and run its gates.
 tasks-sources:
     #!/usr/bin/env bash
@@ -1477,6 +1478,10 @@ tasks-sources:
     keep() { if [ "$1" -gt "$worst" ]; then worst=$1; fi; }
     for source in "${sources[@]}"; do
         module=$(basename "$source")
+        if [ ! -d "modules/$module" ]; then
+            echo "== sources/$module/: no module modules/$module/, so no tasks to check"
+            continue
+        fi
         echo "== just tasks build $module --check"
         {{ quote(just_executable()) }} tasks build "$module" --check; keep $?
         echo "== just tasks gates $module"

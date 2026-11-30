@@ -53,3 +53,11 @@ test("just tasks-sources has nothing to check without sources", (t) => {
   assert.equal(none.status, 0, none.stderr);
   assert.match(none.stdout, /sources\/: no sources yet/);
 });
+
+test("just tasks-sources passes over a course's rules, a folder of sources/ with no module", (t) => {
+  const repo = repository(t);
+  mkdirSync(join(repo, "sources", "olympiad-tasks"), { recursive: true });
+  const course = run(repo, "tasks-sources", []);
+  assert.equal(course.status, 0, course.stderr);
+  assert.match(course.stdout, /sources\/olympiad-tasks\/: no module modules\/olympiad-tasks\/, so no tasks to check/);
+});

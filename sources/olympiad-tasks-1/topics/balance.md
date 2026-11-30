@@ -2,7 +2,7 @@
 id: balance
 title: Which is heavier
 prerequisites: []
-kinds: [balance, choices]
+kinds: [balance]
 picture: 100
 solver: balance
 questions: [heaviest, lightest, how-many, heavier]
@@ -108,6 +108,11 @@ its place, then put three pears in place of each melon, and count the pears.
 - choices draws options that are pictures: five small `balance` scenes (which
   balance shows a fact), or five small `groups` scenes of one group with no holder,
   one of each thing, left to right in the order of `items` (rows in order).
+  Not yet, so `choices` is not among the kinds of the header: the solver
+  `balance` reads only balances and answers a thing, a number or a truth, never
+  the letter of a picture of options, so no such task can be proved. Examples 1
+  and 3 wait for a solver that asks its question of each option scene; until
+  then the options are things, words or numbers.
 - A task whose answer is a thing has five things to choose from; when the
   balances hold only two or three things, the options are pictures or a number.
 - Every task shows its picture; the statement does not repeat what the balances

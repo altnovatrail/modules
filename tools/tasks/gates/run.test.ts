@@ -23,22 +23,20 @@ const AI = { ...PASSED, originality: { passed: true, agent: "a test", date: "202
 const run = (source: string, module: string, options = {}) =>
   runGates(loadPool(source, module), options);
 
-// The tasks of balance pass every gate of a task and of the pool but four findings, which the
-// writer of tasks gets back: a question the idea does not ask, a key the alt shows and a leak
-// phrase the alt holds — the key of a task whose answer is a ball names the ball —, and a pool that
-// draws no picture of choices. G7 has its own test, with module-kit; G14 waits for the author.
-test("the tasks of balance pass the gates of a task and of the pool but for four findings", (t) => {
-  const { source, module } = gatedSource(t, { balance: BALANCE }, { approved: false });
+// The tasks of balance, under the idea of balance, pass every gate of a task and of the pool. G7 has
+// its own test, with module-kit; G14 waits for the author.
+test("the tasks of balance pass the gates of a task and of the pool under their idea", (t) => {
+  const idea = readFileSync(join(GRADE_1.source, "topics", "balance.md"), "utf8");
+  const { source, module } = gatedSource(
+    t,
+    { balance: BALANCE },
+    { approved: false, ideas: { balance: idea } },
+  );
   const report = run(source, module);
   const found = report.findings
     .filter((f) => f.gate !== "G14")
     .map((f) => `${f.gate} ${f.task ?? "pool"}: ${f.message}`);
-  assert.deepEqual(found, [
-    "G13 pool: no task draws the kind choices of the topic",
-    "G4 balance-duck-chicks: the alt holds the key, 3",
-    "G1 balance-heavy-ball: question.ask: weighs is none of the topic's questions, heaviest, lightest, how-many, heavier",
-    'G4 balance-heavy-ball: leak_phrases[0]: "ball D" stands in the alt',
-  ]);
+  assert.deepEqual(found, []);
   assert.equal(report.failed, false, "no task is good, so nothing fails");
   assert.deepEqual(report.topics, [
     {
@@ -46,7 +44,7 @@ test("the tasks of balance pass the gates of a task and of the pool but for four
       tasks: 10,
       good: 0,
       passed: 0,
-      failed: { G1: 1, G4: 2, G14: 10 },
+      failed: { G14: 10 },
       pictures: 100,
       picture_target: 100,
       read_off: 0,

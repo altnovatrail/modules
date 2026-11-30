@@ -1,7 +1,7 @@
 ---
 id: alternation
 title: Taking turns
-prerequisites: [patterns]
+prerequisites: [patterns, posts-and-gaps]
 kinds: [gears, line, necklace]
 picture: 70
 solver: [gears, pattern, parity]

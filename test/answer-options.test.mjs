@@ -2,8 +2,10 @@
 // from its source, sources/<module>/: api shows a task's options behind a button — a choice's own
 // options, and for any other check its key and its first four trap values, as the module writes
 // them, with nothing added. So every task shows five: a choice has five options, and any other
-// check four trap values, none equal to its key or to another, in every instance of a template. It
-// runs the real module-kit, so it runs in the job Modules.
+// check four trap values, none equal to its key or to another, in every instance of a template. A
+// module whose author has found none of its tasks good yet has no tasks, and the package then no
+// member tasks, which holds the test to nothing. It runs the real module-kit, so it runs in the
+// job Modules.
 
 import assert from "node:assert/strict";
 import { join } from "node:path";
@@ -42,7 +44,7 @@ for (const module of MODULES) {
     mustRun("module-kit", ["build", join(ROOT, "modules", module), out]);
     const server = JSON.parse(readFileSync(join(out, "server.json"), "utf8"));
     const short = [];
-    for (const [id, task] of Object.entries(server.tasks)) {
+    for (const [id, task] of Object.entries(server.tasks ?? {})) {
       const slots = task.items.flatMap((item) => item.answer_slots);
       if (slots.length !== 1) continue;
       const { binding, check, options } = slots[0];
