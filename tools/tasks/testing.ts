@@ -1,7 +1,15 @@
 // What the tests of the writer of tasks share: a task of a source to vary, a source folder and a
 // module folder made in a temporary folder, and the source of grade 1 that this repository holds.
 
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { digestOf, REVIEW, type Verdict } from "./review.ts";
@@ -86,6 +94,19 @@ export function temporary(t: { after: (fn: () => void) => void }): string {
   const folder = mkdtempSync(join(tmpdir(), "tasks-test-"));
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   return folder;
+}
+
+/**
+ * A copy of the source of grade 1 in a temporary folder with the tasks of the topic balance alone,
+ * so that a test of the whole source does not change as the other topics gain tasks.
+ */
+export function balanceSource(t: { after: (fn: () => void) => void }): string {
+  const source = join(temporary(t), "olympiad-tasks-1");
+  cpSync(GRADE_1.source, source, { recursive: true });
+  const topics = join(source, "topics");
+  for (const name of readdirSync(topics))
+    if (name.endsWith(".json") && !name.startsWith("balance.")) rmSync(join(topics, name));
+  return source;
 }
 
 /** The manifest of grade 1, which names one band, grade-1. */

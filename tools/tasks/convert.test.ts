@@ -29,6 +29,7 @@ import type { SourceTask } from "./schema/task-source.ts";
 import { proofTask, SourceError } from "./source.ts";
 import {
   BALANCE,
+  balanceSource,
   GRADE_1,
   made,
   manifestOf,
@@ -279,9 +280,10 @@ test("the band is the one band the manifest names", (t) => {
   assert.throws(() => bandOf(folder), /names 0 bands/);
 });
 
-test("two builds of the source give the same bytes", () => {
-  const first = build(GRADE_1.source, "grade-1", true);
-  const second = build(GRADE_1.source, "grade-1", true);
+test("two builds of the source give the same bytes", (t) => {
+  const source = balanceSource(t);
+  const first = build(source, "grade-1", true);
+  const second = build(source, "grade-1", true);
   assert.deepEqual([...second.files.keys()], [...first.files.keys()]);
   for (const [path, bytes] of first.files) assert.ok(bytes.equals(second.files.get(path)!), path);
   assert.equal(second.lock, first.lock);
@@ -408,7 +410,7 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   const module = join(temporary(t), "olympiad-tasks-1");
   manifestOf(module);
   cpSync(join(ROOT, "LICENSE"), join(module, "LICENSE"));
-  const output = build(GRADE_1.source, bandOf(module), true);
+  const output = build(balanceSource(t), bandOf(module), true);
   write(output, temporary(t), module);
   const tasks = BALANCE.all;
   const traps = [

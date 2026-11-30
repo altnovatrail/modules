@@ -7,7 +7,7 @@ import { noto, render } from "@altnovatrail/picture-kit";
 import { build } from "../convert.ts";
 import { digestOf } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
-import { SourceError } from "../source.ts";
+import { readSource, SourceError } from "../source.ts";
 import {
   GRADE_1,
   gatedSource,
@@ -481,7 +481,7 @@ test("a run is refused with its usage, an unknown topic or a source it cannot re
 test("the source of grade 1 runs through the gates, and waits for the author", () => {
   const report = run(GRADE_1.source, GRADE_1.module);
   assert.equal(report.module, "olympiad-tasks-1");
-  assert.equal(report.tasks.length, BALANCE.length);
+  assert.equal(report.tasks.length, readSource(GRADE_1.source).tasks.length);
   assert.equal(report.failed, false);
 });
 

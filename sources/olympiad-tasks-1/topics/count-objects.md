@@ -6,7 +6,7 @@ kinds: [groups]
 picture: 100
 solver: groups
 questions: [how-many, how-many-kinds, how-many-parts, which-thing-most, which-thing-fewest, which-holder-most, which-holder-fewest, which-holder-holds]
-read_off: [how-many]
+read_off: [{how-many: alt-counts-key}]
 answer: both
 ---
 
