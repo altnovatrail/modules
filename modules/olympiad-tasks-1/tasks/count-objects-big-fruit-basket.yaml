@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-big-fruit-basket
+statement:
+  - text: Which fruit is there most of in the basket?
+  - picture: pictures/count-objects-big-fruit-basket.png
+    alt: "A basket: 2 watermelons, 5 strawberries, 4 lemons and 1 pineapple."
+    width: 272
+    height: 206
+unknown: Which fruit there is most of in the basket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Watermelon
+          - Strawberry
+          - Lemon
+          - Pineapple
+          - It cannot be told
+        check:
+          kind: choice
+          key: Strawberry
+          trap_values:
+            - value: Watermelon
+              trap: judged-by-look
+              text: Big fruits are not more fruits.
+            - value: Lemon
+              trap: off-by-one
+              text: Count the lemons and strawberries again.
+            - value: Pineapple
+              trap: reversed-relation
+              text: There is the least of that one.
+            - value: It cannot be told
+              trap: missed-case
+              text: "Count each kind: one has the most."
+    simpler_case: A basket holds 1 melon and 3 kiwis. Which fruit is there more of?
+leading_question: How many lemons are in the basket?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - most strawberries
+  - strawberries are the most
+solution:
+  - text: "Count each kind. Watermelons: 2. Strawberries: 5. Lemons: 4. Pineapple: 1. There are most strawberries, though they are small."
+  - picture: pictures/count-objects-big-fruit-basket-solution.png
+    alt: "4 groups, from left to right: a group with 5 strawberries; a group with 4 lemons; a group with 2 watermelons; a group with 1 pineapple."
+    width: 550
+    height: 120
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 2

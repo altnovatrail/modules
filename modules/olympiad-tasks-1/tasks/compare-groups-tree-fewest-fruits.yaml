@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-tree-fewest-fruits
+statement:
+  - text: Which tree has the fewest fruits?
+  - picture: pictures/compare-groups-tree-fewest-fruits.png
+    alt: "4 groups, from left to right: tree A with 4 pears and 1 peach; tree B with 1 pear and 5 peaches; tree C with 2 pears and 3 peaches; tree D with 2 pears and 2 peaches."
+    width: 640
+    height: 223
+unknown: Which tree has the fewest fruits, pears and peaches together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - A and C
+          - D
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Count the pears as well as peaches.
+            - value: B
+              trap: kind-too-narrow
+              text: Count the peaches as well as pears.
+            - value: C
+              trap: off-by-one
+              text: Count trees C and D again.
+            - value: A and C
+              trap: answered-other-question
+              text: Those two tie, but one has fewer.
+    simpler_case: Tree A has 3 pears. Tree B has 1 pear and 1 peach. Which tree has fewer fruits?
+leading_question: How many fruits are on tree A, pears and peaches together?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - D has the fewest
+solution:
+  - text: "Count every fruit on each tree. A: 4 + 1 = 5. B: 1 + 5 = 6. C: 2 + 3 = 5. D: 2 + 2 = 4. Tree D has the fewest fruits, though it has neither the fewest pears nor the fewest peaches."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 3

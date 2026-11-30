@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-kitten-three-days-ago
+statement:
+  - text: Yesterday was Sunday. Malik's kitten came home 3 days before today. On which day of the week did it come?
+givens:
+  - Yesterday was Sunday
+  - The kitten came 3 days before today
+unknown: The day of the week the kitten came home.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Thursday
+          - Saturday
+          - Monday
+          - Sunday
+        check:
+          kind: choice
+          key: Friday
+          trap_values:
+            - value: Thursday
+              trap: wrong-start
+              text: Count back from today, not yesterday.
+            - value: Saturday
+              trap: off-by-one
+              text: Do not count today as a day.
+            - value: Monday
+              trap: stopped-early
+              text: That is today. Now count back.
+            - value: Sunday
+              trap: wrong-start
+              text: That was yesterday. Find today first.
+    simpler_case: Today is Monday. Which day was 2 days before today?
+leading_question: If yesterday was Sunday, which day is today?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - came on a Friday
+  - came on Friday
+solution:
+  - text: "Yesterday was Sunday, so today is Monday. Count back 3 days: Sunday, Saturday, Friday. The kitten came on a Friday."
+  - picture: pictures/calendar-kitten-three-days-ago-solution.png
+    alt: "A strip of 4 days in a row, from the left: Friday 12, Saturday 13, Sunday 14, Monday 15. The 12th is coloured yellow."
+    width: 312
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 3

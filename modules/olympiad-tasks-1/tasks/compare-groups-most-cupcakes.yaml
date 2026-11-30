@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-most-cupcakes
+statement:
+  - text: Which plate holds the most cupcakes?
+  - picture: pictures/compare-groups-most-cupcakes.png
+    alt: "3 groups, from left to right: plate A with 3 cupcakes; plate B with 6 cupcakes; plate C with 5 cupcakes."
+    width: 640
+    height: 170
+unknown: Which plate holds the most cupcakes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - C
+          - B
+          - A and C
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: That plate holds the fewest cupcakes.
+            - value: C
+              trap: off-by-one
+              text: Count plates B and C again.
+            - value: A and C
+              trap: wrong-operation
+              text: Look for one plate, not two together.
+            - value: They all hold the same
+              trap: answered-other-question
+              text: "Count each plate: they are not equal."
+    simpler_case: Plate A holds 4 cupcakes. Plate B holds 2. Which plate holds more?
+leading_question: Which two plates are close? Count them again.
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - B holds the most
+solution:
+  - text: "Count each plate. Plate A: 3. Plate B: 6. Plate C: 5. Plate B holds the most cupcakes."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 1

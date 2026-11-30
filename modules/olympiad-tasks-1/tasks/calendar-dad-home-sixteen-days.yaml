@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-dad-home-sixteen-days
+statement:
+  - text: Yesterday was Wednesday. Pip's dad gets home 16 days after today. Which day of the week is that?
+givens:
+  - Yesterday was Wednesday
+  - Dad gets home 16 days after today
+unknown: The day of the week Pip's dad gets home.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Thursday
+          - Tuesday
+          - Saturday
+          - Sunday
+        check:
+          kind: choice
+          key: Saturday
+          trap_values:
+            - value: Friday
+              trap: wrong-start
+              text: Count from today, not from yesterday.
+            - value: Thursday
+              trap: stopped-early
+              text: Two weeks on is the same day.
+            - value: Tuesday
+              trap: reversed-relation
+              text: He gets home after today. Count on.
+            - value: Sunday
+              trap: wrong-start
+              text: Start from today, not tomorrow.
+    simpler_case: Today is Thursday. Which day is 14 days after today?
+leading_question: If yesterday was Wednesday, which day is today?
+techniques:
+  - look-for-pattern
+  - count-in-order
+leak_phrases:
+  - on a Saturday
+  - home on Saturday
+solution:
+  - text: "Yesterday was Wednesday, so today is Thursday. Fourteen days, two weeks, after Thursday is Thursday again. Two more days: Friday, Saturday. He gets home on a Saturday."
+  - picture: pictures/calendar-dad-home-sixteen-days-solution.png
+    alt: "A calendar page for April: 30 days in 6 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Sunday, and the dates follow in order, a row for each week, up to the 30th. The 5th is coloured yellow. The 21st is coloured green."
+    width: 472
+    height: 412
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 5

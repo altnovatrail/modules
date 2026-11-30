@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-basket-of-six-fruits
+statement:
+  - text: Which basket has 6 fruits in it?
+  - picture: pictures/count-objects-basket-of-six-fruits.png
+    alt: "3 groups, from left to right: basket A with 4 apples and 2 carrots; basket B with 3 pears and 3 lemons; basket C with 2 bananas, 3 kiwis and 2 onions."
+    width: 640
+    height: 193
+unknown: Which basket holds exactly 6 fruits.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - A and B
+          - None of them
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: counted-the-picture-not-the-question
+              text: A carrot is not a fruit.
+            - value: C
+              trap: off-by-one
+              text: Count the fruits in C again.
+            - value: A and B
+              trap: counted-the-picture-not-the-question
+              text: Leave the carrots out of A.
+            - value: None of them
+              trap: missed-case
+              text: Count every kind of fruit in each.
+    simpler_case: Basket A holds 3 apples and 1 carrot. Basket B holds 2 pears and 2 carrots. Which basket has 3 fruits in it?
+leading_question: Which things in basket A are fruits?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - B has 6 fruits
+  - B holds 6 fruits
+solution:
+  - text: "Count only the fruits. Basket A: 4 apples; the carrots are not fruits. Basket B: 3 pears and 3 lemons, so 6. Basket C: 2 bananas and 3 kiwis, so 5. Basket B holds 6 fruits."
+  - picture: pictures/count-objects-basket-of-six-fruits-solution.png
+    alt: "3 groups, from left to right: basket A with 4 apples; basket B with 3 pears and 3 lemons; basket C with 2 bananas and 3 kiwis."
+    width: 588
+    height: 206
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 4

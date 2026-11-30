@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-pile-top-sheet
+statement:
+  - text: Bruno put five sheets of paper down, one after another. Which sheet did he put down last?
+  - picture: pictures/mirror-and-turn-pile-top-sheet.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A brown rectangle at the top left. A green rectangle at the bottom. A red circle in the middle. An orange rectangle at the bottom right. A purple rectangle at the top right. The brown rectangle lies under the red circle. The green rectangle lies on the red circle and lies under the orange rectangle. The red circle lies on the brown rectangle and lies under the green rectangle, the orange rectangle and the purple rectangle. The orange rectangle lies on the green rectangle, the red circle and the purple rectangle. The purple rectangle lies on the red circle and lies under the orange rectangle."
+    width: 349
+    height: 309
+unknown: Which sheet was put down last.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - brown
+          - red
+          - orange
+          - green
+          - purple
+        check:
+          kind: choice
+          key: orange
+          trap_values:
+            - value: brown
+              trap: reversed-relation
+              text: Brown lies at the bottom of the pile.
+            - value: red
+              trap: one-clue-only
+              text: Other sheets lie on the red one.
+            - value: green
+              trap: one-clue-only
+              text: Orange lies across the green sheet.
+            - value: purple
+              trap: one-clue-only
+              text: Look at the edge of the purple sheet.
+    simpler_case: A red sheet lies on a blue sheet. Which was put down last?
+leading_question: Which sheet has nothing lying on it?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - orange was last
+  - orange is on top
+solution:
+  - text: "The sheet put down last lies on top: nothing covers it. Orange lies across the green and the purple sheets, and nothing lies on orange. So orange was put down last."
+  - picture: pictures/mirror-and-turn-pile-top-sheet-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet 1: a brown rectangle at the top left. Sheet 2: a red circle in the middle. Sheet 3: a purple rectangle at the top right. Sheet 4: a green rectangle at the bottom. Sheet 5: an orange rectangle at the bottom right. Sheet 1 lies under sheet 2. Sheet 2 lies on sheet 1 and lies under sheet 3, sheet 4 and sheet 5. Sheet 3 lies on sheet 2 and lies under sheet 5. Sheet 4 lies on sheet 2 and lies under sheet 5. Sheet 5 lies on sheet 2, sheet 3 and sheet 4."
+    width: 349
+    height: 309
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-1
+difficulty: 1

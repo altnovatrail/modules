@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-fox-grapes-two-ways
+statement:
+  - text: A step moves the fox from one room into the next. It goes only through gaps. What is the fewest steps to the grapes?
+  - picture: pictures/paths-fox-grapes-two-ways.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: empty, empty, empty, bunch of grapes. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: fox, empty, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 4, column 1 and row 4, column 2; between row 3, column 2 and row 4, column 2; between row 3, column 1 and row 3, column 2; between row 2, column 1 and row 3, column 1; between row 1, column 1 and row 2, column 1; between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 4, column 2 and row 4, column 3; between row 4, column 3 and row 4, column 4; between row 3, column 4 and row 4, column 4; between row 3, column 3 and row 3, column 4; between row 2, column 3 and row 3, column 3; between row 2, column 2 and row 2, column 3; between row 1, column 2 and row 2, column 2; between row 2, column 3 and row 2, column 4."
+    width: 287
+    height: 287
+unknown: The fewest steps from the fox to the grapes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - step
+            - steps
+          trap_values:
+            - value: "6"
+              trap: ignored-condition
+              text: Walls stand in the straight way.
+            - value: "7"
+              trap: stopped-early
+              text: Go on until the fox meets the grapes.
+            - value: "10"
+              trap: first-found-not-best
+              text: The way along the bottom is longer.
+            - value: "12"
+              trap: first-found-not-best
+              text: A trip to a dead end adds steps.
+    simpler_case: The fox's room has a gap into the next room, where the grapes are. How many steps is that?
+leading_question: Which rooms can the fox reach in one step, and which in two?
+techniques:
+  - count-in-order
+  - work-backwards
+leak_phrases:
+  - eight steps
+  - "8 steps"
+solution:
+  - text: Two ways reach the grapes. Along the bottom and up through the middle takes 10 steps. The other way goes right 1, up 1, left 1, up 2, then right 3 along the top. That is 8 steps.
+  - picture: pictures/paths-fox-grapes-two-ways-solution.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: empty, empty, empty, bunch of grapes. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: fox, empty, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 4, column 1 and row 4, column 2; between row 3, column 2 and row 4, column 2; between row 3, column 1 and row 3, column 2; between row 2, column 1 and row 3, column 1; between row 1, column 1 and row 2, column 1; between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 4, column 2 and row 4, column 3; between row 4, column 3 and row 4, column 4; between row 3, column 4 and row 4, column 4; between row 3, column 3 and row 3, column 4; between row 2, column 3 and row 3, column 3; between row 2, column 2 and row 2, column 3; between row 1, column 2 and row 2, column 2; between row 2, column 3 and row 2, column 4. A red line with an arrow goes from row 4, column 1 through row 4, column 2, then row 3, column 2, then row 3, column 1, then row 2, column 1, then row 1, column 1, then row 1, column 2, then row 1, column 3 to row 1, column 4."
+    width: 287
+    height: 287
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 4

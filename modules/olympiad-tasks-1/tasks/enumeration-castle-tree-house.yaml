@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-castle-tree-house
+statement:
+  - text: Leo takes a letter from the castle to the tree. Then he takes it on to the house. How many different ways can he go?
+  - picture: pictures/enumeration-castle-tree-house.png
+    alt: "A map with 7 places: C (castle), p, T (tree), q, s, r, H (house). 10 roads: between C and T; between C and p; between p and T; between T and H; between T and q; between q and H; between T and s; between s and H; between T and r; between r and H."
+    width: 525
+    height: 440
+unknown: How many different ways go from the castle to the house through the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "6"
+              trap: wrong-operation
+              text: Do not add the roads. Pair them.
+            - value: "4"
+              trap: missed-case
+              text: Both first roads go on to every road.
+            - value: "2"
+              trap: number-from-text
+              text: That counts only the roads to the tree.
+            - value: "10"
+              trap: double-count
+              text: Count whole trips, not bits of road.
+    simpler_case: One road goes from the castle to the tree, and 4 roads go from the tree to the house. How many ways are there in all?
+leading_question: If Leo takes the straight road to the tree, how many ways are left to the house?
+techniques:
+  - list-in-order
+  - draw
+leak_phrases:
+  - eight ways
+  - "8 ways"
+solution:
+  - text: "There are 2 roads from the castle to the tree. After each of them, there are 4 roads from the tree to the house. 4 + 4 = 8 ways."
+skills:
+  primary:
+    - enumeration
+band: grade-1
+difficulty: 2

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-shell-tomorrow-sheet
+statement:
+  - text: The sheet shows tomorrow. Mira found a shell yesterday. On which day of the week did she find it?
+  - picture: pictures/calendar-shell-tomorrow-sheet.png
+    alt: "A torn-off calendar sheet: 17, Wednesday."
+    width: 164
+    height: 210
+givens:
+  - The sheet shows tomorrow
+  - Mira found the shell yesterday
+unknown: The day of the week Mira found the shell.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tuesday
+          - Wednesday
+          - Thursday
+          - Sunday
+          - Monday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Tuesday
+              trap: stopped-early
+              text: That is today. Go back one more.
+            - value: Wednesday
+              trap: wrong-start
+              text: That is tomorrow, the day on the sheet.
+            - value: Thursday
+              trap: reversed-relation
+              text: Yesterday is before today. Count back.
+            - value: Sunday
+              trap: off-by-one
+              text: Go back one day at a time.
+    simpler_case: Today is Wednesday. Which day was yesterday?
+leading_question: If tomorrow is Wednesday, which day is today?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - found it on Monday
+  - yesterday was Monday
+solution:
+  - text: The sheet shows Wednesday, and that is tomorrow. So today is Tuesday. Yesterday was Monday.
+  - picture: pictures/calendar-shell-tomorrow-sheet-solution.png
+    alt: "A strip of 3 days in a row, from the left: Monday 15, Tuesday 16, Wednesday 17. The 15th is coloured yellow."
+    width: 240
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 2

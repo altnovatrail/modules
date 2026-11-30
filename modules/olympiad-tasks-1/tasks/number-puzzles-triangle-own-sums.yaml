@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-triangle-own-sums
+statement:
+  - text: Each side adds up to the number beside it. Which number goes in the circle with the question mark?
+  - picture: pictures/number-puzzles-triangle-own-sums.png
+    alt: "A triangle of 6 circles, 3 on each side; each corner circle is on two sides. The right side, from the top corner: 4, 5, 2. The bottom side, from the bottom-right corner: 2, 6, 1. The left side, from the bottom-left corner: 1, ?, 4. Tags at the ends of the lines show numbers: 11 at the right side, 9 at the bottom side and 12 at the left side."
+    width: 275
+    height: 287
+unknown: The number in the circle with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "8"
+              trap: stopped-early
+              text: Take away the other corner too.
+            - value: "11"
+              trap: stopped-early
+              text: Take away both corners of that side.
+            - value: "4"
+              trap: wrong-part
+              text: Use the sum of the question mark's side.
+            - value: "6"
+              trap: off-by-one
+              text: Count on again to the side's number.
+    simpler_case: A side has 2 and 3 and an empty circle. It adds up to 9. What goes in the circle?
+leading_question: Which side has the question mark, and what does it add up to?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - question mark is 7
+solution:
+  - text: "The left side has 1, 4 and the question mark, and adds up to 12. 1 + 4 = 5, and 7 more make 12. So the question mark is 7."
+  - picture: pictures/number-puzzles-triangle-own-sums-solution.png
+    alt: "A triangle of 6 circles, 3 on each side; each corner circle is on two sides. The right side, from the top corner: 4, 5, 2. The bottom side, from the bottom-right corner: 2, 6, 1. The left side, from the bottom-left corner: 1, 7, 4. Tags at the ends of the lines show numbers: 11 at the right side, 9 at the bottom side and 12 at the left side."
+    width: 275
+    height: 287
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 2

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-four-heights-tallest
+statement:
+  - text: Lou is shorter than Sol. Abi is shorter than Kit. Lou is taller than Kit. Who is the tallest?
+givens:
+  - Lou is shorter than Sol.
+  - Abi is shorter than Kit.
+  - Lou is taller than Kit.
+unknown: Who is the tallest of the four children.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lou
+          - Kit
+          - Abi
+          - It cannot be told
+          - Sol
+        check:
+          kind: choice
+          key: Sol
+          trap_values:
+            - value: Lou
+              trap: one-clue-only
+              text: Look at the clue about Sol.
+            - value: Kit
+              trap: one-clue-only
+              text: Join all three clues into one line.
+            - value: Abi
+              trap: reversed-relation
+              text: Shorter is lower down, not taller.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The three clues join into one line.
+    simpler_case: Lou is taller than Kit. Abi is shorter than Kit. Who is the tallest?
+leading_question: Who is taller than Lou?
+techniques:
+  - chain
+  - draw
+leak_phrases:
+  - Sol is the tallest
+  - Sol is tallest
+solution:
+  - text: "Lou is taller than Kit, and Kit is taller than Abi. Sol is taller than Lou. So from the tallest: Sol, Lou, Kit, Abi. Sol is the tallest."
+  - picture: pictures/ordering-four-heights-tallest-solution.png
+    alt: "Orange stairs of 4 steps going up from left to right. The steps are marked, from the bottom up: Abi, Kit, Lou, Sol."
+    width: 342
+    height: 166
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 3

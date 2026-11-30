@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-desk-paperclip
+statement:
+  - text: Zoe tidies her desk and weighs what she finds. Which thing is the lightest?
+  - picture: pictures/balance-desk-paperclip.png
+    alt: "2 balances. Balance 1: on the left pan 1 alarm clock, on the right pan 1 paperclip and 1 key; the left pan is lower. Balance 2: on the left pan 1 paperclip, on the right pan 1 key; the right pan is lower."
+    width: 612
+    height: 206
+unknown: Which thing is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Key
+          - Paperclip
+          - Alarm clock
+          - They weigh the same
+          - It cannot be told
+        check:
+          kind: choice
+          key: Paperclip
+          trap_values:
+            - value: Key
+              trap: misread-balance
+              text: "The key's pan went down: it is heavier."
+            - value: Alarm clock
+              trap: reversed-relation
+              text: The clock's pan went down.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: One balance puts the paperclip against the key.
+    simpler_case: A bag is heavier than a cup and a spoon together. Is the bag heavier than the spoon?
+leading_question: Which balance puts the paperclip against just one thing?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - paperclip is the lightest
+  - paperclip is lightest
+solution:
+  - text: "Balance 2: the key is heavier than the paperclip. Balance 1: the alarm clock is heavier than the paperclip and the key together, so it is heavier than the paperclip alone. The paperclip is the lightest."
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 4

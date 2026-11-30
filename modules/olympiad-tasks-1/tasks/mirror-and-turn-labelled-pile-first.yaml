@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-labelled-pile-first
+statement:
+  - text: Yara put five cards on the table, one at a time. Which card did she put down first?
+  - picture: pictures/mirror-and-turn-labelled-pile-first.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: a blue rectangle in the middle. Sheet B: a green rectangle at the top right. Sheet C: a purple square at the bottom right. Sheet D: a yellow rectangle at the top left. Sheet E: a red rectangle at the bottom left. Sheet A lies under sheet B, sheet C, sheet D and sheet E. Sheet B lies on sheet A. Sheet C lies on sheet A. Sheet D lies on sheet A. Sheet E lies on sheet A."
+    width: 349
+    height: 309
+unknown: Which card was put down first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: one-clue-only
+              text: B lies across card A.
+            - value: C
+              trap: reversed-relation
+              text: C lies on A, not under it.
+            - value: D
+              trap: one-clue-only
+              text: Look at the edge where D meets A.
+            - value: E
+              trap: one-clue-only
+              text: E lies on A, so it came later.
+    simpler_case: Card A lies on card B. Which was put down first?
+leading_question: Which card has no other card under it?
+techniques:
+  - work-backwards
+  - point
+leak_phrases:
+  - A was first
+  - A came first
+solution:
+  - text: "The card put down first lies at the bottom: it lies on no other card. Every card that touches A lies across it. A lies on none. So A was put down first."
+  - picture: pictures/mirror-and-turn-labelled-pile-first-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: a blue rectangle in the middle. Sheet B: a green rectangle at the top right. Sheet C: a purple square at the bottom right. Sheet D: a yellow rectangle at the top left. Sheet E: a red rectangle at the bottom left. Sheet A lies under sheet B, sheet C, sheet D and sheet E. Sheet B lies on sheet A. Sheet C lies on sheet A. Sheet D lies on sheet A. Sheet E lies on sheet A."
+    width: 349
+    height: 309
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-1
+difficulty: 2

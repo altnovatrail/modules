@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-pile-fourth-sheet
+statement:
+  - text: Tariq made a pile of five paper shapes, one at a time. Which shape went on fourth?
+  - picture: pictures/mirror-and-turn-pile-fourth-sheet.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A yellow diamond at the bottom left. A blue rectangle in the middle. A green rectangle at the bottom. A pink circle at the top. A red hexagon at the bottom right. The yellow diamond lies on the blue rectangle and lies under the green rectangle. The blue rectangle lies on the pink circle and lies under the yellow diamond and the green rectangle. The green rectangle lies on the yellow diamond, the blue rectangle and the pink circle and lies under the red hexagon. The pink circle lies under the blue rectangle, the green rectangle and the red hexagon. The red hexagon lies on the green rectangle and the pink circle."
+    width: 389
+    height: 269
+unknown: Which sheet was put down fourth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - pink
+          - blue
+          - yellow
+          - red
+          - green
+        check:
+          kind: choice
+          key: green
+          trap_values:
+            - value: pink
+              trap: reversed-relation
+              text: Pink is at the bottom of the pile.
+            - value: blue
+              trap: one-clue-only
+              text: Two more shapes cover blue.
+            - value: yellow
+              trap: stopped-early
+              text: Green covers yellow, so yellow came sooner.
+            - value: red
+              trap: reversed-relation
+              text: Red is on top, so it went last.
+    simpler_case: A red sheet lies on a green one, and a blue one on the red. Which was put down second?
+leading_question: Which sheet is on top, and which lies just under it?
+techniques:
+  - work-backwards
+  - point
+leak_phrases:
+  - green was fourth
+  - green came fourth
+solution:
+  - text: "Start at the bottom. Pink has nothing under it, so it is number 1. Blue covers pink: 2. Yellow covers blue: 3. Green covers yellow: 4. Red covers green and is on top: 5. Green went on fourth."
+  - picture: pictures/mirror-and-turn-pile-fourth-sheet-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet 1: a pink circle at the top. Sheet 2: a blue rectangle in the middle. Sheet 3: a yellow diamond at the bottom left. Sheet 4: a green rectangle at the bottom. Sheet 5: a red hexagon at the bottom right. Sheet 1 lies under sheet 2, sheet 4 and sheet 5. Sheet 2 lies on sheet 1 and lies under sheet 3 and sheet 4. Sheet 3 lies on sheet 2 and lies under sheet 4. Sheet 4 lies on sheet 1, sheet 2 and sheet 3 and lies under sheet 5. Sheet 5 lies on sheet 1 and sheet 4."
+    width: 389
+    height: 269
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-1
+difficulty: 4

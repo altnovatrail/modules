@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-panda-ball-safe-strip
+statement:
+  - text: The panda must not step on a rock. Which strip of arrows brings it to the ball?
+  - picture: pictures/paths-panda-ball-safe-strip.png
+    alt: "A board of 4 rows and 4 columns. The panda stands at row 1, column 1. The target, a basketball, is at row 4, column 3. Obstacles: rocks at row 2, column 2; row 3, column 3; row 4, column 1."
+    width: 248
+    height: 248
+  - picture: pictures/paths-panda-ball-safe-strip-options.png
+    alt: "(A) The program, read from the left: arrow down, arrow down, arrow down, arrow right, arrow right. (B) The program, read from the left: arrow right, arrow down, arrow down, arrow down, arrow right. (C) The program, read from the left: arrow down, arrow down, arrow right, arrow down, arrow right. (D) The program, read from the left: arrow down, arrow down, arrow right, arrow right, arrow down. (E) The program, read from the left: arrow down, arrow down, arrow right, arrow down."
+    width: 814
+    height: 174
+unknown: Which strip brings the walker to the ball with no rock on the way.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Look at the corner square of the way.
+            - value: B
+              trap: ignored-condition
+              text: Check the second square of the way.
+            - value: D
+              trap: ignored-condition
+              text: It ends well, but check every square.
+            - value: E
+              trap: stopped-early
+              text: This strip stops one square short.
+    simpler_case: A rock is just below the walker. Is down a safe first arrow?
+leading_question: Which square of each strip's way could be a rock?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the answer is C
+  - C is safe
+solution:
+  - text: "Try each strip with your finger. A steps on the rock in the corner, B on the top rock, D on the middle rock. E stops beside the ball. C goes down 2, right 1, down 1, right 1: no rock. The answer is C."
+  - picture: pictures/paths-panda-ball-safe-strip-solution.png
+    alt: "A board of 4 rows and 4 columns. The panda stands at row 1, column 1. The target, a basketball, is at row 4, column 3. Obstacles: rocks at row 2, column 2; row 3, column 3; row 4, column 1. A red line with an arrow goes from the panda through row 2, column 1, then row 3, column 1, then row 3, column 2, then row 4, column 2 to row 4, column 3. The program, read from the left: arrow down, arrow down, arrow right, arrow down, arrow right."
+    width: 520
+    height: 248
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 3

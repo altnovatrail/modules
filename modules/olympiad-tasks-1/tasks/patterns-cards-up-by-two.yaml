@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-cards-up-by-two
+statement:
+  - text: Ben puts number cards in a row. Which number belongs under the question mark?
+  - picture: pictures/patterns-cards-up-by-two.png
+    alt: "6 things in a row, from left to right: a card \"4\", a card \"6\", a question mark, a card \"10\", a card \"12\", a card \"14\"."
+    width: 564
+    height: 76
+unknown: Which number card is under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "6"
+              trap: last-seen
+              text: That is the card just before.
+            - value: "7"
+              trap: wrong-rule
+              text: Look how much each card grows.
+            - value: "10"
+              trap: off-by-one
+              text: That is the card after the gap.
+            - value: "16"
+              trap: off-by-one
+              text: That would come after the last card.
+    simpler_case: Cards go 1, 3, ?, 7. Which card is missing?
+leading_question: How much bigger is 6 than 4?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - the card is 8
+  - it is 8
+solution:
+  - text: "4, 6, then the gap, then 10, 12, 14: each card is 2 more than the one before. 6 and 2 more is 8, and 8 and 2 more is 10. So the card is 8."
+  - picture: pictures/patterns-cards-up-by-two-solution.png
+    alt: "6 things in a row, from left to right: a card \"4\", a card \"6\", a card \"8\", a card \"10\", a card \"12\", a card \"14\"."
+    width: 564
+    height: 76
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 2

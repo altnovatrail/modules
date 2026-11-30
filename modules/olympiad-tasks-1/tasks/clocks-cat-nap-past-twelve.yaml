@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-cat-nap-past-twelve
+statement:
+  - text: Bea's cat falls asleep at the time on the clock. It sleeps for 1 hour. When does it wake up?
+  - picture: pictures/clocks-cat-nap-past-twelve.png
+    alt: "A clock with the numbers 1 to 12, showing 12:00: the minute hand points at 12, the hour hand points at 12."
+    width: 196
+    height: 202
+givens:
+  - The cat sleeps for 1 hour
+unknown: The time when the cat wakes up.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "11:00"
+          - "12:00"
+          - "2:00"
+          - "12:30"
+          - "1:00"
+        check:
+          kind: choice
+          key: "1:00"
+          trap_values:
+            - value: "11:00"
+              trap: reversed-relation
+              text: It wakes up later, so count on.
+            - value: "12:00"
+              trap: answered-other-question
+              text: That is when the cat falls asleep.
+            - value: "2:00"
+              trap: off-by-one
+              text: One hour is just one hop.
+            - value: "12:30"
+              trap: misread-hands
+              text: "One hour: the long hand goes round once."
+    simpler_case: The clock shows 4 o'clock. What time is it 1 hour later?
+leading_question: Which number comes after 12 on the clock?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "1 o'clock"
+  - one o'clock
+solution:
+  - text: The clock shows 12 o'clock. One hour later the short hand hops from 12 to 1. The cat wakes up at 1 o'clock.
+  - picture: pictures/clocks-cat-nap-past-twelve-solution.png
+    alt: "A clock with the numbers 1 to 12, showing 1:00: the minute hand points at 12, the hour hand points at 1."
+    width: 196
+    height: 202
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 1

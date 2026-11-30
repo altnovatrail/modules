@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-chicks-hatch-four-days
+statement:
+  - text: The sheet shows today. The chicks hatch 4 days after today. On which date do they hatch?
+  - picture: pictures/calendar-chicks-hatch-four-days.png
+    alt: "A torn-off calendar sheet: 12."
+    width: 164
+    height: 210
+givens:
+  - The chicks hatch 4 days after today
+unknown: The date when the chicks hatch.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          trap_values:
+            - value: "15"
+              trap: off-by-one
+              text: Do not count today itself.
+            - value: "17"
+              trap: wrong-start
+              text: Start from today, not tomorrow.
+            - value: "8"
+              trap: reversed-relation
+              text: They hatch after today. Count on.
+            - value: "13"
+              trap: stopped-early
+              text: That is tomorrow. Count on four days.
+    simpler_case: Today is the 12th. What is the date 2 days after today?
+leading_question: What is the date tomorrow?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - the 16th
+solution:
+  - text: "The sheet shows the 12th, and that is today. Count on 4 days: 13, 14, 15, 16. The chicks hatch on the 16th."
+  - picture: pictures/calendar-chicks-hatch-four-days-solution.png
+    alt: "A strip of 5 days in a row, from the left: 12, 13, 14, 15, 16. The 16th is coloured green."
+    width: 384
+    height: 80
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 2

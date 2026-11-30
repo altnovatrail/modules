@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-frog-toy-rooms
+statement:
+  - text: The frog hops from room to room through gaps in the walls. Which toy can it reach?
+  - picture: pictures/paths-frog-toy-rooms.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: frog, empty, drum. Row 2 from the left: kite, empty, balloon. Row 3 from the left: football, empty, teddy bear. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 2, column 2; between row 2, column 2 and row 3, column 2; between row 3, column 1 and row 3, column 2; between row 1, column 3 and row 2, column 3; between row 2, column 3 and row 3, column 3."
+    width: 223
+    height: 223
+unknown: Which toy the frog can reach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Football
+          - Kite
+          - Drum
+          - Balloon
+          - Teddy bear
+        check:
+          kind: choice
+          key: Football
+          trap_values:
+            - value: Kite
+              trap: judged-by-look
+              text: A wall parts the frog and the kite.
+            - value: Drum
+              trap: ignored-condition
+              text: Can you trace a way to the drum?
+            - value: Balloon
+              trap: ignored-condition
+              text: The balloon's rooms never join the frog's.
+            - value: Teddy bear
+              trap: ignored-condition
+              text: "Follow the gaps: they never reach the teddy."
+    simpler_case: Two rooms share a wall with no gap. The frog is in one, a drum in the other. Can it reach the drum?
+leading_question: Which gap can the frog go through first?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - reach the football
+  - the football
+solution:
+  - text: Out of the frog's room there is one gap, on its right. Through it the way runs down two rooms and then left, to the football. The kite is beside the frog, but their wall has no gap. The drum, the balloon and the teddy share rooms this way never enters. So the frog reaches the football.
+  - picture: pictures/paths-frog-toy-rooms-solution.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: frog, empty, drum. Row 2 from the left: kite, empty, balloon. Row 3 from the left: football, empty, teddy bear. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 2, column 2; between row 2, column 2 and row 3, column 2; between row 3, column 1 and row 3, column 2; between row 1, column 3 and row 2, column 3; between row 2, column 3 and row 3, column 3. A red line with an arrow goes from row 1, column 1 through row 1, column 2, then row 2, column 2, then row 3, column 2 to row 3, column 1."
+    width: 223
+    height: 223
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 1

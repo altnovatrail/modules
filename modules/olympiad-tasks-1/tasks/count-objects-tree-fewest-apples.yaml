@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-tree-fewest-apples
+statement:
+  - text: Which tree has the fewest apples?
+  - picture: pictures/count-objects-tree-fewest-apples.png
+    alt: "3 groups, from left to right: tree A with 2 apples, 4 green apples and 1 pear; tree B with 5 apples and 3 pears; tree C with 3 apples and 3 green apples."
+    width: 552
+    height: 248
+unknown: Which tree has the fewest apples, red and green together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - C
+          - B
+          - A and C
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Green apples are apples too.
+            - value: C
+              trap: counted-the-picture-not-the-question
+              text: Pears are not apples. Leave them out.
+            - value: A and C
+              trap: reversed-relation
+              text: Those trees have the most apples.
+            - value: They all hold the same
+              trap: missed-case
+              text: Count the apples on each tree.
+    simpler_case: Tree A has 1 red apple and 1 green apple. Tree B has 3 red apples. Which tree has fewer apples?
+leading_question: How many apples of both colours are on tree A?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - B has the fewest
+solution:
+  - text: "Count the red and the green apples, and leave the pears out. Tree A: 2 + 4 = 6. Tree B: 5. Tree C: 3 + 3 = 6. Tree B has the fewest apples, though it has the most red ones."
+  - picture: pictures/count-objects-tree-fewest-apples-solution.png
+    alt: "3 groups, from left to right: tree A with 2 apples and 4 green apples; tree B with 5 apples; tree C with 3 apples and 3 green apples."
+    width: 516
+    height: 236
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 5

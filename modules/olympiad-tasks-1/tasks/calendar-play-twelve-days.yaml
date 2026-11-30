@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-play-twelve-days
+statement:
+  - text: Today is Thursday. The school play is 12 days after today. On which day of the week is the play?
+givens:
+  - Today is Thursday
+  - The play is 12 days after today
+unknown: The day of the week of the play.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Monday
+          - Tuesday
+          - Wednesday
+          - Thursday
+          - Saturday
+        check:
+          kind: choice
+          key: Tuesday
+          trap_values:
+            - value: Monday
+              trap: off-by-one
+              text: Do not count today as a day.
+            - value: Wednesday
+              trap: wrong-start
+              text: Count from today, not tomorrow.
+            - value: Thursday
+              trap: stopped-early
+              text: That is one week on. Go on.
+            - value: Saturday
+              trap: reversed-relation
+              text: The play is after today. Count on.
+    simpler_case: Today is Thursday. Which day is 8 days after today?
+leading_question: Which day is it 7 days after Thursday?
+techniques:
+  - look-for-pattern
+  - count-in-order
+leak_phrases:
+  - on a Tuesday
+  - play is on Tuesday
+solution:
+  - text: "Seven days after Thursday is Thursday again. That leaves 5 more days: Friday, Saturday, Sunday, Monday, Tuesday. The play is on a Tuesday."
+  - picture: pictures/calendar-play-twelve-days-solution.png
+    alt: "A strip of 13 days in a row, from the left: Thursday 3, Friday 4, Saturday 5, Sunday 6, Monday 7, Tuesday 8, Wednesday 9, Thursday 10, Friday 11, Saturday 12, Sunday 13, Monday 14, Tuesday 15. The 15th is coloured green."
+    width: 635
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 3

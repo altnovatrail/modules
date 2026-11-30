@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-tent-to-castle-top-road
+statement:
+  - text: Amara walks from the tent to the castle. She never passes the same place twice. How many different ways can she go?
+  - picture: pictures/enumeration-tent-to-castle-top-road.png
+    alt: "A map with 7 places: S (tent), x, a, M (tree), b, c, E (castle). 10 roads: between S and x; between x and E; between S and M; between S and a; between a and M; between M and E; between M and b; between b and E; between M and c; between c and E."
+    width: 470
+    height: 440
+givens:
+  - She never passes the same place twice.
+unknown: How many different ways go from the tent to the castle.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "6"
+              trap: missed-case
+              text: The top road is a way too.
+            - value: "5"
+              trap: wrong-operation
+              text: Do not add. Pair the roads.
+            - value: "3"
+              trap: number-from-text
+              text: Those are only roads after the tree.
+            - value: "10"
+              trap: double-count
+              text: Count whole trips, not bits of road.
+    simpler_case: One road goes from the tent to the tree, 2 go from the tree to the castle, and 1 goes straight to the castle. How many ways are there?
+leading_question: Which way does not pass the tree?
+techniques:
+  - list-in-order
+  - draw
+leak_phrases:
+  - seven ways
+  - "7 ways"
+solution:
+  - text: "Past the tree: 2 roads go from the tent to the tree, and 3 from the tree to the castle. 3 + 3 = 6 ways. The top road misses the tree: 1 more way. 6 + 1 = 7 ways."
+skills:
+  primary:
+    - enumeration
+band: grade-1
+difficulty: 3

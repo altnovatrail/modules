@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-penguin-open-board
+statement:
+  - text: Each step moves the penguin one square up, down, left or right. What is the fewest steps to the fish?
+  - picture: pictures/paths-penguin-open-board.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: empty, empty, fish. Row 2 from the left: empty, empty, empty. Row 3 from the left: penguin, empty, empty."
+    width: 223
+    height: 223
+unknown: The fewest steps from the penguin to the fish.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - step
+            - steps
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: A step never goes on a slant.
+            - value: "3"
+              trap: stopped-early
+              text: Go on until it reaches the fish.
+            - value: "5"
+              trap: off-by-one
+              text: The penguin's own square is no step.
+            - value: "6"
+              trap: first-found-not-best
+              text: There is a shorter way.
+    simpler_case: The fish is one square up from the penguin. How many steps is that?
+leading_question: How many squares up is the fish, and how many to the right?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - four steps
+  - "4 steps"
+solution:
+  - text: "The fish is 2 squares up and 2 squares to the right. Up, up, right, right: that is 2 + 2 = 4 steps."
+  - picture: pictures/paths-penguin-open-board-solution.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: empty, empty, fish. Row 2 from the left: empty, empty, empty. Row 3 from the left: penguin, empty, empty. A red line with an arrow goes from row 3, column 1 through row 2, column 1, then row 1, column 1, then row 1, column 2 to row 1, column 3."
+    width: 223
+    height: 223
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 1

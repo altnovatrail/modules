@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-ship-queue-undecided
+statement:
+  - text: Children queue to get on the ship. Ike, Fay and Dan are the question marks. Ike stands behind Fay. Who is first?
+  - picture: pictures/ordering-ship-queue-undecided.png
+    alt: "5 things in a row, from left to right: a ship, a question mark, a question mark, a question mark, a girl (Noa)."
+    width: 468
+    height: 108
+unknown: Who stands first, next to the ship.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Fay
+          - Dan
+          - Ike
+          - Noa
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Fay
+              trap: guessed-undecided
+              text: Dan could stand first too.
+            - value: Dan
+              trap: guessed-undecided
+              text: Fay could stand first too.
+            - value: Ike
+              trap: reversed-relation
+              text: Ike stands behind Fay.
+            - value: Noa
+              trap: reversed-relation
+              text: The ship is at the front.
+    simpler_case: Ike, Fay and Dan are in a queue. Ike is first. Fay is behind Dan. Who is last?
+leading_question: Which children could stand first?
+techniques:
+  - try
+  - draw
+leak_phrases:
+  - cannot be told
+  - cannot tell
+solution:
+  - text: "Ike stands behind Fay, so Ike is not first. Fay could be first: Fay, Ike, Dan. Dan could be first too: Dan, Fay, Ike. Both lines fit the clue, so it cannot be told."
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 4

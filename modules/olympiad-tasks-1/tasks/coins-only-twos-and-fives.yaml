@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-only-twos-and-fives
+statement:
+  - text: There are many coins of 2 and 5, and no other coins. You pay exactly for the teddy bear. Use as few coins as you can. How many coins do you use?
+  - picture: pictures/coins-only-twos-and-fives.png
+    alt: "Goods on a shelf, each with a price tag: a teddy bear: price 16. Money: 1 yellow coin of 5 and 1 yellow coin of 2."
+    width: 130
+    height: 216
+unknown: The fewest coins of 2 and 5 that make 16 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: There is no coin of one here.
+            - value: "8"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "3"
+              trap: ignored-condition
+              text: Check the coins make the price exactly.
+            - value: "16"
+              trap: number-from-text
+              text: That is the price, not the coins.
+    simpler_case: There are many coins of 2 and 5, and no other coins. A kite costs 9. Pay with as few coins as you can. How many is that?
+leading_question: Can three coins of 5 and coins of 2 make 16?
+techniques:
+  - try
+  - count-in-order
+leak_phrases:
+  - five coins
+  - "5, 5, 2, 2 and 2"
+solution:
+  - text: "Three coins of 5 make 15, and no coin of 1 makes 16. Two coins of 5 make 10, and three coins of 2 make 6 more: 16. That is 5 coins. Eight coins of 2 also pay, but they are more coins."
+  - picture: pictures/coins-only-twos-and-fives-solution.png
+    alt: "Goods on a shelf, each with a price tag: a teddy bear: price 16. Money: 2 yellow coins of 5 and 3 yellow coins of 2."
+    width: 286
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 5

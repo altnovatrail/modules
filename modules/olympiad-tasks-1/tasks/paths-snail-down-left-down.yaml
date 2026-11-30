@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-snail-down-left-down
+statement:
+  - text: The snail crawls one square for each arrow on the strip. Which letter is it on at the end?
+  - picture: pictures/paths-snail-down-left-down.png
+    alt: "A board of 3 rows and 3 columns. The snail stands at row 1, column 3. Cells marked with letters: A at row 2, column 2; B at row 3, column 2; C at row 3, column 3; D at row 3, column 1; E at row 2, column 3. The program, read from the left: arrow down, arrow left, arrow down."
+    width: 364
+    height: 192
+unknown: The letter the snail is on after the strip.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: stopped-early
+              text: One more down arrow is left.
+            - value: C
+              trap: skipped-a-step
+              text: The left arrow moves it too.
+            - value: D
+              trap: off-by-one
+              text: There is just one left arrow.
+            - value: E
+              trap: stopped-early
+              text: Every arrow on the strip counts.
+    simpler_case: "The snail does one arrow: left. Which square is it on?"
+leading_question: Which square is the snail on after the first arrow?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - it is on B
+  - on B
+solution:
+  - text: Down takes the snail one square lower. Left takes it one square to the left. Down again takes it to the bottom row. It is on B.
+  - picture: pictures/paths-snail-down-left-down-solution.png
+    alt: "A board of 3 rows and 3 columns. The snail stands at row 1, column 3. Cells marked with letters: B at row 3, column 2. A red line with an arrow goes from the snail through row 2, column 3, then row 2, column 2 to row 3, column 2. The program, read from the left: arrow down, arrow left, arrow down."
+    width: 364
+    height: 192
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 1

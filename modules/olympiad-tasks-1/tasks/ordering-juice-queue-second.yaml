@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-juice-queue-second
+statement:
+  - text: Children wait for juice. Ivo and Noa stand where the question marks are. Ivo stands right in front of Max. Who is second?
+  - picture: pictures/ordering-juice-queue-second.png
+    alt: "5 things in a row, from left to right: a juice box, a girl (Ama), a question mark, a question mark, a boy (Max)."
+    width: 468
+    height: 108
+unknown: Who stands second, counted from the juice.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ivo
+          - Noa
+          - Ama
+          - Max
+          - It cannot be told
+        check:
+          kind: choice
+          key: Noa
+          trap_values:
+            - value: Ivo
+              trap: reversed-relation
+              text: Right in front means just next to Max.
+            - value: Ama
+              trap: off-by-one
+              text: Ama is first. Count one more place.
+            - value: Max
+              trap: reversed-relation
+              text: The juice is at the front.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The clue tells where Ivo stands.
+    simpler_case: Ama, Ivo and Max wait in a line. Ivo is right in front of Max. Who is first?
+leading_question: Which place is right in front of Max?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Noa is second
+solution:
+  - text: "The juice is at the front. Ama is first and Max is last. Ivo stands right in front of Max, so Ivo is third. Noa takes the place that is left: second."
+  - picture: pictures/ordering-juice-queue-second-solution.png
+    alt: "5 things in a row, from left to right: a juice box, a girl (Ama), a girl (Noa), a boy (Ivo), a boy (Max)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 2

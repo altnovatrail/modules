@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-hidden-coin-of-eighteen
+statement:
+  - text: All of Nadia's coins make 18. Which number hides under the question mark?
+  - picture: pictures/coins-hidden-coin-of-eighteen.png
+    alt: "In a purse: 1 yellow coin of 10, 1 yellow coin of 5, 1 yellow coin of 1 and 1 yellow coin with a question mark instead of the value."
+    width: 278
+    height: 146
+unknown: The number on the hidden coin.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "16"
+              trap: wrong-operation
+              text: Take the coins you see from the total.
+            - value: "18"
+              trap: number-from-text
+              text: That is all the money together.
+            - value: "7"
+              trap: missed-case
+              text: Take away every coin you can read.
+            - value: "13"
+              trap: missed-case
+              text: Take away the coin of ten too.
+    simpler_case: A purse holds a coin of 5 and a hidden coin. They make 6. What is the hidden coin?
+leading_question: How much are the coins you can read worth?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - hidden coin is a coin of 2
+  - question mark is 2
+solution:
+  - text: "The coins you can read make 10 + 5 + 1 = 16. Count up from 16 to 18: 17, 18. That is 2, so the hidden coin is a coin of 2."
+  - picture: pictures/coins-hidden-coin-of-eighteen-solution.png
+    alt: "In a purse: 1 yellow coin of 10, 1 yellow coin of 5, 1 yellow coin of 2 and 1 yellow coin of 1."
+    width: 278
+    height: 146
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 3
