@@ -1,0 +1,609 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Topic tasks of a module's source",
+  "description": "The tasks of one topic of a module's source, sources/<module>/topics/<topic>.tasks.json: an array of tasks, each what the writer of tasks turns into tasks/<id>.yaml of the module and the PNG files of its pictures. A task holds the scene its picture is drawn from and the topic's solver reads, the question the solver answers, the five options with the index of the key, and for each wrong option the mistake it shows; the solver proves the key by picture-kit's checkTask. What the schema cannot see — that a scene draws, that a thing is an object of picture-kit's list, that the solver proves the key, that two options read alike — the converter and the gates check.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/task"
+  },
+  "$defs": {
+    "local_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 64,
+      "not": {
+        "pattern": "^(con|prn|aux|nul|com[1-9]|lpt[1-9])$"
+      },
+      "description": "A local ID of the module format: kebab-case, beginning with a letter, at most 64 characters, and no name Windows reserves for a device."
+    },
+    "line": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$",
+      "description": "A text of one line in the module's explanation language: not empty, with no white space at either end and no line break."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "A sha256 digest, 64 lowercase hex digits."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "A day, YYYY-MM-DD."
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The scene's kind of picture-kit."
+        }
+      },
+      "required": ["kind"],
+      "description": "A scene of picture-kit: its kind and the members the kind takes, which picture-kit checks when it draws it."
+    },
+    "thing": {
+      "description": "A thing of picture-kit: an object of its list by ID, as fruit.pear, or a thing the picture draws itself — a ball, a shape, a card, a weight. picture-kit checks the names.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-z]+\\.[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ball": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": ["ball"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": ["shape", "color"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "card": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string"
+            }
+          },
+          "required": ["card"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "weight": {
+              "type": "string"
+            }
+          },
+          "required": ["weight"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "option": {
+      "description": "An option of the task, as picture-kit's solvers name an answer: a number; a thing; a text; a letter of a scene of choices; yes or no, as a truth; it cannot be told, undecided; or a scene, a picture option, which the converter draws with the other scene options in one picture of choices and names by its letter.",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "number"
+            }
+          },
+          "required": ["number"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "thing": {
+              "$ref": "#/$defs/thing"
+            }
+          },
+          "required": ["thing"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "$ref": "#/$defs/line",
+              "type": "string",
+              "maxLength": 40
+            }
+          },
+          "required": ["text"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "letter": {
+              "type": "string",
+              "pattern": "^[A-Z]$"
+            }
+          },
+          "required": ["letter"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "truth": {
+              "type": "boolean"
+            }
+          },
+          "required": ["truth"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "undecided": {
+              "const": true
+            }
+          },
+          "required": ["undecided"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "scene": {
+              "$ref": "#/$defs/scene",
+              "type": "object",
+              "not": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "const": "choices"
+                  }
+                },
+                "required": ["kind"]
+              }
+            }
+          },
+          "required": ["scene"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "trap": {
+      "type": "object",
+      "properties": {
+        "trap": {
+          "$ref": "#/$defs/local_id",
+          "description": "The mistake the option shows: a trap of the module's catalog, by local ID."
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^\\S+( \\S+){0,7}$",
+          "description": "What the learner reads after tapping or writing the option: the mistake named, in at most 8 words, one space between them."
+        }
+      },
+      "required": ["trap", "text"],
+      "additionalProperties": false,
+      "description": "The trap of a wrong option."
+    },
+    "task": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id",
+          "description": "The task's local ID, unique in the module and never given again: an ID retired from the module stands in sources/<module>/retired.json."
+        },
+        "topic": {
+          "$ref": "#/$defs/local_id",
+          "description": "The topic, a skill of the module's graph by local ID: the task's primary skill. It is the name of the file that holds the task, <topic>.tasks.json."
+        },
+        "difficulty": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "How hard the task is within its band, from 1 to 5."
+        },
+        "statement": {
+          "$ref": "#/$defs/line",
+          "description": "The statement's text, one paragraph; the picture follows it when show_picture is true."
+        },
+        "scene": {
+          "$ref": "#/$defs/scene",
+          "description": "The scene of the task, which the topic's solver reads: the statement's picture when show_picture is true, and otherwise the solution's unless solution_scene is given. Absent only for a solver that reads no scene."
+        },
+        "show_picture": {
+          "type": "boolean",
+          "description": "Whether the statement shows the scene. False when the statement says every fact itself: the scene is then drawn in the solution alone."
+        },
+        "question": {
+          "type": "object",
+          "properties": {
+            "ask": {
+              "type": "string",
+              "minLength": 1,
+              "description": "One of the questions the topic's solver answers."
+            }
+          },
+          "required": ["ask"],
+          "description": "The question the topic's solver answers, with the members its ask takes; the solver checks them."
+        },
+        "givens": {
+          "type": "object",
+          "description": "What the statement gives the topic's solver beyond the scene, in the members the solver takes, as the weights of balances."
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "What the statement gives, each a short text: the task's givens of the module format, which the learner ticks at a solving step that gives them."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/option"
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "The five options, in an order the learner's app shuffles at each attempt."
+        },
+        "key": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "The index in options of the option that answers."
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Words that may follow a number written as the answer, singular and plural, as chicks in 3 chicks; only for options that are all numbers."
+        },
+        "traps": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/trap"
+              }
+            ]
+          },
+          "description": "One for each option, in the order of options: null for the key, and the trap of each wrong option."
+        },
+        "solution": {
+          "$ref": "#/$defs/line",
+          "description": "How the task is solved, one paragraph; the solution's picture follows it when there is one."
+        },
+        "solution_scene": {
+          "$ref": "#/$defs/scene",
+          "description": "The scene the solution's picture draws, the state the solution reaches; without it, the solution draws the scene when the statement does not show it."
+        },
+        "unknown": {
+          "$ref": "#/$defs/line",
+          "description": "What the task asks to find."
+        },
+        "leading_question": {
+          "$ref": "#/$defs/line",
+          "description": "The question that breaks the task down, which a hint asked for gives before the first wrong answer."
+        },
+        "simpler_case": {
+          "$ref": "#/$defs/line",
+          "description": "A similar case, simpler than the task, for the third rung of the hint ladder."
+        },
+        "techniques": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/local_id"
+          },
+          "uniqueItems": true,
+          "description": "The techniques of the module's catalog that help, by local ID."
+        },
+        "leak_phrases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "uniqueItems": true,
+          "description": "Phrases that give the answer away beyond the key: the answer in words, a key the statement shows already."
+        },
+        "made": {
+          "type": "object",
+          "properties": {
+            "agent": {
+              "$ref": "#/$defs/line",
+              "description": "Who wrote the task: the model of the agent, or a person."
+            },
+            "prompt": {
+              "$ref": "#/$defs/sha256",
+              "description": "The sha256 of the prompt the agent wrote it by."
+            },
+            "idea": {
+              "$ref": "#/$defs/sha256",
+              "description": "The sha256 of the topic's idea, sources/<module>/topics/<topic>.md, as the agent read it."
+            },
+            "date": {
+              "$ref": "#/$defs/date",
+              "description": "The day it was written."
+            }
+          },
+          "required": ["agent", "prompt", "idea", "date"],
+          "additionalProperties": false,
+          "description": "Where the task comes from. The converter writes none of it into the module."
+        },
+        "gates": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/local_id"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "passed": {
+                "type": "boolean"
+              },
+              "agent": {
+                "$ref": "#/$defs/line"
+              },
+              "date": {
+                "$ref": "#/$defs/date"
+              },
+              "note": {
+                "$ref": "#/$defs/line"
+              }
+            },
+            "required": ["passed", "agent", "date"],
+            "additionalProperties": false
+          },
+          "description": "The results of the gates that AI runs, each by the gate's name: whether it passed, which agent ran it, when, and its note."
+        }
+      },
+      "required": [
+        "id",
+        "topic",
+        "difficulty",
+        "statement",
+        "show_picture",
+        "question",
+        "options",
+        "key",
+        "traps",
+        "solution",
+        "unknown",
+        "leading_question",
+        "simpler_case",
+        "techniques",
+        "leak_phrases",
+        "made"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "show_picture": {
+                "const": true
+              }
+            },
+            "required": ["show_picture"]
+          },
+          "then": {
+            "required": ["scene"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": 0
+              }
+            },
+            "required": ["key"]
+          },
+          "then": {
+            "properties": {
+              "traps": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "prefixItems": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": 1
+              }
+            },
+            "required": ["key"]
+          },
+          "then": {
+            "properties": {
+              "traps": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": 2
+              }
+            },
+            "required": ["key"]
+          },
+          "then": {
+            "properties": {
+              "traps": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": 3
+              }
+            },
+            "required": ["key"]
+          },
+          "then": {
+            "properties": {
+              "traps": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "key": {
+                "const": 4
+              }
+            },
+            "required": ["key"]
+          },
+          "then": {
+            "properties": {
+              "traps": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5,
+                "prefixItems": [
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "$ref": "#/$defs/trap"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

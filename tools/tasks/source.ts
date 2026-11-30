@@ -1,0 +1,130 @@
+// A module's source, sources/<module>/ beside its folder modules/<module>/: the tasks of each topic,
+// topics/<topic>.tasks.json, valid against schema/task-source.schema.json, and retired.json, the
+// task IDs the module had and never gives again. The source never enters a package.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+import type { Option, Task } from "@altnovatrail/picture-kit";
+import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
+import type { SourceOption, SourceTask } from "./schema/task-source.ts";
+
+/** The suffix of a topic's file of tasks in topics/. */
+export const TASKS = ".tasks.json";
+
+/** The schema every topic's file of tasks is valid against. */
+export const SCHEMA: object = JSON.parse(
+  readFileSync(join(import.meta.dirname, "schema", "task-source.schema.json"), "utf8"),
+);
+
+const validate = new Ajv2020({ allErrors: true }).compile(SCHEMA);
+
+/** A source the converter refuses, with every problem, each with its file and path. */
+export class SourceError extends Error {
+  readonly problems: readonly string[];
+  constructor(problems: readonly string[]) {
+    super(problems.join("\n"));
+    this.name = "SourceError";
+    this.problems = problems;
+  }
+}
+
+function said(error: ErrorObject): string {
+  const extra =
+    error.keyword === "additionalProperties"
+      ? `: ${(error.params as { additionalProperty: string }).additionalProperty}`
+      : "";
+  return `${error.instancePath || "/"}: ${error.message}${extra}`;
+}
+
+/** What is wrong with a topic's file of tasks by the schema, each problem after where. */
+export function schemaProblems(value: unknown, where: string): string[] {
+  if (validate(value)) return [];
+  return [...new Set((validate.errors ?? []).map((e) => `${where}${said(e)}`))];
+}
+
+/** A task with the file it stands in, from the source's folder: topics/<topic>.tasks.json. */
+export type Placed = { task: SourceTask; file: string };
+
+/** A module's source, read and checked: its module's folder name and every task, by topic file. */
+export type Source = { module: string; tasks: Placed[] };
+
+function json(path: string, where: string, problems: string[]): unknown {
+  try {
+    return JSON.parse(readFileSync(path, "utf8"));
+  } catch (error) {
+    problems.push(`${where}: ${(error as Error).message}`);
+    return undefined;
+  }
+}
+
+/**
+ * readSource reads the source in folder and refuses it, with every problem, unless every file of
+ * tasks is valid against the schema, each task stands in the file of its topic, and no two tasks,
+ * nor a task and an ID of retired.json, share an ID.
+ */
+export function readSource(folder: string): Source {
+  const problems: string[] = [];
+  const retired = new Set<string>();
+  const retiredFile = join(folder, "retired.json");
+  if (existsSync(retiredFile)) {
+    const ids = json(retiredFile, "retired.json", problems);
+    if (Array.isArray(ids) && ids.every((id) => typeof id === "string"))
+      for (const id of ids) retired.add(id);
+    else if (ids !== undefined) problems.push("retired.json: must be an array of task IDs");
+  }
+  const topics = join(folder, "topics");
+  const files = existsSync(topics)
+    ? readdirSync(topics)
+        .filter((name) => name.endsWith(TASKS))
+        .sort()
+    : [];
+  const tasks: Placed[] = [];
+  const seen = new Map<string, string>();
+  for (const name of files) {
+    const file = `topics/${name}`;
+    const value = json(join(topics, name), file, problems);
+    if (value === undefined) continue;
+    const wrong = schemaProblems(value, `${file}: `);
+    if (wrong.length > 0) {
+      problems.push(...wrong);
+      continue;
+    }
+    const topic = name.slice(0, -TASKS.length);
+    for (const task of value as SourceTask[]) {
+      if (task.topic !== topic)
+        problems.push(`${file}: ${task.id}: its topic ${task.topic} is not the file's, ${topic}`);
+      if (retired.has(task.id))
+        problems.push(`${file}: ${task.id}: the ID is retired, and never given again`);
+      const other = seen.get(task.id);
+      if (other) problems.push(`${file}: ${task.id}: the ID is also a task's of ${other}`);
+      seen.set(task.id, file);
+      tasks.push({ task, file });
+    }
+  }
+  if (problems.length > 0) throw new SourceError(problems);
+  return { module: basename(folder), tasks };
+}
+
+/** The letters of a picture of choices, by the place of a scene option among the scene options. */
+export const LETTERS = "ABCDE";
+
+/**
+ * The option as picture-kit's solvers read it: a scene option is the letter it has in the picture
+ * of choices, by its place among the scene options; any other option is itself.
+ */
+export function solverOptions(options: readonly SourceOption[]): Option[] {
+  let scenes = 0;
+  return options.map((option) => ("scene" in option ? { letter: LETTERS[scenes++]! } : option));
+}
+
+/** The task as picture-kit's checkTask reads it, by the topic's solver. */
+export function proofTask(task: SourceTask, solver: string): Task {
+  return {
+    solver,
+    ...(task.scene === undefined ? {} : { scene: task.scene }),
+    question: task.question,
+    ...(task.givens === undefined ? {} : { givens: task.givens }),
+    options: solverOptions(task.options),
+    key: task.key,
+  };
+}

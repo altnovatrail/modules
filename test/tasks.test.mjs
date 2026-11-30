@@ -3,11 +3,11 @@
 // Dependabot moves the packages, so nothing else would see the two drift apart.
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { ROOT } from "./helpers.mjs";
+import { repository, ROOT, run } from "./helpers.mjs";
 
 const NODE = /^ARG NODE_VERSION=(.*)$/m.exec(readFileSync(join(ROOT, ".devcontainer", "Dockerfile"), "utf8"))[1];
 const PACKAGE = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
@@ -25,4 +25,17 @@ test("every package is pinned to an exact version", () => {
   for (const [name, version] of Object.entries({ ...PACKAGE.dependencies, ...PACKAGE.devDependencies })) {
     assert.match(version, /^\d+\.\d+\.\d+$/, name);
   }
+});
+
+// The recipe refuses what it cannot build before it installs a package: the converter itself is
+// tested by tools/tasks/convert.test.ts.
+test("just tasks builds only, and only a module with a source", (t) => {
+  const repo = repository(t);
+  const other = run(repo, "tasks", ["gates", "olympiad-tasks-1"]);
+  assert.equal(other.status, 2);
+  assert.match(other.stderr, /tasks: the command is build, not "gates"/);
+  mkdirSync(join(repo, "modules", "olympiad-tasks-1"), { recursive: true });
+  const unsourced = run(repo, "tasks", ["build", "olympiad-tasks-1"]);
+  assert.equal(unsourced.status, 2);
+  assert.match(unsourced.stderr, /tasks: olympiad-tasks-1 needs a source sources\/olympiad-tasks-1\/ and a module/);
 });

@@ -18,6 +18,8 @@ export type Picture = {
   height: number;
   /** picture-kit's words for the picture, its text alternative. */
   alt: string;
+  /** The SVG the PNG is rasterised from. */
+  svg: string;
 };
 
 /** The options of every rasterisation. */
@@ -45,5 +47,5 @@ export function rasterise(svg: string): { png: Buffer; width: number; height: nu
  */
 export function draw(scene: unknown): Picture {
   const { svg, alt } = render(scene, noto);
-  return { ...rasterise(svg), alt };
+  return { ...rasterise(svg), alt, svg };
 }

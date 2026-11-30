@@ -1429,6 +1429,26 @@ tasks-licenses:
 tasks-fonts:
     node tools/tasks/fonts.ts
 
+# The writer of tasks on a module: its source is sources/<module>/, the module modules/<module>/.
+# build writes the module's tasks/ and media/pictures/ and the source's pictures.lock.json, and
+# removes from those two folders what no task of the source writes; build --check builds again,
+# writes nothing, and fails on every file that is not byte for byte what the source gives.
+# Build a module's tasks and pictures from its source, or with --check compare them.
+[positional-arguments]
+tasks command module *options:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "$1" in
+        build) ;;
+        *) echo "tasks: the command is build, not \"$1\"" >&2; exit 2 ;;
+    esac
+    if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
+        echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
+        exit 2
+    fi
+    {{ quote(just_executable()) }} _tasks-install
+    node tools/tasks/convert.ts "sources/$2" "modules/$2" "${@:3}"
+
 # Install the packages from package-lock.json, again whenever package.json or the lock file changes:
 # the stamp holds their hashes. Package scripts never run: .npmrc sets ignore-scripts, and the flag
 # says it again.
