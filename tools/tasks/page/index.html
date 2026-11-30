@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Проверка задач</title>
+<link rel="stylesheet" href="/page.css">
+<script type="module" src="/page.js"></script>
+</head>
+<body>
+<header class="top">
+  <h1>Проверка задач <span id="module" class="muted"></span></h1>
+  <p id="totals" class="muted"><span class="skeleton line short"></span></p>
+  <button type="button" id="keys-toggle" class="quiet" aria-expanded="false" aria-controls="keys">Клавиши</button>
+  <div id="keys" class="popover" hidden>
+    <p><kbd>j</kbd> / <kbd>k</kbd> — следующая и предыдущая задача</p>
+    <p><kbd>g</kbd> — годится, <kbd>f</kbd> — исправить (поле заметки), <kbd>d</kbd> — выбросить</p>
+    <p><kbd>1</kbd>–<kbd>5</kbd> — нажать вариант ответа, как ученик</p>
+    <p><kbd>Esc</kbd> — отменить, <kbd>Enter</kbd> в заметке — отправить «Исправить»</p>
+  </div>
+</header>
+<div id="problems" class="problems" role="alert" hidden></div>
+<main class="layout">
+  <aside id="list-view" class="list" aria-label="Задачи">
+    <div class="filters">
+      <label>Тема
+        <select id="topic"><option value="">Все темы</option></select>
+      </label>
+      <label>Вердикт
+        <select id="status">
+          <option value="">Любой</option>
+          <option value="none">Без вердикта</option>
+          <option value="good">Годится</option>
+          <option value="fix">Исправить</option>
+          <option value="drop">Выбросить</option>
+          <option value="stale">Устарел</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="findings"> С замечаниями ворот</label>
+    </div>
+    <div id="topic-card" class="card topic-card" hidden></div>
+    <p id="count" class="muted"></p>
+    <ol id="rows" class="rows">
+      <li class="skeleton row"></li>
+      <li class="skeleton row"></li>
+      <li class="skeleton row"></li>
+      <li class="skeleton row"></li>
+    </ol>
+  </aside>
+  <section id="task-view" class="task" aria-live="polite">
+    <div class="skeleton block paper"></div>
+    <div class="skeleton block"></div>
+  </section>
+</main>
+<template id="task-template">
+  <article class="learner" aria-label="Как увидит ученик">
+    <h2>Как увидит ученик</h2>
+    <div class="paper">
+      <p class="statement" data-field="statement"></p>
+      <div class="figures" data-field="pictures"></div>
+      <fieldset class="options" data-field="options" aria-label="Варианты ответа"></fieldset>
+      <p class="feedback" data-field="feedback" aria-live="polite"></p>
+    </div>
+    <button type="button" class="quiet" data-action="shuffle">Перемешать заново</button>
+  </article>
+  <form class="verdict" data-field="verdict" aria-label="Вердикт">
+    <p class="state" data-field="state"></p>
+    <div class="buttons">
+      <button type="button" class="good" data-action="good">Годится <kbd>g</kbd></button>
+      <input type="text" data-field="note" placeholder="Что исправить" aria-label="Что исправить">
+      <button type="submit" class="fix" data-action="fix">Исправить <kbd>f</kbd></button>
+      <button type="button" class="drop" data-action="drop">Выбросить <kbd>d</kbd></button>
+    </div>
+    <div class="confirm" data-field="confirm" role="alertdialog" aria-label="Выбросить задачу?" hidden>
+      <p>Выбросить задачу? Сборка уберёт её из источника, а её ID больше не выдаётся.</p>
+      <button type="button" class="drop" data-action="drop-yes">Выбросить</button>
+      <button type="button" class="quiet" data-action="drop-no">Оставить</button>
+    </div>
+    <p class="error" data-field="error" role="alert" hidden></p>
+  </form>
+  <article class="author" aria-label="Для автора">
+    <h2>Для автора</h2>
+    <dl class="facts" data-field="facts"></dl>
+    <h3>Варианты и ловушки</h3>
+    <table class="traps">
+      <thead><tr><th>Вариант</th><th>Ловушка</th><th>Что прочтёт ученик</th></tr></thead>
+      <tbody data-field="traps"></tbody>
+    </table>
+    <h3>Решение</h3>
+    <p data-field="solution"></p>
+    <div class="figures" data-field="solution-pictures"></div>
+    <h3>Решатель</h3>
+    <dl class="facts" data-field="solver"></dl>
+    <h3>Замечания ворот</h3>
+    <ul class="findings" data-field="findings"></ul>
+    <h3>Ворота ИИ</h3>
+    <ul class="findings" data-field="ai"></ul>
+    <details data-field="raw-box">
+      <summary>Задача как в файле</summary>
+      <pre data-field="raw"></pre>
+    </details>
+  </article>
+</template>
+</body>
+</html>

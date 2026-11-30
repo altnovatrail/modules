@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { canonical, digestOf, REVIEW, readReviews, statusOf, type Verdict } from "./review.ts";
+import {
+  canonical,
+  digestOf,
+  fileVerdict,
+  REVIEW,
+  readReviews,
+  statusOf,
+  type Verdict,
+} from "./review.ts";
 import { SourceError } from "./source.ts";
 import { sourceTask, temporary } from "./testing.ts";
 
@@ -98,4 +106,64 @@ test("a task is good, fix or drop on its present text, stale when edited after, 
   assert.equal(statusOf(task, verdicts({ verdict: "fix", note: "Shorter." })), "fix");
   assert.equal(statusOf(task, verdicts({ verdict: "drop" })), "drop");
   assert.equal(statusOf({ ...task, statement: "Which is heavier?" }, verdicts({})), "stale");
+});
+
+test("a verdict is filed in the order of IDs, in the place of the task's, its members in order", (t) => {
+  const folder = temporary(t);
+  const file = join(folder, REVIEW, "balance.json");
+  fileVerdict(folder, "balance", verdict({ id: "pear-apple" }));
+  fileVerdict(folder, "balance", verdict({ id: "apple-melon", verdict: "drop" }));
+  fileVerdict(folder, "balance", {
+    date: "2026-12-01",
+    note: "Shorter.",
+    verdict: "fix",
+    digest: "a".repeat(64),
+    id: "pear-apple",
+  });
+  assert.equal(
+    readFileSync(file, "utf8"),
+    `${JSON.stringify(
+      [
+        verdict({ id: "apple-melon", verdict: "drop" }),
+        {
+          id: "pear-apple",
+          digest: "a".repeat(64),
+          verdict: "fix",
+          note: "Shorter.",
+          date: "2026-12-01",
+        },
+      ],
+      null,
+      2,
+    )}\n`,
+  );
+  assert.deepEqual(
+    readdirSync(join(folder, REVIEW)),
+    ["balance.json"],
+    "no file is left beside it",
+  );
+  assert.equal(readReviews(folder, () => "balance").size, 2);
+});
+
+test("a verdict the schema refuses, or a file there that cannot be read, is refused and nothing written", (t) => {
+  const refused = (folder: string, given: Verdict) => {
+    try {
+      fileVerdict(folder, "balance", given);
+    } catch (error) {
+      assert.ok(error instanceof SourceError);
+      return error.problems.join("\n");
+    }
+    assert.fail("not refused");
+  };
+  const empty = temporary(t);
+  assert.match(
+    refused(empty, verdict({ verdict: "fix" })),
+    /review\/balance\.json: pear-apple: \/0: must have required property 'note'/,
+  );
+  assert.match(refused(empty, verdict({ date: "30.11.2026" })), /\/0\/date: must match pattern/);
+  assert.equal(existsSync(join(empty, REVIEW, "balance.json")), false);
+  assert.match(refused(source(t, { "balance.json": "[" }), verdict()), /review\/balance\.json: /);
+  const odd = source(t, { "balance.json": [{ id: "pear-apple" }] });
+  assert.match(refused(odd, verdict()), /must have required property 'digest'/);
+  assert.equal(readFileSync(join(odd, REVIEW, "balance.json"), "utf8"), '[{"id":"pear-apple"}]');
 });

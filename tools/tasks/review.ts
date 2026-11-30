@@ -3,7 +3,14 @@
 // task enters the module only while its verdict is good on its present text.
 
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { SourceTask } from "./schema/task-source.ts";
@@ -78,8 +85,9 @@ export function readReviews(folder: string, topicOf: (id: string) => string | un
       problems.push(`${file}: ${(error as Error).message}`);
       continue;
     }
-    if (!validate(value)) {
-      problems.push(...new Set((validate.errors ?? []).map((e) => `${file}: ${said(e)}`)));
+    const wrong = verdictProblems(value, `${file}: `);
+    if (wrong.length > 0) {
+      problems.push(...wrong);
       continue;
     }
     for (const verdict of value as Verdict[]) {
@@ -94,6 +102,49 @@ export function readReviews(folder: string, topicOf: (id: string) => string | un
   }
   if (problems.length > 0) throw new SourceError(problems);
   return verdicts;
+}
+
+/** What is wrong with a topic's file of verdicts by the schema, each problem after where. */
+export function verdictProblems(value: unknown, where: string): string[] {
+  if (validate(value)) return [];
+  return [...new Set((validate.errors ?? []).map((e) => `${where}${said(e)}`))];
+}
+
+/**
+ * File a verdict into review/<topic>.json of the source in folder, in the place of the task's
+ * verdict there, so that the newest is the one. The file holds its verdicts in the order of their
+ * IDs, each with its members in the schema's order, as JSON indented by two spaces; it is written
+ * only once the schema takes it, through a file beside it renamed into its place, so that an
+ * interrupted write leaves the old file whole. A file there is now that cannot be read, or that
+ * the schema refuses, is refused, and left as it is.
+ */
+export function fileVerdict(folder: string, topic: string, verdict: Verdict): void {
+  const where = join(folder, REVIEW);
+  const file = `${REVIEW}/${topic}.json`;
+  const path = join(where, `${topic}.json`);
+  let held: unknown = [];
+  if (existsSync(path))
+    try {
+      held = JSON.parse(readFileSync(path, "utf8"));
+    } catch (error) {
+      throw new SourceError([`${file}: ${(error as Error).message}`]);
+    }
+  const wrong = verdictProblems(held, `${file}: `);
+  if (wrong.length > 0) throw new SourceError(wrong);
+  const verdicts = [...(held as Verdict[]).filter((other) => other.id !== verdict.id), verdict]
+    .sort((a, b) => (a.id < b.id ? -1 : 1))
+    .map(({ id, digest, verdict: given, note, date }) => ({
+      id,
+      digest,
+      verdict: given,
+      ...(note === undefined ? {} : { note }),
+      date,
+    }));
+  const refused = verdictProblems(verdicts, `${file}: ${verdict.id}: `);
+  if (refused.length > 0) throw new SourceError(refused);
+  mkdirSync(where, { recursive: true });
+  writeFileSync(`${path}.tmp`, `${JSON.stringify(verdicts, null, 2)}\n`);
+  renameSync(`${path}.tmp`, path);
 }
 
 /**

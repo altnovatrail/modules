@@ -1438,7 +1438,10 @@ tasks-fonts:
 # prints its report, --topic <topic> of one topic and --json as JSON, and fails on a finding of a
 # task the author found good; MATHTRAIL_EXAMPLES, where it names the folder content/examples of
 # mathtrail-standalone, adds MathTrail's tasks of grades 1–2 to what the tasks are compared with.
-# Build a module's tasks and pictures from its source, or run its gates.
+# review serves the review page on http://127.0.0.1:5181 alone, --port <port> on another port: every
+# task as the learner sees it, with the gates' findings, and the author's verdict on it filed into
+# the source's review/<topic>.json; it runs until it is stopped.
+# Build a module's tasks and pictures from its source, run its gates, or serve its review page.
 [positional-arguments]
 tasks command module *options:
     #!/usr/bin/env bash
@@ -1446,7 +1449,8 @@ tasks command module *options:
     case "$1" in
         build) program=tools/tasks/convert.ts ;;
         gates) program=tools/tasks/gates/main.ts ;;
-        *) echo "tasks: the command is build or gates, not \"$1\"" >&2; exit 2 ;;
+        review) program=tools/tasks/page/server.ts ;;
+        *) echo "tasks: the command is build, gates or review, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
