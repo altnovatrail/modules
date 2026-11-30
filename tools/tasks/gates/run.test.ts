@@ -1,0 +1,410 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { chmodSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { digestOf } from "../review.ts";
+import type { SourceTask } from "../schema/task-source.ts";
+import { SourceError } from "../source.ts";
+import { GRADE_1, gatedSource, ROOT, reviewed, sourceTask, temporary } from "../testing.ts";
+import { moduleKitOnPath } from "./format.ts";
+import { loadPool, valid } from "./load.ts";
+import { main, text } from "./main.ts";
+import { runGates } from "./run.ts";
+import { limitsOf, readThresholds } from "./thresholds.ts";
+
+const BALANCE = JSON.parse(
+  readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
+) as SourceTask[];
+
+const PASSED = { blind: { passed: true, agent: "a test", date: "2026-11-30" } };
+const AI = { ...PASSED, originality: { passed: true, agent: "a test", date: "2026-11-30" } };
+
+const run = (source: string, module: string, options = {}) =>
+  runGates(loadPool(source, module), options);
+
+// The tasks of balance pass every gate of a task and of the pool but four findings, which the
+// writer of tasks gets back: a question the idea does not ask, a key the alt shows and a leak
+// phrase the alt holds — the key of a task whose answer is a ball names the ball —, and a pool that
+// draws no picture of choices. G7 has its own test, with module-kit; G14 waits for the author.
+test("the tasks of balance pass the gates of a task and of the pool but for four findings", (t) => {
+  const { source, module } = gatedSource(t, { balance: BALANCE }, { approved: false });
+  const report = run(source, module);
+  const found = report.findings
+    .filter((f) => f.gate !== "G14")
+    .map((f) => `${f.gate} ${f.task ?? "pool"}: ${f.message}`);
+  assert.deepEqual(found, [
+    "G13 pool: no task draws the kind choices of the topic",
+    "G4 balance-duck-chicks: the alt holds the key, 3",
+    "G1 balance-heavy-ball: question.ask: weighs is none of the topic's questions, heaviest, lightest, how-many, heavier",
+    'G4 balance-heavy-ball: leak_phrases[0]: "ball D" stands in the alt',
+  ]);
+  assert.equal(report.failed, false, "no task is good, so nothing fails");
+  assert.deepEqual(report.topics, [
+    {
+      topic: "balance",
+      tasks: 10,
+      good: 0,
+      passed: 0,
+      failed: { G1: 1, G4: 2, G14: 10 },
+      pictures: 100,
+      picture_target: 100,
+      read_off: 0,
+    },
+  ]);
+  assert.deepEqual(report.notes, [
+    "G7: module-kit is not on the PATH, so module-kit did not check the format",
+    "G8: not compared with MathTrail's tasks: MATHTRAIL_EXAMPLES names no folder of them",
+    "G12: the module's share of pictures is held once it has a skill graph and every skill has tasks",
+  ]);
+});
+
+test("a finding fails the run only of a good task, and of a pool or module only once all of it is good", (t) => {
+  const good = sourceTask({ id: "good", gates: AI });
+  const waiting = sourceTask({ id: "waiting", statement: "Which of the fruit is heavier?" });
+  const { source, module } = gatedSource(t, { balance: [good, waiting] }, { approved: false });
+  reviewed(source, [good]);
+  let report = run(source, module);
+  assert.equal(report.failed, false);
+  assert.deepEqual(
+    report.findings.map((f) => [f.gate, f.task, f.failing]),
+    [
+      ["G8", "waiting", false],
+      ["G14", "waiting", false],
+    ],
+  );
+  const bad = { ...good, statement: "Which fruit is heavier? Say it: the pear is heavier." };
+  writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify([bad, waiting]));
+  reviewed(source, [bad]);
+  report = run(source, module);
+  assert.equal(report.failed, true);
+  assert.deepEqual(
+    report.findings.filter((f) => f.failing).map((f) => [f.gate, f.task, f.message]),
+    [["G4", "good", 'leak_phrases[0]: "pear is heavier" stands in the statement']],
+  );
+  assert.equal(report.tasks.find((r) => r.id === "good")!.verdict!.verdict, "good");
+
+  writeFileSync(join(module, "skill-graph.yaml"), "skills:\n  balance: {}\n");
+  writeFileSync(
+    join(source, "topics", "balance.tasks.json"),
+    JSON.stringify([
+      {
+        ...good,
+        show_picture: false,
+        statement: "A pear and an apple are on a balance. Which fruit is heavier?",
+      },
+    ]),
+  );
+  rmSync(join(source, "review"), { recursive: true });
+  report = run(source, module);
+  const share = report.findings.find((f) => f.gate === "G12");
+  assert.deepEqual(share && [share.topic, share.task, share.failing], ["", null, false]);
+  reviewed(source, [
+    {
+      ...good,
+      show_picture: false,
+      statement: "A pear and an apple are on a balance. Which fruit is heavier?",
+    },
+  ]);
+  report = run(source, module);
+  assert.deepEqual(
+    report.findings.filter((f) => f.failing).map((f) => f.message),
+    ["0% of the module's tasks show a picture, less than 85%"],
+  );
+});
+
+test("a task the schema refuses is a finding of G0, and the other gates pass over it", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] });
+  writeFileSync(
+    join(source, "topics", "coins.tasks.json"),
+    JSON.stringify([{ id: "coin", topic: "coins" }, 7]),
+  );
+  writeFileSync(join(source, "topics", "dice.tasks.json"), "{");
+  writeFileSync(join(source, "topics", "pens.tasks.json"), "{}");
+  const pool = loadPool(source, module);
+  assert.deepEqual(
+    valid(pool).map((e) => e.task.id),
+    ["pear-apple"],
+  );
+  const g0 = pool.findings.filter((f) => f.gate === "G0");
+  assert.ok(
+    g0.some(
+      (f) => f.task === "coin" && /^\/: must have required property 'difficulty'/.test(f.message),
+    ),
+  );
+  assert.ok(
+    g0.some(
+      (f) => f.task === "topics/coins.tasks.json[1]" && /^\/: must be object/.test(f.message),
+    ),
+  );
+  assert.ok(g0.some((f) => f.task === null && /^topics\/dice\.tasks\.json: /.test(f.message)));
+  assert.ok(
+    g0.some(
+      (f) => f.task === null && f.message === "topics/pens.tasks.json: must be an array of tasks",
+    ),
+  );
+  const report = runGates(pool);
+  assert.deepEqual(
+    [...new Set(report.findings.filter((f) => f.task === "coin").map((f) => f.gate))],
+    ["G0"],
+  );
+});
+
+test("an ID twice, a broken idea, a verdict on no task and a dropped task are found", (t) => {
+  const twice = sourceTask({ id: "twice" });
+  const dropped = sourceTask({ id: "dropped" });
+  const { source, module } = gatedSource(
+    t,
+    { balance: [twice, dropped], coins: [{ ...twice, topic: "coins" }] },
+    { approved: false, ideas: { balance: "---\nid: balance\n---\n" } },
+  );
+  mkdirSync(join(source, "review"), { recursive: true });
+  writeFileSync(
+    join(source, "review", "balance.json"),
+    JSON.stringify([
+      { id: "dropped", digest: digestOf(dropped), verdict: "drop", date: "2026-11-30" },
+      { id: "gone", digest: digestOf(dropped), verdict: "good", date: "2026-11-30" },
+      { id: "gone-too", digest: digestOf(dropped), verdict: "drop", date: "2026-11-30" },
+    ]),
+  );
+  const report = run(source, module);
+  const of = (task: string | null) =>
+    report.findings.filter((f) => f.task === task).map((f) => `${f.gate} ${f.message}`);
+  assert.deepEqual(of("dropped"), ["G14 the author dropped it; a build retires its ID"]);
+  assert.deepEqual(of("gone"), [
+    "G14 review/balance.json: a verdict good on a task the source does not hold",
+  ]);
+  assert.ok(of("twice").includes("G1 the ID is another task's too"));
+  assert.ok(
+    report.findings.some(
+      (f) => f.gate === "G1" && f.task === null && /^topics\/balance\.md: kinds: /.test(f.message),
+    ),
+  );
+  assert.equal(
+    report.topics.find((r) => r.topic === "balance")!.tasks,
+    1,
+    "a dropped task leaves the pool",
+  );
+});
+
+test("a source is refused without its thresholds, with a file of them the schema refuses, or broken verdicts", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] });
+  const refused = () => {
+    try {
+      loadPool(source, module);
+    } catch (error) {
+      assert.ok(error instanceof SourceError);
+      return error.problems.join("\n");
+    }
+    assert.fail("not refused");
+  };
+  writeFileSync(join(source, "retired.json"), "{}");
+  writeFileSync(join(source, "review", "balance.json"), "[{}]");
+  assert.match(refused(), /retired\.json: must be an array of task IDs\nreview\/balance\.json: /);
+  rmSync(join(source, "retired.json"));
+  rmSync(join(source, "review"), { recursive: true });
+  writeFileSync(join(source, "gates.json"), "{");
+  assert.match(refused(), /^gates\.json: /);
+  writeFileSync(join(source, "gates.json"), JSON.stringify({ words_per_sentence: 0 }));
+  assert.match(refused(), /gates\.json: \/words_per_sentence: must be >= 1/);
+  rmSync(join(source, "gates.json"));
+  assert.equal(refused(), "gates.json: missing; the gates have no thresholds");
+});
+
+test("a topic's thresholds are the module's with its own in their place and its words added", () => {
+  const thresholds = readThresholds(GRADE_1.source);
+  const calendar = limitsOf(thresholds, "calendar");
+  assert.equal(calendar.largest_number, 31);
+  assert.equal(limitsOf(thresholds, "coins").largest_number, 20);
+  assert.ok(limitsOf(thresholds, "balance").words.includes("heavier"));
+  assert.ok(limitsOf(thresholds, "balance").words.includes("many"));
+  assert.equal("picture_share" in calendar, false);
+});
+
+test("the gates of one topic report that topic and the module alone", (t) => {
+  const { source, module } = gatedSource(t, {
+    balance: [sourceTask()],
+    coins: [sourceTask({ id: "coin", topic: "coins" })],
+  });
+  const report = run(source, module, { topic: "coins" });
+  assert.deepEqual(
+    report.topics.map((r) => r.topic),
+    ["coins"],
+  );
+  assert.deepEqual([...new Set(report.findings.map((f) => f.topic))], ["coins"]);
+  assert.deepEqual(
+    report.tasks.map((r) => r.id),
+    ["coin"],
+  );
+});
+
+test("G7 is module-kit's check, each breach in its task, the others in the module", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask({ gates: AI })] });
+  const bin = join(temporary(t), "module-kit");
+  writeFileSync(
+    bin,
+    '#!/bin/sh\necho "$2/tasks/pear-apple.yaml #/id: task.rule: a breach"\necho "$2/skill-graph.yaml: graph.rule: no graph"\nexit 1\n',
+  );
+  chmodSync(bin, 0o755);
+  const report = run(source, module, { moduleKit: bin });
+  assert.deepEqual(
+    report.findings
+      .filter((f) => f.gate === "G7")
+      .map((f) => [f.topic, f.task, f.message, f.failing]),
+    [
+      ["", null, "skill-graph.yaml graph.rule: no graph", true],
+      ["balance", "pear-apple", "#/id: task.rule: a breach", true],
+    ],
+  );
+  rmSync(join(module, "manifest.yaml"));
+  const unbanded = run(source, module, { moduleKit: bin });
+  assert.match(
+    unbanded.findings
+      .filter((f) => f.gate === "G7")
+      .map((f) => f.message)
+      .join(),
+    /no manifest, whose band the tasks take/,
+  );
+});
+
+test("G8 compares with MathTrail's tasks where their folder is given", (t) => {
+  const { source, module } = gatedSource(t, {
+    balance: [
+      sourceTask({
+        show_picture: false,
+        statement: "A pear and an apple are on a balance. Which fruit is heavier?",
+      }),
+    ],
+  });
+  const mathtrail = temporary(t);
+  writeFileSync(
+    join(mathtrail, "logic.json"),
+    JSON.stringify([
+      {
+        id: "m1",
+        grade_level: "1-2",
+        question: "A pear and an apple are on a balance. Which fruit is heavier?",
+      },
+    ]),
+  );
+  const report = run(source, module, { mathtrail });
+  assert.equal(report.notes[1], "G8: compared with 1 tasks of MathTrail for grades 1–2");
+  assert.deepEqual(
+    report.findings.filter((f) => f.gate === "G8").map((f) => f.message),
+    ["reads alike, 1.00 as m1 of MathTrail"],
+  );
+});
+
+test("the report is a table of the topics, the findings and the notes, as text or JSON, and the run's status", (t) => {
+  const { source, module } = gatedSource(
+    t,
+    { balance: [sourceTask({ gates: AI }), sourceTask({ id: "late" })] },
+    { approved: false },
+  );
+  reviewed(source, [sourceTask({ gates: AI })]);
+  const ok = main([source, module], { PATH: "" });
+  assert.equal(ok.status, 0, ok.err);
+  assert.match(ok.out, /^The gates of test-module: 2 tasks in 1 topic, 1 of them good\n/);
+  assert.match(ok.out, /\nbalance\s+2\s+1\s+1\s+100% of 100%\s+0%\s+G8 1, G14 1\n/);
+  assert.match(ok.out, /\n {2}wait {2}G14 {2}late: no verdict of the author yet\n/);
+  assert.match(ok.out, /\nNotes:\n {2}G7: /);
+  assert.match(ok.out, /The gates pass\.\n$/);
+  const json = main([source, module, "--json", "--topic", "balance"], { PATH: "" });
+  const report = JSON.parse(json.out);
+  assert.equal(report.module, "test-module");
+  assert.deepEqual(Object.keys(report), [
+    "module",
+    "topics",
+    "tasks",
+    "findings",
+    "notes",
+    "failed",
+  ]);
+  assert.deepEqual(Object.keys(report.tasks[0]), [
+    "id",
+    "topic",
+    "file",
+    "status",
+    "digest",
+    "verdict",
+    "findings",
+  ]);
+
+  writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify([sourceTask()]));
+  const failing = main([source, module], { PATH: "" });
+  assert.equal(failing.status, 1);
+  assert.match(failing.out, /FAIL {2}G10 {2}pear-apple: gates\.blind: no result recorded/);
+  assert.match(failing.out, /The gates fail\.\n$/);
+  assert.match(
+    text({ module: "m", topics: [], tasks: [], findings: [], notes: [], failed: false }),
+    /0 tasks in 0 topics/,
+  );
+});
+
+test("a run is refused with its usage, an unknown topic or a source it cannot read", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] });
+  assert.equal(main([]).status, 2);
+  assert.match(main([source]).err, /^usage: /);
+  assert.equal(main([source, module, "--topic"]).status, 2);
+  assert.equal(main([source, module, "--topic", "--json"]).status, 2);
+  assert.deepEqual(main([source, module, "--topic", "dice"], { PATH: "" }), {
+    out: "",
+    err: "gates: the source has no topic dice\n",
+    status: 2,
+  });
+  rmSync(join(source, "gates.json"));
+  assert.equal(main([source, module]).status, 2);
+});
+
+test("the source of grade 1 runs through the gates, and waits for the author", () => {
+  const report = run(GRADE_1.source, GRADE_1.module);
+  assert.equal(report.module, "olympiad-tasks-1");
+  assert.equal(report.tasks.length, BALANCE.length);
+  assert.equal(report.failed, false);
+});
+
+test("run as a script, it prints the report and exits with the status", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] }, { approved: false });
+  const script = join(import.meta.dirname, "main.ts");
+  const gates = (...args: string[]) =>
+    spawnSync(process.execPath, [script, ...args], { encoding: "utf8", env: { PATH: "" } });
+  const passed = gates(source, module);
+  assert.equal(passed.status, 0, passed.stderr);
+  assert.match(passed.stdout, /The gates pass\./);
+  const usage = gates(source);
+  assert.equal(usage.status, 2);
+  assert.match(usage.stderr, /^usage: /);
+});
+
+// module-kit, which the stage toolchain-core holds, finds no breach in a module of the tasks of
+// balance with a skill graph and catalogues of their own.
+const moduleKit = moduleKitOnPath();
+
+test("G7 finds the tasks of balance valid in the module format", {
+  skip: moduleKit ? false : "module-kit is not on the PATH",
+}, (t) => {
+  const { source, module } = gatedSource(t, { balance: BALANCE }, { approved: false });
+  cpSync(join(ROOT, "LICENSE"), join(module, "LICENSE"));
+  writeFileSync(
+    join(module, "skill-graph.yaml"),
+    "skills:\n  balance:\n    title: Which is heavier\n    assessability: verdict\n",
+  );
+  const ids = (list: Iterable<string>) => [...new Set(list)];
+  const traps = ids(
+    BALANCE.flatMap((task) => task.traps.flatMap((trap) => (trap ? [trap.trap] : []))),
+  );
+  const techniques = ids(BALANCE.flatMap((task) => task.techniques));
+  writeFileSync(
+    join(module, "traps.yaml"),
+    `traps:\n${traps.map((id) => `  ${id}:\n    description: A mistake of the test.\n    trap_advice: Look again.\n`).join("")}`,
+  );
+  writeFileSync(
+    join(module, "techniques.yaml"),
+    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n`).join("")}`,
+  );
+  const report = run(source, module, { moduleKit });
+  assert.deepEqual(
+    report.findings.filter((f) => f.gate === "G7"),
+    [],
+  );
+});

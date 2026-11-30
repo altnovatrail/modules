@@ -27,15 +27,25 @@ test("every package is pinned to an exact version", () => {
   }
 });
 
-// The recipe refuses what it cannot build before it installs a package: the converter itself is
-// tested by tools/tasks/convert.test.ts.
-test("just tasks builds only, and only a module with a source", (t) => {
+// The recipe refuses what it cannot do before it installs a package: the converter and the gates
+// themselves are tested by tools/tasks/convert.test.ts and tools/tasks/gates/*.test.ts.
+test("just tasks builds and runs the gates only, and only of a module with a source", (t) => {
   const repo = repository(t);
-  const other = run(repo, "tasks", ["gates", "olympiad-tasks-1"]);
+  const other = run(repo, "tasks", ["review", "olympiad-tasks-1"]);
   assert.equal(other.status, 2);
-  assert.match(other.stderr, /tasks: the command is build, not "gates"/);
+  assert.match(other.stderr, /tasks: the command is build or gates, not "review"/);
   mkdirSync(join(repo, "modules", "olympiad-tasks-1"), { recursive: true });
   const unsourced = run(repo, "tasks", ["build", "olympiad-tasks-1"]);
   assert.equal(unsourced.status, 2);
   assert.match(unsourced.stderr, /tasks: olympiad-tasks-1 needs a source sources\/olympiad-tasks-1\/ and a module/);
+  const ungated = run(repo, "tasks", ["gates", "olympiad-tasks-1"]);
+  assert.equal(ungated.status, 2);
+  assert.match(ungated.stderr, /tasks: olympiad-tasks-1 needs a source/);
+});
+
+test("just tasks-sources has nothing to check without sources", (t) => {
+  const repo = repository(t);
+  const none = run(repo, "tasks-sources", []);
+  assert.equal(none.status, 0, none.stderr);
+  assert.match(none.stdout, /sources\/: no sources yet/);
 });

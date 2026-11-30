@@ -1,0 +1,115 @@
+// G7, the format: module-kit's check of the module with every task of the source in it, each breach
+// of a rule found in the task whose file or picture breaks it, and the others in the module.
+
+import { spawnSync } from "node:child_process";
+import {
+  accessSync,
+  constants,
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { delimiter, join, relative } from "node:path";
+import { convertTask, OWNED } from "../convert.ts";
+import { type Placed, SourceError } from "../source.ts";
+
+/** The module-kit on the PATH, as the stage toolchain-core holds it; none when it is not there. */
+export function moduleKitOnPath(path = process.env.PATH ?? ""): string | undefined {
+  for (const dir of path.split(delimiter).filter(Boolean)) {
+    const bin = join(dir, "module-kit");
+    try {
+      accessSync(bin, constants.X_OK);
+      return bin;
+    } catch {
+      // Not in this folder.
+    }
+  }
+  return undefined;
+}
+
+/** What module-kit found: the breaches of each task, by its ID, and those of the module. */
+export type FormatFound = { tasks: Map<string, string[]>; module: string[] };
+
+/**
+ * The breaches module-kit's check prints for the module in folder, one a line, `<file> <where>:
+ * <rule>: <message>` or `<file>: <rule>: <message>`, each in the task whose tasks/<id>.yaml it
+ * names or whose picture it names by pictures, and the rest in the module; the line that sums them
+ * up is no breach.
+ */
+export function breaches(
+  output: string,
+  folder: string,
+  pictures: ReadonlyMap<string, string>,
+): FormatFound {
+  const found: FormatFound = { tasks: new Map(), module: [] };
+  for (const line of output.split("\n").filter((l) => l.trim() !== "")) {
+    if (line.startsWith(`${folder}:`)) {
+      if (!/refuses the module|breaks no rule/.test(line))
+        found.module.push(line.slice(folder.length + 2));
+      continue;
+    }
+    if (!line.startsWith(`${folder}/`)) {
+      found.module.push(line);
+      continue;
+    }
+    const space = line.indexOf(" ");
+    const file = relative(folder, (space < 0 ? line : line.slice(0, space)).replace(/:$/, ""));
+    const message = space < 0 ? "breaks a rule" : line.slice(space + 1);
+    const id = /^tasks\/([^/]+)\.yaml$/.exec(file)?.[1] ?? pictures.get(file);
+    if (id === undefined) found.module.push(`${file} ${message}`);
+    else found.tasks.set(id, [...(found.tasks.get(id) ?? []), message]);
+  }
+  return found;
+}
+
+/**
+ * The module in moduleFolder, with every task of tasks that converts in place of its own, checked
+ * by the module-kit at bin, in a temporary folder.
+ */
+export function checkFormat(
+  moduleFolder: string,
+  module: string,
+  band: string,
+  tasks: readonly Placed[],
+  bin: string,
+): FormatFound {
+  const root = mkdtempSync(join(tmpdir(), "tasks-gates-"));
+  try {
+    const folder = join(root, "module");
+    const owned = OWNED.map((path) => join(moduleFolder, path));
+    cpSync(moduleFolder, folder, {
+      recursive: true,
+      filter: (path) => !owned.some((o) => path === o || path.startsWith(`${o}/`)),
+    });
+    const pictures = new Map<string, string>();
+    mkdirSync(join(folder, "tasks"), { recursive: true });
+    for (const placed of tasks) {
+      let converted: ReturnType<typeof convertTask>;
+      try {
+        converted = convertTask(placed, module, band);
+      } catch (error) {
+        if (error instanceof SourceError) continue;
+        throw error;
+      }
+      writeFileSync(join(folder, "tasks", `${converted.id}.yaml`), converted.yaml);
+      for (const picture of converted.pictures) {
+        const path = `media/${picture.path}`;
+        mkdirSync(join(folder, path, ".."), { recursive: true });
+        writeFileSync(join(folder, path), picture.png);
+        pictures.set(path, converted.id);
+      }
+    }
+    const run = spawnSync(bin, ["check", folder], { encoding: "utf8" });
+    const found = breaches(`${run.stdout ?? ""}${run.stderr ?? ""}`, folder, pictures);
+    if (run.status !== 0 && run.status !== 1)
+      found.module.push(
+        `module-kit could not check the module: ${run.error?.message ?? `exit ${run.status}`}`,
+      );
+    return found;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}

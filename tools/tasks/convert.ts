@@ -5,16 +5,22 @@
 //
 //   node tools/tasks/convert.ts <source folder> <module folder>           write the module's files
 //   node tools/tasks/convert.ts <source folder> <module folder> --check   compare them, write nothing
+//   node tools/tasks/convert.ts <source folder> <module folder> --all <folder>
+//                                     write every task of the source into folder, for the review
 //
-// The converter owns the module's tasks/ and media/pictures/: a file there that it does not write
-// is removed by a build and refused by a check. The rest of the module — its manifest, catalogs,
-// lessons — is written by hand, and the converter reads only the band of its manifest.
+// Only a task the author has found good, by a verdict on its present text, enters the module: one
+// with no verdict, or edited after it, waits in the source. A task the author dropped leaves the
+// source at a build, and its ID is retired. The converter owns the module's tasks/ and
+// media/pictures/: a file there that it does not write is removed by a build and refused by a
+// check. The rest of the module — its manifest, catalogs, lessons — is written by hand, and the
+// converter reads only the band of its manifest.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SceneError, type Thing, wordOf } from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
+import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
 import { LETTERS, type Placed, readSource, SourceError } from "./source.ts";
 import { document, type Yaml } from "./yaml.ts";
@@ -41,8 +47,17 @@ export type Drawn = {
 /** A task converted: the YAML of tasks/<id>.yaml and the pictures it shows. */
 export type Converted = { id: string; yaml: string; pictures: Drawn[] };
 
-/** What a build writes: each file by its path from the module's folder, and the lock's text. */
-export type Output = { files: Map<string, Buffer>; lock: string };
+/**
+ * What a build writes: each file by its path from the module's folder, and the lock's text; the
+ * tasks the author dropped, which a build takes out of the source; and, for a build of every task,
+ * the problems of the tasks it could not convert.
+ */
+export type Output = {
+  files: Map<string, Buffer>;
+  lock: string;
+  dropped: Placed[];
+  problems: string[];
+};
 
 const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
@@ -75,9 +90,11 @@ export function optionTexts(options: readonly SourceOption[], where: string, pro
   });
 }
 
-// Two options a learner cannot tell apart: the same once normalized as a choice is, roughly — NFKC,
-// white space as one space, and lowercase.
-function alike(a: string, b: string): boolean {
+/**
+ * Whether a learner cannot tell two options apart: the same once normalized as a choice is,
+ * roughly — NFKC, white space as one space, and lowercase.
+ */
+export function alike(a: string, b: string): boolean {
   const normal = (text: string) =>
     text.normalize("NFKC").replace(/\s+/gu, " ").trim().toLowerCase();
   return normal(a) === normal(b);
@@ -215,13 +232,20 @@ export function bandOf(moduleFolder: string): string {
   return ids[0]!;
 }
 
-/** Every file a build writes, from the source in sourceFolder, for the module of band. */
-export function build(sourceFolder: string, band: string): Output {
+/**
+ * Every file a build writes, from the source in sourceFolder, for the module of band: the tasks the
+ * author found good on their present text, or with all every task, whose problems it then returns
+ * beside the files of those it could convert rather than refusing the build.
+ */
+export function build(sourceFolder: string, band: string, all = false): Output {
   const source = readSource(sourceFolder);
+  const topics = new Map(source.tasks.map(({ task }) => [task.id, task.topic]));
+  const verdicts = readReviews(sourceFolder, (id) => topics.get(id));
+  const status = (placed: Placed) => statusOf(placed.task, verdicts);
   const files = new Map<string, Buffer>();
   const lock: Record<string, { svg_sha256: string; png_sha256: string }> = {};
   const problems: string[] = [];
-  for (const placed of source.tasks) {
+  for (const placed of all ? source.tasks : source.tasks.filter((p) => status(p) === "good")) {
     try {
       const converted = convertTask(placed, source.module, band);
       files.set(`tasks/${converted.id}.yaml`, Buffer.from(converted.yaml));
@@ -237,11 +261,13 @@ export function build(sourceFolder: string, band: string): Output {
       problems.push(...error.problems);
     }
   }
-  if (problems.length > 0) throw new SourceError(problems);
+  if (problems.length > 0 && !all) throw new SourceError(problems);
   const sorted = Object.fromEntries(Object.entries(lock).sort(([a], [b]) => (a < b ? -1 : 1)));
   return {
     files: new Map([...files].sort(([a], [b]) => (a < b ? -1 : 1))),
     lock: `${JSON.stringify(sorted, null, 2)}\n`,
+    dropped: source.tasks.filter((p) => status(p) === "drop"),
+    problems,
   };
 }
 
@@ -255,15 +281,49 @@ function listed(moduleFolder: string): string[] {
   });
 }
 
-/** Write a build into the module's folder and the lock into the source's, after clearing the owned folders. */
-export function write(output: Output, sourceFolder: string, moduleFolder: string): void {
-  for (const folder of OWNED) rmSync(join(moduleFolder, folder), { recursive: true, force: true });
+/** Write the files of a build into a folder, after clearing the folders the converter owns there. */
+export function writeFiles(output: Output, folder: string): void {
+  for (const owned of OWNED) rmSync(join(folder, owned), { recursive: true, force: true });
   for (const [path, bytes] of output.files) {
-    const target = join(moduleFolder, path);
+    const target = join(folder, path);
     mkdirSync(join(target, ".."), { recursive: true });
     writeFileSync(target, bytes);
   }
+}
+
+/**
+ * Take the tasks the author dropped out of the files of their topics, and add their IDs to
+ * retired.json, so that no task is ever given one of them again. A topic's file is written as the
+ * writer of tasks writes it, JSON indented by two spaces.
+ */
+export function retire(dropped: readonly Placed[], sourceFolder: string): void {
+  if (dropped.length === 0) return;
+  const ids = new Set(dropped.map(({ task }) => task.id));
+  for (const file of new Set(dropped.map((placed) => placed.file))) {
+    const path = join(sourceFolder, file);
+    const tasks = JSON.parse(readFileSync(path, "utf8")) as SourceTask[];
+    writeFileSync(
+      path,
+      `${JSON.stringify(
+        tasks.filter((task) => !ids.has(task.id)),
+        null,
+        2,
+      )}\n`,
+    );
+  }
+  const path = join(sourceFolder, "retired.json");
+  const retired = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as string[]) : [];
+  writeFileSync(path, `${JSON.stringify([...retired, ...ids])}\n`);
+}
+
+/**
+ * Write a build into the module's folder and the lock into the source's, after clearing the owned
+ * folders, and retire the tasks the author dropped.
+ */
+export function write(output: Output, sourceFolder: string, moduleFolder: string): void {
+  writeFiles(output, moduleFolder);
   writeFileSync(join(sourceFolder, LOCK), output.lock);
+  retire(output.dropped, sourceFolder);
 }
 
 /** What differs between a build and the files there are: each file missing, changed or not the build's. */
@@ -277,6 +337,8 @@ export function compare(output: Output, sourceFolder: string, moduleFolder: stri
     there.delete(path);
   }
   for (const path of [...there].sort()) problems.push(`${path}: no task of the source writes it`);
+  for (const { task, file } of output.dropped)
+    problems.push(`${file}: ${task.id}: the author dropped it; build the tasks again to retire it`);
   const lock = join(sourceFolder, LOCK);
   if (!existsSync(lock) || readFileSync(lock, "utf8") !== output.lock)
     problems.push(`${LOCK}: not the sums of the pictures the source gives; build the tasks again`);
@@ -286,12 +348,21 @@ export function compare(output: Output, sourceFolder: string, moduleFolder: stri
 /** The problems of a build or a check, none when it is done; the status a run exits with. */
 export function main(args: readonly string[]): { problems: string[]; status: number } {
   const check = args.includes("--check");
-  const rest = args.filter((arg) => arg !== "--check");
-  if (rest.length !== 2)
-    return { problems: ["usage: convert.ts <source folder> <module folder> [--check]"], status: 2 };
+  const at = args.indexOf("--all");
+  const all = at < 0 ? undefined : args[at + 1];
+  const rest = args.filter((arg, i) => arg !== "--check" && (at < 0 || (i !== at && i !== at + 1)));
+  if (rest.length !== 2 || (at >= 0 && (all === undefined || check)))
+    return {
+      problems: ["usage: convert.ts <source folder> <module folder> [--check | --all <folder>]"],
+      status: 2,
+    };
   const [sourceFolder, moduleFolder] = rest as [string, string];
   try {
-    const output = build(sourceFolder, bandOf(moduleFolder));
+    const output = build(sourceFolder, bandOf(moduleFolder), all !== undefined);
+    if (all !== undefined) {
+      writeFiles(output, all);
+      return { problems: output.problems, status: output.problems.length === 0 ? 0 : 1 };
+    }
     if (check) {
       const problems = compare(output, sourceFolder, moduleFolder);
       return { problems, status: problems.length === 0 ? 0 : 1 };

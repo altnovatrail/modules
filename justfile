@@ -1430,24 +1430,55 @@ tasks-fonts:
     node tools/tasks/fonts.ts
 
 # The writer of tasks on a module: its source is sources/<module>/, the module modules/<module>/.
-# build writes the module's tasks/ and media/pictures/ and the source's pictures.lock.json, and
-# removes from those two folders what no task of the source writes; build --check builds again,
-# writes nothing, and fails on every file that is not byte for byte what the source gives.
-# Build a module's tasks and pictures from its source, or with --check compare them.
+# build writes into the module's tasks/ and media/pictures/ the tasks the author found good on their
+# present text, removes from those two folders what no such task writes, writes the source's
+# pictures.lock.json, and retires the tasks the author dropped; build --check builds again, writes
+# nothing, and fails on every file that is not byte for byte what the source gives; build --all
+# <folder> writes every task into folder, for the review. gates runs the gates over the source and
+# prints its report, --topic <topic> of one topic and --json as JSON, and fails on a finding of a
+# task the author found good; MATHTRAIL_EXAMPLES, where it names the folder content/examples of
+# mathtrail-standalone, adds MathTrail's tasks of grades 1–2 to what the tasks are compared with.
+# Build a module's tasks and pictures from its source, or run its gates.
 [positional-arguments]
 tasks command module *options:
     #!/usr/bin/env bash
     set -euo pipefail
     case "$1" in
-        build) ;;
-        *) echo "tasks: the command is build, not \"$1\"" >&2; exit 2 ;;
+        build) program=tools/tasks/convert.ts ;;
+        gates) program=tools/tasks/gates/main.ts ;;
+        *) echo "tasks: the command is build or gates, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
         exit 2
     fi
     {{ quote(just_executable()) }} _tasks-install
-    node tools/tasks/convert.ts "sources/$2" "modules/$2" "${@:3}"
+    node "$program" "sources/$2" "modules/$2" "${@:3}"
+
+# What the job "Tasks" of ci.yml runs on the sources: for each module with a folder in sources/,
+# build --check — the module holds what its source gives, and no task without the author's verdict
+# good on its present text — and its gates. A failure does not stop the others; the recipe exits
+# with the greatest status of them.
+# Check every module's tasks against its source, and run its gates.
+tasks-sources:
+    #!/usr/bin/env bash
+    set -uo pipefail
+    shopt -s nullglob
+    sources=(sources/*/)
+    if [ ${#sources[@]} -eq 0 ]; then
+        echo "sources/: no sources yet"
+        exit 0
+    fi
+    worst=0
+    keep() { if [ "$1" -gt "$worst" ]; then worst=$1; fi; }
+    for source in "${sources[@]}"; do
+        module=$(basename "$source")
+        echo "== just tasks build $module --check"
+        {{ quote(just_executable()) }} tasks build "$module" --check; keep $?
+        echo "== just tasks gates $module"
+        {{ quote(just_executable()) }} tasks gates "$module"; keep $?
+    done
+    exit "$worst"
 
 # Install the packages from package-lock.json, again whenever package.json or the lock file changes:
 # the stamp holds their hashes. Package scripts never run: .npmrc sets ignore-scripts, and the flag

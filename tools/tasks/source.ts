@@ -28,7 +28,8 @@ export class SourceError extends Error {
   }
 }
 
-function said(error: ErrorObject): string {
+/** A problem Ajv found, as its path and message. */
+export function said(error: ErrorObject): string {
   const extra =
     error.keyword === "additionalProperties"
       ? `: ${(error.params as { additionalProperty: string }).additionalProperty}`

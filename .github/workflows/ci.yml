@@ -144,9 +144,11 @@ jobs:
 
   # The TypeScript of tools/tasks, the writer of tasks, by the justfile's recipes tasks-lint,
   # tasks-test, tasks-vuln and tasks-licenses, in the stage toolchain-core, whose Node is the one
-  # package.json names: the tests need nothing of the stage toolchain. .github's shared
-  # typescript.yml calls recipes named ci-lint to ci-licenses, which here are the Go code's, so the
-  # job is the repository's own. Each recipe installs the packages of the lock file itself, and
+  # package.json names: the tests need nothing of the stage toolchain. Then tasks-sources: each
+  # module with a source holds what its source gives, the tasks the author found good and no other,
+  # and its gates pass, module-kit of the stage checking the format; MathTrail's tasks are not
+  # there to compare with, and the report says so. .github's shared typescript.yml calls recipes
+  # named ci-lint to ci-licenses, which here are the Go code's, so the job is the repository's own. Each recipe installs the packages of the lock file itself, and
   # tasks-licenses runs spec's recipes from the submodule and reads Sigstore, the registry and
   # GitHub. Every step runs even when one before it failed, so that each check reports on the first
   # run. The coverage of tasks-test goes to the job "Tasks coverage" as an artifact of the run.
@@ -199,6 +201,9 @@ jobs:
       - name: tasks-licenses
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: sh spec/tools/toolchain/toolchain.sh run just tasks-licenses
+      - name: tasks-sources
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-sources
       # A recipe that wrote no report fails the job, as it owes one. The report is kept a week, so
       # that "Tasks coverage" can be run again after an outage of Codecov.
       - name: Coverage report
