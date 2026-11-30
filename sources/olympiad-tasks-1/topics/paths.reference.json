@@ -1,0 +1,834 @@
+[
+  {
+    "id": "paths-hedgehog-arrows",
+    "topic": "paths",
+    "difficulty": 1,
+    "statement": "Each arrow moves the hedgehog one square that way. At which letter is it after the last arrow?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.hedgehog",
+      "start": {
+        "at": [
+          3,
+          1
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 4,
+        "marks": [
+          {
+            "at": [
+              2,
+              3
+            ],
+            "label": "A"
+          },
+          {
+            "at": [
+              1,
+              2
+            ],
+            "label": "B"
+          },
+          {
+            "at": [
+              1,
+              3
+            ],
+            "label": "C"
+          },
+          {
+            "at": [
+              1,
+              4
+            ],
+            "label": "D"
+          },
+          {
+            "at": [
+              2,
+              2
+            ],
+            "label": "E"
+          }
+        ]
+      },
+      "commands": [
+        "right",
+        "up",
+        "right",
+        "up"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "ends-at"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "E"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Do the last arrow too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Touch every arrow on the strip."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count the right arrows again."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Follow the arrows to the end."
+      }
+    ],
+    "solution": "Start at the hedgehog. Right: one square right. Up: one square up. Right: one more square right. Up: one more square up. The hedgehog stops at C.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.hedgehog",
+      "start": {
+        "at": [
+          3,
+          1
+        ]
+      },
+      "board": {
+        "rows": 3,
+        "cols": 4,
+        "marks": [
+          {
+            "at": [
+              1,
+              3
+            ],
+            "label": "C"
+          }
+        ],
+        "path": [
+          [
+            3,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      "commands": [
+        "right",
+        "up",
+        "right",
+        "up"
+      ]
+    },
+    "unknown": "The letter where the hedgehog stops.",
+    "leading_question": "Where is the hedgehog after the first arrow?",
+    "simpler_case": "The hedgehog follows two arrows: up, then right. Where does it stop?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "stops at C",
+      "it is at C"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "paths-rabbit-rooms",
+    "topic": "paths",
+    "difficulty": 2,
+    "statement": "The rabbit moves between rooms only through a gap in a wall. Which food can it reach?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.rabbit"
+          },
+          {
+            "thing": "fruit.apple"
+          },
+          {
+            "thing": "fruit.strawberry"
+          }
+        ],
+        [
+          "",
+          {
+            "thing": "fruit.pear"
+          },
+          {
+            "thing": "fruit.cherries"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "veg.carrot"
+          }
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "left"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "reaches"
+    },
+    "givens": {
+      "walker": "animal.rabbit"
+    },
+    "options": [
+      {
+        "thing": "veg.carrot"
+      },
+      {
+        "thing": "fruit.apple"
+      },
+      {
+        "thing": "fruit.pear"
+      },
+      {
+        "thing": "fruit.strawberry"
+      },
+      {
+        "thing": "fruit.cherries"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "judged-by-look",
+        "text": "The apple is near, but walled off."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Look for a gap into that room."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "No gap leads from the rabbit there."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "A wall stands under the cherries."
+      }
+    ],
+    "solution": "From the rabbit the only gap is down. Go down, down again, then right and right. The way ends at the carrot. The other food is in rooms the rabbit cannot get into. The answer is the carrot.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          {
+            "thing": "animal.rabbit"
+          },
+          {
+            "thing": "fruit.apple"
+          },
+          {
+            "thing": "fruit.strawberry"
+          }
+        ],
+        [
+          "",
+          {
+            "thing": "fruit.pear"
+          },
+          {
+            "thing": "fruit.cherries"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "veg.carrot"
+          }
+        ]
+      ],
+      "walls": "all",
+      "doors": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            1
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            3,
+            1
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            3,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "side": "right"
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "side": "bottom"
+        },
+        {
+          "cell": [
+            2,
+            3
+          ],
+          "side": "left"
+        }
+      ],
+      "path": {
+        "through": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "Which food the rabbit can reach.",
+    "leading_question": "Which gap can the rabbit go through first?",
+    "simpler_case": "A rabbit is in a room with one gap, into a room with a pear. Can it reach the pear?",
+    "techniques": [
+      "point",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "reach the carrot",
+      "gets the carrot",
+      "the carrot"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "paths-turtle-strawberry-program",
+    "topic": "paths",
+    "difficulty": 3,
+    "statement": "Rocks are in the turtle's way. Which arrows bring it to the strawberry without stepping on a rock?",
+    "scene": {
+      "kind": "commands",
+      "walker": "animal.turtle",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            2,
+            4
+          ],
+          "thing": "fruit.strawberry"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              2
+            ]
+          },
+          {
+            "at": [
+              2,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-program"
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            "up",
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "up",
+            "up",
+            "right",
+            "right"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "right",
+            "right",
+            "up"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "right",
+            "right",
+            "right",
+            "up",
+            "up"
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "commands",
+          "commands": [
+            "up",
+            "up",
+            "up",
+            "right",
+            "right",
+            "right"
+          ]
+        }
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "It ends well, but check every square."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Look at the second square of the way."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The turtle stops one square short."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count the up arrows again."
+      }
+    ],
+    "solution": "Try each strip with your finger. A and B reach the strawberry, but A steps on the top rock and B on the lower rock. C stops under the strawberry. E goes too far up. D goes right 3 times along the bottom, then up 2: no rock on the way. The answer is D.",
+    "solution_scene": {
+      "kind": "commands",
+      "walker": "animal.turtle",
+      "start": {
+        "at": [
+          4,
+          1
+        ]
+      },
+      "board": {
+        "rows": 4,
+        "cols": 4,
+        "target": {
+          "at": [
+            2,
+            4
+          ],
+          "thing": "fruit.strawberry"
+        },
+        "obstacles": [
+          {
+            "at": [
+              3,
+              2
+            ]
+          },
+          {
+            "at": [
+              2,
+              3
+            ]
+          }
+        ],
+        "path": [
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "commands": [
+        "right",
+        "right",
+        "right",
+        "up",
+        "up"
+      ]
+    },
+    "unknown": "Which strip of arrows brings the turtle to the strawberry safely.",
+    "leading_question": "Which squares does the turtle step on for each strip?",
+    "simpler_case": "One rock is right above the turtle. Is up, right a safe start?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the answer is D",
+      "D is safe"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "paths-mouse-round-rocks",
+    "topic": "paths",
+    "difficulty": 4,
+    "statement": "Each step takes the mouse one square up, down, left or right. It cannot step on a rock. How many steps, at least, does it need to reach the cheese?",
+    "scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          {
+            "thing": "animal.mouse"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "food.cheese"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ]
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-steps"
+    },
+    "givens": {
+      "walker": "animal.mouse",
+      "goal": "food.cheese"
+    },
+    "options": [
+      {
+        "number": 3
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 9
+      }
+    ],
+    "key": 1,
+    "units": [
+      "step",
+      "steps"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "The mouse cannot walk over rocks."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Go on until the mouse reaches the cheese."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "The mouse's own square is no step."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "That way runs into rocks first."
+      }
+    ],
+    "solution": "Going right, the mouse soon meets rocks, so it must turn back. The short way goes up first: up 2, right 3, down 2. That is 2 + 3 + 2 = 7 steps.",
+    "solution_scene": {
+      "kind": "grid",
+      "cells": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ],
+        [
+          {
+            "thing": "animal.mouse"
+          },
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          {
+            "thing": "food.cheese"
+          }
+        ],
+        [
+          "",
+          "",
+          {
+            "thing": "nature.rock"
+          },
+          ""
+        ]
+      ],
+      "path": {
+        "through": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "color": "red"
+      }
+    },
+    "unknown": "The fewest steps from the mouse to the cheese.",
+    "leading_question": "Which squares can the mouse reach in one step, and which in two?",
+    "simpler_case": "A rock stands between the mouse and the cheese in one row. How many steps go round it?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "seven steps",
+      "7 steps"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "0dfc27f5481c5109725491848137aa6430387f0ffd590da67e4c3de720ad5f1a",
+      "date": "2026-11-30"
+    }
+  }
+]
