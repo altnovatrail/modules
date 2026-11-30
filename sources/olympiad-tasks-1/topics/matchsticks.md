@@ -44,6 +44,7 @@ statement says "sticks".
    Answer: 6 (2 for the 1 and 4 for the 4).
    Options: 2, 4, 5, 6, 14.
    Trap: 14 (number-from-text: reads the number instead of counting sticks); 4 (missed-case: counts the sticks of the 4 only).
+   Given: `{"ask": "how-many-matches"}`, no givens; number options.
 
 2. Difficulty 2.
    Statement: "These two squares are made of sticks. Squares side by side share one stick. How many sticks make three squares in a row?"
@@ -53,6 +54,7 @@ statement says "sticks".
    Answer: 10 (7 and 3 more for the new square).
    Options: 7, 9, 10, 11, 12.
    Trap: 7 (counted-the-picture-not-the-question: counts the sticks drawn); 12 (double-count: four sticks for each square, the shared sides twice).
+   Given: `{"ask": "how-many-matches"}`, givens `{"length": 3}`; number options.
 
 3. Difficulty 3.
    Statement: "These squares are made of sticks. One stick was taken away. The empty place shows where it was. How many squares are still whole?"
@@ -61,6 +63,7 @@ statement says "sticks".
    Answer: 1 (the first and the second square both lost a side; only the third is whole).
    Options: 0, 1, 2, 3, 4.
    Trap: 2 (missed-case: thinks the stick was a side of one square only); 3 (ignored-condition: counts the squares as if no stick had gone).
+   Given: `{"ask": "count-squares"}`, no givens, the ghost `{"at": [1, 0, 1, 1], "mark": "ghost"}` among the sticks; number options.
 
 4. Difficulty 4.
    Statement: "Move one stick of the 6. All the sticks must make a new digit. Which digit can you make?"
@@ -69,6 +72,7 @@ statement says "sticks".
    so 0 is never an option.
    Options: 2, 5, 7, 8, 9.
    Trap: 8 (not-one-move: adds a stick and moves none); 5 (not-one-move: takes a stick away and puts it nowhere).
+   Given: `{"ask": "move-one"}`, no givens; number options, which the solver reads.
 
 5. Difficulty 5.
    Statement: "The sum is wrong. Move one stick to make it right. Which sum do you get?"
@@ -76,6 +80,7 @@ statement says "sticks".
    Answer: 5 + 2 = 7 (the lower-right stick of the 3 moves to the lower left).
    Options: 5 + 2 = 7; 5 + 3 = 8; 4 + 3 = 7; 6 + 1 = 7; 5 − 3 = 2.
    Trap: 5 + 3 = 8 (not-one-move: a right sum, but the 7 needs four more sticks to be an 8); 4 + 3 = 7 (not-one-move: the 5 loses two sticks and gains one).
+   Given: `{"ask": "move-one"}`, no givens; options text "5 + 2 = 7", "5 + 3 = 8", "4 + 3 = 7", "6 + 1 = 7", "5 − 3 = 2", which the solver reads (spaces left out, "−" as "-").
 
 ## Mistakes
 - number-from-text: reads the number the sticks show instead of counting them.
@@ -111,6 +116,12 @@ put it down somewhere else: no new stick, none thrown away.
   question asks for the longer row; a count. The solution picture draws the
   shape again with the moved stick in red and its old place as a ghost, or the
   longer row with its new sticks in a colour.
+- A task's picture of a text carries no `marks`: no question reads a mark, so
+  a coloured match or a ghost on a digit is refused. On a grid, a ghost is read
+  only by `count-squares`; `how-many-matches` counts the sticks that lie there
+  and refuses a picture with a ghost. A longer row is asked only of a picture
+  that is a whole row of squares side by side (3 sticks for each square and 1
+  more, no ghost), and only of a row longer than the one drawn.
 - The triangular grid is kept for grade 2 and up: a grade-1 task uses squares
   and digits only.
 - Read-off: the alt names every stick of every digit, so `how-many-matches` is
@@ -122,15 +133,17 @@ put it down somewhere else: no new stick, none thrown away.
   questions; the child lays it with sticks.
 
 ## Questions
-- `how-many-matches` (matchsticks): how many sticks the picture shows, or a longer row of squares would take; givens the length of the longer row, if one is asked; reads every stick.
-- `count-squares` (matchsticks): how many squares are whole among the sticks, the ghosts left out, by countfig's counting of squares, which the solver calls; givens none; reads every stick and ghost.
-- `move-one` (matchsticks): which option, a digit or a sum, one stick moved within the digits reaches, a true sum for a sum; givens the options offered, of which exactly one is reached; reads every symbol's sticks.
+- `how-many-matches` (matchsticks): how many sticks the picture shows — every stick of every digit and sign of a `text`, or every stick of a grid that lies there —, or, with givens `{"length": 3}` (2 to 20), how many a row of that many squares side by side takes, 3 for each square and 1 more; question members none; givens none, or `length` when the picture is a shorter whole row of squares; reads the text, or every stick of the grid; the answer `{number}`, so number options.
+- `count-squares` (matchsticks): how many squares of a square grid are whole, small and big, counted as countfig counts the squares of a figure along the sticks that lie there, a ghost no stick; question members none; givens none; reads every stick and ghost of a square grid, and refuses a text or a triangular grid; the answer `{number}`, so number options.
+- `move-one` (matchsticks): which of the task's options one stick moved within one number reaches — a digit or a number for a text of digits, a true sum for a text with "=" —; question members none; givens none; reads the `text` and the task's options, number options `{number: 9}` for a text of digits, text options `{text: "5 + 2 = 7"}` for a sum (number options are refused there), spaces left out and "−" read as "-"; the answer is the one option reached, the option itself. Every stick of every symbol is tried in every empty place of every symbol, signs too, so a move between two numbers or between a number and a sign that reaches another option makes two right options, and the task proves nothing; a key reached only by such a move proves nothing either. It refuses a grid of sticks and a task with no options.
 
 ## Not allowed
 - a move-one task below difficulty 4, or one that moves a stick between two
   numbers or between a number and a sign;
 - a move-one task with two right answers among the options (the solver checks
-  every option, and the statement asks for "a" digit when more can be made);
+  every option, and the statement asks for "a" digit when more can be made),
+  counting an option one stick moved between numbers or signs would reach;
+- two options that read the same once spaces are left out, "5+2=7" and "5 + 2 = 7";
 - more than 20 sticks, more than four small squares, or a sum over 10;
 - removing more than one stick, or asking for the fewest sticks to take away;
 - matches burning, or anything about lighting them.

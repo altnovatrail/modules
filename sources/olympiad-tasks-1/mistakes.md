@@ -11,7 +11,7 @@ The one catalogue of mistakes for olympiad-tasks-1: each id has one meaning, and
 - first-found-not-best: takes the first way that works, not the fewest coins or the shortest path. Topics: coins, paths.
 - one-clue-only: answers from one balance, clue, group or card and ignores the others. Topics: balance, count-objects, mirror-and-turn, ordering.
 - answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: alternation, clocks, compare-groups, cubes-and-dice, dominoes, pieces.
-- counted-the-picture-not-the-question: answers from what is drawn when the question asks for more or other: all the balls, the sticks or beads drawn of a longer row, the ticks of a line. Topics: alternation, balance, matchsticks, patterns, posts-and-gaps, sure-to-get.
+- counted-the-picture-not-the-question: answers from what is drawn when the question asks for more or other: all the balls, the sticks or beads drawn of a longer row, the ticks of a line. Topics: alternation, balance, count-objects, matchsticks, patterns, posts-and-gaps, sure-to-get.
 - counted-items-not-values: counts things one each instead of their worth: coins, darts, bricks, shapes, towers. Topics: coins, cubes-and-dice, number-puzzles, shape-sums.
 - things-not-kinds: mixes up things and kinds, counting the kinds where the question counts the things, or the other way round. Topics: count-objects.
 - kind-too-narrow: counts or compares only part of the kind asked: only the fish of "animals", only the footballs of "balls". Topics: compare-groups, count-objects.
@@ -19,7 +19,7 @@ The one catalogue of mistakes for olympiad-tasks-1: each id has one meaning, and
 - number-from-text: answers with a number the statement or the picture gives, not one worked out. Topics: alternation, coins, cubes-and-dice, enumeration, matchsticks, ordering, posts-and-gaps, shape-sums.
 - reversed-relation: reads a relation the wrong way: heavier as lighter, after as before, upper as lower, most as fewest, the front as the back. Topics: balance, calendar, clocks, compare-groups, count-objects, dominoes, mirror-and-turn, ordering.
 - wrong-start: counts from another day or time than the statement names: today for yesterday, the 1st, the next hour. Topics: calendar.
-- ignored-condition: drops a condition of the task: a "not", a wall or rock, a gear apart, the change the story makes, that two darts may hit one ring. Topics: alternation, coins, cubes-and-dice, enumeration, matchsticks, number-puzzles, ordering, paths, sure-to-get.
+- ignored-condition: drops a condition of the task: a "not", a wall or rock, a gear apart, the change the story makes, that two darts may hit one ring. Topics: alternation, coins, compare-groups, count-objects, cubes-and-dice, enumeration, matchsticks, number-puzzles, ordering, paths, sure-to-get.
 - half-checked: makes one of two requirements right and not the other: one neighbour of a gap, one brick above, the turn but not the colour, the count but not the shape. Topics: dominoes, enumeration, mirror-and-turn, number-puzzles, patterns, pieces.
 - judged-by-look: chooses by a look, not by the rule: the biggest half or coin, a blank half, another colour, the thing nearest the walker. Topics: coins, count-objects, dominoes, paths, pieces.
 - wrong-part: uses the part next to the right one: the other half of a tile, a face not across from the one asked, another line of the figure, the next column. Topics: calendar, cubes-and-dice, dominoes, number-puzzles.

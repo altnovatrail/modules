@@ -33,7 +33,7 @@ is counted twice. Every answer is at most eight.
 - only small pieces to count → small pieces and the whole → figures of one, two and three pieces
 - figures that do not overlap → two big figures sharing a piece → a big figure made of a triangle and a four-cornered piece
 - upright squares → a turned square among them → a long rectangle or a squashed diamond (sides equal, corners not square) among the squares, not to be counted
-- a figure of lines → a figure of cells → shapes on a board, some of them not the kind asked
+- a figure of lines → a figure of cells, some places left out → shapes on a board, some of them not the kind asked
 - answers up to 3 → up to 5 → up to 8
 
 ## Examples
@@ -43,6 +43,7 @@ is counted twice. Every answer is at most eight.
    bottom, M (1.5, 4) halfway up the left side; segments A–B, B–C, C–A (through M)
    and B–M, a line from the bottom right corner to the middle of the left side.
    No letters, no highlight. Facts: triangles 3.
+   Given: `{"ask": "count-triangles"}`, givens none; number options.
    Answer: 3 (the two parts and the whole triangle).
    Options: 1, 2, 3, 4, 5.
    Trap: 2 (only-small: counts the two parts and forgets the whole); 4 (double-count: counts the whole once more from another corner).
@@ -57,25 +58,27 @@ is counted twice. Every answer is at most eight.
    a triangle (0, 3), (2, 3), (0, 4);
    a four-cornered shape that is no square (4, 3), (6, 3), (7, 4), (3, 4).
    No band touches another.
+   Given: `{"ask": "count-squares"}`, givens none; number options.
    Answer: 2 (the upright square and the turned one).
    Options: 1, 2, 3, 4, 5.
    Trap: 1 (turned-is-different: does not take the turned square for a square); 3 (wrong-shape: counts the long rectangle too).
 
 3. Difficulty 3.
-   Statement: "How many squares can you find in this figure?"
-   Picture: countfig. Points A (0, 0), B (2, 0), C (4, 0), D (0, 2), E (2, 2),
-   F (0, 4), G (2, 4), H (4, 4); segments A–C, F–H, A–F, C–H, B–G and D–E: a big
-   square cut down the middle, its left half cut once more across.
-   Facts: squares 3.
-   Answer: 3 (the two small squares on the left and the big square).
-   Options: 2, 3, 4, 5, 6.
-   Trap: 2 (only-small: forgets the big square round them); 4 (wrong-shape: counts the long right half as a square).
+   Statement: "How many squares can you find in these steps?"
+   Picture: grid of 3 rows and 3 columns, a staircase of six cells: row 1
+   holds its first cell, row 2 its first two, row 3 all three; the other three
+   places are left out (`null`). Every cell is empty, "".
+   Given: `{"ask": "count-squares"}`, givens none; number options.
+   Answer: 7 (six small squares, and the big square of four cells at the bottom left).
+   Options: 5, 6, 7, 8, 9.
+   Trap: 6 (only-small: counts the small squares only); 8 (wrong-shape: takes the three cells round the corner at the bottom right for a big square, though a cell of it is missing).
 
 4. Difficulty 4.
    Statement: "A square has a line from corner to corner. Another line goes down its middle. How many triangles are there?"
    Picture: countfig. Points A (0, 0), M (2, 0), B (4, 0), C (4, 4), N (2, 4),
    D (0, 4), and O (2, 2) where the lines cross; segments A–B, B–C, C–D, D–A,
    A–C, M–N. Facts: triangles 4.
+   Given: `{"ask": "count-triangles"}`, givens none; number options.
    Answer: 4 (the small ones A M O and O N C, and the big halves A B C and A D C, each a small triangle with a four-cornered piece).
    Options: 2, 3, 4, 5, 6.
    Trap: 2 (only-small: sees only the two small triangles); 6 (wrong-shape: counts the two four-cornered pieces as triangles too).
@@ -84,6 +87,7 @@ is counted twice. Every answer is at most eight.
    Statement: "How many squares are there in this picture?"
    Picture: countfig, the lines of 2 rows of 3 cells: points at every crossing,
    from (0, 0) to (3, 2), three lines across and four down. Facts: squares 8.
+   Given: `{"ask": "count-squares"}`, givens none; number options.
    Answer: 8 (six small squares, and two big squares of four cells, the left one and the right one, which share the middle column).
    Options: 6, 7, 8, 9, 11.
    Trap: 7 (missed-case: finds one big square and misses the other, which overlaps it); 6 (only-small: counts the small squares only).
@@ -92,7 +96,7 @@ is counted twice. Every answer is at most eight.
 - only-small: counts the smallest pieces the lines cut and no figure made of several.
 - missed-case: misses a figure, most often one that overlaps another or crosses a line.
 - double-count: counts the same figure twice, starting again from another corner.
-- wrong-shape: counts a figure of another kind: a long rectangle or a squashed diamond as a square, a four-cornered piece as a triangle.
+- wrong-shape: counts a figure of another kind: a long rectangle or a squashed diamond as a square, a four-cornered piece as a triangle, three cells round a corner as a square.
 - turned-is-different: does not count a turned square or an upside-down triangle as one.
 
 ## Ways
@@ -106,25 +110,34 @@ Put your finger on a corner and run it along the lines: three corners and back
 to the start make a triangle. First count the little pieces, one by one, and
 write the number. Then put two pieces side by side with your hands and ask: do
 they make a triangle, or a square, together? Last, look at the whole drawing: it
-counts too. A square has four equal sides, so a long piece is not one. Turn the
-page round: a square on its corner is still a square.
+counts too. A square has four equal sides, so a long piece is not one, and a
+big square of cells needs every one of its cells. Turn the page round: a square
+on its corner is still a square.
 
 ## Pictures
 - countfig draws every figure of lines: points (each with a name and a place
   `at`, crossings of lines included as points), segments between named points,
-  and facts with the count the task asks (triangles, squares or rectangles),
-  which the check counts itself. `letters` stays off unless the statement names
-  corners; `highlight` is never used in the statement. A figure of whole cells
-  that fills a rectangle is drawn as countfig lines, which the solver proves.
-- grid draws figures of cells with places left out of them: `cells` row by row,
-  "" for a cell of the figure and null for a place left out of it, so a cross or
-  a staircase of cells shows with all its inner lines. No fills, no numbers in
-  the cells. Its squares are every block of 1 by 1, 2 by 2 or 3 by 3 cells all
-  on the figure.
+  and facts with the count the task asks (triangles or squares), which the
+  check counts itself. Every point lies on a segment: a point on none is a fact
+  the solver does not read, and the gate refuses the task. `letters` stays off
+  unless the statement names corners; `highlight` is never used in the
+  statement. A figure of lines counts its triangles and its squares, a turned
+  square too.
+- grid draws figures of cells, with places left out of them: `cells` row by
+  row, "" (or a `{"fill"}` colour and nothing else) for a cell of the figure and
+  null for a place left out of it, so a cross or a staircase of cells shows
+  with all its inner lines. Its squares are every block of 1 by 1, 2 by 2 or 3
+  by 3 cells all on the figure. A grid counts squares only, never triangles.
+  The solver refuses a grid with walls, doors, a path, labels, a text or a thing
+  in a cell, and a place left out inside the figure (a hole the figure goes all
+  round, whose outline would draw a square of its own): every place left out
+  reaches the edge of the grid.
 - dotgrid draws rubber bands on a geoboard or shapes on dot paper (lattice
   square, look board or dots, shapes with corners, colour and style band), for
-  "how many of the shapes are squares (triangles)". Bands never touch or cross,
-  so their crossings make no new figures; a shape counts by its corners.
+  "how many of the shapes are squares (triangles)". Each shape counts by its
+  corners: three make a triangle, four with square corners and equal sides a
+  square, turned or not. Bands never touch, cross or lie one inside another:
+  the solver refuses such shapes, whose lines make figures of their own.
 - Never drawn: a count, a figure shaded or outlined in the statement, letters
   that list the figures. The solution picture draws the same figure again with
   the counted figures shaded one at a time (countfig `highlight`, one picture per
@@ -132,17 +145,18 @@ page round: a square on its corner is still a square.
 - Never written in a statement: "diamond", which a child of six takes for a
   turned square; the statement says "square" or "shape".
 - Read-off: the topic has no read-off question. The alt lists the points and the
-  lines, never a figure, so every question keeps its key step out of both the
-  picture and the alt. A read-off question, where one comes, is at most a quarter
-  of a topic's tasks.
+  lines, the cells and the places left out, or the corners of each band, never a
+  figure, so every question keeps its key step out of both the picture and the
+  alt. A read-off question, where one comes, is at most a quarter of a topic's
+  tasks.
 - Every task shows its picture. A task the author turns to `show_picture: false`
   says the figure in words: the shape, each line inside it and where it goes,
   ("a square with a line from the top-left corner to the bottom-right corner"),
-  and the child draws it.
+  and the child draws it; it keeps the same hidden scene, which the solver reads.
 
 ## Questions
-- `count-triangles` (countfig): how many triangles the figure holds, sides along its lines and corners at its points; givens none; reads every point on a line and every segment.
-- `count-squares` (countfig): how many squares the figure holds, a turned square too; givens none; reads every point on a line and every segment. To be added to countfig: reading a `grid` scene, where it counts every square block of cells all on the figure, and a `dotgrid` scene, where it counts the shapes whose corners make a square. Until then a grid or dotgrid task waits; matchsticks counts its squares by the same counting.
+- `count-triangles` (countfig): how many triangles the figure holds; question members none; givens none; reads a `countfig` scene — every point on a line and every segment, triangles with sides along the lines and corners at the points — or a `dotgrid` scene, every shape, a shape of three corners a triangle; a `grid` is refused; no scene is refused; answers `{number}`, so number options.
+- `count-squares` (countfig): how many squares the figure holds, a turned square too; question members none; givens none; reads a `countfig` scene, every point on a line and every segment; a `grid` scene, every cell of the figure, a square every n-by-n block of cells all on it; or a `dotgrid` scene, every shape, a square a shape of four equal sides and square corners; no scene is refused; answers `{number}`, so number options. matchsticks counts its squares by the same counting.
 
 ## Not allowed
 - more than eight figures to count, or an option over twelve;
@@ -150,4 +164,6 @@ page round: a square on its corner is still a square.
   that a figure may or may not be there;
 - counting figures of two kinds at once ("triangles and squares together");
 - a question about rectangles that does not say whether a square counts;
-- figures so thin or so small that a child cannot see them as triangles.
+- figures so thin or so small that a child cannot see them as triangles;
+- a grid with a hole inside its figure, or with anything in its cells but a colour;
+- bands on a board that touch, cross or lie one inside another.

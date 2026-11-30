@@ -28,29 +28,34 @@ An analog clock has a short hand for the hour and a long hand that says "o'clock
 - one clock → two clocks → a row of three or four clocks with a "?"
 - a face with every number → a face with only 12, 3, 6 and 9 → a face with marks only (difficulty 4 and 5)
 - one step → two steps (paints for 2 hours, then plays for 1 hour)
-- options in words → options as clock pictures, one with the hands swapped, one an hour off
+- options as times ("8:30") → options as clock pictures, one with the hands swapped, one an hour off
 
 ## Examples
 1. **Difficulty 1.** "Which clock shows 4 o'clock?"
-   Picture: `choices` of five `clock` scenes, one face each: (A) 12:20, (B) 4:30, (C) 4:00, (D) 8:00, (E) 3:00. A read-off task.
+   Picture: no statement scene; the options are pictures, five `clock` scenes of one face each: (A) 12:20, (B) 4:30, (C) 4:00, (D) 8:00, (E) 3:00. A read-off task.
    Answer: (C).
    Trap: (A) (misread-hands: swaps the hands, the long hand on 4 and the short hand on 12); (B) (misread-hands: reads the short hand near 4 and ignores the long hand on 6).
+   Given: `{"ask": "which-clock"}`, givens `{"time": "4:00"}`, no scene; picture options (A)–(E), each a `clock` scene of one clock.
 2. **Difficulty 2.** "Rabbit's bus comes one hour after the time on the clock. When does the bus come?"
    Picture: `clock`, one face, time 7:30. Solution picture: the same face at 8:30.
-   Answer: half past 8. Options: half past 8, half past 9, 8 o'clock, half past 7, half past 6.
-   Trap: half past 9 (misread-hands: reads the start as half past 8, the hour the short hand goes to); half past 6 (reversed-relation: counts one hour back).
+   Answer: 8:30 (half past 8). Options: 8:30, 9:30, 8:00, 7:30, 6:30.
+   Trap: 9:30 (misread-hands: reads the start as half past 8, the hour the short hand goes to); 6:30 (reversed-relation: counts one hour back).
+   Given: `{"ask": "later-by"}`, givens `{"hours": [1]}`; options text "8:30", "9:30", "8:00", "7:30", "6:30", which the child reads as written.
 3. **Difficulty 3.** "A picnic starts at the time on clock A. It ends at the time on clock B. How many hours does it last?"
    Picture: `clock`, two faces: A 8:30 (label A), B 11:30 (label B).
    Answer: 3. Options: 2, 3, 4, 8, 11.
    Trap: 4 (off-by-one: counts 8, 9, 10 and 11 as four hours); 11 (answered-other-question: gives the hour of clock B).
+   Given: `{"ask": "how-long", "from": "A", "to": "B"}`, givens none; number options.
 4. **Difficulty 4.** "Owl starts to read at the time on the clock. She reads for 4 hours. Which clock shows when she stops?"
-   Picture: `clock`, one face, time 10:00. Options: `choices` of five `clock` scenes: (A) 2:00, (B) 6:00, (C) 12:00, (D) 1:00, (E) 3:00.
+   Picture: `clock`, one face, time 10:00. Options: pictures, five `clock` scenes of one face each: (A) 2:00, (B) 6:00, (C) 12:00, (D) 1:00, (E) 3:00.
    Answer: (A), since 11, 12, 1 and 2 are the four hours.
    Trap: (B) (reversed-relation: counts 4 hours back); (C) (past-twelve: stops at 12 as if the hours ended there).
+   Given: `{"ask": "later-by"}`, givens `{"hours": [4]}`; picture options (A)–(E), each a `clock` scene of one clock, answered by the letter of the clock that shows 2:00.
 5. **Difficulty 5.** "Panda starts to paint at the time on the clock. Panda paints for 2 hours, then plays for 1 hour. At what time does Panda stop playing?"
    Picture: `clock`, one face, time 5:30. Solution picture: three faces, 5:30, 7:30 and 8:30, labelled A, B and C.
-   Answer: half past 8. Options: half past 8, half past 9, half past 7, 8 o'clock, half past 2.
-   Trap: half past 9 (misread-hands: reads the start as half past 6); half past 7 (stopped-early: forgets the hour of play).
+   Answer: 8:30 (half past 8). Options: 8:30, 9:30, 7:30, 8:00, 2:30.
+   Trap: 9:30 (misread-hands: reads the start as half past 6); 7:30 (stopped-early: forgets the hour of play).
+   Given: `{"ask": "later-by"}`, givens `{"hours": [2, 1]}`, the two steps in order; options text "8:30", "9:30", "7:30", "8:00", "2:30".
 
 ## Mistakes
 - misread-hands: swaps the hands, reads the short hand alone, or names the next hour at half past.
@@ -70,24 +75,27 @@ An analog clock has a short hand for the hour and a long hand that says "o'clock
 The short hand is slow and tells the hour; the long hand runs and tells "o'clock" or "half past". When the long hand points straight up at 12, say "o'clock". When it points straight down at 6, say "half past". At half past, the short hand sits between two numbers: say the number it has just left behind. To go on some hours, hop your finger from number to number round the face and count the hops, not the number you start on. After 12 the next hop lands on 1.
 
 ## Pictures
-- `clock`: `clocks` (up to 6, four in a row), each with a `time` "H:MM", where H is 1 to 12 and MM is 00 or 30 in grade 1. The one exception is a wrong option drawn with its hands swapped, such as 12:20 for 4 o'clock. Each clock may have a `label` A to D where the statement names clocks, and `ask` for a face with "?" in a row of clocks. `face` is a member of the scene, the same for all its clocks: `numbers` by default, `quarters` (12, 3, 6, 9) or `ticks` (marks only) for difficulty 4 and 5.
-- `choices`: options drawn as clocks, each a `clock` scene of one face, for which-clock and for later-by with options as pictures.
-- Never drawn: the asked time; a row of clocks that already shows the next one; `digital` digits, which would read the clock for the child.
+- `clock`: `clocks` (1 to 6, up to four in a row), each with a `time` "H:MM", where H is 1 to 12 and MM is 00 or 30 in grade 1. The one exception is a wrong option drawn with its hands swapped, such as 12:20 for 4 o'clock. Each clock may have a `label` A to D where the statement names clocks, and `ask: true` for a face with "?". `face` is a member of the scene, the same for all its clocks: `numbers` by default, `quarters` (12, 3, 6, 9) or `ticks` (marks only) for difficulty 4 and 5.
+- Every clock of the scene is one the question reads, or the gate refuses the task: `read-time` shows one clock and no "?"; `later-by` and `earlier-by` show the start clock and at most one "?" clock, the place of the answer; `how-long` shows exactly its two clocks; `next-clock` shows the row, at least two clocks with times, and only its last clock may be a "?".
+- Picture options: the task's `choices`, one `clock` scene of one clock for each letter option (A)–(E), for `which-clock`, and for `later-by`, `earlier-by` and `next-clock` asked as "Which clock shows …?". The solver answers by the letter of the one option clock that shows its time, so exactly one option clock may show it (3:00 and 15:00 are one face). An option clock never asks "?". `how-long` never has picture options, and `read-time` does not use them. `which-clock` has no statement scene; a `choices` scene with letter options and no picture options also works, but never both.
+- Never drawn: the asked time; a row of clocks that already shows the next one; `digital` digits, which would read the clock for the child, and which the solver refuses. A `mirror` clock is drawable but the solver refuses it, so no task of this topic shows one.
 - Read-off: the alt says each clock's time ("showing 7:30"), so `read-time` and `which-clock` are read-off: reading the clock is the skill. Such tasks are at most a quarter of the topic's tasks. Every other question keeps its key step out of both the picture and the alt: the alt gives the start, never the time asked.
-- About one task in ten goes without a picture: a later-by or how-long task told in words ("Lunch is at 12 o'clock …"). Its hidden scene is the clock of the time the statement gives.
+- About one task in ten goes without a picture: a later-by or how-long task told in words ("Lunch is at 12 o'clock …"). Its hidden scene is the clock of the time the statement gives, or for how-long its two clocks: the solver refuses these questions with no scene.
 - The solution picture shows the clock or clocks the solution reaches: the end time on its own face, the start and end side by side with labels, or the row with its "?" filled.
 
 ## Questions
-- `read-time` (clock): the time a clock shows, o'clock or half past; givens none; reads the clock.
-- `which-clock` (clock): asked of each option clock, whether it shows a time the statement names; exactly one answers yes; givens the time; reads the option's clock.
-- `later-by` (clock): the time some whole hours after a clock's time, round 12; givens the hours, one or two steps added; reads the clock.
-- `earlier-by` (clock): the time some whole hours before a clock's time, round 12; givens the hours; reads the clock.
-- `how-long` (clock): the whole hours from one clock to a later one, both o'clock or both half past; givens none; reads the two clocks.
-- `next-clock` (clock): the time on the clock after the last of a row that moves on by the same number of hours, round 12, as patterns' `next-in-row` continues a row by its step; givens none; reads every clock of the row.
+- `read-time` (clock): the time a clock shows; question members none (`clock`, an index or label, is left out, as the scene shows one clock); givens none; reads the clock of the scene; answers `{text: "H:MM"}`, H from 1 to 12, as "7:30" or "12:00", so the options are text "7:30", … A scene with a "?" clock is refused.
+- `which-clock` (clock): which option clock shows the time the statement names; question members none; givens `{"time": "H:MM"}`; reads the task's picture options (`choices`), each a `clock` scene of one clock, with no statement scene (a scene-less task is allowed here and only here), or a scene of `choices` with letter options; answers `{letter}` of the one option that shows the time; none or two showing it proves nothing.
+- `later-by` (clock): the time some whole hours after a clock's time, round 12; question members none (`clock`, the start clock by index or label, is left out, as the scene shows one clock with a time); givens `{"hours": [h]}` or two steps `{"hours": [h1, h2]}`, each 1 to 12, added in order; reads the start clock and the "?" clock, if there is one; no scene is refused (a task in words keeps a hidden scene); answers `{text: "H:MM"}`, so options text "8:30", …, or with picture options `{letter}` of the clock that shows the time.
+- `earlier-by` (clock): the time some whole hours before a clock's time, round 12; question members none, as for `later-by`; givens `{"hours": [h]}`, one step only, 1 to 12; reads as `later-by`; answers `{text: "H:MM"}`, or `{letter}` with picture options.
+- `how-long` (clock): the whole hours from one clock to a later one, round 12 (from 10:30 to 1:30 is 3); question members `{"from", "to"}`, labels or indexes, the first and second clock when the scene has just two and no "?"; givens none; reads the two clocks; answers `{number}`, so number options. Refused: clocks whose minutes differ (no whole hours lie between), two clocks with the same time, and picture options.
+- `next-clock` (clock): the time on the clock after the last of a row that moves on by the same number of hours, round 12, as patterns' `next-in-row` continues a row by its step; question members none; givens none; reads every clock of the row, the last one a "?" if it asks; answers `{text: "H:MM"}`, or `{letter}` with picture options. A row whose steps differ proves nothing.
 
 ## Not allowed
 - minutes other than o'clock and half past (but for a hands-swapped wrong option), quarter past and quarter to, or durations other than whole hours;
 - 13:00 and later, morning and evening that decide the answer, or a day that ends at midnight;
-- more than two steps, or more than four clocks in a row;
-- a digital time beside a clock whose time the child is to read;
+- more than two steps, or more than four clocks in a row; two steps of earlier-by (the solver takes one);
+- a clock drawn with `digital` digits or in a `mirror`: the solver refuses both;
+- a clock in the scene that the question does not read, such as a second clock beside a read-time clock;
+- two option clocks that show the time asked, or how-long with clock pictures as options;
 - the hour of a real broadcast, school or shop, or any fact from outside the task.

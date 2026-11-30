@@ -36,10 +36,9 @@ The tiers come from the prerequisites, as the format computes them.
   gaps; shape-sums, Shapes stand for numbers; number-puzzles, Pyramids, magic figures, targets;
   ordering, Who is first, who is taller; clocks, Clock times; calendar, Days of the week;
   figure-counting, How many triangles or squares; mirror-and-turn, Mirrors, folds and turns;
-  dominoes, Dominoes and dots.
+  dominoes, Dominoes and dots; cubes-and-dice, Cubes and dice.
 - **Hard problems**, needing a rule: coins, Paying with coins; enumeration, How many ways;
-  alternation, Taking turns; sure-to-get, Sure to get; cubes-and-dice, Cubes and dice; matchsticks,
-  Matchstick shapes.
+  alternation, Taking turns; sure-to-get, Sure to get; matchsticks, Matchstick shapes.
 
 The shares of pictures of the topics' headers come to about 88 % over equal pools, above the
 course's 85 % for grade 1.

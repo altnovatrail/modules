@@ -45,19 +45,23 @@ a rule ("not on the left end") takes some ways away.
    and juice (1 each). Answer: 8. Options: 2, 4, 6, 8, 10.
    Trap: 6 (wrong-operation: 4 + 2); 4 (missed-case: gives each fruit one drink
    only).
+   Given: `{"ask": "how-many-pairs"}`, no givens; number options.
 2. Difficulty 2. "The fox walks from its house to the tree. Then it walks on to
-   the castle. How many different ways can it go?" Picture: map, places a house,
-   a tree and a castle, three roads from the house to the tree and three from the
-   tree to the castle, each through a dot of its own. Answer: 9. Options: 3, 6, 8,
-   9, 12.
+   the castle. How many different ways can it go?" Picture: map, places a house
+   H, a tree T and a castle C, three roads from the house to the tree and three
+   from the tree to the castle: one straight, the other two each through a dot of
+   its own (a, b above and below the first, c, d the second). Answer: 9.
+   Options: 3, 6, 8, 9, 12.
    Trap: 6 (wrong-operation: 3 + 3); 3 (missed-case: only the ways after one of
    the first roads).
+   Given: `{"ask": "how-many-routes"}`, givens `{"from": "H", "via": "T", "to": "C"}`, the ids of the map's places; number options.
 3. Difficulty 3. "Four friends send cards. Each friend sends one card to each of
    the others. How many cards are sent?" No picture: `enumerate` reads no scene.
    Solution picture: four groups, A to D, of 3 envelopes each.
    Answer: 12 (each of the 4 sends 3). Options: 3, 4, 6, 12, 16.
    Trap: 6 (missed-case: counts the card from A to B but not the card back); 16
    (ignored-condition: has each friend send a card to themself too).
+   Given: `{"ask": "how-many-pairs-within"}`, givens `{"count": 4, "eachWay": true}`, no scene; number options.
 4. Difficulty 4. "Panda plays dress-up. Panda puts one thing on its head. Panda
    puts on a T-shirt or a dress. The picture shows every pair but one. Which pair
    is missing?" Picture: groups, five groups with no holder: cap and T-shirt, cap
@@ -66,6 +70,7 @@ a rule ("not on the left end") takes some ways away.
    and crown, (D) T-shirt and dress, (E) crown and T-shirt. Answer: (A).
    Trap: (B) (ignored-condition: picks a pair the picture already shows); (C)
    (ignored-condition: two things for the head).
+   Given: `{"ask": "which-is-missing"}`, givens `{"kinds": [["thing.cap", "thing.hat", "thing.crown"], ["thing.t-shirt", "thing.dress"]]}`; picture options (A)–(E), each a `groups` scene of one group with no holder, the two things of a way, count 1 each.
 5. Difficulty 5. "A drum, a kite and a teddy bear stand on a shelf. The kite is
    not on the left end. The teddy is not on the right end. In how many ways
    can they stand?" No picture: `enumerate` reads no scene. Solution picture:
@@ -74,6 +79,7 @@ a rule ("not on the left end") takes some ways away.
    Answer: 3. Options: 2, 3, 4, 5, 6.
    Trap: 6 (ignored-condition: counts every order of three); 4 (half-checked:
    keeps only the rule for the kite).
+   Given: `{"ask": "how-many-orders"}`, givens `{"things": ["drum", "kite", "teddy"], "rules": [{"who": "kite", "is": "not-at", "place": "left-end"}, {"who": "teddy", "is": "not-at", "place": "right-end"}]}`, no scene; number options.
 
 ## Mistakes
 - missed-case: leaves a way out of the list, or gives each thing one partner only.
@@ -105,11 +111,19 @@ the same order so you can hear a missing one.
   since an emoji has one colour and cannot show "a red hat and a blue hat".
 - For which-is-missing, groups draws the ways already made, one group with no
   holder for each way (at most six), and choices draws the options (A)–(E), each
-  a groups scene of one way.
+  a groups scene of one way. Each group of the picture must be a way, one thing
+  of each kind the givens name, and no two groups the same way; each option is
+  a scene of exactly one group. The `choices` kind is used only here, as the
+  picture options of `which-is-missing`.
+- Every group the solver reads holds each thing once with count 1: a count of 2
+  or more, or a thing twice in one group, is refused. `how-many-pairs` reads a
+  scene of exactly two groups.
 - map is added for routes: places the start, the stop and the end (place.house,
   nature.tree, place.tent, place.castle), roads between them. A map joins two
-  places by one road at most, so each parallel path goes through a dot of its
-  own between them.
+  places by one road at most, so each parallel path but one goes through a dot
+  of its own between them. The solver reads every place and road, walks no
+  place twice, and takes a road with an arrow only its way; a highlighted
+  `route` is refused, as it draws one of the ways counted.
 - The picture never draws the ways themselves when their number is asked: no
   lines from fruit to drink, no list of outfits, no path highlighted.
 - Read-off: the topic has no read-off question. The alt lists the things and the
@@ -121,15 +135,17 @@ the same order so you can hear a missing one.
   friend.
 
 ## Questions
-- `how-many-pairs` (enumerate): how many ways to take one thing from each of two groups; givens none when the groups are drawn, the two counts when they are told; reads the two groups of a `groups` scene.
-- `how-many-routes` (enumerate): how many ways go from a start to an end through a stop; givens the start, the stop and the end; reads the map's places and roads.
-- `how-many-pairs-within` (enumerate): how many pairs one group makes, once in all or, with `each-way`, once from each side; givens the number in the group and `each-way`; reads no scene.
-- `which-is-missing` (enumerate): the one way of all the pairs from two kinds that the picture does not show, a letter of the options; givens the two kinds and what each holds; reads every group of the ways shown.
-- `how-many-orders` (enumerate): how many orders of up to three things keep every rule ("not on the left end", "next to"); givens the things and the rules; reads no scene.
+- `how-many-pairs` (enumerate): how many ways to take one thing from each of two groups; question members none; givens none when the groups are drawn, or `{"counts": [3, 3]}` (each 1 to 12) with no scene, which is allowed when the statement tells the two numbers; reads the two groups of a `groups` scene, every item; the answer `{number}`, so number options.
+- `how-many-routes` (enumerate): how many ways go along the roads from a start to an end, through a stop if one is given; question members none; givens `{"from": "H", "via": "T", "to": "C"}`, ids of the map's places, `via` optional and neither the start nor the end; reads every place and road of a `map` scene, and needs one; the answer `{number}`, so number options.
+- `how-many-pairs-within` (enumerate): how many pairs a group makes, once in all or, with `eachWay: true`, once from each side (a card from A to B and one from B to A); question members none; givens `{"count": 4, "eachWay": true}`, `count` 2 to 12, `eachWay` optional; reads no scene and refuses one; the answer `{number}`, so number options.
+- `which-is-missing` (enumerate): the one way, of all those that take one thing of each kind, that no group of the picture shows; question members none; givens `{"kinds": [[…], […]]}`, two or three kinds of two to four things each, no thing in two kinds, at most 12 ways in all; reads every item of a `groups` scene, each group a way, and the task's picture options (`choices`), each a `groups` scene of one group; the answer `{letter}` of the picture option that shows the missing way, so picture options (A)–(E). It proves nothing when the picture leaves more than one way out, or when no option or two options show it.
+- `how-many-orders` (enumerate): how many orders of the things keep every rule; question members none; givens `{"things": ["drum", "kite", "teddy"], "rules": […]}`, two to four things (this topic keeps to three), each rule `{"who": "kite", "is": "at" | "not-at", "place": "left-end" | "right-end" | 2}` or `{"who": "drum", "is": "next-to" | "not-next-to" | "left-of" | "right-of", "of": "kite"}`, up to six rules, each who and of one of the things; reads no scene and refuses one; the answer `{number}`, so number options.
 
 ## Not allowed
 - more than six ways in a picture to count, or answers above 12;
 - groups of more than four things, orders of more than three things;
 - two things that look alike counted as different (two plain hats);
 - a way the statement can be read to allow or forbid both ("next to" across an end);
+- a scene for `how-many-pairs-within` or `how-many-orders`, or the two counts of `how-many-pairs` given beside a picture of the groups;
+- a which-is-missing picture that leaves out two ways, shows a way twice, or offers the missing way in two options;
 - money in a choice (prices, paying), or a snack called good or bad.
