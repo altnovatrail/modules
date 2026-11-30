@@ -116,10 +116,17 @@ export function balanceSource(t: { after: (fn: () => void) => void }): string {
   return source;
 }
 
-/** The manifest of grade 1, which names one band, grade-1. */
+/**
+ * The manifest of grade 1, which names one band, grade-1, with no examples: a module of a test
+ * holds only some of the tasks, and an example must be a task of its module.
+ */
 export function manifestOf(moduleFolder: string): void {
   mkdirSync(moduleFolder, { recursive: true });
-  cpSync(join(GRADE_1.module, "manifest.yaml"), join(moduleFolder, "manifest.yaml"));
+  const manifest = readFileSync(join(GRADE_1.module, "manifest.yaml"), "utf8");
+  writeFileSync(
+    join(moduleFolder, "manifest.yaml"),
+    manifest.replace(/^examples:\n(?: {2}- .*\n)+/m, ""),
+  );
 }
 
 /**
