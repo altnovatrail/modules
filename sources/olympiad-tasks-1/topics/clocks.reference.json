@@ -1,0 +1,462 @@
+[
+  {
+    "id": "clocks-read-eight",
+    "topic": "clocks",
+    "difficulty": 1,
+    "statement": "The clock shows when Mo's swim lesson starts. What time does it show?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "8:00"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "read-time"
+    },
+    "options": [
+      {
+        "text": "12:40"
+      },
+      {
+        "text": "8:00"
+      },
+      {
+        "text": "8:30"
+      },
+      {
+        "text": "4:00"
+      },
+      {
+        "text": "9:00"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "misread-hands",
+        "text": "The short hand tells the hour."
+      },
+      null,
+      {
+        "trap": "misread-hands",
+        "text": "At o'clock the long hand points up."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Find the eight on the face."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Look exactly where the short hand points."
+      }
+    ],
+    "solution": "The long hand points straight up at 12, so it is o'clock. The short hand points at 8. It is 8 o'clock.",
+    "unknown": "The time on the clock.",
+    "leading_question": "Which number does the short hand point at?",
+    "simpler_case": "Where do the hands point at 12 o'clock?",
+    "techniques": [
+      "point"
+    ],
+    "leak_phrases": [
+      "8 o'clock",
+      "eight o'clock"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "20479a0b75944f1c1a27bdc98b5d3f29e76002aaf4be07224112131fdb4decec",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "clocks-puzzle-three-hours",
+    "topic": "clocks",
+    "difficulty": 2,
+    "statement": "Ada starts a puzzle at the time on the clock. She works on it for 3 hours. At what time does she stop?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:00"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "later-by"
+    },
+    "givens": {
+      "hours": [
+        3
+      ]
+    },
+    "facts": [
+      "She works for 3 hours"
+    ],
+    "options": [
+      {
+        "text": "12:00"
+      },
+      {
+        "text": "6:00"
+      },
+      {
+        "text": "11:00"
+      },
+      {
+        "text": "1:00"
+      },
+      {
+        "text": "3:00"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "reversed-relation",
+        "text": "She stops later, so count on."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Do not count the hour you start on."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "That is one hop too far."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "That is how long, not the time."
+      }
+    ],
+    "solution": "The clock shows 9 o'clock. Hop on 3 hours: 10, 11, 12. She stops at 12 o'clock.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "12:00"
+        }
+      ]
+    },
+    "unknown": "The time when Ada stops.",
+    "leading_question": "What time does the clock show now?",
+    "simpler_case": "The clock shows 2 o'clock. What time is it 1 hour later?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "12 o'clock",
+      "twelve o'clock"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "20479a0b75944f1c1a27bdc98b5d3f29e76002aaf4be07224112131fdb4decec",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "clocks-row-three-hours-on",
+    "topic": "clocks",
+    "difficulty": 3,
+    "statement": "Each clock is the same number of hours after the one before. What time is on the last clock?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "5:00"
+        },
+        {
+          "time": "8:00"
+        },
+        {
+          "time": "11:00"
+        },
+        {
+          "ask": true
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "next-clock"
+    },
+    "options": [
+      {
+        "text": "12:00"
+      },
+      {
+        "text": "11:00"
+      },
+      {
+        "text": "2:00"
+      },
+      {
+        "text": "1:00"
+      },
+      {
+        "text": "8:00"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "past-twelve",
+        "text": "After twelve comes one, then count on."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That clock is drawn. Go one step on."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count the hops, not the start number."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "The hours go on, not back."
+      }
+    ],
+    "solution": "From 5 to 8 is 3 hours, and from 8 to 11 is 3 hours. Three hours after 11: 12, 1, 2. The last clock shows 2 o'clock.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "5:00"
+        },
+        {
+          "time": "8:00"
+        },
+        {
+          "time": "11:00"
+        },
+        {
+          "time": "2:00"
+        }
+      ]
+    },
+    "unknown": "The time on the last clock.",
+    "leading_question": "How many hours are there from the first clock to the second?",
+    "simpler_case": "Clocks show 1 o'clock, 3 o'clock, 5 o'clock. What comes next?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "2 o'clock",
+      "two o'clock"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "20479a0b75944f1c1a27bdc98b5d3f29e76002aaf4be07224112131fdb4decec",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "clocks-play-park-open",
+    "topic": "clocks",
+    "difficulty": 3,
+    "statement": "The play park opens at 10 o'clock. It closes at 4 o'clock. For how many hours is it open?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "10:00"
+        },
+        {
+          "time": "4:00"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "how-long"
+    },
+    "facts": [
+      "The park opens at 10 o'clock",
+      "It closes at 4 o'clock"
+    ],
+    "options": [
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 10
+      }
+    ],
+    "key": 3,
+    "units": [
+      "hour",
+      "hours"
+    ],
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "That is when it closes, not how long."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count every hop, past twelve too."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the hops, not the start number."
+      },
+      null,
+      {
+        "trap": "answered-other-question",
+        "text": "That is when it opens, not how long."
+      }
+    ],
+    "solution": "Hop round the face from 10: 11, 12, 1, 2, 3, 4. That is 6 hops, so the park is open for 6 hours.",
+    "unknown": "How many hours the park is open.",
+    "leading_question": "What number comes after 12 on a clock?",
+    "simpler_case": "A game starts at 2 o'clock and ends at 4 o'clock. How many hours is it?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "6 hours",
+      "six hours"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "20479a0b75944f1c1a27bdc98b5d3f29e76002aaf4be07224112131fdb4decec",
+      "date": "2026-11-30"
+    }
+  },
+  {
+    "id": "clocks-painting-began",
+    "topic": "clocks",
+    "difficulty": 4,
+    "statement": "Sara painted for 3 hours. She finished at the time on the clock. Which clock shows when she began?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "1:30"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "earlier-by"
+    },
+    "givens": {
+      "hours": [
+        3
+      ]
+    },
+    "facts": [
+      "She painted for 3 hours"
+    ],
+    "options": [
+      {
+        "scene": {
+          "kind": "clock",
+          "clocks": [
+            {
+              "time": "4:30"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "clock",
+          "clocks": [
+            {
+              "time": "11:30"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "clock",
+          "clocks": [
+            {
+              "time": "10:00"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "clock",
+          "clocks": [
+            {
+              "time": "9:30"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "clock",
+          "clocks": [
+            {
+              "time": "10:30"
+            }
+          ]
+        }
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "reversed-relation",
+        "text": "She began earlier, so count back."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count three hops back, not three numbers."
+      },
+      {
+        "trap": "misread-hands",
+        "text": "The long hand points down: half past."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "That is one hop too far back."
+      },
+      null
+    ],
+    "solution": "The clock shows half past 1. Hop back 3 hours: half past 12, half past 11, half past 10. She began at half past 10.",
+    "unknown": "The time when Sara began painting.",
+    "leading_question": "What time does the clock show?",
+    "simpler_case": "The clock shows 5 o'clock. What time was it 2 hours before?",
+    "techniques": [
+      "work-backwards",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "half past 10",
+      "half past ten"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "20479a0b75944f1c1a27bdc98b5d3f29e76002aaf4be07224112131fdb4decec",
+      "date": "2026-11-30"
+    }
+  }
+]
