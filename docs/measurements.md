@@ -144,3 +144,20 @@ What the stage `toolchain-core` and `.github` v0.1.31 gave the jobs they change.
 
 - **What it showed.** The stages are where the decision log puts them, and every check passed in its stage. The time a job spends on its image is the runner's disk and network either way, 19–34 s: the core is the same downloads as `toolchain` but for one file of 412 KiB, the generator of `canvas` (422,240 bytes), so here the core saves no measurable time, unlike the browsers of the kind `typescript` (measurements 3.1 spec). "Go / toolchain" builds both stages on a miss and hands each on as an artifact, 88 s against 10 s of a hit.
 - **What it did not measure.** The hit of both entries on `main`: the first push to `main` after the merge saves `toolchain-…` and `toolchain-core-…`, and the runs after it read them. One run each, not the medians of three of measurements 3.1 spec.
+
+## 8. The PNG of picture-kit's scenes, drawn twice, 2026-11-30
+
+Whether the writer of tasks draws the same scene as the same bytes, and how long and how large the pictures are.
+
+- **How.** `draw` of `tools/tasks/render.ts` — `@altnovatrail/picture-kit` 0.1.1, `@resvg/resvg-js` 2.6.2 with its build `linux-x64-gnu`, at twice the SVG's size, on white, the three files of Golos Text alone — on every example scene of picture-kit, the 591 scenes of the 42 files of `examples/scenes/` of [picture-kit v0.1.1](https://github.com/altnovatrail/picture-kit/tree/v0.1.1/examples/scenes), the release the writer takes, in their order, twice in one process of Node 24.21.0, the digest of each PNG compared; in two containers on one amd64 machine: the orchestrator's and this repository's devcontainer, Ubuntu 24.04. The script lived outside the repository. Beside it, a word in Golos Text at the weights 400, 600 and 800, drawn from the variable file `GolosText[wght].ttf` of the same commit, and each character the scenes' words use, against a character of no font.
+- **The numbers:**
+
+  | | The orchestrator | The devcontainer |
+  |---|---|---|
+  | The two rounds, byte for byte | the same | the same |
+  | The sha256 of the list of the 591 digests | `3e4c85e7dd24…` | `3e4c85e7dd24…` |
+  | A round of 591, ms | 5,622 and 6,719 | 4,554 and 4,022 |
+  | All the PNG of a round | 16,318,385 bytes, 15.6 MiB; at most 141,494, on average 27,612 | the same |
+
+- **What it showed.** On amd64 the same scene gives the same bytes, in a process and across two containers, about 7–11 ms a picture. Every character of the scenes' words is in the font. The variable file gave one PNG for all three weights, so the writer takes the static files of the weights 600, 700 and 800 that picture-kit draws words in.
+- **What it did not measure.** arm64: the machine is amd64, Docker has no `buildx` here, and no arm64 emulator could be checked, so whether the build `linux-arm64-gnu` of resvg-js gives the same bytes is open; the runner of CI, `ubuntu-24.04`, is amd64 too. Two different amd64 machines, either.

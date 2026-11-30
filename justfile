@@ -1377,6 +1377,72 @@ ci-licenses:
     fi
     go run {{GO_LICENSES}} check ./... --allowed_licenses="$allowed"
 
+# The TypeScript of tools/tasks, the writer of tasks, which draws a module's pictures with
+# picture-kit and never enters a module's package. Its packages are those package-lock.json pins,
+# run from where npm ci puts them: nothing is fetched on the fly. The four tasks- recipes are what
+# the job "Tasks" of ci.yml runs, in the stage toolchain-core, whose Node is the one package.json's
+# engines names; the ci- recipes above are the Go code's, by the names .github's go.yml calls.
+tasks_bin := "node_modules/.bin"
+
+# Fail on code Biome would format or flag, on a type error, and on font files that are not those
+# tools/tasks/fonts.ts pins. The check of the fonts reads the files there are, not the network.
+# Check the TypeScript of tools/tasks and its fonts.
+tasks-lint: _tasks-install
+    {{ tasks_bin }}/biome ci
+    {{ tasks_bin }}/tsc -p tsconfig.json
+    node tools/tasks/fonts.ts --check
+
+# The report goes to coverage/lcov.info, beside the Go profile of ci-test, and the job "Tasks
+# coverage" of ci.yml sends it to Codecov, whose codecov/patch holds the changed lines to 90 %.
+# Run the tests of tools/tasks, with their coverage.
+tasks-test: _tasks-install
+    mkdir -p coverage
+    rm -f coverage/lcov.info
+    node --test --experimental-test-coverage --test-coverage-include='tools/tasks/**' \
+        --test-coverage-exclude='tools/tasks/**/*.test.ts' \
+        --test-reporter=spec --test-reporter-destination=stdout \
+        --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
+        'tools/tasks/**/*.test.ts'
+
+# Of the packages the writer draws with, only picture-kit is no tool of development; Dependabot's
+# alerts tell of the tools. npm audit reads the lock file and asks the registry, and installs
+# nothing.
+# Fail on a published advisory, high or above, for a package that is no tool of development.
+tasks-vuln:
+    npm audit --omit=dev --audit-level=high
+
+# First every package of package-lock.json, the tools of development too, against spec's list of
+# licenses and the exceptions licenses.json names, by spec's licenses-check-repo at the tag spec/
+# is on; it installs nothing. Then each package of @altnovatrail in the lock file against the
+# signature of its release, by spec's release-verify-npm, which reads Sigstore, the registry and
+# GitHub: spec/ has to be checked out and the network reachable. It runs on every pull request,
+# those that change the lock file among them. The font is no package: tools/tasks/fonts.ts holds
+# its files and its license to their sums.
+# Check the licenses of the npm packages and the signature of each package of @altnovatrail.
+tasks-licenses:
+    {{ quote(just_executable()) }} -f spec/justfile licenses-check-repo package-lock.json licenses.json
+    {{ quote(just_executable()) }} -f spec/justfile release-verify-npm package-lock.json
+
+# After a move to another commit of the font, whose sums tools/tasks/fonts.ts pins; the files come
+# from GitHub, so the network has to be reachable.
+# Fetch the font files of tools/tasks/fonts/ anew and check them against their sums.
+tasks-fonts:
+    node tools/tasks/fonts.ts
+
+# Install the packages from package-lock.json, again whenever package.json or the lock file changes:
+# the stamp holds their hashes. Package scripts never run: .npmrc sets ignore-scripts, and the flag
+# says it again.
+[private]
+_tasks-install:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    stamp=node_modules/.installed-from
+    wanted="$(sha256sum package.json package-lock.json)"
+    if [[ ! -f "$stamp" || "$(cat "$stamp")" != "$wanted" ]]; then
+        npm ci --ignore-scripts --no-audit --no-fund
+        printf '%s\n' "$wanted" > "$stamp"
+    fi
+
 # The tasks of a batch of tools/port/batches/ come from standalone at the commit the batch names,
 # cloned into a temporary folder, never into this repository, with no token and none of the
 # caller's git settings. Standalone's bench proves each task's answer first, and the port writes

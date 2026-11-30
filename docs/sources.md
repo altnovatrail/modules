@@ -51,6 +51,12 @@ For the samples of the eval set.
 - not every image needs PLTE: "This chunk shall appear for color type 3, and may appear for color types 2 and 6; it shall not appear for color types 0 and 4" (there, 11.2.2);
 - among the ancillary ones are tEXt, iTXt and zTXt, "Textual information (which may be compressed) associated with the image", eXIf, "Exchangeable image file format metadata", and tIME, "The time when the PNG image was last modified" (there, 4.7, table 2).
 
+### 3.4. The SIL Open Font License 1.1
+
+For the font of the pictures of the writer of tasks, an exception to the licenses as a tool of development.
+
+[SIL Open Font License, Version 1.1](https://opensource.org/license/ofl-1-1) on the site of the Open Source Initiative, read 2026-11-30: "Approved: April 1, 2009", "SPDX short identifier: OFL-1.1"; and its preamble there: "The OFL allows the licensed fonts to be used, studied, modified and redistributed freely as long as they are not sold by themselves." The text of the license that the font comes under is the font's own `OFL.txt`, at the commit `tools/tasks/fonts.ts` pins, which holds it to its sha256.
+
 ## 4. NovaTrail's repositories
 
 Their tags and files are git: a link to the repository at its tag or commit stands where the claim stands, and there is no record.
