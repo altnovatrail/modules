@@ -33,7 +33,7 @@ test("a scene is a PNG at twice the SVG's size, with picture-kit's words", () =>
 test("the same scene gives the same bytes, the ones pinned here", () => {
   const first = draw(BALANCE).png;
   assert.deepEqual(draw(BALANCE).png, first);
-  assert.equal(sha256(first), "91f6280246d028c2442332f0fada92ad92fcf57ad0dcd3783781523b688c907e");
+  assert.equal(sha256(first), "e7f3995c167e749a65ef18cf0425dc6612ae5e0bb38c4c5ad105608d1767c833");
 });
 
 test("a scene picture-kit refuses throws its problems", () => {

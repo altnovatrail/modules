@@ -12,10 +12,11 @@ import {
 } from "node:fs";
 import { delimiter, join } from "node:path";
 import { test } from "node:test";
-import { noto, render } from "@altnovatrail/picture-kit";
+import { noto, render, unitOf } from "@altnovatrail/picture-kit";
 import {
   bandOf,
   build,
+  choicesScene,
   compare,
   convertTask,
   LOCK,
@@ -525,4 +526,20 @@ test("--all writes every task into a folder of its own, and the problems of thos
   assert.deepEqual(readdirSync(join(folder, "tasks")), ["pear-apple.yaml"]);
   assert.equal(main([fine, other, "--all"]).status, 2);
   assert.equal(main([fine, other, "--all", folder, "--check"]).status, 2);
+});
+
+test("pieces that fill a hole of square tiles are drawn with the tiles' squares, other options as they are", () => {
+  const tasks = JSON.parse(
+    readFileSync("sources/olympiad-tasks-1/topics/pieces.reference.json", "utf8"),
+  ) as SourceTask[];
+  const wall = tasks.find((t) => t.id === "pieces-wall-zigzag-hole")!;
+  const pieces = wall.options.flatMap((o) => ("scene" in o ? [o.scene] : []));
+  const drawn = choicesScene(pieces, wall.scene) as { unit?: number };
+  assert.equal(drawn.unit, unitOf(wall.scene));
+  assert.ok(drawn.unit! > 0);
+  assert.deepEqual(choicesScene([scene("level").scene, scene("left").scene], wall.scene), {
+    kind: "choices",
+    options: [scene("level").scene, scene("left").scene],
+  });
+  assert.equal("unit" in choicesScene(pieces, { kind: "balance", scales: [] }), false);
 });

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { describe } from "@altnovatrail/picture-kit";
+import { optionTexts } from "../convert.ts";
 import { digestOf } from "../review.ts";
 import type { Gate, SourceTask } from "../schema/task-source.ts";
 import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, sourceTask } from "../testing.ts";
@@ -578,8 +579,8 @@ test("G5 finds an American word in the statement, a fact or an option, naming th
     statement: "Which cookie is heavier?",
     facts: ["The candies are red."],
     options: [
-      { thing: "fruit.pear" },
       { thing: "transport.truck" },
+      { text: "A big truck" },
       { text: "The same color" },
       { undecided: true },
       { number: 2 },
@@ -588,9 +589,10 @@ test("G5 finds an American word in the statement, a fact or an option, naming th
   assert.deepEqual(reading(american, LIMITS), [
     `the statement: "cookie" is American; the module writes British English, "biscuit"`,
     `facts[0]: "candies" is American; the module writes British English, "sweet"`,
-    `options[1]: "Truck" is American; the module writes British English, "lorry"`,
+    `options[1]: "truck" is American; the module writes British English, "lorry"`,
     `options[2]: "color" is American; the module writes British English, "colour"`,
   ]);
+  assert.equal(optionTexts(american.options, "", [])[0], "Lorry", "a thing by picture-kit's word");
 });
 
 test("the words of the things a task shows are those picture-kit names them by", () => {

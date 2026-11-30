@@ -18,7 +18,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SceneError, type Thing, wordOf } from "@altnovatrail/picture-kit";
+import { SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
@@ -164,6 +164,15 @@ function answerSlot(task: SourceTask, texts: readonly string[], where: string, p
   };
 }
 
+/**
+ * The picture of a task's scene options: pieces that fill a hole of the task's own picture are
+ * drawn with its squares, so that a child can match a piece to the hole by size.
+ */
+export function choicesScene(options: readonly Scene[], scene: unknown): Scene {
+  const unit = options.every((o) => o.kind === "pieces") ? unitOf(scene) : undefined;
+  return { kind: "choices", options: [...options], ...(unit === undefined ? {} : { unit }) };
+}
+
 /** The task of the module format a task of the source is, with the pictures it shows. */
 export function convertTask(placed: Placed, module: string, band: string): Converted {
   const { task, file } = placed;
@@ -189,7 +198,7 @@ export function convertTask(placed: Placed, module: string, band: string): Conve
   if (scenes.length === 1)
     problems.push(`${where}options: a picture of choices draws two scenes or more`);
   if (scenes.length > 1)
-    add(statement, `${task.id}-options`, { kind: "choices", options: scenes }, "options");
+    add(statement, `${task.id}-options`, choicesScene(scenes, task.scene), "options");
   const shown: Scene | undefined =
     task.solution_scene ?? (task.show_picture ? undefined : task.scene);
   if (shown)
