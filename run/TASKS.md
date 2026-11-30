@@ -59,6 +59,16 @@ Open tasks outside the current epic, each as its body, in Russian.
 - **Как проверить:** `just tasks-lint`, `just tasks-test` (≥ 90 % изменённых строк), `just tasks-sources`, `just tasks build olympiad-tasks-1 --check`, `just modules-check`, `just -f spec/justfile docs-check-repo`; страница — в браузере на 400 px.
 - **Разделы:** T109, T110, T111, T113.
 
+#### T122. Ворота ИИ G10 и G11: вид ученика и запись итогов
+
+- **Цель:** слепое решение (G10) и проверка заимствования и тона (G11) идут по промптам `tools/tasks/prompts/blind.md` и `originality.md` над тем, что видит ученик, а их итоги ложатся в `gates` задачи без ручной правки JSON.
+- **Сделать:**
+  1. `just tasks learner <module> --topic <t> <folder>` пишет по задаче то, что видит ученик: условие, PNG условия и вариантов-картинок, пять вариантов по порядку, как их пишет преобразователь, — без ключа, решения, сцены, ловушек и id исходника (задачи — под номерами, соответствие номеров и id — в отдельном файле вне папки).
+  2. `just tasks record <module> <results.json>` пишет итоги в `gates.blind` / `gates.originality` задач: G10 проходит, когда выбранный вариант — ключ и второго прочтения нет; G11 — когда задача своя и тон в порядке; заметка — в `note`. Правка задачи после записи снимает итог (как вердикт автора, по дайджесту).
+  3. Страница проверки показывает итоги и заметки G10 и G11.
+- **Как проверить:** `just tasks-lint`, `just tasks-test` (≥ 90 % изменённых строк), `just tasks-sources`, `just -f spec/justfile docs-check-repo`.
+- **Разделы:** T110, T111, T121.
+
 #### T83. Job «Modules» — на составном действии `toolchain` `.github`
 
 - **Цель:** собственный job «Modules» `ci.yml` берёт образ стадии `toolchain` и кеши Go составным действием `.github/actions/toolchain` `.github` v0.1.33 или новее — без своей копии этих шагов, с восстановлением кешей Go по префиксу без хеша `go.sum`, как `go.yml`.
