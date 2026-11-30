@@ -24,9 +24,10 @@ import {
   UNDECIDED,
   write,
 } from "./convert.ts";
+import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
 import { SourceError } from "./source.ts";
-import { GRADE_1, made, manifestOf, ROOT, sourceTask, temporary } from "./testing.ts";
+import { GRADE_1, made, manifestOf, ROOT, reviewed, sourceTask, temporary } from "./testing.ts";
 
 const sha256 = (bytes: string | Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
@@ -244,8 +245,8 @@ test("the band is the one band the manifest names", (t) => {
 });
 
 test("two builds of the source give the same bytes", () => {
-  const first = build(GRADE_1.source, "grade-1");
-  const second = build(GRADE_1.source, "grade-1");
+  const first = build(GRADE_1.source, "grade-1", true);
+  const second = build(GRADE_1.source, "grade-1", true);
   assert.deepEqual([...second.files.keys()], [...first.files.keys()]);
   for (const [path, bytes] of first.files) assert.ok(bytes.equals(second.files.get(path)!), path);
   assert.equal(second.lock, first.lock);
@@ -253,7 +254,7 @@ test("two builds of the source give the same bytes", () => {
 });
 
 test("the lock holds the sums of each picture's SVG and PNG, and of nothing else", () => {
-  const { files, lock } = build(GRADE_1.source, "grade-1");
+  const { files, lock } = build(GRADE_1.source, "grade-1", true);
   const sums = JSON.parse(lock) as Record<string, { svg_sha256: string; png_sha256: string }>;
   const pngs = [...files.keys()].filter((path) => path.startsWith("media/"));
   assert.deepEqual(
@@ -374,7 +375,7 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   const module = join(temporary(t), "olympiad-tasks-1");
   manifestOf(module);
   cpSync(join(ROOT, "LICENSE"), join(module, "LICENSE"));
-  const output = build(GRADE_1.source, bandOf(module));
+  const output = build(GRADE_1.source, bandOf(module), true);
   write(output, temporary(t), module);
   const tasks = JSON.parse(
     readFileSync(join(GRADE_1.source, "topics", "balance.tasks.json"), "utf8"),
@@ -398,4 +399,98 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   const run = spawnSync("module-kit", ["check", module], { encoding: "utf8" });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
   assert.match(run.stdout, /breaks no rule of the format/);
+});
+
+test("only a task the author found good on its present text enters the module", (t) => {
+  const good = sourceTask({ id: "good" });
+  const edited = sourceTask({ id: "edited" });
+  const fix = sourceTask({ id: "fix" });
+  const waiting = sourceTask({ id: "waiting" });
+  const { source, module } = made(t, { balance: [good, edited, fix, waiting] }, undefined, false);
+  reviewed(source, [good, edited]);
+  const verdicts = JSON.parse(readFileSync(join(source, "review", "balance.json"), "utf8"));
+  verdicts.push({ ...verdicts[0], id: "fix", verdict: "fix", note: "Fewer words." });
+  writeFileSync(join(source, "review", "balance.json"), JSON.stringify(verdicts));
+  const tasks = JSON.parse(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"));
+  tasks[1].statement = "Which fruit is the heavier one?";
+  writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify(tasks));
+  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual(readdirSync(join(module, "tasks")), ["good.yaml"]);
+  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  reviewed(source, [{ ...good, statement: "Which fruit is the heavier one?" }]);
+  assert.deepEqual(main([source, module, "--check"]).problems, [
+    "media/pictures/good.png: no task of the source writes it",
+    "tasks/good.yaml: no task of the source writes it",
+    `${LOCK}: not the sums of the pictures the source gives; build the tasks again`,
+  ]);
+});
+
+test("a task the author dropped leaves the source at a build, and its ID is retired", (t) => {
+  const kept = sourceTask({ id: "kept" });
+  const dropped = sourceTask({ id: "dropped" });
+  const { source, module } = made(t, { balance: [kept, dropped] }, ["hello-world"], false);
+  reviewed(source, [kept]);
+  const verdicts = JSON.parse(readFileSync(join(source, "review", "balance.json"), "utf8"));
+  writeFileSync(
+    join(source, "review", "balance.json"),
+    JSON.stringify([
+      ...verdicts,
+      { ...verdicts[0], id: "dropped", digest: digestOf(dropped), verdict: "drop" },
+    ]),
+  );
+  assert.ok(
+    main([source, module, "--check"]).problems.includes(
+      "topics/balance.tasks.json: dropped: the author dropped it; build the tasks again to retire it",
+    ),
+  );
+  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  const left = JSON.parse(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"));
+  assert.deepEqual(
+    left.map((task: SourceTask) => task.id),
+    ["kept"],
+  );
+  assert.equal(
+    readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"),
+    `${JSON.stringify(left, null, 2)}\n`,
+  );
+  assert.equal(readFileSync(join(source, "retired.json"), "utf8"), '["hello-world","dropped"]\n');
+  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+});
+
+test("a source with no retired.json gets one when a task is dropped", (t) => {
+  const dropped = sourceTask({ id: "dropped" });
+  const { source, module } = made(t, { balance: [dropped] }, undefined, false);
+  reviewed(source, [dropped], "drop");
+  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.equal(readFileSync(join(source, "retired.json"), "utf8"), '["dropped"]\n');
+  assert.equal(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"), "[]\n");
+});
+
+test("--all writes every task into a folder of its own, and the problems of those it cannot convert", (t) => {
+  const { source, module } = made(
+    t,
+    {
+      balance: [
+        sourceTask({ id: "one" }),
+        sourceTask({ id: "two", options: [scene("left"), ...numbers(1, 2, 3, 4)] }),
+      ],
+    },
+    undefined,
+    false,
+  );
+  const folder = join(temporary(t), "all");
+  const run = main([source, module, "--all", folder]);
+  assert.equal(run.status, 1);
+  assert.match(
+    run.problems.join("\n"),
+    /two: options: a picture of choices draws two scenes or more/,
+  );
+  assert.deepEqual(readdirSync(join(folder, "tasks")), ["one.yaml"]);
+  assert.ok(!existsSync(join(module, "tasks")), "the module is not written");
+  assert.ok(!existsSync(join(source, LOCK)), "nor the lock");
+  const { source: fine, module: other } = made(t, { balance: [sourceTask()] }, undefined, false);
+  assert.deepEqual(main([fine, other, "--all", folder]), { problems: [], status: 0 });
+  assert.deepEqual(readdirSync(join(folder, "tasks")), ["pear-apple.yaml"]);
+  assert.equal(main([fine, other, "--all"]).status, 2);
+  assert.equal(main([fine, other, "--all", folder, "--check"]).status, 2);
 });

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The author's verdicts on the tasks of a topic",
+  "description": "The author's verdicts on the tasks of one topic of a module's source, sources/<module>/review/<topic>.json: one entry for each task the author has looked at, its verdict on the text whose digest it holds. The writer of tasks puts a task into the module only while its verdict is good and its digest is the task's: a task edited after its verdict waits for the author again.",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/verdict"
+  },
+  "$defs": {
+    "verdict": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "maxLength": 64,
+          "description": "The task's local ID."
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "The sha256 of the task's canonical JSON — its members sorted by name at every depth, no white space — without made and gates, as the author saw it."
+        },
+        "verdict": {
+          "enum": ["good", "fix", "drop"],
+          "description": "good: the task enters the module; fix: it goes back to be edited, as the note says; drop: the build takes it out of the source and retires its ID."
+        },
+        "note": {
+          "type": "string",
+          "pattern": "^\\S(.*\\S)?$",
+          "description": "What the author asks for or says of the task, one line."
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+          "description": "The day of the verdict, YYYY-MM-DD."
+        }
+      },
+      "required": ["id", "digest", "verdict", "date"],
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "fix"
+          }
+        },
+        "required": ["verdict"]
+      },
+      "then": {
+        "required": ["note"]
+      },
+      "description": "The author's verdict on one task."
+    }
+  }
+}

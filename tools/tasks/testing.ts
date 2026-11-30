@@ -4,6 +4,7 @@
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { digestOf, REVIEW, type Verdict } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
 
 /** The repository's root, from which the recipes run the writer. */
@@ -78,13 +79,41 @@ export function manifestOf(moduleFolder: string): void {
 }
 
 /**
+ * The author's verdicts on tasks, written into the source's review/<topic>.json: each task's
+ * verdict, good unless given, on its present text.
+ */
+export function reviewed(
+  source: string,
+  tasks: readonly SourceTask[],
+  verdict: Verdict["verdict"] = "good",
+): void {
+  mkdirSync(join(source, REVIEW), { recursive: true });
+  const topics = new Map<string, Verdict[]>();
+  for (const task of tasks)
+    topics.set(task.topic, [
+      ...(topics.get(task.topic) ?? []),
+      {
+        id: task.id,
+        digest: digestOf(task),
+        verdict,
+        ...(verdict === "fix" ? { note: "Say it in fewer words." } : {}),
+        date: "2026-11-30",
+      },
+    ]);
+  for (const [topic, verdicts] of topics)
+    writeFileSync(join(source, REVIEW, `${topic}.json`), JSON.stringify(verdicts));
+}
+
+/**
  * A source of the module "test-module" and its module folder with the manifest of grade 1, in a
- * temporary folder: each topic's tasks as its file, and retired.json when retired is given.
+ * temporary folder: each topic's tasks as its file, retired.json when retired is given, and, unless
+ * approved is false, the author's verdict good on every task.
  */
 export function made(
   t: { after: (fn: () => void) => void },
   topics: Record<string, unknown>,
   retired?: unknown,
+  approved = true,
 ): { source: string; module: string } {
   const root = temporary(t);
   const source = join(root, "sources", "test-module");
@@ -93,6 +122,64 @@ export function made(
   for (const [topic, tasks] of Object.entries(topics))
     writeFileSync(join(source, "topics", `${topic}.tasks.json`), JSON.stringify(tasks));
   if (retired !== undefined) writeFileSync(join(source, "retired.json"), JSON.stringify(retired));
+  if (approved)
+    reviewed(
+      source,
+      Object.values(topics).flatMap((tasks) =>
+        Array.isArray(tasks)
+          ? (tasks as SourceTask[]).filter((task) => task?.id && task.topic)
+          : [],
+      ),
+    );
   manifestOf(module);
   return { source, module };
+}
+
+/** The header of the idea of the topic balance, as its idea opens. */
+export const BALANCE_IDEA = [
+  "---",
+  "id: balance",
+  "title: Which is heavier",
+  "prerequisites: []",
+  "kinds: [balance, choices]",
+  "picture: 100",
+  "solver: balance",
+  "questions: [heaviest, lightest, how-many, heavier]",
+  "read_off: [heavier]",
+  "answer: both",
+  "---",
+  "",
+  "## Idea",
+  "A pan balance tips to the heavier side.",
+  "",
+].join("\n");
+
+/**
+ * A source made as made makes it, for the gates: with grade 1's thresholds, the idea of balance
+ * unless ideas give the topics' own, and catalogues of mistakes and ways that name every trap and
+ * technique of the tasks.
+ */
+export function gatedSource(
+  t: { after: (fn: () => void) => void },
+  topics: Record<string, SourceTask[]>,
+  options: { approved?: boolean; ideas?: Record<string, string>; retired?: string[] } = {},
+): { source: string; module: string } {
+  const folders = made(t, topics, options.retired, options.approved ?? true);
+  cpSync(join(GRADE_1.source, "gates.json"), join(folders.source, "gates.json"));
+  for (const [topic, idea] of Object.entries(options.ideas ?? { balance: BALANCE_IDEA }))
+    writeFileSync(join(folders.source, "topics", `${topic}.md`), idea);
+  const tasks = Object.values(topics).flat();
+  const traps = new Set(
+    tasks.flatMap((task) => task.traps.flatMap((trap) => (trap ? [trap.trap] : []))),
+  );
+  const ways = new Set(tasks.flatMap((task) => task.techniques));
+  writeFileSync(
+    join(folders.source, "topics", "mistakes.md"),
+    [...traps].map((id) => `- ${id}: a mistake of the test.\n`).join(""),
+  );
+  writeFileSync(
+    join(folders.source, "topics", "ways.md"),
+    [...ways].map((id) => `- ${id}: a way of the test.\n`).join(""),
+  );
+  return folders;
 }
