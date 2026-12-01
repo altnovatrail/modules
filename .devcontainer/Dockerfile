@@ -42,7 +42,7 @@ ARG BUF_VERSION=1.75.0
 # it: the tag and both sums are raised by hand, together. The Dockerfile is not among the
 # release's paths, so raising them gives no release. It is in this stage, the core, since
 # `release-files` runs it, and so do the checks the core runs.
-ARG MODULE_KIT_VERSION=v0.4.0
+ARG MODULE_KIT_VERSION=v0.5.0
 # Each archive's sha256 per architecture, as its publisher lists it: SHASUMS256.txt of the Node
 # release, SHA256SUMS of just's, go.dev/dl for Go, sha256.txt of buf's, whose binary comes bare,
 # and SHA256SUMS of module-kit's, whose binary comes the same way. A sum written here keeps a
@@ -55,8 +55,8 @@ ARG GO_SHA256_AMD64=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab2
 ARG GO_SHA256_ARM64=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92
 ARG BUF_SHA256_AMD64=fad1e38d6909bbb583a4da81d8c02a01046e2cd663bde7e337dd24277393764b
 ARG BUF_SHA256_ARM64=00eb190aa82df17f393e05b04889cc60a0b13b3259d336e21a87d5f23ab4fd26
-ARG MODULE_KIT_SHA256_AMD64=f70ce2f86020573add36d5942a198a1f2ebcdbfa396ce00530594f2d8210878d
-ARG MODULE_KIT_SHA256_ARM64=d43a076e2917be34e411a39150803d44a27acdaa64be87a3d1f3c8519b87ea8b
+ARG MODULE_KIT_SHA256_AMD64=da547e0390201fad05105ee261dd84986e639f5c4221b802e8f5ca1db20d0aef
+ARG MODULE_KIT_SHA256_ARM64=f5c7f445e1ae2c35d9f38e4cc9e52dcfba778d993ae9d4c5f1307d4c20401eff
 
 # One helper fetches every archive, so each is retried the same way and checked against its sum
 # before anything unpacks it. --retry-all-errors is the point: a plain --retry does not repeat a
@@ -139,11 +139,11 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # same on every architecture, so it has one sum. Like module-kit, it is how this container
 # differs from spec's, Dependabot does not see it, and the tag and the sum are raised by hand,
 # together.
-ARG CANVAS_VERSION=v0.4.0
+ARG CANVAS_VERSION=v0.5.0
 # The sum, as above: the one SHA256SUMS of the canvas release lists for the generator, one file for
 # every architecture. The helper below is the toolchain-core stage's, written again as the
 # devcontainer stage writes it: a change to one is a change to all three.
-ARG CANVAS_SYNTHETIC_SHA256=cdc6ca5625878fdab04f6cfa77338ec08d0d40a20e4cfa63f129c6ee3fd1a155
+ARG CANVAS_SYNTHETIC_SHA256=16c0856a74865784db1b9f6bfc724769118a25a71e3f747e5750904f15001def
 
 RUN workdir="$(mktemp -d)"; \
     fetch() { \
