@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkTask } from "@altnovatrail/picture-kit";
@@ -9,6 +9,7 @@ import {
   isReference,
   offeredOf,
   proofTask,
+  readIfThere,
   readSource,
   SourceError,
   schemaProblems,
@@ -16,7 +17,7 @@ import {
   topicFiles,
   topicOfFile,
 } from "./source.ts";
-import { made, mirrorTask, sourceTask, BALANCE as TESTING_BALANCE } from "./testing.ts";
+import { made, mirrorTask, sourceTask, BALANCE as TESTING_BALANCE, temporary } from "./testing.ts";
 
 const BALANCE = TESTING_BALANCE.all;
 
@@ -253,4 +254,20 @@ test("strings sort by their code units, as sort() with no compare function does"
   assert.deepEqual([...names].sort(byCode), [...names].sort());
   assert.deepEqual(["b", "a", "B"].sort(byCode), ["B", "a", "b"]);
   assert.equal(byCode("a", "a"), 0);
+});
+
+test("a file is read at once, and where there is none it is undefined, not an error", (t) => {
+  const folder = temporary(t);
+  const file = join(folder, "file.json");
+  writeFileSync(file, "[]");
+  mkdirSync(join(folder, "folder"));
+  assert.deepEqual(readIfThere(file), Buffer.from("[]"));
+  assert.equal(readIfThere(join(folder, "missing.json")), undefined);
+  assert.equal(readIfThere(join(file, "under-a-file.json")), undefined);
+  assert.equal(readIfThere(join(folder, "folder"), { folders: true }), undefined);
+  symlinkSync("loop", join(folder, "loop"));
+  assert.equal(readIfThere(join(folder, "loop")), undefined);
+  assert.equal(readIfThere(join(folder, "x".repeat(300))), undefined);
+  assert.throws(() => readIfThere(join(folder, "folder")), { code: "EISDIR" });
+  assert.throws(() => readIfThere(`${folder}/bad\0name`), { code: "ERR_INVALID_ARG_VALUE" });
 });

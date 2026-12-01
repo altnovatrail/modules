@@ -202,12 +202,32 @@ export async function answer(
   return send(res, 404, "text/plain; charset=utf-8", "no such page\n");
 }
 
-/** A server of the page, not yet listening. */
-export function reviewServer(reviewer: Reviewer, port: () => number): Server {
+/**
+ * What the page is told of an error the server did not expect: its message alone, never its stack,
+ * which goes to the server's log.
+ */
+export function failed(error: unknown): string {
+  return error instanceof Error && error.message !== ""
+    ? error.message
+    : "the server could not answer";
+}
+
+/** What the server's log says of an error it did not expect: its stack, where it has one. */
+export function logged(error: unknown): string {
+  return error instanceof Error ? (error.stack ?? error.message) : String(error);
+}
+
+/** A server of the page, not yet listening, that writes the errors it did not expect by warn. */
+export function reviewServer(
+  reviewer: Reviewer,
+  port: () => number,
+  warn: (error: unknown) => void = console.error,
+): Server {
   return createServer((req, res) => {
     answer(reviewer, port(), req, res).catch((error: unknown) => {
-      if (!res.headersSent) json(res, 500, { error: String(error) });
+      if (!res.headersSent) json(res, 500, { error: failed(error) });
       else res.destroy();
+      warn(error);
     });
   });
 }
@@ -246,7 +266,11 @@ export function serve(
     gates: { moduleKit: moduleKitOnPath(env.PATH), mathtrail: env.MATHTRAIL_EXAMPLES },
   });
   for (const problem of reviewer.view().problems) warn(problem);
-  const server = reviewServer(reviewer, () => (server.address() as AddressInfo).port);
+  const server = reviewServer(
+    reviewer,
+    () => (server.address() as AddressInfo).port,
+    (error) => warn(logged(error)),
+  );
   return new Promise((resolve, reject) => {
     server.once("error", reject);
     server.listen(run.port, HOST, () => {

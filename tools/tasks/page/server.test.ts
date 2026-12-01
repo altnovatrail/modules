@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { digestOf, REVIEW, today } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { gatedSource, sourceTask } from "../testing.ts";
-import { argsOf, HOST, PORT, Reviewer, reviewServer, serve } from "./server.ts";
+import { argsOf, failed, HOST, logged, PORT, Reviewer, reviewServer, serve } from "./server.ts";
 
 type Answer = { status: number; type: string; text: string; json: () => unknown; bytes: Buffer };
 
@@ -301,4 +301,46 @@ test("a run serves the page on 127.0.0.1 and says where, or says what is wrong",
   ) as Promise<import("node:http").Server>);
   broken.close();
   assert.match(unread.join("\n"), /review\/balance\.json/);
+});
+
+test("an error the server did not expect tells the page its message alone, and its stack goes to the log", async (t) => {
+  const folders = gatedSource(t, { balance: [sourceTask()] }, { approved: false });
+  let thrown: unknown = new Error("the view broke");
+  class Broken extends Reviewer {
+    override view(): never {
+      throw thrown;
+    }
+  }
+  const warned: unknown[] = [];
+  const server = reviewServer(
+    new Broken(folders),
+    () => (server.address() as AddressInfo).port,
+    (error) => warned.push(error),
+  );
+  await new Promise<void>((resolve) => server.listen(0, HOST, resolve));
+  t.after(() => server.close());
+  const port = (server.address() as AddressInfo).port;
+  const list = () =>
+    new Promise<{ status: number; text: string }>((resolve, reject) => {
+      request({ host: HOST, port, path: "/api/list" }, (res) => {
+        const chunks: Buffer[] = [];
+        res.on("data", (chunk: Buffer) => chunks.push(chunk));
+        res.on("end", () =>
+          resolve({ status: res.statusCode ?? 0, text: Buffer.concat(chunks).toString("utf8") }),
+        );
+      })
+        .on("error", reject)
+        .end();
+    });
+  const answer = await list();
+  assert.equal(answer.status, 500);
+  assert.deepEqual(JSON.parse(answer.text), { error: "the view broke" });
+  assert.equal(warned[0], thrown);
+  thrown = "not an Error";
+  assert.deepEqual(JSON.parse((await list()).text), { error: "the server could not answer" });
+  assert.equal(failed(new Error("")), "the server could not answer");
+  const error = new Error("the view broke");
+  assert.equal(logged(error), error.stack);
+  assert.match(logged(error), /the view broke\n\s+at /);
+  assert.equal(logged("not an Error"), "not an Error");
 });

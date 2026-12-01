@@ -7,7 +7,7 @@
 // whenever a file it reads changes, and the pictures of a text already drawn are kept.
 
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { type Converted, convertTask, optionTexts } from "../convert.ts";
 import { loadPool, type Pool } from "../gates/load.ts";
@@ -16,7 +16,14 @@ import { AI_GATES, proofOf, resultOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
-import { byCode, isReference, type Placed, SourceError, topicOfFile } from "../source.ts";
+import {
+  byCode,
+  isReference,
+  type Placed,
+  readIfThere,
+  SourceError,
+  topicOfFile,
+} from "../source.ts";
 import { ideaDigest } from "../stamp.ts";
 
 /** What a run of the gates is given beyond the pool, as the gates' own run takes it. */
@@ -133,9 +140,10 @@ export function fingerprint(sourceFolder: string, moduleFolder: string): string 
   const read = (folder: string, names: readonly string[], prefix: string) => {
     for (const name of names) {
       const path = join(folder, name);
-      if (!existsSync(path) || statSync(path).isDirectory()) continue;
+      const bytes = readIfThere(path, { folders: true });
+      if (bytes === undefined) continue;
       hash.update(`${prefix}${name}\0`);
-      hash.update(readFileSync(path));
+      hash.update(bytes);
       hash.update("\0");
     }
   };

@@ -27,6 +27,25 @@ export function byCode(a: string, b: string): number {
   return a > b ? 1 : 0;
 }
 
+/** The codes of a read that finds no file at a path, as existsSync would. */
+const ABSENT = new Set(["ENOENT", "ENOTDIR", "ELOOP", "ENAMETOOLONG"]);
+
+/**
+ * The bytes of the file at path, or undefined where there is none — nothing at path, a file where a
+ * folder of it should be, a loop of links or a name too long, and with folders a folder at path too.
+ * It reads at once rather than looking first, so that the file cannot change between the look and
+ * the read.
+ */
+export function readIfThere(path: string, { folders = false } = {}): Buffer | undefined {
+  try {
+    return readFileSync(path);
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (ABSENT.has(code ?? "") || (folders && code === "EISDIR")) return undefined;
+    throw error;
+  }
+}
+
 /** Whether the task of a file of tasks, topics/<file>, is a reference task. */
 export function isReference(file: string): boolean {
   return file.endsWith(REFERENCE);

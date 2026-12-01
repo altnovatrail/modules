@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
@@ -242,4 +242,15 @@ test("the gates AI runs are shown with their results on the present text, and a 
       [null, null],
     ],
   );
+});
+
+test("the fingerprint passes over a file of the module that is not there or is a folder", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] });
+  rmSync(join(module, "traps.yaml"), { force: true });
+  const without = fingerprint(source, module);
+  mkdirSync(join(module, "traps.yaml"));
+  assert.equal(fingerprint(source, module), without);
+  rmSync(join(module, "traps.yaml"), { recursive: true });
+  writeFileSync(join(module, "traps.yaml"), "traps: {}\n");
+  assert.notEqual(fingerprint(source, module), without);
 });

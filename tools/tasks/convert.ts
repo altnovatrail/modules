@@ -22,7 +22,15 @@ import { SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-ki
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
-import { byCode, choicesOf, LETTERS, type Placed, readSource, SourceError } from "./source.ts";
+import {
+  byCode,
+  choicesOf,
+  LETTERS,
+  type Placed,
+  readIfThere,
+  readSource,
+  SourceError,
+} from "./source.ts";
 import { document, type Yaml } from "./yaml.ts";
 
 /** The text of the option "it cannot be told". */
@@ -336,7 +344,8 @@ export function retire(dropped: readonly Placed[], sourceFolder: string): void {
     );
   }
   const path = join(sourceFolder, "retired.json");
-  const retired = existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as string[]) : [];
+  const there = readIfThere(path);
+  const retired = there === undefined ? [] : (JSON.parse(there.toString("utf8")) as string[]);
   writeFileSync(path, `${JSON.stringify([...retired, ...ids])}\n`);
 }
 
@@ -365,7 +374,7 @@ export function compare(output: Output, sourceFolder: string, moduleFolder: stri
   for (const { task, file } of output.dropped)
     problems.push(`${file}: ${task.id}: the author dropped it; build the tasks again to retire it`);
   const lock = join(sourceFolder, LOCK);
-  if (!existsSync(lock) || readFileSync(lock, "utf8") !== output.lock)
+  if (readIfThere(lock)?.toString("utf8") !== output.lock)
     problems.push(`${LOCK}: not the sums of the pictures the source gives; build the tasks again`);
   return problems;
 }
