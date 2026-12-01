@@ -3,7 +3,8 @@
 # way in the devcontainer. Every recipe is bash; its tests are in test/, run by `just test`, and some
 # of them test content: templates.test.mjs each template against its task,
 # lesson-pictures.test.mjs the size of each lesson picture against its file, answer-options.test.mjs
-# the answer options of each task, and module-page.test.mjs what the page of a module shows.
+# the answer options of each task, module-page.test.mjs what the page of a module shows, and
+# areas.test.mjs the format version of every module and course and the area of each skill.
 #
 # The calls of module-kit follow the forms of its CLI:
 #
