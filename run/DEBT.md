@@ -7,9 +7,10 @@ Table 4 of [RUN.md](../RUN.md): what was put off on purpose, its risk, when to r
 
 ## Table 4. Technical debt
 
-Numbers are not reused: next — Д19.
+Numbers are not reused: next — Д20.
 
 | ID | Debt | From | Risk while open | When to return |
 |---|---|---|---|---|
 | Д12 | Links to the gate of `sim` name its README — R37, architecture 3.2, the comment of `test/gate-inputs.test.mjs` —, which `sim` moved to its `docs/README.md` (R21 spec); row 3.14 of COORDINATION.md spec | T90 | small: the link leads to a README without the call form | the next task that touches the gate, or the move to a new tag of `sim` |
 | Д18 | G15's measure `gears-in-chain` joins gears by `next` and belts only: gears that mesh because the layout puts them side by side are not joined, since picture-kit does not export its `trains`. | T124 | small: a chain of more than the idea's gears drawn by layout passes G15; the writers keep to `next`, and the blind solve sees the picture | when picture-kit exports the gears' trains, or a task of gears is written by layout |
+| Д19 | The solutions' pictures of `olympiad-tasks-1` — 337 PNG in `media/pictures/*-solution.png` — enter the package, yet no screen shows a task's solution: the platform decided to show none, `app` reads none of `SolvedTask.solution`. They stay: the author reads them on the review page | T116 | small: the package carries pictures no learner sees, a share of its 18 MB of media | when the platform decides to show a solution — to an adult, say —, or the package's size matters |
