@@ -29,7 +29,9 @@ export type LearnerMap = Record<string, Mapped>;
 
 /** The map of a learner's view written into folder: the file beside it. */
 export function mapOf(folder: string): string {
-  return `${folder.replace(/\/+$/u, "")}.map.json`;
+  let end = folder.length;
+  while (end > 0 && folder[end - 1] === "/") end -= 1;
+  return `${folder.slice(0, end)}.map.json`;
 }
 
 /** The folder of the nth task of a learner's view, from 1: 001, 002, … */

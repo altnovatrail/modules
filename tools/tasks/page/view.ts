@@ -16,7 +16,7 @@ import { AI_GATES, proofOf, resultOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
-import { isReference, type Placed, SourceError, topicOfFile } from "../source.ts";
+import { byCode, isReference, type Placed, SourceError, topicOfFile } from "../source.ts";
 import { ideaDigest } from "../stamp.ts";
 
 /** What a run of the gates is given beyond the pool, as the gates' own run takes it. */
@@ -115,7 +115,7 @@ export const MEDIA = "/media/";
 
 function files(folder: string, from: string, out: string[]): string[] {
   if (!existsSync(folder)) return out;
-  for (const name of readdirSync(folder).sort()) {
+  for (const name of readdirSync(folder).sort(byCode)) {
     const path = join(folder, name);
     if (statSync(path).isDirectory()) files(path, `${from}${name}/`, out);
     else if (!name.endsWith(".tmp")) out.push(`${from}${name}`);

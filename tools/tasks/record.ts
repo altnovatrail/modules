@@ -20,7 +20,7 @@ import { AI_GATES } from "./gates/task.ts";
 import { type LearnerMap, numbered } from "./learner.ts";
 import { digestOf, today } from "./review.ts";
 import type { Gate, SourceTask } from "./schema/task-source.ts";
-import { LETTERS, SourceError, said, schemaProblems, topicFiles } from "./source.ts";
+import { byCode, LETTERS, SourceError, said, schemaProblems, topicFiles } from "./source.ts";
 
 const USAGE = "usage: record.ts <source folder> <results.json> --agent <agent> [--map <map.json>]";
 
@@ -172,7 +172,7 @@ export function record(
   const validate = RUNS[kind];
   if (!validate(results))
     throw new SourceError(
-      [...new Set((validate.errors ?? []).map((e) => `${resultsPath}: ${said(e)}`))].sort(),
+      [...new Set((validate.errors ?? []).map((e) => `${resultsPath}: ${said(e)}`))].sort(byCode),
     );
   if (oneLine(agent) === "") throw new SourceError(["record: --agent names the agent"]);
 

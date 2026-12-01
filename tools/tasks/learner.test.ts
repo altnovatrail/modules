@@ -149,3 +149,12 @@ test("the folder of a number is three digits", () => {
   assert.equal(numbered(1000), "1000");
   assert.equal(mapOf("a/view/"), "a/view.map.json");
 });
+
+test("the map of a folder drops its trailing slashes in time linear in the name", () => {
+  assert.equal(mapOf("a/view"), "a/view.map.json");
+  assert.equal(mapOf("a/view///"), "a/view.map.json");
+  const long = `${"/".repeat(100_000)}x`;
+  const started = performance.now();
+  assert.equal(mapOf(long), `${long}.map.json`);
+  assert.ok(performance.now() - started < 1500, "a name of many slashes is read at once");
+});

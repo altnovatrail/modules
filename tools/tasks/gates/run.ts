@@ -6,7 +6,7 @@
 
 import { bandOf } from "../convert.ts";
 import type { Filed, Status } from "../review.ts";
-import { isReference, SourceError } from "../source.ts";
+import { byCode, isReference, SourceError } from "../source.ts";
 import { comparedTask, duplicates, mathtrailTasks, moduleTasks } from "./duplicates.ts";
 import { checkFormat, convertAll } from "./format.ts";
 import { withinLimits } from "./limits.ts";
@@ -166,7 +166,7 @@ export function runGates(pool: Pool, options: Options = {}): Report {
   );
   for (const entry of live) add("G8", entry, near.get(entry.task.id) ?? []);
 
-  const topics = [...new Set([...pool.topics, ...pool.ideas.keys()])].sort();
+  const topics = [...new Set([...pool.topics, ...pool.ideas.keys()])].sort(byCode);
   for (const topic of topics) {
     const tasks = live.filter((e) => e.task.topic === topic).map((e) => e.task);
     const idea = pool.ideas.get(topic);

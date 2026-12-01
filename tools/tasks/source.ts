@@ -18,6 +18,15 @@ export const TASKS = ".tasks.json";
  */
 export const REFERENCE = ".reference.json";
 
+/**
+ * The order of strings by their UTF-16 code units, the order of sort() with no compare function:
+ * the same on every machine and locale, which the files and reports the tools write depend on.
+ */
+export function byCode(a: string, b: string): number {
+  if (a < b) return -1;
+  return a > b ? 1 : 0;
+}
+
 /** Whether the task of a file of tasks, topics/<file>, is a reference task. */
 export function isReference(file: string): boolean {
   return file.endsWith(REFERENCE);

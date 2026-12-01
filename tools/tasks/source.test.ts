@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { checkTask } from "@altnovatrail/picture-kit";
 import {
+  byCode,
   choicesOf,
   isReference,
   offeredOf,
@@ -245,4 +246,11 @@ test("retired.json is an array of task IDs", (t) => {
   const { source } = made(t, {});
   writeFileSync(join(source, "retired.json"), "{");
   assert.match(refused(source), /^retired\.json: /);
+});
+
+test("strings sort by their code units, as sort() with no compare function does", () => {
+  const names = ["b", "B", "a", "_x", "Z", "ä", "a", "10", "9", "ab"];
+  assert.deepEqual([...names].sort(byCode), [...names].sort());
+  assert.deepEqual(["b", "a", "B"].sort(byCode), ["B", "a", "b"]);
+  assert.equal(byCode("a", "a"), 0);
 });

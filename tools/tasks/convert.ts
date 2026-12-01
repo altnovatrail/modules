@@ -22,7 +22,7 @@ import { SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-ki
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
-import { choicesOf, LETTERS, type Placed, readSource, SourceError } from "./source.ts";
+import { byCode, choicesOf, LETTERS, type Placed, readSource, SourceError } from "./source.ts";
 import { document, type Yaml } from "./yaml.ts";
 
 /** The text of the option "it cannot be told". */
@@ -360,7 +360,8 @@ export function compare(output: Output, sourceFolder: string, moduleFolder: stri
       problems.push(`${path}: not what the source gives; build the tasks again`);
     there.delete(path);
   }
-  for (const path of [...there].sort()) problems.push(`${path}: no task of the source writes it`);
+  for (const path of [...there].sort(byCode))
+    problems.push(`${path}: no task of the source writes it`);
   for (const { task, file } of output.dropped)
     problems.push(`${file}: ${task.id}: the author dropped it; build the tasks again to retire it`);
   const lock = join(sourceFolder, LOCK);

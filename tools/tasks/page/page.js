@@ -470,7 +470,7 @@ function step(by) {
   if (ids.length === 0) return;
   const at = ids.indexOf(state.current);
   const next = at < 0 ? 0 : Math.min(ids.length - 1, Math.max(0, at + by));
-  if (ids[next] !== state.current) open(ids[next]);
+  if (ids[next] !== state.current) void open(ids[next]);
 }
 
 function showError(text) {
@@ -564,16 +564,16 @@ function onClick(event) {
   const option = event.target.closest("[data-option]");
   if (option) return tap(Number(option.dataset.option));
   const action = event.target.closest("[data-action]")?.dataset.action;
-  if (action === "good") submit("good");
+  if (action === "good") void submit("good");
   else if (action === "drop") confirming(true);
-  else if (action === "drop-yes") submit("drop");
+  else if (action === "drop-yes") void submit("drop");
   else if (action === "drop-no") confirming(false);
   else if (action === "shuffle") shuffle();
 }
 
 function onSubmit(event) {
   event.preventDefault();
-  submit("fix");
+  void submit("fix");
 }
 
 async function refresh() {
@@ -592,7 +592,7 @@ async function start() {
       renderTopicCard();
       renderRows();
       const ids = filtered().map((row) => row.id);
-      if (!ids.includes(state.current)) open(ids[0] ?? null);
+      if (!ids.includes(state.current)) void open(ids[0] ?? null);
     });
   $("keys-toggle").addEventListener("click", () => {
     const keys = $("keys");
@@ -606,4 +606,4 @@ async function start() {
   await open(ids.includes(wanted) ? wanted : (ids[0] ?? null), { keepSkeleton: true });
 }
 
-start();
+void start();

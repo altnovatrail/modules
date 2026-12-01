@@ -7,6 +7,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parse } from "yaml";
+import { byCode } from "../source.ts";
 import { type Limit, measureOf, type Told } from "./limits.ts";
 
 /**
@@ -220,7 +221,7 @@ export function readIdeas(sourceFolder: string): {
   const files = existsSync(folder)
     ? readdirSync(folder).filter((name) => name.endsWith(".md"))
     : [];
-  for (const name of files.sort()) {
+  for (const name of files.sort(byCode)) {
     const topic = name.slice(0, -".md".length);
     const text = readFileSync(join(folder, name), "utf8");
     const header = frontMatter(text);

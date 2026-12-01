@@ -14,7 +14,7 @@ import {
 import { join } from "node:path";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import type { SourceTask } from "./schema/task-source.ts";
-import { SourceError, said } from "./source.ts";
+import { byCode, SourceError, said } from "./source.ts";
 
 /** The folder of the source that holds the verdicts, one file for each topic. */
 export const REVIEW = "review";
@@ -79,7 +79,7 @@ export function readReviews(folder: string, topicOf: (id: string) => string | un
   const files = existsSync(where)
     ? readdirSync(where)
         .filter((name) => name.endsWith(".json"))
-        .sort()
+        .sort(byCode)
     : [];
   for (const name of files) {
     const file = `${REVIEW}/${name}`;

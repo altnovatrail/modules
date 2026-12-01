@@ -11,6 +11,7 @@ import { parse } from "yaml";
 import { optionTexts } from "../convert.ts";
 import { canonical } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
+import { byCode } from "../source.ts";
 import { shownAlts } from "./task.ts";
 import {
   askedWord,
@@ -234,7 +235,7 @@ export function figureKey(
   if (!list.some((p) => !p.dashed)) return undefined;
   const ends = list.flatMap(({ a, b }) => [a, b]);
   const [x0, y0] = [Math.min(...ends.map((e) => e[0])), Math.min(...ends.map((e) => e[1]))];
-  const g = ends.flatMap(([x, y]) => [x - x0, y - y0]).reduce(gcd, 0) || 1;
+  const g = ends.flatMap(([x, y]) => [x - x0, y - y0]).reduce((a, b) => gcd(a, b), 0) || 1;
   const turns: ((x: number, y: number) => [number, number])[] = [
     (x, y) => [x, y],
     (x, y) => [-y, x],
@@ -262,11 +263,11 @@ export function figureKey(
           const [u, v] = p[0]! < q[0]! || (p[0] === q[0] && p[1]! <= q[1]!) ? [p, q] : [q, p];
           return `${u}-${v}`;
         })
-        .sort()
+        .sort(byCode)
         .join(" ");
     return `${text(false)}|${text(true)}`;
   });
-  return keys.sort()[0];
+  return keys.sort(byCode)[0];
 }
 
 /** The edges of unit squares at cells, x then y of each cell's corner. */
@@ -370,7 +371,7 @@ function sharedCounts(a: Compared, b: Compared): string[] {
   const runs = [longestRun(a.told, b.told)];
   if (b.shown.length === 0) runs.push(longestRun(a.shown, b.told));
   if (a.shown.length === 0) runs.push(longestRun(a.told, b.shown));
-  return runs.reduce((best, run) => (run.length > best.length ? run : best));
+  return runs.reduce((best, run) => (run.length > best.length ? run : best), [] as string[]);
 }
 
 /**
@@ -479,12 +480,12 @@ export function moduleTasks(moduleFolder: string): Compared[] {
   if (!existsSync(modules)) return [];
   return readdirSync(modules)
     .filter((name) => name !== own && existsSync(join(modules, name, "tasks")))
-    .sort()
+    .sort(byCode)
     .flatMap((name) => {
       const folder = join(modules, name, "tasks");
       return readdirSync(folder)
         .filter((file) => file.endsWith(".yaml"))
-        .sort()
+        .sort(byCode)
         .flatMap((file) => {
           let task: { id?: unknown; statement?: unknown } | null;
           try {
@@ -544,7 +545,7 @@ export function mathtrailTasks(folder: string | undefined): Compared[] | undefin
   if (!folder || !existsSync(folder) || !statSync(folder).isDirectory()) return undefined;
   return readdirSync(folder)
     .filter((name) => name.endsWith(".json"))
-    .sort()
+    .sort(byCode)
     .flatMap((name) => {
       const tasks = json(join(folder, name));
       if (!Array.isArray(tasks)) return [];
