@@ -4,7 +4,7 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry that still says `modules` stands on a tag names the tag of its day, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R45.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry that still says `modules` stands on a tag names the tag of its day, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R47.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
@@ -1475,3 +1475,34 @@
 - the variable file of Golos Text — resvg-js draws all its weights alike.
 
 — *Consequence:* `package.json`, `package-lock.json`, `.npmrc`, `tsconfig.json`, `biome.json`, `licenses.json`; `tools/tasks/`; the `justfile` — the `tasks-` recipes; `.github/workflows/ci.yml` — the jobs "Tasks" and "Tasks coverage"; `.github/dependabot.yml`; `test/tasks.test.mjs`; `.claude/rules/tasks.md`; [architecture.md](architecture.md).
+
+## Format 0.6 and the areas of skills
+
+**R45. Every module and the course move to format 0.6: `olympiad-math` 0.6.0, `english-essays` 0.4.0, `check-board` 0.3.0, `olympiad-tasks-1` 3.0.0, the stubs of grades 2 to 6 2.0.0 and the course `novatrail/olympiad-tasks` 2.0.0. A skill names its area of the cognitive map, a code of the format's closed list, only where it differs from the fallback area of its module's subject, and the area is read from what the skill trains: reasoning, ordering, enumeration, alternation and the unluckiest case in `logic`; pieces, paths, mirrors, figures, cubes and matchsticks in `space`; a game's winning strategy in `strategy`; counting, arithmetic, time, coins and number puzzles stay in the fallback area of mathematics. The essays, the stubs and the check board's calculations name none; its olympiad problem in free form stands in `logic`.** A task of an epic run across repositories, on the author's word: every module on 0.6, an area for each skill where it is not the fallback, and the author checks the areas skill by skill.
+- **The versions.** While the format is v0, a move to another version of it is major: from 0.y.z the next major is 0.(y+1).0, from X.Y.Z with X from 1 on (X+1).0.0, and `module-kit diff` finds the major for each against the newest release. The areas ride on the same version. A course has no parts of a version in the format, and takes the major as its modules do: a reader of 0.5 does not read its new version.
+- **The reading.** An area follows what a skill trains, not a word of its title: `counting-figures` and `figure-counting` count, but what they train is seeing every shape in a figure, so they stand in `space`; `shape-sums` reads like a puzzle, but finds what numbers are worth, and stays in the fallback. The skills that `olympiad-math` and grade 1 of the course share in kind stand in one area in both.
+- **No fallback written out.** A skill with no `area` stands in its subject's fallback, and the package gives the area of every skill; the files say only where a skill stands apart.
+
+— *Rejected:*
+- every area written out, the fallback too — it says nothing more, and the author asked for the differences alone;
+- `strategy` for weighing and pouring — it asks for a plan that reaches the goal for sure against the unluckiest case, reasoning with no opponent;
+- `creativity` for writing a first sentence — every skill of the essays trains language, and one skill apart would split the module's one line;
+- the course at 1.0.1 — a move of the format is no fix, and its readers change with it.
+
+— *Consequence:* the next release carries every module and the course at their new versions, of 0.6, and waits for the releases of `module-kit`, `canvas` and `sim` that read 0.6. — `modules/*/manifest.yaml`; the `skill-graph.yaml` of each module; `courses/olympiad-tasks.yaml`; `test/areas.test.mjs`, the header of the `justfile` and `.claude/rules/modules.md`; [architecture.md](architecture.md); at the release, `MODULE_KIT_VERSION` and `CANVAS_VERSION` with their sums in `.devcontainer/Dockerfile`, and `SIM_TAG` and `SIM_COMMIT` in `.github/workflows/ci.yml`.
+
+## The reading lists
+
+**R46. `olympiad-math`, grade 1 of the course Olympiad tasks and `english-essays` each have a reading list of four to eight real books, which together cover the module's areas rather than each skill, chosen for the module's audience: for grade 1 picture books on its skills for the child and a book for the adult beside it; for `olympiad-math` books of olympiad problems from the primary grades up and for the adult who solves with a child or leads a maths circle; for the essays books on writing clear prose for any age, from a handbook for young writers to the classic guides that an adult reads for themselves or to help a child, and a book of model essays. A book enters only once a library's catalog — Open Library or the Library of Congress — holds it by its title and author, which the list writes as the book's edition prints them; the record goes to the author with the list, not into the module.** A task of an epic run across repositories, on the author's word: the portrait of the cognitive map offers books only from the reading lists of the learner's modules, and the author checks each list book by book.
+- **Real books only.** A model asked for books invents some, and the format cannot tell; a catalog's record is the evidence, and a book that no catalog finds stays out, even when it seems right.
+- **The audience.** The manifest's audience and grades decide whom a book is for. The portrait is read by an adult, so a module of the primary grades has a book for the adult beside the child, marked "For the adult" in `helps`; the essays, for any age, need none apart, since their guides to writing are read by an adult too.
+- **The areas, not each skill.** A short list that reaches every area a skill of the module stands in serves the portrait, which picks by area and skill; a book for each skill would bury the few that help most.
+- **The versions.** A change of a reading list is a patch by the format; the lists come out in the same release as the move to format 0.6, so they ride on the versions that move gave.
+
+— *Rejected:*
+- a reading list for the check board — its module is the author's own check of `tutor`, not a learner's;
+- a reading list for the stubs of grades 2 to 6 — one skill each and no task to learn from yet; their lists come with their tasks;
+- a link, a price or an ISBN in a book — the format holds none, so that the list sends a reader nowhere;
+- books in Russian or another language — the modules are in English, and a book's language is no field of the format yet.
+
+— *Consequence:* `modules/olympiad-math/reading-list.yaml`, `modules/olympiad-tasks-1/reading-list.yaml`, `modules/english-essays/reading-list.yaml`; `test/reading-list.test.mjs`, the header of the `justfile` and `.claude/rules/modules.md`; [architecture.md](architecture.md).
