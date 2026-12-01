@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-sum-answer-fix
+statement:
+  - text: This sum of sticks is not true. Ines may move just one stick. Which true sum can she make?
+  - picture: pictures/matchsticks-sum-answer-fix.png
+    alt: "Matches laid out as 4 + 5 = 6, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 4: upper left, upper right, middle, lower right; +: one match across and one upright through it; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 6: top, upper left, middle, lower left, lower right, bottom."
+    width: 410
+    height: 140
+unknown: Which true sum one moved stick makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1 + 5 = 6"
+          - "4 + 5 = 9"
+          - "4 + 2 = 6"
+          - "3 + 3 = 6"
+          - "4 + 5 = 8"
+        check:
+          kind: choice
+          key: "4 + 5 = 9"
+          trap_values:
+            - value: "1 + 5 = 6"
+              trap: not-one-move
+              text: The first number would lose two sticks.
+            - value: "4 + 2 = 6"
+              trap: not-one-move
+              text: Two sticks of the second number would move.
+            - value: "3 + 3 = 6"
+              trap: not-one-move
+              text: The first and second numbers would both change.
+            - value: "4 + 5 = 8"
+              trap: ignored-condition
+              text: That sum is still not true.
+    simpler_case: Move one stick of a 6 to make a 9. Which stick moves?
+leading_question: "How much is 4 + 5, and can the last number become that?"
+techniques:
+  - try
+  - act-it-out
+leak_phrases:
+  - "4 + 5 = 9"
+  - the 6 becomes a 9
+solution:
+  - text: "4 + 5 is 9, not 6. Take the lower left stick of the 6. Put it at the upper right: the 6 becomes a 9. Now the sum says 4 + 5 = 9, and that is true."
+  - picture: pictures/matchsticks-sum-answer-fix-solution.png
+    alt: "Matches laid out as 4 + 5 = 9, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 4: upper left, upper right, middle, lower right; +: one match across and one upright through it; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 9: top, upper left, upper right, middle, lower right, bottom. Coloured matches: red at the upper right of the 9, the 5th symbol. Empty places drawn dashed, with no match in them: the lower left of the 9, the 5th symbol."
+    width: 410
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-1
+difficulty: 5

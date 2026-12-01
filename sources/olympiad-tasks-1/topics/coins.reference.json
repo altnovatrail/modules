@@ -1,0 +1,601 @@
+[
+  {
+    "id": "coins-hand-of-three",
+    "topic": "coins",
+    "difficulty": 1,
+    "statement": "How much money is in the hand?",
+    "scene": {
+      "kind": "coins",
+      "groups": [
+        {
+          "holder": "hand",
+          "items": [
+            {
+              "coin": 5
+            },
+            {
+              "coin": 2,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "total"
+    },
+    "options": [
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 9
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "counted-items-not-values",
+        "text": "Add what each coin is worth."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Add the biggest coin too."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "Add the other coins to that one."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Add every coin, the alike ones too."
+      },
+      null
+    ],
+    "solution": "Start with the biggest coin and count on: 5, then 7, then 9. The hand holds 9.",
+    "unknown": "How much money the coins in the hand are worth.",
+    "leading_question": "Which coin is worth the most?",
+    "simpler_case": "A hand holds a coin of 2 and a coin of 1. How much money is that?",
+    "techniques": [
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "9 in all",
+      "nine in all",
+      "worth 9"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "a5e320b3a5bea39a5cc69dbca8960ef4cf1816311fd536f0e2e5b2d657a5fda7",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "4d1e63ee2dcf6092728756035e9450eb7359f31312c322b2137ba0c2e7fc0b81",
+        "note": "chose E, the key is E: The coins in the hand are 5, 2 and 2: 5 + 2 + 2 = 9.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "4d1e63ee2dcf6092728756035e9450eb7359f31312c322b2137ba0c2e7fc0b81",
+        "note": "original; tone: ok; A common type, adding three coins (5, 2, 2). Its coins and total differ from the idea's purse of 13."
+      }
+    }
+  },
+  {
+    "id": "coins-teddy-change",
+    "topic": "coins",
+    "difficulty": 2,
+    "statement": "A teddy bear costs 4. You pay with a coin of 10. How much money do you get back?",
+    "scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.teddy",
+          "price": "4"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "change",
+      "good": 0,
+      "paid": 10
+    },
+    "facts": [
+      "A teddy bear costs 4.",
+      "You pay with a coin of 10."
+    ],
+    "options": [
+      {
+        "number": 4
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 14
+      },
+      {
+        "number": 0
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "number-from-text",
+        "text": "That is the price of the teddy."
+      },
+      null,
+      {
+        "trap": "number-from-text",
+        "text": "That is the coin you paid with."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Take the price away, do not add."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "The coin is worth more than the teddy."
+      }
+    ],
+    "solution": "Count up from the price to the coin: 5, 6, 7, 8, 9, 10. That is 6 steps, so you get 6 back.",
+    "solution_scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.teddy",
+          "price": "4"
+        }
+      ],
+      "groups": [
+        {
+          "holder": "hand",
+          "items": [
+            {
+              "coin": 5
+            },
+            {
+              "coin": 1
+            }
+          ]
+        }
+      ]
+    },
+    "unknown": "How much money comes back when a coin of 10 pays for the teddy bear.",
+    "leading_question": "How many do you count from 4 up to 10?",
+    "simpler_case": "A ball costs 8. You pay with a coin of 10. How much do you get back?",
+    "techniques": [
+      "work-backwards",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "6 back",
+      "six back"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "a5e320b3a5bea39a5cc69dbca8960ef4cf1816311fd536f0e2e5b2d657a5fda7",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "7fc742f35835e483146f51f3d0c35de7de0dd722457d7c8802ce32cf12b0f35b",
+        "note": "chose B, the key is B: You pay 10 for a bear that costs 4, so you get 10 - 4 = 6 back.; reading: ok; no picture, the words alone carry it"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "7fc742f35835e483146f51f3d0c35de7de0dd722457d7c8802ce32cf12b0f35b",
+        "note": "original; tone: ok; Change from a coin of 10, a common type that follows the idea's second example (a kite for 7). The good, the price and the key differ, and there is no picture: the facts are in words. Not a copy."
+      }
+    }
+  },
+  {
+    "id": "coins-piggy-least",
+    "topic": "coins",
+    "difficulty": 3,
+    "statement": "Which piggy bank holds the least money?",
+    "scene": {
+      "kind": "coins",
+      "groups": [
+        {
+          "holder": "piggy",
+          "label": "A",
+          "items": [
+            {
+              "coin": 10
+            }
+          ]
+        },
+        {
+          "holder": "piggy",
+          "label": "B",
+          "items": [
+            {
+              "coin": 5
+            },
+            {
+              "coin": 2
+            }
+          ]
+        },
+        {
+          "holder": "piggy",
+          "label": "C",
+          "items": [
+            {
+              "coin": 2,
+              "count": 4
+            }
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "which-holder-fewest"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "A and B"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "They all hold the same"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "counted-items-not-values",
+        "text": "One coin can be worth a lot."
+      },
+      {
+        "trap": "judged-by-look",
+        "text": "Small coins can add up to more."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Add every coin in each bank."
+      },
+      null,
+      {
+        "trap": "missed-case",
+        "text": "Add up each bank: they differ."
+      }
+    ],
+    "solution": "Add the coins of each piggy bank. A: 10. B: 5 + 2 = 7. C: 2 + 2 + 2 + 2 = 8. Bank B holds the least money, 7.",
+    "unknown": "Which piggy bank holds the least money.",
+    "leading_question": "How much money is in each piggy bank?",
+    "simpler_case": "Bank A holds a coin of 5. Bank B holds three coins of 1. Which bank holds less money?",
+    "techniques": [
+      "count-in-order",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "B holds the least"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "a5e320b3a5bea39a5cc69dbca8960ef4cf1816311fd536f0e2e5b2d657a5fda7",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "88d16c4867d756328a527b7935264c4752e36e3fb5514dcf28475b8ec2819424",
+        "note": "chose D, the key is D: A holds 10, B holds 5 + 2 = 7, C holds 2 + 2 + 2 + 2 = 8. B holds the least; counting coins instead of money would wrongly pick A.; reading: ok; the option letters (A: A, B: C, C: A and B, D: B) are mixed with the bank names, so a child must pick the option that says B"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "88d16c4867d756328a527b7935264c4752e36e3fb5514dcf28475b8ec2819424",
+        "note": "original; tone: ok; Comparing money, not coin counts, a common type. It is drawn from the idea's third example but asks for the least money, with three piggy banks and other coins (10; 5+2; 2x4)."
+      }
+    }
+  },
+  {
+    "id": "coins-kite-hidden-coin",
+    "topic": "coins",
+    "difficulty": 4,
+    "statement": "The coins in the hand pay for the kite exactly. What number is on the coin with a question mark?",
+    "scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.kite",
+          "price": "12"
+        }
+      ],
+      "groups": [
+        {
+          "holder": "hand",
+          "items": [
+            {
+              "coin": 5
+            },
+            {
+              "coin": 2
+            },
+            {
+              "coin": "?"
+            }
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "missing-coin",
+      "good": 0
+    },
+    "options": [
+      {
+        "number": 5
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 12
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "number-from-text",
+        "text": "That coin is already in the hand."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Take the coins you see from the price."
+      },
+      {
+        "trap": "counted-items-not-values",
+        "text": "Each coin is worth its number."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is the price of the kite."
+      }
+    ],
+    "solution": "The kite costs 12. The coins you can read make 5 + 2 = 7. Count up from 7 to 12: 8, 9, 10, 11, 12. That is 5, so the hidden coin is a coin of 5.",
+    "solution_scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.kite",
+          "price": "12"
+        }
+      ],
+      "groups": [
+        {
+          "holder": "hand",
+          "items": [
+            {
+              "coin": 5,
+              "count": 2
+            },
+            {
+              "coin": 2
+            }
+          ]
+        }
+      ]
+    },
+    "unknown": "The number on the coin with a question mark.",
+    "leading_question": "How much are the coins you can read worth?",
+    "simpler_case": "A ball costs 6. A hand holds a coin of 5 and a hidden coin. They pay exactly. What is the hidden coin?",
+    "techniques": [
+      "work-backwards",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "hidden coin is a coin of 5",
+      "question mark is 5"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "a5e320b3a5bea39a5cc69dbca8960ef4cf1816311fd536f0e2e5b2d657a5fda7",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "8817c5d44423a43e9aab3d745afa8a912e39eac6040c559da4ba9c550931bf57",
+        "note": "chose A, the key is A: The kite costs 12; 5 + 2 = 7, and 7 + 5 = 12, so the missing coin is 5.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "8817c5d44423a43e9aab3d745afa8a912e39eac6040c559da4ba9c550931bf57",
+        "note": "original; tone: ok; A hidden coin found from a good's price, not from a stated total as in the idea's fourth example; its coins and answer (5) are its own."
+      }
+    }
+  },
+  {
+    "id": "coins-drum-fewest",
+    "topic": "coins",
+    "difficulty": 5,
+    "statement": "You pay for the drum exactly with coins from the purse. What is the smallest number of coins you can use?",
+    "scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.drum",
+          "price": "12"
+        }
+      ],
+      "groups": [
+        {
+          "holder": "purse",
+          "items": [
+            {
+              "coin": 5,
+              "count": 2
+            },
+            {
+              "coin": 2,
+              "count": 3
+            },
+            {
+              "coin": 1,
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-coins",
+      "good": 0
+    },
+    "options": [
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 12
+      }
+    ],
+    "key": 2,
+    "units": [
+      "coin",
+      "coins"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Check that the coins make the price exactly."
+      },
+      {
+        "trap": "first-found-not-best",
+        "text": "That pays, but fewer coins can too."
+      },
+      null,
+      {
+        "trap": "first-found-not-best",
+        "text": "Try the biggest coins first."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is the price, not the coins."
+      }
+    ],
+    "solution": "Take the biggest coins first. Two coins of 5 make 10. A coin of 2 makes 12. That is 3 coins: 5, 5 and 2. Two coins cannot make 12.",
+    "solution_scene": {
+      "kind": "coins",
+      "goods": [
+        {
+          "thing": "toy.drum",
+          "price": "12"
+        }
+      ],
+      "groups": [
+        {
+          "holder": "none",
+          "items": [
+            {
+              "coin": 5,
+              "count": 2
+            },
+            {
+              "coin": 2
+            }
+          ]
+        }
+      ]
+    },
+    "unknown": "The fewest coins from the purse that pay for the drum exactly.",
+    "leading_question": "Which coins would you take first?",
+    "simpler_case": "A ball costs 7. A purse holds coins of 5, 2, 1 and 1. What is the fewest coins that pay exactly?",
+    "techniques": [
+      "try",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "three coins pay",
+      "5, 5 and 2"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9bc628496e5fb4845dc4ee1d1ffd52b2ac25f463ff0d2cb2f2a4ac0213d3e9a8",
+      "idea": "a5e320b3a5bea39a5cc69dbca8960ef4cf1816311fd536f0e2e5b2d657a5fda7",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "9f3c7908982e40c58cdd5316fce7389e9599fed45d807f1f404f51cc1f1023e3",
+        "note": "chose C, the key is C: The drum costs 12. No coin is bigger than 5, so 2 coins make at most 10; 5 + 5 + 2 = 12 uses 3 coins.; reading: ok; 'exactly' may need a word of help"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "9f3c7908982e40c58cdd5316fce7389e9599fed45d807f1f404f51cc1f1023e3",
+        "note": "original; tone: ok; Fewest coins from a purse with each coin used once, where the idea's fifth example allows any number of each coin; the price (12) and the coins differ. A common type, no known problem retold."
+      }
+    }
+  }
+]

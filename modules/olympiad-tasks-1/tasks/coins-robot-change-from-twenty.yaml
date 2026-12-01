@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-robot-change-from-twenty
+statement:
+  - text: Yuki pays for the robot with a coin of 20. How much does she get back?
+  - picture: pictures/coins-robot-change-from-twenty.png
+    alt: "Goods on a shelf, each with a price tag: a robot: price 13."
+    width: 124
+    height: 138
+givens:
+  - Yuki pays with a coin of 20.
+unknown: How much money Yuki gets back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "13"
+              trap: number-from-text
+              text: That is the price of the robot.
+            - value: "20"
+              trap: number-from-text
+              text: That is the coin Yuki pays with.
+            - value: "3"
+              trap: ignored-condition
+              text: Look again at the number on her coin.
+            - value: "8"
+              trap: off-by-one
+              text: Count up from the price, step by step.
+    simpler_case: A robot costs 18. You pay with a coin of 20. How much do you get back?
+leading_question: How many do you count from 13 up to 20?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - "7 back"
+  - seven back
+solution:
+  - text: "Count up from the price to the coin: from 13 to 15 is 2, from 15 to 20 is 5 more. 2 + 5 = 7, so Yuki gets 7 back."
+  - picture: pictures/coins-robot-change-from-twenty-solution.png
+    alt: "Goods on a shelf, each with a price tag: a robot: price 13. On an open hand: 1 yellow coin of 5 and 1 yellow coin of 2."
+    width: 202
+    height: 320
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 3

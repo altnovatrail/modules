@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-owl-seven-arrows
+statement:
+  - text: The owl follows the strip from the first arrow to the last. Each arrow is one square. At which letter does it stop?
+  - picture: pictures/paths-owl-seven-arrows.png
+    alt: "A board of 4 rows and 4 columns. The owl stands at row 1, column 1. Cells marked with letters: A at row 4, column 2; B at row 4, column 4; C at row 3, column 3; D at row 4, column 3; E at row 3, column 2. The program, read from the left: arrow right, arrow right, arrow down, arrow down, arrow left, arrow down, arrow right."
+    width: 620
+    height: 248
+unknown: The letter where the owl stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: stopped-early
+              text: Do the last arrow too.
+            - value: B
+              trap: skipped-a-step
+              text: Do the left arrow too.
+            - value: C
+              trap: skipped-a-step
+              text: Count the down arrows again.
+            - value: E
+              trap: stopped-early
+              text: Follow the strip to its end.
+    simpler_case: "The owl follows three arrows: right, down, left. Where does it stop?"
+leading_question: Where is the owl after the two down arrows?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - stops at D
+  - it is at D
+solution:
+  - text: "Right, right: two squares right. Down, down: two squares down. Left: one back. Down: one more down. Right: one right. The owl stops at D."
+  - picture: pictures/paths-owl-seven-arrows-solution.png
+    alt: "A board of 4 rows and 4 columns. The owl stands at row 1, column 1. Cells marked with letters: D at row 4, column 3. A red line with an arrow goes from the owl through row 1, column 2, then row 1, column 3, then row 2, column 3, then row 3, column 3, then row 3, column 2, then row 4, column 2 to row 4, column 3. The program, read from the left: arrow right, arrow right, arrow down, arrow down, arrow left, arrow down, arrow right."
+    width: 620
+    height: 248
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 3

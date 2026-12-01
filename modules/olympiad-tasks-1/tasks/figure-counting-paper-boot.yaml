@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-paper-boot
+statement:
+  - text: Ravi coloured a boot on squared paper. Big squares count too. How many squares can you find in his boot?
+  - picture: pictures/figure-counting-paper-boot.png
+    alt: "A grid of 2 rows and 3 columns, 2 of its places left out of the board (row 1, column 2; row 1, column 3). Row 1 from the left: orange, no cell, no cell. Row 2 from the left: orange, orange, orange. Coloured cells: 4 orange."
+    width: 223
+    height: 159
+unknown: How many squares the boot holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "3"
+              trap: missed-case
+              text: Count the cell at the top too.
+            - value: "5"
+              trap: wrong-shape
+              text: A big square needs all four cells.
+            - value: "2"
+              trap: missed-case
+              text: Count every cell of the foot.
+            - value: "7"
+              trap: wrong-shape
+              text: Pieces of two cells are long, not square.
+    simpler_case: A shape is two cells side by side. How many squares can you find in it?
+leading_question: Can you find four cells that make a big square?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - four squares
+solution:
+  - text: The boot has 4 cells, so 4 small squares. At the left, a cell is missing above the second cell, so no 4 cells make a big square. So there are 4 squares.
+skills:
+  primary:
+    - figure-counting
+band: grade-1
+difficulty: 2

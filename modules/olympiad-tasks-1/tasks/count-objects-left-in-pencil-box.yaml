@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-left-in-pencil-box
+statement:
+  - text: Omar takes every pencil out of the box. How many things are left in it?
+  - picture: pictures/count-objects-left-in-pencil-box.png
+    alt: "A box: 4 pencils, 3 rulers and 2 notebooks."
+    width: 236
+    height: 172
+unknown: How many things are left in the box.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - thing
+            - things
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: Those are the ones taken out.
+            - value: "9"
+              trap: counted-the-picture-not-the-question
+              text: The pencils are out of the box now.
+            - value: "3"
+              trap: missed-case
+              text: Count the notebooks too.
+            - value: "6"
+              trap: double-count
+              text: Count each thing only once.
+    simpler_case: A box holds 2 pencils and 3 rulers. Omar takes the pencils out. How many things are left?
+leading_question: Which things stay in the box?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - five things
+solution:
+  - text: "Cover the pencils with your hand: they leave the box. What is left: 3 rulers and 2 notebooks. 3 + 2 = 5 things."
+  - picture: pictures/count-objects-left-in-pencil-box-solution.png
+    alt: "A box: 3 rulers and 2 notebooks."
+    width: 200
+    height: 138
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 3

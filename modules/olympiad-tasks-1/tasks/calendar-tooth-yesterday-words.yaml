@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-tooth-yesterday-words
+statement:
+  - text: Today is Monday. Iris lost a tooth yesterday. On which day of the week did she lose it?
+givens:
+  - Today is Monday
+  - She lost the tooth yesterday
+unknown: The day of the week Iris lost her tooth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunday
+          - Tuesday
+          - Saturday
+          - Monday
+          - Wednesday
+        check:
+          kind: choice
+          key: Sunday
+          trap_values:
+            - value: Tuesday
+              trap: reversed-relation
+              text: Yesterday is before today. Count back.
+            - value: Saturday
+              trap: off-by-one
+              text: Yesterday is just one day back.
+            - value: Monday
+              trap: stopped-early
+              text: That is today. Go back one day.
+            - value: Wednesday
+              trap: reversed-relation
+              text: Count back from Monday, not on.
+    simpler_case: Today is Friday. Which day was yesterday?
+leading_question: Which day comes just before Monday?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - lost it on Sunday
+  - yesterday was Sunday
+solution:
+  - text: Today is Monday. The day just before Monday is Sunday. Iris lost her tooth on Sunday.
+  - picture: pictures/calendar-tooth-yesterday-words-solution.png
+    alt: "A strip of 2 days in a row, from the left: Sunday 8, Monday 9. The 8th is coloured yellow."
+    width: 168
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 1

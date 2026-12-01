@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-ferry-left-earlier
+statement:
+  - text: The ferry gets to the island at the time on the clock. The trip takes 3 hours. When did the ferry set off?
+  - picture: pictures/clocks-ferry-left-earlier.png
+    alt: "A clock with the numbers 1 to 12, showing 1:00: the minute hand points at 12, the hour hand points at 1."
+    width: 196
+    height: 202
+givens:
+  - The trip takes 3 hours
+unknown: The time when the ferry set off.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4:00"
+          - "11:00"
+          - "10:00"
+          - "9:00"
+          - "12:00"
+        check:
+          kind: choice
+          key: "10:00"
+          trap_values:
+            - value: "4:00"
+              trap: reversed-relation
+              text: It set off earlier. Count back.
+            - value: "11:00"
+              trap: off-by-one
+              text: Count three hops back from one.
+            - value: "9:00"
+              trap: off-by-one
+              text: That is one hop too far back.
+            - value: "12:00"
+              trap: past-twelve
+              text: Going back, keep on past twelve.
+    simpler_case: The clock shows 6 o'clock. What time was it 2 hours before?
+leading_question: Which number comes before 1 on a clock?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - "10 o'clock"
+  - ten o'clock
+solution:
+  - text: "The clock shows 1 o'clock. Hop back 3 hours: 12, 11, 10. The ferry set off at 10 o'clock."
+  - picture: pictures/clocks-ferry-left-earlier-solution.png
+    alt: "A clock with the numbers 1 to 12, showing 10:00: the minute hand points at 12, the hour hand points at 10."
+    width: 196
+    height: 202
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 3

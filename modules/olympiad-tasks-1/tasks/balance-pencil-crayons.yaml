@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-pencil-crayons
+statement:
+  - text: Ines weighs things from her pencil case. Which thing is the lightest?
+  - picture: pictures/balance-pencil-crayons.png
+    alt: "2 balances. Balance 1: on the left pan 1 pencil, on the right pan 2 crayons; the left pan is lower. Balance 2: on the left pan 1 ruler, on the right pan 1 crayon; the left pan is lower."
+    width: 620
+    height: 245
+unknown: Which thing is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Pencil
+          - Ruler
+          - They weigh the same
+          - Crayon
+          - It cannot be told
+        check:
+          kind: choice
+          key: Crayon
+          trap_values:
+            - value: Pencil
+              trap: reversed-relation
+              text: The pencil's pan went down.
+            - value: Ruler
+              trap: misread-balance
+              text: The ruler's pan is the lower one.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join what the two balances tell.
+    simpler_case: A jug is heavier than a cup, and a bowl is heavier than the cup. Which is the lightest?
+leading_question: Is one crayon lighter than two crayons?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - crayon is the lightest
+  - crayon is lightest
+solution:
+  - text: "Balance 1: the pencil is heavier than two crayons, so it is heavier than one crayon too. Balance 2: the ruler is heavier than a crayon. The crayon is lighter than both, so the crayon is the lightest."
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 3

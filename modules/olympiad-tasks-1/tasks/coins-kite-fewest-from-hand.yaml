@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-kite-fewest-from-hand
+statement:
+  - text: You pay for the kite exactly with coins from the hand. Use as few coins as you can. How many coins do you use?
+  - picture: pictures/coins-kite-fewest-from-hand.png
+    alt: "Goods on a shelf, each with a price tag: a kite: price 7. On an open hand: 1 yellow coin of 5, 3 yellow coins of 2 and 2 yellow coins of 1."
+    width: 254
+    height: 372
+unknown: The fewest coins from the hand that make 7 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "3"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "4"
+              trap: first-found-not-best
+              text: Try the biggest coin first.
+            - value: "7"
+              trap: number-from-text
+              text: That is the price, not the coins.
+            - value: "1"
+              trap: ignored-condition
+              text: Check the coins make the price exactly.
+    simpler_case: A ball costs 4. A hand holds four coins of 1 and a coin of 5. Pay with as few coins as you can. How many is that?
+leading_question: Which coin would you take first?
+techniques:
+  - try
+  - count-in-order
+leak_phrases:
+  - two coins pay
+  - "5 and 2"
+solution:
+  - text: "Take the biggest coin first: 5. You need 2 more, and there is a coin of 2. So 5 and 2 pay 7 with 2 coins. One coin cannot make 7."
+  - picture: pictures/coins-kite-fewest-from-hand-solution.png
+    alt: "Goods on a shelf, each with a price tag: a kite: price 7. Money: 1 yellow coin of 5 and 1 yellow coin of 2."
+    width: 130
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 3

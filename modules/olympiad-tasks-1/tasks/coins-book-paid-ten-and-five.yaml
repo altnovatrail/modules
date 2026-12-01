@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-book-paid-ten-and-five
+statement:
+  - text: Diego pays for the book with all the coins in his hand. How much does he get back?
+  - picture: pictures/coins-book-paid-ten-and-five.png
+    alt: "Goods on a shelf, each with a price tag: a book: price 12. On an open hand: 1 yellow coin of 10 and 1 yellow coin of 5."
+    width: 202
+    height: 320
+unknown: How much money Diego gets back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          trap_values:
+            - value: "2"
+              trap: wrong-operation
+              text: He pays with both coins, not one.
+            - value: "12"
+              trap: number-from-text
+              text: That is the price of the book.
+            - value: "15"
+              trap: number-from-text
+              text: That is all the money he pays.
+            - value: "4"
+              trap: off-by-one
+              text: Count up from the price, step by step.
+    simpler_case: A book costs 6. You pay with a coin of 5 and a coin of 2. How much do you get back?
+leading_question: How much money does Diego pay?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - "3 back"
+  - three back
+solution:
+  - text: "The coin of 10 alone is not enough, so Diego pays with both coins: 10 + 5 = 15. The book costs 12. Count up from 12 to 15: 13, 14, 15. That is 3, so he gets 3 back."
+  - picture: pictures/coins-book-paid-ten-and-five-solution.png
+    alt: "Goods on a shelf, each with a price tag: a book: price 12. On an open hand: 1 yellow coin of 2 and 1 yellow coin of 1."
+    width: 202
+    height: 320
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 2

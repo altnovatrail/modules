@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-most-chestnuts
+statement:
+  - text: Four children pick up chestnuts. Who picks up the most?
+  - picture: pictures/compare-groups-most-chestnuts.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: basket Noor with 4 chestnuts; basket Ben with 7 chestnuts. Line 2 from the top, from left to right: basket Cai with 3 chestnuts; basket Dev with 6 chestnuts."
+    width: 466
+    height: 406
+unknown: Which child picks the most chestnuts.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Dev
+          - Cai
+          - Ben and Dev
+          - They all pick the same
+          - Ben
+        check:
+          kind: choice
+          key: Ben
+          trap_values:
+            - value: Dev
+              trap: off-by-one
+              text: Count Ben's and Dev's baskets again.
+            - value: Cai
+              trap: reversed-relation
+              text: That basket holds the fewest.
+            - value: Ben and Dev
+              trap: answered-other-question
+              text: Only one basket holds the most.
+            - value: They all pick the same
+              trap: answered-other-question
+              text: "Count each basket: they are not equal."
+    simpler_case: Noor picks 5 chestnuts and Cai picks 3. Who picks more?
+leading_question: Whose two baskets are close? Count them again.
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - Ben picks the most
+solution:
+  - text: "Count each basket. Noor: 4. Ben: 7. Cai: 3. Dev: 6. Ben picks the most chestnuts, one more than Dev."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 2

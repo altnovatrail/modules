@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-band-plays-how-long
+statement:
+  - text: Clock A shows when the band starts to play. Clock B shows when it stops. For how many hours does the band play?
+  - picture: pictures/clocks-band-plays-how-long.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock A: 10:30: the minute hand points at 6, the hour hand is halfway between 10 and 11. Clock B: 2:30: the minute hand points at 6, the hour hand is halfway between 2 and 3."
+    width: 376
+    height: 236
+unknown: How many hours the band plays.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - hour
+            - hours
+          trap_values:
+            - value: "5"
+              trap: off-by-one
+              text: Count the hops, not the start number.
+            - value: "8"
+              trap: past-twelve
+              text: Do not take away. Hop round past twelve.
+            - value: "2"
+              trap: past-twelve
+              text: The band plays on after twelve.
+            - value: "3"
+              trap: off-by-one
+              text: Count every hop to clock B.
+    simpler_case: From half past 1 to half past 3, how many hours is it?
+leading_question: Which number comes after 12 on a clock?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "4 hours"
+  - four hours
+solution:
+  - text: "Clock A shows half past 10. Clock B shows half past 2. Hop round the face from 10: 11, 12, 1, 2. That is 4 hops, so the band plays for 4 hours."
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 3

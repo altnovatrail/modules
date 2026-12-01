@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-drum-not-first
+statement:
+  - text: Four children wait to play the drum. Max and Ida are hidden by question marks. Max is not first. Who stands second?
+  - picture: pictures/ordering-drum-not-first.png
+    alt: "5 things in a row, from left to right: a drum, a question mark, a question mark, a boy (Tam), a girl (Liv)."
+    width: 468
+    height: 108
+unknown: Who stands second, counted from the drum.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Max
+          - Ida
+          - Tam
+          - Liv
+          - It cannot be told
+        check:
+          kind: choice
+          key: Max
+          trap_values:
+            - value: Ida
+              trap: ignored-condition
+              text: Max is not first. Read the clue again.
+            - value: Tam
+              trap: ignored-condition
+              text: The question marks come before Tam.
+            - value: Liv
+              trap: reversed-relation
+              text: The drum is at the front.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The clue leaves one place for Max.
+    simpler_case: Max and Ida stand in a line. Ida is not first. Who is second?
+leading_question: Which places do the question marks stand in?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Max is second
+  - Max stands second
+solution:
+  - text: The drum is at the front. The two question marks are the first and second places. Max is not first, so Ida is first and Max is second.
+  - picture: pictures/ordering-drum-not-first-solution.png
+    alt: "5 things in a row, from left to right: a drum, a girl (Ida), a boy (Max), a boy (Tam), a girl (Liv)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 3

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-crayons-in-jar
+statement:
+  - text: Ravi draws with crayons only. How many crayons are in the jar?
+  - picture: pictures/count-objects-crayons-in-jar.png
+    alt: "A jar: 6 crayons and 3 pencils."
+    width: 232
+    height: 172
+unknown: How many crayons are in the jar.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - crayon
+            - crayons
+          trap_values:
+            - value: "3"
+              trap: counted-the-picture-not-the-question
+              text: Those are pencils. Count the crayons.
+            - value: "9"
+              trap: counted-the-picture-not-the-question
+              text: Pencils are not crayons. Leave them out.
+            - value: "5"
+              trap: off-by-one
+              text: Touch each crayon once as you count.
+            - value: "7"
+              trap: double-count
+              text: Count each crayon only once.
+    simpler_case: A jar holds 2 crayons and 4 pencils. How many crayons are in it?
+leading_question: Which things in the jar are crayons, and which are pencils?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - six crayons
+solution:
+  - text: "Leave the pencils out and count only the crayons: 1, 2, 3, 4, 5, 6. There are 6 crayons in the jar."
+  - picture: pictures/count-objects-crayons-in-jar-solution.png
+    alt: "A jar: 6 crayons."
+    width: 196
+    height: 138
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 1

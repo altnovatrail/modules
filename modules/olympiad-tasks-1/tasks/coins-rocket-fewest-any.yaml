@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-rocket-fewest-any
+statement:
+  - text: You have as many coins of each kind as you like. You pay exactly for the rocket. Use as few coins as you can. How many coins do you use?
+  - picture: pictures/coins-rocket-fewest-any.png
+    alt: "Goods on a shelf, each with a price tag: a rocket: price 18. Money: 1 yellow coin of 10, 1 yellow coin of 5, 1 yellow coin of 2 and 1 yellow coin of 1."
+    width: 234
+    height: 216
+unknown: The fewest coins that make 18 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Check the coins make the price exactly.
+            - value: "5"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "3"
+              trap: ignored-condition
+              text: Those coins do not reach the price.
+            - value: "18"
+              trap: number-from-text
+              text: That is the price, not the coins.
+    simpler_case: A yo-yo costs 6. You have many coins of 1, 2 and 5. Pay with as few coins as you can. How many is that?
+leading_question: What is the biggest coin that is not too much?
+techniques:
+  - try
+  - count-in-order
+leak_phrases:
+  - four coins
+  - "10, 5, 2 and 1"
+solution:
+  - text: Take the biggest coin that fits each time. 10, then 5 makes 15, then 2 makes 17, then 1 makes 18. That is 4 coins. Two coins of 10 make 20, which is too much.
+  - picture: pictures/coins-rocket-fewest-any-solution.png
+    alt: "Goods on a shelf, each with a price tag: a rocket: price 18. Money: 1 yellow coin of 10, 1 yellow coin of 5, 1 yellow coin of 2 and 1 yellow coin of 1."
+    width: 234
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 4

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-crab-eight-arrows
+statement:
+  - text: Zainab gives the crab a strip of eight arrows. Each arrow moves it one square. Where does the crab stop?
+  - picture: pictures/paths-crab-eight-arrows.png
+    alt: "A board of 5 rows and 5 columns. The crab stands at row 5, column 1. Cells marked with letters: A at row 1, column 3; B at row 2, column 3; C at row 1, column 2; D at row 1, column 4; E at row 2, column 4. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow right, arrow up, arrow left, arrow up."
+    width: 526
+    height: 304
+unknown: The letter where the crab stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: stopped-early
+              text: Do the last arrow too.
+            - value: C
+              trap: skipped-a-step
+              text: Touch every right arrow on the strip.
+            - value: D
+              trap: skipped-a-step
+              text: Do the left arrow too.
+            - value: E
+              trap: stopped-early
+              text: Two arrows are still to do.
+    simpler_case: The crab follows up, right, left. Where does it stop?
+leading_question: Where is the crab after the three right arrows?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - stops at A
+  - it is at A
+solution:
+  - text: Up 2, right 3, up 1, left 1, up 1. Tick each arrow as you go. The crab stops at A.
+  - picture: pictures/paths-crab-eight-arrows-solution.png
+    alt: "A board of 5 rows and 5 columns. The crab stands at row 5, column 1. Cells marked with letters: A at row 1, column 3. A red line with an arrow goes from the crab through row 4, column 1, then row 3, column 1, then row 3, column 2, then row 3, column 3, then row 3, column 4, then row 2, column 4, then row 2, column 3 to row 1, column 3. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow right, arrow up, arrow left, arrow up."
+    width: 526
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 4

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-open-lightest
+statement:
+  - text: Which ball is the lightest?
+  - picture: pictures/balance-open-lightest.png
+    alt: "2 balances. Balance 1: on the left pan 1 red ball A, on the right pan 1 blue ball B; the left pan is lower. Balance 2: on the left pan 1 red ball A, on the right pan 1 green ball C; the left pan is lower."
+    width: 431
+    height: 230
+unknown: Which ball is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Red ball A
+          - Blue ball B
+          - Green ball C
+          - They weigh the same
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Red ball A
+              trap: reversed-relation
+              text: Ball A is the heaviest one.
+            - value: Blue ball B
+              trap: one-clue-only
+              text: The second balance shows C is light too.
+            - value: Green ball C
+              trap: one-clue-only
+              text: The first balance shows B is light too.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+    simpler_case: Ball A is heavier than ball B. Which of the two is lighter?
+leading_question: Which two balls are never on one balance?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - cannot be told
+solution:
+  - text: Both balances show that A is heavier than B and heavier than C. No balance compares B with C, so either of them may be the lightest. It cannot be told.
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 3

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-hen-corn-maze
+statement:
+  - text: The hen walks through the gaps in the walls. Which food can she get to?
+  - picture: pictures/paths-hen-corn-maze.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: hen, handful of blueberries, empty, empty. Row 2 from the left: empty, ear of corn, loaf of bread, empty. Row 3 from the left: empty, empty, bunch of grapes, empty. Row 4 from the left: empty, strawberry, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 2, column 1; between row 2, column 1 and row 3, column 1; between row 3, column 1 and row 4, column 1; between row 3, column 1 and row 3, column 2; between row 2, column 2 and row 3, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 1, column 4 and row 2, column 4; between row 2, column 4 and row 3, column 4; between row 3, column 4 and row 4, column 4; between row 4, column 3 and row 4, column 4; between row 4, column 2 and row 4, column 3; between row 1, column 3 and row 2, column 3; between row 2, column 3 and row 3, column 3."
+    width: 287
+    height: 287
+unknown: Which food the hen can reach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Handful of blueberries
+          - Loaf of bread
+          - Bunch of grapes
+          - Strawberry
+          - Ear of corn
+        check:
+          kind: choice
+          key: Ear of corn
+          trap_values:
+            - value: Handful of blueberries
+              trap: judged-by-look
+              text: It is near, but a wall is between.
+            - value: Loaf of bread
+              trap: ignored-condition
+              text: No gap joins it to the hen's rooms.
+            - value: Bunch of grapes
+              trap: ignored-condition
+              text: A wall stands left of the grapes.
+            - value: Strawberry
+              trap: ignored-condition
+              text: A wall stands above the strawberry.
+    simpler_case: A hen's room has one gap, into a room with bread. Can she reach the bread?
+leading_question: Which rooms can the hen get into from her own room?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - the corn
+  - gets the corn
+solution:
+  - text: "From the hen go down, down, then right. Then go up: the way ends at the corn. The blueberries are next door, but behind a wall. The other food is in rooms the hen cannot get into. The answer is the corn."
+  - picture: pictures/paths-hen-corn-maze-solution.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: hen, handful of blueberries, empty, empty. Row 2 from the left: empty, ear of corn, loaf of bread, empty. Row 3 from the left: empty, empty, bunch of grapes, empty. Row 4 from the left: empty, strawberry, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 2, column 1; between row 2, column 1 and row 3, column 1; between row 3, column 1 and row 4, column 1; between row 3, column 1 and row 3, column 2; between row 2, column 2 and row 3, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 1, column 4 and row 2, column 4; between row 2, column 4 and row 3, column 4; between row 3, column 4 and row 4, column 4; between row 4, column 3 and row 4, column 4; between row 4, column 2 and row 4, column 3; between row 1, column 3 and row 2, column 3; between row 2, column 3 and row 3, column 3. A red line with an arrow goes from row 1, column 1 through row 2, column 1, then row 3, column 1, then row 3, column 2 to row 2, column 2."
+    width: 287
+    height: 287
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 3

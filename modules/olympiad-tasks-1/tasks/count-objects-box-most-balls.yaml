@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.reference.json:
+# edit the source and build again, never this file.
+id: count-objects-box-most-balls
+statement:
+  - text: Which box holds the most balls?
+  - picture: pictures/count-objects-box-most-balls.png
+    alt: "3 groups, from left to right: box A with 4 footballs and 3 teddy bears; box B with 1 football, 1 volleyball, 1 basketball and 1 drum; box C with 3 basketballs and 2 volleyballs."
+    width: 640
+    height: 162
+unknown: Which box holds the most balls.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - A and C
+          - They all hold the same
+          - C
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Basketballs and volleyballs are balls too.
+            - value: B
+              trap: things-not-kinds
+              text: Many kinds are not many balls.
+            - value: A and C
+              trap: off-by-one
+              text: Count the balls in each box again.
+            - value: They all hold the same
+              trap: counted-the-picture-not-the-question
+              text: Count only the balls, box by box.
+    simpler_case: Box A holds 2 footballs and 1 drum. Box B holds 3 volleyballs. Which box holds more balls?
+leading_question: How many balls are in each box, of every look?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - C holds the most
+solution:
+  - text: "Count only the balls. Box A: 4 footballs, so 4 balls. Box B: a football, a volleyball and a basketball, so 3 balls. Box C: 3 basketballs and 2 volleyballs, so 5 balls. Box C holds the most."
+  - picture: pictures/count-objects-box-most-balls-solution.png
+    alt: "3 groups, from left to right: box A with 4 footballs; box B with 1 football, 1 volleyball and 1 basketball; box C with 3 basketballs and 2 volleyballs."
+    width: 588
+    height: 172
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 5

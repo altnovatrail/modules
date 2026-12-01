@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/count-objects.tasks.json:
+# edit the source and build again, never this file.
+id: count-objects-fewest-doughnuts
+statement:
+  - text: Which plate holds the fewest doughnuts?
+  - picture: pictures/count-objects-fewest-doughnuts.png
+    alt: "3 groups, from left to right: plate A with 4 doughnuts and 2 croissants; plate B with 3 doughnuts and 4 croissants; plate C with 6 doughnuts."
+    width: 640
+    height: 170
+unknown: Which plate holds the fewest doughnuts.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - A and C
+          - C
+          - They all hold the same
+          - B
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: off-by-one
+              text: Count the doughnuts on A and B again.
+            - value: A and C
+              trap: counted-the-picture-not-the-question
+              text: Count only the doughnuts, not croissants.
+            - value: C
+              trap: reversed-relation
+              text: That plate holds the most doughnuts.
+            - value: They all hold the same
+              trap: missed-case
+              text: "Count each plate: they are not the same."
+    simpler_case: Plate A holds 2 doughnuts and 3 croissants. Plate B holds 4 doughnuts. Which plate holds fewer doughnuts?
+leading_question: How many doughnuts are on plate B?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - B holds the fewest
+solution:
+  - text: "Count only the doughnuts. Plate A: 4. Plate B: 3. Plate C: 6. Plate B holds the fewest doughnuts, though it holds the most things."
+  - picture: pictures/count-objects-fewest-doughnuts-solution.png
+    alt: "3 groups, from left to right: plate A with 4 doughnuts; plate B with 3 doughnuts; plate C with 6 doughnuts."
+    width: 640
+    height: 170
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 3

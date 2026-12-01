@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-basket-most-flowers
+statement:
+  - text: Which basket holds the most flowers?
+  - picture: pictures/compare-groups-basket-most-flowers.png
+    alt: "3 groups, from left to right: basket A with 5 roses and 1 tulip; basket B with 3 roses and 4 tulips; basket C with 1 rose and 5 tulips."
+    width: 640
+    height: 193
+unknown: Which basket holds the most flowers, roses and tulips together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - B
+          - A
+          - C
+          - A and C
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Tulips are flowers too.
+            - value: C
+              trap: kind-too-narrow
+              text: Roses are flowers too.
+            - value: A and C
+              trap: reversed-relation
+              text: Those baskets hold the fewest flowers.
+            - value: They all hold the same
+              trap: answered-other-question
+              text: "Count each basket: they are not equal."
+    simpler_case: Basket A holds 3 roses. Basket B holds 1 rose and 1 tulip. Which basket holds more flowers?
+leading_question: How many flowers are in basket A, roses and tulips together?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - B holds the most
+solution:
+  - text: "Count every flower in each basket. Basket A: 5 + 1 = 6. Basket B: 3 + 4 = 7. Basket C: 1 + 5 = 6. Basket B holds the most flowers, though it has neither the most roses nor the most tulips."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 3

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-cards-first-hidden
+statement:
+  - text: The numbers on Femi's cards follow one rule. What number is on the first card?
+  - picture: pictures/patterns-cards-first-hidden.png
+    alt: "5 things in a row, from left to right: a question mark, a card \"7\", a card \"10\", a card \"13\", a card \"16\"."
+    width: 468
+    height: 76
+unknown: The number on the first card.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "6"
+              trap: wrong-rule
+              text: The cards grow by more than one.
+            - value: "5"
+              trap: wrong-rule
+              text: Check how much each card grows.
+            - value: "7"
+              trap: last-seen
+              text: That card is already in the row.
+            - value: "1"
+              trap: off-by-one
+              text: That is one step too far back.
+    simpler_case: Cards go ?, 5, 7, 9. What is on the first card?
+leading_question: How much bigger is each card than the one before it?
+techniques:
+  - look-for-pattern
+leak_phrases:
+  - the first card is 4
+  - starts with 4
+solution:
+  - text: "Each card is 3 more than the one before: 7, 10, 13, 16. So the first card is 3 less than 7. 7 take away 3 is 4."
+  - picture: pictures/patterns-cards-first-hidden-solution.png
+    alt: "5 things in a row, from left to right: a card \"4\", a card \"7\", a card \"10\", a card \"13\", a card \"16\"."
+    width: 468
+    height: 76
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 2

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-aunt-six-days-ago
+statement:
+  - text: Aunt Rosa came to stay 6 days ago. Tomorrow will be Thursday. On which day of the week did she come?
+givens:
+  - Aunt Rosa came 6 days ago
+  - Tomorrow will be Thursday
+unknown: The day of the week Aunt Rosa came.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Tuesday
+          - Wednesday
+          - Saturday
+          - Thursday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Friday
+              trap: wrong-start
+              text: Count back from today, not from tomorrow.
+            - value: Tuesday
+              trap: reversed-relation
+              text: She came before today. Count back.
+            - value: Wednesday
+              trap: stopped-early
+              text: That is today. Now count back.
+            - value: Saturday
+              trap: off-by-one
+              text: Count back all six days, one by one.
+    simpler_case: Today is Monday. Which day was 2 days ago?
+leading_question: If tomorrow is Thursday, which day is today?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - came on a Thursday
+  - came on Thursday
+solution:
+  - text: "Tomorrow is Thursday, so today is Wednesday. Count back 6 days: Tuesday, Monday, Sunday, Saturday, Friday, Thursday. She came on a Thursday."
+  - picture: pictures/calendar-aunt-six-days-ago-solution.png
+    alt: "A strip of 7 days in a row, from the left: Thursday 8, Friday 9, Saturday 10, Sunday 11, Monday 12, Tuesday 13, Wednesday 14. The 8th is coloured yellow."
+    width: 528
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 4

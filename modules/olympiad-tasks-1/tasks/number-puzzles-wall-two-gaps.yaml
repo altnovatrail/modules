@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-two-gaps
+statement:
+  - text: The two bricks under a brick add up to its number. Which number goes in the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-two-gaps.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, ?, 3. The 2nd row from the bottom: 9, empty. The top brick: 16."
+    width: 264
+    height: 162
+unknown: The number in the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "13"
+              trap: skipped-a-step
+              text: Fill the middle row first.
+            - value: "7"
+              trap: stopped-early
+              text: That brick sits above. Take away again.
+            - value: "5"
+              trap: wrong-part
+              text: That number goes in the other empty brick.
+            - value: "6"
+              trap: wrong-part
+              text: Use the bricks right above the question mark.
+    simpler_case: A brick shows 8 and sits on 5 and a question mark. What is the question mark?
+leading_question: Which number goes in the empty brick of the middle row?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - question mark is 4
+solution:
+  - text: The top 16 sits on 9 and the empty brick on the right. 9 and 7 make 16, so that brick is 7. It sits on the question mark and 3. 4 and 3 make 7. So the question mark is 4.
+  - picture: pictures/number-puzzles-wall-two-gaps-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 5, 4, 3. The 2nd row from the bottom: 9, 7. The top brick: 16."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 5

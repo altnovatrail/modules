@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/compare-groups.reference.json:
+# edit the source and build again, never this file.
+id: compare-groups-fewest-toys
+statement:
+  - text: Which box holds the fewest toys?
+  - picture: pictures/compare-groups-fewest-toys.png
+    alt: "3 groups, from left to right: box A with 1 teddy bear and 4 robots; box B with 3 teddy bears and 1 robot; box C with 2 teddy bears and 5 robots."
+    width: 640
+    height: 162
+unknown: Which box holds the fewest toys.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - B
+          - A
+          - C
+          - A and B
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Count the robots as well as the teddies.
+            - value: C
+              trap: reversed-relation
+              text: That box holds the most toys.
+            - value: A and B
+              trap: kind-too-narrow
+              text: Count every toy in each box.
+            - value: They all hold the same
+              trap: answered-other-question
+              text: "Count each box: they are not equal."
+    simpler_case: Box A holds 2 teddy bears and 2 robots. Box B holds 3 teddy bears. Which box holds fewer toys?
+leading_question: How many toys, teddy bears and robots together, are in each box?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - B holds the fewest
+solution:
+  - text: "Count every toy in each box. Box A: 1 + 4 = 5. Box B: 3 + 1 = 4. Box C: 2 + 5 = 7. Box B holds the fewest toys, though it has the most teddy bears."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 3

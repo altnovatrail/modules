@@ -1,0 +1,565 @@
+[
+  {
+    "id": "calendar-yesterday-sheet-tomorrow",
+    "topic": "calendar",
+    "difficulty": 1,
+    "statement": "The sheet is from yesterday. Which day of the week is tomorrow?",
+    "scene": {
+      "kind": "calendar",
+      "style": "sheets",
+      "sheets": [
+        {
+          "day": 20,
+          "weekday": "Sat"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "weekday-after"
+    },
+    "givens": {
+      "days": 1,
+      "is": "yesterday"
+    },
+    "options": [
+      {
+        "text": "Friday"
+      },
+      {
+        "text": "Saturday"
+      },
+      {
+        "text": "Monday"
+      },
+      {
+        "text": "Sunday"
+      },
+      {
+        "text": "Tuesday"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "reversed-relation",
+        "text": "Tomorrow comes after, so count on."
+      },
+      {
+        "trap": "wrong-start",
+        "text": "That is yesterday, the day on the sheet."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "That is today. Go one more day."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Go one day at a time."
+      }
+    ],
+    "solution": "The sheet shows Saturday, and that was yesterday. So today is Sunday, and tomorrow is Monday.",
+    "solution_scene": {
+      "kind": "calendar",
+      "style": "strip",
+      "first": "Sat",
+      "start": 20,
+      "count": 3,
+      "marks": [
+        {
+          "day": 22,
+          "color": "yellow"
+        }
+      ]
+    },
+    "unknown": "The day of the week tomorrow.",
+    "leading_question": "If yesterday was Saturday, which day is today?",
+    "simpler_case": "Today is Monday. Which day is tomorrow?",
+    "techniques": [
+      "count-in-order",
+      "point"
+    ],
+    "leak_phrases": [
+      "tomorrow is Monday"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "6064fd3c88d9f7601db4b73d18d8fac6d92e42e1553dd74626a9f1303cf73578",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a1dfa114133a0708feab1a8f12ab6b0308203bb1154ed60177c8f8701cc51b70",
+        "note": "chose C, the key is C: Yesterday was Saturday, so today is Sunday and tomorrow is Monday.; reading: ok; 'the sheet' means a tear-off calendar page, a child may need that said"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "a1dfa114133a0708feab1a8f12ab6b0308203bb1154ed60177c8f8701cc51b70",
+        "note": "original; tone: ok; A common weekday type (MathTrail has \"Yesterday was Friday. What day is it today?\"); here the torn-off sheet is yesterday and tomorrow is asked, a step further. Not a copy."
+      }
+    }
+  },
+  {
+    "id": "calendar-hidden-names-twentieth",
+    "topic": "calendar",
+    "difficulty": 2,
+    "statement": "Leo's birthday is on the 20th. Some names of days are hidden. On which day of the week is it?",
+    "scene": {
+      "kind": "calendar",
+      "style": "month",
+      "month": "April",
+      "first": "Sun",
+      "days": 30,
+      "askWeekdays": [
+        "Fri",
+        "Sat",
+        "Sun"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "weekday-of-date"
+    },
+    "givens": {
+      "date": 20
+    },
+    "options": [
+      {
+        "text": "Friday"
+      },
+      {
+        "text": "Thursday"
+      },
+      {
+        "text": "Saturday"
+      },
+      {
+        "text": "Sunday"
+      },
+      {
+        "text": "Monday"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "wrong-part",
+        "text": "Look at the column of that date."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "Slide straight up from that date."
+      },
+      {
+        "trap": "wrong-start",
+        "text": "That is the day of the first date."
+      },
+      {
+        "trap": "wrong-start",
+        "text": "That is the first column's day."
+      }
+    ],
+    "solution": "Find the 20th and slide up its column: its name is hidden. The column just before it is Thursday, so the 20th is the next day, Friday.",
+    "solution_scene": {
+      "kind": "calendar",
+      "style": "month",
+      "month": "April",
+      "first": "Sun",
+      "days": 30,
+      "marks": [
+        {
+          "day": 20,
+          "color": "yellow"
+        }
+      ]
+    },
+    "unknown": "The day of the week of the 20th.",
+    "leading_question": "Which named column comes just before the 20th's column?",
+    "simpler_case": "On the page, which day of the week is the 2nd?",
+    "techniques": [
+      "point",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "is on Friday",
+      "birthday is Friday"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "6064fd3c88d9f7601db4b73d18d8fac6d92e42e1553dd74626a9f1303cf73578",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "44256f349666a4bf72961ac848cd4dc8e34d174ec55e56ebab7a80f417b8ca59",
+        "note": "chose A, the key is A: The 20th is in the fifth column; counting on from Mon, Tue, Wed, Thu the fifth day is Friday.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "44256f349666a4bf72961ac848cd4dc8e34d174ec55e56ebab7a80f417b8ca59",
+        "note": "original; tone: ok; Reading a weekday off a month page with the names hidden is its own twist on a common type. Leo is a made-up child; the month name alone is no real date."
+      }
+    }
+  },
+  {
+    "id": "calendar-kite-fair-date",
+    "topic": "calendar",
+    "difficulty": 3,
+    "statement": "Yesterday was the 11th. The kite fair is 5 days after today. What is the date of the fair?",
+    "scene": {
+      "kind": "calendar",
+      "style": "sheets",
+      "sheets": [
+        {
+          "day": 11
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "date-after"
+    },
+    "givens": {
+      "days": 5,
+      "is": "yesterday"
+    },
+    "facts": [
+      "Yesterday was the 11th",
+      "The fair is 5 days after today"
+    ],
+    "options": [
+      {
+        "number": 16
+      },
+      {
+        "number": 17
+      },
+      {
+        "number": 12
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 6
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "wrong-start",
+        "text": "Count from today, not from yesterday."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "That is today. Now count five days."
+      },
+      {
+        "trap": "wrong-start",
+        "text": "Start from today, not from tomorrow."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "The fair is after today. Count on."
+      }
+    ],
+    "solution": "Yesterday was the 11th, so today is the 12th. Count on 5 days: 13, 14, 15, 16, 17. The fair is on the 17th.",
+    "solution_scene": {
+      "kind": "calendar",
+      "style": "strip",
+      "start": 12,
+      "count": 6,
+      "marks": [
+        {
+          "day": 17,
+          "color": "green"
+        }
+      ]
+    },
+    "unknown": "The date of the kite fair.",
+    "leading_question": "If yesterday was the 11th, what is the date today?",
+    "simpler_case": "Today is the 4th. What is the date 2 days after today?",
+    "techniques": [
+      "count-in-order",
+      "draw"
+    ],
+    "leak_phrases": [
+      "the 17th"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "6064fd3c88d9f7601db4b73d18d8fac6d92e42e1553dd74626a9f1303cf73578",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "6e526365464718ae7da3d91c7a668defb533523cca8e4a2664832862acfc24a3",
+        "note": "chose B, the key is B: Yesterday was the 11th, so today is the 12th; 5 days after the 12th is the 17th.; reading: ok; no picture"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "6e526365464718ae7da3d91c7a668defb533523cca8e4a2664832862acfc24a3",
+        "note": "original; tone: ok; Common date-after type with a start from yesterday. A kite also marks the day in the idea's second example; only the kite is shared."
+      }
+    }
+  },
+  {
+    "id": "calendar-bean-leaves-ten-days",
+    "topic": "calendar",
+    "difficulty": 4,
+    "statement": "Omar plants beans on the day with the star. The first leaves come up 10 days later. What is that date?",
+    "scene": {
+      "kind": "calendar",
+      "style": "month",
+      "month": "March",
+      "first": "Wed",
+      "days": 31,
+      "marks": [
+        {
+          "day": 5,
+          "thing": "nature.star"
+        }
+      ],
+      "blots": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "date-after"
+    },
+    "givens": {
+      "days": 10,
+      "from": 5
+    },
+    "facts": [
+      "The leaves come up 10 days later"
+    ],
+    "options": [
+      {
+        "number": 11
+      },
+      {
+        "number": 12
+      },
+      {
+        "number": 14
+      },
+      {
+        "number": 15
+      },
+      {
+        "number": 16
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "wrong-start",
+        "text": "Count from the star, not from the first."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is one week. Go three more days."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Do not count the star day itself."
+      },
+      null,
+      {
+        "trap": "wrong-start",
+        "text": "Count from the star, not the day after."
+      }
+    ],
+    "solution": "The star is on the 5th. One week later is the 12th, one row down. Three more days: 13, 14, 15. The leaves come up on the 15th.",
+    "solution_scene": {
+      "kind": "calendar",
+      "style": "month",
+      "month": "March",
+      "first": "Wed",
+      "days": 31,
+      "marks": [
+        {
+          "day": 5,
+          "thing": "nature.star"
+        },
+        {
+          "day": 15,
+          "color": "green"
+        }
+      ]
+    },
+    "unknown": "The date when the first leaves come up.",
+    "leading_question": "What is the date one week after the star?",
+    "simpler_case": "The star is on the 5th. What is the date 7 days later?",
+    "techniques": [
+      "look-for-pattern",
+      "point"
+    ],
+    "leak_phrases": [
+      "the 15th"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "6064fd3c88d9f7601db4b73d18d8fac6d92e42e1553dd74626a9f1303cf73578",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "843249f78ce1b05855c978c99920fc7b5860610317423213e4a7d15371234e31",
+        "note": "chose D, the key is D: The star is on the 5th; 10 days later is the 15th.; reading: ok; the row 13 to 19 is covered by blots, so the child must count on, the 15th is not to be read off"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "843249f78ce1b05855c978c99920fc7b5860610317423213e4a7d15371234e31",
+        "note": "original; tone: ok; A common ten-days-on type, its own story (beans sprouting) and numbers; the blots hiding the next week are its own detail."
+      }
+    }
+  },
+  {
+    "id": "calendar-aunt-six-days-ago",
+    "topic": "calendar",
+    "difficulty": 4,
+    "statement": "Aunt Rosa came to stay 6 days ago. Tomorrow will be Thursday. On which day of the week did she come?",
+    "scene": {
+      "kind": "calendar",
+      "style": "sheets",
+      "sheets": [
+        {
+          "day": 15,
+          "weekday": "Thu"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "weekday-before"
+    },
+    "givens": {
+      "days": 6,
+      "is": "tomorrow"
+    },
+    "facts": [
+      "Aunt Rosa came 6 days ago",
+      "Tomorrow will be Thursday"
+    ],
+    "options": [
+      {
+        "text": "Friday"
+      },
+      {
+        "text": "Tuesday"
+      },
+      {
+        "text": "Wednesday"
+      },
+      {
+        "text": "Saturday"
+      },
+      {
+        "text": "Thursday"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "wrong-start",
+        "text": "Count back from today, not from tomorrow."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "She came before today. Count back."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is today. Now count back."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count back all six days, one by one."
+      },
+      null
+    ],
+    "solution": "Tomorrow is Thursday, so today is Wednesday. Count back 6 days: Tuesday, Monday, Sunday, Saturday, Friday, Thursday. She came on a Thursday.",
+    "solution_scene": {
+      "kind": "calendar",
+      "style": "strip",
+      "first": "Thu",
+      "start": 8,
+      "count": 7,
+      "marks": [
+        {
+          "day": 8,
+          "color": "yellow"
+        }
+      ]
+    },
+    "unknown": "The day of the week Aunt Rosa came.",
+    "leading_question": "If tomorrow is Thursday, which day is today?",
+    "simpler_case": "Today is Monday. Which day was 2 days ago?",
+    "techniques": [
+      "count-in-order",
+      "draw"
+    ],
+    "leak_phrases": [
+      "came on a Thursday",
+      "came on Thursday"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9f89682b332013b2cf62ced957e63e7fd60439e6b4194c4f8421513e227542b4",
+      "idea": "6064fd3c88d9f7601db4b73d18d8fac6d92e42e1553dd74626a9f1303cf73578",
+      "date": "2026-11-30"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b4bff133ec5f6bc1eceb24563c4f7ad24b1df4b946e68a2c7d77d45042645a3c",
+        "note": "chose E, the key is E: Tomorrow is Thursday, so today is Wednesday; going back 6 days: Tuesday, Monday, Sunday, Saturday, Friday, Thursday.; reading: ok; no picture"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5.5",
+        "date": "2026-11-30",
+        "digest": "b4bff133ec5f6bc1eceb24563c4f7ad24b1df4b946e68a2c7d77d45042645a3c",
+        "note": "original; tone: ok; A common weekday-before type (MathTrail: \"Today is Wednesday. What day was it 3 days ago?\"); here today is found from tomorrow first, then 6 days back. Own numbers and story."
+      }
+    }
+  }
+]

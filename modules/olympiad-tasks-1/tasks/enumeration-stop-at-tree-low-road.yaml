@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-stop-at-tree-low-road
+statement:
+  - text: Kai goes from the tent to the house. He must stop at the tree on the way. He never passes the same place twice. How many different ways can he go?
+  - picture: pictures/enumeration-stop-at-tree-low-road.png
+    alt: "A map with 6 places: S (tent), a, M (tree), b, c, E (house). 9 roads: between S and M; between S and a; between a and M; between M and E; between M and b; between b and E; between S and c; between c and E; between c and M."
+    width: 416
+    height: 384
+givens:
+  - Kai must stop at the tree.
+  - He never passes the same place twice.
+unknown: How many different ways go from the tent to the house through the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "9"
+              trap: ignored-condition
+              text: A way may not pass a dot twice.
+            - value: "4"
+              trap: missed-case
+              text: The low dot also leads to the tree.
+            - value: "6"
+              trap: wrong-operation
+              text: Do not add. Pair the roads.
+            - value: "3"
+              trap: number-from-text
+              text: Those are only the roads to the tree.
+    simpler_case: Two roads go from the tent to the tree, and 2 from the tree to the house. How many ways go through the tree?
+leading_question: If Kai reaches the tree by the low dot, which roads can he take on?
+techniques:
+  - list-in-order
+  - draw
+leak_phrases:
+  - eight ways
+  - "8 ways"
+solution:
+  - text: "Kai has 3 roads to the tree and 3 roads on to the house. That makes 3 + 3 + 3 = 9. But he cannot reach the tree by the low dot and leave by it again. 9 - 1 = 8 ways."
+skills:
+  primary:
+    - enumeration
+band: grade-1
+difficulty: 5

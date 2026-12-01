@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-duck-bread-strip
+statement:
+  - text: The duck wants the bread. It must keep off the rocks. Which strip of arrows takes it there?
+  - picture: pictures/paths-duck-bread-strip.png
+    alt: "A board of 3 rows and 4 columns. The duck stands at row 1, column 4. The target, a loaf of bread, is at row 3, column 2. Obstacles: rocks at row 2, column 3; row 3, column 4."
+    width: 248
+    height: 192
+  - picture: pictures/paths-duck-bread-strip-options.png
+    alt: "(A) The program, read from the left: arrow down, arrow left, arrow left, arrow down. (B) The program, read from the left: arrow left, arrow left, arrow down. (C) The program, read from the left: arrow down, arrow down, arrow left, arrow left. (D) The program, read from the left: arrow left, arrow left, arrow left, arrow down, arrow down. (E) The program, read from the left: arrow left, arrow left, arrow down, arrow down."
+    width: 570
+    height: 346
+unknown: Which strip takes the duck to the bread with no rock on the way.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Its second square is a rock.
+            - value: B
+              trap: stopped-early
+              text: The duck ends one row too high.
+            - value: C
+              trap: ignored-condition
+              text: Going straight down meets a rock.
+            - value: D
+              trap: off-by-one
+              text: One left arrow too many.
+    simpler_case: A rock is just below the duck. Is down a good first arrow?
+leading_question: Which squares does each strip pass over?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the answer is E
+  - E is safe
+solution:
+  - text: Trace each strip. A meets the rock below and to the left, C the rock in the bottom corner. B ends above the bread, D left of it. E goes left 2 along the top, then down 2, and meets no rock. The answer is E.
+  - picture: pictures/paths-duck-bread-strip-solution.png
+    alt: "A board of 3 rows and 4 columns. The duck stands at row 1, column 4. The target, a loaf of bread, is at row 3, column 2. Obstacles: rocks at row 2, column 3; row 3, column 4. A red line with an arrow goes from the duck through row 1, column 3, then row 1, column 2, then row 2, column 2 to row 3, column 2. The program, read from the left: arrow left, arrow left, arrow down, arrow down."
+    width: 470
+    height: 192
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 2

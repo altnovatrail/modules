@@ -1377,6 +1377,158 @@ ci-licenses:
     fi
     go run {{GO_LICENSES}} check ./... --allowed_licenses="$allowed"
 
+# The TypeScript of tools/tasks, the writer of tasks, which draws a module's pictures with
+# picture-kit and never enters a module's package. Its packages are those package-lock.json pins,
+# run from where npm ci puts them: nothing is fetched on the fly. The four tasks- recipes are what
+# the job "Tasks" of ci.yml runs, in the stage toolchain-core, whose Node is the one package.json's
+# engines names; the ci- recipes above are the Go code's, by the names .github's go.yml calls.
+tasks_bin := "node_modules/.bin"
+
+# Fail on code Biome would format or flag, on a type error, and on font files that are not those
+# tools/tasks/fonts.ts pins. The check of the fonts reads the files there are, not the network.
+# Check the TypeScript of tools/tasks and its fonts.
+tasks-lint: _tasks-install
+    {{ tasks_bin }}/biome ci
+    {{ tasks_bin }}/tsc -p tsconfig.json
+    node tools/tasks/fonts.ts --check
+
+# The report goes to coverage/lcov.info, beside the Go profile of ci-test, and the job "Tasks
+# coverage" of ci.yml sends it to Codecov, whose codecov/patch holds the changed lines to 90 %.
+# Run the tests of tools/tasks, with their coverage.
+tasks-test: _tasks-install
+    mkdir -p coverage
+    rm -f coverage/lcov.info
+    node --test --experimental-test-coverage --test-coverage-include='tools/tasks/**' \
+        --test-coverage-exclude='tools/tasks/**/*.test.ts' \
+        --test-reporter=spec --test-reporter-destination=stdout \
+        --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
+        'tools/tasks/**/*.test.ts'
+
+# Of the packages the writer draws with, only picture-kit is no tool of development; Dependabot's
+# alerts tell of the tools. npm audit reads the lock file and asks the registry, and installs
+# nothing.
+# Fail on a published advisory, high or above, for a package that is no tool of development.
+tasks-vuln:
+    npm audit --omit=dev --audit-level=high
+
+# First every package of package-lock.json, the tools of development too, against spec's list of
+# licenses and the exceptions licenses.json names, by spec's licenses-check-repo at the tag spec/
+# is on; it installs nothing. Then each package of @altnovatrail in the lock file against the
+# signature of its release, by spec's release-verify-npm, which reads Sigstore, the registry and
+# GitHub: spec/ has to be checked out and the network reachable. It runs on every pull request,
+# those that change the lock file among them. The font is no package: tools/tasks/fonts.ts holds
+# its files and its license to their sums.
+# Check the licenses of the npm packages and the signature of each package of @altnovatrail.
+tasks-licenses:
+    {{ quote(just_executable()) }} -f spec/justfile licenses-check-repo package-lock.json licenses.json
+    {{ quote(just_executable()) }} -f spec/justfile release-verify-npm package-lock.json
+
+# After a move to another commit of the font, whose sums tools/tasks/fonts.ts pins; the files come
+# from GitHub, so the network has to be reachable.
+# Fetch the font files of tools/tasks/fonts/ anew and check them against their sums.
+tasks-fonts:
+    node tools/tasks/fonts.ts
+
+# The writer of tasks on a module: its source is sources/<module>/, the module modules/<module>/.
+# build writes into the module's tasks/ and media/pictures/ the tasks the author found good on their
+# present text, removes from those two folders what no such task writes, writes the source's
+# pictures.lock.json, and retires the tasks the author dropped; build --check builds again, writes
+# nothing, and fails on every file that is not byte for byte what the source gives; build --all
+# <folder> writes every task into folder, for the review. gates runs the gates over the source and
+# prints its report, --topic <topic> of one topic and --json as JSON, and fails on a finding of a
+# task the author found good; MATHTRAIL_EXAMPLES, where it names the folder content/examples of
+# mathtrail-standalone, adds MathTrail's tasks of grades 1–2 to what the tasks are compared with.
+# review serves the review page on http://127.0.0.1:5181 alone, --port <port> on another port: every
+# task as the learner sees it, with the gates' findings, and the author's verdict on it filed into
+# the source's review/<topic>.json; it runs until it is stopped. stamp <file> [<id> ...], of a file
+# of the source's topics/, writes the sha256 of tools/tasks/prompts/write.md and of the topic's idea
+# into made.prompt and made.idea of the tasks a writer has just put there, or of those IDs. learner
+# --topic <topic> <folder> writes into a new folder what the learner sees of each task of the
+# topic, for the blind solve of G10 — 001/, 002/, … with statement.txt, options.txt and the PNG of
+# the statement and of the picture options —, and the map of the numbers to the tasks beside it,
+# <folder>.map.json. record <results.json> --agent <agent> [--map <map.json>] writes the results the
+# agents of tools/tasks/prompts/blind.md or originality.md answered into gates.blind or
+# gates.originality of their tasks, each on the text the agent judged.
+# Build a module's tasks and pictures from its source, run its gates, serve its review page, stamp
+# the tasks a writer wrote, write the learner's view of a topic, or record the AI gates' results.
+[positional-arguments]
+tasks command module *options:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    case "$1" in
+        build) program=tools/tasks/convert.ts ;;
+        gates) program=tools/tasks/gates/main.ts ;;
+        review) program=tools/tasks/page/server.ts ;;
+        stamp) program=tools/tasks/stamp.ts ;;
+        learner) program=tools/tasks/learner.ts ;;
+        record) program=tools/tasks/record.ts ;;
+        *) echo "tasks: the command is build, gates, review, stamp, learner or record, not \"$1\"" >&2; exit 2 ;;
+    esac
+    if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
+        echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
+        exit 2
+    fi
+    if [ "$1" = stamp ] && [ $# -lt 3 ]; then
+        echo "tasks: stamp $2 needs a file of tasks of sources/$2/topics/" >&2
+        exit 2
+    fi
+    if [ "$1" = record ] && [ $# -lt 3 ]; then
+        echo "tasks: record $2 needs a file of the results of an AI gate" >&2
+        exit 2
+    fi
+    {{ quote(just_executable()) }} _tasks-install
+    if [ "$1" = stamp ]; then
+        exec node "$program" "sources/$2/topics/$3" "${@:4}"
+    fi
+    if [ "$1" = record ]; then
+        exec node "$program" "sources/$2" "${@:3}"
+    fi
+    node "$program" "sources/$2" "modules/$2" "${@:3}"
+
+# What the job "Tasks" of ci.yml runs on the sources: for each module with a folder in sources/,
+# build --check — the module holds what its source gives, and no task without the author's verdict
+# good on its present text — and its gates. A failure does not stop the others; the recipe exits
+# with the greatest status of them. A folder with no module of its name, sources/olympiad-tasks/,
+# holds the rules of a course, which the sources of its modules follow, and no task.
+# Check every module's tasks against its source, and run its gates.
+tasks-sources:
+    #!/usr/bin/env bash
+    set -uo pipefail
+    shopt -s nullglob
+    sources=(sources/*/)
+    if [ ${#sources[@]} -eq 0 ]; then
+        echo "sources/: no sources yet"
+        exit 0
+    fi
+    worst=0
+    keep() { if [ "$1" -gt "$worst" ]; then worst=$1; fi; }
+    for source in "${sources[@]}"; do
+        module=$(basename "$source")
+        if [ ! -d "modules/$module" ]; then
+            echo "== sources/$module/: no module modules/$module/, so no tasks to check"
+            continue
+        fi
+        echo "== just tasks build $module --check"
+        {{ quote(just_executable()) }} tasks build "$module" --check; keep $?
+        echo "== just tasks gates $module"
+        {{ quote(just_executable()) }} tasks gates "$module"; keep $?
+    done
+    exit "$worst"
+
+# Install the packages from package-lock.json, again whenever package.json or the lock file changes:
+# the stamp holds their hashes. Package scripts never run: .npmrc sets ignore-scripts, and the flag
+# says it again.
+[private]
+_tasks-install:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    stamp=node_modules/.installed-from
+    wanted="$(sha256sum package.json package-lock.json)"
+    if [[ ! -f "$stamp" || "$(cat "$stamp")" != "$wanted" ]]; then
+        npm ci --ignore-scripts --no-audit --no-fund
+        printf '%s\n' "$wanted" > "$stamp"
+    fi
+
 # The tasks of a batch of tools/port/batches/ come from standalone at the commit the batch names,
 # cloned into a temporary folder, never into this repository, with no token and none of the
 # caller's git settings. Standalone's bench proves each task's answer first, and the port writes

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-gap-below
+statement:
+  - text: Each brick is the sum of the two bricks under it. Which number goes on top?
+  - picture: pictures/number-puzzles-wall-gap-below.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, 4, 6. The 2nd row from the bottom: 9, empty. The top brick: ?."
+    width: 264
+    height: 162
+unknown: The number of the top brick.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "19"
+          trap_values:
+            - value: "10"
+              trap: stopped-early
+              text: That is the middle brick. Go on up.
+            - value: "13"
+              trap: wrong-part
+              text: Add the two bricks right under the top.
+            - value: "15"
+              trap: skipped-a-step
+              text: Fill the empty middle brick first.
+            - value: "18"
+              trap: off-by-one
+              text: Count on again, one at a time.
+    simpler_case: A wall has 5 and an empty brick in the middle row. The empty one sits on 2 and 3. What is on top?
+leading_question: Which number goes in the empty brick of the middle row?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "19 goes on top"
+  - top is 19
+  - nineteen
+solution:
+  - text: "The empty middle brick sits on 4 and 6: 4 + 6 = 10. The top sits on 9 and 10: 9 + 10 = 19."
+  - picture: pictures/number-puzzles-wall-gap-below-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 5, 4, 6. The 2nd row from the bottom: 9, 10. The top brick: 19."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 3

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-tiles-colour-half
+statement:
+  - text: Kenji colours half of each tile, in an order that repeats. Which tile comes next?
+  - picture: pictures/patterns-tiles-colour-half.png
+    alt: "A row of 8 square tiles, apart, from left to right. Tile 1: white, with the yellow top half. Tile 2: white, with the green top half. Tile 3: white, with the red top half. Tile 4: white, with the yellow top half. Tile 5: white, with the green top half. Tile 6: white, with the red top half. Tile 7: white, with the yellow top half. Tile 8: a question mark."
+    width: 624
+    height: 87
+  - picture: pictures/patterns-tiles-colour-half-options.png
+    alt: "(A) A row of 1 square tile, touching, from left to right. Tile 1: white, with the green top half. (B) A row of 1 square tile, touching, from left to right. Tile 1: white, with the yellow top half. (C) A row of 1 square tile, touching, from left to right. Tile 1: white, with the red top half. (D) A row of 1 square tile, touching, from left to right. Tile 1: white, with the green right half. (E) A row of 1 square tile, touching, from left to right. Tile 1: white, with the green bottom half."
+    width: 814
+    height: 174
+unknown: Which tile comes after the last yellow tile.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: last-seen
+              text: That copies the tile just before.
+            - value: C
+              trap: off-by-one
+              text: Red comes one tile later.
+            - value: D
+              trap: half-checked
+              text: The colour is right. Look where it sits.
+            - value: E
+              trap: half-checked
+              text: The colour is right. Which half is coloured?
+    simpler_case: Tiles go red, blue, red, blue, red. Which colour comes next?
+leading_question: Which colour comes after yellow the first time?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - green half
+  - a green tile
+solution:
+  - text: The colours go yellow, green, red, again and again. After yellow comes green. The coloured half stays in the same place on every tile.
+  - picture: pictures/patterns-tiles-colour-half-solution.png
+    alt: "A row of 8 square tiles, apart, from left to right. Tile 1: white, with the yellow top half. Tile 2: white, with the green top half. Tile 3: white, with the red top half. Tile 4: white, with the yellow top half. Tile 5: white, with the green top half. Tile 6: white, with the red top half. Tile 7: white, with the yellow top half. Tile 8: white, with the green top half."
+    width: 624
+    height: 87
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 2

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-missing-ride
+statement:
+  - text: A cat or a dog rides in a car, bus or tractor. The picture shows every ride but one. Which ride is missing?
+  - picture: pictures/enumeration-missing-ride.png
+    alt: "5 groups, from left to right: a group with 1 cat and 1 car; a group with 1 cat and 1 bus; a group with 1 dog and 1 car; a group with 1 cat and 1 tractor; a group with 1 dog and 1 tractor."
+    width: 576
+    height: 76
+  - picture: pictures/enumeration-missing-ride-options.png
+    alt: "(A) A group: 1 cat and 1 bus. (B) A group: 1 cat and 1 dog. (C) A group: 1 bus and 1 tractor. (D) A group: 1 dog and 1 car. (E) A group: 1 dog and 1 bus."
+    width: 814
+    height: 174
+unknown: Which ride of one animal and one car, bus or tractor the picture does not show.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: double-count
+              text: The picture shows this ride already.
+            - value: B
+              trap: ignored-condition
+              text: A ride takes one animal, not two.
+            - value: C
+              trap: half-checked
+              text: A ride needs an animal too.
+            - value: D
+              trap: double-count
+              text: The picture shows this ride already.
+    simpler_case: A cat or a dog rides in a car. The picture shows the cat in the car. Which ride is missing?
+leading_question: Which rides of the dog are in the picture?
+techniques:
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - dog in the bus
+  - dog rides in the bus
+solution:
+  - text: "List the rides in order. The cat: car, bus, tractor. All three are in the picture. The dog: car, bus, tractor. The dog in the bus is not there, so that ride is missing."
+  - picture: pictures/enumeration-missing-ride-solution.png
+    alt: "6 groups, from left to right: a group with 1 cat and 1 car; a group with 1 cat and 1 bus; a group with 1 cat and 1 tractor; a group with 1 dog and 1 car; a group with 1 dog and 1 bus; a group with 1 dog and 1 tractor."
+    width: 640
+    height: 72
+skills:
+  primary:
+    - enumeration
+band: grade-1
+difficulty: 4

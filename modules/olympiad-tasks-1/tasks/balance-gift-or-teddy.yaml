@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.reference.json:
+# edit the source and build again, never this file.
+id: balance-gift-or-teddy
+statement:
+  - text: Which toy is the heaviest?
+  - picture: pictures/balance-gift-or-teddy.png
+    alt: "2 balances. Balance 1: on the left pan 1 gift, on the right pan 2 bricks; the right pan is lower. Balance 2: on the left pan 1 teddy bear, on the right pan 1 brick; the left pan is lower."
+    width: 620
+    height: 245
+unknown: Which toy is the heaviest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Gift
+          - Brick
+          - Teddy bear
+          - It cannot be told
+          - They weigh the same
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Gift
+              trap: guessed-undecided
+              text: No balance puts the gift beside the teddy.
+            - value: Brick
+              trap: one-clue-only
+              text: The teddy bear is heavier than a brick.
+            - value: Teddy bear
+              trap: guessed-undecided
+              text: The gift might be heavier than the teddy.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+    simpler_case: A cat is heavier than a mouse. Is the cat heavier than a dog?
+leading_question: Does any balance put the gift against the teddy bear?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - cannot be told
+solution:
+  - text: "Balance 1: two bricks are heavier than the gift. Balance 2: the teddy bear is heavier than one brick. The gift may be heavier than the teddy bear or lighter. It cannot be told."
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 4

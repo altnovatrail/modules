@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-match-three-days-on
+statement:
+  - text: Jonah has a football match. It is 3 days after today. Yesterday was Tuesday. On what day is the match?
+givens:
+  - The football match is 3 days after today
+  - Yesterday was Tuesday
+unknown: The day of the week of Jonah's match.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Saturday
+          - Friday
+          - Sunday
+          - Wednesday
+          - Tuesday
+        check:
+          kind: choice
+          key: Saturday
+          trap_values:
+            - value: Friday
+              trap: wrong-start
+              text: Yesterday is not where you start.
+            - value: Sunday
+              trap: reversed-relation
+              text: A match after today means counting forward.
+            - value: Wednesday
+              trap: stopped-early
+              text: Today is where you start, not the answer.
+            - value: Tuesday
+              trap: wrong-start
+              text: Tuesday has gone. Work out today.
+    simpler_case: Today is Monday. Which day is 3 days after today?
+leading_question: If yesterday was Tuesday, which day is today?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - match is on Saturday
+  - on a Saturday
+solution:
+  - text: "Yesterday was Tuesday, so today is Wednesday. Three days on from Wednesday: Thursday, Friday, Saturday. The match is on Saturday."
+  - picture: pictures/calendar-match-three-days-on-solution.png
+    alt: "A strip of 5 days in a row, from the left: Tuesday 7, Wednesday 8, Thursday 9, Friday 10, Saturday 11. The 11th is coloured green."
+    width: 384
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 2

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/pieces.tasks.json:
+# edit the source and build again, never this file.
+id: pieces-box-lid-pair
+statement:
+  - text: Oskar wants to cover the lid of a box with two pieces. There must be no gap and no overlap. Which two pieces?
+  - picture: pictures/pieces-box-lid-pair.png
+    alt: "5 pieces cut from squared paper, drawn apart in a row from the left. Piece A: red, 3 squares in a row. Piece B: blue, 3 squares, 2 rows by 2 columns from the top left (row 1: column 1; row 2: column 1, column 2). Piece C: green, a 2 by 2 rectangle of 4 squares (2 rows of 2). Piece D: yellow, 4 squares in a row. Piece E: purple, 2 squares in a row. Below them, a board to cover, labelled \"lid\": a 2 by 3 rectangle of 6 squares (2 rows of 3)."
+    width: 612
+    height: 281
+unknown: Which two pieces cover the lid.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A and B
+          - B and E
+          - D and E
+          - C and E
+          - A and C
+        check:
+          kind: choice
+          key: C and E
+          trap_values:
+            - value: A and B
+              trap: half-checked
+              text: Six squares, but try to lay them.
+            - value: B and E
+              trap: off-by-one
+              text: Count the squares of both pieces.
+            - value: D and E
+              trap: half-checked
+              text: Six squares, but one piece is too long.
+            - value: A and C
+              trap: off-by-one
+              text: Count all the squares again.
+    simpler_case: "A lid is 2 squares. Which covers it: one piece of 2 squares or one of 3?"
+leading_question: How many squares does the lid have, and which two pieces add up to that?
+techniques:
+  - count-in-order
+  - try
+leak_phrases:
+  - C and E
+  - E and C
+solution:
+  - text: The lid has 6 squares. Lay C, the block of 4, on the left. E stands up in the 2 squares left on the right. The answer is C and E.
+  - picture: pictures/pieces-box-lid-pair-solution.png
+    alt: "A grid of 6 square tiles, touching, 2 rows of up to 3, row by row from the top left. Row 1, tile 1: green, plain. Row 1, tile 2: green, plain. Row 1, tile 3: purple, plain. Row 2, tile 1: green, plain. Row 2, tile 2: green, plain. Row 2, tile 3: purple, plain."
+    width: 282
+    height: 196
+skills:
+  primary:
+    - pieces
+band: grade-1
+difficulty: 3

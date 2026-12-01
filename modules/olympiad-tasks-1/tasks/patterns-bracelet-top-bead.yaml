@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-bracelet-top-bead
+statement:
+  - text: Ola's bracelet is a ring. Its beads keep the same order all the way round. Which bead goes at the question mark?
+  - picture: pictures/patterns-bracelet-top-bead.png
+    alt: "A closed necklace of 12 beads; clockwise from the top: question mark, yellow star, blue diamond, pink heart, yellow star, blue diamond, pink heart, yellow star, blue diamond, pink heart, yellow star, blue diamond."
+    width: 200
+    height: 200
+unknown: Which bead is at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Pink heart
+          - Blue diamond
+          - Yellow star
+          - Pink star
+          - Yellow heart
+        check:
+          kind: choice
+          key: Pink heart
+          trap_values:
+            - value: Blue diamond
+              trap: last-seen
+              text: That is the bead just before it.
+            - value: Yellow star
+              trap: off-by-one
+              text: That is the bead just after it.
+            - value: Pink star
+              trap: half-checked
+              text: The colour is right. Check the shape.
+            - value: Yellow heart
+              trap: half-checked
+              text: The shape is right. Check the colour.
+    simpler_case: A ring goes red, blue, red, blue, red, ?. Which bead is missing?
+leading_question: Which bead comes just before the question mark?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - a pink heart
+  - pink heart goes
+solution:
+  - text: Round the bracelet the beads go yellow star, blue diamond, pink heart, again and again. The bead before the question mark is a blue diamond, and after it comes a yellow star. So a pink heart goes at the question mark.
+  - picture: pictures/patterns-bracelet-top-bead-solution.png
+    alt: "A closed necklace of 12 beads; clockwise from the top: pink heart, yellow star, blue diamond, pink heart, yellow star, blue diamond, pink heart, yellow star, blue diamond, pink heart, yellow star, blue diamond."
+    width: 200
+    height: 200
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 4

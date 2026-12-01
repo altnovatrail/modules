@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-grandpa-two-days-on
+statement:
+  - text: Kemal's grandpa comes 2 days after today. Today is on the sheet. On which day of the week does he come?
+  - picture: pictures/calendar-grandpa-two-days-on.png
+    alt: "A torn-off calendar sheet: 14, Thursday."
+    width: 164
+    height: 210
+givens:
+  - Grandpa comes 2 days after today
+unknown: The day of the week Grandpa comes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Saturday
+          - Tuesday
+          - Sunday
+          - Thursday
+        check:
+          kind: choice
+          key: Saturday
+          trap_values:
+            - value: Friday
+              trap: off-by-one
+              text: Two days after today, not one.
+            - value: Tuesday
+              trap: reversed-relation
+              text: He comes after today. Count on.
+            - value: Sunday
+              trap: off-by-one
+              text: Count just two days after today.
+            - value: Thursday
+              trap: stopped-early
+              text: That is today. Now count two days.
+    simpler_case: Today is Monday. Which day is 2 days after today?
+leading_question: Which day of the week is tomorrow?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - comes on Saturday
+  - on a Saturday
+solution:
+  - text: The sheet shows Thursday, and that is today. One day after is Friday. Two days after is Saturday. Grandpa comes on Saturday.
+  - picture: pictures/calendar-grandpa-two-days-on-solution.png
+    alt: "A strip of 3 days in a row, from the left: Thursday 14, Friday 15, Saturday 16. The 16th is coloured yellow."
+    width: 240
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 1

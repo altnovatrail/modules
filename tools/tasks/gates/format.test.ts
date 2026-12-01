@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { delimiter, join } from "node:path";
+import { test } from "node:test";
+import { manifestOf, sourceTask, temporary } from "../testing.ts";
+import { breaches, checkFormat, convertAll, moduleKitOnPath } from "./format.ts";
+
+test("module-kit is found on the PATH, where it is executable", (t) => {
+  const dir = temporary(t);
+  assert.equal(moduleKitOnPath(`${dir}${delimiter}`), undefined);
+  writeFileSync(join(dir, "module-kit"), "#!/bin/sh\n");
+  assert.equal(moduleKitOnPath(dir), undefined, "not executable");
+  chmodSync(join(dir, "module-kit"), 0o755);
+  assert.equal(moduleKitOnPath(`/nowhere${delimiter}${dir}`), join(dir, "module-kit"));
+  assert.equal(moduleKitOnPath(undefined), moduleKitOnPath(process.env.PATH ?? ""));
+});
+
+test("each breach is the task's whose file or picture it names, and the rest the module's", () => {
+  const found = breaches(
+    [
+      "/m/tasks/a.yaml #/skills/primary/0: task.known-skills: no skill",
+      "/m/media/pictures/a-solution.png: media.size: too large",
+      "/m/media/pictures/stray.png: media.unused: not named",
+      "/m/manifest.yaml",
+      "/m: the format 0.5 refuses the module: 3 breaches",
+      "/m: the module breaks no rule of the format 0.5",
+      "/m: the module has no LICENSE",
+      "somewhere else",
+      "",
+    ].join("\n"),
+    "/m",
+    new Map([["media/pictures/a-solution.png", "a"]]),
+  );
+  assert.deepEqual(Object.fromEntries(found.tasks), {
+    a: ["#/skills/primary/0: task.known-skills: no skill", "media.size: too large"],
+  });
+  assert.deepEqual(found.module, [
+    "media/pictures/stray.png media.unused: not named",
+    "manifest.yaml breaks a rule",
+    "the module has no LICENSE",
+    "somewhere else",
+  ]);
+});
+
+/** A stand-in for module-kit: it prints a breach of each task file in the module, and exits with status. */
+function fakeModuleKit(dir: string, status: number): string {
+  const bin = join(dir, "module-kit");
+  writeFileSync(
+    bin,
+    `#!/bin/sh\nfor f in "$2"/tasks/*.yaml; do echo "$f #/id: task.rule: a breach"; done\n[ -f "$2/media/pictures/pear-apple.png" ] && echo "$2/media/pictures/pear-apple.png media.rule: a picture"\n[ -f "$2/tasks/hello-world.yaml" ] && echo "$2/tasks/hello-world.yaml kept"\nexit ${status}\n`,
+  );
+  chmodSync(bin, 0o755);
+  return bin;
+}
+
+test("the format is module-kit's check of the module with every task that converts in place of its own", (t) => {
+  const module = join(temporary(t), "test-module");
+  manifestOf(module);
+  mkdirSync(join(module, "tasks"));
+  writeFileSync(join(module, "tasks", "hello-world.yaml"), "id: hello-world\n");
+  const place = (task = sourceTask()) => ({ task, file: "topics/balance.tasks.json" });
+  const broken = sourceTask({
+    id: "broken",
+    options: [{ scene: { kind: "balance" } }, ...sourceTask().options.slice(1)],
+  });
+  const { converted, refused } = convertAll([place(), place(broken)], "test-module", "grade-1");
+  assert.deepEqual([...refused.keys()], ["broken"]);
+  const found = checkFormat(module, converted, fakeModuleKit(temporary(t), 1));
+  assert.deepEqual(Object.fromEntries(found.tasks), {
+    "pear-apple": ["#/id: task.rule: a breach", "media.rule: a picture"],
+  });
+  assert.deepEqual(found.module, []);
+  const failed = checkFormat(module, converted, fakeModuleKit(temporary(t), 2));
+  assert.deepEqual(failed.module, ["module-kit could not check the module: exit 2"]);
+  const missing = checkFormat(module, [], join(temporary(t), "none"));
+  assert.match(missing.module.join(), /module-kit could not check the module: spawnSync .* ENOENT/);
+});

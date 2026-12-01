@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-priya-wall
+statement:
+  - text: Priya builds a wall of number bricks. Each brick is the sum of the two bricks under it. Which number goes on top?
+  - picture: pictures/number-puzzles-priya-wall.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 3, 5, 4. The 2nd row from the bottom: empty, empty. The top brick: ?. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 350
+    height: 162
+unknown: The number of the top brick.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "17"
+          trap_values:
+            - value: "12"
+              trap: skipped-a-step
+              text: Fill the middle row first.
+            - value: "8"
+              trap: stopped-early
+              text: That is a middle brick. Go on up.
+            - value: "16"
+              trap: off-by-one
+              text: Count on again from the bigger brick.
+            - value: "18"
+              trap: off-by-one
+              text: Add the two middle bricks again, slowly.
+    simpler_case: A wall has 1, 2 and 3 at the bottom. Which number goes on top?
+leading_question: Which numbers go in the middle row?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "17 goes on top"
+  - top is 17
+  - seventeen
+solution:
+  - text: "Middle row: 3 + 5 = 8 and 5 + 4 = 9. Top: 8 + 9 = 17."
+  - picture: pictures/number-puzzles-priya-wall-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 3, 5, 4. The 2nd row from the bottom: 8, 9. The top brick: 17."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 2

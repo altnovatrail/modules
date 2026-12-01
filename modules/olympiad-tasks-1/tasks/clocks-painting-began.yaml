@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-painting-began
+statement:
+  - text: Sara painted for 3 hours. She finished at the time on the clock. Which clock shows when she began?
+  - picture: pictures/clocks-painting-began.png
+    alt: "A clock with the numbers 1 to 12, showing 1:30: the minute hand points at 6, the hour hand is halfway between 1 and 2."
+    width: 196
+    height: 202
+  - picture: pictures/clocks-painting-began-options.png
+    alt: "(A) A clock with the numbers 1 to 12, showing 4:30: the minute hand points at 6, the hour hand is halfway between 4 and 5. (B) A clock with the numbers 1 to 12, showing 11:30: the minute hand points at 6, the hour hand is halfway between 11 and 12. (C) A clock with the numbers 1 to 12, showing 10:00: the minute hand points at 12, the hour hand points at 10. (D) A clock with the numbers 1 to 12, showing 9:30: the minute hand points at 6, the hour hand is halfway between 9 and 10. (E) A clock with the numbers 1 to 12, showing 10:30: the minute hand points at 6, the hour hand is halfway between 10 and 11."
+    width: 814
+    height: 174
+givens:
+  - She painted for 3 hours
+unknown: The time when Sara began painting.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: She began earlier, so count back.
+            - value: B
+              trap: off-by-one
+              text: Count three hops back, not three numbers.
+            - value: C
+              trap: misread-hands
+              text: "The long hand points down: half past."
+            - value: D
+              trap: off-by-one
+              text: That is one hop too far back.
+    simpler_case: The clock shows 5 o'clock. What time was it 2 hours before?
+leading_question: What time does the clock show?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - half past 10
+  - half past ten
+solution:
+  - text: "The clock shows half past 1. Hop back 3 hours: half past 12, half past 11, half past 10. She began at half past 10."
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 4

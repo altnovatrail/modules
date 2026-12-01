@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-trip-second-sheet
+statement:
+  - text: The first sheet shows today. The second sheet is the day of Lena's trip. On which day of the week is the trip?
+  - picture: pictures/calendar-trip-second-sheet.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 6, Friday. Sheet 2: 18, ?."
+    width: 322
+    height: 210
+unknown: The day of the week of Lena's trip.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tuesday
+          - Wednesday
+          - Thursday
+          - Friday
+          - Sunday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Tuesday
+              trap: off-by-one
+              text: Count each day after today once.
+            - value: Thursday
+              trap: off-by-one
+              text: Stop on the date of the trip.
+            - value: Friday
+              trap: stopped-early
+              text: A week after Friday is Friday. Go on.
+            - value: Sunday
+              trap: reversed-relation
+              text: The trip is after today. Count on.
+    simpler_case: The first sheet is Friday the 6th. Which day of the week is the 8th?
+leading_question: Which date is one week after the 6th?
+techniques:
+  - look-for-pattern
+  - count-in-order
+leak_phrases:
+  - on a Wednesday
+  - trip is on Wednesday
+solution:
+  - text: "Today is Friday the 6th. Seven days later, the 13th, is Friday again. Count on: the 14th is Saturday, the 15th Sunday, the 16th Monday, the 17th Tuesday, the 18th Wednesday. The trip is on a Wednesday."
+  - picture: pictures/calendar-trip-second-sheet-solution.png
+    alt: "A strip of 13 days in a row, from the left: Friday 6, Saturday 7, Sunday 8, Monday 9, Tuesday 10, Wednesday 11, Thursday 12, Friday 13, Saturday 14, Sunday 15, Monday 16, Tuesday 17, Wednesday 18. The 18th is coloured green."
+    width: 635
+    height: 110
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 4

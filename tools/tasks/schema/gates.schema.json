@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "The thresholds of the gates of a module's tasks",
+  "description": "The thresholds the gates of the writer of tasks hold a module's tasks to, sources/<module>/gates.json: the limits of reading of the learners the module is for, of the words of a trap, of the share of tasks with a picture, of how alike two tasks may be, and of the balance of a topic's pool. A topic may set its own, in topics: the module's thresholds with the topic's in their place, and its words beside the module's.",
+  "type": "object",
+  "properties": {
+    "words_per_sentence": {
+      "$ref": "#/$defs/count",
+      "description": "The most words in a sentence of a statement."
+    },
+    "words_per_statement": {
+      "$ref": "#/$defs/count",
+      "description": "The most words in a statement."
+    },
+    "largest_number": {
+      "type": "number",
+      "description": "The largest number the learner reads — in the statement, in its facts or as an option —, in digits or in words."
+    },
+    "reading_grade": {
+      "type": "number",
+      "description": "The highest Flesch–Kincaid grade of a statement, its words of words counted as one syllable each."
+    },
+    "words": {
+      "$ref": "#/$defs/words",
+      "description": "Words the learners know whatever their syllables, which the reading grade counts as one syllable each; the words of the things a task's pictures show are counted so too."
+    },
+    "trap_words": {
+      "$ref": "#/$defs/count",
+      "description": "The most words in a trap's text."
+    },
+    "trap_digits": {
+      "type": "boolean",
+      "description": "Whether a trap's text may hold a digit."
+    },
+    "picture_share": {
+      "$ref": "#/$defs/percent",
+      "description": "The least share, in percent, of the module's tasks whose statement shows a picture."
+    },
+    "picture_spread": {
+      "$ref": "#/$defs/percent",
+      "description": "How many points a topic's share of tasks with a picture may lie from the share its idea names."
+    },
+    "duplicate_similarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "The Jaccard index of word trigrams at and above which two texts are near duplicates."
+    },
+    "duplicate_counts": {
+      "$ref": "#/$defs/count",
+      "description": "How many counts — a number and the word right after it, \"2 red\" — two texts name one after another in the same order before they are near duplicates: a scene told in the same words and numbers."
+    },
+    "retold_numbers": {
+      "$ref": "#/$defs/count",
+      "description": "How many numbers more than 1 a statement names one after another in the same order as a task of MathTrail's with the same key before it retells that task; with fewer, it retells the task where all its numbers more than 1 are the task's, two or more, and its \"how many\" asks for the same thing."
+    },
+    "retold_places": {
+      "$ref": "#/$defs/count",
+      "description": "How many options a task shares with a task of MathTrail's with the same key, each at the same place, and the same thing its \"how many\" asks for, before it retells that task."
+    },
+    "read_off_share": {
+      "$ref": "#/$defs/percent",
+      "description": "The most share, in percent, of a topic's tasks whose question reads its answer off the picture."
+    },
+    "pool_minimum": {
+      "$ref": "#/$defs/count",
+      "description": "The tasks a topic has before the gates of its pool hold it: the spread of difficulties, the share of pictures, the balance."
+    },
+    "key_position_share": {
+      "$ref": "#/$defs/percent",
+      "description": "The most share, in percent, of a topic's tasks whose key stands at one position of the options."
+    },
+    "american_words": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]+$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z]+( [a-z]+)*$"
+      },
+      "description": "Words of American English that a child in Britain says or spells otherwise, each with the British word or words in its place: the reading gate refuses one, in the singular or a regular plural, in a statement, a fact or an option."
+    },
+    "topics": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/topic"
+      },
+      "description": "A topic's own thresholds, by its ID."
+    }
+  },
+  "required": [
+    "words_per_sentence",
+    "words_per_statement",
+    "largest_number",
+    "reading_grade",
+    "words",
+    "trap_words",
+    "trap_digits",
+    "picture_share",
+    "picture_spread",
+    "duplicate_similarity",
+    "duplicate_counts",
+    "retold_numbers",
+    "retold_places",
+    "read_off_share",
+    "pool_minimum",
+    "key_position_share",
+    "american_words"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "words": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]+(['-][a-z]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "topic": {
+      "type": "object",
+      "properties": {
+        "words_per_sentence": {
+          "$ref": "#/$defs/count"
+        },
+        "words_per_statement": {
+          "$ref": "#/$defs/count"
+        },
+        "largest_number": {
+          "type": "number"
+        },
+        "reading_grade": {
+          "type": "number"
+        },
+        "words": {
+          "$ref": "#/$defs/words"
+        },
+        "trap_words": {
+          "$ref": "#/$defs/count"
+        },
+        "trap_digits": {
+          "type": "boolean"
+        },
+        "picture_spread": {
+          "$ref": "#/$defs/percent"
+        },
+        "duplicate_similarity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "duplicate_counts": {
+          "$ref": "#/$defs/count"
+        },
+        "retold_numbers": {
+          "$ref": "#/$defs/count"
+        },
+        "retold_places": {
+          "$ref": "#/$defs/count"
+        },
+        "read_off_share": {
+          "$ref": "#/$defs/percent"
+        },
+        "pool_minimum": {
+          "$ref": "#/$defs/count"
+        },
+        "key_position_share": {
+          "$ref": "#/$defs/percent"
+        }
+      },
+      "additionalProperties": false,
+      "description": "A topic's thresholds, each in place of the module's; its words are added to the module's."
+    }
+  }
+}

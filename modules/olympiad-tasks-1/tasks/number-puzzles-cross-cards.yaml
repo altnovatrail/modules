@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-cross-cards
+statement:
+  - text: Put each card in one empty box. The row and the column must each add up to 10. Which card goes in the box with the question mark?
+  - picture: pictures/number-puzzles-cross-cards.png
+    alt: "A cross of 5 cells: a row of 3 and a column of 3 that share the middle cell. The row, from left to right: 6, ?, empty. The column, from top to bottom: empty, ?, 2. Below are number cards: 1, 3 and 5."
+    width: 198
+    height: 270
+unknown: The card in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: half-checked
+              text: That fits the row. Check the column too.
+            - value: "4"
+              trap: stopped-early
+              text: The row has one more empty box.
+            - value: "5"
+              trap: half-checked
+              text: That fits the column. Check the row too.
+            - value: "8"
+              trap: stopped-early
+              text: The column has one more empty box.
+    simpler_case: A row has 5 and two empty boxes and adds up to 8. Which two cards of 1, 2 and 4 fit?
+leading_question: Which two cards make 4?
+techniques:
+  - try
+  - list-in-order
+leak_phrases:
+  - question mark is 3
+  - middle is 3
+solution:
+  - text: "The row: 6, the middle and the right box make 10, so the middle and the right box make 4: cards 1 and 3. The column: the top, the middle and 2 make 10, so the top and the middle make 8: cards 3 and 5. The middle card is in both pairs, so it is 3."
+  - picture: pictures/number-puzzles-cross-cards-solution.png
+    alt: "A cross of 5 cells: a row of 3 and a column of 3 that share the middle cell. The row, from left to right: 6, 3, 1. The column, from top to bottom: 5, 3, 2."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 4

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/mirror-and-turn.reference.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-five-sheets-second
+statement:
+  - text: Ama put five sheets on the table, one by one. Which sheet did she put down second?
+  - picture: pictures/mirror-and-turn-five-sheets-second.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A green square at the top left. An orange rectangle at the top. A pink rectangle at the bottom. A blue rectangle on the right. A yellow circle at the bottom right. The green square lies under the orange rectangle. The orange rectangle lies on the green square and lies under the blue rectangle. The pink rectangle lies on the blue rectangle and lies under the yellow circle. The blue rectangle lies on the orange rectangle and lies under the pink rectangle and the yellow circle. The yellow circle lies on the pink rectangle and the blue rectangle."
+    width: 349
+    height: 369
+unknown: Which sheet was put down second.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - green
+          - blue
+          - pink
+          - yellow
+          - orange
+        check:
+          kind: choice
+          key: orange
+          trap_values:
+            - value: green
+              trap: stopped-early
+              text: Green has nothing under it.
+            - value: blue
+              trap: one-clue-only
+              text: Blue lies on the orange sheet.
+            - value: pink
+              trap: one-clue-only
+              text: Pink lies on blue, so it came later.
+            - value: yellow
+              trap: reversed-relation
+              text: Yellow lies on top of the pile.
+    simpler_case: A red sheet lies on a blue sheet. Which was put down first?
+leading_question: Which sheet has nothing under it?
+techniques:
+  - work-backwards
+  - point
+leak_phrases:
+  - orange came second
+  - orange was second
+solution:
+  - text: Green has no sheet under it, so it came first. Orange lies on green. Blue lies on orange, pink on blue, and yellow on top. So orange came second.
+  - picture: pictures/mirror-and-turn-five-sheets-second-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet 1: a green square at the top left. Sheet 2: an orange rectangle at the top. Sheet 3: a blue rectangle on the right. Sheet 4: a pink rectangle at the bottom. Sheet 5: a yellow circle at the bottom right. Sheet 1 lies under sheet 2. Sheet 2 lies on sheet 1 and lies under sheet 3. Sheet 3 lies on sheet 2 and lies under sheet 4 and sheet 5. Sheet 4 lies on sheet 3 and lies under sheet 5. Sheet 5 lies on sheet 3 and sheet 4."
+    width: 349
+    height: 369
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-1
+difficulty: 3

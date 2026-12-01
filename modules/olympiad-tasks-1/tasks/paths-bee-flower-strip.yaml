@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-bee-flower-strip
+statement:
+  - text: Each arrow moves the bee one square that way. The bee does every arrow. Where does it land?
+  - picture: pictures/paths-bee-flower-strip.png
+    alt: "A board of 4 rows and 4 columns. The bee stands at row 4, column 1. A tulip at row 2, column 3; a rose at row 3, column 2; a sunflower at row 3, column 3; a four-leaf clover at row 4, column 3; a mushroom at row 2, column 2. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow down."
+    width: 520
+    height: 248
+unknown: What the bee lands on.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tulip
+          - Sunflower
+          - Rose
+          - Four-leaf clover
+          - Mushroom
+        check:
+          kind: choice
+          key: Sunflower
+          trap_values:
+            - value: Tulip
+              trap: stopped-early
+              text: Do the last arrow too.
+            - value: Rose
+              trap: skipped-a-step
+              text: Touch both right arrows.
+            - value: Four-leaf clover
+              trap: off-by-one
+              text: Count the up arrows again.
+            - value: Mushroom
+              trap: stopped-early
+              text: Follow the strip to its end.
+    simpler_case: "The bee does two arrows: up, right. Where does it land?"
+leading_question: Where is the bee after the two up arrows?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the sunflower
+  - on the sunflower
+solution:
+  - text: "Up, up: the bee is two squares higher. Right, right: it passes the mushroom and reaches the tulip. Down: one square down, on the sunflower. The answer is the sunflower."
+  - picture: pictures/paths-bee-flower-strip-solution.png
+    alt: "A board of 4 rows and 4 columns. The bee stands at row 4, column 1. A sunflower at row 3, column 3. A red line with an arrow goes from the bee through row 3, column 1, then row 2, column 1, then row 2, column 2, then row 2, column 3 to row 3, column 3. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow down."
+    width: 520
+    height: 248
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 2

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/balance.reference.json:
+# edit the source and build again, never this file.
+id: balance-cat-rabbit-mouse
+statement:
+  - text: Which animal is the lightest?
+  - picture: pictures/balance-cat-rabbit-mouse.png
+    alt: "2 balances. Balance 1: on the left pan 1 cat, on the right pan 1 rabbit; the left pan is lower. Balance 2: on the left pan 1 rabbit, on the right pan 1 mouse; the left pan is lower."
+    width: 431
+    height: 230
+unknown: Which animal is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cat
+          - Mouse
+          - Rabbit
+          - They weigh the same
+          - It cannot be told
+        check:
+          kind: choice
+          key: Mouse
+          trap_values:
+            - value: Cat
+              trap: reversed-relation
+              text: The cat is the heaviest animal.
+            - value: Rabbit
+              trap: one-clue-only
+              text: Look at the second balance too.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the balances through the rabbit.
+    simpler_case: A cat is heavier than a rabbit. Which of the two is lighter?
+leading_question: Which animal is on both balances?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - mouse is the lightest
+solution:
+  - text: "Balance 1: the cat is heavier than the rabbit. Balance 2: the rabbit is heavier than the mouse. So the mouse is the lightest."
+skills:
+  primary:
+    - balance
+band: grade-1
+difficulty: 2

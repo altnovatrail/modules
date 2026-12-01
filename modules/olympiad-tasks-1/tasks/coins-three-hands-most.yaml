@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-three-hands-most
+statement:
+  - text: Which hand holds the most money?
+  - picture: pictures/coins-three-hands-most.png
+    alt: "A, on an open hand: 4 yellow coins of 1. B, on an open hand: 1 yellow coin of 5. C, on an open hand: 3 yellow coins of 2."
+    width: 506
+    height: 530
+unknown: Which hand holds the most money.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - B and C
+          - They all hold the same
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: counted-items-not-values
+              text: More coins are not always more money.
+            - value: B
+              trap: judged-by-look
+              text: Small coins can add up to more.
+            - value: B and C
+              trap: missed-case
+              text: Add the coins of each hand.
+            - value: They all hold the same
+              trap: missed-case
+              text: "Add up each hand: they differ."
+    simpler_case: Hand A holds three coins of 1. Hand B holds a coin of 2. Which hand holds more money?
+leading_question: How much money is in hand C?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - C holds the most
+solution:
+  - text: "Add the coins of each hand. A: 1 + 1 + 1 + 1 = 4. B: 5. C: 2 + 2 + 2 = 6. Hand C holds the most money."
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 2

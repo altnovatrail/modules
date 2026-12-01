@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-piggy-least
+statement:
+  - text: Which piggy bank holds the least money?
+  - picture: pictures/coins-piggy-least.png
+    alt: "A, in a piggy bank: 1 yellow coin of 10. B, in a piggy bank: 1 yellow coin of 5 and 1 yellow coin of 2. C, in a piggy bank: 4 yellow coins of 2."
+    width: 598
+    height: 533
+unknown: Which piggy bank holds the least money.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - C
+          - A and B
+          - B
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: counted-items-not-values
+              text: One coin can be worth a lot.
+            - value: C
+              trap: judged-by-look
+              text: Small coins can add up to more.
+            - value: A and B
+              trap: missed-case
+              text: Add every coin in each bank.
+            - value: They all hold the same
+              trap: missed-case
+              text: "Add up each bank: they differ."
+    simpler_case: Bank A holds a coin of 5. Bank B holds three coins of 1. Which bank holds less money?
+leading_question: How much money is in each piggy bank?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - B holds the least
+solution:
+  - text: "Add the coins of each piggy bank. A: 10. B: 5 + 2 = 7. C: 2 + 2 + 2 + 2 = 8. Bank B holds the least money, 7."
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 3

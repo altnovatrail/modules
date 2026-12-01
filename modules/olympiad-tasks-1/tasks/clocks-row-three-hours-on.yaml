@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-row-three-hours-on
+statement:
+  - text: Each clock is the same number of hours after the one before. What time is on the last clock?
+  - picture: pictures/clocks-row-three-hours-on.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock 1: 5:00: the minute hand points at 12, the hour hand points at 5. Clock 2: 8:00: the minute hand points at 12, the hour hand points at 8. Clock 3: 11:00: the minute hand points at 12, the hour hand points at 11. Clock 4: no hands, a question mark in the middle."
+    width: 624
+    height: 174
+unknown: The time on the last clock.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:00"
+          - "11:00"
+          - "2:00"
+          - "1:00"
+          - "8:00"
+        check:
+          kind: choice
+          key: "2:00"
+          trap_values:
+            - value: "12:00"
+              trap: past-twelve
+              text: After twelve comes one, then count on.
+            - value: "11:00"
+              trap: stopped-early
+              text: That clock is drawn. Go one step on.
+            - value: "1:00"
+              trap: off-by-one
+              text: Count the hops, not the start number.
+            - value: "8:00"
+              trap: reversed-relation
+              text: The hours go on, not back.
+    simpler_case: Clocks show 1 o'clock, 3 o'clock, 5 o'clock. What comes next?
+leading_question: How many hours are there from the first clock to the second?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "2 o'clock"
+  - two o'clock
+solution:
+  - text: "From 5 to 8 is 3 hours, and from 8 to 11 is 3 hours. Three hours after 11: 12, 1, 2. The last clock shows 2 o'clock."
+  - picture: pictures/clocks-row-three-hours-on-solution.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock 1: 5:00: the minute hand points at 12, the hour hand points at 5. Clock 2: 8:00: the minute hand points at 12, the hour hand points at 8. Clock 3: 11:00: the minute hand points at 12, the hour hand points at 11. Clock 4: 2:00: the minute hand points at 12, the hour hand points at 2."
+    width: 624
+    height: 174
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 3

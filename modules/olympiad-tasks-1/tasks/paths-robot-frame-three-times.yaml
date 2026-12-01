@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-robot-frame-three-times
+statement:
+  - text: Sami's robot does the two arrows in the frame 3 times. Then it does the last arrow. On which letter does it stop?
+  - picture: pictures/paths-robot-frame-three-times.png
+    alt: "A board of 5 rows and 5 columns. The robot stands at row 5, column 1. Cells marked with letters: A at row 3, column 4; B at row 4, column 3; C at row 2, column 4; D at row 5, column 2; E at row 2, column 5. The program, read from the left: repeat 3 times (arrow up, arrow right), arrow right."
+    width: 534
+    height: 304
+unknown: The letter where the robot stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: off-by-one
+              text: Do the frame three times.
+            - value: B
+              trap: skipped-a-step
+              text: The frame's arrows repeat.
+            - value: C
+              trap: stopped-early
+              text: Do the last arrow too.
+            - value: D
+              trap: skipped-a-step
+              text: Do the arrows in the frame first.
+    simpler_case: The robot does up, right 2 times. Where is it then?
+leading_question: Where is the robot after the frame is done once?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - stops at E
+  - it is at E
+solution:
+  - text: "The frame is up, right. Once: up 1, right 1. Twice: up 2, right 2. Three times: up 3, right 3. Then one more right. The robot stops at E."
+  - picture: pictures/paths-robot-frame-three-times-solution.png
+    alt: "A board of 5 rows and 5 columns. The robot stands at row 5, column 1. Cells marked with letters: E at row 2, column 5. A red line with an arrow goes from the robot through row 4, column 1, then row 4, column 2, then row 3, column 2, then row 3, column 3, then row 2, column 3, then row 2, column 4 to row 2, column 5. The program, read from the left: repeat 3 times (arrow up, arrow right), arrow right."
+    width: 534
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 5

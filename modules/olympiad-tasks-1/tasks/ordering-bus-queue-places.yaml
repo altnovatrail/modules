@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-bus-queue-places
+statement:
+  - text: Children wait for the bus. Ali, Kim and Leo stand where the question marks are. Leo stands just in front of Eva. Kim is not first. In which place is Ali?
+  - picture: pictures/ordering-bus-queue-places.png
+    alt: "5 things in a row, from left to right: a bus, a question mark, a question mark, a girl (Eva), a question mark."
+    width: 468
+    height: 108
+unknown: In which place Ali stands, counted from the bus.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "1"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Leo stands just in front of Eva.
+            - value: "3"
+              trap: answered-other-question
+              text: That is Eva's place. The question asks Ali's.
+            - value: "4"
+              trap: ignored-condition
+              text: Kim is not first. Read that clue again.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues together.
+    simpler_case: Ali and Kim stand in a line. Kim is not last. In which place is Ali?
+leading_question: Where must Leo stand if he is just in front of Eva?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Ali is first
+  - first in the line
+solution:
+  - text: "Leo stands just in front of Eva, so Leo is second. Kim and Ali take the first and the last place. Kim is not first, so Kim is last. Ali is first: place 1."
+  - picture: pictures/ordering-bus-queue-places-solution.png
+    alt: "5 things in a row, from left to right: a bus, a boy (Ali), a boy (Leo), a girl (Eva), a girl (Kim)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 5

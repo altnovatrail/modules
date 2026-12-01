@@ -142,6 +142,124 @@ jobs:
       - name: canvas-verify
         run: sh spec/tools/toolchain/toolchain.sh run just canvas-verify
 
+  # The TypeScript of tools/tasks, the writer of tasks, by the justfile's recipes tasks-lint,
+  # tasks-test, tasks-vuln and tasks-licenses, in the stage toolchain-core, whose Node is the one
+  # package.json names: the tests need nothing of the stage toolchain. Then tasks-sources: each
+  # module with a source holds what its source gives, the tasks the author found good and no other,
+  # and its gates pass, module-kit of the stage checking the format; MathTrail's tasks are not
+  # there to compare with, and the report says so. .github's shared typescript.yml calls recipes
+  # named ci-lint to ci-licenses, which here are the Go code's, so the job is the repository's own. Each recipe installs the packages of the lock file itself, and
+  # tasks-licenses runs spec's recipes from the submodule and reads Sigstore, the registry and
+  # GitHub. Every step runs even when one before it failed, so that each check reports on the first
+  # run. The coverage of tasks-test goes to the job "Tasks coverage" as an artifact of the run.
+  tasks:
+    name: Tasks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
+          persist-credentials: false
+      - id: cache
+        name: Core image from the cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
+          key: toolchain-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
+      - id: toolchain
+        name: Core image
+        env:
+          TOOLCHAIN_STAGE: toolchain-core
+          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain-core.tar
+          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
+              unset TOOLCHAIN_IMAGE_FILE
+          fi
+          sh spec/tools/toolchain/toolchain.sh build
+      - name: Core image to the cache
+        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - name: Free the file of the core image
+        if: ${{ !cancelled() }}
+        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain-core.tar"
+      - name: tasks-lint
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-lint
+      - name: tasks-test
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-test
+      - name: tasks-vuln
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-vuln
+      - name: tasks-licenses
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-licenses
+      - name: tasks-sources
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just tasks-sources
+      # A recipe that wrote no report fails the job, as it owes one. The report is kept a week, so
+      # that "Tasks coverage" can be run again after an outage of Codecov.
+      - name: Coverage report
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tasks-coverage
+          path: coverage/lcov.info
+          retention-days: 7
+          if-no-files-found: error
+
+  # Codecov takes the report of tasks-test by OIDC, with no secret, beside the Go profile that the
+  # coverage job of "Go" sends; it merges the two by the commit. This job alone asks GitHub for the
+  # token, which only Codecov accepts and which grants nothing in the repository, and it runs none
+  # of the repository's code. A pull request from a fork gets no token, and the action sends the
+  # report without one. A failure fails a pull request, so that a missing codecov/patch has its
+  # reason in sight; on main it does not fail the run, so that an outage of Codecov holds back no
+  # release. The CLI and its sum are those of .github's go.yml at the release ci.yml pins, and are
+  # raised by hand, together, with it.
+  tasks-coverage:
+    name: Tasks coverage
+    needs: tasks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: ${{ github.event_name != 'pull_request' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tasks-coverage
+          path: coverage
+      - name: Codecov CLI
+        env:
+          CLI_VERSION: v11.3.2
+          CLI_SHA256: 8e1bfb71661378530f6ea21e82b414095899e565cbb4cf555c613064be17b973
+        run: |
+          cli="$RUNNER_TEMP/codecov"
+          curl -fsSL --proto "=https" --proto-redir "=https" --retry 3 --retry-all-errors \
+              -o "$cli" "https://cli.codecov.io/${CLI_VERSION}/linux/codecov"
+          echo "${CLI_SHA256}  ${cli}" | sha256sum --check --strict
+          chmod +x "$cli"
+      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        with:
+          binary: ${{ runner.temp }}/codecov
+          use_oidc: true
+          files: coverage/lcov.info
+          disable_search: true
+          plugins: noop
+          disable_telem: true
+          fail_ci_if_error: true
+
   # The tree of modules/ and every module, by module-kit check and build, and each against its
   # published versions by module-kit diff — the index of the newest release, checked by
   # release-verify, or --first before the first release; diff's status is the job's. The tests of

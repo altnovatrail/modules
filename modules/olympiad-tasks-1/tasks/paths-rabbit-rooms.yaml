@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-rabbit-rooms
+statement:
+  - text: Each room has walls, and some walls have gaps. The rabbit hops only through gaps. Which food can it get to?
+  - picture: pictures/paths-rabbit-rooms.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: rabbit, apple, strawberry. Row 2 from the left: empty, pear, pair of cherries. Row 3 from the left: empty, empty, carrot. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 2, column 1; between row 2, column 1 and row 3, column 1; between row 3, column 1 and row 3, column 2; between row 3, column 2 and row 3, column 3; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 2, column 3; between row 2, column 2 and row 2, column 3."
+    width: 223
+    height: 223
+unknown: Which food the rabbit can reach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Carrot
+          - Apple
+          - Pear
+          - Strawberry
+          - Pair of cherries
+        check:
+          kind: choice
+          key: Carrot
+          trap_values:
+            - value: Apple
+              trap: judged-by-look
+              text: The apple is near, but walled off.
+            - value: Pear
+              trap: ignored-condition
+              text: Look for a gap into that room.
+            - value: Strawberry
+              trap: ignored-condition
+              text: No gap leads from the rabbit there.
+            - value: Pair of cherries
+              trap: ignored-condition
+              text: A wall stands under the cherries.
+    simpler_case: A rabbit is in a room with one gap, into a room with a pear. Can it reach the pear?
+leading_question: Which gap can the rabbit go through first?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - reach the carrot
+  - gets the carrot
+  - the carrot
+solution:
+  - text: From the rabbit the only gap is down. Go down, down again, then right and right. The way ends at the carrot. The other food is in rooms the rabbit cannot get into. The answer is the carrot.
+  - picture: pictures/paths-rabbit-rooms-solution.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: rabbit, apple, strawberry. Row 2 from the left: empty, pear, pair of cherries. Row 3 from the left: empty, empty, carrot. Every cell is a room with walls on all its sides. Openings in the walls: between row 1, column 1 and row 2, column 1; between row 2, column 1 and row 3, column 1; between row 3, column 1 and row 3, column 2; between row 3, column 2 and row 3, column 3; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 2, column 3; between row 2, column 2 and row 2, column 3. A red line with an arrow goes from row 1, column 1 through row 2, column 1, then row 3, column 1, then row 3, column 2 to row 3, column 3."
+    width: 223
+    height: 223
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 2

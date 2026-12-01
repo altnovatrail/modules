@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-cross-of-twelve
+statement:
+  - text: The row and the column each add up to 12. Which number goes in the box with the question mark?
+  - picture: pictures/number-puzzles-cross-of-twelve.png
+    alt: "A cross of 5 cells: a row of 3 and a column of 3 that share the middle cell. The row, from left to right: 6, empty, 1. The column, from top to bottom: ?, empty, 3."
+    width: 198
+    height: 198
+unknown: The number in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "9"
+              trap: stopped-early
+              text: Find the middle box first.
+            - value: "5"
+              trap: wrong-part
+              text: That number goes in the middle box.
+            - value: "7"
+              trap: stopped-early
+              text: Take away the bottom number too.
+            - value: "3"
+              trap: off-by-one
+              text: Count on again to the sum.
+    simpler_case: A column has 2, an empty box and 3. It adds up to 9. What goes in the box?
+leading_question: Which line has only one empty box?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - question mark is 4
+solution:
+  - text: "The row has 6 and 1. 6 + 1 = 7, and 5 more make 12, so the middle is 5. The column now has 5 and 3. 5 + 3 = 8, and 4 more make 12. So the question mark is 4."
+  - picture: pictures/number-puzzles-cross-of-twelve-solution.png
+    alt: "A cross of 5 cells: a row of 3 and a column of 3 that share the middle cell. The row, from left to right: 6, 5, 1. The column, from top to bottom: 4, 5, 3."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 3

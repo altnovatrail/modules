@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-second-sunday-game
+statement:
+  - text: Theo's team plays on the second Sunday of the month. The next game is 10 days later. What is its date?
+  - picture: pictures/calendar-second-sunday-game.png
+    alt: "A calendar page for October: 31 days in 5 rows of weeks, in 7 columns headed, from left to right: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, ?. Row 1: empty, empty, empty, empty, 1, 2, 3. Row 2: 4, 5, 6, 7, 8, 9, 10. Row 3: 11, 12, 13, 14, 15, 16, 17. Row 4: a blot, a blot, a blot, a blot, 22, 23, 24. Row 5: 25, 26, 27, 28, 29, 30, 31."
+    width: 472
+    height: 360
+givens:
+  - The team plays on the second Sunday
+  - The next game is 10 days later
+unknown: The date of the team's next game.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          trap_values:
+            - value: "13"
+              trap: wrong-start
+              text: The second Sunday, not the first.
+            - value: "17"
+              trap: stopped-early
+              text: That is one week. Go three more days.
+            - value: "19"
+              trap: off-by-one
+              text: Do not count the game day itself.
+            - value: "12"
+              trap: wrong-start
+              text: Second Sunday means a Sunday, not a date.
+    simpler_case: The first Sunday is the 3rd. What is the date 7 days later?
+leading_question: Which column is Sunday's?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - the 20th
+solution:
+  - text: Saturday's column is just before the hidden name, so that column is Sunday. Its dates are the 3rd, the 10th and the 17th. The second Sunday is the 10th. Ten days later is one week to the 17th, then 18, 19, 20. The next game is on the 20th.
+  - picture: pictures/calendar-second-sunday-game-solution.png
+    alt: "A calendar page for October: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Friday, and the dates follow in order, a row for each week, up to the 31st. The 10th is coloured yellow. The 20th is coloured green."
+    width: 472
+    height: 360
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 5

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-row-of-four-shared-gone
+statement:
+  - text: Diego laid four squares in a row. He took one stick away. The empty place shows where it was. How many squares are still whole?
+  - picture: pictures/matchsticks-row-of-four-shared-gone.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 0) to (4, 0); 4 matches end to end from (0, 1) to (4, 1). Standing upright: one match from (0, 0) to (0, 1); one match from (1, 0) to (1, 1); one match from (3, 0) to (3, 1); one match from (4, 0) to (4, 1). Empty places drawn dashed, with no match in them: from (2, 0) to (2, 1)."
+    width: 240
+    height: 90
+unknown: How many squares are still whole.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "3"
+              trap: missed-case
+              text: That stick was a side of two squares.
+            - value: "4"
+              trap: ignored-condition
+              text: One stick has gone from the row.
+            - value: "12"
+              trap: counted-the-picture-not-the-question
+              text: Count the squares, not the sticks.
+            - value: "1"
+              trap: missed-case
+              text: The end squares keep all their sticks.
+    simpler_case: Two squares side by side lose the stick between them. How many whole squares are left?
+leading_question: Which squares had the empty place as a side?
+techniques:
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - two squares are whole
+  - "2 squares are whole"
+solution:
+  - text: The empty place stood between the second and the third square. It was a side of both, so both are broken. The first and the last square are whole. So 2 squares are whole.
+skills:
+  primary:
+    - matchsticks
+band: grade-1
+difficulty: 3

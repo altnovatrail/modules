@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-letter-nine-days
+statement:
+  - text: Lina posts a letter on the envelope day. It reaches her pen pal 9 days later. On which date does it reach her?
+  - picture: pictures/calendar-letter-nine-days.png
+    alt: "A strip of 14 days in a row, from the left: 6, 7, 8, 9, 10, 11, 12, 13, 14, a blot, a blot, a blot, a blot, 19. The 8th has an envelope drawn on it."
+    width: 640
+    height: 80
+givens:
+  - The letter takes 9 days
+unknown: The date when the letter reaches Lina's pen pal.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "17"
+          trap_values:
+            - value: "16"
+              trap: off-by-one
+              text: The envelope day is not one of them.
+            - value: "18"
+              trap: wrong-start
+              text: This counts from the day after the envelope.
+            - value: "15"
+              trap: stopped-early
+              text: That is one week on. Nine is more.
+            - value: "11"
+              trap: wrong-operation
+              text: A week is seven days, not one.
+    simpler_case: The envelope is on the 8th. What is the date 3 days later?
+leading_question: What is the date one week after the envelope day?
+techniques:
+  - count-in-order
+  - look-for-pattern
+leak_phrases:
+  - the 17th
+solution:
+  - text: "The envelope is on the 8th. One week later is the 15th. Two more days: 16, 17. The letter reaches her on the 17th."
+  - picture: pictures/calendar-letter-nine-days-solution.png
+    alt: "A strip of 14 days in a row, from the left: 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19. The 8th has an envelope drawn on it. The 17th is coloured green."
+    width: 640
+    height: 80
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 2
