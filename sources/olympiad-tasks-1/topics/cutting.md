@@ -48,15 +48,18 @@ together is pieces; cutting a log or a rope in a line is posts-and-gaps.
    8 (counted-the-picture-not-the-question: counted the squares); 1
    (ignored-condition: took the sheet as whole).
 2. Difficulty 2. "Which cut makes two parts of the same shape?"
-   Picture: cut — a shape of 8 squares in steps, which only one of the options
-   cuts into two parts of one shape; five picture options A to E, each the shape
-   with its cut drawn.
+   Picture: cut — a shape of 8 squares, `["####","###.","#..."]`: a row of 4,
+   a row of 3 and 1 square below, which only one of the options cuts into two
+   parts of one shape; five picture options A to E, each the shape with its cut
+   drawn.
    Given: `{"ask": "right-cut", "k": 2}`, givens none; picture options (`choices`),
    five cut scenes of the shape.
-   Answer: D, two parts of one shape, one turned round. Options: A to E.
+   Answer: D, two T-shaped parts of 4 squares, one turned round: the left
+   column with the square beside its middle, and the top row's last three with
+   the square under their middle. Options: A to E.
    Trap: A (wrong-shape: parts of 3 and 5 squares); B and C (half-checked: 4
-   squares each, different shapes); E (judged-by-look: two parts that are each
-   other in a mirror, which only turning one over lays on the other).
+   squares each, different shapes — the top row against an L, an L against a
+   zigzag); E (wrong-shape: parts of 5 and 3 squares that look about even).
 3. Difficulty 3. "This shape is cut into two equal parts. How many squares are in each part?"
    Picture: cut — a shape of 10 squares in steps, with no cut drawn.
    Given: `{"ask": "part-size", "k": 2}`, givens none; number options.

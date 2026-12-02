@@ -1,0 +1,733 @@
+[
+  {
+    "id": "rules-machine-takes-away-five",
+    "topic": "rules",
+    "difficulty": 1,
+    "statement": "Lina drops a number into the machine. Which number does the machine give back?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-5"
+          ],
+          "values": [
+            13,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "output"
+    },
+    "options": [
+      {
+        "number": 18
+      },
+      {
+        "number": 13
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 5
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "wrong-operation",
+        "text": "The box takes away. Look at its sign."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That number goes in. Now follow the box."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count back again, one at a time."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is the box's number, not the answer."
+      }
+    ],
+    "solution": "The box says take away 5. 13 take away 5 is 8. The machine gives back 8.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-5"
+          ],
+          "values": [
+            13,
+            8
+          ]
+        }
+      ]
+    },
+    "unknown": "The number that comes out of the machine.",
+    "leading_question": "What does the box do to a number?",
+    "simpler_case": "A box takes away 2. What comes out when 5 goes in?",
+    "techniques": [
+      "point"
+    ],
+    "leak_phrases": [
+      "eight",
+      "gives back 8",
+      "8 comes out"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9d6a58a5dfb56f15ebccfcccdbd6de6921d0243235b149f975b833a28528f406",
+      "idea": "f5cbc400836879cc31fe09322d082fe20738c066c36d306b8fbee12f1a7c48b3",
+      "date": "2026-12-02"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "blind",
+        "date": "2026-12-02",
+        "digest": "5e9e29f4278fe63339c4300400d8c85b327408cefdd1e7857da235077ed48184",
+        "note": "chose C, the key is C: The machine's box says -5, and 13 goes in: 13 - 5 = 8.; reading: ok; 'machine' and 'gives back' are easy, and the picture of in, the -5 box and out with a ? makes the task clear."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "originality",
+        "date": "2026-12-02",
+        "digest": "5e9e29f4278fe63339c4300400d8c85b327408cefdd1e7857da235077ed48184",
+        "note": "original; tone: ok; A plain one-box number machine (13, take away 5), a textbook type, not one known problem; the idea's first example adds 4 to 6, so story, numbers and box differ. The words to the wrong options are kind and point at the sign, the box and the counting."
+      }
+    }
+  },
+  {
+    "id": "rules-stars-to-hearts",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "Every star in the row turns into a heart and a moon. How many hearts does the row have after that?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            {
+              "shape": "star",
+              "color": "yellow"
+            }
+          ],
+          "to": [
+            {
+              "shape": "heart",
+              "color": "red"
+            },
+            {
+              "shape": "moon",
+              "color": "blue"
+            }
+          ]
+        }
+      ],
+      "mode": "all",
+      "word": [
+        {
+          "shape": "star",
+          "color": "yellow"
+        },
+        {
+          "shape": "heart",
+          "color": "red"
+        },
+        {
+          "shape": "star",
+          "color": "yellow"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "count-after",
+      "steps": 1,
+      "of": {
+        "shape": "heart",
+        "color": "red"
+      }
+    },
+    "options": [
+      {
+        "number": 5
+      },
+      {
+        "number": 1
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 3
+      }
+    ],
+    "key": 4,
+    "units": [
+      "heart",
+      "hearts"
+    ],
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "Count only the hearts, not the moons."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "The stars turn into hearts too."
+      },
+      {
+        "trap": "changed-one-only",
+        "text": "Change the second star as well."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Touch each heart once as you count."
+      },
+      null
+    ],
+    "solution": "Each star becomes a heart and a moon. The heart in the middle stays. The row is heart, moon, heart, heart, moon. It has 3 hearts.",
+    "solution_scene": {
+      "kind": "states",
+      "strip": [
+        {
+          "shape": "heart",
+          "color": "red"
+        },
+        {
+          "shape": "moon",
+          "color": "blue"
+        },
+        {
+          "shape": "heart",
+          "color": "red"
+        },
+        {
+          "shape": "heart",
+          "color": "red"
+        },
+        {
+          "shape": "moon",
+          "color": "blue"
+        }
+      ]
+    },
+    "unknown": "How many hearts the row has after the stars change.",
+    "leading_question": "What does each star turn into?",
+    "simpler_case": "The row is star, heart. Every star turns into a heart and a moon. How many hearts are there?",
+    "techniques": [
+      "point",
+      "draw"
+    ],
+    "leak_phrases": [
+      "three hearts",
+      "3 hearts"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9d6a58a5dfb56f15ebccfcccdbd6de6921d0243235b149f975b833a28528f406",
+      "idea": "f5cbc400836879cc31fe09322d082fe20738c066c36d306b8fbee12f1a7c48b3",
+      "date": "2026-12-02"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "blind",
+        "date": "2026-12-02",
+        "digest": "0b70f327303c3ac431ec987d71231316eb06c4dcd784937fdb414697118f3236",
+        "note": "chose E, the key is E: Start is star, heart, star. Each of the two stars becomes heart and moon; the heart has no card, so it stays. The row is heart, moon, heart, heart, moon: 3 hearts.; reading: ok; the line under the picture ('Each step changes every picture of the row at once, by its card') is long for a six-year-old, but the statement alone already says what happens. Counting only the two new hearts (2) is the slip the task tests, not a fair reading: the question asks how many hearts the row has."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "originality",
+        "date": "2026-12-02",
+        "digest": "0b70f327303c3ac431ec987d71231316eb06c4dcd784937fdb414697118f3236",
+        "note": "original; tone: ok; Star becomes heart and moon, with a heart already in the row that stays, and the question counts only the hearts. The idea's bead card counts the whole row's length, so the rule, the things and the question all differ. No other task of the topic is close."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-what-went-in",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Ravi put a number into the machine. Which number did he put in?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-6",
+            "+8"
+          ],
+          "values": [
+            "?",
+            null,
+            14
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "input"
+    },
+    "options": [
+      {
+        "number": 12
+      },
+      {
+        "number": 16
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 20
+      },
+      {
+        "number": 14
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "wrong-operation",
+        "text": "Going back, do the opposite of each box."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Go back through the first box too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Undo the box that adds as well."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That number comes out. Find what goes in."
+      }
+    ],
+    "solution": "Go back from the end. The last box adds 8, so take away 8: 14 - 8 = 6. The first box takes away 6, so add 6: 6 + 6 = 12. Check: 12 - 6 = 6, and 6 + 8 = 14. Ravi put in 12.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-6",
+            "+8"
+          ],
+          "values": [
+            12,
+            6,
+            14
+          ]
+        }
+      ]
+    },
+    "unknown": "The number that went into the machine.",
+    "leading_question": "What number was there before the last box added 8?",
+    "simpler_case": "A box adds 3, and 10 comes out. What went in?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "twelve",
+      "12 went in",
+      "put in 12"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9d6a58a5dfb56f15ebccfcccdbd6de6921d0243235b149f975b833a28528f406",
+      "idea": "f5cbc400836879cc31fe09322d082fe20738c066c36d306b8fbee12f1a7c48b3",
+      "date": "2026-12-02"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "blind",
+        "date": "2026-12-02",
+        "digest": "43ea45de2e30314c3046fa3a894d0bfa97491869490f25fac29850c7531504c4",
+        "note": "chose A, the key is A: Work back from 14: undo +8 to get 6, undo -6 to get 12. Check: 12 - 6 = 6, 6 + 8 = 14.; reading: ok; a child may need to try the options forward, which works too and reaches the same 12."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "originality",
+        "date": "2026-12-02",
+        "digest": "43ea45de2e30314c3046fa3a894d0bfa97491869490f25fac29850c7531504c4",
+        "note": "original; tone: ok; Works backwards through two boxes (-6, +8, 14 comes out); the idea's example uses one box (+5, 12 comes out). A common work-backwards type, not a retelling of one contest problem."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-lost-sticker",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "A sticker fell off the second box of the machine. What does that box do?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+8",
+            "?"
+          ],
+          "values": [
+            7,
+            null,
+            12
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "op"
+    },
+    "options": [
+      {
+        "text": "+5"
+      },
+      {
+        "text": "+3"
+      },
+      {
+        "text": "+8"
+      },
+      {
+        "text": "-3"
+      },
+      {
+        "text": "-2"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "Do the first box before this one."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The number gets smaller here. Look again."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is the first box. Find the second."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Find the middle number, then count back again."
+      }
+    ],
+    "solution": "7 goes into the first box: 7 + 8 = 15. The second box turns 15 into 12. 12 is 3 less than 15. So the box takes away 3: -3.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+8",
+            "-3"
+          ],
+          "values": [
+            7,
+            15,
+            12
+          ]
+        }
+      ]
+    },
+    "unknown": "What the second box does.",
+    "leading_question": "What number comes out of the first box?",
+    "simpler_case": "One box turns 6 into 4. What does the box do?",
+    "techniques": [
+      "point",
+      "try"
+    ],
+    "leak_phrases": [
+      "takes away 3",
+      "take away three",
+      "minus 3"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9d6a58a5dfb56f15ebccfcccdbd6de6921d0243235b149f975b833a28528f406",
+      "idea": "f5cbc400836879cc31fe09322d082fe20738c066c36d306b8fbee12f1a7c48b3",
+      "date": "2026-12-02"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "blind",
+        "date": "2026-12-02",
+        "digest": "aa6ea940d271f50aec96f682b3e9aa4dcdf91494ad9f13525f99ba08fb8503ad",
+        "note": "chose D, the key is D: 7 goes in and +8 makes 15; the out is 12, so the second box takes away 3: -3.; reading: ok; 'a sticker fell off' is clear with the dashed box showing ?, though a child may need a word of help with 'sticker'."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "originality",
+        "date": "2026-12-02",
+        "digest": "aa6ea940d271f50aec96f682b3e9aa4dcdf91494ad9f13525f99ba08fb8503ad",
+        "note": "original; tone: ok; Finds the missing box (+8, then ?, from 7 to 12, so -3). The idea has no example of this question, and the sticker that fell off is a gentle, original framing."
+      }
+    }
+  },
+  {
+    "id": "rules-two-cards-two-steps",
+    "topic": "rules",
+    "difficulty": 5,
+    "statement": "In each step, every bead changes by its card, all at once. Which row do you get after two steps?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            {
+              "ball": "red"
+            }
+          ],
+          "to": [
+            {
+              "ball": "blue"
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "ball": "blue"
+            }
+          ],
+          "to": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            }
+          ]
+        }
+      ],
+      "mode": "all",
+      "word": [
+        {
+          "ball": "red"
+        },
+        {
+          "ball": "blue"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "after",
+      "steps": 2
+    },
+    "options": [
+      {
+        "scene": {
+          "kind": "states",
+          "strip": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "states",
+          "strip": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "states",
+          "strip": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "blue"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "states",
+          "strip": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            }
+          ]
+        }
+      },
+      {
+        "scene": {
+          "kind": "states",
+          "strip": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "red"
+            }
+          ]
+        }
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "That is after one step. Do one more."
+      },
+      null,
+      {
+        "trap": "changed-one-only",
+        "text": "Change every blue bead, not just the first."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Each bead changes only once a step."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the steps: there are only two."
+      }
+    ],
+    "solution": "Step 1: red becomes blue, and blue becomes blue and red. The row is blue, blue, red. Step 2: each blue becomes blue and red, and the red becomes blue. The row is blue, red, blue, red, blue. That is B.",
+    "solution_scene": {
+      "kind": "states",
+      "strip": [
+        {
+          "ball": "blue"
+        },
+        {
+          "ball": "red"
+        },
+        {
+          "ball": "blue"
+        },
+        {
+          "ball": "red"
+        },
+        {
+          "ball": "blue"
+        }
+      ]
+    },
+    "unknown": "The row after two steps.",
+    "leading_question": "What is the row after the first step?",
+    "simpler_case": "Every red bead becomes a blue bead. The row is red, red, blue. What is the row after one step?",
+    "techniques": [
+      "draw",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "blue, red, blue, red, blue",
+      "The answer is B"
+    ],
+    "made": {
+      "agent": "claude-opus-5.5",
+      "prompt": "9d6a58a5dfb56f15ebccfcccdbd6de6921d0243235b149f975b833a28528f406",
+      "idea": "f5cbc400836879cc31fe09322d082fe20738c066c36d306b8fbee12f1a7c48b3",
+      "date": "2026-12-02"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "blind",
+        "date": "2026-12-02",
+        "digest": "c9091b59bdb6222ff5f3867f764cc5d63799182cfaf37c52676327de42df1189",
+        "note": "chose B, the key is B: Cards: red becomes blue, blue becomes blue then red. Start red, blue. Step 1: blue, blue, red. Step 2: blue red, blue red, blue = blue, red, blue, red, blue, which is row B.; reading: ok; 'bead', 'card' and 'all at once' may need help for a grade 1 reader, and the beads in the options are small, so a child has to count colours carefully, but nothing leads to another option."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "originality",
+        "date": "2026-12-02",
+        "digest": "c9091b59bdb6222ff5f3867f764cc5d63799182cfaf37c52676327de42df1189",
+        "note": "original; tone: ok; The two cards (red becomes blue; blue becomes blue and red) are the well-known Lindenmayer / Fibonacci 'algae' rewriting rule. Here it is a bead-card puzzle of only two steps, a common type of Kangaroo-style rule tasks, and no particular contest problem is retold. It differs from the idea's one-card example in its cards, its question (the row, not the length) and its options."
+      }
+    }
+  }
+]
