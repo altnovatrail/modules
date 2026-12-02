@@ -1,7 +1,7 @@
 ---
 id: mirror-and-turn
 title: Mirrors, folds and turns
-prerequisites: [pieces]
+prerequisites: [pieces, views]
 kinds: [figure, fold, overlay, layers, choices]
 picture: 100
 solver: [figure, fold, overlay, layers]

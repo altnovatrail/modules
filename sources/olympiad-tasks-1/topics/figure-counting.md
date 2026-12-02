@@ -1,7 +1,7 @@
 ---
 id: figure-counting
 title: How many triangles or squares
-prerequisites: [count-objects]
+prerequisites: [count-objects, cutting]
 kinds: [countfig, grid, dotgrid]
 picture: 100
 solver: countfig

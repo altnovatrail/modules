@@ -1,7 +1,7 @@
 ---
 id: cubes-and-dice
 title: Cubes and dice
-prerequisites: [count-objects]
+prerequisites: [count-objects, views]
 kinds: [cubes, die]
 picture: 100
 solver: [cubes, die]
