@@ -77,7 +77,7 @@ shape-sums; here a shape stands for a letter or a digit and nothing is added.
    of O.
    Given: `{"ask": "mend"}`, givens none; text options.
    Answer: DOG. Options: DOG, DIG, GOD, FOG, DOT.
-   Trap: DIG (half-checked: took a code that differs in both shapes); GOD
+   Trap: DIG (half-checked: took a code that needs both shapes changed); GOD
    (wrong-order); FOG (wrong-part: misread the first code); DOT (wrong-part:
    misread the last code).
 
@@ -87,7 +87,7 @@ shape-sums; here a shape stands for a letter or a digit and nothing is added.
 - missed-case: leaves out a shape, a letter or a code.
 - counted-items-not-values: counts the letters of a word where the question counts its shapes.
 - off-by-one: counts one shape too many or too few.
-- half-checked: mends the wrong code to a code of the key that differs from it in both shapes, not in one.
+- half-checked: mends the wrong code to a code of the key that needs both its shapes changed, not one.
 - judged-by-look: guesses a shape's letter by its look, not by the key.
 
 ## Ways
@@ -126,7 +126,9 @@ shape you can see.
 - `mend` (codes): the word the note says once its one code not in the key is mended to the one code of the key that differs from it in one shape; question members none; givens none; reads the key and the note; the answer {text}. Only at difficulty 5.
 
 ## Not allowed
-- a word of more than four letters, a word a child of six does not know, or any unkind word;
+- a word of more than four letters, a word a child of six does not know, or any unkind word — in the options too: a wrong option is a short word the child knows (TIP for TOP), or the note's own letters in another order, a word or not (POT or PTO for TOP, TAC for CAT); never a rare word such as AMP, nor a made-up one that is not the note's letters reordered, such as NOTS for POTS;
+- two tasks of the topic told the same way: each task has its own story — a note found, a label on a box, a card for a friend, a sign on a door — and its own sentences, not a reference task's with the name and the word swapped; the keys vary too — shapes, arrows, digits, colours that tell two circles apart, pairs of shapes — and a key whose pairs are mirrors (circle, square and square, circle) serves one task of the pool, not two;
+- words to a wrong option that a child of six does not say, such as "differs": say "needs two shapes changed";
 - a key of more than six lines, or a code of more than three shapes;
 - a note with no gaps between its codes, a code square or a grid that reads in another order;
 - two options that are both readings of a smudged note;

@@ -38,13 +38,13 @@ number-puzzles; finding a thing beside another is positions.
 - a sum in a frame tells a square (difficulty 5)
 
 ## Examples
-1. Difficulty 1. "Every row and column has an apple, a pear and a plum. What goes in the square with ?"
-   Picture: puzzlegrid — 3 by 3: row 1 apple, pear, plum; row 2 pear, plum,
-   apple; row 3 plum, apple, "?".
+1. Difficulty 1. "Every row and column has an apple, a pear and a kiwi. What goes in the square with ?"
+   Picture: puzzlegrid — 3 by 3: row 1 apple, pear, kiwi; row 2 pear, kiwi,
+   apple; row 3 kiwi, apple, "?".
    Given: `{"ask": "in-cell"}`, givens none; thing options.
-   Answer: pear. Options: apple, pear, plum, banana, It cannot be told.
-   Trap: apple (last-seen: repeated the fruit beside the "?"); plum
-   (missed-case: missed the plum already in the row); It
+   Answer: pear. Options: apple, pear, kiwi, banana, It cannot be told.
+   Trap: apple (last-seen: repeated the fruit beside the "?"); kiwi
+   (missed-case: missed the kiwi already in the row); It
    cannot be told (ignored-condition: forgot that a row holds each fruit once); banana
    (ignored-condition: a fruit the rule does not take).
 2. Difficulty 2. "Each row and each column has each shape once. Which shape goes in the square with ?"
