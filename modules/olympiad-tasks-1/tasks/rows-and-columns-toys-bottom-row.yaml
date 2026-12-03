@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-toys-bottom-row
+statement:
+  - text: Look at the toys. Each row holds a kite, a drum and a bell. Each column does too. Which toy is missing at the question mark?
+  - picture: pictures/rows-and-columns-toys-bottom-row.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, a drum, empty. Row 2 from the left: a bell, empty, a drum. Row 3 from the left: a drum, ?, a kite."
+    width: 234
+    height: 234
+unknown: Which toy goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bell
+          - Kite
+          - Drum
+          - Balloon
+          - It cannot be told
+        check:
+          kind: choice
+          key: Bell
+          trap_values:
+            - value: Kite
+              trap: last-seen
+              text: The kite is already in this row.
+            - value: Drum
+              trap: missed-case
+              text: The drum is already in this row.
+            - value: Balloon
+              trap: ignored-condition
+              text: The table holds only kites, drums and bells.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: Each row holds every toy once.
+    simpler_case: A row has a cup, a spoon and one empty square. Each row has a cup, a spoon and a pot. What goes in it?
+leading_question: Which toys does the bottom row have already?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the bell goes there
+  - it is the bell
+solution:
+  - text: The bottom row has a drum and a kite. It still needs a bell. The answer is the bell.
+  - picture: pictures/rows-and-columns-toys-bottom-row-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a kite, a drum, a bell. Row 2 from the left: a bell, a kite, a drum. Row 3 from the left: a drum, a bell, a kite."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 1

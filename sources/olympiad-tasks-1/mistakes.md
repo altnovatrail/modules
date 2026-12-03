@@ -2,35 +2,35 @@
 
 The one catalogue of mistakes for olympiad-tasks-1: each id has one meaning, and every topic's Mistakes, and every "Trap:" of its examples, uses only these ids. A line says what the child does wrong, then the topics that use the id.
 
-- off-by-one: lands one place, step or thing too far or too short: counts the start (today, the start hour, the start square) as a step, gives a gap to every post in a line, or misses or adds one when counting on. Topics: balance, calendar, clocks, coins, compare-groups, count-objects, dominoes, matchsticks, number-puzzles, ordering, paths, patterns, pieces, posts-and-gaps, shape-sums, sure-to-get.
+- off-by-one: lands one place, step or thing too far or too short: counts the start (today, the start hour, the start square) as a step, gives a gap to every post in a line, or misses or adds one when counting on. Topics: attributes, balance, calendar, ciphers, clocks, coins, compare-groups, count-objects, cutting, dominoes, legs-and-ears, matchsticks, number-puzzles, ordering, paths, patterns, pieces, positions, posts-and-gaps, rules, shape-sums, sure-to-get, views.
 - ring-as-line: forgets that a ring closes, so the last place stands next to the first: gives a ring one gap fewer than points, or stops at the end of a ring. Topics: alternation, posts-and-gaps.
-- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: balance, coins, count-objects, cubes-and-dice, enumeration, figure-counting, matchsticks, mirror-and-turn, number-puzzles, shape-sums.
+- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: attributes, balance, ciphers, coins, count-objects, cubes-and-dice, cutting, enumeration, figure-counting, legs-and-ears, matchsticks, mirror-and-turn, number-puzzles, rows-and-columns, shape-sums, views.
 - only-small: counts the small pieces the lines cut and no figure made of several, such as the whole. Topics: figure-counting.
 - double-count: counts one thing twice: a shared side, the child in the middle, a figure from another corner, A with B and B with A. Topics: count-objects, cubes-and-dice, enumeration, figure-counting, matchsticks, ordering.
-- stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: calendar, clocks, dominoes, mirror-and-turn, number-puzzles, paths, pieces, posts-and-gaps, shape-sums, sure-to-get.
+- stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: calendar, clocks, dominoes, legs-and-ears, mirror-and-turn, number-puzzles, paths, pieces, positions, posts-and-gaps, rows-and-columns, rules, shape-sums, sure-to-get.
 - first-found-not-best: takes the first way that works, not the fewest coins or the shortest path. Topics: coins, paths.
-- one-clue-only: answers from one balance, clue, group or card and ignores the others. Topics: balance, compare-groups, count-objects, mirror-and-turn, ordering.
-- answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: alternation, clocks, compare-groups, cubes-and-dice, dominoes, ordering, pieces, shape-sums.
-- counted-the-picture-not-the-question: answers from what is drawn when the question asks for more or other: all the balls, the sticks or beads drawn of a longer row, the ticks of a line. Topics: alternation, balance, count-objects, enumeration, matchsticks, patterns, posts-and-gaps, sure-to-get.
-- counted-items-not-values: counts things one each instead of their worth: coins, darts, bricks, shapes, towers. Topics: coins, cubes-and-dice, number-puzzles, shape-sums.
+- one-clue-only: answers from one balance, clue, group, card, sign, row or column and ignores the others. Topics: attributes, balance, compare-groups, count-objects, mirror-and-turn, ordering, rows-and-columns, views, who-has-what.
+- answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: alternation, clocks, compare-groups, cubes-and-dice, cutting, dominoes, legs-and-ears, ordering, pieces, positions, rows-and-columns, rules, shape-sums, who-has-what.
+- counted-the-picture-not-the-question: answers from what is drawn when the question asks for more or other: all the balls, the sticks or beads drawn of a longer row, the ticks of a line. Topics: alternation, attributes, balance, count-objects, cutting, enumeration, matchsticks, patterns, positions, posts-and-gaps, sure-to-get.
+- counted-items-not-values: counts things one each instead of their worth: coins, darts, bricks, shapes, towers, the animals for their legs, the letters for their shapes. Topics: ciphers, coins, cubes-and-dice, legs-and-ears, number-puzzles, shape-sums.
 - things-not-kinds: mixes up things and kinds, counting the kinds where the question counts the things, or the other way round. Topics: count-objects.
 - kind-too-narrow: counts or compares only part of the kind asked: only the fish of "animals", only the footballs of "balls". Topics: compare-groups, count-objects.
-- wrong-operation: adds where the task takes away, halves or groups, or takes one total from another: 4 + 2 for 4 lots of 2, 8 doubled for 8 halved. Topics: balance, calendar, coins, compare-groups, dominoes, enumeration, ordering, posts-and-gaps, shape-sums.
-- number-from-text: answers with a number the statement or the picture gives, not one worked out. Topics: alternation, balance, coins, cubes-and-dice, dominoes, enumeration, matchsticks, ordering, posts-and-gaps, shape-sums, sure-to-get.
-- reversed-relation: reads a relation the wrong way: heavier as lighter, after as before, upper as lower, most as fewest, the front as the back. Topics: balance, calendar, clocks, compare-groups, count-objects, dominoes, mirror-and-turn, number-puzzles, ordering.
+- wrong-operation: adds where the task takes away, halves or groups, or takes one total from another: 4 + 2 for 4 lots of 2, 8 doubled for 8 halved. Topics: balance, calendar, coins, compare-groups, dominoes, enumeration, legs-and-ears, ordering, posts-and-gaps, rows-and-columns, rules, shape-sums.
+- number-from-text: answers with a number the statement or the picture gives, not one worked out. Topics: alternation, balance, coins, cubes-and-dice, dominoes, enumeration, legs-and-ears, matchsticks, ordering, posts-and-gaps, rows-and-columns, rules, shape-sums, sure-to-get.
+- reversed-relation: reads a relation the wrong way: heavier as lighter, after as before, upper as lower, most as fewest, the front as the back, left as right, "has" as "has no". Topics: attributes, balance, calendar, clocks, compare-groups, count-objects, cutting, dominoes, legs-and-ears, mirror-and-turn, number-puzzles, ordering, positions, rows-and-columns, who-has-what.
 - wrong-start: counts from another day or time than the statement names: today for yesterday, the 1st, the next hour. Topics: calendar.
-- ignored-condition: drops a condition of the task: a "not", a wall or rock, a gear apart, the change the story makes, that two darts may hit one ring. Topics: alternation, coins, compare-groups, count-objects, cubes-and-dice, enumeration, matchsticks, number-puzzles, ordering, paths, sure-to-get.
-- half-checked: makes one of two requirements right and not the other: one neighbour of a gap, one brick above, the turn but not the colour, the count but not the shape. Topics: dominoes, enumeration, mirror-and-turn, number-puzzles, patterns, pieces.
-- judged-by-look: chooses by a look, not by the rule: the biggest half or coin, a blank half, another colour, the thing nearest the walker. Topics: balance, coins, count-objects, dominoes, number-puzzles, paths, pieces.
-- wrong-part: uses the part next to the right one: the other half of a tile, a face not across from the one asked, another line of the figure, the next column. Topics: calendar, cubes-and-dice, dominoes, number-puzzles.
-- skipped-a-step: leaves out a step in the middle: an arrow of the program, the middle row of a wall. Topics: dominoes, number-puzzles, paths.
-- turned-is-different: does not take a turned square or a turned piece for the same shape. Topics: figure-counting, pieces.
-- wrong-shape: takes a figure or a piece of another shape or size for the one asked: a long rectangle for a square, a triangle too small for the gap. Topics: figure-counting, matchsticks, pieces.
+- ignored-condition: drops a condition of the task: a "not", a wall or rock, a gear apart, the change the story makes, that two darts may hit one ring. Topics: alternation, attributes, coins, compare-groups, count-objects, cubes-and-dice, cutting, enumeration, matchsticks, number-puzzles, ordering, paths, rows-and-columns, rules, sure-to-get, who-has-what.
+- half-checked: makes one of two requirements right and not the other: one neighbour of a gap, one brick above, the turn but not the colour, the count but not the shape. Topics: attributes, ciphers, cutting, dominoes, enumeration, mirror-and-turn, number-puzzles, patterns, pieces, rows-and-columns, views.
+- judged-by-look: chooses by a look, not by the rule: the biggest half or coin, a blank half, another colour, the thing nearest the walker. Topics: attributes, balance, ciphers, coins, count-objects, cutting, dominoes, number-puzzles, paths, pieces, views.
+- wrong-part: uses the part next to the right one: the other half of a tile, a face not across from the one asked, another line of the figure, the next column or row, the next line of a key. Topics: calendar, ciphers, cubes-and-dice, dominoes, number-puzzles, positions, rows-and-columns.
+- skipped-a-step: leaves out a step in the middle: an arrow of the program, the middle row of a wall, a box of a machine, the first of two steps. Topics: dominoes, number-puzzles, paths, positions, rules.
+- turned-is-different: does not take a turned square or a turned piece for the same shape. Topics: cutting, figure-counting, pieces.
+- wrong-shape: takes a figure or a piece of another shape or size for the one asked: a long rectangle for a square, a triangle too small for the gap. Topics: cutting, figure-counting, matchsticks, pieces.
 - wrong-way-turn: turns or moves round the wrong way, against the clock hands, or a half turn for a quarter. Topics: mirror-and-turn, patterns.
 - turn-for-mirror: turns or slides a figure where it is mirrored, or mirrors it where it is turned. Topics: mirror-and-turn.
 - wrong-rule: continues a row by a rule it does not have: red and blue in turn for red, red, blue, or one more where it is two more. Topics: patterns.
-- last-seen: repeats the thing just before the "?". Topics: patterns.
-- guessed-undecided: picks one of the answers that fit when the clues do not decide, instead of "we cannot tell". Topics: balance, ordering.
+- last-seen: repeats the thing just before the "?". Topics: patterns, rows-and-columns.
+- guessed-undecided: picks one of the answers that fit when the clues do not decide, instead of "we cannot tell". Topics: balance, ordering, who-has-what.
 - lucky-case: counts a lucky order of the balls, not the unluckiest one. Topics: sure-to-get.
 - misread-balance: takes the higher pan for the heavier side, a level balance for a tipped one, or a tipped balance for one that tells nothing. Topics: balance.
 - misread-hands: swaps the hands of a clock, reads the short hand alone, or names the next hour at half past. Topics: clocks.
@@ -38,5 +38,12 @@ The one catalogue of mistakes for olympiad-tasks-1: each id has one meaning, and
 - gears-same-way: thinks two gears that touch turn the same way. Topics: alternation.
 - not-one-move: adds or takes away a stick, or moves two, where one stick moves. Topics: matchsticks.
 - counted-only-seen: counts only the cubes in sight and leaves out the cube a cube in the air must rest on. Topics: cubes-and-dice.
-- points-for-gaps: counts the points (posts, trees, pieces) where the question goes by the gaps or the cuts, or the other way round. Topics: posts-and-gaps.
+- points-for-gaps: counts the points (posts, trees, pieces) where the question goes by the gaps or the cuts, or the other way round. Topics: cutting, posts-and-gaps.
 - passed-takes-ahead: thinks passing a runner puts you ahead of the runner in front of them too. Topics: ordering.
+- wrong-end: counts places from the other end of a row, or from the other side of a table of squares. Topics: positions.
+- own-left: takes their own left for the left of a child who faces them. Topics: positions.
+- wrong-side-view: gives the view from another side: from above for from the front, from behind for from the front. Topics: views.
+- back-not-swapped: gives the view from behind with left and right as the front shows them, not swapped. Topics: views.
+- changed-one-only: changes only the first bead or thing a card of rules speaks of, not every one at once. Topics: rules.
+- same-parts-for-all: gives every animal or vehicle the same number of legs or wheels, two for all or four for all. Topics: legs-and-ears.
+- wrong-order: writes the right letters in another order, or reads a note from the right. Topics: ciphers.

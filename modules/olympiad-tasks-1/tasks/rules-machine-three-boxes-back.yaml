@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-three-boxes-back
+statement:
+  - text: Yusuf's number went through all three boxes. Which number did he start with?
+  - picture: pictures/rules-machine-three-boxes-back.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that adds 5 (+5); then a box that takes away 8 (−8); then a box that adds 6 (+6); 17 comes out."
+    width: 448
+    height: 98
+unknown: The number that went into the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          trap_values:
+            - value: "11"
+              trap: stopped-early
+              text: Undo the other boxes too.
+            - value: "19"
+              trap: stopped-early
+              text: Undo the first box as well.
+            - value: "20"
+              trap: wrong-operation
+              text: Going back, do the opposite of each box.
+            - value: "17"
+              trap: number-from-text
+              text: That one comes out. Find what goes in.
+    simpler_case: One box adds 5 and 9 comes out. What went in?
+leading_question: What is the opposite of the last box?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - fourteen
+  - started with 14
+  - "14 went in"
+solution:
+  - text: "Go back from 17. Undo add 6: 17 take away 6 is 11. Undo take away 8: 11 add 8 is 19. Undo add 5: 19 take away 5 is 14. Yusuf started with 14."
+  - picture: pictures/rules-machine-three-boxes-back-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 14 goes in; first a box that adds 5 (+5), and the tile after it shows 19; then a box that takes away 8 (−8), and the tile after it shows 11; then a box that adds 6 (+6); 17 comes out."
+    width: 620
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 4

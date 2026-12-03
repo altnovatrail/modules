@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-camp-tents
+statement:
+  - text: Lena, Arlo and Sven each sleep in one of these tents. Lena sleeps in the tent on the left. Arlo sleeps in the tent on the right. Who sleeps in the middle tent?
+  - picture: pictures/who-has-what-camp-tents.png
+    alt: "3 things in a row, from left to right: a tent (?), a tent (?), a tent (?)."
+    width: 276
+    height: 108
+givens:
+  - Lena sleeps in the tent on the left.
+  - Arlo sleeps in the tent on the right.
+unknown: Who sleeps in the middle tent.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lena
+          - Arlo
+          - Sven
+          - It cannot be told
+          - Nobody
+        check:
+          kind: choice
+          key: Sven
+          trap_values:
+            - value: Lena
+              trap: answered-other-question
+              text: Lena's tent is the one on the left.
+            - value: Arlo
+              trap: answered-other-question
+              text: Arlo's tent is the one on the right.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues together.
+            - value: Nobody
+              trap: ignored-condition
+              text: Every tent has a child in it.
+    simpler_case: Two tents stand side by side. Ola sleeps in the left one. Who sleeps in the right one, Ola or Jin?
+leading_question: Which tents do the clues fill?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Sven sleeps in the middle
+  - Sven is in the middle
+  - the middle tent is Sven's
+solution:
+  - text: Lena is in the left tent. Arlo is in the right tent. Only the middle tent is left, so Sven sleeps there.
+  - picture: pictures/who-has-what-camp-tents-solution.png
+    alt: "3 things in a row, from left to right: a tent (Lena), a tent (Sven), a tent (Arlo)."
+    width: 276
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 1

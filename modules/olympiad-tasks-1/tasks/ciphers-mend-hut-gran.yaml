@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-mend-hut-gran
+statement:
+  - text: Kemal sends Gran a word in code. One of his shapes is wrong. Gran finds a pair that is no letter of the key. Which word did Kemal want to send?
+  - picture: pictures/ciphers-mend-hut-gran.png
+    alt: "A code table of 6 entries, each a value and its code: H is green square, purple triangle; U is yellow star, red heart; T is blue circle, blue circle; G is red heart, green square; M is purple triangle, yellow star; N is red heart, red heart. A message of 3 codes, with gaps between them: green square, purple triangle; yellow star, red heart; blue circle, orange diamond."
+    width: 372
+    height: 178
+unknown: The word Kemal wanted to send.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - HUG
+          - HAT
+          - HUM
+          - HUT
+          - NUT
+        check:
+          kind: choice
+          key: HUT
+          trap_values:
+            - value: HUG
+              trap: half-checked
+              text: That pair needs two shapes changed.
+            - value: HAT
+              trap: wrong-part
+              text: Look for A in the key.
+            - value: HUM
+              trap: half-checked
+              text: Change only one shape of the pair.
+            - value: NUT
+              trap: wrong-part
+              text: The first pair is in the key already.
+    simpler_case: "A key has T as circle, circle. A pair reads circle, diamond. Change one shape: which letter is it?"
+leading_question: Which pair is no letter of the key?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - wanted to send HUT
+  - wanted HUT
+  - says HUT
+solution:
+  - text: "Square, triangle is H. Star, heart is U. Circle, diamond is no letter. Change one shape: circle, circle is T. Kemal wanted to send HUT."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 5

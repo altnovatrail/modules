@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-plate-kiwi-peaches
+statement:
+  - text: Hana's plate has one kiwi, two peaches and one strawberry. Which plate is Hana's?
+  - picture: pictures/attributes-plate-kiwi-peaches.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: plate A with 1 kiwi, 2 peaches and 2 strawberries; plate B with 1 kiwi and 2 peaches. Line 2 from the top, from left to right: plate C with 2 kiwis, 2 peaches and 1 strawberry; plate D with 1 kiwi, 2 peaches and 1 strawberry."
+    width: 450
+    height: 345
+unknown: Which plate holds 1 kiwi, 2 peaches and 1 strawberry.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: off-by-one
+              text: Count the strawberries one by one.
+            - value: B
+              trap: half-checked
+              text: Look for the strawberry too.
+            - value: C
+              trap: off-by-one
+              text: Count the kiwis one by one.
+            - value: None of them
+              trap: missed-case
+              text: Look at every plate again.
+    simpler_case: "Two plates: one with a kiwi and a peach, one with a kiwi alone. Which has a kiwi and a peach?"
+leading_question: Which plates have just one kiwi?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Hana's plate is D
+  - the answer is D
+solution:
+  - text: Hana's plate has 1 kiwi, 2 peaches and 1 strawberry. A has 2 strawberries. B has no strawberry. C has 2 kiwis. D has 1 kiwi, 2 peaches and 1 strawberry. The answer is D.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 3

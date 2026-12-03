@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-felipe-draws-nells-towers
+statement:
+  - text: Nell built these towers. Felipe drew them as a flat picture. Which side of the towers was Felipe at?
+  - picture: pictures/views-felipe-draws-nells-towers.png
+    alt: "A building of white cubes on a floor of 2 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 2, 2, 3; 1, 0, 0. Beside it, a view of it: a view, columns 3, 2 and 2 squares high, from left to right."
+    width: 288
+    height: 198
+unknown: From which side Felipe drew the towers.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - front
+          - left
+          - back
+          - right
+          - top
+        check:
+          kind: choice
+          key: back
+          trap_values:
+            - value: front
+              trap: back-not-swapped
+              text: The front shows the tall tower last.
+            - value: left
+              trap: wrong-side-view
+              text: A side shows only two columns.
+            - value: right
+              trap: wrong-side-view
+              text: From a side you see two columns.
+            - value: top
+              trap: judged-by-look
+              text: From above, every tower is one square.
+    simpler_case: "One row: 2 cubes on the left, 1 cube on the right. A picture shows 2, then 1. Which side is it from?"
+leading_question: How many columns does the picture have, and where is the tallest one?
+techniques:
+  - try
+  - act-it-out
+leak_phrases:
+  - Felipe was at the back
+  - he was at the back
+  - the answer is back
+solution:
+  - text: "The picture has three columns, so it is the front or the back. From the front the tower of 3 is on the right: 2, 2, 3. The picture shows 3, 2, 2, turned the other way. So Felipe was at the back."
+  - picture: pictures/views-felipe-draws-nells-towers-solution.png
+    alt: "A building of white cubes on a floor of 2 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 2, 2, 3; 1, 0, 0. Beside it, a view of it: from the back, columns 3, 2 and 2 squares high, from left to right."
+    width: 318
+    height: 198
+skills:
+  primary:
+    - views
+band: grade-1
+difficulty: 3

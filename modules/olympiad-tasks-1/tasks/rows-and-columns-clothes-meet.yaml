@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-clothes-meet
+statement:
+  - text: Things lie in a box of squares. Find the row of the dress and the column of the crown. What lies where they meet?
+  - picture: pictures/rows-and-columns-clothes-meet.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: hat, cap, crown, pair of glasses. Row 2 from the left: pair of socks, pair of gloves, shoe, boot. Row 3 from the left: T-shirt, dress, scarf, backpack. Row 4 from the left: umbrella, key, ring, button."
+    width: 287
+    height: 287
+unknown: What lies where the dress's row meets the crown's column.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Shoe
+          - Backpack
+          - Scarf
+          - Cap
+          - Dress
+        check:
+          kind: choice
+          key: Scarf
+          trap_values:
+            - value: Shoe
+              trap: wrong-part
+              text: Go down one more row.
+            - value: Backpack
+              trap: wrong-part
+              text: Stop at the crown's column.
+            - value: Cap
+              trap: reversed-relation
+              text: Use the dress's row, not its column.
+            - value: Dress
+              trap: answered-other-question
+              text: The dress only shows the row.
+    simpler_case: A hat is in the top row and a sock in the left column. Which square do they meet in?
+leading_question: Which row is the dress in?
+techniques:
+  - point
+leak_phrases:
+  - the scarf lies there
+  - they meet at the scarf
+solution:
+  - text: The dress is in the third row from the top. The crown is in the third column from the left. They meet at the scarf.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 3

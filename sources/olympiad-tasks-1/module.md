@@ -53,20 +53,24 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
 The tiers come from the prerequisites, as the format computes them.
 
 - **Foundations**, needing no other topic: count-objects, Counting in a picture; balance, Which is
-  heavier; patterns, What comes next; pieces, Which piece fits; paths, Mazes, paths and commands.
+  heavier; patterns, What comes next; pieces, Which piece fits; paths, Mazes, paths and commands;
+  attributes, Find it by its signs; positions, Left, right, above, below; views, Seen from above,
+  from behind; rules, Follow the rule; cutting, Cut into parts.
 - **Rules**, needing a foundation: compare-groups, More, fewer, the same; posts-and-gaps, Posts and
   gaps; shape-sums, Shapes stand for numbers; number-puzzles, Pyramids, magic figures, targets;
   ordering, Who is first, who is taller; clocks, Clock times; calendar, Days of the week;
   figure-counting, How many triangles or squares; mirror-and-turn, Mirrors, folds and turns;
-  dominoes, Dominoes and dots; cubes-and-dice, Cubes and dice.
+  dominoes, Dominoes and dots; cubes-and-dice, Cubes and dice; who-has-what, Who has what;
+  legs-and-ears, Legs, ears and wheels.
 - **Hard problems**, needing a rule: coins, Paying with coins; enumeration, How many ways;
-  alternation, Taking turns; sure-to-get, Sure to get; matchsticks, Matchstick shapes.
+  alternation, Taking turns; sure-to-get, Sure to get; matchsticks, Matchstick shapes; ciphers,
+  Secret codes; rows-and-columns, Rows and columns.
 
-The shares of pictures of the topics' headers come to about 88 % over equal pools, above the
+The shares of pictures of the topics' headers come to about 90 % over equal pools, above the
 course's 85 % for grade 1.
 
 ## How many tasks
-- About 20 tasks a topic, some 420 in all, each difficulty from 1 to 5 present in a topic,
+- About 20 tasks a topic, some 600 in all, each difficulty from 1 to 5 present in a topic,
   most of them at 2 and 3.
 - First three to five reference tasks a topic, `topics/<topic>.reference.json`, written from the
   idea's examples in the agent's own words. The author reads them first: they set the style, they

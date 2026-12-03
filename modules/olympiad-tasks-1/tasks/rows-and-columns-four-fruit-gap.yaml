@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-four-fruit-gap
+statement:
+  - text: Each column holds an apple, a pear, a banana and a lemon. So does each row. Which fruit belongs under the question mark?
+  - picture: pictures/rows-and-columns-four-fruit-gap.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: an apple, empty, a banana, empty. Row 2 from the left: a pear, empty, ?, empty. Row 3 from the left: a banana, a lemon, empty, a pear. Row 4 from the left: empty, a banana, a pear, an apple."
+    width: 302
+    height: 302
+unknown: Which fruit belongs under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lemon
+          - Apple
+          - Banana
+          - Pear
+          - It cannot be told
+        check:
+          kind: choice
+          key: Lemon
+          trap_values:
+            - value: Apple
+              trap: stopped-early
+              text: Fill the gap in the row below first.
+            - value: Banana
+              trap: half-checked
+              text: Check the column of the question mark too.
+            - value: Pear
+              trap: missed-case
+              text: A pear is already in this row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a line with one gap first.
+    simpler_case: A row of three has a banana, a gap and a pear. Each row has an apple, a pear and a banana. What fills the gap?
+leading_question: Which row has only one empty square?
+techniques:
+  - make-a-table
+  - point
+  - mark-off
+leak_phrases:
+  - a lemon belongs there
+  - the lemon goes under it
+  - it is a lemon
+solution:
+  - text: The row of the question mark has a pear. Its column has a banana and a pear. So it is an apple or a lemon. The row below has one gap, and that gap is the apple. Now the column has an apple too. The answer is the lemon.
+  - picture: pictures/rows-and-columns-four-fruit-gap-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: an apple, a pear, a banana, a lemon. Row 2 from the left: a pear, an apple, a lemon, a banana. Row 3 from the left: a banana, a lemon, an apple, a pear. Row 4 from the left: a lemon, a banana, a pear, an apple."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 4

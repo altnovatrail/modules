@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-houses-one-to-four
+statement:
+  - text: Ilse, Davi, Erin and Fumi live in houses 1 to 4. Davi is in house 2. Erin is next to Davi. Fumi is not at an end. Who is in house 4?
+givens:
+  - Davi is in house 2.
+  - Erin is next to Davi.
+  - Fumi is not at an end.
+unknown: Which child lives in house 4.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Erin
+          - Fumi
+          - Ilse
+          - It cannot be told
+          - Davi
+        check:
+          kind: choice
+          key: Ilse
+          trap_values:
+            - value: Erin
+              trap: one-clue-only
+              text: Erin is next to Davi. Check Fumi.
+            - value: Fumi
+              trap: reversed-relation
+              text: Fumi is not at an end.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Place Fumi first, then Erin.
+            - value: Davi
+              trap: answered-other-question
+              text: Davi is in the second house.
+    simpler_case: Ana, Ben and Kim live in houses 1 to 3. Ben is in house 1. Kim is not at an end. Who is in house 3?
+leading_question: Which houses are not at an end?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Ilse is in house 4
+  - Ilse lives in house 4
+  - Ilse is at the end
+solution:
+  - text: Draw four houses. Davi is in house 2. Fumi is not at an end, so Fumi is in house 3. Erin is next to Davi, so Erin is in house 1. Ilse is in house 4.
+  - picture: pictures/who-has-what-houses-one-to-four-solution.png
+    alt: "4 things in a row, from left to right: a house (Erin), a house (Davi), a house (Fumi), a house (Ilse)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 4

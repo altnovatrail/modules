@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-treats-undecided
+statement:
+  - text: Jada, Rafe and Cleo each pick one of these treats. Rafe does not pick the doughnut. Neither does Cleo. Who picks the cupcake?
+  - picture: pictures/who-has-what-treats-undecided.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Jada, Rafe, Cleo. Above the columns, from the left: a cupcake, a doughnut, a lollipop."
+    width: 293
+    height: 299
+givens:
+  - Rafe does not pick the doughnut.
+  - Cleo does not pick the doughnut.
+unknown: Which child picks the cupcake, if the clues tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - It cannot be told
+          - Rafe
+          - Jada
+          - Cleo
+          - Nobody
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Rafe
+              trap: guessed-undecided
+              text: Could Cleo have the cupcake instead?
+            - value: Jada
+              trap: answered-other-question
+              text: Jada picks the doughnut.
+            - value: Cleo
+              trap: guessed-undecided
+              text: Could Rafe have the cupcake instead?
+            - value: Nobody
+              trap: ignored-condition
+              text: Each treat goes to one child.
+    simpler_case: "Ana and Ben each pick a treat: a cake or a pie. Ben does not pick the pie. Who picks the cake?"
+leading_question: Who picks the doughnut, and what is left?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - it cannot be told
+  - no one can tell
+  - the clues do not tell
+solution:
+  - text: Rafe and Cleo pick no doughnut, so Jada picks the doughnut. The cupcake and the lollipop go to Rafe and Cleo, but no clue says which. It cannot be told.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 4

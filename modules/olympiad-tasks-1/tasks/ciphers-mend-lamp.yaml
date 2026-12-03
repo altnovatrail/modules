@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-mend-lamp
+statement:
+  - text: Ada writes her dad a note in code. One shape slipped, and its pair is not in the key. What did she want to write?
+  - picture: pictures/ciphers-mend-lamp.png
+    alt: "A code table of 6 entries, each a value and its code: L is yellow star, yellow star; A is blue circle, purple triangle; M is green square, purple triangle; P is purple triangle, yellow star; U is green square, yellow star; D is yellow star, red heart. A message of 4 codes, with gaps between them: yellow star, yellow star; blue circle, blue circle; green square, purple triangle; purple triangle, yellow star."
+    width: 372
+    height: 178
+unknown: The word Ada wanted to write.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - LUMP
+          - PALM
+          - DAMP
+          - LAP
+          - LAMP
+        check:
+          kind: choice
+          key: LAMP
+          trap_values:
+            - value: LUMP
+              trap: half-checked
+              text: Both shapes would change. Try one.
+            - value: PALM
+              trap: wrong-order
+              text: Start with the pair on the left.
+            - value: DAMP
+              trap: wrong-part
+              text: Find the first pair in the key again.
+            - value: LAP
+              trap: missed-case
+              text: Read every pair, the third one too.
+    simpler_case: "A key has A as circle, triangle. A pair reads circle, circle. Change one shape: which letter could it be?"
+leading_question: Which pair of the note is not in the key?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - wanted to write LAMP
+  - meant LAMP
+  - says LAMP
+solution:
+  - text: "Star, star is L. Circle, circle is not in the key. Change one shape: circle, triangle is A. Square, triangle is M. Triangle, star is P. She wanted to write LAMP."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 5

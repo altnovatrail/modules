@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-pets-no-mouse
+statement:
+  - text: Kemi, Lars and Ayo each have one pet. Their pets are a rabbit, a mouse and a fish. Kemi has no mouse. Ayo has no mouse either. Who has the mouse?
+givens:
+  - Their pets are a rabbit, a mouse and a fish.
+  - Kemi has no mouse.
+  - Ayo has no mouse.
+unknown: Which child has the mouse.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kemi
+          - Lars
+          - Ayo
+          - Nobody
+          - It cannot be told
+        check:
+          kind: choice
+          key: Lars
+          trap_values:
+            - value: Kemi
+              trap: reversed-relation
+              text: Kemi has no mouse. Read it again.
+            - value: Ayo
+              trap: ignored-condition
+              text: Ayo has no mouse either.
+            - value: Nobody
+              trap: ignored-condition
+              text: Every pet has one child.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Two children have no mouse.
+    simpler_case: "Ana and Ben each have one pet: a cat or a dog. Ana has no dog. Who has the dog?"
+leading_question: Which children can not have the mouse?
+techniques:
+  - mark-off
+  - make-a-table
+leak_phrases:
+  - Lars has the mouse
+  - the mouse is Lars's
+  - Lars's mouse
+solution:
+  - text: Kemi has no mouse. Ayo has no mouse. Only Lars is left, so Lars has the mouse.
+  - picture: pictures/who-has-what-pets-no-mouse-solution.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Kemi, Lars, Ayo. Above the columns, from the left: a rabbit, a mouse, a fish."
+    width: 293
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 3

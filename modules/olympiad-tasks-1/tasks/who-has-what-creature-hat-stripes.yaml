@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creature-hat-stripes
+statement:
+  - text: Nell, Juno and Esra each drew one of these creatures. Nell's creature wears a hat. Juno's creature has stripes. Who drew creature C?
+  - picture: pictures/who-has-what-creature-hat-stripes.png
+    alt: "3 cards of creatures in a row. Every creature is orange and round; each has 2 eyes, a smile, no horns, 2 legs and no tail. From left to right: A: a creature with no pattern and a hat; B: a creature with stripes and no hat; C: a creature with no pattern and no hat."
+    width: 302
+    height: 156
+givens:
+  - Nell's creature wears a hat.
+  - Juno's creature has stripes.
+unknown: Which child drew creature C.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Nell
+          - It cannot be told
+          - Esra
+          - Juno
+          - Nobody
+        check:
+          kind: choice
+          key: Esra
+          trap_values:
+            - value: Nell
+              trap: answered-other-question
+              text: C wears no hat. Find Nell's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues to find C.
+            - value: Juno
+              trap: answered-other-question
+              text: C has no stripes. Find Juno's.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child drew one creature.
+    simpler_case: "Ana and Ben each drew one creature: one with a hat, one with none. Ana's has a hat. Who drew the one with no hat?"
+leading_question: Which creature did Nell draw?
+techniques:
+  - mark-off
+  - make-a-table
+leak_phrases:
+  - Esra drew C
+  - Esra drew creature C
+  - C is Esra's
+solution:
+  - text: Only A wears a hat, so Nell drew A. Only B has stripes, so Juno drew B. C is left, so Esra drew C.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

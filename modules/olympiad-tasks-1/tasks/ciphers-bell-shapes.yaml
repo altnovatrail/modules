@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.reference.json:
+# edit the source and build again, never this file.
+id: ciphers-bell-shapes
+statement:
+  - text: Suki writes in a secret code. Each letter has its own row of shapes. How many shapes does she draw to write BELL?
+  - picture: pictures/ciphers-bell-shapes.png
+    alt: "A code table of 4 entries, each a value and its code: B is yellow star; E is red circle, red circle; L is green triangle, blue square, green triangle; T is pink heart, pink heart."
+    width: 578
+    height: 82
+unknown: How many shapes the code of BELL takes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - shape
+            - shapes
+          trap_values:
+            - value: "4"
+              trap: counted-items-not-values
+              text: Count the shapes, not the letters.
+            - value: "6"
+              trap: missed-case
+              text: BELL has two Ls to draw.
+            - value: "7"
+              trap: missed-case
+              text: Draw the shapes for E too.
+            - value: "10"
+              trap: off-by-one
+              text: Count the shapes again, one by one.
+    simpler_case: B is 1 shape and E is 2 shapes. How many shapes does BE take?
+leading_question: How many shapes does the code of L have?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "9 shapes"
+  - nine shapes
+solution:
+  - text: "B is 1 shape. E is 2 shapes. L is 3 shapes, and BELL has two Ls. 1 + 2 + 3 + 3 = 9 shapes."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 2

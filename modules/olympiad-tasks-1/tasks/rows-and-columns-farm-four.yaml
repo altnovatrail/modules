@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-farm-four
+statement:
+  - text: Each row holds a pig, a cow, a sheep and a goat. Each column holds them too. Which animal stands at the question mark?
+  - picture: pictures/rows-and-columns-farm-four.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, a sheep, empty. Row 2 from the left: a sheep, a goat, empty, a cow. Row 3 from the left: a cow, empty, ?, empty. Row 4 from the left: empty, empty, empty, a pig."
+    width: 302
+    height: 302
+unknown: Which animal goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Goat
+          - Pig
+          - Sheep
+          - Cow
+          - It cannot be told
+        check:
+          kind: choice
+          key: Goat
+          trap_values:
+            - value: Pig
+              trap: stopped-early
+              text: Fill the row above first.
+            - value: Sheep
+              trap: half-checked
+              text: A sheep is already in this column.
+            - value: Cow
+              trap: missed-case
+              text: A cow is already in this row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a line with one gap first.
+    simpler_case: A row of four has a sheep, a goat, a cow and a gap. What fills the gap?
+leading_question: Which row has only one empty square?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - the goat goes there
+  - it is the goat
+solution:
+  - text: The question mark is a pig or a goat. The second row has a sheep, a goat and a cow, so its gap is a pig. Now the column has a sheep and a pig. The answer is the goat.
+  - picture: pictures/rows-and-columns-farm-four-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a pig, a cow, a sheep, a goat. Row 2 from the left: a sheep, a goat, a pig, a cow. Row 3 from the left: a cow, a pig, a goat, a sheep. Row 4 from the left: a goat, a sheep, a cow, a pig."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 4

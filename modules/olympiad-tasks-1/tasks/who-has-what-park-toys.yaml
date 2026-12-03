@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-park-toys
+statement:
+  - text: Ezra, Bea and Chen each bring one of these toys. Bea brings the yo-yo. Chen does not bring the kite. Which toy does Chen bring?
+  - picture: pictures/who-has-what-park-toys.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Ezra, Bea, Chen. Above the columns, from the left: a kite, a balloon, a yo-yo."
+    width: 293
+    height: 299
+givens:
+  - Bea brings the yo-yo.
+  - Chen does not bring the kite.
+unknown: Which toy Chen brings.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kite
+          - Yo-yo
+          - Balloon
+          - It cannot be told
+          - No toy
+        check:
+          kind: choice
+          key: Balloon
+          trap_values:
+            - value: Kite
+              trap: reversed-relation
+              text: Chen does not bring the kite.
+            - value: Yo-yo
+              trap: answered-other-question
+              text: The yo-yo is Bea's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Bea's toy helps too.
+            - value: No toy
+              trap: ignored-condition
+              text: Each child brings a toy.
+    simpler_case: "Ana and Ben each bring a toy: a drum or a bell. Ana does not bring the drum. Which toy does Ana bring?"
+leading_question: Which toys are still free once Bea has hers?
+techniques:
+  - mark-off
+  - make-a-table
+leak_phrases:
+  - Chen brings the balloon
+  - Chen has the balloon
+  - Chen's balloon
+solution:
+  - text: Bea has the yo-yo, so Chen has the kite or the balloon. Chen has no kite. Chen brings the balloon.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

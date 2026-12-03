@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-frog-hops-with-arrows
+statement:
+  - text: A frog starts on the rock. Each hop takes it along one arrow. Where is the frog after three hops?
+  - picture: pictures/rules-frog-hops-with-arrows.png
+    alt: "A diagram of 4 states and 4 arrows. The states, clockwise round a ring, are a rock, a leaf, a log and a shell. Arrows go from the rock to the shell, from the shell to the log, from the log to the leaf and from the leaf to the rock. The start arrow points to the rock. Written beneath: a walk follows the arrows and writes the picture of each state it passes. Start at the start arrow."
+    width: 622
+    height: 389
+unknown: Where the frog is after three hops along the arrows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Shell
+          - Log
+          - Rock
+          - Leaf
+          - Four-leaf clover
+        check:
+          kind: choice
+          key: Leaf
+          trap_values:
+            - value: Shell
+              trap: ignored-condition
+              text: Look which way each arrow points.
+            - value: Log
+              trap: off-by-one
+              text: "Count the hops: there are three."
+            - value: Rock
+              trap: off-by-one
+              text: Three hops, not four. Count again.
+            - value: Four-leaf clover
+              trap: ignored-condition
+              text: Hop only along the arrows.
+    simpler_case: The frog starts on the rock and makes one hop. Where is it?
+leading_question: Where does the arrow from the rock point?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - on the leaf
+  - at the leaf
+solution:
+  - text: "The arrow from the rock goes to the shell: hop 1. From the shell to the log: hop 2. From the log to the leaf: hop 3. The frog is on the leaf."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 3

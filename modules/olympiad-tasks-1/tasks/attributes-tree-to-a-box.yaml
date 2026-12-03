@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/attributes.reference.json:
+# edit the source and build again, never this file.
+id: attributes-tree-to-a-box
+statement:
+  - text: Each creature goes down the questions to a box. Which box does this creature go to?
+  - picture: pictures/attributes-tree-to-a-box.png
+    alt: "A card with a creature. From left to right: card 1: an orange round creature with 3 eyes, a smile, no horns, 2 legs, stripes, no hat and no tail. Under the cards, a tree of questions sorts the creatures into boxes: a creature starts at the question at the top and follows \"yes\" or \"no\" by its answer to each question, down to a box. \"A hat?\": yes leads to \"3 eyes?\", no to \"Stripes?\". \"3 eyes?\": yes leads to box A, no to box B. \"Stripes?\": yes leads to \"A tail?\", no to box E. \"A tail?\": yes leads to box C, no to box D."
+    width: 508
+    height: 444
+unknown: Which box the creature reaches down the tree of questions.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: It has no hat. Take the no way.
+            - value: B
+              trap: reversed-relation
+              text: "Start at the top: no hat."
+            - value: C
+              trap: one-clue-only
+              text: Ask the tail question too.
+            - value: E
+              trap: reversed-relation
+              text: It has stripes. Take the yes way.
+    simpler_case: One question, A hat?, sends yes to box A and no to box B. Where does a creature with no hat go?
+leading_question: Does the creature have a hat?
+techniques:
+  - point
+leak_phrases:
+  - goes to box D
+  - ends at box D
+  - the answer is D
+solution:
+  - text: Start at the top. A hat? No, so go the no way. Stripes? Yes, so go the yes way. A tail? No, so go the no way. The way ends at box D.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 5

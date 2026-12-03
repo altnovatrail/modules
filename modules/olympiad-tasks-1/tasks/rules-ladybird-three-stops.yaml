@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-ladybird-three-stops
+statement:
+  - text: The ladybird starts at the leaf. Each move, it goes along one arrow. Where is it after two moves?
+  - picture: pictures/rules-ladybird-three-stops.png
+    alt: "A diagram of 3 states and 3 arrows. The states, clockwise round a ring, are a leaf, a mushroom and a tulip. Arrows go from the leaf to the mushroom, from the mushroom to the tulip and from the tulip to the leaf. The start arrow points to the leaf. Written beneath: a walk follows the arrows and writes the picture of each state it passes. Start at the start arrow."
+    width: 622
+    height: 427
+unknown: Where the ladybird stops after two moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mushroom
+          - Tulip
+          - Leaf
+          - Rose
+          - Sunflower
+        check:
+          kind: choice
+          key: Tulip
+          trap_values:
+            - value: Mushroom
+              trap: off-by-one
+              text: "Count the moves: there are two."
+            - value: Leaf
+              trap: off-by-one
+              text: Two moves, not three. Count again.
+            - value: Rose
+              trap: ignored-condition
+              text: Follow only the arrows in the picture.
+            - value: Sunflower
+              trap: ignored-condition
+              text: That flower is not on the arrows.
+    simpler_case: The ladybird starts at the leaf and makes one move. Where is it?
+leading_question: Where does the first arrow from the leaf go?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - at the tulip
+  - on the tulip
+solution:
+  - text: "Start at the leaf. Move 1: along the arrow to the mushroom. Move 2: along the arrow to the tulip. The ladybird is at the tulip."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 1

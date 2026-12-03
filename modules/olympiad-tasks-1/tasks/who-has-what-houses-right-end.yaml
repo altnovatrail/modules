@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-houses-right-end
+statement:
+  - text: Ada, Eli and Noor live in these houses. Ada does not live next to Noor. Noor does not live in the house on the right. Who lives in the house on the right?
+  - picture: pictures/who-has-what-houses-right-end.png
+    alt: "3 things in a row, from left to right: a house (?), a house (?), a house (?)."
+    width: 276
+    height: 108
+givens:
+  - Ada does not live next to Noor.
+  - Noor does not live in the house on the right.
+unknown: Who lives in the house on the right.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Noor
+          - Eli
+          - It cannot be told
+          - Nobody
+          - Ada
+        check:
+          kind: choice
+          key: Ada
+          trap_values:
+            - value: Noor
+              trap: reversed-relation
+              text: Noor does not live on the right.
+            - value: Eli
+              trap: ignored-condition
+              text: Ada does not live next to Noor.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the two clues together.
+            - value: Nobody
+              trap: ignored-condition
+              text: Every house has a child in it.
+    simpler_case: Ada and Eli live in two houses side by side. Eli does not live on the right. Who lives on the right?
+leading_question: Where can two children live if they are not next to each other?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Ada lives on the right
+  - Ada lives in the house on the right
+  - Ada is on the right
+solution:
+  - text: Ada does not live next to Noor, so they live in the two end houses and Eli lives in the middle. Noor is not on the right, so Noor is on the left. Ada lives in the house on the right.
+  - picture: pictures/who-has-what-houses-right-end-solution.png
+    alt: "3 things in a row, from left to right: a house (Noor), a house (Eli), a house (Ada)."
+    width: 276
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 3

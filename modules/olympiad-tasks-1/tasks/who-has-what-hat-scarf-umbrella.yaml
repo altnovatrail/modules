@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-hat-scarf-umbrella
+statement:
+  - text: Yuki, Oskar and Priya each pick one thing. The things are a hat, a scarf and an umbrella. Oskar picks the scarf. Yuki does not pick the umbrella. What does Priya pick?
+givens:
+  - The things are a hat, a scarf and an umbrella.
+  - Oskar picks the scarf.
+  - Yuki does not pick the umbrella.
+unknown: Which thing Priya picks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Hat
+          - Scarf
+          - It cannot be told
+          - Umbrella
+          - Nothing
+        check:
+          kind: choice
+          key: Umbrella
+          trap_values:
+            - value: Hat
+              trap: reversed-relation
+              text: Yuki does not pick the umbrella.
+            - value: Scarf
+              trap: answered-other-question
+              text: The scarf is Oskar's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the two clues.
+            - value: Nothing
+              trap: ignored-condition
+              text: Each child picks one thing.
+    simpler_case: "Ana and Ben each pick one: a cap or a sock. Ana does not pick the cap. What does Ben pick?"
+leading_question: Which thing can Yuki still pick?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Priya picks the umbrella
+  - Priya has the umbrella
+  - Priya's umbrella
+solution:
+  - text: Oskar has the scarf. Yuki has no umbrella, so Yuki has the hat. Only the umbrella is left. Priya picks the umbrella.
+  - picture: pictures/who-has-what-hat-scarf-umbrella-solution.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Yuki, Oskar, Priya. Above the columns, from the left: a hat, a scarf, an umbrella."
+    width: 305
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

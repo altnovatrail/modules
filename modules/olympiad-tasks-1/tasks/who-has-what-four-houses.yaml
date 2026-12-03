@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-four-houses
+statement:
+  - text: Ivo, Mei, Ama and Lou live in four houses in a row. Mei is at the right end. Ama is her neighbour. Ivo is not next to Ama. Which house from the left is Lou's?
+givens:
+  - Mei is at the right end.
+  - Ama is Mei's neighbour.
+  - Ivo is not next to Ama.
+unknown: In which house, counted from the left, Lou lives.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "3"
+          - "4"
+          - "2"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: reversed-relation
+              text: Ivo is not next to Ama.
+            - value: "3"
+              trap: answered-other-question
+              text: That is Ama's house. Find Lou's.
+            - value: "4"
+              trap: answered-other-question
+              text: That is Mei's house. Find Lou's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the clue about Ivo too.
+    simpler_case: Ivo, Mei and Lou live in three houses in a row. Mei is at the right end. Ivo is not next to Mei. Which house from the left is Lou's?
+leading_question: In which house does Ama live?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Lou is in house 2
+  - second house
+  - house 2
+solution:
+  - text: "Draw four houses. Mei is in house 4. Ama is her neighbour, so Ama is in house 3. Ivo is not next to Ama, so Ivo is not in house 2: Ivo is in house 1. Lou is in house 2."
+  - picture: pictures/who-has-what-four-houses-solution.png
+    alt: "4 things in a row, from left to right: a house (Ivo), a house (Lou), a house (Ama), a house (Mei)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 5

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creature-legs-colour
+statement:
+  - text: Taini, Bram and Lupe each drew one of these creatures. Bram's creature is not red. Lupe's creature has four legs. Who drew creature A?
+  - picture: pictures/who-has-what-creature-legs-colour.png
+    alt: "3 cards of creatures in a row. Every creature is round; each has 2 eyes, a smile, no horns, no pattern, no hat and no tail. From left to right: A: a red creature with 2 legs; B: a blue creature with 4 legs; C: a red creature with 4 legs."
+    width: 302
+    height: 148
+givens:
+  - Bram's creature is not red.
+  - Lupe's creature has four legs.
+unknown: Which child drew creature A.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bram
+          - Lupe
+          - Nobody
+          - It cannot be told
+          - Taini
+        check:
+          kind: choice
+          key: Taini
+          trap_values:
+            - value: Bram
+              trap: reversed-relation
+              text: A is red. Bram's is not.
+            - value: Lupe
+              trap: answered-other-question
+              text: A has two legs. Look again.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child drew one creature.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Bram's creature first.
+    simpler_case: "Ana and Ben each drew a creature: a red one and a blue one. Ben's is not red. Who drew the red one?"
+leading_question: Which creature is not red?
+techniques:
+  - chain
+  - mark-off
+leak_phrases:
+  - Taini drew A
+  - Taini drew creature A
+  - A is Taini's
+solution:
+  - text: Only B is not red, so Bram drew B. Lupe's has four legs, so it is B or C. B is Bram's, so Lupe drew C. Taini drew A.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 3

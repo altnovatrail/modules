@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/cutting.tasks.json:
+# edit the source and build again, never this file.
+id: cutting-stamps-tear
+statement:
+  - text: Nia tears a sheet of stamps along the thick lines. How many pieces does she get?
+  - picture: pictures/cutting-stamps-tear.png
+    alt: "A grid of 2 rows and 3 columns. Every cell is empty. Thick walls: between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 2, column 2; between row 1, column 3 and row 2, column 3; between row 2, column 1 and row 2, column 2."
+    width: 223
+    height: 159
+unknown: How many pieces the sheet of stamps tears into.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - piece
+            - pieces
+          trap_values:
+            - value: "2"
+              trap: points-for-gaps
+              text: Two lines, but look at the pieces.
+            - value: "6"
+              trap: counted-the-picture-not-the-question
+              text: Some pieces hold more than one stamp.
+            - value: "1"
+              trap: ignored-condition
+              text: The thick lines split the sheet.
+            - value: "4"
+              trap: off-by-one
+              text: Point at each piece just once.
+    simpler_case: A strip of 2 stamps has one thick line between them. How many pieces does it tear into?
+leading_question: How many pieces are on the right of the long line?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - three pieces
+  - "3 pieces"
+solution:
+  - text: "Colour each piece. The left column is one piece. The long line on the right makes a top piece and a bottom piece. So there are 1 + 2 = 3 pieces."
+  - picture: pictures/cutting-stamps-tear-solution.png
+    alt: "A grid of 2 rows and 3 columns. Row 1 from the left: yellow, blue, blue. Row 2 from the left: yellow, red, red. Coloured cells: 2 yellow, 2 blue, 2 red. Thick walls: between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 2, column 2; between row 1, column 3 and row 2, column 3; between row 2, column 1 and row 2, column 2."
+    width: 223
+    height: 159
+skills:
+  primary:
+    - cutting
+band: grade-1
+difficulty: 1

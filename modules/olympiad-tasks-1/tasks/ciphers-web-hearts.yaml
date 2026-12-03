@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-web-hearts
+statement:
+  - text: Each letter has its own code in the key. Mia writes WEB in this code. How many hearts does she draw?
+  - picture: pictures/ciphers-web-hearts.png
+    alt: "A code table of 4 entries, each a value and its code: W is red heart, red heart, red heart; E is blue circle, red heart; B is red heart; T is blue circle, blue circle."
+    width: 578
+    height: 82
+unknown: How many hearts the code of WEB takes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "3"
+              trap: counted-items-not-values
+              text: Count the hearts, not the letters.
+            - value: "6"
+              trap: off-by-one
+              text: The circle of E is not a heart.
+            - value: "2"
+              trap: missed-case
+              text: W has hearts too.
+            - value: "4"
+              trap: off-by-one
+              text: Count the hearts one by one.
+    simpler_case: B is one heart and E is a circle and a heart. How many hearts does BE take?
+leading_question: How many hearts does W take?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "5 hearts"
+  - five hearts
+solution:
+  - text: W is three hearts. E is a circle and a heart. B is one heart. 3, then 4, then 5. She draws 5 hearts.
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 2

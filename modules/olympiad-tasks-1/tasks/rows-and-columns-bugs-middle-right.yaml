@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-bugs-middle-right
+statement:
+  - text: Each row has a bee, a snail and a ladybird. Each column has all three too. Which one goes at the question mark?
+  - picture: pictures/rows-and-columns-bugs-middle-right.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a ladybird, empty, a snail. Row 2 from the left: a bee, empty, ?. Row 3 from the left: a snail, empty, empty."
+    width: 234
+    height: 234
+unknown: Which animal goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ladybird
+          - Snail
+          - Bee
+          - Butterfly
+          - It cannot be told
+        check:
+          kind: choice
+          key: Ladybird
+          trap_values:
+            - value: Snail
+              trap: half-checked
+              text: A snail is already in this column.
+            - value: Bee
+              trap: half-checked
+              text: A bee is already in this row.
+            - value: Butterfly
+              trap: ignored-condition
+              text: The table holds no butterflies.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: The row and the column tell it together.
+    simpler_case: A row has a ladybird. A column has a snail. They meet at an empty square. Which of bee, snail and ladybird fits there?
+leading_question: Which animal is in the middle row?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the ladybird goes there
+  - it is the ladybird
+solution:
+  - text: The middle row has a bee, so it is not a bee. The right column has a snail, so it is not a snail. The answer is the ladybird.
+  - picture: pictures/rows-and-columns-bugs-middle-right-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a ladybird, a bee, a snail. Row 2 from the left: a bee, a snail, a ladybird. Row 3 from the left: a snail, a ladybird, a bee."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 2

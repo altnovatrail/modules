@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/cutting.tasks.json:
+# edit the source and build again, never this file.
+id: cutting-flag-yellow-blue
+statement:
+  - text: Pablo's square flag has four colours. Is there more yellow or more blue on it?
+  - picture: pictures/cutting-flag-yellow-blue.png
+    alt: "A square ABCD: A at the top left, B at the top right, C at the bottom right and D at the bottom left. The figure is drawn to scale. O is its centre. W is the midpoint of AD. E is the midpoint of BC. N is the midpoint of DC. The picture writes no letters; they name the points here. A yellow region with corners A, B, E and W. A blue region with corners W, O, N and D. A green region with corners O, E and C. A red region with corners O, C and N."
+    width: 412
+    height: 412
+unknown: Which of yellow and blue covers more of the flag.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - blue
+          - yellow
+          - the same
+          - green
+          - red
+        check:
+          kind: choice
+          key: yellow
+          trap_values:
+            - value: blue
+              trap: reversed-relation
+              text: Which part takes up more room?
+            - value: the same
+              trap: judged-by-look
+              text: Lay the blue part on the yellow one.
+            - value: green
+              trap: ignored-condition
+              text: Look only at yellow and blue.
+            - value: red
+              trap: ignored-condition
+              text: Red is not asked about here.
+    simpler_case: A flag is half yellow and half blue. Is there more yellow or more blue?
+leading_question: How many blue parts would fit in the yellow part?
+techniques:
+  - draw
+leak_phrases:
+  - yellow covers more
+  - there is more yellow
+  - the answer is yellow
+solution:
+  - text: Yellow covers the whole top half of the flag. Blue covers one of the two squares in the bottom half. Two blue squares fit in the yellow part. So there is more yellow.
+skills:
+  primary:
+    - cutting
+band: grade-1
+difficulty: 2

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-mouse-eight-runs
+statement:
+  - text: A mouse sits on the cheese. Each move, it runs along one arrow. The start arrow is not a move. Where is the mouse after eight moves?
+  - picture: pictures/rules-mouse-eight-runs.png
+    alt: "A diagram of 4 states and 4 arrows. The states, clockwise round a ring, are a piece of cheese, a cup, a book and a shoe. Arrows go from the piece of cheese to the cup, from the cup to the book, from the book to the shoe and from the shoe to the cup. The start arrow points to the piece of cheese. Written beneath: a walk follows the arrows and writes the picture of each state it passes. Start at the start arrow."
+    width: 622
+    height: 389
+unknown: Where the mouse is after eight moves along the arrows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Book
+          - Piece of cheese
+          - Cup
+          - Shoe
+          - Spoon
+        check:
+          kind: choice
+          key: Book
+          trap_values:
+            - value: Piece of cheese
+              trap: ignored-condition
+              text: No arrow goes back to the cheese.
+            - value: Cup
+              trap: off-by-one
+              text: "Count the moves again: there are eight."
+            - value: Shoe
+              trap: off-by-one
+              text: Eight moves, not nine. Count again.
+            - value: Spoon
+              trap: ignored-condition
+              text: Run only along the arrows.
+    simpler_case: The mouse starts at the cheese and makes three moves. Where is it?
+leading_question: Where does the arrow from the shoe go?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - at the book
+  - on the book
+solution:
+  - text: "Move 1: cup. Move 2: book. Move 3: shoe. The arrow from the shoe goes back to the cup. Move 4: cup. Move 5: book. Move 6: shoe. Move 7: cup. Move 8: book. The mouse is at the book."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 5

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creature-names
+statement:
+  - text: Rumi, Elin and Kian each drew one of these creatures. Kian's creature has no horns. Elin's creature has two eyes. Which creature did Rumi draw?
+  - picture: pictures/who-has-what-creature-names.png
+    alt: "3 cards of creatures in a row. Every creature is green and round; each has a smile, 2 legs, no pattern, no hat and no tail. From left to right: Zog: a creature with 1 eye and 2 horns; Pim: a creature with 2 eyes and no horns; Tup: a creature with 2 eyes and 2 horns."
+    width: 302
+    height: 149
+givens:
+  - Kian's creature has no horns.
+  - Elin's creature has two eyes.
+unknown: Which creature Rumi drew.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tup
+          - Zog
+          - Pim
+          - It cannot be told
+          - None of them
+        check:
+          kind: choice
+          key: Zog
+          trap_values:
+            - value: Tup
+              trap: one-clue-only
+              text: Tup has two eyes. Check Elin's clue.
+            - value: Pim
+              trap: answered-other-question
+              text: Pim has no horns. It is Kian's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Kian's creature first.
+            - value: None of them
+              trap: ignored-condition
+              text: Each child drew one creature.
+    simpler_case: Ana and Ben each drew one creature, Fip or Bop. Only Fip has horns. Ana's has no horns. Which did Ben draw?
+leading_question: Which creature has no horns?
+techniques:
+  - chain
+  - mark-off
+leak_phrases:
+  - Rumi drew Zog
+  - Zog is Rumi's
+  - Rumi's Zog
+solution:
+  - text: Only Pim has no horns, so Kian drew Pim. Elin's has two eyes, so it is Pim or Tup. Pim is Kian's, so Elin drew Tup. Rumi drew Zog.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 4

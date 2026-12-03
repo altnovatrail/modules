@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/positions.tasks.json:
+# edit the source and build again, never this file.
+id: positions-cupboard-above-crown
+statement:
+  - text: "Tomás keeps his things in a cupboard of squares. Some squares are empty. How many things are above the crown, in its column?"
+  - picture: pictures/positions-cupboard-above-crown.png
+    alt: "A grid of 4 rows and 4 columns. Row 1 from the left: cup, empty, teapot, empty. Row 2 from the left: spoon, candle, empty, bucket. Row 3 from the left: empty, lantern, key, empty. Row 4 from the left: umbrella, crown, empty, hat."
+    width: 287
+    height: 287
+unknown: How many things are in the crown's column, above the crown.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - thing
+            - things
+          trap_values:
+            - value: "3"
+              trap: off-by-one
+              text: Leave the crown out of the count.
+            - value: "0"
+              trap: reversed-relation
+              text: Above means nearer the top.
+            - value: "1"
+              trap: wrong-part
+              text: Look up the crown's column.
+            - value: "4"
+              trap: counted-the-picture-not-the-question
+              text: Count only things above the crown.
+    simpler_case: A cup is on top, a key below it, and a hat at the bottom. How many things are above the key?
+leading_question: What is just above the crown?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - two things
+  - "2 things"
+solution:
+  - text: Go up from the crown, one square at a time. The lantern, then the candle, then an empty square. That is 2 things.
+skills:
+  primary:
+    - positions
+band: grade-1
+difficulty: 3

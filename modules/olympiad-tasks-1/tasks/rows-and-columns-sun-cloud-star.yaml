@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-sun-cloud-star
+statement:
+  - text: Every row has a sun, a cloud and a star. So does every column. Which one is hidden under the question mark?
+  - picture: pictures/rows-and-columns-sun-cloud-star.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a star, ?, a sun. Row 2 from the left: a sun, a star, a cloud. Row 3 from the left: a cloud, a sun, a star."
+    width: 234
+    height: 234
+unknown: What is hidden under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Star
+          - Sun
+          - Moon
+          - Cloud
+          - It cannot be told
+        check:
+          kind: choice
+          key: Cloud
+          trap_values:
+            - value: Star
+              trap: last-seen
+              text: The star next to it is already there.
+            - value: Sun
+              trap: missed-case
+              text: Look at the end of the row.
+            - value: Moon
+              trap: ignored-condition
+              text: The table holds only suns, clouds and stars.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: Each row holds every one of them once.
+    simpler_case: A row has a cat, a dog and one empty square. Every row has a cat, a dog and a hen. What goes in the empty square?
+leading_question: Which things does the top row have already?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - a cloud is hidden
+  - the cloud is under it
+  - hidden cloud
+solution:
+  - text: The top row has a star and a sun. It still needs a cloud. The column of the question mark has a star and a sun too. The answer is the cloud.
+  - picture: pictures/rows-and-columns-sun-cloud-star-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a star, a cloud, a sun. Row 2 from the left: a sun, a star, a cloud. Row 3 from the left: a cloud, a sun, a star."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 1

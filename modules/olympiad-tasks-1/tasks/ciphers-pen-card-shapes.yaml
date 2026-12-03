@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-pen-card-shapes
+statement:
+  - text: Tom turns each letter into a few shapes. He writes PEN on a card for his gran. How many shapes does he draw?
+  - picture: pictures/ciphers-pen-card-shapes.png
+    alt: "A code table of 4 entries, each a value and its code: P is purple triangle, yellow star; E is blue circle, blue circle, blue circle; N is green square, green square; A is red heart."
+    width: 578
+    height: 82
+unknown: How many shapes the code of PEN takes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "3"
+              trap: counted-items-not-values
+              text: Count the shapes, not the letters.
+            - value: "5"
+              trap: missed-case
+              text: Count the shapes of N too.
+            - value: "6"
+              trap: off-by-one
+              text: Count the shapes one by one.
+            - value: "8"
+              trap: off-by-one
+              text: Count each shape only once.
+    simpler_case: P is two shapes and N is two squares. How many shapes does PN take?
+leading_question: How many shapes does E take?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "7 shapes"
+  - seven shapes
+solution:
+  - text: P is a triangle and a star, two shapes. E is three circles. N is two squares. 2, then 5, then 7. He draws 7 shapes.
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 2

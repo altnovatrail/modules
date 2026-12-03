@@ -1,7 +1,7 @@
 ---
 id: number-puzzles
 title: Pyramids, magic figures, targets
-prerequisites: [count-objects]
+prerequisites: [count-objects, rules]
 kinds: [pyramid, magic, target]
 picture: 100
 solver: [pyramid, magic, target]

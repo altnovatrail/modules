@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.reference.json:
+# edit the source and build again, never this file.
+id: rules-machine-lost-sticker
+statement:
+  - text: A sticker fell off the second box of the machine. What does that box do?
+  - picture: pictures/rules-machine-lost-sticker.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 7 goes in; first a box that adds 8 (+8); then a box with a question mark; 12 comes out."
+    width: 354
+    height: 98
+unknown: What the second box does.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "+5"
+          - "+3"
+          - "+8"
+          - "-3"
+          - "-2"
+        check:
+          kind: choice
+          key: "-3"
+          trap_values:
+            - value: "+5"
+              trap: skipped-a-step
+              text: Do the first box before this one.
+            - value: "+3"
+              trap: wrong-operation
+              text: The number gets smaller here. Look again.
+            - value: "+8"
+              trap: number-from-text
+              text: That is the first box. Find the second.
+            - value: "-2"
+              trap: off-by-one
+              text: Find the middle number, then count back again.
+    simpler_case: One box turns 6 into 4. What does the box do?
+leading_question: What number comes out of the first box?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - takes away 3
+  - take away three
+  - minus 3
+solution:
+  - text: "7 goes into the first box: 7 + 8 = 15. The second box turns 15 into 12. 12 is 3 less than 15. So the box takes away 3: -3."
+  - picture: pictures/rules-machine-lost-sticker-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 7 goes in; first a box that adds 8 (+8), and the tile after it shows 15; then a box that takes away 3 (−3); 12 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 4

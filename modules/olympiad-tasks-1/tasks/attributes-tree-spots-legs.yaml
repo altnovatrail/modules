@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-tree-spots-legs
+statement:
+  - text: Follow the questions from the top to find this creature's box. Which box is it?
+  - picture: pictures/attributes-tree-spots-legs.png
+    alt: "A card with a creature. From left to right: card 1: a green round creature with 2 eyes, a smile, no horns, 3 legs, stripes, a hat and a tail. Under the cards, a tree of questions sorts the creatures into boxes: a creature starts at the question at the top and follows \"yes\" or \"no\" by its answer to each question, down to a box. \"Spots?\": yes leads to \"A tail?\", no to \"3 legs?\". \"A tail?\": yes leads to box A, no to box B. \"3 legs?\": yes leads to box C, no to \"A hat?\". \"A hat?\": yes leads to box D, no to box E."
+    width: 508
+    height: 452
+unknown: Which box the creature reaches down the tree of questions.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: Stripes are not spots. Take the no way.
+            - value: B
+              trap: reversed-relation
+              text: "Start at the top: spots or not?"
+            - value: D
+              trap: one-clue-only
+              text: Count its legs before the hat question.
+            - value: E
+              trap: reversed-relation
+              text: Count the legs, then take that way.
+    simpler_case: One question, Spots?, sends yes to box A and no to box B. Where does a striped creature go?
+leading_question: Does the creature have spots?
+techniques:
+  - point
+leak_phrases:
+  - goes to box C
+  - ends at box C
+  - the answer is C
+solution:
+  - text: Start at the top. Spots? No, it has stripes, so go the no way. 3 legs? Yes, so go the yes way. The way ends at box C.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 5

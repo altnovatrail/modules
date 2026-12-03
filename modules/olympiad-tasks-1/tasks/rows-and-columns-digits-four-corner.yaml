@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-digits-four-corner
+statement:
+  - text: Each row and each column holds 1, 2, 3 and 4 once. What goes under the question mark?
+  - picture: pictures/rows-and-columns-digits-four-corner.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, empty, 3, empty. Row 2 from the left: empty, 4, 1, empty. Row 3 from the left: empty, empty, 2, empty. Row 4 from the left: ?, empty, empty, 3."
+    width: 302
+    height: 302
+unknown: Which number goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "3"
+          - "2"
+          - "1"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "4"
+              trap: stopped-early
+              text: Fill the third column first.
+            - value: "3"
+              trap: missed-case
+              text: A three is already in this row.
+            - value: "1"
+              trap: half-checked
+              text: A one is already in this column.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a line with one gap first.
+    simpler_case: A column of 1, 2, 3 and 4 has 3, 1 and 2. Which number fills its gap?
+leading_question: Which column has only one empty square?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - the answer is 2
+  - two goes there
+solution:
+  - text: The third column has 3, 1 and 2, so its gap is 4. Now the bottom row has 4 and 3. The question mark is 1 or 2. The left column has a 1. The answer is 2.
+  - picture: pictures/rows-and-columns-digits-four-corner-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 2, 3, 4. Row 2 from the left: 3, 4, 1, 2. Row 3 from the left: 4, 3, 2, 1. Row 4 from the left: 2, 1, 4, 3."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 4

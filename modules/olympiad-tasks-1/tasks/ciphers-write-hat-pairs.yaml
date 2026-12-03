@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-write-hat-pairs
+statement:
+  - text: Each letter is a pair of shapes in this key. Which strip writes HAT?
+  - picture: pictures/ciphers-write-hat-pairs.png
+    alt: "A code table of 4 entries, each a value and its code: H is blue circle, green square; A is green square, blue circle; T is yellow star, yellow star; E is blue circle, yellow star."
+    width: 486
+    height: 82
+  - picture: pictures/ciphers-write-hat-pairs-options.png
+    alt: "(A) A message of 3 codes, with gaps between them: yellow star, yellow star; green square, blue circle; blue circle, green square. (B) A message of 3 codes, with gaps between them: blue circle, green square; green square, blue circle; yellow star, yellow star. (C) A message of 3 codes, with gaps between them: green square, blue circle; blue circle, green square; yellow star, yellow star. (D) A message of 2 codes, with gaps between them: blue circle, green square; yellow star, yellow star. (E) A message of 3 codes, with gaps between them: blue circle, green square; green square, blue circle; blue circle, yellow star."
+    width: 814
+    height: 174
+unknown: Which strip writes HAT.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: wrong-order
+              text: Write H first and T last.
+            - value: C
+              trap: wrong-part
+              text: Look at which shape comes first.
+            - value: D
+              trap: missed-case
+              text: Write a pair for every letter.
+            - value: E
+              trap: wrong-part
+              text: Find the pair of T in the key.
+    simpler_case: H is circle, square and A is square, circle. Which pair writes A?
+leading_question: How are the pairs of H and A different?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - strip B
+  - the answer is B
+solution:
+  - text: "H is circle, square. A is square, circle. T is star, star. The strip is circle square, square circle, star star: B."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 3

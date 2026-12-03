@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-two-boxes-eight
+statement:
+  - text: Ines puts a number into the machine. It goes through both boxes, one after the other. Which number pops out?
+  - picture: pictures/rules-machine-two-boxes-eight.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 8 goes in; first a box that adds 5 (+5); then a box that takes away 3 (−3); a question mark comes out."
+    width: 354
+    height: 98
+unknown: The number that comes out after both boxes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          trap_values:
+            - value: "13"
+              trap: stopped-early
+              text: That is after one box. Do the next.
+            - value: "16"
+              trap: wrong-operation
+              text: The second box takes away. Look again.
+            - value: "8"
+              trap: number-from-text
+              text: That one goes in. Follow both boxes.
+            - value: "11"
+              trap: off-by-one
+              text: Count back again, one at a time.
+    simpler_case: One box adds 5. What comes out when 8 goes in?
+leading_question: What comes out of the first box?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - ten
+  - "10 comes out"
+  - gives 10
+solution:
+  - text: "8 add 5 is 13. 13 take away 3 is 10. The machine gives 10."
+  - picture: pictures/rules-machine-two-boxes-eight-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 8 goes in; first a box that adds 5 (+5), and the tile after it shows 13; then a box that takes away 3 (−3); 10 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 2

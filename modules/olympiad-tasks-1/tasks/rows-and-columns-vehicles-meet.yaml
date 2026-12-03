@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-vehicles-meet
+statement:
+  - text: The tractor's row and the ship's column cross in one square. What is in that square?
+  - picture: pictures/rows-and-columns-vehicles-meet.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: bus, car, bicycle. Row 2 from the left: tractor, aeroplane, scooter. Row 3 from the left: helicopter, lorry, ship."
+    width: 223
+    height: 223
+unknown: What stands where the tractor's row meets the ship's column.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Helicopter
+          - Scooter
+          - Aeroplane
+          - Bicycle
+          - Tractor
+        check:
+          kind: choice
+          key: Scooter
+          trap_values:
+            - value: Helicopter
+              trap: reversed-relation
+              text: Use the tractor's row, not its column.
+            - value: Aeroplane
+              trap: wrong-part
+              text: Go on to the ship's column.
+            - value: Bicycle
+              trap: wrong-part
+              text: Stay in the tractor's row.
+            - value: Tractor
+              trap: answered-other-question
+              text: The tractor only shows the row.
+    simpler_case: A bus is in the top row. A car is in the left column. Which square do they meet in?
+leading_question: Which row is the tractor in?
+techniques:
+  - point
+leak_phrases:
+  - the scooter is there
+  - they meet at the scooter
+solution:
+  - text: The tractor is in the middle row. The ship is in the right column. The middle row meets the right column at the scooter. The answer is the scooter.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 1

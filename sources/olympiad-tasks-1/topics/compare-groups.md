@@ -1,7 +1,7 @@
 ---
 id: compare-groups
 title: More, fewer, the same
-prerequisites: [count-objects]
+prerequisites: [attributes, count-objects]
 kinds: [groups]
 picture: 100
 solver: groups

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-lunch-box-no-bananas
+statement:
+  - text: A lunch box must hold two tangerines, one mango and no bananas. Which box is it?
+  - picture: pictures/attributes-lunch-box-no-bananas.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: box A with 2 tangerines and 1 mango; box B with 2 tangerines, 1 mango and 1 banana. Line 2 from the top, from left to right: box C with 2 tangerines and 2 mangoes; box D with 3 tangerines and 1 mango."
+    width: 394
+    height: 338
+unknown: Which box holds 2 tangerines, 1 mango and no bananas.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: ignored-condition
+              text: "Look again: no bananas at all."
+            - value: C
+              trap: off-by-one
+              text: Count the mangoes one by one.
+            - value: D
+              trap: off-by-one
+              text: Count the tangerines one by one.
+            - value: None of them
+              trap: missed-case
+              text: Check every box from the start.
+    simpler_case: "Two boxes: a mango and a banana, or a mango alone. Which has a mango and no bananas?"
+leading_question: Which boxes have a banana?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - the box is A
+  - the answer is A
+  - it is A
+solution:
+  - text: The box needs 2 tangerines, 1 mango and no bananas. B has a banana. C has 2 mangoes. D has 3 tangerines. A has 2 tangerines, 1 mango and no bananas. The answer is A.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 4
