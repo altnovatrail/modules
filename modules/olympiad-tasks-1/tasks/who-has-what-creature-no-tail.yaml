@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-creature-no-tail
+statement:
+  - text: Kai, Bo and Uma each drew one of these creatures. Bo's creature has spots. Kai's creature has no tail. Who drew creature B?
+  - picture: pictures/who-has-what-creature-no-tail.png
+    alt: "3 cards of creatures in a row. Every creature is green and round; each has 2 eyes, a smile, no horns, 2 legs and no hat. From left to right: A: a creature with spots and no tail; B: a creature with no pattern and a tail; C: a creature with no pattern and no tail."
+    width: 302
+    height: 148
+givens:
+  - Bo's creature has spots.
+  - Kai's creature has no tail.
+unknown: Which child drew creature B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kai
+          - Uma
+          - Bo
+          - It cannot be told
+          - Nobody
+        check:
+          kind: choice
+          key: Uma
+          trap_values:
+            - value: Kai
+              trap: reversed-relation
+              text: B has a tail. Kai's has none.
+            - value: Bo
+              trap: one-clue-only
+              text: Bo drew the creature with spots.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join Kai's clue with Bo's.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child drew one creature.
+    simpler_case: "Kai and Bo each drew one creature: one with a hat, one with none. Bo's creature has a hat. Which did Kai draw?"
+leading_question: Which creature did Bo draw, and which did Kai draw?
+techniques:
+  - chain
+  - mark-off
+leak_phrases:
+  - Uma drew B
+  - Uma drew creature B
+  - B is Uma's
+solution:
+  - text: Only A has spots, so Bo drew A. Kai's creature has no tail, so it is A or C. A is Bo's, so Kai drew C. B is left, so Uma drew B.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 4

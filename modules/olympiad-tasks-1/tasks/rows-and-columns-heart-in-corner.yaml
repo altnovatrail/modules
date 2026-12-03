@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-heart-in-corner
+statement:
+  - text: Each row needs one heart, one star and one diamond. Each column needs them too. Which shape goes under the question mark?
+  - picture: pictures/rows-and-columns-heart-in-corner.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: ?, empty, a blue diamond. Row 2 from the left: a yellow star, empty, empty. Row 3 from the left: empty, a red heart, empty."
+    width: 234
+    height: 234
+unknown: Which shape goes under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Yellow star
+          - Green circle
+          - Blue diamond
+          - It cannot be told
+          - Red heart
+        check:
+          kind: choice
+          key: Red heart
+          trap_values:
+            - value: Yellow star
+              trap: half-checked
+              text: Check the column of the question mark too.
+            - value: Green circle
+              trap: ignored-condition
+              text: The table has no circles at all.
+            - value: Blue diamond
+              trap: half-checked
+              text: Check the row of the question mark too.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Look at the row and the column together.
+    simpler_case: A row has a star. A column has a diamond. Where they meet is empty. Which of heart, star and diamond fits there?
+leading_question: Which shape is in the row of the question mark, and which in its column?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - a heart goes there
+  - the heart goes under it
+  - it is a heart
+solution:
+  - text: The top row already has a diamond, so the question mark is not a diamond. The left column already has a star, so it is not a star. Only the heart is left. The answer is the heart.
+  - picture: pictures/rows-and-columns-heart-in-corner-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a red heart, a yellow star, a blue diamond. Row 2 from the left: a yellow star, a blue diamond, a red heart. Row 3 from the left: a blue diamond, a red heart, a yellow star."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 3

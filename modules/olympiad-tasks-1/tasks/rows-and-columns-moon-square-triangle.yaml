@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-moon-square-triangle
+statement:
+  - text: Each row has one square, one triangle and one moon. Each column has them too. Which shape belongs at the question mark?
+  - picture: pictures/rows-and-columns-moon-square-triangle.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a green square, a purple triangle, empty. Row 2 from the left: a yellow moon, empty, ?. Row 3 from the left: empty, a yellow moon, a green square."
+    width: 234
+    height: 234
+unknown: Which shape goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Green square
+          - Yellow moon
+          - Purple triangle
+          - Yellow star
+          - It cannot be told
+        check:
+          kind: choice
+          key: Purple triangle
+          trap_values:
+            - value: Green square
+              trap: half-checked
+              text: Check the column of the question mark too.
+            - value: Yellow moon
+              trap: missed-case
+              text: A moon is already in this row.
+            - value: Yellow star
+              trap: ignored-condition
+              text: The table has no stars at all.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Look at the row and the column together.
+    simpler_case: A row has a moon. A column has a triangle. Where they meet is empty. Which of square, triangle and moon fits?
+leading_question: Which shape is in the column of the question mark?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the triangle goes there
+  - it is the triangle
+solution:
+  - text: The row of the question mark has a moon. Its column has a square. So it is not a moon and not a square. The answer is the triangle.
+  - picture: pictures/rows-and-columns-moon-square-triangle-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a green square, a purple triangle, a yellow moon. Row 2 from the left: a yellow moon, a green square, a purple triangle. Row 3 from the left: a purple triangle, a yellow moon, a green square."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 2

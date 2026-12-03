@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-duck-snail-meet
+statement:
+  - text: Find the row with the duck. Then find the column with the snail. Which animal sits where they cross?
+  - picture: pictures/rows-and-columns-duck-snail-meet.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: hen, frog, owl. Row 2 from the left: fox, bee, duck. Row 3 from the left: pig, snail, cow."
+    width: 223
+    height: 223
+unknown: Which animal is where the row of the duck meets the column of the snail.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cow
+          - Bee
+          - Duck
+          - Fox
+          - Frog
+        check:
+          kind: choice
+          key: Bee
+          trap_values:
+            - value: Cow
+              trap: reversed-relation
+              text: Use the duck's row, not the snail's.
+            - value: Duck
+              trap: answered-other-question
+              text: The duck only shows which row to follow.
+            - value: Fox
+              trap: wrong-part
+              text: Go up from the snail to that row.
+            - value: Frog
+              trap: wrong-part
+              text: Stop where it meets the duck's row.
+    simpler_case: A cat is in the top row. A dog is in the left column. In which square do their row and column meet?
+leading_question: Which row is the duck in?
+techniques:
+  - point
+leak_phrases:
+  - the bee sits where they cross
+  - they cross at the bee
+  - they meet at the bee
+solution:
+  - text: The duck is in the middle row. The snail is in the middle column. The middle row and the middle column meet in the centre square. The bee sits there. The answer is the bee.
+  - picture: pictures/rows-and-columns-duck-snail-meet-solution.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: hen, frog on yellow, owl. Row 2 from the left: fox on yellow, bee on green, duck on yellow. Row 3 from the left: pig, snail on yellow, cow. Coloured cells: 4 yellow, 1 green; 4 not coloured."
+    width: 223
+    height: 223
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 2

@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-tents-tariq-second
+statement:
+  - text: Asha, Tariq, Wren and Nils camp in a row. Wren is at the left end. Asha is not next to Wren. Tariq is not next to Asha. Who is second from the left?
+  - picture: pictures/who-has-what-tents-tariq-second.png
+    alt: "4 things in a row, from left to right: a tent (?), a tent (?), a tent (?), a tent (?)."
+    width: 372
+    height: 108
+givens:
+  - Wren is at the left end.
+  - Asha is not next to Wren.
+  - Tariq is not next to Asha.
+unknown: Who camps second from the left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tariq
+          - Nils
+          - Asha
+          - Wren
+          - It cannot be told
+        check:
+          kind: choice
+          key: Tariq
+          trap_values:
+            - value: Nils
+              trap: answered-other-question
+              text: Nils is third from the left.
+            - value: Asha
+              trap: reversed-relation
+              text: Asha is not next to Wren.
+            - value: Wren
+              trap: answered-other-question
+              text: Wren is at the left end.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Try each place for Asha.
+    simpler_case: Ana, Ben and Kim camp in a row. Kim is at the left end. Ana is not next to Kim. Who is in the middle?
+leading_question: Where can Asha camp?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Tariq is second
+  - Tariq is in tent 2
+  - tent 2 is Tariq's
+solution:
+  - text: Wren is in tent 1. Asha is not next to Wren, so Asha is in tent 3 or 4. In tent 3, Tariq would have no tent left. So Asha is in tent 4. Tariq is not next to her, so Tariq is in tent 2.
+  - picture: pictures/who-has-what-tents-tariq-second-solution.png
+    alt: "4 things in a row, from left to right: a tent (Wren), a tent (Tariq), a tent (Nils), a tent (Asha)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 3

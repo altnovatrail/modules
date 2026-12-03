@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-mountains-left-end
+statement:
+  - text: Dev, Hana and Kofi each climb one of these mountains. Hana climbs the middle one. Kofi does not climb the one on the left. Who climbs the one on the left?
+  - picture: pictures/who-has-what-mountains-left-end.png
+    alt: "3 things in a row, from left to right: a mountain (?), a mountain (?), a mountain (?)."
+    width: 276
+    height: 108
+givens:
+  - Hana climbs the middle one.
+  - Kofi does not climb the one on the left.
+unknown: Who climbs the mountain on the left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kofi
+          - Hana
+          - It cannot be told
+          - Nobody
+          - Dev
+        check:
+          kind: choice
+          key: Dev
+          trap_values:
+            - value: Kofi
+              trap: reversed-relation
+              text: Kofi does not climb the left one.
+            - value: Hana
+              trap: answered-other-question
+              text: Hana climbs the middle one.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the clue about Kofi too.
+            - value: Nobody
+              trap: ignored-condition
+              text: Every mountain has a climber.
+    simpler_case: Ana and Tom each climb one of two mountains. Ana does not climb the left one. Who climbs it?
+leading_question: Which mountain can Kofi climb?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Dev climbs the one on the left
+  - Dev climbs the left one
+  - Dev is on the left
+solution:
+  - text: Hana climbs the middle mountain. Kofi is not on the left, so Kofi climbs the right one. Dev climbs the one on the left.
+  - picture: pictures/who-has-what-mountains-left-end-solution.png
+    alt: "3 things in a row, from left to right: a mountain (Dev), a mountain (Hana), a mountain (Kofi)."
+    width: 276
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.reference.json:
+# edit the source and build again, never this file.
+id: rules-machine-takes-away-five
+statement:
+  - text: Lina drops a number into the machine. Which number does the machine give back?
+  - picture: pictures/rules-machine-takes-away-five.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 13 goes in; first a box that takes away 5 (−5); a question mark comes out."
+    width: 260
+    height: 98
+unknown: The number that comes out of the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "18"
+              trap: wrong-operation
+              text: The box takes away. Look at its sign.
+            - value: "13"
+              trap: number-from-text
+              text: That number goes in. Now follow the box.
+            - value: "9"
+              trap: off-by-one
+              text: Count back again, one at a time.
+            - value: "5"
+              trap: number-from-text
+              text: That is the box's number, not the answer.
+    simpler_case: A box takes away 2. What comes out when 5 goes in?
+leading_question: What does the box do to a number?
+techniques:
+  - point
+leak_phrases:
+  - eight
+  - gives back 8
+  - "8 comes out"
+solution:
+  - text: The box says take away 5. 13 take away 5 is 8. The machine gives back 8.
+  - picture: pictures/rules-machine-takes-away-five-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 13 goes in; first a box that takes away 5 (−5); 8 comes out."
+    width: 260
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 1

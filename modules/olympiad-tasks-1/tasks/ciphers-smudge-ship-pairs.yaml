@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-smudge-ship-pairs
+statement:
+  - text: Each letter is a pair of shapes. One shape in Hana's note is smudged. Which word could Hana have written?
+  - picture: pictures/ciphers-smudge-ship-pairs.png
+    alt: "A code table of 5 entries, each a value and its code: S is blue circle, purple triangle; H is purple triangle, purple triangle; I is yellow star, blue circle; P is blue circle, green square; O is purple triangle, green square. A message of 4 codes, with gaps between them: blue circle, purple triangle; purple triangle, purple triangle; smudge, blue circle; blue circle, green square. A smudge is a glyph that cannot be read."
+    width: 600
+    height: 140
+unknown: Which word the smudged note could say.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - SHOP
+          - SHIP
+          - PIHS
+          - HIPS
+          - SIP
+        check:
+          kind: choice
+          key: SHIP
+          trap_values:
+            - value: SHOP
+              trap: wrong-part
+              text: Check the circle in the third pair.
+            - value: PIHS
+              trap: wrong-order
+              text: Read the pairs from the left.
+            - value: HIPS
+              trap: wrong-order
+              text: Keep the letters in the note's order.
+            - value: SIP
+              trap: missed-case
+              text: Read every pair of the note.
+    simpler_case: A note shows a smudge, then a circle. Square, circle is I. Triangle, square is O. Which could it be?
+leading_question: Which pair of the key ends with a circle?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - could say SHIP
+  - it says SHIP
+solution:
+  - text: "Circle, triangle is S. Triangle, triangle is H. The third pair ends with a circle, so it is star, circle: I. Circle, square is P. The note says SHIP."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 4

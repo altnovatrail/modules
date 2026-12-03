@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-label-bus
+statement:
+  - text: Ines writes BUS on a label for her toy bus. She uses the shapes of the key. Which label is right?
+  - picture: pictures/ciphers-label-bus.png
+    alt: "A code table of 4 entries, each a value and its code: B is orange diamond; U is red heart; S is yellow moon; G is yellow star."
+    width: 394
+    height: 82
+  - picture: pictures/ciphers-label-bus-options.png
+    alt: "(A) A message of 3 codes, with gaps between them: yellow moon; red heart; orange diamond. (B) A message of 3 codes, with gaps between them: orange diamond; red heart; yellow star. (C) A message of 2 codes, with gaps between them: orange diamond; yellow moon. (D) A message of 3 codes, with gaps between them: orange diamond; red heart; yellow moon. (E) A message of 3 codes, with gaps between them: red heart; orange diamond; yellow moon."
+    width: 814
+    height: 174
+unknown: Which label writes BUS.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: wrong-order
+              text: The label starts with the shape of B.
+            - value: B
+              trap: wrong-part
+              text: Find the shape of S in the key.
+            - value: C
+              trap: missed-case
+              text: Each letter needs its own shape.
+            - value: E
+              trap: wrong-order
+              text: Look at the order of B and U.
+    simpler_case: "B is a diamond and U is a heart. Which label writes UB: heart, diamond or diamond, heart?"
+leading_question: Which shape stands for B?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - label D
+  - the answer is D
+solution:
+  - text: "B is the diamond. U is the heart. S is the moon. The label is diamond, heart, moon: D."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 2

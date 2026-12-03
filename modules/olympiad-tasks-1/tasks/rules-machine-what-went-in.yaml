@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.reference.json:
+# edit the source and build again, never this file.
+id: rules-machine-what-went-in
+statement:
+  - text: Ravi put a number into the machine. Which number did he put in?
+  - picture: pictures/rules-machine-what-went-in.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that takes away 6 (−6); then a box that adds 8 (+8); 14 comes out."
+    width: 354
+    height: 98
+unknown: The number that went into the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          trap_values:
+            - value: "16"
+              trap: wrong-operation
+              text: Going back, do the opposite of each box.
+            - value: "6"
+              trap: stopped-early
+              text: Go back through the first box too.
+            - value: "20"
+              trap: skipped-a-step
+              text: Undo the box that adds as well.
+            - value: "14"
+              trap: number-from-text
+              text: That number comes out. Find what goes in.
+    simpler_case: A box adds 3, and 10 comes out. What went in?
+leading_question: What number was there before the last box added 8?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - twelve
+  - "12 went in"
+  - put in 12
+solution:
+  - text: "Go back from the end. The last box adds 8, so take away 8: 14 - 8 = 6. The first box takes away 6, so add 6: 6 + 6 = 12. Check: 12 - 6 = 6, and 6 + 8 = 14. Ravi put in 12."
+  - picture: pictures/rules-machine-what-went-in-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 12 goes in; first a box that takes away 6 (−6), and the tile after it shows 6; then a box that adds 8 (+8); 14 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 3

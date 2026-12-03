@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-frame-row-left
+statement:
+  - text: Put 1, 2 and 3 once in every row and every column. Two squares of the top row are in a frame. They add up to 4. What is under the question mark?
+  - picture: pictures/rows-and-columns-frame-row-left.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: ?, empty, empty. Row 2 from the left: empty, empty, 1. Row 3 from the left: empty, empty, empty. A dashed cage, its sum in its top left corner: 4 round row 1 and columns 2 to 3."
+    width: 234
+    height: 234
+unknown: Which number is under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "4"
+              trap: number-from-text
+              text: That is the sum in the frame.
+            - value: "1"
+              trap: wrong-part
+              text: That goes in a square of the frame.
+            - value: "3"
+              trap: wrong-part
+              text: That goes in a square of the frame.
+            - value: "5"
+              trap: ignored-condition
+              text: The table holds only one, two and three.
+    simpler_case: A row has 1, 2 and 3. Two of its squares make 3. What is in the third square?
+leading_question: Which two numbers of 1, 2 and 3 make 4 in one row?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - the answer is 2
+  - two goes there
+solution:
+  - text: Two squares of one row make 4 only as 1 and 3, not as 2 and 2. So the frame holds 1 and 3. The top row still needs a 2. The answer is 2.
+  - picture: pictures/rows-and-columns-frame-row-left-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 1, 3. Row 2 from the left: 3, 2, 1. Row 3 from the left: 1, 3, 2. A dashed cage, its sum in its top left corner: 4 round row 1 and columns 2 to 3."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 5

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-flowers-sofi
+statement:
+  - text: Sofi, Milo and Dina plant a rose, a tulip and a sunflower. Each plants one. Dina plants no rose and no sunflower. Sofi plants no rose. Which flower does Sofi plant?
+givens:
+  - Dina plants no rose.
+  - Dina plants no sunflower.
+  - Sofi plants no rose.
+unknown: Which flower Sofi plants.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunflower
+          - Rose
+          - Tulip
+          - It cannot be told
+          - Nothing
+        check:
+          kind: choice
+          key: Sunflower
+          trap_values:
+            - value: Rose
+              trap: reversed-relation
+              text: Sofi plants no rose.
+            - value: Tulip
+              trap: one-clue-only
+              text: Find Dina's flower first.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the clues about Dina and Sofi.
+            - value: Nothing
+              trap: ignored-condition
+              text: Each child plants one flower.
+    simpler_case: Ana and Ben plant a daisy and a rose, one each. Ben plants no rose. Which flower does Ben plant?
+leading_question: Which flower is left for Dina?
+techniques:
+  - make-a-table
+  - chain
+leak_phrases:
+  - Sofi plants the sunflower
+  - Sofi has the sunflower
+  - Sofi's sunflower
+solution:
+  - text: Dina plants no rose and no sunflower, so Dina plants the tulip. Sofi plants no rose, and the tulip is Dina's. Sofi plants the sunflower. Milo plants the rose.
+  - picture: pictures/who-has-what-flowers-sofi-solution.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Sofi, Milo, Dina. Above the columns, from the left: a rose, a tulip, a sunflower."
+    width: 293
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 5

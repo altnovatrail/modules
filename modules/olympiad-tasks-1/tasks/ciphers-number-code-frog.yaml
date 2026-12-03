@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-number-code-frog
+statement:
+  - text: In Leila's code, each number stands for a letter. Read her note with the key. Which word is it?
+  - picture: pictures/ciphers-number-code-frog.png
+    alt: "A code table of 5 entries, each a value and its code: F is 1; R is 2; O is 3; G is 4; M is 5. A message of 4 codes, with gaps between them: 1; 2; 3; 4."
+    width: 485
+    height: 140
+unknown: The word Leila's note says.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - GORF
+          - FOG
+          - FROM
+          - FORG
+          - FROG
+        check:
+          kind: choice
+          key: FROG
+          trap_values:
+            - value: GORF
+              trap: wrong-order
+              text: Start with the number on the left.
+            - value: FOG
+              trap: missed-case
+              text: Read every number of the note.
+            - value: FROM
+              trap: wrong-part
+              text: Find the last number in the key.
+            - value: FORG
+              trap: wrong-order
+              text: Keep the letters in the note's order.
+    simpler_case: In a code, 1 is O and 2 is N. A note says 2, 1. What word is it?
+leading_question: Which letter does the number 2 stand for?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - says FROG
+  - the word is FROG
+solution:
+  - text: "1 is F. 2 is R. 3 is O. 4 is G. The note says FROG."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 2

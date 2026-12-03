@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-castles-ravi
+statement:
+  - text: Ola, Jin and Ravi each build a castle. The castles stand in a row. Jin's castle is in the middle. Ravi's castle is not at the left end. Which castle from the left is Ravi's?
+  - picture: pictures/who-has-what-castles-ravi.png
+    alt: "3 things in a row, from left to right: a castle (?), a castle (?), a castle (?)."
+    width: 276
+    height: 108
+givens:
+  - Jin's castle is in the middle.
+  - Ravi's castle is not at the left end.
+unknown: Which castle, counted from the left, is Ravi's.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - It cannot be told
+          - "4"
+          - "3"
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: reversed-relation
+              text: Ravi's castle is not at the left end.
+            - value: "2"
+              trap: answered-other-question
+              text: That is Jin's castle.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues together.
+            - value: "4"
+              trap: ignored-condition
+              text: There are only three castles.
+    simpler_case: Ola and Ravi each build a castle. The two castles stand in a row. Ravi's castle is not at the left end. Which castle is Ravi's?
+leading_question: Which castle is Jin's?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Ravi's castle is the third
+  - castle 3 is Ravi's
+  - Ravi's is the third
+solution:
+  - text: Jin's castle is the second. Ravi's castle is not the first. So Ravi's castle is the third from the left.
+  - picture: pictures/who-has-what-castles-ravi-solution.png
+    alt: "3 things in a row, from left to right: a castle (Ola), a castle (Jin), a castle (Ravi)."
+    width: 276
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 1

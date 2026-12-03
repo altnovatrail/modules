@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-four-islands-bisi
+statement:
+  - text: Rhys, Zeki, Bisi and Anouk live on these islands. Rhys lives on the left one. Zeki and Bisi live next to Anouk. Zeki is not next to Rhys. Which island from the left is Bisi's?
+  - picture: pictures/who-has-what-four-islands-bisi.png
+    alt: "4 things in a row, from left to right: an island (?), an island (?), an island (?), an island (?)."
+    width: 372
+    height: 108
+givens:
+  - Rhys lives on the left one.
+  - Zeki lives next to Anouk.
+  - Bisi lives next to Anouk.
+  - Zeki is not next to Rhys.
+unknown: On which island, counted from the left, Bisi lives.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "3"
+          - "1"
+          - "2"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "4"
+              trap: one-clue-only
+              text: Zeki is not next to Rhys.
+            - value: "3"
+              trap: answered-other-question
+              text: That is Anouk's island. Find Bisi's.
+            - value: "1"
+              trap: answered-other-question
+              text: That is Rhys's island. Find Bisi's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use every clue, one by one.
+    simpler_case: Ana, Ben and Kim live in three houses in a row. Ben lives at the right end. Kim lives next to Ben. Which house from the left is Ana's?
+leading_question: Where can Anouk live if she has two neighbours?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Bisi is on island 2
+  - Bisi lives on island 2
+  - second island
+solution:
+  - text: Rhys is on island 1. Anouk has a neighbour on each side, so Anouk is on island 2 or 3. On island 2 one neighbour would be Rhys, so Anouk is on island 3. Zeki and Bisi are on islands 2 and 4. Zeki is not next to Rhys, so Zeki is on island 4. Bisi is on island 2.
+  - picture: pictures/who-has-what-four-islands-bisi-solution.png
+    alt: "4 things in a row, from left to right: an island (Rhys), an island (Bisi), an island (Anouk), an island (Zeki)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 5

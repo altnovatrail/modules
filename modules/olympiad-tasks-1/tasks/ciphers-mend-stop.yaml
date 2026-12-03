@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.reference.json:
+# edit the source and build again, never this file.
+id: ciphers-mend-stop
+statement:
+  - text: Ilya drew one shape of his note wrong. Now one code is not in the key. Which word did he mean?
+  - picture: pictures/ciphers-mend-stop.png
+    alt: "A code table of 6 entries, each a value and its code: S is red circle, blue square; T is yellow star, green triangle; H is blue square, blue square; O is green triangle, green triangle; E is red circle, yellow star; P is yellow star, blue square. A message of 4 codes, with gaps between them: red circle, blue square; yellow star, green triangle; green triangle, red circle; yellow star, blue square."
+    width: 372
+    height: 178
+unknown: The word the note was meant to say.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - POTS
+          - STOP
+          - STEP
+          - SHOP
+          - TOP
+        check:
+          kind: choice
+          key: STOP
+          trap_values:
+            - value: POTS
+              trap: wrong-order
+              text: Start with the code on the left.
+            - value: STEP
+              trap: half-checked
+              text: Change just one shape, not both.
+            - value: SHOP
+              trap: wrong-part
+              text: Find the star and triangle in the key.
+            - value: TOP
+              trap: missed-case
+              text: Read the first code too.
+    simpler_case: A key has O as two triangles. A note shows a triangle and a circle. Which letter is one shape away?
+leading_question: Which code of the key is just one shape away from the wrong code?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - meant STOP
+  - says STOP
+solution:
+  - text: "Circle, square is S. Star, triangle is T. Triangle, circle is not in the key. Change one shape: triangle, triangle is O. Star, square is P. So he meant STOP."
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 5

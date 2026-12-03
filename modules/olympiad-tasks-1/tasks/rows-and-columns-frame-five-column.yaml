@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-frame-five-column
+statement:
+  - text: Each row and each column holds 1, 2 and 3 once. The frame's two squares add up to 5. Which number is under the question mark?
+  - picture: pictures/rows-and-columns-frame-five-column.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, 3. Row 2 from the left: empty, empty, empty. Row 3 from the left: empty, empty, ?. A dashed cage, its sum in its top left corner: 5 round row 2 and columns 2 to 3."
+    width: 234
+    height: 234
+unknown: Which number is under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "3"
+          - "5"
+          - "1"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: wrong-part
+              text: That number goes in the frame.
+            - value: "3"
+              trap: half-checked
+              text: A three is already in this column.
+            - value: "5"
+              trap: number-from-text
+              text: That is the sum of the frame.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill the frame first, then the column.
+    simpler_case: Two squares of one row make 4 with 1, 2 and 3. Which two numbers are they?
+leading_question: Which two numbers make 5?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - the answer is 1
+  - one goes there
+solution:
+  - text: Only 2 and 3 make 5, so the frame holds a 2 and a 3. The right column has a 3 at the top. So the frame's right square is 2. The right column now has 3 and 2. The answer is 1.
+  - picture: pictures/rows-and-columns-frame-five-column-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 1, 3. Row 2 from the left: 1, 3, 2. Row 3 from the left: 3, 2, 1. A dashed cage, its sum in its top left corner: 5 round row 2 and columns 2 to 3."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 5

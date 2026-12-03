@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-pets-parrot
+statement:
+  - text: Pia, Ravi and Jun each have one of these pets. Jun has the turtle. Pia has no parrot. Who has the parrot?
+  - picture: pictures/who-has-what-pets-parrot.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Pia, Ravi, Jun. Above the columns, from the left: a rabbit, a parrot, a turtle."
+    width: 293
+    height: 299
+givens:
+  - Jun has the turtle.
+  - Pia has no parrot.
+unknown: Which child has the parrot.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ravi
+          - Pia
+          - Jun
+          - It cannot be told
+          - Nobody
+        check:
+          kind: choice
+          key: Ravi
+          trap_values:
+            - value: Pia
+              trap: reversed-relation
+              text: Pia has no parrot. Read it again.
+            - value: Jun
+              trap: answered-other-question
+              text: Jun has the turtle, not the parrot.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues together.
+            - value: Nobody
+              trap: ignored-condition
+              text: Every pet has one child.
+    simpler_case: "Pia and Ravi each have one pet: a cat or a dog. Pia has no dog. Who has the dog?"
+leading_question: Which children can not have the parrot?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Ravi has the parrot
+  - Ravi's parrot
+solution:
+  - text: Jun has the turtle, so Jun has no parrot. Pia has no parrot either. Only Ravi is left for the parrot. Ravi has the parrot.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

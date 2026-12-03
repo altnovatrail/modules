@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/positions.tasks.json:
+# edit the source and build again, never this file.
+id: positions-picnic-between
+statement:
+  - text: "Lucía packs nine kinds of food in a picnic box. Which food is between the cheese and the honey?"
+  - picture: pictures/positions-picnic-between.png
+    alt: "A grid of 3 rows and 3 columns. Row 1 from the left: piece of cake, biscuit, pie. Row 2 from the left: piece of cheese, slice of pizza, pot of honey. Row 3 from the left: loaf of bread, egg, glass of milk."
+    width: 223
+    height: 223
+unknown: Which food lies between the cheese and the honey.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Slice of pizza
+          - Biscuit
+          - Piece of cheese
+          - Egg
+          - Pot of honey
+        check:
+          kind: choice
+          key: Slice of pizza
+          trap_values:
+            - value: Biscuit
+              trap: wrong-part
+              text: Stay in the row with the cheese.
+            - value: Piece of cheese
+              trap: answered-other-question
+              text: That is one end. Look between.
+            - value: Egg
+              trap: wrong-part
+              text: Look along the row, not down.
+            - value: Pot of honey
+              trap: answered-other-question
+              text: The honey is an end. Look between.
+    simpler_case: A cake, a pie and a biscuit lie in a row. Which is between the cake and the biscuit?
+leading_question: In which row are the cheese and the honey?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the pizza is between
+  - pizza lies between
+solution:
+  - text: The cheese and the honey are in the middle row. The square between them holds the pizza.
+skills:
+  primary:
+    - positions
+band: grade-1
+difficulty: 2

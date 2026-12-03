@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-basket-lemons-banana
+statement:
+  - text: Ravi wants the basket with two lemons and one banana. Which basket is it?
+  - picture: pictures/attributes-basket-lemons-banana.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: basket A with 2 lemons and 2 bananas; basket B with 1 lemon and 1 banana. Line 2 from the top, from left to right: basket C with 2 lemons and 1 banana; basket D with 3 lemons and 1 banana."
+    width: 394
+    height: 406
+unknown: Which basket holds 2 lemons and 1 banana.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: Two lemons, yes. Now count the bananas.
+            - value: B
+              trap: half-checked
+              text: One banana, yes. Now count the lemons.
+            - value: D
+              trap: off-by-one
+              text: Count the lemons one by one.
+            - value: None of them
+              trap: missed-case
+              text: Look at every basket again.
+    simpler_case: "Two baskets: one with 2 lemons, one with 3 lemons. Which has 2 lemons?"
+leading_question: How many lemons are in each basket?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - Ravi's basket is C
+  - the answer is C
+  - it is C
+solution:
+  - text: Look for 2 lemons and 1 banana. A has 2 lemons but 2 bananas. B has only 1 lemon. C has 2 lemons and 1 banana. D has 3 lemons. The answer is C.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 2

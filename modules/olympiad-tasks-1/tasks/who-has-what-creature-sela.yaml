@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creature-sela
+statement:
+  - text: Sela, Ugo and Hoa each drew one of these creatures. Ugo's creature has stripes but no tail. Hoa's creature has one eye. Which creature did Sela draw?
+  - picture: pictures/who-has-what-creature-sela.png
+    alt: "3 cards of creatures in a row. Every creature is purple and round; each has a smile, no horns, 2 legs and no hat. From left to right: Mip: a creature with 3 eyes, stripes and a tail; Rok: a creature with 1 eye, stripes and no tail; Fen: a creature with 1 eye, spots and a tail."
+    width: 302
+    height: 148
+givens:
+  - Ugo's creature has stripes.
+  - Ugo's creature has no tail.
+  - Hoa's creature has one eye.
+unknown: Which creature Sela drew.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Fen
+          - Rok
+          - None of them
+          - Mip
+          - It cannot be told
+        check:
+          kind: choice
+          key: Mip
+          trap_values:
+            - value: Fen
+              trap: one-clue-only
+              text: Fen has one eye. It is Hoa's.
+            - value: Rok
+              trap: answered-other-question
+              text: Rok has stripes and no tail.
+            - value: None of them
+              trap: ignored-condition
+              text: Each child drew one creature.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Ugo's creature, then Hoa's.
+    simpler_case: Ana and Ben each drew one creature, Fip or Bop. Only Bop has a tail. Ben's has a tail. Which did Ana draw?
+leading_question: Which creature has stripes and no tail?
+techniques:
+  - chain
+  - make-a-table
+leak_phrases:
+  - Sela drew Mip
+  - Mip is Sela's
+  - Sela's Mip
+solution:
+  - text: Mip and Rok have stripes, but only Rok has no tail. Ugo drew Rok. Hoa's has one eye, so it is Rok or Fen. Rok is Ugo's, so Hoa drew Fen. Sela drew Mip.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 5

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-frame-of-six-four
+statement:
+  - text: Each row and each column has 1, 2, 3 and 4 once. The two squares in the frame add up to 6. What is under the question mark?
+  - picture: pictures/rows-and-columns-frame-of-six-four.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, 4, empty, 3. Row 2 from the left: empty, ?, empty, empty. Row 3 from the left: empty, empty, 1, empty. Row 4 from the left: 2, empty, empty, empty. A dashed cage, its sum in its top left corner: 6 round row 2 and columns 2 to 3."
+    width: 302
+    height: 302
+unknown: Which number is under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "4"
+              trap: wrong-part
+              text: That fits the other square of the frame.
+            - value: "6"
+              trap: number-from-text
+              text: That is the sum of both squares.
+            - value: "3"
+              trap: ignored-condition
+              text: A row holds a number only once.
+            - value: "8"
+              trap: wrong-operation
+              text: Take away from the frame's sum, not add.
+    simpler_case: Two squares in a frame make 3 with 1, 2 and 3. Which two numbers are they?
+leading_question: Which two numbers of one row make 6?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - the answer is 2
+  - two goes there
+solution:
+  - text: "6 is 2 and 4, or 3 and 3. A row has a 3 only once, so the frame holds 2 and 4. The column of the question mark already has a 4. The answer is 2."
+  - picture: pictures/rows-and-columns-frame-of-six-four-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 4, 2, 3. Row 2 from the left: 3, 2, 4, 1. Row 3 from the left: 4, 3, 1, 2. Row 4 from the left: 2, 1, 3, 4. A dashed cage, its sum in its top left corner: 6 round row 2 and columns 2 to 3."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 5

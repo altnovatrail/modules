@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-what-went-in-take-four
+statement:
+  - text: A number went into Bao's machine. What number was it?
+  - picture: pictures/rules-machine-what-went-in-take-four.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that takes away 4 (−4); 11 comes out."
+    width: 260
+    height: 98
+unknown: The number that went into the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          trap_values:
+            - value: "7"
+              trap: wrong-operation
+              text: Going back, do the opposite of the box.
+            - value: "11"
+              trap: number-from-text
+              text: That one came out. Find what went in.
+            - value: "14"
+              trap: off-by-one
+              text: Count on again, one at a time.
+            - value: "16"
+              trap: off-by-one
+              text: Count on from the number out again.
+    simpler_case: A box takes away 1 and 5 comes out. What went in?
+leading_question: What is the opposite of taking away 4?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - fifteen
+  - "15 went in"
+  - was 15
+solution:
+  - text: "The box takes away 4 and 11 comes out. Go back: 11 add 4 is 15. Check: 15 take away 4 is 11. The number was 15."
+  - picture: pictures/rules-machine-what-went-in-take-four-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 15 goes in; first a box that takes away 4 (−4); 11 comes out."
+    width: 260
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 2

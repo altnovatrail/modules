@@ -64,14 +64,14 @@ on our right. Joining clues into an order is ordering; walking to a goal is path
    counted one end); 2 (off-by-one: missed one); 7 (counted-the-picture-not-the-question:
    counted the whole row).
 4. Difficulty 4. "What lies just below the fruit left of the lemon?"
-   Picture: grid — 3 by 3 squares: row 1 apple, pear, lemon; row 2 plum, kiwi,
+   Picture: grid — 3 by 3 squares: row 1 apple, pear, lemon; row 2 tangerine, kiwi,
    banana; row 3 melon, peach, mango.
    Given: `{"ask": "two-steps", "of": "fruit.lemon", "steps": ["left", "down"]}`,
    givens none; thing options.
-   Answer: kiwi. Options: kiwi, pear, banana, peach, plum.
+   Answer: kiwi. Options: kiwi, pear, banana, peach, tangerine.
    Trap: pear (stopped-early: stopped after the first step); banana (skipped-a-step:
-   went down from the lemon); peach (off-by-one: went down two squares); plum
-   (wrong-part: went two squares left).
+   went down from the lemon); peach (off-by-one: went down two squares);
+   tangerine (wrong-part: went two squares left).
 5. Difficulty 5. "The children face us. Who stands on Ana's left?"
    Picture: line — five children facing us, from our left: Leo, Raj, Ana, Mei, Tom.
    Given: `{"ask": "their-side", "of": "Ana", "side": "left"}`, givens none; text options.

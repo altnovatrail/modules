@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/ciphers.tasks.json:
+# edit the source and build again, never this file.
+id: ciphers-wet-note-net
+statement:
+  - text: A bit of Ezra's note got wet, and one shape is lost. Each letter is a pair of shapes. Which word could it be?
+  - picture: pictures/ciphers-wet-note-net.png
+    alt: "A code table of 5 entries, each a value and its code: N is blue circle, purple triangle; E is purple triangle, purple triangle; T is green square, blue circle; U is purple triangle, green square; W is green square, green square. A message of 3 codes, with gaps between them: blue circle, purple triangle; smudge, purple triangle; green square, blue circle. A smudge is a glyph that cannot be read."
+    width: 600
+    height: 140
+unknown: Which word the wet note could say.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - TEN
+          - NET
+          - NUT
+          - NEW
+          - WET
+        check:
+          kind: choice
+          key: NET
+          trap_values:
+            - value: TEN
+              trap: wrong-order
+              text: Read the pairs from the left.
+            - value: NUT
+              trap: wrong-part
+              text: The middle pair ends with a triangle.
+            - value: NEW
+              trap: wrong-part
+              text: Find the last pair in the key.
+            - value: WET
+              trap: wrong-part
+              text: Find the first pair in the key.
+    simpler_case: A note shows a smudge, then a triangle. Triangle, triangle is E and square, square is W. Which could it be?
+leading_question: Which pairs of the key end with a triangle?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - could say NET
+  - it says NET
+solution:
+  - text: Circle, triangle is N. The middle pair ends with a triangle, so it is E or N. Square, circle is T. Of the words, only NET fits.
+skills:
+  primary:
+    - ciphers
+band: grade-1
+difficulty: 5

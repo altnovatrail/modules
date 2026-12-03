@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-sun-card-two-goes-row
+statement:
+  - text: Noor uses the card on her row two times. Each time, every sun changes. Which row does Noor end with?
+  - picture: pictures/rules-sun-card-two-goes-row.png
+    alt: "1 card of rules: sun becomes cloud, sun, cloud. The row starts as cloud, sun. Each step changes every picture of the row at once, by its card."
+    width: 541
+    height: 174
+  - picture: pictures/rules-sun-card-two-goes-row-options.png
+    alt: "(A) A strip of 4: cloud, cloud, sun, cloud. (B) A strip of 2: cloud, sun. (C) A strip of 8: cloud, cloud, cloud, cloud, sun, cloud, cloud, cloud. (D) A strip of 6: cloud, cloud, cloud, sun, cloud, cloud. (E) A strip of 3: cloud, sun, cloud."
+    width: 814
+    height: 174
+unknown: The row after the card is used twice.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: stopped-early
+              text: That is after one go. Do one more.
+            - value: B
+              trap: number-from-text
+              text: That is the row at the start.
+            - value: C
+              trap: off-by-one
+              text: "Count the goes: there are only two."
+            - value: E
+              trap: number-from-text
+              text: That is the card, not your row.
+    simpler_case: The row is one sun. What is it after one go?
+leading_question: What is the row after the first go?
+techniques:
+  - draw
+  - point
+leak_phrases:
+  - D is right
+  - answer is D
+  - row D
+solution:
+  - text: "Go 1: the cloud stays; the sun becomes cloud, sun, cloud. The row is cloud, cloud, sun, cloud. Go 2: the sun again becomes cloud, sun, cloud. The row is cloud, cloud, cloud, sun, cloud, cloud. That is D."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 4

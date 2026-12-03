@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/positions.tasks.json:
+# edit the source and build again, never this file.
+id: positions-veg-bed-row-two
+statement:
+  - text: Kai grows vegetables in a bed of squares. Count rows from the top and squares from the left. What grows in row 2, square 3?
+  - picture: pictures/positions-veg-bed-row-two.png
+    alt: "A grid of 3 rows and 4 columns. Row 1 from the left: carrot, onion, ear of corn, tomato. Row 2 from the left: potato, pepper, broccoli, mushroom. Row 3 from the left: cucumber, garlic, aubergine, empty."
+    width: 287
+    height: 223
+unknown: Which vegetable grows in row 2, third square from the left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ear of corn
+          - Pepper
+          - Broccoli
+          - Mushroom
+          - Aubergine
+        check:
+          kind: choice
+          key: Broccoli
+          trap_values:
+            - value: Ear of corn
+              trap: wrong-part
+              text: "Count the rows from the top: one, two."
+            - value: Pepper
+              trap: wrong-end
+              text: Start counting squares at the left.
+            - value: Mushroom
+              trap: off-by-one
+              text: Count the squares again, one by one.
+            - value: Aubergine
+              trap: wrong-part
+              text: Row two is just under the top row.
+    simpler_case: In a row of a carrot, an onion and a tomato, which is second from the left?
+leading_question: Which vegetables grow in row 2?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - broccoli grows there
+  - it is the broccoli
+solution:
+  - text: "Row 1 is the top row, so row 2 is the next one down: potato, pepper, broccoli, mushroom. Its third square from the left holds the broccoli."
+skills:
+  primary:
+    - positions
+band: grade-1
+difficulty: 2

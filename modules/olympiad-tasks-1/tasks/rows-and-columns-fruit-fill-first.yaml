@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-fruit-fill-first
+statement:
+  - text: Each row gets a peach, a kiwi and a lemon. So does each column. Which fruit goes at the question mark?
+  - picture: pictures/rows-and-columns-fruit-fill-first.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: ?, empty, a lemon. Row 2 from the left: a lemon, empty, empty. Row 3 from the left: empty, a lemon, a peach."
+    width: 234
+    height: 234
+unknown: Which fruit goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kiwi
+          - Peach
+          - Lemon
+          - Banana
+          - It cannot be told
+        check:
+          kind: choice
+          key: Peach
+          trap_values:
+            - value: Kiwi
+              trap: stopped-early
+              text: Fill the bottom row first.
+            - value: Lemon
+              trap: missed-case
+              text: A lemon is already in this row.
+            - value: Banana
+              trap: ignored-condition
+              text: The table has no bananas.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a line with one gap first.
+    simpler_case: A row has a lemon, a peach and a gap. Each row has a peach, a kiwi and a lemon. What fills the gap?
+leading_question: Which row has only one empty square?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - the peach goes there
+  - it is the peach
+solution:
+  - text: The question mark is a peach or a kiwi. The bottom row has a lemon and a peach, so its gap is a kiwi. Now the left column has a lemon and a kiwi. The answer is the peach.
+  - picture: pictures/rows-and-columns-fruit-fill-first-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a peach, a kiwi, a lemon. Row 2 from the left: a lemon, a peach, a kiwi. Row 3 from the left: a kiwi, a lemon, a peach."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 3

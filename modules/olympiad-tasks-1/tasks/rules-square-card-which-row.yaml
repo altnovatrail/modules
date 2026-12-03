@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-square-card-which-row
+statement:
+  - text: Pia uses the card on her row once. Every square changes at the same time. Which row does she get?
+  - picture: pictures/rules-square-card-which-row.png
+    alt: "1 card of rules: blue square becomes green triangle, blue square. The row starts as blue square, green triangle, blue square. Each step changes every picture of the row at once, by its card."
+    width: 541
+    height: 174
+  - picture: pictures/rules-square-card-which-row-options.png
+    alt: "(A) A strip of 5: green triangle, blue square, green triangle, green triangle, blue square. (B) A strip of 4: green triangle, blue square, green triangle, blue square. (C) A strip of 3: blue square, green triangle, blue square. (D) A strip of 6: green triangle, blue square, green triangle, blue square, green triangle, blue square. (E) A strip of 7: green triangle, green triangle, blue square, green triangle, green triangle, green triangle, blue square."
+    width: 814
+    height: 174
+unknown: The row after every square changes once.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: changed-one-only
+              text: Change the second square as well.
+            - value: C
+              trap: number-from-text
+              text: That is the row before the change.
+            - value: D
+              trap: ignored-condition
+              text: The triangle has no card. It stays.
+            - value: E
+              trap: off-by-one
+              text: Use the card only once.
+    simpler_case: The row is one square. What row do you get?
+leading_question: What does one square become?
+techniques:
+  - draw
+  - point
+leak_phrases:
+  - A is right
+  - answer is A
+  - row A
+solution:
+  - text: The triangle stays. Each square becomes a triangle and a square. The row is triangle, square, triangle, triangle, square. That is A.
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 3

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-frame-of-five
+statement:
+  - text: Each row and each column has 1, 2 and 3 once. The two squares in the dashed frame add up to 5. Which number is under the question mark?
+  - picture: pictures/rows-and-columns-frame-of-five.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty. Row 2 from the left: 3, ?, empty. Row 3 from the left: empty, empty, empty. A dashed cage, its sum in its top left corner: 5 round rows 1 to 2 and column 2."
+    width: 234
+    height: 234
+unknown: Which number is under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "3"
+              trap: wrong-part
+              text: That fits the other square of the frame.
+            - value: "7"
+              trap: wrong-operation
+              text: Take away from the frame's sum, not add.
+            - value: "5"
+              trap: number-from-text
+              text: That is the sum of both squares.
+            - value: "4"
+              trap: ignored-condition
+              text: That number is not in the table's rule.
+    simpler_case: Two squares in a frame add up to 3. One holds 2. What does the other hold?
+leading_question: Which two numbers can fill the frame?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - the question mark is 2
+  - "2 goes under it"
+  - it is a 2
+  - a two
+solution:
+  - text: With 1, 2 and 3, only 2 and 3 add up to 5. So the frame holds a 2 and a 3. The middle row already has a 3. So the question mark is not 3. The answer is 2.
+  - picture: pictures/rows-and-columns-frame-of-five-solution.png
+    alt: "A puzzle grid of 3 rows and 3 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 3, 2. Row 2 from the left: 3, 2, 1. Row 3 from the left: 2, 1, 3. A dashed cage, its sum in its top left corner: 5 round rows 1 to 2 and column 2."
+    width: 234
+    height: 234
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 5

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-toys-pick
+statement:
+  - text: Tia, Omar and Lin pick one toy each. Omar picks the kite. Lin picks the robot. Which toy does Tia pick?
+  - picture: pictures/who-has-what-toys-pick.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Tia, Omar, Lin. Above the columns, from the left: a kite, a robot, a teddy bear."
+    width: 293
+    height: 299
+givens:
+  - Omar picks the kite.
+  - Lin picks the robot.
+unknown: Which toy Tia picks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kite
+          - Robot
+          - Teddy bear
+          - It cannot be told
+          - No toy
+        check:
+          kind: choice
+          key: Teddy bear
+          trap_values:
+            - value: Kite
+              trap: answered-other-question
+              text: The kite is Omar's. Look at Tia.
+            - value: Robot
+              trap: one-clue-only
+              text: Lin picks the robot. Read both clues.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Cross out both toys the clues name.
+            - value: No toy
+              trap: ignored-condition
+              text: Each child picks a toy.
+    simpler_case: "Ana and Ben pick one toy each: a ball or a drum. Ben picks the ball. Which toy does Ana pick?"
+leading_question: Which toys do Omar and Lin take?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Tia picks the teddy
+  - Tia has the teddy
+  - Tia's teddy
+solution:
+  - text: Omar has the kite and Lin has the robot. Cross out the kite and the robot. Only the teddy is left, so Tia picks the teddy.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 1
