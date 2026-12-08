@@ -13,6 +13,7 @@
 #   module-kit build <module> <folder>
 #   module-kit index (--previous <module-index.json> | --first) --tag vX.Y.Z
 #       (--withdrawals <withdrawals.yaml> | --no-withdrawals) (--courses <folder> | --no-courses)
+#       (--withdrawn-bundles <withdrawn-bundles.json> | --no-withdrawn-bundles)
 #       --out <file> <package folder>...
 #   module-kit diff [--json] (--index <module-index.json> | --first) [--published <package folder>]... <module>
 #
@@ -54,7 +55,15 @@ modules-check:
         echo "modules-check: the published versions of the modules cannot be read, so nothing is compared" >&2
         exit 2
     fi
-    {{quote(just_executable())}} _modules-check "${published}/published"
+    # The gate of widget kinds runs here, and not in _modules-check: it installs the packages of the
+    # lock file, and release-files, which runs _modules-check, builds with no network.
+    status=0
+    {{quote(just_executable())}} _modules-check "${published}/published" || status=$?
+    widgets=(modules/*/widgets)
+    if [ "$status" -eq 0 ] && [ "${#widgets[@]}" -gt 0 ]; then
+        {{quote(just_executable())}} widgets-check || status=$?
+    fi
+    exit "$status"
 
 # What modules-check compares with, written into a new folder: module-index.json of the newest
 # release, accepted by release-verify, and packages/sha256-<hex>/ for each version its entries name
@@ -341,6 +350,11 @@ _modules-check published:
         echo "modules-check: the module-kit on the PATH says \"${version}\", and .devcontainer/Dockerfile pins module-kit ${pinned}: rebuild the container" >&2
         exit 1
     fi
+    if [ -f widgets/withdrawn-bundles.json ]; then
+        bundles=(--withdrawn-bundles widgets/withdrawn-bundles.json)
+    else
+        bundles=(--no-withdrawn-bundles)
+    fi
     worst=0
     fail() {
         if [ "$1" -gt "$worst" ]; then worst=$1; fi
@@ -431,7 +445,7 @@ _modules-check published:
         mkdir -p "${one}/courses"
         cp "$path" "${one}/courses/"
         status=0
-        module-kit index --first --tag v0.0.0 --no-withdrawals --courses "${one}/courses" \
+        module-kit index --first --tag v0.0.0 --no-withdrawals "${bundles[@]}" --courses "${one}/courses" \
             --out "${one}/module-index.json" "${built[@]}" > "${one}/index.out" || status=$?
         if [ "$status" -ne 0 ]; then
             cat "${one}/index.out"
@@ -455,7 +469,7 @@ _modules-check published:
         exit "$worst"
     fi
     status=0
-    module-kit index --previous "${compare[1]}" --tag v0.0.0 --no-withdrawals --courses courses \
+    module-kit index --previous "${compare[1]}" --tag v0.0.0 --no-withdrawals "${bundles[@]}" --courses courses \
         --out "${trials}/module-index.json" "${built[@]}" > "${trials}/index.out" || status=$?
     if [ "$status" -ne 0 ]; then
         cat "${trials}/index.out"
@@ -1053,7 +1067,12 @@ _match-people module package rows:
         seeds+=(--seed "$seed")
     done < <(cut -d "$us" -f 3 "$rows" | { grep . || true; } | sort -u)
     if [ "${#seeds[@]}" -eq 0 ]; then seeds=(--seed 0); fi
-    if ! module-kit index --first --tag v0.0.0 --no-withdrawals --no-courses --out "${work}/module-index.json" "$package" > /dev/null \
+    if [ -f widgets/withdrawn-bundles.json ]; then
+        bundles=(--withdrawn-bundles widgets/withdrawn-bundles.json)
+    else
+        bundles=(--no-withdrawn-bundles)
+    fi
+    if ! module-kit index --first --tag v0.0.0 --no-withdrawals "${bundles[@]}" --no-courses --out "${work}/module-index.json" "$package" > /dev/null \
         || ! module-kit open --index "${work}/module-index.json" --latest "${work}/module-index.json" "${seeds[@]}" \
             --out "${work}/open" "$package" > /dev/null; then
         echo "_match-people: module-kit cannot open the package of ${module}, so its samples of people are not held to it" >&2
@@ -1094,7 +1113,8 @@ _match-people module package rows:
 # vX.Y.Z; previous the read-only path of module-index.json of the newest release, which
 # release-verify accepted before the build, relative to where the recipe is called, or "" for the
 # first release, told to module-kit index by --first; no withdrawals.yaml is told by
-# --no-withdrawals, and no courses/ by --no-courses, so nothing is left unsaid. Every module and
+# --no-withdrawals, no widgets/withdrawn-bundles.json by --no-withdrawn-bundles, and no courses/ by
+# --no-courses, so nothing is left unsaid. Every module and
 # every course file is checked by _modules-check, and every module built, since with no git the
 # recipe cannot tell which changed. index keeps each entry of the previous index as it was and
 # refuses another digest for a version it names (module-index.one-package), and another course for
@@ -1139,6 +1159,11 @@ release-files version previous:
     else
         courses=(--no-courses)
     fi
+    if [ -f widgets/withdrawn-bundles.json ]; then
+        bundles=(--withdrawn-bundles widgets/withdrawn-bundles.json)
+    else
+        bundles=(--no-withdrawn-bundles)
+    fi
     shopt -s nullglob dotglob
     entries=(modules/*)
     if [ -L modules ] || [ ! -d modules ] || [ "${#entries[@]}" -eq 0 ]; then
@@ -1162,7 +1187,7 @@ release-files version previous:
         packages+=("$package")
     done
     index="${work}/dist/module-index.json"
-    module-kit index "${against[@]}" --tag "$version" "${withdrawals[@]}" "${courses[@]}" --out "$index" "${packages[@]}"
+    module-kit index "${against[@]}" --tag "$version" "${withdrawals[@]}" "${bundles[@]}" "${courses[@]}" --out "$index" "${packages[@]}"
     jq -r --arg tag "$version" '.courses // {} | to_entries[] | .key as $id | .value | to_entries[]
         | select(.value.release == $tag) | "release-files: the course \($id) \(.key), in the index"' "$index"
     for package in "${packages[@]}"; do
@@ -1324,6 +1349,50 @@ _dockerfile-arg dockerfile name:
     fi
     sed -n "s/^ARG ${name}=//p" "$dockerfile"
 
+# The gate of widget kinds, tools/widgets/gate.ts, over every module: what module-kit cannot check
+# of a lesson over a widget and a task on one, since only the kind knows it — each scene and its key
+# proved by the kind solver of the release of widgets that package.json pins, each move, part and
+# hint, each step's expected state, each task's key mapped from the proof, and the files of the kind
+# in a module's widgets/ held to the release's sums in widgets/. It fetches nothing: widgets-verify
+# holds widgets/ to the release's signature. With --write it writes the scene vectors of each task
+# answered by its widget's state, which a run without it holds to those it would write. A module
+# with no widgets/ uses no kind, and the gate passes it.
+# Check the lessons over a widget and the tasks on one by the kind solver of widgets.
+widgets-check *args: _tasks-install
+    node tools/widgets/gate.ts {{args}} modules/*/
+
+# As module-kit-verify does for module-kit's binary: the SHA256SUMS of the widgets release whose
+# package package.json pins, and its bundle, from its public address with no token, the signature
+# by spec's release-verify, and that SHA256SUMS against the copy in widgets/, which the gate reads.
+# Verify the signature of the widgets release package.json pins, and the copy of its sums.
+widgets-verify:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! version=$(jq -er '.devDependencies["@altnovatrail/widgets"] | strings' package.json) \
+        || ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "widgets-verify: package.json pins no exact version of @altnovatrail/widgets" >&2
+        exit 1
+    fi
+    release=$(mktemp -d)
+    trap 'rm -rf "$release"' EXIT
+    for file in SHA256SUMS SHA256SUMS.sigstore.json; do
+        {{quote(just_executable())}} _fetch "https://github.com/altnovatrail/widgets/releases/download/v${version}/${file}" "${release}/${file}"
+    done
+    {{quote(just_executable())}} -f spec/justfile release-verify widgets "v${version}" "${release}/SHA256SUMS"
+    {{quote(just_executable())}} _widgets-sums "${release}/SHA256SUMS" widgets/SHA256SUMS
+
+# A release's SHA256SUMS against its copy, byte for byte. Apart from the network, so that its tests
+# need none.
+[private]
+_widgets-sums release copy:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if ! cmp -s {{quote(release)}} {{quote(copy)}}; then
+        echo "_widgets-sums: "{{quote(copy)}}" is not the SHA256SUMS of the release; copy it again, with its files" >&2
+        exit 1
+    fi
+    echo "widgets: "{{quote(copy)}}" is the release's SHA256SUMS"
+
 # The tests run this same just, and the module-kit on the PATH: the toolchain stage's. Those of
 # eval-check run spec's sample-check too, from the spec/ submodule, which installs its tools from
 # their lock file through npm once, as docs-check-repo does.
@@ -1353,10 +1422,11 @@ tasks-test: _tasks-install
     mkdir -p coverage
     rm -f coverage/lcov.info
     node --test --experimental-test-coverage --test-coverage-include='tools/tasks/**' \
-        --test-coverage-exclude='tools/tasks/**/*.test.ts' \
+        --test-coverage-include='tools/widgets/**' \
+        --test-coverage-exclude='tools/tasks/**/*.test.ts' --test-coverage-exclude='tools/widgets/**/*.test.ts' \
         --test-reporter=spec --test-reporter-destination=stdout \
         --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \
-        'tools/tasks/**/*.test.ts'
+        'tools/tasks/**/*.test.ts' 'tools/widgets/**/*.test.ts'
 
 # Of the packages the writer draws with, only picture-kit is no tool of development; Dependabot's
 # alerts tell of the tools. npm audit reads the lock file and asks the registry, and installs

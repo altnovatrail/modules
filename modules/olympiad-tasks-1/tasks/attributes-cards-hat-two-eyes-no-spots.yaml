@@ -1,0 +1,71 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards: the
+# widget draws the cards, and the child taps a letter. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-hat-two-eyes-no-spots
+statement:
+  - text: Which creature has a hat and two eyes, but no spots?
+unknown: Which creature has a hat, has two eyes and has no spots.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - id: colour
+        label: colour
+        values: [{id: blue, label: blue}, {id: pink, label: pink}, {id: yellow, label: yellow}, {id: purple, label: purple}, {id: green, label: green}, {id: orange, label: orange}]
+      - {id: pattern, label: pattern, values: [{id: plain, label: plain}, {id: stripes, label: stripes}, {id: spots, label: spots}]}
+      - {id: eyes, label: eyes, values: [{id: "1", label: one eye}, {id: "2", label: two eyes}, {id: "3", label: three eyes}]}
+      - {id: horns, label: horns, values: [{id: "no", label: no horns}, {id: "yes", label: horns}]}
+      - {id: hat, label: hat, values: [{id: "no", label: no hat}, {id: "yes", label: a hat}]}
+      - {id: legs, label: legs, values: [{id: "2", label: two legs}, {id: "3", label: three legs}]}
+    groups:
+      - id: cards
+        cards:
+          - {id: A, signs: {colour: orange, pattern: spots, eyes: "2", horns: "no", hat: "yes", legs: "2"}}
+          - {id: B, signs: {colour: blue, pattern: plain, eyes: "1", horns: "no", hat: "yes", legs: "2"}}
+          - {id: C, signs: {colour: green, pattern: plain, eyes: "2", horns: "no", hat: "no", legs: "2"}}
+          - {id: D, signs: {colour: pink, pattern: stripes, eyes: "3", horns: "no", hat: "yes", legs: "2"}}
+          - {id: E, signs: {colour: yellow, pattern: stripes, eyes: "2", horns: "no", hat: "yes", legs: "2"}}
+    goal: {signs: {all: [{sign: hat, is: "yes"}, {sign: eyes, is: "2"}, {sign: pattern, not: spots}]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: E
+          option_keys:
+            - {option: A, key: [A]}
+            - {option: B, key: [B]}
+            - {option: C, key: [C]}
+            - {option: D, key: [D]}
+            - {option: E, key: [E]}
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: A has spots. Read the task again — no spots.
+            - value: B
+              trap: half-checked
+              text: B has a hat. Now count its eyes.
+            - value: C
+              trap: half-checked
+              text: C has two eyes. But where is its hat?
+            - value: D
+              trap: half-checked
+              text: D has a hat. Now count its eyes.
+    simpler_case: "Two creatures with a hat and two eyes: one has spots, one has stripes. Which has no spots?"
+leading_question: "Three signs: a hat, two eyes, no spots. Cross out the cards that fail the first one."
+techniques:
+  - mark-off
+class: find-by-signs
+leak_phrases:
+  - E has a hat, two eyes
+solution:
+  - text: C has no hat. B has one eye, and D has three. A has a hat and two eyes, but it has spots. E has a hat, two eyes and stripes — stripes are not spots. The answer is E.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 3

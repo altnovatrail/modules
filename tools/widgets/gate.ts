@@ -1,0 +1,676 @@
+// The gate of widget kinds: what module-kit cannot check of a module's lessons over a widget and
+// tasks on a widget, since only the kind knows it — its parts, moves, states and solver. It runs
+// the kind solver of the release of widgets that package.json pins, as the module format asks of
+// modules' gate, and holds each module to it:
+//
+//   node tools/widgets/gate.ts [--write] [--release <folder>] <module folder>...
+//
+// <folder>, widgets/ by default, holds the release's SHA256SUMS and withdrawn-bundles.json, as
+// just widgets-verify holds them to the release's signature; the gate reads no network. With
+// --write it writes the scene vectors of each task whose answer is its widget's state, which it
+// otherwise holds to those it would write. It exits with 0 when every module passes, 1 when one is
+// refused, each finding with the ID of its rule, and 2 when it could not do its work.
+
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { canonicalKey } from "@altnovatrail/widgets/cores/key";
+import type { Json, Kind, SceneError } from "@altnovatrail/widgets/cores/kind";
+import { proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search";
+import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
+import { parse, stringify } from "yaml";
+import { type Item, mapsToItem } from "./keys.ts";
+
+/** What the gate could not do: a status 2, not a refusal of the module. */
+export class GateError extends Error {}
+
+/** A rule a module breaks, where, and why. */
+export interface Finding {
+  readonly rule: string;
+  readonly where: string;
+  readonly message: string;
+}
+
+// biome-ignore lint/suspicious/noExplicitAny: a kind is read whatever its scene, state and move
+type AnyKind = Kind<any, Json, Json>;
+
+/** A kind of the pinned package: its rules and solver, its schema and, where it has them, its parts. */
+export interface LoadedKind {
+  readonly kind: AnyKind;
+  readonly validState: ValidateFunction;
+  readonly validMove: ValidateFunction;
+  // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
+  readonly parts: ((scene: any) => readonly { readonly id: string }[]) | undefined;
+}
+
+/** The pinned package of widgets: its version and its kinds by name. */
+export interface Widgets {
+  readonly version: string;
+  kind(name: string): Promise<LoadedKind | undefined>;
+}
+
+const require = createRequire(import.meta.url);
+const KIND_NAME = /^[a-z][a-z0-9_]{0,63}$/;
+
+/**
+ * The package of widgets that package.json pins, as npm ci laid it. A kind's parts are no export
+ * of the package: they are read from its file, of this one version, where the kind has one.
+ */
+export function installedWidgets(): Widgets {
+  const manifest = require.resolve("@altnovatrail/widgets/package.json");
+  const root = dirname(manifest);
+  const version = (JSON.parse(readFileSync(manifest, "utf8")) as { version: string }).version;
+  const cache = new Map<string, Promise<LoadedKind | undefined>>();
+  const load = async (name: string): Promise<LoadedKind | undefined> => {
+    if (!KIND_NAME.test(name) || !existsSync(join(root, "lib", "kinds", name, "index.js"))) {
+      return undefined;
+    }
+    const module = (await import(`@altnovatrail/widgets/kinds/${name}`)) as Record<string, unknown>;
+    const kind = module[name] as AnyKind | undefined;
+    if (kind === undefined)
+      throw new GateError(`widgets ${version}: kinds/${name} exports no kind ${name}`);
+    const schema = JSON.parse(
+      readFileSync(join(root, "kinds", name, `${name}.schema.json`), "utf8"),
+    );
+    const ajv = new Ajv2020({ strict: false, allErrors: true });
+    ajv.addSchema(schema);
+    const ref = (def: string) => ajv.compile({ $ref: `${schema.$id}#/$defs/${def}` });
+    const partsFile = join(root, "lib", "kinds", name, "parts.js");
+    const parts = existsSync(partsFile)
+      ? ((await import(pathToFileURL(partsFile).href)) as { parts?: LoadedKind["parts"] }).parts
+      : undefined;
+    return { kind, validState: ref("state"), validMove: ref("move"), parts };
+  };
+  return {
+    version,
+    kind(name) {
+      let loaded = cache.get(name);
+      if (loaded === undefined) {
+        loaded = load(name);
+        cache.set(name, loaded);
+      }
+      return loaded;
+    },
+  };
+}
+
+const sha256 = (bytes: Buffer | string) => createHash("sha256").update(bytes).digest("hex");
+
+/** The sums of a release's SHA256SUMS, by file name. */
+export function readSums(text: string): Map<string, string> {
+  const sums = new Map<string, string>();
+  for (const line of text.split("\n")) {
+    if (line.trim() === "") continue;
+    const match = /^([0-9a-f]{64}) [ *]?(\S+)$/.exec(line);
+    if (match === null) throw new GateError(`SHA256SUMS: a line that is no sum and name: ${line}`);
+    sums.set(match[2]!, match[1]!);
+  }
+  return sums;
+}
+
+/** The release the gate holds modules to: its sums, and its withdrawn bundles' file checked by them. */
+export function readRelease(folder: string, widgets: Widgets): Map<string, string> {
+  const sumsFile = join(folder, "SHA256SUMS");
+  if (!existsSync(sumsFile))
+    throw new GateError(`${sumsFile}: no SHA256SUMS of the release of widgets`);
+  const sums = readSums(readFileSync(sumsFile, "utf8"));
+  const archive = `altnovatrail-widgets-${widgets.version}.tgz`;
+  if (!sums.has(archive)) {
+    throw new GateError(
+      `${sumsFile} lists no ${archive}: it is not the release of the widgets ${widgets.version} that package.json pins`,
+    );
+  }
+  const withdrawn = join(folder, "withdrawn-bundles.json");
+  if (
+    !existsSync(withdrawn) ||
+    sha256(readFileSync(withdrawn)) !== sums.get("withdrawn-bundles.json")
+  ) {
+    throw new GateError(`${withdrawn}: not the withdrawn-bundles.json that ${sumsFile} lists`);
+  }
+  return sums;
+}
+
+// The shapes of a module's files that the gate reads; module-kit has held them to the format.
+interface View {
+  readonly scene: string;
+  readonly moves?: readonly Json[];
+  readonly path?: readonly Json[];
+  readonly solver?: readonly string[];
+  readonly parts?: readonly string[];
+}
+interface Step {
+  readonly statement?: readonly { readonly word?: string }[];
+  readonly view: View;
+  readonly hint?: { readonly handle: string; readonly arguments: Json };
+  readonly marks?: {
+    readonly places: readonly { readonly place?: string; readonly group?: readonly string[] }[];
+  };
+  readonly state?: {
+    readonly state: Json;
+    readonly wrong?: readonly { readonly state: Json }[];
+    readonly goal?: Json;
+    readonly key?: Json;
+  };
+  readonly fork?: { readonly options: readonly { readonly move?: Json }[] };
+}
+interface Interactive {
+  readonly kind: string;
+  readonly scene_schema: number;
+  readonly scenes: Readonly<Record<string, { readonly scene: Json; readonly key?: Json }>>;
+  readonly walkthrough: { readonly steps: readonly Step[] };
+}
+interface TaskFile {
+  readonly id: string;
+  readonly widget?: { readonly kind: string; readonly scene_schema: number; readonly scene: Json };
+  readonly items: readonly (Item & {
+    readonly answer_slots?: readonly { readonly binding?: string }[];
+  })[];
+}
+
+const SEED = "0";
+const errorsOf = (errors: readonly SceneError[]) =>
+  errors.map((e) => `${e.path || "/"} ${e.message}`).join("; ");
+const canonical = (value: Json) => {
+  try {
+    return canonicalKey(value);
+  } catch {
+    return undefined;
+  }
+};
+
+/**
+ * A scene as the reach of a walkthrough reads it: with no goal, since a goal changes what is asked
+ * and not where a play goes. No kind of the package starts a scene's state anywhere but by its rules.
+ */
+const board = (scene: Json) => {
+  if (scene === null || typeof scene !== "object" || Array.isArray(scene)) return canonical(scene);
+  const { goal: _goal, ...rest } = scene as { readonly [k: string]: Json };
+  return canonical(rest);
+};
+
+function readYaml<T>(path: string): T {
+  try {
+    return parse(readFileSync(path, "utf8")) as T;
+  } catch (error) {
+    throw new GateError(`${path}: ${(error as Error).message}`);
+  }
+}
+
+const yamlFiles = (folder: string) =>
+  existsSync(folder)
+    ? readdirSync(folder)
+        .filter((name) => name.endsWith(".yaml"))
+        .sort()
+    : [];
+
+/** A scene read by its kind, with its proof where it has a goal: the key it asks, or why none. */
+interface Proven {
+  // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
+  readonly scene: any;
+  readonly hasGoal: boolean;
+  readonly key?: Json;
+}
+
+function proveScene(
+  loaded: LoadedKind,
+  json: Json,
+  where: string,
+  out: Finding[],
+): Proven | undefined {
+  const read = loaded.kind.read(json);
+  if (!read.ok) {
+    out.push({
+      rule: "widget.scene",
+      where,
+      message: `the kind does not read the scene: ${errorsOf(read.errors)}`,
+    });
+    return undefined;
+  }
+  const hasGoal = loaded.kind.hasGoal(read.scene);
+  if (!hasGoal) return { scene: read.scene, hasGoal };
+  const proof = prove(loaded.kind, json, SEED);
+  if ("undecided" in proof) {
+    out.push({
+      rule: "widget.key",
+      where,
+      message: `the kind solver does not decide the scene: ${proof.undecided}`,
+    });
+    return undefined;
+  }
+  // A decided proof's JSON always has its key; only an undecided one, refused above, has none.
+  const { key } = proofJson(proof) as { readonly key: Json };
+  return { scene: read.scene, hasGoal, key };
+}
+
+function checkKey(proven: Proven, key: Json | undefined, where: string, out: Finding[]): void {
+  if (!proven.hasGoal) {
+    if (key !== undefined)
+      out.push({ rule: "widget.key", where, message: "a scene with no goal has a key" });
+    return;
+  }
+  if (key === undefined) {
+    out.push({
+      rule: "widget.key",
+      where,
+      message: `the scene has a goal and no key; the kind solver proves ${JSON.stringify(proven.key)}`,
+    });
+  } else if (canonical(key) !== canonical(proven.key!)) {
+    out.push({
+      rule: "widget.key",
+      where,
+      message: `the key is ${JSON.stringify(key)}, and the kind solver proves ${JSON.stringify(proven.key)}`,
+    });
+  }
+}
+
+/** Plays moves from a state; the state reached, or undefined with a finding at the first refused. */
+function play(
+  loaded: LoadedKind,
+  proven: Proven,
+  from: Json,
+  moves: readonly Json[],
+  where: string,
+  out: Finding[],
+): Json | undefined {
+  let state = from;
+  for (const [at, move] of moves.entries()) {
+    if (!loaded.validMove(move)) {
+      out.push({
+        rule: "widget.moves",
+        where: `${where} move ${at + 1}`,
+        message: `no move of the kind: ${JSON.stringify(move)}`,
+      });
+      return undefined;
+    }
+    const played = loaded.kind.play(proven.scene, state, move, { version: at, seed: SEED });
+    if (!played.ok) {
+      out.push({
+        rule: "widget.moves",
+        where: `${where} move ${at + 1}`,
+        message: `the move ${JSON.stringify(move)} is refused: ${played.reason}`,
+      });
+      return undefined;
+    }
+    state = played.state;
+  }
+  return state;
+}
+
+interface Handle {
+  readonly name: string;
+  readonly class: string;
+  readonly inputSchema: object;
+}
+
+/** The handles of a kind, from the module's copy of its handles file. */
+function handlesOf(moduleFolder: string, kind: string): Map<string, Handle> {
+  const file = join(moduleFolder, "widgets", `${kind}.handles.json`);
+  if (!existsSync(file)) return new Map();
+  const handles = (JSON.parse(readFileSync(file, "utf8")) as { handles: Handle[] }).handles;
+  return new Map(handles.map((handle) => [handle.name, handle]));
+}
+
+function checkStep(
+  step: Step,
+  where: string,
+  segment: Interactive,
+  loaded: LoadedKind,
+  proven: ReadonlyMap<string, Proven>,
+  handles: ReadonlyMap<string, Handle>,
+  out: Finding[],
+): void {
+  const scene = proven.get(step.view.scene);
+  if (scene === undefined) return;
+  const start = loaded.kind.start(scene.scene);
+  const position = play(loaded, scene, start, step.view.moves ?? [], `${where} view.moves`, out);
+  if (position !== undefined) {
+    play(loaded, scene, position, step.view.path ?? [], `${where} view.path`, out);
+    for (const [at, option] of (step.fork?.options ?? []).entries()) {
+      if (option.move !== undefined)
+        play(loaded, scene, position, [option.move], `${where} fork option ${at + 1}`, out);
+    }
+  }
+  if ((step.view.solver ?? []).length > 0 && !scene.hasGoal) {
+    out.push({
+      rule: "widget.solver",
+      where,
+      message: "the view shows the solver on a scene with no goal",
+    });
+  }
+  const words = new Set(
+    (step.statement ?? []).flatMap((piece) => (piece.word === undefined ? [] : [piece.word])),
+  );
+  const named: (readonly [string, string])[] = [
+    ...(step.view.parts ?? []).map((id) => [id, "view.parts"] as const),
+    ...(step.marks?.places ?? [])
+      .flatMap((p) => [...(p.place === undefined ? [] : [p.place]), ...(p.group ?? [])])
+      .filter((id) => !words.has(id))
+      .map((id) => [id, "marks"] as const),
+  ];
+  if (step.hint !== undefined) {
+    const handle = handles.get(step.hint.handle);
+    if (handle === undefined || handle.class !== "show") {
+      out.push({
+        rule: "widget.hint",
+        where,
+        message: `${step.hint.handle} is no handle of the class show of the kind ${segment.kind}`,
+      });
+    } else {
+      const ajv = new Ajv2020({ strict: false, allErrors: true });
+      const valid = ajv.compile(handle.inputSchema);
+      if (!valid(step.hint.arguments)) {
+        out.push({
+          rule: "widget.hint",
+          where,
+          message: `the arguments of ${handle.name} break its inputSchema: ${ajv.errorsText(valid.errors)}`,
+        });
+      }
+      const args = step.hint.arguments as { parts?: unknown };
+      if (Array.isArray(args?.parts)) {
+        named.push(...(args.parts as string[]).map((id) => [id, "hint"] as const));
+      }
+    }
+  }
+  if (named.length > 0) {
+    if (loaded.parts === undefined) {
+      throw new GateError(
+        `widgets: the kind ${segment.kind} has no parts the gate can read, which ${where} names`,
+      );
+    }
+    const parts = new Set(loaded.parts(scene.scene).map((part) => part.id));
+    for (const [id, what] of named) {
+      if (!parts.has(id))
+        out.push({
+          rule: "widget.parts",
+          where,
+          message: `${what} names ${id}, which is no part of the scene ${step.view.scene}`,
+        });
+    }
+  }
+  if (step.state !== undefined)
+    checkState(step.state, where, step.view.scene, segment, loaded, scene, out);
+}
+
+function checkState(
+  expected: NonNullable<Step["state"]>,
+  where: string,
+  sceneName: string,
+  segment: Interactive,
+  loaded: LoadedKind,
+  scene: Proven,
+  out: Finding[],
+): void {
+  for (const state of [expected.state, ...(expected.wrong ?? []).map((w) => w.state)]) {
+    if (!loaded.validState(state)) {
+      out.push({
+        rule: "widget.state",
+        where,
+        message: `no state of the kind: ${JSON.stringify(state)}`,
+      });
+      return;
+    }
+  }
+  let judged = scene;
+  let json = segment.scenes[sceneName]!.scene;
+  if (expected.goal !== undefined) {
+    json = { ...(json as Record<string, Json>), goal: expected.goal };
+    const own = proveScene(loaded, json, `${where} state.goal`, out);
+    if (own === undefined) return;
+    checkKey(own, expected.key, `${where} state.key`, out);
+    judged = own;
+  }
+  const graph = stateGraph(loaded.kind, json, SEED);
+  if (!graph.ok) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the kind solver builds no graph of the scene ${sceneName}'s states (${graph.undecided}), so no state of it is proved reachable`,
+    });
+  } else if (graph.graph.at(expected.state) === undefined) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the scene ${sceneName} never reaches the state ${JSON.stringify(expected.state)}`,
+    });
+  }
+  if (!judged.hasGoal || !loaded.kind.meets(judged.scene, expected.state)) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the state ${JSON.stringify(expected.state)} meets no goal of its step`,
+    });
+  }
+}
+
+/**
+ * The scene vectors the gate writes of a task's scene: every state that meets the goal and those on
+ * the way to them, or why there are none.
+ */
+export function sceneVectors(
+  loaded: LoadedKind,
+  id: string,
+  scene: Json,
+): string | { readonly why: string } {
+  const result = stateGraph(loaded.kind, scene, SEED);
+  if (!result.ok)
+    return { why: `the kind solver builds no graph of the scene's states (${result.undecided})` };
+  const nodes = result.graph.nodes;
+  const chosen = new Set<number>();
+  for (const node of nodes.filter((n) => n.goal)) {
+    chosen.add(node.index);
+    for (let parent = node.parent; parent !== null; parent = nodes[parent.from]!.parent) {
+      chosen.add(parent.from);
+    }
+  }
+  if (![...chosen].some((index) => !nodes[index]!.goal)) {
+    const other = nodes.find((n) => !n.goal);
+    if (other !== undefined) chosen.add(other.index);
+  }
+  const states = [...chosen].sort((a, b) => a - b).map((index) => nodes[index]!);
+  if (!states.some((n) => n.goal) || !states.some((n) => !n.goal))
+    return { why: "the kind solver finds no state that meets the goal and one that does not" };
+  const lines = [
+    "# Written by tools/widgets/gate.ts from the task's scene by the kind solver: run the gate with",
+    "# --write again, never edit this file.",
+    `id: ${id}`,
+    "states:",
+    ...states.flatMap((n) => [
+      `  - state: ${stringify(n.state, { collectionStyle: "flow", lineWidth: 0 }).trimEnd()}`,
+      `    meets: ${n.goal}`,
+    ]),
+  ];
+  return `${lines.join("\n")}\n`;
+}
+
+/** Every finding of one module, writing its scene vectors when asked. */
+export async function checkModule(
+  folder: string,
+  widgets: Widgets,
+  sums: ReadonlyMap<string, string>,
+  write = false,
+): Promise<Finding[]> {
+  const out: Finding[] = [];
+  const uses = new Map<string, Set<number>>();
+  const use = (kind: string, schema: number) =>
+    uses.set(kind, (uses.get(kind) ?? new Set()).add(schema));
+  const walkthroughScenes = new Map<string, Set<string>>();
+
+  for (const file of yamlFiles(join(folder, "lessons"))) {
+    const lesson = readYaml<{ segments?: readonly { interactive?: Interactive }[] }>(
+      join(folder, "lessons", file),
+    );
+    for (const [place, segment] of (lesson.segments ?? []).entries()) {
+      const interactive = segment.interactive;
+      if (interactive === undefined) continue;
+      const where = `lessons/${file} segment ${place + 1}`;
+      const loaded = await widgets.kind(interactive.kind);
+      if (loaded === undefined) {
+        out.push({
+          rule: "widget.kind",
+          where,
+          message: `widgets ${widgets.version} has no kind ${interactive.kind}`,
+        });
+        continue;
+      }
+      use(interactive.kind, interactive.scene_schema);
+      const proven = new Map<string, Proven>();
+      const seen = walkthroughScenes.get(interactive.kind) ?? new Set<string>();
+      walkthroughScenes.set(interactive.kind, seen);
+      for (const [name, entry] of Object.entries(interactive.scenes)) {
+        const key = board(entry.scene);
+        if (key !== undefined) seen.add(key);
+        const p = proveScene(loaded, entry.scene, `${where} scene ${name}`, out);
+        if (p === undefined) continue;
+        checkKey(p, entry.key, `${where} scene ${name}`, out);
+        proven.set(name, p);
+      }
+      const handles = handlesOf(folder, interactive.kind);
+      for (const [at, step] of interactive.walkthrough.steps.entries()) {
+        checkStep(step, `${where} step ${at + 1}`, interactive, loaded, proven, handles, out);
+      }
+    }
+  }
+
+  for (const file of yamlFiles(join(folder, "tasks"))) {
+    const task = readYaml<TaskFile>(join(folder, "tasks", file));
+    if (task.widget === undefined) continue;
+    const where = `tasks/${file}`;
+    const loaded = await widgets.kind(task.widget.kind);
+    if (loaded === undefined) {
+      out.push({
+        rule: "widget.kind",
+        where,
+        message: `widgets ${widgets.version} has no kind ${task.widget.kind}`,
+      });
+      continue;
+    }
+    use(task.widget.kind, task.widget.scene_schema);
+    const sceneKey = board(task.widget.scene);
+    if (sceneKey !== undefined && walkthroughScenes.get(task.widget.kind)?.has(sceneKey)) {
+      out.push({
+        rule: "widget.reach",
+        where,
+        message: "the task's scene is a walkthrough's, but for its goal: the walkthrough plays it",
+      });
+    }
+    const proven = proveScene(loaded, task.widget.scene, where, out);
+    if (proven === undefined) continue;
+    if (!proven.hasGoal) {
+      out.push({ rule: "widget.key", where, message: "the task's scene has no goal" });
+      continue;
+    }
+    let byState = false;
+    for (const [at, item] of task.items.entries()) {
+      if ((item.answer_slots ?? []).some((slot) => slot.binding === "widget")) byState = true;
+      else if (!mapsToItem(proven.key!, item)) {
+        out.push({
+          rule: "widget.task-key",
+          where: task.items.length > 1 ? `${where} item ${at + 1}` : where,
+          message: `the kind solver proves ${JSON.stringify(proven.key)}, which maps to no key of the item's answer slots`,
+        });
+      }
+    }
+    const vectorsFile = join(folder, "scene-vectors", `${task.id}.yaml`);
+    if (byState) {
+      const vectors = sceneVectors(loaded, task.id, task.widget.scene);
+      if (typeof vectors !== "string") {
+        out.push({ rule: "widget.scene-vectors", where, message: vectors.why });
+      } else if (write) {
+        mkdirSync(join(folder, "scene-vectors"), { recursive: true });
+        writeFileSync(vectorsFile, vectors);
+      } else if (!existsSync(vectorsFile) || readFileSync(vectorsFile, "utf8") !== vectors) {
+        out.push({
+          rule: "widget.scene-vectors",
+          where,
+          message: `scene-vectors/${task.id}.yaml is not what the gate writes: run it with --write`,
+        });
+      }
+    }
+  }
+
+  for (const [kind, schemas] of uses) {
+    for (const suffix of [".html", ".bundle.json", ".handles.json"]) {
+      const name = `${kind}${suffix}`;
+      const file = join(folder, "widgets", name);
+      const wanted = sums.get(name);
+      if (wanted === undefined) {
+        out.push({
+          rule: "widget.files",
+          where: `widgets/${name}`,
+          message: `the release of widgets ${widgets.version} has no ${name}`,
+        });
+      } else if (!existsSync(file) || sha256(readFileSync(file)) !== wanted) {
+        out.push({
+          rule: "widget.files",
+          where: `widgets/${name}`,
+          message: `not the ${name} of the release of widgets ${widgets.version}`,
+        });
+      }
+    }
+    const bundleFile = join(folder, "widgets", `${kind}.bundle.json`);
+    if (!existsSync(bundleFile)) continue;
+    const bundle = JSON.parse(readFileSync(bundleFile, "utf8")) as {
+      kind?: string;
+      kind_version?: string;
+    };
+    const major = Number(/^(\d+)\./.exec(bundle.kind_version ?? "")?.[1]);
+    for (const schema of schemas) {
+      if (bundle.kind !== kind || major !== schema) {
+        out.push({
+          rule: "widget.files",
+          where: `widgets/${kind}.bundle.json`,
+          message: `the bundle is of ${bundle.kind} ${bundle.kind_version}, and the module writes ${kind} by scene schema ${schema}`,
+        });
+      }
+    }
+  }
+  return out;
+}
+
+/** The command: its status, with each finding and failure on stderr. */
+export async function main(
+  args: readonly string[],
+  widgets: Widgets = installedWidgets(),
+): Promise<number> {
+  let write = false;
+  let release = "widgets";
+  const modules: string[] = [];
+  for (let at = 0; at < args.length; at++) {
+    const arg = args[at]!;
+    if (arg === "--write") write = true;
+    else if (arg === "--release" && at + 1 < args.length) release = args[++at]!;
+    else if (arg.startsWith("-")) {
+      console.error(
+        "usage: node tools/widgets/gate.ts [--write] [--release <folder>] <module folder>...",
+      );
+      return 2;
+    } else modules.push(arg);
+  }
+  if (modules.length === 0) {
+    console.error(
+      "usage: node tools/widgets/gate.ts [--write] [--release <folder>] <module folder>...",
+    );
+    return 2;
+  }
+  try {
+    const sums = readRelease(release, widgets);
+    let refused = false;
+    for (const folder of modules) {
+      const findings = await checkModule(folder, widgets, sums, write);
+      for (const f of findings) console.error(`${folder}: ${f.where}: ${f.rule}: ${f.message}`);
+      if (findings.length > 0) refused = true;
+      else console.log(`${folder}: the kinds of widgets ${widgets.version} accept it`);
+    }
+    return refused ? 1 : 0;
+  } catch (error) {
+    if (error instanceof GateError) {
+      console.error(`widgets gate: ${error.message}`);
+      return 2;
+    }
+    throw error;
+  }
+}
+
+if (import.meta.main) process.exitCode = await main(process.argv.slice(2));

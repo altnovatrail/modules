@@ -195,6 +195,11 @@ jobs:
       - name: tasks-sources
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: sh spec/tools/toolchain/toolchain.sh run just tasks-sources
+      # The signature of the widgets release whose package the gate of widget kinds runs, and the
+      # copy of its sums in widgets/, which the gate reads in "Modules" without fetching the release.
+      - name: widgets-verify
+        if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
+        run: sh spec/tools/toolchain/toolchain.sh run just widgets-verify
       # A recipe that wrote no report fails the job, as it owes one. The report is kept a week, so
       # that "Tasks coverage" can be run again after an outage of Codecov.
       - name: Coverage report

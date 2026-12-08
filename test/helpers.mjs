@@ -152,7 +152,7 @@ export function published(t, modules, tag = "v0.1.0", courses = null) {
     built.push(out);
   }
   const course = courses ? ["--courses", courses] : ["--no-courses"];
-  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", ...course, "--out", join(folder, "module-index.json"), ...built]);
+  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", "--no-withdrawn-bundles", ...course, "--out", join(folder, "module-index.json"), ...built]);
   const index = JSON.parse(readFileSync(join(folder, "module-index.json"), "utf8"));
   for (const out of built) {
     const inventory = JSON.parse(readFileSync(join(out, "inventory.json"), "utf8"));

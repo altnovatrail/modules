@@ -1,0 +1,83 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards: the
+# widget draws the cards, and the child taps a letter. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-which-is-a-zog
+statement:
+  - text: These are Zogs. These are not Zogs. Which creature below is a Zog?
+unknown: Which creature has every sign that all the Zogs share.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - id: colour
+        label: colour
+        values: [{id: blue, label: blue}, {id: pink, label: pink}, {id: yellow, label: yellow}, {id: purple, label: purple}, {id: green, label: green}, {id: orange, label: orange}]
+      - {id: pattern, label: pattern, values: [{id: plain, label: plain}, {id: stripes, label: stripes}, {id: spots, label: spots}]}
+      - {id: eyes, label: eyes, values: [{id: "1", label: one eye}, {id: "2", label: two eyes}, {id: "3", label: three eyes}]}
+      - {id: horns, label: horns, values: [{id: "no", label: no horns}, {id: "yes", label: horns}]}
+      - {id: hat, label: hat, values: [{id: "no", label: no hat}, {id: "yes", label: a hat}]}
+      - {id: legs, label: legs, values: [{id: "2", label: two legs}, {id: "3", label: three legs}]}
+    groups:
+      - id: zogs
+        label: Zogs
+        cards:
+          - {id: z1, signs: {colour: green, pattern: spots, eyes: "2", horns: "yes", hat: "no", legs: "3"}}
+          - {id: z2, signs: {colour: blue, pattern: plain, eyes: "2", horns: "yes", hat: "no", legs: "3"}}
+          - {id: z3, signs: {colour: orange, pattern: stripes, eyes: "2", horns: "yes", hat: "no", legs: "3"}}
+      - id: not-zogs
+        label: Not Zogs
+        cards:
+          - {id: n1, signs: {colour: pink, pattern: plain, eyes: "2", horns: "yes", hat: "no", legs: "2"}}
+          - {id: n2, signs: {colour: yellow, pattern: spots, eyes: "2", horns: "no", hat: "no", legs: "3"}}
+      - id: choices
+        label: Which one is a Zog?
+        cards:
+          - {id: A, signs: {colour: green, pattern: stripes, eyes: "2", horns: "yes", hat: "no", legs: "3"}}
+          - {id: B, signs: {colour: purple, pattern: stripes, eyes: "2", horns: "yes", hat: "yes", legs: "3"}}
+          - {id: C, signs: {colour: pink, pattern: spots, eyes: "2", horns: "yes", hat: "no", legs: "2"}}
+          - {id: D, signs: {colour: yellow, pattern: plain, eyes: "2", horns: "no", hat: "no", legs: "3"}}
+          - {id: E, signs: {colour: blue, pattern: plain, eyes: "1", horns: "yes", hat: "no", legs: "3"}}
+    goal: {like: zogs, among: [choices]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: A
+          option_keys:
+            - {option: A, key: [A]}
+            - {option: B, key: [B]}
+            - {option: C, key: [C]}
+            - {option: D, key: [D]}
+            - {option: E, key: [E]}
+          trap_values:
+            - value: B
+              trap: half-checked
+              text: B has horns and three legs. But does a Zog wear a hat?
+            - value: C
+              trap: one-clue-only
+              text: C has horns — but count its legs.
+            - value: D
+              trap: one-clue-only
+              text: D has three legs — but where are its horns?
+            - value: E
+              trap: half-checked
+              text: E has horns and three legs. Count its eyes.
+    simpler_case: "Zogs all have horns; the others have none. Which of a creature with horns and one without is a Zog?"
+leading_question: What do all three Zogs have? Check those signs on A, then on B.
+techniques:
+  - mark-off
+class: find-by-signs
+leak_phrases:
+  - A is a Zog
+solution:
+  - text: Every Zog has two eyes, horns, three legs and no hat; their colours and patterns differ. B wears a hat, C has two legs, D has no horns, and E has one eye. Only A has every sign of the Zogs. The answer is A.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 4

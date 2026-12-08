@@ -10,13 +10,23 @@
 //
 // Only a task the author has found good, by a verdict on its present text, enters the module: one
 // with no verdict, or edited after it, waits in the source. A task the author dropped leaves the
-// source at a build, and its ID is retired. The converter owns the module's tasks/ and
-// media/pictures/: a file there that it does not write is removed by a build and refused by a
-// check. The rest of the module — its manifest, catalogs, lessons — is written by hand, and the
-// converter reads only the band of its manifest.
+// source at a build, and its ID is retired. The converter owns the module's media/pictures/ and
+// the files of tasks/ that begin with its mark, the comment it writes first: a file it owns and does
+// not write is removed by a build and refused by a check. A task written by hand, as a task on a
+// widget, has no mark, and the converter leaves it in place, unless the source gives a task of its
+// ID, which a build and a check refuse. The rest of the module — its manifest, catalogs, lessons —
+// is written by hand, and the converter reads only the band of its manifest.
 
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { join } from "node:path";
 import { SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
@@ -303,19 +313,44 @@ export function build(sourceFolder: string, band: string, all = false): Output {
   };
 }
 
-/** The folders of a module the converter owns, from its folder. */
+/** The folders of a module the converter writes into, from its folder. */
 export const OWNED = ["tasks", `media/${PICTURES}`] as const;
 
-function listed(moduleFolder: string): string[] {
+/** The first line of every task the converter writes, by which it knows the files it owns. */
+export const MARK = "# Written by tools/tasks/convert.ts ";
+
+/** Whether a file of the module, by its path from the module's folder, is the converter's. */
+export function owned(moduleFolder: string, path: string): boolean {
+  if (!path.startsWith("tasks/")) return true;
+  const file = join(moduleFolder, path);
+  if (!statSync(file).isFile()) return false;
+  return readFileSync(file).subarray(0, MARK.length).toString("utf8") === MARK;
+}
+
+/** The files of the owned folders there are, the converter's or not. */
+function present(moduleFolder: string): string[] {
   return OWNED.flatMap((folder) => {
     const path = join(moduleFolder, folder);
     return existsSync(path) ? readdirSync(path).map((name) => `${folder}/${name}`) : [];
   });
 }
 
-/** Write the files of a build into a folder, after clearing the folders the converter owns there. */
+const listed = (moduleFolder: string) =>
+  present(moduleFolder).filter((path) => owned(moduleFolder, path));
+
+/** Each task written by hand whose path a task of the build would take. */
+function taken(output: Output, moduleFolder: string): string[] {
+  return present(moduleFolder)
+    .filter((path) => output.files.has(path) && !owned(moduleFolder, path))
+    .map((path) => `${path}: written by hand, and the source gives a task of its ID`);
+}
+
+/**
+ * Write the files of a build into a folder, after removing the files the converter owns there; a
+ * task written by hand stays.
+ */
 export function writeFiles(output: Output, folder: string): void {
-  for (const owned of OWNED) rmSync(join(folder, owned), { recursive: true, force: true });
+  for (const path of listed(folder)) rmSync(join(folder, path), { recursive: true, force: true });
   for (const [path, bytes] of output.files) {
     const target = join(folder, path);
     mkdirSync(join(target, ".."), { recursive: true });
@@ -354,6 +389,8 @@ export function retire(dropped: readonly Placed[], sourceFolder: string): void {
  * folders, and retire the tasks the author dropped.
  */
 export function write(output: Output, sourceFolder: string, moduleFolder: string): void {
+  const problems = taken(output, moduleFolder);
+  if (problems.length > 0) throw new SourceError(problems);
   writeFiles(output, moduleFolder);
   writeFileSync(join(sourceFolder, LOCK), output.lock);
   retire(output.dropped, sourceFolder);
@@ -361,9 +398,11 @@ export function write(output: Output, sourceFolder: string, moduleFolder: string
 
 /** What differs between a build and the files there are: each file missing, changed or not the build's. */
 export function compare(output: Output, sourceFolder: string, moduleFolder: string): string[] {
-  const problems: string[] = [];
+  const problems = taken(output, moduleFolder);
+  const hand = new Set(problems.map((problem) => problem.slice(0, problem.indexOf(":"))));
   const there = new Set(listed(moduleFolder));
   for (const [path, bytes] of output.files) {
+    if (hand.has(path)) continue;
     if (!there.has(path)) problems.push(`${path}: missing; build the tasks again`);
     else if (!readFileSync(join(moduleFolder, path)).equals(bytes))
       problems.push(`${path}: not what the source gives; build the tasks again`);
