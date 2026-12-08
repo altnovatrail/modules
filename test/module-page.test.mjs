@@ -1,9 +1,8 @@
-// The test of what the page of a module shows, for the three modules that have one: a tagline, a
+// The test of what the page of a module shows, for the two modules that have one: a tagline, a
 // description and example tasks. The format checks that each example is a task of the module, no
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
-// a module of one band one or two. Every example of olympiad-math has a picture, since the page
-// shows it on its sheet. Each grade of the course Olympiad tasks, a stub with no page of its own yet,
+// a module of one band one or two. Each grade of the course Olympiad tasks, a stub with no page of its own yet,
 // has a tagline, which the grade's tile shows, none the same as another grade's. A tagline and a
 // description hold no digit: the leak check searches them for the key of every task and only warns
 // of a number. It runs the real module-kit, so it runs in the job Modules.
@@ -15,7 +14,7 @@ import { readFileSync } from "node:fs";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
-const PAGES = ["olympiad-math", "english-essays", "check-board"];
+const PAGES = ["english-essays", "check-board"];
 
 // The server part of a module's package, as module-kit builds it.
 function serverPart(t, name) {
@@ -38,10 +37,6 @@ for (const name of PAGES) {
       assert.deepEqual(bands, manifest.bands.map((band) => band.id), "not one example of each band, in their order");
     } else {
       assert.ok(examples.length >= 1 && examples.length <= 2, `${examples.length} examples of one band`);
-    }
-    if (name === "olympiad-math") {
-      const bare = examples.filter((id) => !tasks[id]?.statement?.some((part) => part.picture));
-      assert.deepEqual(bare, [], "these examples have no picture");
     }
   });
 }

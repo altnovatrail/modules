@@ -1,9 +1,8 @@
 # The recipes of modules' CI. They run from the repository's root in the toolchain
 # stage of .devcontainer/Dockerfile, by spec's tools/toolchain/toolchain.sh in ci.yml and the same
 # way in the devcontainer. Every recipe is bash; its tests are in test/, run by `just test`, and some
-# of them test content: templates.test.mjs each template against its task,
-# lesson-pictures.test.mjs the size of each lesson picture against its file, answer-options.test.mjs
-# the answer options of each task, module-page.test.mjs what the page of a module shows, and
+# of them test content: answer-options.test.mjs the answer options of each task,
+# module-page.test.mjs what the page of a module shows, and
 # areas.test.mjs the format version of every module and course and the area of each skill, and
 # reading-list.test.mjs the reading lists in the packages.
 #
@@ -1332,58 +1331,11 @@ _dockerfile-arg dockerfile name:
 test:
     JUST={{quote(just_executable())}} node --test 'test/*.test.mjs'
 
-# The Go code is tools/port, the port of standalone's tasks, one module with its go.mod at the
-# root; spec/ is a module of its own, which ./... does not reach. The ci- recipes are what .github's
-# shared go.yml runs, one job each, with no spec submodule: lint, vuln and licenses in
-# the stage toolchain-core, test in toolchain. The tools only these
-# checks need run straight from their modules at exact versions; Dependabot does not see them, so
-# they are raised by hand.
-GOVULNCHECK := "golang.org/x/vuln/cmd/govulncheck@v1.9.0"
-GO_LICENSES := "github.com/google/go-licenses/v2@v2.0.1"
-
-# Fail on Go code gofmt would rewrite, and on what go vet reports.
-ci-lint:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    unformatted="$(git ls-files -z --cached --others --exclude-standard -- '*.go' | xargs -0 -r gofmt -l)"
-    if [ -n "$unformatted" ]; then
-        echo "ci-lint: gofmt would rewrite these files; run gofmt -w on them:" >&2
-        echo "$unformatted" >&2
-        exit 1
-    fi
-    go vet ./...
-
-# The profile goes into coverage/go.out, which the job coverage of go.yml sends to Codecov, and
-# codecov/patch holds the changed lines to 90 % (.github/codecov.yml).
-# Run the Go tests, with the race detector, and write their coverage.
-ci-test:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    mkdir -p coverage
-    go test -race -count=1 -covermode=atomic -coverprofile=coverage/go.out ./...
-
-# Fail on a known vulnerability in code the module reaches, in the standard library of its Go too.
-ci-vuln:
-    go run {{GOVULNCHECK}} ./...
-
-# The list is ALLOWED_LICENSES, SPDX identifiers separated by commas, which go.yml sets; without it,
-# the recipe takes spec's list, as `just -f spec/justfile licenses-allowed` prints it.
-# Fail if a package the module is built from carries a license outside that list.
-ci-licenses:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if [ -n "${ALLOWED_LICENSES:-}" ]; then
-        allowed=$ALLOWED_LICENSES
-    else
-        allowed=$({{quote(just_executable())}} -f spec/justfile licenses-allowed | paste -sd , -)
-    fi
-    go run {{GO_LICENSES}} check ./... --allowed_licenses="$allowed"
-
 # The TypeScript of tools/tasks, the writer of tasks, which draws a module's pictures with
 # picture-kit and never enters a module's package. Its packages are those package-lock.json pins,
 # run from where npm ci puts them: nothing is fetched on the fly. The four tasks- recipes are what
 # the job "Tasks" of ci.yml runs, in the stage toolchain-core, whose Node is the one package.json's
-# engines names; the ci- recipes above are the Go code's, by the names .github's go.yml calls.
+# engines names.
 tasks_bin := "node_modules/.bin"
 
 # Fail on code Biome would format or flag, on a type error, and on font files that are not those
@@ -1394,8 +1346,8 @@ tasks-lint: _tasks-install
     {{ tasks_bin }}/tsc -p tsconfig.json
     node tools/tasks/fonts.ts --check
 
-# The report goes to coverage/lcov.info, beside the Go profile of ci-test, and the job "Tasks
-# coverage" of ci.yml sends it to Codecov, whose codecov/patch holds the changed lines to 90 %.
+# The report goes to coverage/lcov.info, and the job "Tasks coverage" of ci.yml sends it to
+# Codecov, whose codecov/patch holds the changed lines to 90 %.
 # Run the tests of tools/tasks, with their coverage.
 tasks-test: _tasks-install
     mkdir -p coverage
@@ -1530,136 +1482,3 @@ _tasks-install:
         npm ci --ignore-scripts --no-audit --no-fund
         printf '%s\n' "$wanted" > "$stamp"
     fi
-
-# The tasks of a batch of tools/port/batches/ come from standalone at the commit the batch names,
-# cloned into a temporary folder, never into this repository, with no token and none of the
-# caller's git settings. Standalone's bench proves each task's answer first, and the port writes
-# nothing unless each passes. A person runs it in the devcontainer, not CI: the bench fetches
-# standalone's Go modules. After the module come the options: --batch <file> in place of the first
-# batch, whose overlays are then tools/port/overlay/<the batch's name>/, --overlay <folder> in place
-# of those, and --check to compare the module with what the port writes.
-# Write the tasks of a batch of standalone into a module, or with --check compare them.
-[positional-arguments]
-port module *options:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    module=$1
-    shift
-    batch=tools/port/batches/first.yaml
-    overlay=""
-    rest=()
-    while [ "$#" -gt 0 ]; do
-        case "$1" in
-            --batch) batch=$2; shift 2 ;;
-            --overlay) overlay=$2; shift 2 ;;
-            *) rest+=("$1"); shift ;;
-        esac
-    done
-    if [ -z "$overlay" ]; then
-        overlay="tools/port/overlay/$(basename "$batch" .yaml)"
-    fi
-    commit=$(sed -n 's/^standalone: \([0-9a-f]\{40\}\)$/\1/p' "$batch")
-    if [ -z "$commit" ]; then
-        echo "port: ${batch} has no line standalone: with the full SHA of a commit" >&2
-        exit 2
-    fi
-    clone=$(mktemp -d)
-    trap 'rm -rf "$clone"' EXIT
-    export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0
-    git clone --quiet --filter=blob:none --no-checkout https://github.com/mathtrail/mathtrail-standalone "$clone"
-    git -C "$clone" checkout --quiet --detach "$commit"
-    go run ./tools/port --standalone "$clone" --batch "$batch" --overlay "$overlay" --module "$module" --prove "${rest[@]}"
-
-# The pictures of the lessons of a module are tools/port/pictures/<the module's folder>/<name>.json,
-# in the schema of standalone's pictures, which the port draws into media/lessons/<name>.png of the
-# module, with no clone, as it draws a task's picture. CI runs it with
-# --check, which writes nothing and names every picture that differs from what the port draws.
-# Draw the pictures of the lessons into a module, or with --check compare them.
-[positional-arguments]
-lesson-pictures module *options:
-    go run ./tools/port --pictures "tools/port/pictures/$(basename "$1")" --module "$@"
-
-# The pictures of the instances of a module's templates: a template whose picture path holds
-# placeholders has a source, tools/port/template-pictures/<the module's folder>/<the path without
-# its placeholders>.json, in the schema of standalone's pictures with placeholders among its
-# strings, and the port draws it for every instance into media/pictures/ of the module, as the
-# format asks. CI runs it with --check.
-# Draw the pictures of the instances of a module's templates, or with --check compare them.
-[positional-arguments]
-template-pictures module *options:
-    go run ./tools/port --template-pictures "tools/port/template-pictures/$(basename "$1")" --module "$@"
-
-# A survey runs the port, with standalone's bench, over every task of standalone that no batch of
-# tools/port/batches/ names, at a commit, by default the parameter's. The module is a new
-# folder that the survey makes and that never enters the repository. A person runs it in the
-# devcontainer, not CI.
-# Survey the tasks of standalone that no batch names, into a new module of the format's examples.
-[positional-arguments]
-port-survey module commit="42b4408225e4163d8efbdfb93c299f3fc4b70afa":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    clone=$(mktemp -d)
-    trap 'rm -rf "$clone"' EXIT
-    export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0
-    git clone --quiet --filter=blob:none --no-checkout https://github.com/mathtrail/mathtrail-standalone "$clone"
-    git -C "$clone" checkout --quiet --detach "$2"
-    {{quote(just_executable())}} _port-survey "$clone" "$2" "$1" --prove
-
-# The module of a survey is the format's examples of olympiad-math — manifest, skill graph,
-# techniques and solving steps — with the traps of modules/olympiad-math, whose IDs the port
-# writes, the root's LICENSE, and the tasks the port writes into it. The example's graph lacks two
-# topics of standalone, which the survey adds where the clone has them and the graph does not, at
-# the graph's end, under skills:, which must be its last key, with no prerequisites, as their
-# builds_on is empty, and the topics' names for titles. module-kit check then reads it: a
-# breach of task.no-leaks is what the overlays are to mend, and the recipe counts them; any other
-# breach, and any warning, fails it. The status is the port's — 1 when it refused a task, 2 when it
-# could not run — or 1 when the check found more than task.no-leaks. The port is built first, since
-# go run makes every status other than 0 into 1.
-# Survey a clone of standalone into a new module, and check the module.
-[private]
-[positional-arguments]
-_port-survey clone commit module *options:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    clone=$1 commit=$2 module=$3
-    shift 3
-    if [ -e "$module" ]; then
-        echo "port-survey: ${module} is there already: a survey makes its module anew" >&2
-        exit 2
-    fi
-    mkdir -p "$module"
-    for part in manifest skill-graph techniques solving-steps; do
-        cp "spec/format/examples/${part}/valid/olympiad-math.yaml" "${module}/${part}.yaml"
-    done
-    cp modules/olympiad-math/traps.yaml "${module}/traps.yaml"
-    cp LICENSE "${module}/LICENSE"
-    graph="${module}/skill-graph.yaml"
-    if [ "$(awk '/^[a-z_]+:/ { key = $1 } END { print key }' "$graph")" != "skills:" ]; then
-        echo "port-survey: the format's example graph does not end with skills:, so no skill can be added to it" >&2
-        exit 2
-    fi
-    while IFS='|' read -r topic skill title; do
-        if jq -e --arg id "$topic" 'any(.[]; .id == $id)' "${clone}/content/catalogs/topics.json" > /dev/null &&
-            ! grep -q "^  ${skill}:$" "$graph"; then
-            printf '  %s:\n    title: %s\n    assessability: verdict\n' "$skill" "$title" >> "$graph"
-        fi
-    done <<< $'counting.figures|counting-figures|Counting figures\ngeometry.cubes_paper|geometry-cubes-paper|Cubes and paper'
-    bin=$(mktemp -d)
-    trap 'rm -rf "$bin"' EXIT
-    go build -o "${bin}/port" ./tools/port
-    status=0
-    "${bin}/port" --standalone "$clone" --survey --commit "$commit" --except tools/port/batches --module "$module" "$@" || status=$?
-    if [ "$status" -eq 2 ]; then
-        exit 2
-    fi
-    checked=$(module-kit check "$module" 2>&1) || true
-    leaks=$(grep -c ': task\.no-leaks: ' <<< "$checked" || true)
-    other=$(grep -v -e ': task\.no-leaks: ' -E -e ': the format [0-9.]* refuses the module: [0-9]* breach(es)?$' \
-        -e ': the module breaks no rule of the format [0-9.]*$' <<< "$checked" || true)
-    echo "port-survey: module-kit check ${module}: task.no-leaks ${leaks}, for the overlays to mend"
-    if [ -n "$other" ]; then
-        echo "port-survey: module-kit check found more than task.no-leaks:" >&2
-        echo "$other" >&2
-        status=1
-    fi
-    exit "$status"

@@ -85,5 +85,5 @@ task and no module.
 ## Originality
 - MathTrail's tasks and the olympiads' problems give ideas, never words, numbers and pictures
   together. A task that a known contest set, word for word or nearly, does not enter.
-- No task repeats another of the course, of `olympiad-math` or of MathTrail: the duplicates gate
-  compares their words and their scenes.
+- No task repeats another of the course or of MathTrail: the duplicates gate compares their words
+  and their scenes.

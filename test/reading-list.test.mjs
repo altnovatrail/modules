@@ -1,9 +1,8 @@
-// The test of the reading lists. olympiad-math, grade 1 of the course Olympiad tasks and
-// english-essays each recommend books, and their packages carry them, each book once, with no
-// link and no price. module-kit's rules see that each skill a book names is the module's; this
-// test sees that the list is there, that the package holds its books in the file's order, and that every
-// area a skill of the module stands in has a book. It runs the real module-kit, so it runs in the
-// job Modules.
+// The test of the reading lists. Grade 1 of the course Olympiad tasks and english-essays each
+// recommend books, and their packages carry them, each book once, with no link and no price.
+// module-kit's rules see that each skill a book names is the module's; this test sees that the list
+// is there, that the package holds its books in the file's order, and that every area a skill of
+// the module stands in has a book. It runs the real module-kit, so it runs in the job Modules.
 
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -13,7 +12,7 @@ import { test } from "node:test";
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
 // The modules with a reading list; no other module has one.
-const WITH_BOOKS = ["english-essays", "olympiad-math", "olympiad-tasks-1"];
+const WITH_BOOKS = ["english-essays", "olympiad-tasks-1"];
 
 // The fields a book may have: no link, no price, no identifier.
 const FIELDS = new Set(["title", "author", "helps", "skills", "areas"]);
@@ -25,7 +24,7 @@ function serverPart(t, name) {
   return JSON.parse(readFileSync(join(out, "server.json"), "utf8"));
 }
 
-test("only olympiad-math, grade 1 and english-essays have a reading list", () => {
+test("only grade 1 and english-essays have a reading list", () => {
   const having = readdirSync(join(ROOT, "modules"))
     .filter((name) => existsSync(join(ROOT, "modules", name, "reading-list.yaml")))
     .sort();
