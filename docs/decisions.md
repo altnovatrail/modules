@@ -46,7 +46,7 @@
 - **What the tag decided for `modules`** (`git -C spec diff v0.2.9 v0.6.3`, read 2026-11-02, with what `spec`'s plan gives `modules`):
   - **three modules**: olympiad maths 1–6, school maths for grade 3 on a workbook and short essays in English for any age. There are still two subjects — maths and writing —, and Spanish A1 stays a module for later;
   - **the format** — JSON Schema 2020-12, and the author writes a module in YAML 1.2.2 with restrictions: the names of fields and of enumeration values are in snake_case, and IDs in kebab-case. The format text, the schemas, the examples and the test vectors lie in `spec/format/`, in English. The format has its own version, MAJOR.MINOR. While it is v0, the platform reads only the current version, since v0.6.0 this is 0.2, and all the official modules move to a new one in one pull request of `modules`. The modules are written in 0.2 from the first batch, and the manifest sets the digit height only if 24 px does not suit it;
-  - **the module's folder**, by the [format text](../spec/format/README.md): `manifest.yaml`, `skill-graph.yaml`, `traps.yaml`, `techniques.yaml`, `solving-steps.yaml`, `tasks/<id>.yaml`, `lessons/<id>.yaml`, `media/`, `eval/`, a required `LICENSE` and an optional `NOTICE`. A module ID is `<publisher>/<name>` in kebab-case, `novatrail/olympiad-math`. A local ID is kebab-case, no longer than 64 characters, and the carrying over of standalone's IDs is `.` and `_` into `-`, with a check for collisions. The versions of the module and of the format are strings in quotes, and a module has one explanation language. The README and LICENSE of the repository stay at its root. Where the folders themselves lie and what they are called the format left to `modules`;
+  - **the module's folder**, by the [format text](../spec/format/README.md): `manifest.yaml`, `skill-graph.yaml`, `traps.yaml`, `techniques.yaml`, `solving-steps.yaml`, `tasks/<id>.yaml`, `lessons/<id>.yaml`, `media/`, `eval/`, a required `LICENSE` and an optional `NOTICE`. A module ID is `<publisher>/<name>` in kebab-case, `novatrail/olympiad-tasks-1`. A local ID is kebab-case, no longer than 64 characters, and the carrying over of standalone's IDs is `.` and `_` into `-`, with a check for collisions. The versions of the module and of the format are strings in quotes, and a module has one explanation language. The README and LICENSE of the repository stay at its root. Where the folders themselves lie and what they are called the format left to `modules`;
   - **the module's parts:**
     - the skill graph: a tier is computed by the graph, the author gives the tiers their names, and a grade is the label `audience.grades`;
     - the anchor skills of the shared taxonomy, `core.<name>`: olympiad maths rests on the anchor skills that school maths for grade 3 teaches, not on its skills;
@@ -249,7 +249,7 @@
 
 **R05. No longer holds: `modules` carries over nothing of standalone's olympiad maths.** The port — the table of what each part of standalone became in `novatrail/olympiad-math`, the sources at standalone's commits and the notice of standalone's MIT content — left with that module when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 ## The tag `spec` v0.6.5
 
@@ -290,7 +290,7 @@
 
 **R07. No longer holds: there is no first batch of `novatrail/olympiad-math`.** It left with that module when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail, and the course serves the first application.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 ## The outcome of the detailing
 
@@ -443,15 +443,15 @@
 
 **R12. No longer holds: `modules` has no converter of standalone's tasks and no Go module.** `tools/port`, `go.mod` and `go.sum` at the root, the converter's batches, overlay files and pictures, and its checks in CI left with `novatrail/olympiad-math`, which it wrote, when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail. The writer of tasks, `tools/tasks/`, in TypeScript, is the repository's one program.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 **R13. No longer holds: `modules/olympiad-math/` is gone, and the first batch in it.** The folder left when the course Olympiad tasks replaced the module, by the decision to hold no olympiad maths of MathTrail.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 **R14. No longer holds: no module here has the lessons of `novatrail/olympiad-math`, from standalone's topic pages, or their pictures.** They left with that module when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 ## No module of school maths for grade 3
 
@@ -592,39 +592,39 @@
 
 **R20. No longer holds: no converter writes an answer of standalone's tasks.** `tools/port` left with `novatrail/olympiad-math` when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail; the writer of tasks writes its answers by its own rules.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 **R21. No longer holds: no converter writes the `alt` of standalone's pictures.** `tools/port` and its pictures left with `novatrail/olympiad-math` when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail; the writer of tasks takes a picture's words from picture-kit, and its gate of the alt holds them to the facts its proof reads.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 **R22. No longer holds: `modules` carries over no template of standalone.** The templates of `novatrail/olympiad-math`, the pictures of their instances and the checks of those pictures left with that module when the course Olympiad tasks replaced it, by the decision to hold no olympiad maths of MathTrail.
 
-— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases and the index.
+— *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
 ## The tag `spec` v0.9.9
 
-**R23. `modules` stands on `spec` v0.9.9, the latest release of `spec`. That release records the answers to all the questions «в реестр spec» of epic E3, and no questions are left in table 3 of RUN.md. The trap catalog of `olympiad-math` is now the format example word for word, without exceptions. The tag changes neither the template, the container, the format nor `module-kit`.** The move went on the epic's branch `e3`, before the epic's release.
+**R23. `modules` stands on `spec` v0.9.9, the latest release of `spec`. That release records the answers to all the questions «в реестр spec» of epic E3, and no questions are left in table 3 of RUN.md. The trap catalog of the ported olympiad maths is now the format example word for word, without exceptions. The tag changes neither the template, the container, the format nor `module-kit`.** The move went on the epic's branch `e3`, before the epic's release.
 - **What the tag decided for `modules`** (`git -C spec diff v0.9.8 v0.9.9`, read 2026-11-08):
   - **the questions of table 3 of RUN.md** — each answered:
     - the scope of the port: 753 tasks of standalone — the first batch at 89986bc, the other 726 at 42b4408, — and 39 templates;
-    - the advice of `wrong-parity` and `time-unit-mixup` of the example `olympiad-math` — now in the words that the module already wrote, by an editorial change of the example without a new format version. Of a number in a text of the whole module `module-kit` will warn, without refusing; v0.2.3, on which CI stood, did not do this yet, and the modules of `modules` have no such numbers;
+    - the advice of `wrong-parity` and `time-unit-mixup` of the example `number-puzzles` — now in the words that the module already wrote, by an editorial change of the example without a new format version. Of a number in a text of the whole module `module-kit` will warn, without refusing; v0.2.3, on which CI stood, did not do this yet, and the modules of `modules` have no such numbers;
     - `part-whole-swap` has in `skills` `fractions-parts`, `percent-basic` and `ratio-sharing`, `percent-wrong-base` only `percent-basic`, and their descriptions are by the tasks of standalone at 42b4408;
   - **Т-38 spec** — a new open question of `spec`: how the inbox triage sees the rows «в реестр spec» from an epic's branch. Until it is answered, they are recorded on the author's word. This does not change the documents of `modules`;
   - **the documents check** takes the name of a NovaTrail repository after a number or a section as a suffix of the citation wherever a word boundary follows it. `docs-check-repo` at v0.9.9 accepts the documents of `modules` without edits;
   - the rest — the incoming rows of other repositories, the tables of the RUN.md of `spec` and COORDINATION.md — does not change the documents of `modules`.
 - **What changed here:**
   - `spec/` — at v0.9.9, commit fa5da0b. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.9.9;
-  - `modules/olympiad-math/traps.yaml` — the entries `part-whole-swap` and `percent-wrong-base` from the example of v0.9.9, and the header: the catalog is the example word for word. The module stays 0.1.1: no release has put it out yet, and `module-kit diff` still names the change minor;
+  - the ported module's `traps.yaml` — the entries `part-whole-swap` and `percent-wrong-base` from the example of v0.9.9, and the header: the catalog is the example word for word. The module stays 0.1.1: no release has put it out yet, and `module-kit diff` still names the change minor;
   - the template: `repo-template`, `tools/new-repo`, `.devcontainer`, `justfile` and `tools/toolchain` did not change from v0.9.8 to v0.9.9 (`git -C spec diff --stat`), nor did RULES.md, so the move needs neither a merge of the template nor a rebuild of the container;
   - RUN.md — table 3: its questions are closed, and none is left.
-- **The trap `twelve-hours-off`.** The kind `time` does not read the slip of the 12-hour dial and leaves it to a trap of the module, and `time-unit-mixup` is "Mixed up hours and minutes, or counted 100 minutes in an hour", with the advice to count the minutes by the dial, not the hours after noon. So the catalog has an entry of its own for the slip, by the name that the format's vector `vectors/verdicts/time/hours-and-minutes.yaml` gives it: `twelve-hours-off`, `skills: [time-clocks]`, right after `time-unit-mixup`, with no numbers in its texts, as a text of the whole module has none — "Wrote an afternoon or evening time as a clock face shows it, counting the hours again from noon" and "After noon the hours of the day go on counting, so add the hours from midnight to noon to the hour on the clock face". The format example carries the same entry in the same place, so the catalog stays the example word for word. The run's module `_port-survey` and the module of `test/port.test.mjs` take the catalog of `modules/olympiad-math`, not of the example: the converter writes the trap IDs of this catalog.
+- **The trap `twelve-hours-off`.** The kind `time` does not read the slip of the 12-hour dial and leaves it to a trap of the module, and `time-unit-mixup` is "Mixed up hours and minutes, or counted 100 minutes in an hour", with the advice to count the minutes by the dial, not the hours after noon. So the catalog has an entry of its own for the slip, by the name that the format's vector `vectors/verdicts/time/hours-and-minutes.yaml` gives it: `twelve-hours-off`, `skills: [time-clocks]`, right after `time-unit-mixup`, with no numbers in its texts, as a text of the whole module has none — "Wrote an afternoon or evening time as a clock face shows it, counting the hours again from noon" and "After noon the hours of the day go on counting, so add the hours from midnight to noon to the hour on the clock face". The format example carries the same entry in the same place, so the catalog stays the example word for word. The run's module `_port-survey` and the module of `test/port.test.mjs` take the catalog of the ported module, not of the example: the converter writes the trap IDs of this catalog.
 
 — *Why now:* before the epic's release, so the second release carries the trap catalog that `spec` accepted. v0.9.9 is the latest release as of 2026-11-08, immutable, and `gh release verify v0.9.9 -R altnovatrail/spec` accepted it.
 
-— *Rejected:* the move after the release — the release would carry the `skills` of traps that `spec` had already corrected, and the package of `olympiad-math` 0.1.1 would not match the format example; a task of its own for the move — the move went inside the epic, and this entry records it; `time-unit-mixup` for the slip of the 12-hour dial — the learner would get advice not about their slip.
+— *Rejected:* the move after the release — the release would carry the `skills` of traps that `spec` had already corrected, and the package of the ported olympiad maths 0.1.1 would not match the format example; a task of its own for the move — the move went inside the epic, and this entry records it; `time-unit-mixup` for the slip of the 12-hour dial — the learner would get advice not about their slip.
 
-— *Consequence:* the words of `wrong-parity` and `time-unit-mixup` are no longer the catalog's departures from the example. RUN.md; CLAUDE.md; README.md; [architecture.md](architecture.md); `modules/olympiad-math/traps.yaml`; `justfile` — `_port-survey`; `test/port.test.mjs`.
+— *Consequence:* the words of `wrong-parity` and `time-unit-mixup` are no longer the catalog's departures from the example. RUN.md; CLAUDE.md; README.md; [architecture.md](architecture.md); the ported module's `traps.yaml`; `justfile` — `_port-survey`; `test/port.test.mjs`.
 
 ## The tag `spec` v0.9.10
 
@@ -656,7 +656,7 @@
   - **a person's sample**: its `task.open_view_digest` against the digest of the task's open view — for a template, of the instance by `task.seed` — by `module-kit open` over the commit's package. `open` opens an instance by the seed and gives the digest of each task by the same projection by which the runner reads the task, and the generator of `canvas` was checked against it. The index for `open` is `module-kit index --first` over the commit's package, and the command requires the seed `--seed`, so without seeds `--seed 0` goes: it does not touch the instances of templates. Checked 2026-11-10: the digest of `times-tables-d3` is the same at `open` and at the generator of `canvas`;
   - **the generator is called in groups** — by tag and no more than 50 calls a group: it holds all the samples of a call in memory. A group that the generator rejected the recipe draws anew one sample at a time, and each file gets its own reason from the generator, word for word, with code 1 — for example, the task became a template or disappeared;
   - **what the recipe reads** — only fields, with `jq`: the origin (`synthetic` or `person`), the module, the task, the seed, the tag and the digest; it does not print a person's sample. A file outside the layout `eval/<id>.json`, a file without these fields, a sample of another module and a synthetic sample without a seed or a tag are refusal 1, though `eval-check` rejects them too: so not one sample passes without the check. Seeds up to 2^64 the recipe compares as strings, not as numbers. A module without samples is not built. The code is the greatest over the modules, and it is never above 2: 1 — a mismatch, 2 — `module-kit`, the generator or `jq` could not. There is neither network nor key: a pull request from a fork passes the step;
-  - in a temporary copy with 631 synthetic samples of `olympiad-math` (322 MB), 2026-11-10, `eval-match` took 42 s; the job "Modules" has a limit of 20 minutes.
+  - in a temporary copy with 631 synthetic samples of the ported olympiad maths (322 MB), 2026-11-10, `eval-match` took 42 s; the job "Modules" has a limit of 20 minutes.
 - **The tests** run the real `sample-check` — the `spec/` of a made-up repository is a link to the submodule of this one, — and a substitute `spec/justfile` is needed only for the form of the call and the statuses. A call costs 0.4 s (measured 2026-11-09).
 
 — *Why:*
@@ -743,7 +743,7 @@
   - `modules/*/manifest.yaml` — `module_format_version: "0.4"` and `version: "0.2.0"`; the comments of four lessons of `grade-3-math` about the example on the workbook — in the past tense;
   - `tools/port/standalone.go` — the comment: format 0.4; `test/port.test.mjs` — expects "format 0.4"; the header of the `justfile` — the forms of the call by v0.3.0;
   - RUN.md — tables 2 and 3; [architecture.md](architecture.md) — the status, the purpose and boundaries, what to decide, the release, what to build, the set of grade 3 and the sources.
-- **Checked:** `just module-kit-verify`; `just test` — 95 of 95, `just ci-test`, `just modules-check` — three modules 0.2.0 in format 0.4, `just eval-check`, `just lesson-pictures modules/olympiad-math --check` and `just -f spec/justfile docs-check-repo` — with the binary v0.3.0 by the sum from the Dockerfile on `PATH`, while the container is not rebuilt.
+- **Checked:** `just module-kit-verify`; `just test` — 95 of 95, `just ci-test`, `just modules-check` — three modules 0.2.0 in format 0.4, `just eval-check` and `just -f spec/justfile docs-check-repo` — with the binary v0.3.0 by the sum from the Dockerfile on `PATH`, while the container is not rebuilt.
 
 — *Why now:* `module-kit` v0.3.0 is out, and v0.12.0 is the latest release of `spec` as of 2026-11-09, immutable, and `gh release verify v0.12.0 -R altnovatrail/spec` accepted it.
 
@@ -778,12 +778,12 @@
   - `test/canvas-verify.test.mjs` holds `_canvas-sum` on a made-up `SHA256SUMS` and Dockerfile, without the network, as `test/module-kit-verify.test.mjs` holds the sums of `module-kit`.
 - **What the generator does with the packages 0.3.0** from `v0.2.1` (a run of 2026-11-10, outside the repository):
   - `grade-3-math` — draws 12 of 12 tasks: all are workbook pages;
-  - `olympiad-math` — 631 of 775: 122 tasks with a choice it rejects with the words "a choice", and 22 templates with "a template: its instance by a seed is module-kit's";
+  - the ported olympiad maths — 631 of 775: 122 tasks with a choice it rejects with the words "a choice", and 22 templates with "a template: its instance by a seed is module-kit's";
   - the kind `time` and `notation: word` gave no refusals;
-  - `--digest` gives a digest to 753 tasks of `olympiad-math` of 775 — all but the 22 templates, — and to 12 of 12 of `grade-3-math`;
+  - `--digest` gives a digest to 753 tasks of the ported olympiad maths of 775 — all but the 22 templates, — and to 12 of 12 of `grade-3-math`;
   - a repeated call with the same seed gives the same bytes.
 
-  A sample of a workbook page of `grade-3-math` weighs from 6 KB to 1.3 MB, the median is 625 KB (12 samples); the sheet of `olympiad-math` `cal-12-d1-4` is 540 KB.
+  A sample of a workbook page of `grade-3-math` weighs from 6 KB to 1.3 MB, the median is 625 KB (12 samples); the sheet of the ported olympiad maths `cal-12-d1-4` is 540 KB.
 
 — *Why:* a synthetic sample of a module's eval set is a sample of a task of its own module on the package of the commit where it lands. `canvas` has the generator, as a signed file of a release, so `modules` takes it by the same path as `module-kit`: an exact version, a sum in the Dockerfile and a signature in CI.
 
@@ -797,9 +797,9 @@
 
 ## The tag `spec` v0.15.0
 
-**R30. `modules` stands on `spec` v0.15.0, the latest release of `spec`, through v0.13.0 and v0.14.0. The move takes five answers of `spec`. The trap catalog of `olympiad-math` is again the format example. The path of a volunteer's and an author's sample gets the form `volunteer-form` 1 from the set `eval-set-1`, the channel, the terms and the consent withdrawal. The chunks of `sample-check` stay until a tag of `spec` whose check reads one file at a time. Two answers wait for their time as debts, and one goes as a row «в реестр spec». The move does not change the versions of the modules. The merge changes paths of the release and puts out a release without new archives.** The move went without a task.
+**R30. `modules` stands on `spec` v0.15.0, the latest release of `spec`, through v0.13.0 and v0.14.0. The move takes five answers of `spec`. The trap catalog of the ported olympiad maths is again the format example. The path of a volunteer's and an author's sample gets the form `volunteer-form` 1 from the set `eval-set-1`, the channel, the terms and the consent withdrawal. The chunks of `sample-check` stay until a tag of `spec` whose check reads one file at a time. Two answers wait for their time as debts, and one goes as a row «в реестр spec». The move does not change the versions of the modules. The merge changes paths of the release and puts out a release without new archives.** The move went without a task.
 - **What the tag decided for `modules`** (`git -C spec diff v0.12.0 v0.15.0`, the tables of the RUN.md of `spec`, read 2026-11-11):
-  - **the trap catalog:** `twelve-hours-off` is now in the example `format/examples/traps/valid/olympiad-math.yaml`, word for word and after `time-unit-mixup`. The module's catalog is again the example: the same entry in the same place, and the header without "the example has not taken it yet". The package digest does not change: the canonical text orders the keys, and comments do not enter it (`module-kit diff`: "the newest published version as it was"). The request for it in table 3 is removed;
+  - **the trap catalog:** `twelve-hours-off` is now in the example `format/examples/traps/valid/number-puzzles.yaml`, word for word and after `time-unit-mixup`. The module's catalog is again the example: the same entry in the same place, and the header without "the example has not taken it yet". The package digest does not change: the canonical text orders the keys, and comments do not enter it (`module-kit diff`: "the newest published version as it was"). The request for it in table 3 is removed;
   - **the volunteer's form and its path:** the set `eval-set-1` — the notice `eval-set-notice` 1 and the form `volunteer-form` 1 — is in force since 2026-11-10, in `legal-2.tar.gz` of the release v0.15.0. The form lies in `spec`'s bucket for the forms, arrives by an upload link and lives as long as a sample by it is in the repository or in a released version; without an added sample — 12 months. A rejected file is erased at once. The runs are at Anthropic and OpenAI, and a new provider is a new version of the set. Forms from the EU, the EEA and the United Kingdom are not taken. The controller is ALT EdTech LLC, and the organizer acts for it. An eval-set essay is scored by two people, each on their own, and where they diverge, a third decides. All of this is in [architecture.md](architecture.md), under the samples in the eval set;
   - **the consent withdrawal:** consent to an eval-set sample can always be withdrawn, by the name and the date of the form, and the withdrawal is carried out within 30 days. One not added is erased, and an added one leaves the next version of the module and its tests. For `modules` this means: the organizer removes the file from `eval/` with the next pull request. This does not change the package, and the git history and the releases that came out stay;
   - **the author's sample:** the writer and the organizer may be one person, and the form in force allows this — the answer to this repository's question on the author's own samples;
