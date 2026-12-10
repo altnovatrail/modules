@@ -1,5 +1,5 @@
-// The test of what the page of a module shows, for the two modules that have one: a tagline, a
-// description and example tasks. The format checks that each example is a task of the module, no
+// The test of what the page of a module shows, for the module that has one, the check board: a
+// tagline, a description and example tasks. The format checks that each example is a task of the module, no
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
 // a module of one band one or two. Each grade of the course Olympiad Maths, a stub with no page of its own yet,
@@ -14,7 +14,7 @@ import { readFileSync } from "node:fs";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
-const PAGES = ["english-essays", "check-board"];
+const PAGES = ["check-board"];
 
 // The server part of a module's package, as module-kit builds it.
 function serverPart(t, name) {

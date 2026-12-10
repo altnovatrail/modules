@@ -157,7 +157,7 @@ test("without a sample nothing is built, and without modules/ there is nothing t
   const kit = stubModuleKit(t);
   mkdirSync(join(repo, "modules", "maths", "eval"), { recursive: true });
   writeFileSync(join(repo, "modules", "maths", "eval", "notes.txt"), "Not a sample.\n");
-  mkdirSync(join(repo, "modules", "essays"));
+  mkdirSync(join(repo, "modules", "writing"));
   const result = evalMatch(repo, kit.env);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout, "eval-match: no module holds a sample\n");

@@ -150,7 +150,7 @@ test("the module of grade 1 passes the gate, with its lesson and its tasks on ca
 });
 
 test("a module with no lesson over a widget and no task on one has nothing to check", async () => {
-  assert.deepEqual(await checkModule(join(ROOT, "modules", "english-essays"), widgets, sums), []);
+  assert.deepEqual(await checkModule(join(ROOT, "modules", "check-board"), widgets, sums), []);
 });
 
 test("a lesson whose steps lay, move, mark and hint as the kind allows passes", async (t) => {
