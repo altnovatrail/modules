@@ -378,7 +378,14 @@ function checkStep(
     }
   }
   const hidden = step.view.hidden ?? [];
-  if (named.length > 0 || hidden.length > 0) {
+  if (hidden.length > 0 && loaded.parts === undefined) {
+    out.push({
+      rule: "widget.hidden",
+      where,
+      message: `view.hidden names parts of the kind ${segment.kind}, which hides none`,
+    });
+  }
+  if (named.length > 0 || (hidden.length > 0 && loaded.parts !== undefined)) {
     if (loaded.parts === undefined) {
       throw new GateError(
         `widgets: the kind ${segment.kind} has no parts the gate can read, which ${where} names`,

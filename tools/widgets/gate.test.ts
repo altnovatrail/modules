@@ -524,6 +524,12 @@ test("a kind the package has not is refused, and one whose parts the gate cannot
     lesson([step({ view: { scene: "signs", moves: [], parts: ["A"] } })]),
   ]);
   await assert.rejects(checkModule(marked.folder, partless, sums), GateError);
+  const hiding = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [], hidden: ["A"] } })]),
+  ]);
+  assert.deepEqual(rules(await checkModule(hiding.folder, partless, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.hidden",
+  ]);
   const unparsed = moduleOf(t, []);
   writeFileSync(join(unparsed.folder, "lessons", "broken.yaml"), "a: [b\n");
   await assert.rejects(checkModule(unparsed.folder, widgets, sums), GateError);
