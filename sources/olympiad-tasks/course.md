@@ -1,4 +1,4 @@
-# The course Olympiad tasks: the rules of every grade
+# The course Olympiad Maths: the rules of every grade
 
 For the agents that write, check and mend the tasks of the course, and for the author. The course is
 `novatrail/olympiad-tasks`, `courses/olympiad-tasks.yaml`: grades 1 to 6, at grade N the module

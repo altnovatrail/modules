@@ -1,4 +1,4 @@
-# Olympiad tasks, grade 1: the module
+# Olympiad Maths, grade 1: the module
 
 For the agents that write, check and mend the tasks of `novatrail/olympiad-tasks-1`, and for the
 author. The rules of the whole course are `../olympiad-tasks/course.md`; the guard rails of this

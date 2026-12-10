@@ -1,4 +1,4 @@
-// The test of the reading lists. Grade 1 of the course Olympiad tasks and english-essays each
+// The test of the reading lists. Grade 1 of the course Olympiad Maths and english-essays each
 // recommend books, and their packages carry them, each book once, with no link and no price.
 // module-kit's rules see that each skill a book names is the module's; this test sees that the list
 // is there, that the package holds its books in the file's order, and that every area a skill of

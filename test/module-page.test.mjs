@@ -2,7 +2,7 @@
 // description and example tasks. The format checks that each example is a task of the module, no
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
-// a module of one band one or two. Each grade of the course Olympiad tasks, a stub with no page of its own yet,
+// a module of one band one or two. Each grade of the course Olympiad Maths, a stub with no page of its own yet,
 // has a tagline, which the grade's tile shows, none the same as another grade's. A tagline and a
 // description hold no digit: the leak check searches them for the key of every task and only warns
 // of a number. It runs the real module-kit, so it runs in the job Modules.
@@ -41,7 +41,7 @@ for (const name of PAGES) {
   });
 }
 
-test("each grade of the course Olympiad tasks has a tagline of its own, with no digit", (t) => {
+test("each grade of the course Olympiad Maths has a tagline of its own, with no digit", (t) => {
   const taglines = [1, 2, 3, 4, 5, 6].map((grade) => serverPart(t, `olympiad-tasks-${grade}`).manifest.tagline);
   for (const [i, tagline] of taglines.entries()) {
     assert.ok(tagline, `no tagline of grade ${i + 1}`);

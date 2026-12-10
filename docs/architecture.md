@@ -9,7 +9,7 @@
 **Does:**
 - holds the official modules of the first slice: the course of olympiad maths for grades 1–6, below, one module a grade, and short essays in English for any age. They have two subjects — maths and writing;
 - holds, beside them, a small module of maths in Russian for adults, `novatrail/check-board`: the eleven tasks of the check board of `tutor`, so that the author solves them in the app on the path a learner takes, and so that its eval set checks every new tag of `tutor` once the eval runner of epic E6 is in CI; the module is described below, with the other sets. The goal of the first slice, modules of two subjects, does not change with it;
-- holds the course `novatrail/olympiad-tasks`, «Olympiad tasks», which joins six modules, one for each school grade, `novatrail/olympiad-tasks-1` to `-6`, as the course below describes: a course is a file of the module format, not a module, and a release publishes it in the module index, beside the modules;
+- holds the course `novatrail/olympiad-tasks`, «Olympiad Maths», which joins six modules, one for each school grade, `novatrail/olympiad-tasks-1` to `-6`, as the course below describes: a course is a file of the module format, not a module, and a release publishes it in the module index, beside the modules;
 - holds all the modules in one repository while the format changes: all the modules move to a new format version in one pull request. They may split into a repository per module once the format is v1;
 - holds each module as a folder that the [module format](../spec/format/README.md) defines:
   - at the folder's root — the module manifest `manifest.yaml`, the skill graph `skill-graph.yaml`, the catalogs `traps.yaml` and `techniques.yaml`, the solving steps `solving-steps.yaml` and, where the module has one, the reading list `reading-list.yaml`;
@@ -54,7 +54,7 @@
 - already at stage 1 the generator of synthetic samples of `canvas` reads the module package that `module-kit build` built at the commit where the samples go and that the call gives it — the synthetic samples of the eval set; and the samples page of `canvas` opens a sample file, so that it is looked at before the push, as the samples in the eval set below describe;
 - volunteers' samples come from the samples page of `canvas` by a pull request that the eval-set organizer makes; nothing reaches the platform's server on the way. For the first measurement the page has no hosting: its build is downloaded from a release of `canvas` and opened on the device, and while it works it does not go to the network: the tasks and media files are put into it at the build. Child samples are made with the same page, but without a pull request, and do not get into the repository;
 - the license is Apache-2.0, for the content, for the code and for the volunteers' samples in the eval sets. The module manifest names it by the SPDX identifier `Apache-2.0`, and the module's folder carries its text as the file `LICENSE`. The notices that the licenses of the content require, where it is not the repository's own — no module here has such content now —, stand only in the folder's `NOTICE`: the comments of a module's files do not get into the package. `LICENSE` and `NOTICE` are UTF-8, their lines end with LF, and git does not convert their line endings: the package carries them byte for byte, by the module format. Their language is the license's, not the module's: a module of any explanation language holds the English text of Apache-2.0;
-- the order of work is set by `spec`'s cross-repository plan, [COORDINATION.md](../spec/COORDINATION.md). The course Olympiad tasks serves the first application, on which the author solves tasks locally in a browser, and the manifests of its modules name `adult` in the audience too, as the course below says; the set of essays is small, to try the format;
+- the order of work is set by `spec`'s cross-repository plan, [COORDINATION.md](../spec/COORDINATION.md). The course Olympiad Maths serves the first application, on which the author solves tasks locally in a browser, and the manifests of its modules name `adult` in the audience too, as the course below says; the set of essays is small, to try the format;
 - stage 1, together with `module-kit`: the module format v0 is tried at once on modules of two subjects.
 
 ## 2. To decide when detailed
@@ -63,7 +63,7 @@ Every item is decided, and this section names only what is deliberately deferred
 
 **Deliberately deferred:**
 - what is still to build — epic E6 in table 2, [run/EPICS.md](../run/EPICS.md), by its row of what to build, below: the volunteers' samples and the eval runner of `tutor` from stage 2, `report-check` on its reports, and the samples of templates, of a choice by hand, of essays and of the module of the check board;
-- olympiad maths in Russian is another course of other modules, by О-2: the explanations of the course Olympiad tasks are in English;
+- olympiad maths in Russian is another course of other modules, by О-2: the explanations of the course Olympiad Maths are in English;
 - the parameter of 12 or 24 hours of the check kind `time` — the format will give it by a minor change when content asks for it; no module here checks a time.
 
 ### 2.1. The layout of the modules in the repository
@@ -79,7 +79,7 @@ Every item is decided, and this section names only what is deliberately deferred
 ### 2.3. MathTrail's olympiad maths
 
 - **The gist:** what of MathTrail's olympiad maths enters `modules`, and on what terms.
-- **Decided:** none of it: the course Olympiad tasks writes its own — no olympiad maths of MathTrail, below.
+- **Decided:** none of it: the course Olympiad Maths writes its own — no olympiad maths of MathTrail, below.
 
 ### 2.4. The layout of the samples in `eval/`
 
@@ -97,9 +97,9 @@ modules/                     the repository root
 ├── modules/                 module folders, and nothing else
 │   ├── english-essays/      novatrail/english-essays — short essays in English
 │   ├── check-board/         novatrail/check-board — the tasks of the check board of tutor, in Russian
-│   └── olympiad-tasks-<N>/  novatrail/olympiad-tasks-1 to -6 — the grades of the course Olympiad tasks
+│   └── olympiad-tasks-<N>/  novatrail/olympiad-tasks-1 to -6 — the grades of the course Olympiad Maths
 ├── courses/                 course files, and nothing else
-│   └── olympiad-tasks.yaml  novatrail/olympiad-tasks — the course Olympiad tasks, grades 1–6
+│   └── olympiad-tasks.yaml  novatrail/olympiad-tasks — the course Olympiad Maths, grades 1–6
 ├── withdrawals.yaml         withdrawals, from the first withdrawal on — an input of the index build
 ├── justfile                 CI recipes and the recipe release-files
 ├── test/                    tests of the justfile recipes, node --test
@@ -113,7 +113,7 @@ modules/                     the repository root
 │                            package package.json pins, byte for byte
 ├── sources/<module>/        the source a module's tasks and pictures are written from: topics/, review/,
 │                            module.md, rules.md, gates.json, retired.json, pictures.lock.json; never in a package
-├── sources/olympiad-tasks/  course.md, the rules of every grade of the course Olympiad tasks
+├── sources/olympiad-tasks/  course.md, the rules of every grade of the course Olympiad Maths
 ├── package.json, package-lock.json, .npmrc, tsconfig.json, biome.json, licenses.json
 │                            the npm packages of tools/tasks and tools/widgets, exact, and their checks
 ├── .gitattributes           modules/** -text
@@ -340,7 +340,7 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
 
 ### 3.5. No olympiad maths of MathTrail
 
-There is no module of MathTrail's olympiad maths: the course Olympiad tasks, below, takes its place and writes its own tasks from the ideas of its topics, with pictures by picture-kit, and nothing of MathTrail's tasks, lessons or pictures enters a module. With the module went the converter of standalone's tasks and the repository's Go — its code, its checks in CI and the go kind of the devcontainer; Go itself stays in `toolchain-core`, as in every copy of `spec`'s Dockerfile, unused here. Its published versions stay in the releases that carry them, unwithdrawn; its folder is no longer in `modules/`, so the next index no longer names it, and `api` deletes the learners' data of it after the deployment that takes that index. The subsection keeps its number, which the plan's archives cite.
+There is no module of MathTrail's olympiad maths: the course Olympiad Maths, below, takes its place and writes its own tasks from the ideas of its topics, with pictures by picture-kit, and nothing of MathTrail's tasks, lessons or pictures enters a module. With the module went the converter of standalone's tasks and the repository's Go — its code, its checks in CI and the go kind of the devcontainer; Go itself stays in `toolchain-core`, as in every copy of `spec`'s Dockerfile, unused here. Its published versions stay in the releases that carry them, unwithdrawn; its folder is no longer in `modules/`, so the next index no longer names it, and `api` deletes the learners' data of it after the deployment that takes that index. The subsection keeps its number, which the plan's archives cite.
 
 ### 3.6. No first batch
 
@@ -444,9 +444,9 @@ The module `novatrail/check-board` is a small module of maths in Russian for adu
 - **The eval set** — 3 synthetic samples, one per pair of a primary skill and the band, of the task first by ID, as for every module: `chain-1`, `album` and `equation-1`, seeds 1–3. They name the newest release of `modules` when they were drawn, whose index did not hold the module: of a module's eval set the runner takes the task from the package of the commit, and the tag says only what the sample was made on. Its people's samples wait for epic E6.
 - **`LICENSE`** — the English text of Apache-2.0, like the other modules'. There is no `NOTICE`: the tasks are those of `tutor`, under the same Apache-2.0.
 
-### 3.11. The course Olympiad tasks
+### 3.11. The course Olympiad Maths
 
-The course `novatrail/olympiad-tasks`, «Olympiad tasks», is `courses/olympiad-tasks.yaml`: grades 1 to 6, and at each grade N the module `novatrail/olympiad-tasks-N`, `modules/olympiad-tasks-N/`. It is new content, written from nothing: nothing of MathTrail's olympiad maths enters it, as no olympiad maths of MathTrail above says.
+The course `novatrail/olympiad-tasks`, «Olympiad Maths», is `courses/olympiad-tasks.yaml`: grades 1 to 6, and at each grade N the module `novatrail/olympiad-tasks-N`, `modules/olympiad-tasks-N/`. It is new content, written from nothing: nothing of MathTrail's olympiad maths enters it, as no olympiad maths of MathTrail above says.
 
 - **The course file** is in English, `evolving` — its authors let AI write its tasks from the idea of each class of tasks, and the learner's app marks it so —, with the six grades in ascending order. A grade names its module by ID alone: the platform takes each module's version from the index.
 - **Grade 1**, `novatrail/olympiad-tasks-1` from 2.0.0, is written from its source, `sources/olympiad-tasks-1/`, by the writer of tasks below:

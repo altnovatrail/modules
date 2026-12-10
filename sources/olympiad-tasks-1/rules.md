@@ -1,4 +1,4 @@
-# Olympiad tasks, grade 1: the rules a writer obeys
+# Olympiad Maths, grade 1: the rules a writer obeys
 
 For the agent that writes or mends a task of `novatrail/olympiad-tasks-1`. A task is an item of
 `topics/<topic>.tasks.json`, valid against `tools/tasks/schema/task-source.schema.json`. Read first
