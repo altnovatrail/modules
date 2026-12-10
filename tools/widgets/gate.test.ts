@@ -166,7 +166,7 @@ test("a lesson whose steps lay, move, mark and hint as the kind allows passes", 
             hint: { handle: "highlight", arguments: { parts: ["A", "cell:A:horns"] } },
             marks: {
               places: [
-                { place: "horns", mark: "underline" },
+                { place: "horns", mark: "mark" },
                 { group: ["A", "B"], mark: "loop" },
               ],
               otherwise: "No.",
