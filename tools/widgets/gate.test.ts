@@ -291,6 +291,60 @@ test("a part not laid, a handle of another class or none, and arguments its sche
   ]);
 });
 
+test("a part hidden is one the kind hides, one part stays shown, and a step names no part it hides", async (t) => {
+  const columns = ["col:horns", "col:hat"];
+  const twoColumns = scene({
+    table: {
+      columns: [
+        { id: "horns", label: "horns", sign: "horns", is: "yes" },
+        { id: "hat", label: "hat", sign: "hat", is: "yes" },
+      ],
+    },
+  });
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step({
+          view: { scene: "signs", moves: [], hidden: columns, parts: ["A"] },
+          hint: { handle: "highlight", arguments: { parts: ["B"] } },
+          marks: { places: [{ place: "C", mark: "cross_out" }], otherwise: "No." },
+        }),
+        step({ view: { scene: "signs", moves: [], hidden: ["A"] } }),
+        step({ view: { scene: "signs", moves: [], hidden: ["Z"] } }),
+        step({
+          view: { scene: "signs", moves: [], hidden: ["col:horns"], parts: ["cell:A:horns"] },
+        }),
+        step({
+          view: { scene: "signs", moves: [], hidden: columns },
+          marks: { places: [{ place: "cell:B:hat", mark: "tick" }], otherwise: "No." },
+        }),
+        step({ view: { scene: "signs", moves: [], parts: ["cell:A:hat"] } }),
+      ],
+      { signs: { scene: twoColumns, key: ["B"] } },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 2: widget.hidden",
+    "lessons/signs.yaml segment 1 step 3: widget.hidden",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 5: widget.parts",
+  ]);
+  const cards = await widgets.kind("cards");
+  const hidesAll: Widgets = {
+    version: widgets.version,
+    kind: async (name) =>
+      name === "cards" && cards
+        ? { ...cards, parts: (_scene, hidden = []) => (hidden.length > 0 ? [] : [{ id: "A" }]) }
+        : undefined,
+  };
+  const bare = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [], hidden: ["A"] } })]),
+  ]);
+  assert.deepEqual(rules(await checkModule(bare.folder, hidesAll, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.hidden",
+  ]);
+});
+
 test("a state that is none, one never reached, one that meets no goal, and a step's own wrong key are refused", async (t) => {
   const tapped = { scene: scene({ choose: { from: ["cards"] } }), key: ["B"] };
   const own = {

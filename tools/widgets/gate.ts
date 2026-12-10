@@ -36,13 +36,16 @@ export interface Finding {
 // biome-ignore lint/suspicious/noExplicitAny: a kind is read whatever its scene, state and move
 type AnyKind = Kind<any, Json, Json>;
 
-/** A kind of the pinned package: its rules and solver, its schema and, where it has them, its parts. */
+/**
+ * A kind of the pinned package: its rules and solver, its schema and, where it has them, its parts —
+ * those a step lays with the parts named hidden, where a part the kind cannot hide stays.
+ */
 export interface LoadedKind {
   readonly kind: AnyKind;
   readonly validState: ValidateFunction;
   readonly validMove: ValidateFunction;
-  // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
-  readonly parts: ((scene: any) => readonly { readonly id: string }[]) | undefined;
+  readonly parts: // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
+  ((scene: any, hidden?: readonly string[]) => readonly { readonly id: string }[]) | undefined;
 }
 
 /** The pinned package of widgets: its version and its kinds by name. */
@@ -139,6 +142,7 @@ interface View {
   readonly path?: readonly Json[];
   readonly solver?: readonly string[];
   readonly parts?: readonly string[];
+  readonly hidden?: readonly string[];
 }
 interface Step {
   readonly statement?: readonly { readonly word?: string }[];
@@ -373,19 +377,43 @@ function checkStep(
       }
     }
   }
-  if (named.length > 0) {
+  const hidden = step.view.hidden ?? [];
+  if (named.length > 0 || hidden.length > 0) {
     if (loaded.parts === undefined) {
       throw new GateError(
         `widgets: the kind ${segment.kind} has no parts the gate can read, which ${where} names`,
       );
     }
-    const parts = new Set(loaded.parts(scene.scene).map((part) => part.id));
+    const partsOf = loaded.parts;
+    const all = new Set(partsOf(scene.scene).map((part) => part.id));
+    for (const id of hidden) {
+      if (!all.has(id) || partsOf(scene.scene, [id]).some((part) => part.id === id))
+        out.push({
+          rule: "widget.hidden",
+          where,
+          message: `view.hidden names ${id}, which is no part of the scene ${step.view.scene} that the kind ${segment.kind} hides`,
+        });
+    }
+    const shown = new Set(partsOf(scene.scene, hidden).map((part) => part.id));
+    if (hidden.length > 0 && shown.size === 0) {
+      out.push({
+        rule: "widget.hidden",
+        where,
+        message: `view.hidden leaves no part of the scene ${step.view.scene} shown`,
+      });
+    }
     for (const [id, what] of named) {
-      if (!parts.has(id))
+      if (!all.has(id))
         out.push({
           rule: "widget.parts",
           where,
           message: `${what} names ${id}, which is no part of the scene ${step.view.scene}`,
+        });
+      else if (!shown.has(id))
+        out.push({
+          rule: "widget.parts",
+          where,
+          message: `${what} names ${id}, which the step's view hides`,
         });
     }
   }
