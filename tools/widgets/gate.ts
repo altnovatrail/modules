@@ -348,8 +348,14 @@ function checkStep(
   );
   const named: (readonly [string, string])[] = [
     ...(step.view.parts ?? []).map((id) => [id, "view.parts"] as const),
-    ...(step.marks?.places ?? [])
-      .flatMap((p) => [...(p.place === undefined ? [] : [p.place]), ...(p.group ?? [])])
+    ...[
+      ...(step.marks?.places ?? []).flatMap((p) => [
+        ...(p.place === undefined ? [] : [p.place]),
+        ...(p.group ?? []),
+      ]),
+      ...(step.marks?.lays ?? []).map((laid) => laid.place),
+      ...(step.marks?.wrong ?? []).map((entry) => entry.place),
+    ]
       .filter((id) => !words.has(id))
       .map((id) => [id, "marks"] as const),
   ];

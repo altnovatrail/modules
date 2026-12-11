@@ -275,6 +275,15 @@ test("a part not laid, a handle of another class or none, and arguments its sche
         },
       }),
       step({ hint: { handle: "highlight", arguments: { parts: ["A-horns"] } } }),
+      step({
+        marks: {
+          tap: "cross_out",
+          places: [{ place: "A", mark: "cross_out" }],
+          lays: [{ place: "c", mark: "loop" }],
+          wrong: [{ place: "X", mark: "cross_out", text: "No." }],
+          otherwise: "No.",
+        },
+      }),
       step({ hint: { handle: "undo", arguments: {} } }),
       step({ hint: { handle: "wave", arguments: {} } }),
       step({ hint: { handle: "highlight", arguments: { parts: [] } } }),
@@ -285,9 +294,11 @@ test("a part not laid, a handle of another class or none, and arguments its sche
     "lessons/signs.yaml segment 1 step 2: widget.parts",
     "lessons/signs.yaml segment 1 step 2: widget.parts",
     "lessons/signs.yaml segment 1 step 3: widget.parts",
-    "lessons/signs.yaml segment 1 step 4: widget.hint",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
     "lessons/signs.yaml segment 1 step 5: widget.hint",
     "lessons/signs.yaml segment 1 step 6: widget.hint",
+    "lessons/signs.yaml segment 1 step 7: widget.hint",
   ]);
 });
 
