@@ -253,10 +253,13 @@ export function catalogProblems(moduleFolder: string, drawings: Record<string, D
   return problems;
 }
 
+/** Strings by their UTF-16 code units, as a sort with no compare function orders them, and not by a locale. */
+const byCodeUnits = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
 /** The PNG of each drawing, by its path from the module's folder. */
 export function build(drawings: Record<string, Drawing>): Map<string, Buffer> {
   const files = new Map<string, Buffer>();
-  for (const id of Object.keys(drawings).sort()) {
+  for (const id of Object.keys(drawings).sort(byCodeUnits)) {
     const { png } = rasterise(drawingSvg(drawings[id] as Drawing, `${SOURCE}: ${id}`));
     files.set(`media/${FOLDER}/${id}.png`, png);
   }
@@ -279,7 +282,8 @@ export function compare(files: Map<string, Buffer>, moduleFolder: string): strin
       problems.push(`${path}: not what the source gives; draw the techniques again`);
     there.delete(path);
   }
-  for (const path of [...there].sort()) problems.push(`${path}: no drawing of the source gives it`);
+  for (const path of [...there].sort(byCodeUnits))
+    problems.push(`${path}: no drawing of the source gives it`);
   return problems;
 }
 
