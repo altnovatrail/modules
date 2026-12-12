@@ -3,7 +3,8 @@
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
 // a module of one band one or two. Each grade of the course Olympiad Maths, a stub with no page of its own yet,
-// has a tagline, which the grade's tile shows, none the same as another grade's. A tagline and a
+// has a tagline, which the grade's tile shows, none the same as another grade's, and an icon whose
+// glyph and colour are its own, neither the course's nor another grade's. A tagline and a
 // description hold no digit: the leak check searches them for the key of every task and only warns
 // of a number. It runs the real module-kit, so it runs in the job Modules.
 
@@ -11,6 +12,7 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
+import { parse } from "yaml";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
@@ -48,4 +50,17 @@ test("each grade of the course Olympiad Maths has a tagline of its own, with no 
     assert.doesNotMatch(tagline, /\d/, `a digit in "${tagline}"`);
   }
   assert.equal(new Set(taglines).size, taglines.length, "two grades have the same tagline");
+});
+
+test("each grade of the course Olympiad Maths has an icon of its own, apart from the course's", (t) => {
+  const course = parse(readFileSync(join(ROOT, "courses", "olympiad-tasks.yaml"), "utf8")).icon;
+  assert.ok(course, "the course has no icon");
+  const icons = [1, 2, 3, 4, 5, 6].map((grade) => serverPart(t, `olympiad-tasks-${grade}`).manifest.icon);
+  for (const [i, icon] of icons.entries()) {
+    assert.ok(icon, `no icon of grade ${i + 1}`);
+  }
+  for (const part of ["glyph", "colour"]) {
+    const codes = [course, ...icons].map((icon) => icon[part]);
+    assert.equal(new Set(codes).size, codes.length, `two of the course and its grades have the same ${part}`);
+  }
 });
