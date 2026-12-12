@@ -165,9 +165,11 @@ test("a lesson whose steps lay, move, mark and hint as the kind allows passes", 
             view: { scene: "signs", moves: [], parts: ["row:A"], solver: ["best_path"] },
             hint: { handle: "highlight", arguments: { parts: ["A", "cell:A:horns"] } },
             marks: {
+              tap: "loop",
               places: [
                 { place: "horns", mark: "mark" },
-                { group: ["A", "B"], mark: "loop" },
+                { place: "A", mark: "loop" },
+                { place: "B", mark: "loop" },
               ],
               otherwise: "No.",
             },
@@ -267,9 +269,10 @@ test("a part not laid, a handle of another class or none, and arguments its sche
       step({ view: { scene: "signs", moves: [], parts: ["Z"] } }),
       step({
         marks: {
+          tap: "loop",
           places: [
             { place: "Q", mark: "loop" },
-            { group: ["A", "R"], mark: "loop" },
+            { place: "R", mark: "loop" },
           ],
           otherwise: "No.",
         },

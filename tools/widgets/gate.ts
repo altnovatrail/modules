@@ -149,7 +149,9 @@ interface Step {
   readonly view: View;
   readonly hint?: { readonly handle: string; readonly arguments: Json };
   readonly marks?: {
-    readonly places: readonly { readonly place?: string; readonly group?: readonly string[] }[];
+    readonly places: readonly { readonly place: string }[];
+    readonly lays?: readonly { readonly place: string }[];
+    readonly wrong?: readonly { readonly place: string }[];
   };
   readonly state?: {
     readonly state: Json;
@@ -349,10 +351,7 @@ function checkStep(
   const named: (readonly [string, string])[] = [
     ...(step.view.parts ?? []).map((id) => [id, "view.parts"] as const),
     ...[
-      ...(step.marks?.places ?? []).flatMap((p) => [
-        ...(p.place === undefined ? [] : [p.place]),
-        ...(p.group ?? []),
-      ]),
+      ...(step.marks?.places ?? []).map((p) => p.place),
       ...(step.marks?.lays ?? []).map((laid) => laid.place),
       ...(step.marks?.wrong ?? []).map((entry) => entry.place),
     ]
