@@ -20,6 +20,7 @@ import {
   compare,
   convertTask,
   LOCK,
+  MARK,
   main,
   optionTexts,
   UNDECIDED,
@@ -33,9 +34,11 @@ import {
   balanceSource,
   made,
   manifestOf,
+  PICTURE,
   ROOT,
   reviewed,
   sourceTask,
+  TECHNIQUE_PNG,
   temporary,
 } from "./testing.ts";
 
@@ -341,7 +344,11 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
   writeFileSync(join(module, "media", "lessons", "kept.png"), "lesson");
   assert.deepEqual(main([source, module, "--check"]).status, 1);
   assert.deepEqual(main([source, module]), { problems: [], status: 0 });
-  assert.deepEqual(readdirSync(join(module, "tasks")), ["pear-apple.yaml", "told.yaml"]);
+  assert.deepEqual(readdirSync(join(module, "tasks")), [
+    "hello-world.yaml",
+    "pear-apple.yaml",
+    "told.yaml",
+  ]);
   assert.deepEqual(readdirSync(join(module, "media", "pictures")), [
     "pear-apple.png",
     "told-solution.png",
@@ -353,7 +360,8 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
   assert.ok(existsSync(join(source, LOCK)));
   assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
 
-  writeFileSync(join(module, "tasks", "pear-apple.yaml"), "changed");
+  writeFileSync(join(module, "tasks", "pear-apple.yaml"), `${MARK}changed`);
+  writeFileSync(join(module, "tasks", "stray.yaml"), `${MARK}from a task of the source no more`);
   rmSync(join(module, "media", "pictures", "told-solution.png"));
   writeFileSync(join(module, "media", "pictures", "stray.png"), "stray");
   writeFileSync(join(source, LOCK), "{}\n");
@@ -361,6 +369,7 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
     "media/pictures/told-solution.png: missing; build the tasks again",
     "tasks/pear-apple.yaml: not what the source gives; build the tasks again",
     "media/pictures/stray.png: no task of the source writes it",
+    "tasks/stray.yaml: no task of the source writes it",
     `${LOCK}: not the sums of the pictures the source gives; build the tasks again`,
   ]);
   rmSync(join(source, LOCK));
@@ -372,6 +381,28 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
       `${LOCK}: not the sums of the pictures the source gives; build the tasks again`,
     ),
   );
+});
+
+test("a task written by hand stays in tasks/, and one of a source task's ID is refused", (t) => {
+  const { source, module } = made(t, { balance: [sourceTask()] });
+  mkdirSync(join(module, "tasks"));
+  writeFileSync(join(module, "tasks", "on-a-widget.yaml"), "id: on-a-widget\n");
+  mkdirSync(join(module, "tasks", "drafts"));
+  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.ok(existsSync(join(module, "tasks", "drafts")), "a folder is not the converter's");
+  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.equal(
+    readFileSync(join(module, "tasks", "on-a-widget.yaml"), "utf8"),
+    "id: on-a-widget\n",
+  );
+  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  assert.ok(readFileSync(join(module, "tasks", "pear-apple.yaml"), "utf8").startsWith(MARK));
+
+  writeFileSync(join(module, "tasks", "pear-apple.yaml"), "id: pear-apple\n");
+  const taken = ["tasks/pear-apple.yaml: written by hand, and the source gives a task of its ID"];
+  assert.deepEqual(main([source, module, "--check"]), { problems: taken, status: 1 });
+  assert.deepEqual(main([source, module]), { problems: taken, status: 1 });
+  assert.equal(readFileSync(join(module, "tasks", "pear-apple.yaml"), "utf8"), "id: pear-apple\n");
 });
 
 test("a run is refused with its usage, and a source refused with its problems", (t) => {
@@ -390,7 +421,7 @@ test("run as a script, it says each problem and exits with the status", (t) => {
     spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
   assert.equal(run(source, module).status, 0);
   assert.equal(run(source, module, "--check").status, 0);
-  writeFileSync(join(module, "tasks", "pear-apple.yaml"), "changed");
+  writeFileSync(join(module, "tasks", "pear-apple.yaml"), `${MARK}changed`);
   const failed = run(source, module, "--check");
   assert.equal(failed.status, 1);
   assert.match(failed.stderr, /tasks\/pear-apple\.yaml: not what the source gives/);
@@ -427,8 +458,9 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   );
   writeFileSync(
     join(module, "techniques.yaml"),
-    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n`).join("")}`,
+    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n${PICTURE}`).join("")}`,
   );
+  cpSync(join(ROOT, TECHNIQUE_PNG), join(module, "media", "techniques", "mark-off.png"));
   const run = spawnSync("module-kit", ["check", module], { encoding: "utf8" });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
   assert.match(run.stdout, /breaks no rule of the format/);

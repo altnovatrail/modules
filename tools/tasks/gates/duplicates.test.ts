@@ -116,9 +116,9 @@ test("a pair of the source names where each of its tasks is from, a reference ta
 
 test("a task of the source is compared with others beyond it", () => {
   const a = [{ compared: comparedTask("the pool", pear), good: false, likeness: L }];
-  const elsewhere = { ...comparedTask("olympiad-math", pear), id: "x" };
+  const elsewhere = { ...comparedTask("number-puzzles", pear), id: "x" };
   assert.deepEqual(duplicates(a, [elsewhere]).get("pear-apple"), [
-    "draws the same scene as x of olympiad-math",
+    "draws the same scene as x of number-puzzles",
   ]);
 });
 
@@ -614,7 +614,7 @@ test("a retold task is found against MathTrail's alone, where the likeness has i
   );
   assert.match(near(line, queue, R)!, /^asks how many children of the same numbers/);
   assert.equal(near(line, queue, L), undefined);
-  assert.equal(near(line, { ...queue, from: "olympiad-math" }, R), undefined);
+  assert.equal(near(line, { ...queue, from: "number-puzzles" }, R), undefined);
   const pool = [{ compared: line, good: false, likeness: R }];
   assert.deepEqual(duplicates(pool, [queue]).get("pear-apple"), [
     `asks how many children of the same numbers, 3, 3, with the same key, 5, as mt of ${MATHTRAIL}`,

@@ -1,7 +1,7 @@
-// The test of the answer options of olympiad-math and of every module the writer of tasks writes
-// from its source, sources/<module>/: api shows a task's options behind a button — a choice's own
-// options, and for any other check its key and its first four trap values, as the module writes
-// them, with nothing added. So every task shows five: a choice has five options, and any other
+// The test of the answer options of every module the writer of tasks writes from its source,
+// sources/<module>/: api shows a task's options behind a button — a choice's own options, and for
+// any other check its key and its first four trap values, as the module writes them, with nothing
+// added. So every task shows five: a choice has five options, and any other
 // check four trap values, none equal to its key or to another, in every instance of a template. A
 // module whose author has found none of its tasks good yet has no tasks, and the package then no
 // member tasks, which holds the test to nothing. It runs the real module-kit, so it runs in the
@@ -14,13 +14,10 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
-const MODULES = [
-  "olympiad-math",
-  ...readdirSync(join(ROOT, "sources"), { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, "modules", entry.name)))
-    .map((entry) => entry.name)
-    .sort(),
-];
+const MODULES = readdirSync(join(ROOT, "sources"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, "modules", entry.name)))
+  .map((entry) => entry.name)
+  .sort();
 
 // The options api shows: five, a choice's own or the key and its first four trap values.
 const SHOWN = 5;

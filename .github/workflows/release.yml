@@ -1,7 +1,8 @@
 # NovaTrail's shared release, pinned to a release of .github by SHA with its version beside it.
 # RELEASE_LINE is the line the releases are numbered in; paths, what they are built from: the module
-# folders without their eval sets, the course files, withdrawals.yaml, the justfile that holds
-# release-files, the root's LICENSE and this file, so that a change of RELEASE_LINE gives a release.
+# folders without their eval sets, the course files, withdrawals.yaml, widgets/ with the withdrawn
+# bundles the index marks, the justfile that holds release-files, the root's LICENSE and this file,
+# so that a change of RELEASE_LINE gives a release.
 # .devcontainer/Dockerfile is not in it: a package and the index hang on a module's files and its
 # format version alone, not on the version of module-kit. The glob magic keeps * from matching /, so
 # that the media/eval/ of a module stays in. With previous-file the release builds on the index of
@@ -26,7 +27,7 @@ permissions:
   contents: read
 
 env:
-  RELEASE_LINE: "0.2"
+  RELEASE_LINE: "0.3"
 
 jobs:
   release:
@@ -39,13 +40,14 @@ jobs:
       contents: write
       id-token: write
       actions: read
-    uses: altnovatrail/.github/.github/workflows/release.yml@715094abb7c5d6dbcfa37f374ded17621d1288d5 # v0.1.36
+    uses: altnovatrail/.github/.github/workflows/release.yml@af2e166dac9b32c0b7bbe0050a19a2840ef07e2f # v0.1.37
     with:
       paths: |
         :(glob)modules/**
         :(exclude,glob)modules/*/eval/**
         :(glob)courses/**
         withdrawals.yaml
+        :(glob)widgets/**
         justfile
         LICENSE
         .github/workflows/release.yml

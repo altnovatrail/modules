@@ -1,4 +1,4 @@
-# Olympiad tasks, grade 1: the rules a writer obeys
+# Olympiad Maths, grade 1: the rules a writer obeys
 
 For the agent that writes or mends a task of `novatrail/olympiad-tasks-1`. A task is an item of
 `topics/<topic>.tasks.json`, valid against `tools/tasks/schema/task-source.schema.json`. Read first
@@ -63,7 +63,7 @@ force.
   no food shaming, no money worries; no animal on a balance in a way that looks unkind.
 - Words, numbers or pictures copied from MathTrail, from a contest such as Kangaroo, or from another
   task: take the idea, never its text. The duplicates gate compares every task with the pool, the
-  reference tasks, `olympiad-math` and MathTrail.
+  reference tasks, the other modules and MathTrail.
 - A unit of weight, a real currency, a minute that is not o'clock or half past, a month's order, a
   year or an age: they belong to later grades.
 - American words and spelling: the module writes British English — biscuit, sweets, ladybird,

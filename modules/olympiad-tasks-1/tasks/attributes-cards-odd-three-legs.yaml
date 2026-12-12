@@ -1,0 +1,71 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards: the
+# widget draws the cards, and the child taps a letter. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-odd-three-legs
+statement:
+  - text: Which creature is the odd one out?
+unknown: Which creature has a sign that no other card has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - id: colour
+        label: colour
+        values: [{id: blue, label: blue}, {id: pink, label: pink}, {id: yellow, label: yellow}, {id: purple, label: purple}, {id: green, label: green}, {id: orange, label: orange}]
+      - {id: pattern, label: pattern, values: [{id: plain, label: plain}, {id: stripes, label: stripes}, {id: spots, label: spots}]}
+      - {id: eyes, label: eyes, values: [{id: "1", label: one eye}, {id: "2", label: two eyes}, {id: "3", label: three eyes}]}
+      - {id: horns, label: horns, values: [{id: "no", label: no horns}, {id: "yes", label: horns}]}
+      - {id: hat, label: hat, values: [{id: "no", label: no hat}, {id: "yes", label: a hat}]}
+      - {id: legs, label: legs, values: [{id: "2", label: two legs}, {id: "3", label: three legs}]}
+    groups:
+      - id: cards
+        cards:
+          - {id: A, signs: {colour: green, pattern: plain, eyes: "2", horns: "no", hat: "yes", legs: "2"}}
+          - {id: B, signs: {colour: blue, pattern: spots, eyes: "2", horns: "no", hat: "no", legs: "2"}}
+          - {id: C, signs: {colour: pink, pattern: spots, eyes: "2", horns: "no", hat: "no", legs: "2"}}
+          - {id: D, signs: {colour: yellow, pattern: plain, eyes: "2", horns: "no", hat: "no", legs: "3"}}
+          - {id: E, signs: {colour: purple, pattern: plain, eyes: "2", horns: "no", hat: "yes", legs: "2"}}
+    goal: {differs: [pattern, eyes, horns, hat, legs]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: D
+          option_keys:
+            - {option: A, key: [A]}
+            - {option: B, key: [B]}
+            - {option: C, key: [C]}
+            - {option: D, key: [D]}
+            - {option: E, key: [E]}
+          trap_values:
+            - value: A
+              trap: missed-case
+              text: E wears a hat too.
+            - value: B
+              trap: missed-case
+              text: C has spots too.
+            - value: C
+              trap: missed-case
+              text: B has spots too.
+            - value: E
+              trap: missed-case
+              text: A wears a hat too.
+    simpler_case: "Three creatures: two wear a hat, and one has an extra leg. Which one is not like the others?"
+leading_question: Cross out two cards that share a sign. Which one is left without a pair?
+techniques:
+  - mark-off
+class: find-by-signs
+leak_phrases:
+  - D has three legs
+solution:
+  - text: A and E both wear a hat. B and C both have spots. D alone has three legs — every other card has two. The answer is D.
+skills:
+  primary:
+    - attributes
+band: grade-1
+difficulty: 3

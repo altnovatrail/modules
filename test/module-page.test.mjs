@@ -1,10 +1,10 @@
-// The test of what the page of a module shows, for the three modules that have one: a tagline, a
-// description and example tasks. The format checks that each example is a task of the module, no
+// The test of what the page of a module shows, for the module that has one, the check board: a
+// tagline, a description and example tasks. The format checks that each example is a task of the module, no
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
-// a module of one band one or two. Every example of olympiad-math has a picture, since the page
-// shows it on its sheet. Each grade of the course Olympiad tasks, a stub with no page of its own yet,
-// has a tagline, which the grade's tile shows, none the same as another grade's. A tagline and a
+// a module of one band one or two. Each grade of the course Olympiad Maths, a stub with no page of its own yet,
+// has a tagline, which the grade's tile shows, none the same as another grade's, and an icon whose
+// glyph and colour are its own, neither the course's nor another grade's. A tagline and a
 // description hold no digit: the leak check searches them for the key of every task and only warns
 // of a number. It runs the real module-kit, so it runs in the job Modules.
 
@@ -15,7 +15,7 @@ import { readFileSync } from "node:fs";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
-const PAGES = ["olympiad-math", "english-essays", "check-board"];
+const PAGES = ["check-board"];
 
 // The server part of a module's package, as module-kit builds it.
 function serverPart(t, name) {
@@ -39,18 +39,42 @@ for (const name of PAGES) {
     } else {
       assert.ok(examples.length >= 1 && examples.length <= 2, `${examples.length} examples of one band`);
     }
-    if (name === "olympiad-math") {
-      const bare = examples.filter((id) => !tasks[id]?.statement?.some((part) => part.picture));
-      assert.deepEqual(bare, [], "these examples have no picture");
-    }
   });
 }
 
-test("each grade of the course Olympiad tasks has a tagline of its own, with no digit", (t) => {
+test("each grade of the course Olympiad Maths has a tagline of its own, with no digit", (t) => {
   const taglines = [1, 2, 3, 4, 5, 6].map((grade) => serverPart(t, `olympiad-tasks-${grade}`).manifest.tagline);
   for (const [i, tagline] of taglines.entries()) {
     assert.ok(tagline, `no tagline of grade ${i + 1}`);
     assert.doesNotMatch(tagline, /\d/, `a digit in "${tagline}"`);
   }
   assert.equal(new Set(taglines).size, taglines.length, "two grades have the same tagline");
+});
+
+// The icon of a course file, its glyph and colour, from the indented lines under `icon:` alone:
+// the tests of the recipes run with Node and no npm package, so with no reader of YAML.
+function iconOf(text) {
+  const lines = text.split("\n");
+  const start = lines.indexOf("icon:");
+  if (start < 0) return undefined;
+  const icon = {};
+  for (const line of lines.slice(start + 1)) {
+    const field = /^ {2}([a-z]+): *(\S+)$/.exec(line);
+    if (!field) break;
+    icon[field[1]] = field[2];
+  }
+  return icon;
+}
+
+test("each grade of the course Olympiad Maths has an icon of its own, apart from the course's", (t) => {
+  const course = iconOf(readFileSync(join(ROOT, "courses", "olympiad-tasks.yaml"), "utf8"));
+  assert.ok(course, "the course has no icon");
+  const icons = [1, 2, 3, 4, 5, 6].map((grade) => serverPart(t, `olympiad-tasks-${grade}`).manifest.icon);
+  for (const [i, icon] of icons.entries()) {
+    assert.ok(icon, `no icon of grade ${i + 1}`);
+  }
+  for (const part of ["glyph", "colour"]) {
+    const codes = [course, ...icons].map((icon) => icon[part]);
+    assert.equal(new Set(codes).size, codes.length, `two of the course and its grades have the same ${part}`);
+  }
 });

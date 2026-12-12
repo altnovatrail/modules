@@ -64,7 +64,7 @@ kinds each drawn, and the questions read off the picture within the module's sha
 
 ## Never
 - A task in another's words: MathTrail's, a contest's — Kangaroo and the like —, a book's or
-  another task's of the module or of `olympiad-math`. Take an idea, tell a new story.
+  another task's of the module. Take an idea, tell a new story.
 - A fact the picture shows and the solver does not read; a fact the solution needs and the task
   does not give.
 - A real person, brand, place, school, film, game, date or holiday; anything unkind or frightening;

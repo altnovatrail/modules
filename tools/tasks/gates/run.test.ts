@@ -14,10 +14,12 @@ import {
   gatedSource,
   MIRROR_IDEA,
   mirrorTask,
+  PICTURE,
   passedAI,
   ROOT,
   reviewed,
   sourceTask,
+  TECHNIQUE_PNG,
   BALANCE as TESTING_BALANCE,
   temporary,
 } from "../testing.ts";
@@ -585,8 +587,9 @@ test("G7 finds the tasks of balance valid in the module format", {
   );
   writeFileSync(
     join(module, "techniques.yaml"),
-    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n`).join("")}`,
+    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n${PICTURE}`).join("")}`,
   );
+  cpSync(join(ROOT, TECHNIQUE_PNG), join(module, "media", "techniques", "mark-off.png"));
   const report = run(source, module, { moduleKit });
   assert.deepEqual(
     report.findings.filter((f) => f.gate === "G7"),

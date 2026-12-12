@@ -1,4 +1,4 @@
-# The course Olympiad tasks: the rules of every grade
+# The course Olympiad Maths: the rules of every grade
 
 For the agents that write, check and mend the tasks of the course, and for the author. The course is
 `novatrail/olympiad-tasks`, `courses/olympiad-tasks.yaml`: grades 1 to 6, at grade N the module
@@ -85,5 +85,5 @@ task and no module.
 ## Originality
 - MathTrail's tasks and the olympiads' problems give ideas, never words, numbers and pictures
   together. A task that a known contest set, word for word or nearly, does not enter.
-- No task repeats another of the course, of `olympiad-math` or of MathTrail: the duplicates gate
-  compares their words and their scenes.
+- No task repeats another of the course or of MathTrail: the duplicates gate compares their words
+  and their scenes.

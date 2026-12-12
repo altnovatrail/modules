@@ -98,7 +98,7 @@ test("a person's sample of a template is held to the instance of its seed", (t) 
   const module = addModule(repo, join(EXAMPLES, "with-templates"), "maths");
   const work = temporaryFolder(t);
   mustRun("module-kit", ["build", module, join(work, "package")]);
-  mustRun("module-kit", ["index", "--first", "--tag", "v0.0.0", "--no-withdrawals", "--no-courses", "--out", join(work, "index.json"), join(work, "package")]);
+  mustRun("module-kit", ["index", "--first", "--tag", "v0.0.0", "--no-withdrawals", "--no-withdrawn-bundles", "--no-courses", "--out", join(work, "index.json"), join(work, "package")]);
   // Seeds past 2^53 too, which a comparison of numbers would take for one another.
   const big = ["18446744073709551614", "18446744073709551615"];
   mustRun("module-kit", ["open", "--index", join(work, "index.json"), "--latest", join(work, "index.json"), "--seed", "3", ...big.flatMap((seed) => ["--seed", seed]), "--out", join(work, "open"), join(work, "package")]);
@@ -157,7 +157,7 @@ test("without a sample nothing is built, and without modules/ there is nothing t
   const kit = stubModuleKit(t);
   mkdirSync(join(repo, "modules", "maths", "eval"), { recursive: true });
   writeFileSync(join(repo, "modules", "maths", "eval", "notes.txt"), "Not a sample.\n");
-  mkdirSync(join(repo, "modules", "essays"));
+  mkdirSync(join(repo, "modules", "writing"));
   const result = evalMatch(repo, kit.env);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout, "eval-match: no module holds a sample\n");

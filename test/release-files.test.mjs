@@ -269,17 +269,17 @@ test("index is called in the form module-kit documents, and its refusal is the r
   const [build, index] = calls.slice(3);
   assert.deepEqual(build.args.slice(0, 2), ["build", "modules/smallest"]);
   assert.equal(build.existed, false);
-  assert.deepEqual(index.args.slice(0, 8), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml", "--no-courses"]);
-  assert.equal(index.args[8], "--out");
-  assert.match(index.args[9], /\/dist\/module-index\.json$/);
-  assert.deepEqual(index.args.slice(10), [build.args[2]]);
+  assert.deepEqual(index.args.slice(0, 9), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml", "--no-withdrawn-bundles", "--no-courses"]);
+  assert.equal(index.args[9], "--out");
+  assert.match(index.args[10], /\/dist\/module-index\.json$/);
+  assert.deepEqual(index.args.slice(11), [build.args[2]]);
   assert.equal(existsSync(join(repo, "dist")), false);
 
   const first = stubModuleKit(t);
   mustRun("rm", [join(repo, "withdrawals.yaml")]);
   const result = run(repo, "release-files", ["v0.1.0", ""], { ...first.env, STUB_INDEX_STATUS: "2" });
   assert.equal(result.status, 2);
-  assert.deepEqual(first.calls()[4].args.slice(0, 6), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals", "--no-courses"]);
+  assert.deepEqual(first.calls()[4].args.slice(0, 7), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals", "--no-withdrawn-bundles", "--no-courses"]);
 });
 
 test("a course goes into the index of the release that first publishes it, with no archive, and the next keeps it", (t) => {

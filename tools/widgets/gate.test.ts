@@ -1,0 +1,670 @@
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { stringify } from "yaml";
+import {
+  checkModule,
+  type Finding,
+  GateError,
+  installedWidgets,
+  main,
+  readRelease,
+  readSums,
+  sceneVectors,
+  type Widgets,
+} from "./gate.ts";
+
+const ROOT = join(import.meta.dirname, "..", "..");
+const widgets = installedWidgets();
+
+function temporary(t: { after: (fn: () => void) => void }): string {
+  const folder = mkdtempSync(join(tmpdir(), "widgets-gate-"));
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  return folder;
+}
+
+const SIGNS = [
+  {
+    id: "horns",
+    label: "horns",
+    values: [
+      { id: "no", label: "no horns" },
+      { id: "yes", label: "horns" },
+    ],
+  },
+  {
+    id: "hat",
+    label: "hat",
+    values: [
+      { id: "no", label: "no hat" },
+      { id: "yes", label: "a hat" },
+    ],
+  },
+];
+const card = (id: string, horns: string, hat: string) => ({ id, signs: { horns, hat } });
+const CARDS = [
+  card("A", "yes", "yes"),
+  card("B", "yes", "no"),
+  card("C", "no", "yes"),
+  card("D", "no", "no"),
+];
+const GOAL = {
+  signs: {
+    all: [
+      { sign: "horns", is: "yes" },
+      { sign: "hat", not: "yes" },
+    ],
+  },
+};
+
+/** A scene of four cards, B alone with horns and no hat, which taps may choose when asked. */
+const scene = (extra: object = {}) => ({
+  signs: SIGNS,
+  groups: [{ id: "cards", cards: CARDS }],
+  table: { columns: [{ id: "horns", label: "horns", sign: "horns", is: "yes" }] },
+  goal: GOAL,
+  ...extra,
+});
+
+const step = (extra: object = {}) => ({
+  stage: "key",
+  lines: ["Look."],
+  view: { scene: "signs", moves: [] },
+  ...extra,
+});
+
+const lesson = (steps: object[], scenes: object = { signs: { scene: scene(), key: ["B"] } }) => ({
+  id: "signs",
+  title: "Signs",
+  skills: ["attributes"],
+  segments: [{ interactive: { kind: "cards", scene_schema: 1, scenes, walkthrough: { steps } } }],
+});
+
+const OPTION_KEYS = ["A", "B", "C", "D"].map((option) => ({ option, key: [option] }));
+
+const NEITHER = {
+  signs: {
+    all: [
+      { sign: "horns", not: "yes" },
+      { sign: "hat", not: "yes" },
+    ],
+  },
+};
+
+/** A task on a board of its own, a walkthrough's four cards and E, with a hat: D alone has neither. */
+const choiceTask = (
+  id: string,
+  key = "D",
+  widgetScene: object = scene({
+    groups: [{ id: "cards", cards: [...CARDS, card("E", "no", "yes")] }],
+    goal: NEITHER,
+  }),
+) => ({
+  id,
+  widget: { kind: "cards", scene_schema: 1, scene: widgetScene },
+  items: [
+    {
+      answer_slots: [
+        {
+          binding: "choice",
+          options: ["A", "B", "C", "D"],
+          check: { kind: "choice", key, option_keys: OPTION_KEYS },
+        },
+      ],
+    },
+  ],
+});
+
+const stateTask = (id: string) => ({
+  id,
+  widget: { kind: "cards", scene_schema: 1, scene: scene({ choose: { from: ["cards"] } }) },
+  items: [{ answer_slots: [{ binding: "widget", check: { kind: "state", predicate: "True" } }] }],
+});
+
+/** A module of a lesson and tasks, with the release's files of cards, and the release's own folder. */
+function moduleOf(t: { after: (fn: () => void) => void }, lessons: object[], tasks: object[] = []) {
+  const root = temporary(t);
+  const folder = join(root, "module");
+  mkdirSync(join(folder, "lessons"), { recursive: true });
+  mkdirSync(join(folder, "tasks"));
+  mkdirSync(join(folder, "scene-vectors"));
+  cpSync(join(ROOT, "modules", "olympiad-tasks-1", "widgets"), join(folder, "widgets"), {
+    recursive: true,
+  });
+  for (const l of lessons)
+    writeFileSync(join(folder, "lessons", `${(l as { id: string }).id}.yaml`), stringify(l));
+  for (const task of tasks)
+    writeFileSync(join(folder, "tasks", `${(task as { id: string }).id}.yaml`), stringify(task));
+  const release = join(root, "release");
+  cpSync(join(ROOT, "widgets"), release, { recursive: true });
+  return { folder, release };
+}
+
+const sums = readRelease(join(ROOT, "widgets"), widgets);
+const rules = (findings: Finding[]) => findings.map((f) => `${f.where}: ${f.rule}`);
+
+test("the module of grade 1 passes the gate, with its lesson and its tasks on cards", async () => {
+  assert.deepEqual(await checkModule(join(ROOT, "modules", "olympiad-tasks-1"), widgets, sums), []);
+});
+
+test("a module with no lesson over a widget and no task on one has nothing to check", async () => {
+  assert.deepEqual(await checkModule(join(ROOT, "modules", "check-board"), widgets, sums), []);
+});
+
+test("a lesson whose steps lay, move, mark and hint as the kind allows passes", async (t) => {
+  const tapped = scene({ choose: { from: ["cards"] } });
+  const { folder } = moduleOf(
+    t,
+    [
+      lesson(
+        [
+          step({
+            statement: [{ text: "Which has " }, { word: "horns", text: "horns" }],
+            view: { scene: "signs", moves: [], parts: ["row:A"], solver: ["best_path"] },
+            hint: { handle: "highlight", arguments: { parts: ["A", "cell:A:horns"] } },
+            marks: {
+              tap: "loop",
+              places: [
+                { place: "horns", mark: "mark" },
+                { place: "A", mark: "loop" },
+                { place: "B", mark: "loop" },
+              ],
+              otherwise: "No.",
+            },
+          }),
+          step({
+            view: { scene: "tapped", moves: [{ choose: "A" }], path: [{ choose: "B" }] },
+            fork: { options: [{ text: "B", move: { choose: "B" }, right: true }, { text: "C" }] },
+          }),
+          step({
+            view: { scene: "tapped", moves: [] },
+            state: {
+              state: { chosen: ["B"] },
+              wrong: [{ state: { chosen: ["A"] }, text: "No." }],
+              otherwise: "No.",
+            },
+          }),
+          step({
+            view: { scene: "tapped", moves: [] },
+            state: {
+              state: { chosen: ["D"] },
+              goal: {
+                signs: {
+                  all: [
+                    { sign: "horns", not: "yes" },
+                    { sign: "hat", not: "yes" },
+                  ],
+                },
+              },
+              key: ["D"],
+              otherwise: "No.",
+            },
+          }),
+        ],
+        { signs: { scene: scene(), key: ["B"] }, tapped: { scene: tapped, key: ["B"] } },
+      ),
+    ],
+    [choiceTask("no-horns-no-hat")],
+  );
+  assert.deepEqual(await checkModule(folder, widgets, sums), []);
+});
+
+test("a scene the kind does not read, a wrong key, a key missing and a key with no goal are refused", async (t) => {
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step(),
+        step({ view: { scene: "wrong", moves: [] } }),
+        step({ view: { scene: "none", moves: [] } }),
+        step({ view: { scene: "free", moves: [] } }),
+        step({ view: { scene: "bad", moves: [] } }),
+      ],
+      {
+        signs: { scene: scene() },
+        wrong: { scene: scene(), key: ["A"] },
+        none: { scene: scene({ goal: undefined }), key: ["B"] },
+        free: { scene: scene({ goal: undefined }) },
+        bad: { scene: { groups: "none" } },
+      },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 scene signs: widget.key",
+    "lessons/signs.yaml segment 1 scene wrong: widget.key",
+    "lessons/signs.yaml segment 1 scene none: widget.key",
+    "lessons/signs.yaml segment 1 scene bad: widget.scene",
+  ]);
+});
+
+test("a move that is no move, a move the rules refuse, and a solver shown with no goal are refused", async (t) => {
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step({ view: { scene: "signs", moves: [{ choose: "A" }] } }),
+        step({ view: { scene: "signs", moves: [{ fly: true }] } }),
+        step({ view: { scene: "signs", moves: [], path: [{ choose: "B" }] } }),
+        step({
+          view: { scene: "signs", moves: [] },
+          fork: { options: [{ text: "A", move: { choose: "A" }, right: true }, { text: "B" }] },
+        }),
+        step({ view: { scene: "free", moves: [], solver: ["graph"] } }),
+      ],
+      { signs: { scene: scene(), key: ["B"] }, free: { scene: scene({ goal: undefined }) } },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 1 view.moves move 1: widget.moves",
+    "lessons/signs.yaml segment 1 step 2 view.moves move 1: widget.moves",
+    "lessons/signs.yaml segment 1 step 3 view.path move 1: widget.moves",
+    "lessons/signs.yaml segment 1 step 4 fork option 1 move 1: widget.moves",
+    "lessons/signs.yaml segment 1 step 5: widget.solver",
+  ]);
+});
+
+test("a part not laid, a handle of another class or none, and arguments its schema refuses are refused", async (t) => {
+  const { folder } = moduleOf(t, [
+    lesson([
+      step({ view: { scene: "signs", moves: [], parts: ["Z"] } }),
+      step({
+        marks: {
+          tap: "loop",
+          places: [
+            { place: "Q", mark: "loop" },
+            { place: "R", mark: "loop" },
+          ],
+          otherwise: "No.",
+        },
+      }),
+      step({ hint: { handle: "highlight", arguments: { parts: ["A-horns"] } } }),
+      step({
+        marks: {
+          tap: "cross_out",
+          places: [{ place: "A", mark: "cross_out" }],
+          lays: [{ place: "c", mark: "loop" }],
+          wrong: [{ place: "X", mark: "cross_out", text: "No." }],
+          otherwise: "No.",
+        },
+      }),
+      step({ hint: { handle: "undo", arguments: {} } }),
+      step({ hint: { handle: "wave", arguments: {} } }),
+      step({ hint: { handle: "highlight", arguments: { parts: [] } } }),
+    ]),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.parts",
+    "lessons/signs.yaml segment 1 step 2: widget.parts",
+    "lessons/signs.yaml segment 1 step 2: widget.parts",
+    "lessons/signs.yaml segment 1 step 3: widget.parts",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 5: widget.hint",
+    "lessons/signs.yaml segment 1 step 6: widget.hint",
+    "lessons/signs.yaml segment 1 step 7: widget.hint",
+  ]);
+});
+
+test("tap_on names parts of the scene, and admits each new mark of the tap the step expects or has words for", async (t) => {
+  const clues = scene({
+    groups: [
+      { id: "clues", cards: [card("P", "no", "no")] },
+      { id: "cards", cards: CARDS },
+    ],
+  });
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        // The cards of the group and the cells of the column are admitted; a card crossed out on
+        // the step before stays and needs none.
+        step({
+          marks: {
+            tap: "cross_out",
+            tap_on: ["cards"],
+            places: [{ place: "C", mark: "cross_out" }],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          marks: {
+            tap: "cross_out",
+            tap_on: ["D"],
+            places: [
+              { place: "C", mark: "cross_out" },
+              { place: "D", mark: "cross_out" },
+            ],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          stage: "fork",
+          marks: {
+            tap: "tick",
+            tap_on: ["col:horns"],
+            others: "ignored",
+            places: [{ place: "cell:A:horns", mark: "tick" }],
+            otherwise: "No.",
+          },
+        }),
+        // A clue's card is no card to sift: words for a cross on it, and a part tap_on names that
+        // is none of the scene, are refused.
+        step({
+          stage: "box",
+          marks: {
+            tap: "cross_out",
+            tap_on: ["cards", "Z"],
+            places: [{ place: "C", mark: "cross_out" }],
+            wrong: [{ place: "P", mark: "cross_out", text: "No." }],
+            otherwise: "No.",
+          },
+        }),
+        // A row holds its cells, not the card at its head: a cross on A is no tap row:A takes.
+        step({
+          stage: "row",
+          marks: {
+            tap: "cross_out",
+            tap_on: ["row:A"],
+            places: [{ place: "A", mark: "cross_out" }],
+            otherwise: "No.",
+          },
+        }),
+      ],
+      { signs: { scene: clues, key: ["B"] } },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 5: widget.parts",
+  ]);
+});
+
+test("a part hidden is one the kind hides, one part stays shown, and a step names no part it hides", async (t) => {
+  const columns = ["col:horns", "col:hat"];
+  const twoColumns = scene({
+    table: {
+      columns: [
+        { id: "horns", label: "horns", sign: "horns", is: "yes" },
+        { id: "hat", label: "hat", sign: "hat", is: "yes" },
+      ],
+    },
+  });
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step({
+          view: { scene: "signs", moves: [], hidden: columns, parts: ["A"] },
+          hint: { handle: "highlight", arguments: { parts: ["B"] } },
+          marks: { places: [{ place: "C", mark: "cross_out" }], otherwise: "No." },
+        }),
+        step({ view: { scene: "signs", moves: [], hidden: ["A"] } }),
+        step({ view: { scene: "signs", moves: [], hidden: ["Z"] } }),
+        step({
+          view: { scene: "signs", moves: [], hidden: ["col:horns"], parts: ["cell:A:horns"] },
+        }),
+        step({
+          view: { scene: "signs", moves: [], hidden: columns },
+          marks: { places: [{ place: "cell:B:hat", mark: "tick" }], otherwise: "No." },
+        }),
+        step({ view: { scene: "signs", moves: [], parts: ["cell:A:hat"] } }),
+      ],
+      { signs: { scene: twoColumns, key: ["B"] } },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 2: widget.hidden",
+    "lessons/signs.yaml segment 1 step 3: widget.hidden",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 5: widget.parts",
+  ]);
+  const cards = await widgets.kind("cards");
+  const hidesAll: Widgets = {
+    version: widgets.version,
+    kind: async (name) =>
+      name === "cards" && cards
+        ? { ...cards, parts: (_scene, hidden = []) => (hidden.length > 0 ? [] : [{ id: "A" }]) }
+        : undefined,
+  };
+  const bare = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [], hidden: ["A"] } })]),
+  ]);
+  assert.deepEqual(rules(await checkModule(bare.folder, hidesAll, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.hidden",
+  ]);
+});
+
+test("a state that is none, one never reached, one that meets no goal, and a step's own wrong key are refused", async (t) => {
+  const tapped = { scene: scene({ choose: { from: ["cards"] } }), key: ["B"] };
+  const own = {
+    signs: {
+      all: [
+        { sign: "horns", not: "yes" },
+        { sign: "hat", not: "yes" },
+      ],
+    },
+  };
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step({
+          view: { scene: "signs", moves: [] },
+          state: { state: { chosen: "B" }, otherwise: "No." },
+        }),
+        step({
+          view: { scene: "signs", moves: [] },
+          state: { state: { chosen: ["B"] }, otherwise: "No." },
+        }),
+        step({
+          view: { scene: "signs", moves: [] },
+          state: {
+            state: { chosen: ["B"] },
+            wrong: [{ state: { picked: 1 }, text: "No." }],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          view: { scene: "tapped", moves: [] },
+          state: { state: { chosen: ["A"] }, otherwise: "No." },
+        }),
+        step({
+          view: { scene: "tapped", moves: [] },
+          state: { state: { chosen: ["D"] }, goal: own, key: ["C"], otherwise: "No." },
+        }),
+        step({
+          view: { scene: "tapped", moves: [] },
+          state: { state: { chosen: ["D"] }, goal: { what: 1 }, key: ["D"], otherwise: "No." },
+        }),
+      ],
+      { signs: { scene: scene(), key: ["B"] }, tapped },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.state",
+    "lessons/signs.yaml segment 1 step 2: widget.state",
+    "lessons/signs.yaml segment 1 step 2: widget.state",
+    "lessons/signs.yaml segment 1 step 3: widget.state",
+    "lessons/signs.yaml segment 1 step 4: widget.state",
+    "lessons/signs.yaml segment 1 step 5 state.key: widget.key",
+    "lessons/signs.yaml segment 1 step 6 state.goal: widget.scene",
+  ]);
+});
+
+test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
+  const walkthrough = scene({ table: undefined });
+  const { folder } = moduleOf(
+    t,
+    [lesson([step()], { signs: { scene: walkthrough, key: ["B"] } })],
+    [
+      choiceTask("wrong-key", "A"),
+      choiceTask("no-goal", "A", scene({ goal: undefined })),
+      choiceTask("shown", "B", walkthrough),
+      choiceTask("unread", "A", { groups: 1 }),
+      choiceTask("other-goal", "D", { ...walkthrough, goal: NEITHER }),
+      {
+        ...choiceTask("two-items"),
+        items: [...choiceTask("two-items").items, ...choiceTask("two-items", "A").items],
+      },
+    ],
+  );
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "tasks/no-goal.yaml: widget.key",
+    "tasks/other-goal.yaml: widget.reach",
+    "tasks/shown.yaml: widget.reach",
+    "tasks/two-items.yaml item 2: widget.task-key",
+    "tasks/unread.yaml: widget.scene",
+    "tasks/wrong-key.yaml: widget.task-key",
+  ]);
+});
+
+test("the scene vectors of a task answered by its state are written, then held to what the gate writes", async (t) => {
+  const { folder } = moduleOf(t, [], [stateTask("tap-b")]);
+  rmSync(join(folder, "scene-vectors"), { recursive: true });
+  const file = join(folder, "scene-vectors", "tap-b.yaml");
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "tasks/tap-b.yaml: widget.scene-vectors",
+  ]);
+  assert.deepEqual(await checkModule(folder, widgets, sums, true), []);
+  const written = readFileSync(file, "utf8");
+  assert.match(written, /^# Written by tools\/widgets\/gate\.ts/);
+  assert.match(written, /state: \{ chosen: \[ B \] \}\n {4}meets: true/);
+  assert.match(written, /state: \{ chosen: \[\] \}\n {4}meets: false/);
+  assert.deepEqual(await checkModule(folder, widgets, sums), []);
+  writeFileSync(file, written.replace("meets: true", "meets: false"));
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "tasks/tap-b.yaml: widget.scene-vectors",
+  ]);
+});
+
+test("a scene whose every state meets its goal, or none, gives no scene vectors", async () => {
+  const cards = await widgets.kind("cards");
+  assert.ok(cards);
+  const never = scene();
+  assert.deepEqual(sceneVectors(cards, "never", never), {
+    why: "the kind solver finds no state that meets the goal and one that does not",
+  });
+  assert.match(
+    (sceneVectors(cards, "unread", { groups: 1 }) as { why: string }).why,
+    /builds no graph of the scene's states \(invalid\)/,
+  );
+  const { folder } = moduleOf(
+    { after: () => {} },
+    [],
+    [{ ...stateTask("never"), widget: { kind: "cards", scene_schema: 1, scene: never } }],
+  );
+  const findings = rules(await checkModule(folder, widgets, sums));
+  rmSync(join(folder, ".."), { recursive: true, force: true });
+  assert.ok(findings.includes("tasks/never.yaml: widget.scene-vectors"), findings.join("\n"));
+});
+
+test("files of the kind not the release's, one the release lacks and a bundle of another schema are refused", async (t) => {
+  const { folder } = moduleOf(
+    t,
+    [lesson([step()])],
+    [
+      {
+        ...choiceTask("odd"),
+        widget: { kind: "cards", scene_schema: 2, scene: choiceTask("odd").widget.scene },
+      },
+    ],
+  );
+  writeFileSync(join(folder, "widgets", "cards.html"), "<html></html>");
+  rmSync(join(folder, "widgets", "cards.handles.json"));
+  const lacking = new Map(sums);
+  lacking.delete("cards.bundle.json");
+  assert.deepEqual(rules(await checkModule(folder, widgets, lacking)), [
+    "widgets/cards.html: widget.files",
+    "widgets/cards.bundle.json: widget.files",
+    "widgets/cards.handles.json: widget.files",
+    "widgets/cards.bundle.json: widget.files",
+  ]);
+});
+
+test("a kind the package has not is refused, and one whose parts the gate cannot read stops it", async (t) => {
+  const { folder } = moduleOf(
+    t,
+    [
+      {
+        ...lesson([step()]),
+        segments: [
+          {
+            interactive: {
+              kind: "unicorns",
+              scene_schema: 1,
+              scenes: {},
+              walkthrough: { steps: [] },
+            },
+          },
+        ],
+      },
+    ],
+    [{ ...choiceTask("odd"), widget: { kind: "Bad kind", scene_schema: 1, scene: {} } }],
+  );
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1: widget.kind",
+    "tasks/odd.yaml: widget.kind",
+  ]);
+  const cards = await widgets.kind("cards");
+  const partless: Widgets = {
+    version: widgets.version,
+    kind: async (name) => (name === "cards" && cards ? { ...cards, parts: undefined } : undefined),
+  };
+  const marked = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [], parts: ["A"] } })]),
+  ]);
+  await assert.rejects(checkModule(marked.folder, partless, sums), GateError);
+  const hiding = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [], hidden: ["A"] } })]),
+  ]);
+  assert.deepEqual(rules(await checkModule(hiding.folder, partless, sums)), [
+    "lessons/signs.yaml segment 1 step 1: widget.hidden",
+  ]);
+  const unparsed = moduleOf(t, []);
+  writeFileSync(join(unparsed.folder, "lessons", "broken.yaml"), "a: [b\n");
+  await assert.rejects(checkModule(unparsed.folder, widgets, sums), GateError);
+});
+
+test("the release's sums are read line by line, and the release is the one package.json pins", (t) => {
+  assert.deepEqual(
+    [...readSums(`${"a".repeat(64)}  x.html\n\n${"b".repeat(64)} *y.json\n`)],
+    [
+      ["x.html", "a".repeat(64)],
+      ["y.json", "b".repeat(64)],
+    ],
+  );
+  assert.throws(() => readSums("not a sum\n"), GateError);
+  const root = temporary(t);
+  assert.throws(() => readRelease(root, widgets), /no SHA256SUMS/);
+  cpSync(join(ROOT, "widgets"), root, { recursive: true });
+  assert.throws(
+    () => readRelease(root, { ...widgets, version: "9.9.9" }),
+    /lists no altnovatrail-widgets-9\.9\.9\.tgz/,
+  );
+  writeFileSync(join(root, "withdrawn-bundles.json"), '{"withdrawn":[]}');
+  assert.throws(() => readRelease(root, widgets), /not the withdrawn-bundles\.json/);
+});
+
+test("the command says each finding and exits with 0, 1 or 2", async (t) => {
+  const errors: string[] = [];
+  const logs: string[] = [];
+  t.mock.method(console, "error", (line: string) => errors.push(line));
+  t.mock.method(console, "log", (line: string) => logs.push(line));
+  assert.equal(await main([]), 2);
+  assert.equal(await main(["--bogus", "x"]), 2);
+  const good = moduleOf(t, [lesson([step()], { signs: { scene: scene(), key: ["B"] } })]);
+  assert.equal(await main(["--release", good.release, good.folder], widgets), 0);
+  assert.match(logs.at(-1)!, /accept it/);
+  const bad = moduleOf(t, [lesson([step()], { signs: { scene: scene(), key: ["A"] } })]);
+  assert.equal(await main(["--release", bad.release, bad.folder], widgets), 1);
+  assert.match(errors.at(-1)!, /widget\.key/);
+  const state = moduleOf(t, [], [stateTask("tap-b")]);
+  assert.equal(await main(["--write", "--release", state.release, state.folder], widgets), 0);
+  assert.equal(await main(["--release", join(state.release, "none"), state.folder], widgets), 2);
+  assert.match(errors.at(-1)!, /^widgets gate: /);
+  const thrower: Widgets = {
+    version: widgets.version,
+    kind: async () => {
+      throw new Error("boom");
+    },
+  };
+  await assert.rejects(main(["--release", state.release, state.folder], thrower), /boom/);
+});

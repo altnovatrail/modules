@@ -14,7 +14,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join, relative } from "node:path";
-import { type Converted, convertTask, OWNED } from "../convert.ts";
+import { type Converted, convertTask, OWNED, owned } from "../convert.ts";
 import { type Placed, SourceError } from "../source.ts";
 
 /** The module-kit on the PATH, as the stage toolchain-core holds it; none when it is not there. */
@@ -97,10 +97,15 @@ export function checkFormat(
   const root = mkdtempSync(join(tmpdir(), "tasks-gates-"));
   try {
     const folder = join(root, "module");
-    const owned = OWNED.map((path) => join(moduleFolder, path));
+    // The converter's files give way to the tasks as the source converts them now; a task written by
+    // hand in tasks/ stays, as build leaves it, since a lesson may name it.
     cpSync(moduleFolder, folder, {
       recursive: true,
-      filter: (path) => !owned.some((o) => path === o || path.startsWith(`${o}/`)),
+      filter: (path) => {
+        const at = relative(moduleFolder, path);
+        if (at === "tasks" || !OWNED.some((o) => at === o || at.startsWith(`${o}/`))) return true;
+        return !owned(moduleFolder, at);
+      },
     });
     const pictures = new Map<string, string>();
     mkdirSync(join(folder, "tasks"), { recursive: true });

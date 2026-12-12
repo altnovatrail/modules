@@ -2,9 +2,7 @@
 // written in the format version of spec/ at its tag, as all of them move to a new one together. A
 // skill names its area only where it differs from the fallback area of its module's subject, which
 // spec's format/areas.yaml gives, and the package gives the area of every skill, the fallback filled
-// in. A skill of grade 1 of the course Olympiad tasks and the skill of olympiad-math that trains the
-// same stand in one area; a stub of a grade names no area. It runs the real module-kit, so it runs
-// in the job Modules.
+// in. A stub of a grade names no area. It runs the real module-kit, so it runs in the job Modules.
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -22,21 +20,6 @@ const SUBJECTS = readFileSync(join(ROOT, "spec", "format", "areas.yaml"), "utf8"
 const FALLBACK = Object.fromEntries(
   [...SUBJECTS.matchAll(/^ {2}([a-z_]+): ([a-z_]+)$/gm)].map(([, subject, area]) => [subject, area]),
 );
-
-// The pairs of a skill of grade 1 and the skill of olympiad-math that trains the same.
-const SHARED = [
-  ["posts-and-gaps", "counting-gaps"],
-  ["ordering", "logic-ordering"],
-  ["enumeration", "combinatorics-enumeration"],
-  ["alternation", "parity-alternation"],
-  ["sure-to-get", "pigeonhole-basic"],
-  ["figure-counting", "counting-figures"],
-  ["matchsticks", "counting-figures"],
-  ["cubes-and-dice", "geometry-cubes-paper"],
-  ["mirror-and-turn", "geometry-cubes-paper"],
-  ["clocks", "time-clocks"],
-  ["calendar", "time-calendar"],
-];
 
 const built = new Map();
 
@@ -76,12 +59,3 @@ for (const name of MODULES) {
     }
   });
 }
-
-test("a skill of grade 1 and the skill of olympiad-math that trains the same stand in one area", (t) => {
-  const grade = serverPart(t, "olympiad-tasks-1").skill_areas;
-  const maths = serverPart(t, "olympiad-math").skill_areas;
-  for (const [ours, theirs] of SHARED) {
-    assert.ok(grade[ours] && maths[theirs], `${ours} or ${theirs} is no skill`);
-    assert.equal(grade[ours], maths[theirs], `${ours} of grade 1 and ${theirs} of olympiad-math`);
-  }
-});
