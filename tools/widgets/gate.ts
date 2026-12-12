@@ -148,10 +148,13 @@ interface Step {
   readonly statement?: readonly { readonly word?: string }[];
   readonly view: View;
   readonly hint?: { readonly handle: string; readonly arguments: Json };
+  readonly stage?: string;
   readonly marks?: {
-    readonly places: readonly { readonly place: string }[];
-    readonly lays?: readonly { readonly place: string }[];
-    readonly wrong?: readonly { readonly place: string }[];
+    readonly tap?: string;
+    readonly tap_on?: readonly string[];
+    readonly places: readonly { readonly place: string; readonly mark?: string }[];
+    readonly lays?: readonly { readonly place: string; readonly mark?: string }[];
+    readonly wrong?: readonly { readonly place: string; readonly mark?: string }[];
   };
   readonly state?: {
     readonly state: Json;
@@ -357,6 +360,7 @@ function checkStep(
     ]
       .filter((id) => !words.has(id))
       .map((id) => [id, "marks"] as const),
+    ...(step.marks?.tap_on ?? []).map((id) => [id, "marks.tap_on"] as const),
   ];
   if (step.hint !== undefined) {
     const handle = handles.get(step.hint.handle);
@@ -431,6 +435,79 @@ function checkStep(
   }
   if (step.state !== undefined)
     checkState(step.state, where, step.view.scene, segment, loaded, scene, out);
+}
+
+type Part = Readonly<Record<string, unknown> & { id: string; of?: string }>;
+
+/**
+ * Whether the kind lays a part inside another on the paper, as the paper tells it by a part's
+ * middle in the other's box: of `cards`, a group holds its cards, their halves and its joints, a
+ * card its halves, a column and a row of the table their cells. The gate lays nothing out, so it
+ * knows it by the kind's parts; of another kind it admits a part by its name alone.
+ */
+function inside(inner: Part, outer: Part, all: ReadonlyMap<string, Part>): boolean {
+  const groupOf = (card: unknown) => all.get(String(card))?.group;
+  switch (outer.of) {
+    case "group":
+      if (inner.of === "card") return inner.group === outer.group;
+      if (inner.of === "half") return groupOf(inner.card) === outer.group;
+      if (inner.of === "join")
+        return (inner.cards as readonly unknown[]).every((card) => groupOf(card) === outer.group);
+      return false;
+    case "card":
+      return inner.of === "half" && inner.card === outer.card;
+    case "column":
+      return inner.of === "cell" && inner.column === outer.column;
+    case "row":
+      return inner.of === "cell" && inner.card === outer.card;
+    default:
+      return false;
+  }
+}
+
+/**
+ * The parts that a step's tap_on admits take each new mark of its tap that the step expects, and
+ * each its words for a wrong mark name: a part it names, or one the kind lays inside such a part. A
+ * mark an earlier step of the stage expects or lays last on a place, in earlier, stays fixed
+ * and takes no tap. With no tap_on, which module-kit refuses beside a tap, there is nothing to hold.
+ */
+function checkTapOn(
+  step: Step,
+  where: string,
+  loaded: LoadedKind,
+  proven: ReadonlyMap<string, Proven>,
+  earlier: ReadonlyMap<string, string | undefined>,
+  out: Finding[],
+): void {
+  const marks = step.marks;
+  const scene = proven.get(step.view.scene);
+  if (
+    marks?.tap === undefined ||
+    marks.tap_on === undefined ||
+    scene === undefined ||
+    loaded.parts === undefined
+  )
+    return;
+  const taps = marks.tap === "tick" ? ["tick", "cross"] : [marks.tap];
+  const parts = loaded.parts(scene.scene, step.view.hidden ?? []) as readonly Part[];
+  const byId = new Map(parts.map((part) => [part.id, part]));
+  const on = marks.tap_on.flatMap((id) => byId.get(id) ?? []);
+  const admitted = (id: string): boolean => {
+    const part = byId.get(id);
+    return part === undefined || on.some((outer) => outer.id === id || inside(part, outer, byId));
+  };
+  const tapped = [
+    ...marks.places.filter((entry) => earlier.get(entry.place) !== entry.mark),
+    ...(marks.wrong ?? []),
+  ].filter((entry) => entry.mark !== undefined && taps.includes(entry.mark));
+  for (const id of new Set(tapped.map((entry) => entry.place))) {
+    if (!admitted(id))
+      out.push({
+        rule: "widget.parts",
+        where,
+        message: `marks expect a tap on ${id}, which tap_on admits neither by name nor inside a part it names`,
+      });
+  }
 }
 
 function checkState(
@@ -567,8 +644,14 @@ export async function checkModule(
         proven.set(name, p);
       }
       const handles = handlesOf(folder, interactive.kind);
+      const stays = new Map<string, Map<string, string | undefined>>();
       for (const [at, step] of interactive.walkthrough.steps.entries()) {
         checkStep(step, `${where} step ${at + 1}`, interactive, loaded, proven, handles, out);
+        const earlier = stays.get(step.stage ?? "") ?? new Map<string, string | undefined>();
+        checkTapOn(step, `${where} step ${at + 1}`, loaded, proven, earlier, out);
+        for (const entry of [...(step.marks?.places ?? []), ...(step.marks?.lays ?? [])])
+          earlier.set(entry.place, entry.mark);
+        stays.set(step.stage ?? "", earlier);
       }
     }
   }

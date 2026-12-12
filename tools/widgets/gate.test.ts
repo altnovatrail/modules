@@ -305,6 +305,80 @@ test("a part not laid, a handle of another class or none, and arguments its sche
   ]);
 });
 
+test("tap_on names parts of the scene, and admits each new mark of the tap the step expects or has words for", async (t) => {
+  const clues = scene({
+    groups: [
+      { id: "clues", cards: [card("P", "no", "no")] },
+      { id: "cards", cards: CARDS },
+    ],
+  });
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        // The cards of the group and the cells of the column are admitted; a card crossed out on
+        // the step before stays and needs none.
+        step({
+          marks: {
+            tap: "cross_out",
+            tap_on: ["cards"],
+            places: [{ place: "C", mark: "cross_out" }],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          marks: {
+            tap: "cross_out",
+            tap_on: ["D"],
+            places: [
+              { place: "C", mark: "cross_out" },
+              { place: "D", mark: "cross_out" },
+            ],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          stage: "fork",
+          marks: {
+            tap: "tick",
+            tap_on: ["col:horns"],
+            others: "ignored",
+            places: [{ place: "cell:A:horns", mark: "tick" }],
+            otherwise: "No.",
+          },
+        }),
+        // A clue's card is no card to sift: words for a cross on it, and a part tap_on names that
+        // is none of the scene, are refused.
+        step({
+          stage: "box",
+          marks: {
+            tap: "cross_out",
+            tap_on: ["cards", "Z"],
+            places: [{ place: "C", mark: "cross_out" }],
+            wrong: [{ place: "P", mark: "cross_out", text: "No." }],
+            otherwise: "No.",
+          },
+        }),
+        // A row holds its cells, not the card at its head: a cross on A is no tap row:A takes.
+        step({
+          stage: "row",
+          marks: {
+            tap: "cross_out",
+            tap_on: ["row:A"],
+            places: [{ place: "A", mark: "cross_out" }],
+            otherwise: "No.",
+          },
+        }),
+      ],
+      { signs: { scene: clues, key: ["B"] } },
+    ),
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 4: widget.parts",
+    "lessons/signs.yaml segment 1 step 5: widget.parts",
+  ]);
+});
+
 test("a part hidden is one the kind hides, one part stays shown, and a step names no part it hides", async (t) => {
   const columns = ["col:horns", "col:hat"];
   const twoColumns = scene({
