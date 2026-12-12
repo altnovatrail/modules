@@ -12,7 +12,6 @@ import assert from "node:assert/strict";
 import { join } from "node:path";
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
-import { parse } from "yaml";
 
 import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
@@ -52,8 +51,23 @@ test("each grade of the course Olympiad Maths has a tagline of its own, with no 
   assert.equal(new Set(taglines).size, taglines.length, "two grades have the same tagline");
 });
 
+// The icon of a course file, its glyph and colour, from the indented lines under `icon:` alone:
+// the tests of the recipes run with Node and no npm package, so with no reader of YAML.
+function iconOf(text) {
+  const lines = text.split("\n");
+  const start = lines.indexOf("icon:");
+  if (start < 0) return undefined;
+  const icon = {};
+  for (const line of lines.slice(start + 1)) {
+    const field = /^ {2}([a-z]+): *(\S+)$/.exec(line);
+    if (!field) break;
+    icon[field[1]] = field[2];
+  }
+  return icon;
+}
+
 test("each grade of the course Olympiad Maths has an icon of its own, apart from the course's", (t) => {
-  const course = parse(readFileSync(join(ROOT, "courses", "olympiad-tasks.yaml"), "utf8")).icon;
+  const course = iconOf(readFileSync(join(ROOT, "courses", "olympiad-tasks.yaml"), "utf8"));
   assert.ok(course, "the course has no icon");
   const icons = [1, 2, 3, 4, 5, 6].map((grade) => serverPart(t, `olympiad-tasks-${grade}`).manifest.icon);
   for (const [i, icon] of icons.entries()) {

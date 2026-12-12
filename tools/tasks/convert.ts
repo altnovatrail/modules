@@ -19,12 +19,15 @@
 
 import { createHash } from "node:crypto";
 import {
+  closeSync,
   existsSync,
+  fstatSync,
   mkdirSync,
+  openSync,
   readdirSync,
   readFileSync,
+  readSync,
   rmSync,
-  statSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
@@ -322,9 +325,16 @@ export const MARK = "# Written by tools/tasks/convert.ts ";
 /** Whether a file of the module, by its path from the module's folder, is the converter's. */
 export function owned(moduleFolder: string, path: string): boolean {
   if (!path.startsWith("tasks/")) return true;
-  const file = join(moduleFolder, path);
-  if (!statSync(file).isFile()) return false;
-  return readFileSync(file).subarray(0, MARK.length).toString("utf8") === MARK;
+  // One descriptor for the check and the read, so that the file read is the file checked.
+  const fd = openSync(join(moduleFolder, path), "r");
+  try {
+    if (!fstatSync(fd).isFile()) return false;
+    const head = Buffer.alloc(Buffer.byteLength(MARK));
+    const read = readSync(fd, head, 0, head.length, 0);
+    return head.subarray(0, read).toString("utf8") === MARK;
+  } finally {
+    closeSync(fd);
+  }
 }
 
 /** The files of the owned folders there are, the converter's or not. */
