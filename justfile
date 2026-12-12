@@ -1472,9 +1472,11 @@ tasks-fonts:
 # the statement and of the picture options —, and the map of the numbers to the tasks beside it,
 # <folder>.map.json. record <results.json> --agent <agent> [--map <map.json>] writes the results the
 # agents of tools/tasks/prompts/blind.md or originality.md answered into gates.blind or
-# gates.originality of their tasks, each on the text the agent judged.
-# Build a module's tasks and pictures from its source, run its gates, serve its review page, stamp
-# the tasks a writer wrote, write the learner's view of a topic, or record the AI gates' results.
+# gates.originality of their tasks, each on the text the agent judged. techniques draws the picture
+# of each technique from the source's techniques.json into the module's media/techniques/, and
+# refuses a catalog that does not name each picture as its drawing gives it; techniques --check draws
+# again, writes nothing, and fails on every picture that is not byte for byte what the source gives.
+# Build, gate, review, stamp, view, record or draw the techniques of a module from its source.
 [positional-arguments]
 tasks command module *options:
     #!/usr/bin/env bash
@@ -1486,7 +1488,8 @@ tasks command module *options:
         stamp) program=tools/tasks/stamp.ts ;;
         learner) program=tools/tasks/learner.ts ;;
         record) program=tools/tasks/record.ts ;;
-        *) echo "tasks: the command is build, gates, review, stamp, learner or record, not \"$1\"" >&2; exit 2 ;;
+        techniques) program=tools/tasks/techniques.ts ;;
+        *) echo "tasks: the command is build, gates, review, stamp, learner, record or techniques, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
@@ -1511,7 +1514,8 @@ tasks command module *options:
 
 # What the job "Tasks" of ci.yml runs on the sources: for each module with a folder in sources/,
 # build --check — the module holds what its source gives, and no task without the author's verdict
-# good on its present text — and its gates. A failure does not stop the others; the recipe exits
+# good on its present text —, its gates, and, where the source draws its techniques, techniques
+# --check. A failure does not stop the others; the recipe exits
 # with the greatest status of them. A folder with no module of its name, sources/olympiad-tasks/,
 # holds the rules of a course, which the sources of its modules follow, and no task.
 # Check every module's tasks against its source, and run its gates.
@@ -1536,6 +1540,10 @@ tasks-sources:
         {{ quote(just_executable()) }} tasks build "$module" --check; keep $?
         echo "== just tasks gates $module"
         {{ quote(just_executable()) }} tasks gates "$module"; keep $?
+        if [ -f "sources/$module/techniques.json" ]; then
+            echo "== just tasks techniques $module --check"
+            {{ quote(just_executable()) }} tasks techniques "$module" --check; keep $?
+        fi
     done
     exit "$worst"
 

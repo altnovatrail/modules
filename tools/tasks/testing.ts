@@ -18,6 +18,18 @@ import type { SourceTask } from "./schema/task-source.ts";
 /** The repository's root, from which the recipes run the writer. */
 export const ROOT = resolve(import.meta.dirname, "..", "..");
 
+/** A picture of grade 1 that a technique of a test names, as the format wants of each technique:
+ * the test copies the file to media/techniques/mark-off.png of its module. */
+export const TECHNIQUE_PNG = join(
+  "modules",
+  "olympiad-tasks-1",
+  "media",
+  "techniques",
+  "mark-off.png",
+);
+export const PICTURE =
+  "    picture:\n      picture: techniques/mark-off.png\n      alt: A picture of the test.\n      width: 350\n      height: 112\n";
+
 /** The source of grade 1 of the course and its module, in this repository. */
 export const GRADE_1 = {
   source: join(ROOT, "sources", "olympiad-tasks-1"),

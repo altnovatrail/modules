@@ -34,9 +34,11 @@ import {
   balanceSource,
   made,
   manifestOf,
+  PICTURE,
   ROOT,
   reviewed,
   sourceTask,
+  TECHNIQUE_PNG,
   temporary,
 } from "./testing.ts";
 
@@ -456,8 +458,9 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   );
   writeFileSync(
     join(module, "techniques.yaml"),
-    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n`).join("")}`,
+    `techniques:\n${techniques.map((id) => `  ${id}:\n    title: A technique of the test\n${PICTURE}`).join("")}`,
   );
+  cpSync(join(ROOT, TECHNIQUE_PNG), join(module, "media", "techniques", "mark-off.png"));
   const run = spawnSync("module-kit", ["check", module], { encoding: "utf8" });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`);
   assert.match(run.stdout, /breaks no rule of the format/);
