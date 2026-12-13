@@ -1,0 +1,60 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line: the widget
+# draws the row of shapes and Pip's box, and the child taps a shape of the options. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: patterns-line-shape-in-the-middle
+statement:
+  - text: The shapes go in the same order again and again. Which shape is under the ?
+unknown: Which shape stands on the place marked with a question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 9
+      first: 1
+      things:
+        green-circle: {shape: circle, color: green}
+        red-square: {shape: square, color: red}
+        triangle: {shape: triangle, color: yellow}
+        red-circle: {shape: circle, color: red}
+        green-square: {shape: square, color: green}
+      holds: [green-circle, red-square, red-square, green-circle, "?", red-square, green-circle, red-square, red-square]
+      box: [green-circle, red-square, triangle, red-circle, green-square]
+    operations:
+      choose: {}
+    goal:
+      pattern: {ask: thing}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [green circle, red square, yellow triangle, red circle, green square]
+        check:
+          kind: choice
+          key: red square
+          option_keys:
+            - {option: green circle, key: [box-green-circle]}
+            - {option: red square, key: [box-red-square]}
+            - {option: yellow triangle, key: [box-triangle]}
+            - {option: red circle, key: [box-red-circle]}
+            - {option: green square, key: [box-green-square]}
+          trap_values:
+            - value: green circle
+              trap: last-seen
+              text: The green circle stands just before the ?. What comes after a green circle in each copy?
+    simpler_case: "Circle, square, circle, square, ?, square. What goes under the ?"
+leading_question: Which part comes back again and again? Say it aloud from the first shape.
+techniques:
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - a red square goes under
+solution:
+  - text: "Green circle, red square, red square comes back again and again. The second copy starts at the green circle before the ?, so a red square stands under the ?. The answer is the red square."
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 1

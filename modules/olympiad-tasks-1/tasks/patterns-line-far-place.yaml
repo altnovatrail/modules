@@ -1,0 +1,64 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line: the widget
+# draws the row of toys, its empty places and Pip’s box, and the child taps a toy of the options; the
+# pen is for the child’s own counting. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is. The empty places are
+# not filled by taps: with five of them the kind solver could not decide the scene.
+id: patterns-line-far-place
+statement:
+  - text: The toys go on in the same order to the end of the shelf. Which toy stands on the last place, under the ?
+unknown: Which toy stands on the last place of the shelf.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 12
+      first: 1
+      things:
+        kite: {picture: kite}
+        boat: {picture: boat}
+        ship: {picture: ship}
+        car: {picture: car}
+        bus: {picture: bus}
+      holds: [kite, boat, ship, kite, boat, ship, null, null, null, null, null, "?"]
+      box: [kite, boat, ship, car, bus]
+    operations:
+      choose: {}
+    goal:
+      pattern: {ask: thing}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [kite, boat, ship, car, bus]
+        check:
+          kind: choice
+          key: ship
+          option_keys:
+            - {option: kite, key: [box-kite]}
+            - {option: boat, key: [box-boat]}
+            - {option: ship, key: [box-ship]}
+            - {option: car, key: [box-car]}
+            - {option: bus, key: [box-bus]}
+          trap_values:
+            - value: boat
+              trap: off-by-one
+              text: That is the toy one place before the ?. Point at each place up to the end and say its toy.
+            - value: kite
+              trap: off-by-one
+              text: The kite would stand one place past the end of the shelf. Point at each place up to the ? and say its toy.
+    simpler_case: "Kite, boat, kite, boat, and the shelf goes on to a sixth place. Which toy is on the sixth place?"
+leading_question: Which part comes back? Say it aloud along the empty places, one place at a time.
+techniques:
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - the ship is on the last place
+solution:
+  - text: "Kite, boat, ship comes back again and again. Saying it along the shelf, a copy at a time: kite, boat, ship, four times over, to the end. The last place holds a ship."
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 2

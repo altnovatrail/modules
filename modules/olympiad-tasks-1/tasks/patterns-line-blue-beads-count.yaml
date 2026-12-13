@@ -1,0 +1,70 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line: the widget
+# draws the string, its empty places and Pip's box, and the child may fill the empty places from the
+# box and draw with the pen before tapping a number; nothing of either is checked. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: patterns-line-blue-beads-count
+statement:
+  - text: The beads go on the same way to the end. How many blue beads will the string have?
+unknown: How many blue beads the whole string has, its empty places filled.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 12
+      first: 1
+      things:
+        red: {bead: red}
+        blue: {bead: blue}
+        yellow: {bead: yellow}
+      holds: [red, red, blue, red, red, blue, null, null, null, null, null, null]
+      box: [red, blue, yellow]
+    operations:
+      fill: {}
+    goal:
+      pattern: {count: blue}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "6", "8"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "8", key: 8}
+          trap_values:
+            - value: "2"
+              trap: counted-the-picture-not-the-question
+              text: Did you count the empty places too?
+            - value: "3"
+              trap: off-by-one
+              text: Fill the places to the end, then count the blue again.
+            - value: "6"
+              trap: wrong-rule
+              text: Is every other bead blue?
+            - value: "8"
+              trap: wrong-rule
+              text: How many beads of each copy are blue?
+    simpler_case: "A string goes red, blue, red, blue and has six places. How many blue beads?"
+leading_question: Which part repeats? Loop it once, then count the copies along the whole string.
+techniques:
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - "4 blue beads"
+  - four blue beads
+  - four copies
+solution:
+  - text: "Red, red, blue comes back again and again, and each copy has one blue bead. The string has twelve places, so four copies fit: red, red, blue four times. So the string has 4 blue beads."
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 3
