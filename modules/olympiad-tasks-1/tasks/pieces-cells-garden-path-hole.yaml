@@ -1,0 +1,75 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat:
+# the widget draws the garden path with its hole and the five pieces, each in a slot of its own,
+# and the child draws with the pen before tapping a letter of the options; nothing of the drawing is
+# checked. It writes no key of its scene: modules' gate proves the scene by the kind solver and
+# maps the proof to the option whose option key it is.
+id: pieces-cells-garden-path-hole
+statement:
+  - text: A garden path is made of square tiles. Some tiles are missing. A piece may be turned. Which piece fills the hole exactly?
+unknown: Which piece fills the hole in the path.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 5
+      marks: {A1: {color: green}, A2: {color: green}, A3: {color: green}, A4: {color: green}, A5: {color: green}, B1: {color: green}, B5: {color: green}, C1: {color: green}, C2: {color: green}, C3: {color: green}, C4: {color: green}, C5: {color: green}}
+    view: flat
+    operations:
+      polyomino:
+        set:
+          - {id: a, cells: [A1, B1, B2]}
+          - {id: b, cells: [A1, A2]}
+          - {id: c, cells: [A1, B1, C1]}
+          - {id: d, cells: [A1, B1, C1, D1]}
+          - {id: e, cells: [A1, A2, B1, B2]}
+        flip: false
+        pieces: 1
+        tiles: true
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: C
+          option_keys:
+            - {option: A, key: [figure-a]}
+            - {option: B, key: [figure-b]}
+            - {option: C, key: [figure-c]}
+            - {option: D, key: [figure-d]}
+            - {option: E, key: [figure-e]}
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: Three squares, but not in a line.
+            - value: B
+              trap: wrong-shape
+              text: Count the squares of the hole.
+            - value: D
+              trap: wrong-shape
+              text: One square too long for the hole.
+            - value: E
+              trap: wrong-shape
+              text: Look at the shape of the hole.
+    simpler_case: "A hole is 2 squares side by side. Which fits: 2 squares one on top of the other, or 3?"
+leading_question: How many squares are in the hole, and how do they sit?
+techniques:
+  - count-in-order
+  - try
+class: which-piece-fits
+leak_phrases:
+  - piece C
+  - C fills it
+solution:
+  - text: The hole is 3 squares in a line. C is 3 squares in a line, standing up. Lay it down and it fills the hole. The answer is C.
+skills:
+  primary:
+    - pieces
+band: grade-1
+difficulty: 2

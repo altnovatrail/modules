@@ -1,0 +1,73 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat:
+# the widget draws the lid and the five pieces, each in a slot of its own, and the child draws with
+# the pen before tapping a pair of the options; nothing of the drawing is checked. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: pieces-cells-box-lid-pair
+statement:
+  - text: Oskar wants to cover the lid of a box with two pieces. There must be no gap and no overlap. Which two pieces?
+unknown: Which two pieces cover the lid.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 2
+      cols: 3
+    view: flat
+    operations:
+      polyomino:
+        set:
+          - {id: a, cells: [A1, A2, A3]}
+          - {id: b, cells: [A1, B1, B2]}
+          - {id: c, cells: [A1, A2, B1, B2]}
+          - {id: d, cells: [A1, A2, A3, A4]}
+          - {id: e, cells: [A1, A2]}
+        flip: false
+        pieces: 2
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A and B, B and E, D and E, C and E, A and C]
+        check:
+          kind: choice
+          key: C and E
+          option_keys:
+            - {option: A and B, key: [figure-a, figure-b]}
+            - {option: B and E, key: [figure-b, figure-e]}
+            - {option: D and E, key: [figure-d, figure-e]}
+            - {option: C and E, key: [figure-c, figure-e]}
+            - {option: A and C, key: [figure-a, figure-c]}
+          trap_values:
+            - value: A and B
+              trap: half-checked
+              text: Six squares, but try to lay them.
+            - value: B and E
+              trap: off-by-one
+              text: Count the squares of both pieces.
+            - value: D and E
+              trap: half-checked
+              text: Six squares, but one piece is too long.
+            - value: A and C
+              trap: off-by-one
+              text: Count all the squares again.
+    simpler_case: "A lid is 2 squares. Which covers it: one piece of 2 squares or one of 3?"
+leading_question: How many squares does the lid have, and which two pieces add up to that?
+techniques:
+  - count-in-order
+  - try
+class: which-piece-fits
+leak_phrases:
+  - C and E
+  - E and C
+solution:
+  - text: The lid has 6 squares. Lay C, the block of 4, on the left. E stands up in the 2 squares left on the right. The answer is C and E.
+skills:
+  primary:
+    - pieces
+band: grade-1
+difficulty: 3
