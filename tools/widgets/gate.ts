@@ -512,6 +512,32 @@ const writes = (goal: Json | undefined): boolean =>
       Object.hasOwn(options, "written"),
   );
 
+/**
+ * The moves that write a state of a kind whose search does not play them, in the order they lay
+ * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
+ * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card.
+ */
+const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+  sums: (state) => {
+    const filled = (state as { readonly filled?: Json }).filled;
+    if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
+    return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
+  },
+};
+
+/**
+ * Whether the written moves of state, played in turn from the scene's start, lay state itself, as
+ * the widget reports it whole — a choice, a supposition or a fill it never makes is no such state.
+ */
+function writtenReaches(kind: string, loaded: LoadedKind, scene: Proven, state: Json): boolean {
+  const moves = Object.hasOwn(WRITTEN, kind) ? WRITTEN[kind]?.(state) : undefined;
+  if (moves === undefined) return false;
+  const laid = play(loaded, scene, loaded.kind.start(scene.scene) as Json, moves, "", []);
+  return (
+    laid !== undefined && canonical(laid) !== undefined && canonical(laid) === canonical(state)
+  );
+}
+
 function checkState(
   expected: NonNullable<Step["state"]>,
   where: string,
@@ -549,12 +575,14 @@ function checkState(
     });
   } else if (
     graph.graph.at(expected.state) === undefined &&
-    !(writes((json as { goal?: Json }).goal) && !graph.graph.nodes.some((node) => node.goal))
+    !(writes((json as { goal?: Json }).goal) && !graph.graph.nodes.some((node) => node.goal)) &&
+    !writtenReaches(segment.kind, loaded, judged, expected.state)
   ) {
     // A kind's search plays no move of what a learner writes, as the arrows put on a strip to
     // fill, so its graph holds no state of such writing. A goal that names what is written, and
-    // that no state the search reaches meets, holds such a state alone; any other state the
-    // search lacks is one the widget never reports.
+    // that no state the search reaches meets, holds such a state alone; a state whose written
+    // moves, played from the start, lay it exactly is reached; any other state the search lacks
+    // is one the widget never reports.
     out.push({
       rule: "widget.state",
       where,

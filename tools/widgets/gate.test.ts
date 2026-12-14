@@ -646,6 +646,70 @@ test("a state of what a learner writes, which no search reaches, is held to the 
   );
 });
 
+test("a wall filled place by place, which the search of sums never plays, is reached by its fills played from the start", async (t) => {
+  // The search of sums fills the "?" alone, so a wall filled brick by brick is in no graph.
+  const wall = {
+    wall: [[15], [null, null], [2, "?", 7]],
+    box: [2, 3, 4, 5, 6, 7, 9, 10, 12],
+    choose: false,
+    goal: { value: "brick-1-2" },
+  };
+  const filled = (fills: object, chosen: number | null = null) => ({ filled: fills, chosen });
+  const wallOf = (under: number, left: number, right: number) =>
+    filled({ "brick-1-2": under, "brick-2-1": left, "brick-2-2": right });
+  const at = (state: object, own: object, key: unknown) =>
+    step({
+      view: { scene: "wall", moves: [] },
+      state: { state, goal: own, key, otherwise: "No." },
+    });
+  const full = { fill: true };
+  const lessonOfWall = {
+    id: "wall",
+    title: "Wall",
+    skills: ["number-puzzles"],
+    segments: [
+      {
+        interactive: {
+          kind: "sums",
+          scene_schema: 1,
+          scenes: { wall: { scene: wall, key: 3 } },
+          walkthrough: {
+            steps: [
+              at(wallOf(5, 7, 12), { fill: { "brick-1-2": 5 } }, [5, 7, 12]),
+              at(wallOf(3, 5, 10), full, [3, 5, 10]),
+              // Reached, and held to its own goal still: the right brick is not 3 and 7.
+              at(wallOf(3, 5, 12), full, [3, 5, 10]),
+              // A card chosen on a scene that takes no choice, a fill of a brick given and a number
+              // the box lacks are laid by no fill.
+              at(filled({ "brick-1-2": 3, "brick-2-1": 5, "brick-2-2": 10 }, 3), full, [3, 5, 10]),
+              at(
+                filled({ "brick-1-1": 2, "brick-1-2": 3, "brick-2-1": 5, "brick-2-2": 10 }),
+                full,
+                [3, 5, 10],
+              ),
+              at(wallOf(3, 5, 11), full, [3, 5, 10]),
+            ],
+          },
+        },
+      },
+    ],
+  };
+  const { folder } = moduleOf(t, [lessonOfWall]);
+  const found = await checkModule(folder, widgets, sums);
+  const why = (f: Finding) =>
+    /never reaches|meets no goal|no state of the kind/.exec(f.message)?.[0] ?? f.message;
+  assert.deepEqual(
+    found.map((f) => `${f.where}: ${f.rule}: ${why(f)}`),
+    [
+      "lessons/wall.yaml segment 1 step 3: widget.state: meets no goal",
+      "lessons/wall.yaml segment 1 step 4: widget.state: never reaches",
+      "lessons/wall.yaml segment 1 step 5: widget.state: never reaches",
+      "lessons/wall.yaml segment 1 step 6: widget.state: never reaches",
+      "lessons/wall.yaml segment 1 step 6: widget.state: meets no goal",
+    ],
+  );
+});
+
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
   const walkthrough = scene({ table: undefined });
   const { folder } = moduleOf(
