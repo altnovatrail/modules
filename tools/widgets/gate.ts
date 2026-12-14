@@ -496,6 +496,22 @@ function checkTapOn(
   }
 }
 
+/**
+ * Whether a goal names what the learner is to write, as `strip_end {written}` names the arrows of
+ * a strip to fill: a member of the goal whose options give `written`.
+ */
+const writes = (goal: Json | undefined): boolean =>
+  goal !== null &&
+  typeof goal === "object" &&
+  !Array.isArray(goal) &&
+  Object.values(goal).some(
+    (options) =>
+      options !== null &&
+      typeof options === "object" &&
+      !Array.isArray(options) &&
+      Object.hasOwn(options, "written"),
+  );
+
 function checkState(
   expected: NonNullable<Step["state"]>,
   where: string,
@@ -531,7 +547,14 @@ function checkState(
       where,
       message: `the kind solver builds no graph of the scene ${sceneName}'s states (${graph.undecided}), so no state of it is proved reachable`,
     });
-  } else if (graph.graph.at(expected.state) === undefined) {
+  } else if (
+    graph.graph.at(expected.state) === undefined &&
+    !(writes((json as { goal?: Json }).goal) && !graph.graph.nodes.some((node) => node.goal))
+  ) {
+    // A kind's search plays no move of what a learner writes, as the arrows put on a strip to
+    // fill, so its graph holds no state of such writing. A goal that names what is written, and
+    // that no state the search reaches meets, holds such a state alone; any other state the
+    // search lacks is one the widget never reports.
     out.push({
       rule: "widget.state",
       where,
