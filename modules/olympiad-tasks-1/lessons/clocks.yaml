@@ -1,0 +1,360 @@
+# The lesson of the topic clocks, written by hand to the reference lessons of grade 1: the Riddle on
+# Pip's bread, clock R and three clocks to choose, the Key on Pip's dough, clock A that turns and
+# three clocks to choose, the Fork on Pip's train, clock T that turns, of the widget kind cycle in
+# its mode the dial, the four tasks of On your own, Recognize over cards of the kind cards, then the
+# Box on the Riddle's clocks again. The child taps a clock's numbers, the gaps between them and the
+# clocks to choose, rung and hopped by the program, turns clock A by the widget's own buttons, and
+# tries which way the hand hops in Pip's panel; the program judges each step by its expected marks,
+# by the widget's state or by the picks, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key lays one scene for its four steps, its buttons there from the first: a
+# step of marks gives every tap to the sheet, so they turn the clock only on the last, and the ring
+# round 9, the hops and the ring round the clock chosen stay where they were put. The scene plays a
+# choice for its key, so a tap on that clock on the last step chooses it, which the step's words
+# for that state say to let go. The scenes of cycle are those of the lesson on clock times among
+# the vectors of the kind in the release of widgets the module pins, and modules' gate proves the
+# key of each scene by its kind solver.
+id: clocks
+title: Clock times
+skills: [clocks]
+class: count-on-the-clock
+technique: count-in-order
+for_adult:
+  idea: The short hand tells the hour, the long hand “o’clock” or “half past”; to go on some hours, hop round the face and count the hops, not the number you start on; after 12 the next hop lands on 1.
+  drawing:
+    text: Circle the number the short hand has just passed, draw a little hop from number to number for each hour, and write the hop’s count beside it — 9 → 10 → 11 → 12 → 1, four hops.
+  ask:
+    - Which hand is short?
+    - Which number has it just passed?
+    - Where does your first hop land?
+    - Is it later or earlier?
+  mistakes:
+    - mistake: Reads the long hand as the hour
+      say: “Which hand is the slow one?”
+    - mistake: Names the next hour at half past
+      say: “Has the short hand got there yet?”
+    - mistake: Stops at 12 or says 13
+      say: “What comes after 12 on the clock?”
+    - mistake: Counts the start number
+      say: “Hop first, then count.”
+    - mistake: Counts on for “earlier”
+      say: “Did it happen before or after?”
+    - mistake: Gives the time for “how long”
+      say: “How many hops was it?”
+  avoid:
+    - turn the hands for the child
+    - say the time aloud before the child reads it
+    - teach quarter past yet
+  game: A paper plate clock with two paper hands — the adult says “3 o’clock and 2 hours on”, the child turns the short hand one hop an hour and says where it lands; then swap.
+  praise: The way, not the answer — “You counted the hops, not the start.”
+segments:
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: R, time: "10:00", label: R}
+                - {id: p, time: "1:00"}
+                - {id: q, time: "7:00"}
+                - {id: s, time: "12:00"}
+              rows: [[R], [p, q, s]]
+            operations:
+              choose: {among: [p, q, s]}
+            goal: {later: {from: R, hours: [3]}}
+          key: [p]
+        key:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: A, time: "9:30", label: A}
+                - {id: x, time: "2:30"}
+                - {id: "y", time: "1:30"}
+                - {id: z, time: "1:00"}
+              rows: [[A], [x, "y", z]]
+            operations:
+              hop: {clocks: [A]}
+              choose: {among: [x, "y", z]}
+            goal: {later: {from: A, hours: [4]}}
+          key: ["y"]
+        fork:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: T, time: "2:00", label: T}
+              rows: [[T]]
+            operations:
+              hop: {clocks: [T]}
+            goal: {earlier: {from: T, hours: [3]}}
+          key: [11, 0]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip’s bread goes into the oven at the time on clock R. It bakes for 3 hours. Which clock shows when it is ready?
+            instruction: Tap the clock you think shows when the bread is ready.
+            lines: ["I bake bread in my little bakery, by the big clock on the wall. When will this loaf be ready? Just guess — there is no score for this one."]
+            leading_question: Which hand is short? Follow it to its number.
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [R-short]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip’s dough starts to rise at the time on clock A. It rises for 4 hours. Which clock shows when it is ready?
+            instruction: Tap the number the short hand has just passed.
+            lines: ["The short hand tells the hour. It goes slowly — which number has it just passed?"]
+            leading_question: Which hand is short? Follow it from the middle to the numbers.
+            praise: "Yes: the short hand has just passed 9, and the long hand points down at 6. It is half past 9."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A-short]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [A-1, A-2, A-3, A-4, A-5, A-6, A-7, A-8, A-9, A-10, A-11, A-12]
+              places:
+                - {place: A-9, mark: loop}
+              wrong:
+                - {place: A-10, mark: loop, trap: true, text: "The short hand is on its way to 10 — it is not there yet. Which number has it just left?"}
+                - {place: A-6, mark: loop, text: "That is where the long hand points. The short hand is the short, thick one."}
+              otherwise: Follow the short hand from the middle. Which number is just behind it?
+          - stage: key
+            role: try
+            statement:
+              - text: Pip’s dough starts to rise at the time on clock A. It rises for 4 hours. Which clock shows when it is ready?
+            instruction: Tap the gap between two numbers for each hour, from 9 on.
+            lines: ["Each hour the short hand hops to the next number. Show the hops: tap the gap between two numbers for each hour, and I’ll draw the hop."]
+            leading_question: "Put your finger on 9 and hop to the next number: that is one hour."
+            praise: "Four hops: 9 to 10, 10 to 11, 11 to 12 — and 12 to 1!"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A-9]}}
+            marks:
+              tap: hop
+              tap_on: [A-1-2, A-2-3, A-3-4, A-4-5, A-5-6, A-6-7, A-7-8, A-8-9, A-9-10, A-10-11, A-11-12, A-12-1]
+              places:
+                - {place: A-9, mark: loop}
+                - {place: A-9-10, mark: hop}
+                - {place: A-10-11, mark: hop}
+                - {place: A-11-12, mark: hop}
+                - {place: A-12-1, mark: hop}
+              wrong:
+                - {place: A-8-9, mark: hop, trap: true, text: "You stand on 9. Your first hop goes from 9 to 10."}
+                - {place: A-9-10, mark: none, text: "Start at 9: the first hop goes from 9 to 10."}
+                - {place: A-12-1, mark: none, text: After 12 the hops go on. Which number comes after 12?}
+                - {place: A-1-2, mark: hop, text: "Count your hops: the dough rises for 4 hours."}
+              otherwise: Put your finger on 9 and hop round, one gap for each hour.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip’s dough starts to rise at the time on clock A. It rises for 4 hours. Which clock shows when it is ready?
+            instruction: Tap the clock that shows when the dough is ready.
+            lines: ["Four hops from half past 9. Which of my three clocks shows when the dough is ready?"]
+            leading_question: Where did your last hop land? Find the clock whose short hand has just passed it.
+            praise: "Yes: half past 1. The short hand has just passed 1, and the long hand points down at 6."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A-12-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [x, "y", z]
+              places:
+                - {place: A-9, mark: loop}
+                - {place: A-9-10, mark: hop}
+                - {place: A-10-11, mark: hop}
+                - {place: A-11-12, mark: hop}
+                - {place: A-12-1, mark: hop}
+                - {place: "y", mark: loop}
+              wrong:
+                - {place: x, mark: loop, trap: true, text: "This clock is one hour more. Did you start from 10? The short hand had just passed 9."}
+                - {place: z, mark: loop, text: "At half past, the long hand points down at 6. Where does it point on this clock?"}
+              otherwise: Where did your last hop land? Find the clock whose short hand has just passed it.
+          - stage: key
+            role: record
+            statement:
+              - text: Pip’s dough starts to rise at the time on clock A. It rises for 4 hours. Which clock shows when it is ready?
+            instruction: Tap «1 ▶» under clock A once for each hour.
+            lines: ["Now turn clock A, as in your notebook: one tap for each hour, and I’ll number the hops."]
+            leading_question: Tap once for each hour the dough rises.
+            praise: Four hops — and clock A shows what the clock you chose shows. The dough is ready!
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A-on]}}
+            state:
+              state: {hops: {A: 4}, chosen: null}
+              wrong:
+                - state: {hops: {A: 0}, chosen: null}
+                  text: Tap «1 ▶» under clock A once for each hour the dough rises.
+                - state: {hops: {A: 3}, chosen: null}
+                  text: The dough rises for 4 hours. Count your hops.
+                - state: {hops: {A: 5}, chosen: null}
+                  text: "One hop too many: tap «◀ 1» once."
+                - state: {hops: {A: -1}, chosen: null}
+                  text: "Ready is later: hop on with «1 ▶»."
+                - state: {hops: {A: -4}, chosen: null}
+                  text: "Ready is later: hop on with «1 ▶»."
+                - state: {hops: {A: 4}, chosen: "y"}
+                  text: That clock is right — but here only clock A turns. Tap it again to let it go.
+                - state: {hops: {A: 4}, chosen: x}
+                  text: Here only clock A turns. Tap the clock you chose again to let it go.
+                - state: {hops: {A: 4}, chosen: z}
+                  text: Here only clock A turns. Tap the clock you chose again to let it go.
+              otherwise: "Count the hops on from the start: one tap of «1 ▶» for each hour."
+          - stage: fork
+            statement:
+              - text: Pip’s train gets in at the time on clock T. The trip took 3 hours. When did it set off?
+            instruction: Which way does the hand hop? Pick in Pip’s panel, and clock T shows you.
+            lines: ["The train got in at 2 o’clock. Which way do we hop to find when it set off? Try one — the clock will show you."]
+            leading_question: Did the train set off before or after 2 o’clock?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [T-short]}}
+            fork:
+              options:
+                - text: On, 3 hours
+                  move: {hop: {clock: T, by: 3}}
+                  feedback: It set off before it got in. Is 5 o’clock before 2 o’clock?
+                - text: Back to 12, and stop
+                  move: {hop: {clock: T, by: -2}}
+                  feedback: "That is 2 hours back. The trip took 3: where does the next hop back go?"
+                - text: Back, 3 hours
+                  move: {hop: {clock: T, by: -3}}
+                  right: true
+                  feedback: "Back 3 hops: 2 to 1, 1 to 12, 12 to 11. It fits!"
+          - stage: fork
+            statement:
+              - text: Pip’s train gets in at the time on clock T. The trip took 3 hours. When did it set off?
+            instruction: Tap the number the short hand landed on.
+            lines: ["Back 3 hours — clock T shows when the train set off. Which number is the short hand on now?"]
+            leading_question: Follow the short hand now. Which number is it on?
+            praise: "11 o’clock! Back from 2: 1, 12, 11."
+            view: {scene: fork, moves: [{hop: {clock: T, by: -3}}]}
+            hint: {handle: highlight, arguments: {parts: [T-short]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [T-1, T-2, T-3, T-4, T-5, T-6, T-7, T-8, T-9, T-10, T-11, T-12]
+              places:
+                - {place: T-11, mark: loop}
+              wrong:
+                - {place: T-12, mark: loop, text: "Count the hops back from 2 again: 1, 12, … one more."}
+                - {place: T-2, mark: loop, text: That is when the train got in. Where is the short hand now?}
+              otherwise: Follow the short hand from the middle now.
+  - task: clocks-cycle-seeds-water-later
+  - task: clocks-cycle-bean-soak-earlier
+  - task: clocks-cycle-class-trip-five-hours
+  - task: clocks-cycle-play-park-open
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: clocks, label: Clock times}, {id: posts-and-gaps, label: Posts and gaps}, {id: ordering, label: Who is first}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: The film starts at 4 o’clock. It lasts 2 hours. When does it end?, signs: {class: clocks}}
+                  - {id: th1, text: Six posts stand in a row. How many gaps are between them?, signs: {class: posts-and-gaps}}
+                  - {id: th2, text: "Ana is in front of Ben, and Ben is in front of Cal. Who is first?", signs: {class: ordering}}
+            choose: {}
+            goal: {signs: {sign: class, is: clocks}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a clock, and hours later or earlier.
+            praise: Yes! A clock, and hours later or earlier.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one counts the gaps between things in a row — it is Posts and gaps.}
+                - {state: {chosen: [th2]}, text: That one puts things in order by clues — it is Who is first.}
+              otherwise: "Look again: which one has a clock, and hours later or earlier?"
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: R, time: "10:00", label: R}
+                - {id: p, time: "1:00"}
+                - {id: q, time: "7:00"}
+                - {id: s, time: "12:00"}
+              rows: [[R], [p, q, s]]
+            operations:
+              choose: {among: [p, q, s]}
+            goal: {later: {from: R, hours: [3]}}
+          key: [p]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip’s bread goes into the oven at the time on clock R. It bakes for 3 hours. Which clock shows when it is ready?
+            instruction: Tap the gap between two numbers for each hour the bread bakes, from 10 on.
+            lines: ["The riddle’s clocks again! First show the hops: the bread bakes for 3 hours."]
+            leading_question: "Put your finger on 10 and hop to the next number: that is one hour."
+            praise: "Three hops: 10 to 11, 11 to 12, 12 to 1."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [R-10]}}
+            marks:
+              tap: hop
+              tap_on: [R-1-2, R-2-3, R-3-4, R-4-5, R-5-6, R-6-7, R-7-8, R-8-9, R-9-10, R-10-11, R-11-12, R-12-1]
+              places:
+                - {place: R-10-11, mark: hop}
+                - {place: R-11-12, mark: hop}
+                - {place: R-12-1, mark: hop}
+              wrong:
+                - {place: R-9-10, mark: hop, trap: true, text: "You stand on 10. Your first hop goes from 10 to 11."}
+                - {place: R-10-11, mark: none, text: "Start at 10: the first hop goes from 10 to 11."}
+                - {place: R-12-1, mark: none, text: "After 12 the hops go on, to 1."}
+                - {place: R-1-2, mark: hop, text: "Count your hops: the bread bakes for 3 hours."}
+              otherwise: Put your finger on 10 and hop round, one gap for each hour.
+          - stage: box
+            statement:
+              - text: Pip’s bread goes into the oven at the time on clock R. It bakes for 3 hours. Which clock shows when it is ready?
+            instruction: Tap the clock that shows when the bread is ready.
+            lines: ["Now which clock shows where your last hop landed?"]
+            leading_question: After 12, where does the hop land?
+            praise: "1 o’clock! After 12 comes 1."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [R-12-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [p, q, s]
+              places:
+                - {place: R-10-11, mark: hop}
+                - {place: R-11-12, mark: hop}
+                - {place: R-12-1, mark: hop}
+                - {place: p, mark: loop}
+              wrong:
+                - {place: s, mark: loop, trap: true, text: "That counts 10 as a hop. Hop first: 11, 12, …"}
+                - {place: q, mark: loop, text: That is 3 hours back from 10. Is ready earlier or later?}
+              otherwise: Which clock shows where your last hop landed?
+          - stage: box
+            lines: [Why that clock? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "I hopped on from 10 and counted 3 hops: 11, 12, 1."
+                  right: true
+                  feedback: That’s it — hop round, and count the hops, not the start.
+                - text: I counted 10, 11, 12.
+                  feedback: "That counts 10 too. Hop first, then count: 11, 12, 1."
+                - text: Later is back round the clock.
+                  feedback: Later goes on round the clock, the way the hands go.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — hop round, and count the hops, not the start.
