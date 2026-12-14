@@ -1,0 +1,68 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat:
+# the widget draws the open board, the fish and the penguin, a step that leaves its trail, and the
+# child draws with the pen before tapping a number of the options; nothing of the drawing is
+# checked. It writes no key of its scene: modules' gate proves the scene by the kind solver, the
+# fewest steps to the fish, and maps the proof to the option whose option key it is.
+id: paths-cells-penguin-open-board
+statement:
+  - text: Each step moves the penguin one square up, down, left or right. What is the fewest steps to the fish?
+unknown: The fewest steps from the penguin to the fish.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      things:
+        fish: {picture: fish}
+      holds: {A3: fish}
+    view: flat
+    operations:
+      step: {cell: C1, figure: {picture: penguin}, trail: true}
+    goal:
+      step_on: {cell: A3}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "4", "5", "6", "8"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "8", key: 8}
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: "Count each square the penguin steps onto: is that all of them?"
+            - value: "5"
+              trap: off-by-one
+              text: Did you count the start square? Standing still is no step.
+            - value: "6"
+              trap: first-found-not-best
+              text: Is there a shorter way? Go straight up, then turn once.
+            - value: "8"
+              trap: ignored-condition
+              text: Not every square of the board — only the squares of one way to the fish.
+    simpler_case: The fish is one square up from the penguin. How many steps is that?
+leading_question: How many squares up is the fish, and how many to the right?
+techniques:
+  - draw
+  - count-in-order
+class: follow-the-way
+leak_phrases:
+  - four steps
+  - "4 steps"
+solution:
+  - text: "The fish is 2 squares up and 2 squares to the right. Up, up, right, right: that is 2 + 2 = 4 steps."
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 1
