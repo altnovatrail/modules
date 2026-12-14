@@ -1,0 +1,62 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr: the widget
+# draws the number machine and Pip's box of the answer's options, and the child may fill the tile
+# asked from Pip's box for their own work before tapping the answer beside the sheet, once a touch
+# on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing
+# of it is checked. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rules-expr-two-boxes-eight
+statement:
+  - text: Ines puts a number into the machine. It goes through both boxes, one after the other. Which number pops out?
+unknown: The number that comes out after both boxes.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["+5", "-3"], tiles: [8, null, "?"]}
+    box: [13, 16, 8, 11, 10]
+    goal: {tile: tile-3}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["13", "16", "8", "11", "10"]
+        check:
+          kind: choice
+          key: "10"
+          option_keys:
+            - {option: "13", key: 13}
+            - {option: "16", key: 16}
+            - {option: "8", key: 8}
+            - {option: "11", key: 11}
+            - {option: "10", key: 10}
+          trap_values:
+            - value: "13"
+              trap: stopped-early
+              text: That is after one box. Do the next.
+            - value: "16"
+              trap: wrong-operation
+              text: The second box takes away. Look again.
+            - value: "8"
+              trap: number-from-text
+              text: That one goes in. Follow both boxes.
+            - value: "11"
+              trap: off-by-one
+              text: Count back again, one at a time.
+    simpler_case: One box adds 5. What comes out when 8 goes in?
+leading_question: What comes out of the first box?
+techniques:
+  - point
+  - mark-off
+class: follow-the-rule
+leak_phrases:
+  - ten
+  - "10 comes out"
+  - gives 10
+solution:
+  - text: "8 add 5 is 13. 13 take away 3 is 10. The machine gives 10."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 2
