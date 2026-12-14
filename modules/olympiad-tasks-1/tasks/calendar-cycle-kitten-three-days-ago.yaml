@@ -1,0 +1,78 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-kitten-three-days-ago: the widget draws the wheel of the days with
+# the sheet yesterday by Sunday and the peg on it, which hops a day on or back by its buttons;
+# today, Monday, no sheet names. The child may draw on the sheet for their own work, and hop the
+# peg once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is
+# the pen's; nothing of it is checked, and the answer is an option tapped beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: calendar-cycle-kitten-three-days-ago
+statement:
+  - text: Yesterday was Sunday. Malik's kitten came home 3 days before today. On which day of the week did it come?
+givens:
+  - Yesterday was Sunday
+  - The kitten came 3 days before today
+unknown: The day of the week the kitten came home.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      today: mon
+      start: sun
+      sheets: [{at: sun, tag: yesterday}]
+    operations:
+      hop: {}
+    goal: {before: {days: 3}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Monday, Thursday, Friday, Saturday, Sunday]
+        check:
+          kind: choice
+          key: Friday
+          option_keys:
+            - {option: Monday, key: [mon]}
+            - {option: Thursday, key: [thu]}
+            - {option: Friday, key: [fri]}
+            - {option: Saturday, key: [sat]}
+            - {option: Sunday, key: [sun]}
+          trap_values:
+            - value: Monday
+              trap: stopped-early
+              text: That is today. Now count back.
+            - value: Thursday
+              trap: wrong-start
+              text: Count back from today, not yesterday.
+            - value: Saturday
+              trap: off-by-one
+              text: Do not count today as a day.
+            - value: Sunday
+              trap: wrong-start
+              text: That was yesterday. Find today first.
+    simpler_case: Today is Tuesday. Which day was 2 days before today?
+leading_question: If yesterday was Sunday, which day is today?
+techniques:
+  - work-backwards
+  - count-in-order
+class: count-on-the-calendar
+leak_phrases:
+  - came on a Friday
+  - came on Friday
+solution:
+  - text: "Yesterday was Sunday, so today is Monday. Count back 3 days: Sunday, Saturday, Friday. The kitten came on a Friday."
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 3
