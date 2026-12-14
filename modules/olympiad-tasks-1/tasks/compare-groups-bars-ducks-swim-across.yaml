@@ -1,0 +1,73 @@
+# A task of On your own of the lesson compare-groups, written by hand on the widget kind bars, the
+# twin of the topic's task compare-groups-ducks-swim-across: the widget draws the rows of pond A and
+# pond B, lined up, in place of the topic's picture, and moves ducks from one pond to the other by
+# its taps. The child may draw on the sheet for their own work, and move the ducks once a touch on a
+# task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it
+# is checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: compare-groups-bars-ducks-swim-across
+statement:
+  - text: Two ducks swim from pond B to pond A. How many more ducks are in pond B now?
+givens:
+  - Two ducks swim from pond B to pond A.
+unknown: How many more ducks pond B holds than pond A after the swim.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        duck: {picture: duck}
+      groups:
+        - {id: a, holder: pond, label: A, items: {duck: 3}}
+        - {id: b, holder: pond, label: B, items: {duck: 9}}
+      rows: aligned
+    operations:
+      move: [{from: b, to: a}]
+    goal: {difference: {a: {in: b}, b: {in: a}, after: [{move: {from: b, to: a, count: 2}}]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "6", "7", "12"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "6"
+              trap: answered-other-question
+              text: That was before the ducks swam.
+            - value: "4"
+              trap: ignored-condition
+              text: Both ponds change when the ducks swim.
+            - value: "7"
+              trap: answered-other-question
+              text: That is all the ducks in pond B.
+            - value: "12"
+              trap: wrong-operation
+              text: Do not add the two ponds.
+    simpler_case: Pond A has 1 duck and pond B has 6. One duck swims from B to A. How many more ducks are in B now?
+leading_question: How many ducks are in each pond after the swim?
+techniques:
+  - point
+  - act-it-out
+  - draw
+class: compare-by-pairs
+leak_phrases:
+  - "2 more ducks"
+  - two more ducks
+solution:
+  - text: "Pond B loses 2 ducks: 9 - 2 = 7. Pond A gets 2 ducks: 3 + 2 = 5. Now pond B has 7 - 5 = 2 more ducks."
+skills:
+  primary:
+    - compare-groups
+band: grade-1
+difficulty: 4
