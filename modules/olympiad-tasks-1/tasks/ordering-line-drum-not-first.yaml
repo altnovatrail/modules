@@ -1,0 +1,78 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind line, the twin of
+# the topic's task ordering-drum-not-first: the widget draws the drum, the two question marks, Tam
+# and Liv, and Pip's box of the task's options, and the child may fill the question marks for their
+# own work before tapping a name beside the sheet, once a touch on a task of a choice reaches the
+# widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: ordering-line-drum-not-first
+statement:
+  - text: Four children wait to play the drum. Max and Ida are hidden by question marks. Max is not first. Who stands second?
+unknown: Who stands second, counted from the drum.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 5
+      first: 0
+      things:
+        drum: {picture: drum}
+        tam: {picture: boy, name: Tam}
+        liv: {picture: girl, name: Liv}
+        max: {picture: boy, name: Max}
+        ida: {picture: girl, name: Ida}
+        untold: {words: It cannot be told}
+      holds: [drum, "?", "?", tam, liv]
+      box: [ida, liv, max, tam, untold]
+      clues:
+        - {id: max-not-first, name: max, not: [1]}
+    operations:
+      fill: {}
+      choose: {}
+    goal:
+      order: {who: 2}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Ida, Liv, Max, Tam, It cannot be told]
+        check:
+          kind: choice
+          key: Max
+          option_keys:
+            - {option: Ida, key: [box-ida]}
+            - {option: Liv, key: [box-liv]}
+            - {option: Max, key: [box-max]}
+            - {option: Tam, key: [box-tam]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Ida
+              trap: ignored-condition
+              text: Max is not first. Read the clue again.
+            - value: Tam
+              trap: reversed-relation
+              text: The drum is at the front.
+            - value: Liv
+              trap: ignored-condition
+              text: The question marks come first, then Tam and Liv.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The clue leaves one place for Max.
+    simpler_case: Max and Ida stand in a line. Ida is not first. Who is second?
+leading_question: Which places do the question marks stand in?
+techniques:
+  - draw
+  - try
+class: put-in-order
+leak_phrases:
+  - Max is second
+  - Max stands second
+solution:
+  - text: The drum is at the front. The two question marks are the first and second places. Max is not first, so Ida is first and Max is second.
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 3
