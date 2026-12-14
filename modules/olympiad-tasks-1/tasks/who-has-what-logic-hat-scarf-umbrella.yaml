@@ -1,0 +1,76 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-hat-scarf-umbrella: the widget draws the table of the three
+# children and their things, the line of pairs under the children, and Pip's box of the task's
+# options. The child may tick the table with the pen for their own work, and fill the line once a
+# touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's;
+# nothing of it is checked, and the answer is an option tapped beside the sheet. It writes no key of
+# its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: who-has-what-logic-hat-scarf-umbrella
+statement:
+  - text: Yuki, Oskar and Priya each pick one thing. The things are a hat, a scarf and an umbrella. Oskar picks the scarf. Yuki does not pick the umbrella. What does Priya pick?
+givens:
+  - The things are a hat, a scarf and an umbrella.
+  - Oskar picks the scarf.
+  - Yuki does not pick the umbrella.
+unknown: Which thing Priya picks.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: yuki, name: Yuki}, {id: oskar, name: Oskar}, {id: priya, name: Priya}]
+    what: [{id: hat, picture: hat}, {id: scarf, picture: scarf}, {id: umbrella, picture: umbrella}]
+    clues:
+      - {id: oskar-scarf, who: oskar, has: scarf}
+      - {id: yuki-no-umbrella, who: yuki, not: umbrella}
+    table: true
+    words: {untold: It cannot be told, none: Nothing}
+    box: [hat, scarf, untold, umbrella, none]
+    operations:
+      fill: {into: who}
+    goal: {match: {what: priya}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Hat, Scarf, It cannot be told, Umbrella, Nothing]
+        check:
+          kind: choice
+          key: Umbrella
+          option_keys:
+            - {option: Hat, key: [box-hat]}
+            - {option: Scarf, key: [box-scarf]}
+            - {option: It cannot be told, key: untold}
+            - {option: Umbrella, key: [box-umbrella]}
+            - {option: Nothing, key: [box-none]}
+          trap_values:
+            - value: Hat
+              trap: reversed-relation
+              text: Yuki does not pick the umbrella.
+            - value: Scarf
+              trap: answered-other-question
+              text: The scarf is Oskar's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the two clues.
+            - value: Nothing
+              trap: ignored-condition
+              text: Each child picks one thing.
+    simpler_case: "Ana and Ben each pick one: a cap or a sock. Ana does not pick the cap. What does Ben pick?"
+leading_question: Which thing can Yuki still pick?
+techniques:
+  - make-a-table
+  - mark-off
+class: match-by-clues
+leak_phrases:
+  - Priya picks the umbrella
+  - Priya has the umbrella
+  - Priya's umbrella
+solution:
+  - text: Oskar has the scarf. Yuki has no umbrella, so Yuki has the hat. Only the umbrella is left. Priya picks the umbrella.
+skills:
+  primary:
+    - who-has-what
+band: grade-1
+difficulty: 2

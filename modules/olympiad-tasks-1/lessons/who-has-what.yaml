@@ -1,0 +1,379 @@
+# The lesson of the topic who-has-what, written by hand to the reference lessons of grade 1: the
+# Riddle on a table of three children and their pets, the Key on a table of three children and their
+# toys with the line of pairs under it, the Fork on four houses in a row, of the widget kind logic,
+# the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's table again. The child taps the cells of the table, a tick and then a cross, and the
+# names of Pip's box, rung by the program, writes the pairs on the line by the widget's own taps — a
+# slot, then a name —, and tries a house for a child in Pip's panel; the program judges each step by
+# its expected marks, by the widget's state or by the picks, at once and with no AI; the pen is the
+# child's own and nothing reads it. The Key lays one scene for its four steps, so the ticks and
+# crosses of its first steps stay where they were put; a tap on a name with no slot chosen fills
+# nothing there, so the state its last step expects holds no name chosen. The Fork's answer stands
+# on a scene of its own, the same row with the goal and no supposition. The scenes of logic are
+# those of the lesson of who has what among the vectors of the kind in the release of widgets the
+# module pins, and modules' gate proves the key of each scene by its kind solver.
+id: who-has-what
+title: Who has what
+skills: [who-has-what]
+class: match-by-clues
+technique: make-a-table
+for_adult:
+  idea: Two groups matched one to one; a table of names and things holds every clue, and one tick rules out a whole row and a whole column.
+  drawing:
+    text: "The children down the side, the things along the top; a tick for “has”, a cross for “has no”; after a tick, cross out the rest of its row and its column; a row with one empty cell gets its tick there; read the answer off the column of the thing asked."
+  ask:
+    - Which clue tells for sure?
+    - Can anyone else have it now?
+    - Which cell is left in this row?
+  mistakes:
+    - mistake: Answers from one clue
+      say: “Did you use every clue?”
+    - mistake: Reads “has no” as “has”
+      say: '“Read it again: is that a tick or a cross?”'
+    - mistake: Names the child of the first clue
+      say: “Whose thing does the question ask?”
+    - mistake: Picks one child where two still fit
+      say: “Could the other one have it too? Then it cannot be told.”
+  avoid:
+    - fill the table for the child
+    - say the answer
+    - skip the crosses after a tick
+  game: Three cups and three small toys hidden under them; give one clue at a time — “the car is not under the red cup” — and the child lifts a cup only when the clues tell for sure.
+  praise: The way, not the answer — “Your cross there told you the last one.”
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            who: [{id: nia, name: Nia}, {id: otto, name: Otto}, {id: suri, name: Suri}]
+            what: [{id: cat, picture: cat}, {id: frog, picture: frog}, {id: hen, picture: hen}]
+            clues:
+              - {id: otto-frog, who: otto, has: frog}
+              - {id: nia-no-hen, who: nia, not: hen}
+            table: true
+            box: [nia, otto, suri]
+            goal: {match: {whose: hen}}
+          key: [box-suri]
+        key:
+          scene:
+            who: [{id: kit, name: Kit}, {id: remy, name: Remy}, {id: zuri, name: Zuri}]
+            what: [{id: drum, picture: drum}, {id: kite, picture: kite}, {id: robot, picture: robot}]
+            clues:
+              - {id: zuri-kite, who: zuri, has: kite}
+              - {id: kit-no-robot, who: kit, not: robot}
+            table: true
+            box: [kit, remy, zuri]
+            operations:
+              fill: {into: what}
+            goal: {match: {whose: robot}}
+          key: [box-remy]
+        fork:
+          scene:
+            who: [{id: lio, name: Lio}, {id: mae, name: Mae}, {id: teo, name: Teo}, {id: una, name: Una}]
+            what: {row: {picture: house, count: 4}}
+            given: {una: "4"}
+            clues:
+              - {id: mae-not-next-una, who: mae, not-next-to: una}
+              - {id: teo-not-next-mae, who: teo, not-next-to: mae}
+            box: [lio, mae, teo]
+            operations:
+              fill: {into: what}
+              suppose: {}
+        fork_answer:
+          scene:
+            who: [{id: lio, name: Lio}, {id: mae, name: Mae}, {id: teo, name: Teo}, {id: una, name: Una}]
+            what: {row: {picture: house, count: 4}}
+            given: {una: "4"}
+            clues:
+              - {id: mae-not-next-una, who: mae, not-next-to: una}
+              - {id: teo-not-next-mae, who: teo, not-next-to: mae}
+            box: [lio, mae, teo]
+            goal: {match: {at: "3"}}
+          key: [box-teo]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Nia, Otto and Suri each have one pet: a cat, a frog and a hen. Otto has the frog. Nia has no hen. Who has the hen?"
+            instruction: Tap the name in Pip’s box you think has the hen.
+            lines: ["My friends came to the toy swap, and I lost my list! Who has the hen? Just try — there is no score for this one."]
+            leading_question: Who could have the hen? Read each clue.
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:hen"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Kit, Remy and Zuri each take one toy: a drum, a kite and a robot. Zuri takes the kite. Kit does not take the robot. Who takes the robot?"
+            instruction: "Put each clue into the table: tap a cell once for ✓, twice for ✗."
+            lines: ["Each clue tells one thing for sure. A tick for “takes”, a cross for “not”."]
+            leading_question: A clue that says “takes” is a tick, and a “not” is a cross. Start with Zuri.
+            praise: "Yes: a tick for “takes”, a cross for “not”. That is all the two clues say for sure."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:zuri"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:kit:drum", "cell:kit:kite", "cell:kit:robot", "cell:remy:drum", "cell:remy:kite", "cell:remy:robot", "cell:zuri:drum", "cell:zuri:kite", "cell:zuri:robot"]
+              places:
+                - {place: "cell:zuri:kite", mark: tick}
+                - {place: "cell:kit:robot", mark: cross}
+              wrong:
+                - {place: "cell:kit:robot", mark: tick, trap: true, text: "Read it again: Kit does not take the robot. A “not” is a cross."}
+                - {place: "cell:zuri:drum", mark: tick, text: Which toy does the first clue give Zuri?}
+                - {place: "cell:zuri:robot", mark: tick, text: Which toy does the first clue give Zuri?}
+                - {place: "cell:zuri:kite", mark: cross, text: "Zuri takes the kite: that is a tick."}
+                - {place: "cell:zuri:kite", mark: none, text: The first clue tells for sure what Zuri takes. Put its tick in.}
+                - {place: "cell:kit:robot", mark: none, text: The second clue has a “not”. Put its cross in Kit’s row.}
+              otherwise: "Put in only what the two clues say: a tick for “takes”, a cross for “not”."
+          - stage: key
+            role: try
+            statement:
+              - text: "Kit, Remy and Zuri each take one toy: a drum, a kite and a robot. Zuri takes the kite. Kit does not take the robot. Who takes the robot?"
+            instruction: Cross out what Zuri’s tick rules out.
+            lines: ["One child, one toy. If Zuri has the kite, what else is out? Tap a cell twice for a cross."]
+            leading_question: Zuri has the kite. Can anyone else take it? Can Zuri take another toy?
+            praise: Yes! One tick crossed out a whole row and a whole column.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:kite"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:kit:drum", "cell:kit:kite", "cell:remy:drum", "cell:remy:kite", "cell:remy:robot", "cell:zuri:drum", "cell:zuri:robot"]
+              places:
+                - {place: "cell:zuri:kite", mark: tick}
+                - {place: "cell:kit:robot", mark: cross}
+                - {place: "cell:zuri:drum", mark: cross}
+                - {place: "cell:zuri:robot", mark: cross}
+                - {place: "cell:kit:kite", mark: cross}
+                - {place: "cell:remy:kite", mark: cross}
+              wrong:
+                - {place: "cell:kit:kite", mark: tick, text: "Zuri has the kite. One toy, one child: can anyone else take it?"}
+                - {place: "cell:remy:kite", mark: tick, text: "Zuri has the kite. One toy, one child: can anyone else take it?"}
+                - {place: "cell:zuri:drum", mark: tick, text: Zuri has the kite already. Can she take a second toy?}
+                - {place: "cell:zuri:robot", mark: tick, text: Zuri has the kite already. Can she take a second toy?}
+                - {place: "cell:remy:robot", mark: cross, text: Does a clue say Remy has no robot? Cross out only what Zuri’s tick rules out.}
+                - {place: "cell:kit:kite", mark: none, text: Can Kit or Remy take the kite too? Zuri has it.}
+                - {place: "cell:remy:kite", mark: none, text: Can Kit or Remy take the kite too? Zuri has it.}
+                - {place: "cell:zuri:drum", mark: none, text: Zuri has one toy. Cross out the rest of her row.}
+                - {place: "cell:zuri:robot", mark: none, text: Zuri has one toy. Cross out the rest of her row.}
+              otherwise: "Cross out what Zuri’s tick rules out: the rest of her row and the rest of the kite’s column."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Kit, Remy and Zuri each take one toy: a drum, a kite and a robot. Zuri takes the kite. Kit does not take the robot. Who takes the robot?"
+            instruction: Tap the name in Pip’s box who takes the robot.
+            lines: ["Now look down the robot’s column. Who takes the robot? Tap the name."]
+            leading_question: "Read the robot’s column: whose cell has no cross?"
+            praise: Remy! The robot’s column has two crosses — Remy’s cell is the one left.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:robot"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-kit, box-remy, box-zuri]
+              places:
+                - {place: "cell:zuri:kite", mark: tick}
+                - {place: "cell:kit:robot", mark: cross}
+                - {place: "cell:zuri:drum", mark: cross}
+                - {place: "cell:zuri:robot", mark: cross}
+                - {place: "cell:kit:kite", mark: cross}
+                - {place: "cell:remy:kite", mark: cross}
+                - {place: box-remy, mark: loop}
+              wrong:
+                - {place: box-zuri, mark: loop, trap: true, text: "Zuri takes the kite — that was the first clue. The question asks about the robot: go down its column."}
+                - {place: box-kit, mark: loop, text: "Kit does not take the robot: there is a cross in Kit’s row under it."}
+              otherwise: "Read the robot’s column: whose cell has no cross?"
+          - stage: key
+            role: record
+            statement:
+              - text: "Kit, Remy and Zuri each take one toy: a drum, a kite and a robot. Zuri takes the kite. Kit does not take the robot. Who takes the robot?"
+            instruction: Tap the slot under a toy, then the child who takes it.
+            lines: ["Now write it as in your notebook: under each toy, the child who takes it."]
+            leading_question: Kit’s row has one cell with no cross. Which toy is it?
+            praise: Kit — the drum, Zuri — the kite, Remy — the robot. One toy each.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:kit"]}}
+            state:
+              state: {pairs: {kit: drum, remy: robot, zuri: kite}, chosen: null}
+              wrong:
+                - state: {pairs: {}, chosen: null}
+                  text: Tap the slot under a toy, then the name of the child who takes it.
+                - state: {pairs: {kit: robot, remy: drum, zuri: kite}, chosen: null}
+                  text: Kit does not take the robot — see the cross. Which toy is left in Kit’s row?
+                - state: {pairs: {kit: kite, remy: robot, zuri: drum}, chosen: null}
+                  text: "Zuri takes the kite: the first clue."
+                - state: {pairs: {kit: kite, remy: drum, zuri: robot}, chosen: null}
+                  text: "Zuri takes the kite: the first clue."
+                - state: {pairs: {kit: drum, remy: kite, zuri: robot}, chosen: null}
+                  text: "Zuri takes the kite: the first clue."
+                - state: {pairs: {kit: robot, remy: kite, zuri: drum}, chosen: null}
+                  text: "Zuri takes the kite: the first clue."
+              otherwise: "Each toy needs its child. Read each row: which cell is left with no cross?"
+          - stage: fork
+            statement:
+              - text: Lio, Mae, Teo and Una live in four houses in a row. Una lives at the right end. Mae does not live next to Una. Teo does not live next to Mae. Who lives in house 3?
+            instruction: Where can Mae live? Try a house in Pip’s panel.
+            lines: ["Una is in house 4. Try a house for Mae — I’ll lay it in, and show where a clue breaks."]
+            leading_question: Una lives here. Which house is next to hers?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["4"]}}
+            fork:
+              options:
+                - text: Mae in house 3
+                  move: {suppose: {pairs: {mae: "3"}}}
+                  feedback: Mae would live next to Una. The clue says not.
+                - text: Mae in house 2
+                  move: {suppose: {pairs: {mae: "2"}}}
+                  feedback: Mae fits — but then where can Teo go? Teo cannot live next to Mae.
+                - text: Mae in house 1
+                  move: {suppose: {pairs: {mae: "1"}}}
+                  right: true
+                  feedback: Every clue holds! Lio and Teo fit in the houses left.
+          - stage: fork
+            statement:
+              - text: Lio, Mae, Teo and Una live in four houses in a row. Una lives at the right end. Mae does not live next to Una. Teo does not live next to Mae. Who lives in house 3?
+            instruction: Tap the name in Pip’s box who lives in house 3.
+            lines: ["Mae in house 1 fits every clue. So who lives in house 3?"]
+            leading_question: "Read the try that fit: who was in this house?"
+            praise: Teo! Mae is in house 1, so Teo cannot be in house 2.
+            view: {scene: fork_answer, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["3"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-lio, box-mae, box-teo]
+              places:
+                - {place: box-teo, mark: loop}
+              wrong:
+                - {place: box-mae, mark: loop, trap: true, text: Mae lives in house 1. The question asks about house 3.}
+                - {place: box-lio, mark: loop, text: "Lio lives in house 2, next to Mae. Who is left for house 3?"}
+              otherwise: "Read the try that fit: who was in house 3?"
+  - task: who-has-what-logic-hat-scarf-umbrella
+  - task: who-has-what-logic-park-toys
+  - task: who-has-what-logic-pets-no-mouse
+  - task: who-has-what-logic-mountains-left-end
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: who-has-what, label: Who has what}, {id: ordering, label: Who is first}, {id: attributes, label: Find it by its signs}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Ida, Jo and Kai each bring one fruit: an apple, a pear and a plum. Jo brings the pear. Ida brings no plum. What does Kai bring?", signs: {class: who-has-what}}
+                  - {id: th1, text: Leo is taller than Max. Max is taller than Sam. Who is the tallest?, signs: {class: ordering}}
+                  - {id: th2, text: Which creature has horns but no hat?, signs: {class: attributes}}
+            choose: {}
+            goal: {signs: {sign: class, is: who-has-what}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for two groups, one thing each, and clues of “has” and “has no”.
+            praise: Yes! Two groups — children and fruit —, one each, and clues of “brings” and “no”.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one puts names in one line — it is Who is first.}
+                - {state: {chosen: [th2]}, text: That one checks each creature’s signs — it is Find it by its signs.}
+              otherwise: "Look again: which one has two groups, one thing each, and clues of “has” and “has no”?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            who: [{id: nia, name: Nia}, {id: otto, name: Otto}, {id: suri, name: Suri}]
+            what: [{id: cat, picture: cat}, {id: frog, picture: frog}, {id: hen, picture: hen}]
+            clues:
+              - {id: otto-frog, who: otto, has: frog}
+              - {id: nia-no-hen, who: nia, not: hen}
+            table: true
+            box: [nia, otto, suri]
+            goal: {match: {whose: hen}}
+          key: [box-suri]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Nia, Otto and Suri each have one pet: a cat, a frog and a hen. Otto has the frog. Nia has no hen. Who has the hen?"
+            instruction: "Fill the whole table: the clues, then the crosses, then the cell that is left."
+            lines: ["The riddle again! Now you have a trick for it: make the table."]
+            leading_question: "Otto has the frog: a tick. Then cross out the rest of his row and the frog’s column."
+            praise: "The whole table: one tick in each row and each column."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:otto"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:nia:cat", "cell:nia:frog", "cell:nia:hen", "cell:otto:cat", "cell:otto:frog", "cell:otto:hen", "cell:suri:cat", "cell:suri:frog", "cell:suri:hen"]
+              places:
+                - {place: "cell:nia:cat", mark: tick}
+                - {place: "cell:otto:frog", mark: tick}
+                - {place: "cell:suri:hen", mark: tick}
+                - {place: "cell:nia:frog", mark: cross}
+                - {place: "cell:nia:hen", mark: cross}
+                - {place: "cell:otto:cat", mark: cross}
+                - {place: "cell:otto:hen", mark: cross}
+                - {place: "cell:suri:cat", mark: cross}
+                - {place: "cell:suri:frog", mark: cross}
+              wrong:
+                - {place: "cell:nia:hen", mark: tick, trap: true, text: Nia has no hen. That is a cross.}
+                - {place: "cell:otto:cat", mark: tick, text: "Otto has the frog: one pet each."}
+                - {place: "cell:otto:hen", mark: tick, text: "Otto has the frog: one pet each."}
+                - {place: "cell:nia:frog", mark: tick, text: Otto has the frog. Can anyone else have it?}
+                - {place: "cell:suri:frog", mark: tick, text: Otto has the frog. Can anyone else have it?}
+                - {place: "cell:nia:hen", mark: none, text: The second clue has a “no”. Put its cross in.}
+              otherwise: One tick in each row and each column. Put in the clues first, then cross out, then tick the cell that is left.
+          - stage: box
+            statement:
+              - text: "Nia, Otto and Suri each have one pet: a cat, a frog and a hen. Otto has the frog. Nia has no hen. Who has the hen?"
+            instruction: Tap the name in Pip’s box who has the hen.
+            lines: ["The table is full. Who has the hen? Tap the name."]
+            leading_question: "Read the hen’s column: where is its tick?"
+            praise: Suri! The hen’s column has its tick in Suri’s row.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:hen"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-nia, box-otto, box-suri]
+              places:
+                - {place: "cell:nia:cat", mark: tick}
+                - {place: "cell:otto:frog", mark: tick}
+                - {place: "cell:suri:hen", mark: tick}
+                - {place: "cell:nia:frog", mark: cross}
+                - {place: "cell:nia:hen", mark: cross}
+                - {place: "cell:otto:cat", mark: cross}
+                - {place: "cell:otto:hen", mark: cross}
+                - {place: "cell:suri:cat", mark: cross}
+                - {place: "cell:suri:frog", mark: cross}
+                - {place: box-suri, mark: loop}
+              wrong:
+                - {place: box-nia, mark: loop, text: "Nia has no hen: look at the cross in her row."}
+                - {place: box-otto, mark: loop, text: "Otto has the frog: one pet each."}
+              otherwise: "Read the hen’s column: where is its tick?"
+          - stage: box
+            lines: [Why Suri? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "One tick in each row and each column: the hen’s column had one cell left"
+                  right: true
+                  feedback: That’s it — one tick crosses out a row and a column.
+                - text: Nia has no hen, so it must be Otto
+                  feedback: Otto has the frog — one pet each. Look at the cross in his row.
+                - text: Suri is the last name in the list
+                  feedback: The order of the names tells nothing. Read the hen’s column.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — one tick crosses out a row and a column.
