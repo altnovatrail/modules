@@ -1,0 +1,329 @@
+# The lesson of the topic cubes-and-dice, written by hand to the reference lessons of grade 1: the
+# Riddle on a building of four squares, the Key on a building of five squares with a cube nobody
+# can see, the Fork on a die and its bottom laid flat, of the widget kind solids, the four tasks of
+# On your own, Recognize over cards of the kind cards, then the Box on the Riddle's building again.
+# The child taps the cubes in sight, rung or crossed out by the program, and the cards of Pip's
+# box, writes the cubes of each square on the plan by the widget's own taps, and tries what is on
+# the die's bottom in Pip's panel; the program judges each step by its expected marks, by the
+# widget's state or by the picks, at once and with no AI; the pen is the child's own and nothing
+# reads it. The Key's first three steps stand on one scene that keeps room for the plan, and its
+# fourth on a scene of its own that lays the plan there, the cubes and the card marked before
+# staying where they were. The scenes of solids are those of the lesson of cubes and dice among
+# the vectors of the kind in the release of widgets the module pins, and modules' gate proves the
+# key of each scene by its kind solver.
+id: cubes-and-dice
+title: Cubes and dice
+skills: [cubes-and-dice]
+class: count-what-hides
+technique: count-in-order
+for_adult:
+  idea: Count tower by tower, from the top cube down to the table — a cube high up must stand on something, so it tells of a cube you cannot see. On a die, the top and the bottom make 7, and so do the front and the back.
+  drawing:
+    text: Draw the floor’s squares from above and write in each how many cubes stand on it, then add them up.
+  ask:
+    - Could this cube float in the air?
+    - How many cubes are in this tower, down to the table?
+    - What makes 7 with the top?
+  mistakes:
+    - mistake: Counts only the cubes in sight
+      say: “What holds up this cube?”
+    - mistake: Counts the towers or the squares
+      say: “Count the cubes, not the squares.”
+    - mistake: Misses a cube
+      say: “Point and count again, tower by tower.”
+    - mistake: Answers another face
+      say: “Which face is across from the one asked?”
+    - mistake: Answers 7
+      say: “7 is the two faces together.”
+  avoid:
+    - count for the child
+    - take the building apart before the child has counted
+    - say the answer
+  game: Build with real cubes, hide one under others, and let the child count; turn a real die over and check that the top and the bottom make 7.
+  praise: The way, not the answer — “You found the cube nobody can see.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            building: {rows: [[2, 2], [1, 1]]}
+            ground: [back-1, back-2, front-1, front-2]
+            box: [{number: 4}, {number: 5}, {number: 6}]
+            goal: {count: true}
+          key: 6
+        key:
+          scene:
+            building: {rows: [[2, 2, 1], [0, 1, 1]]}
+            ground: [back-1, back-2, back-3, front-2, front-3]
+            box: [{number: 1}, {number: 2}, {number: 3}, {number: 5}, {number: 6}, {number: 7}]
+            room: [plan]
+            goal: {count: true}
+          key: 7
+        plan:
+          scene:
+            building: {rows: [[2, 2, 1], [0, 1, 1]]}
+            ground: [back-1, back-2, back-3, front-2, front-3]
+            plan: true
+            box: [{number: 1}, {number: 2}, {number: 3}, {number: 5}, {number: 6}, {number: 7}]
+            room: [plan]
+            goal: {plan: true}
+          key: 5
+        fork:
+          scene:
+            dice:
+              - {id: die, top: 6, front: 4, right: 5}
+            faces:
+              - {id: bottom, of: die, face: bottom, label: bottom}
+            box: [{number: 2}, {number: 3}, {number: 5}]
+            suppose: true
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Each cube stands on the table or on a cube. Pip’s building stands on 4 squares, two in front and two behind. How many cubes are there?
+            instruction: Tap the card you think.
+            lines: ["I built a little house of cubes on 4 squares. How many cubes did I use? Just try — there is no score for this one."]
+            leading_question: Count this tower from its top cube down to the table.
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Each cube stands on the table or on a cube. Pip’s building stands on 5 squares: three behind, and two in front on the right. How many cubes are there?"
+            instruction: Tap a cube that must stand on a cube you cannot see.
+            lines: ["Every cube stands on the table or on another cube. One cube here stands on a cube nobody can see. Tap it, and I’ll ring it."]
+            leading_question: This tower has 2 cubes, and you can see both. Is there a cube high up whose cube below you cannot see?
+            praise: "Yes! Nobody can see what this cube stands on — but a cube cannot float. A cube hides under it."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-1-1, back-1-2, back-2-2, back-3-1, front-2-1, front-3-1]
+              places:
+                - {place: back-2-2, mark: loop}
+              wrong:
+                - {place: back-1-2, mark: loop, text: Look under it. You can see the cube it stands on.}
+                - {place: back-1-1, mark: loop, text: This one stands on the table. Look higher up.}
+                - {place: back-3-1, mark: loop, text: This one stands on the table. Look higher up.}
+                - {place: front-2-1, mark: loop, text: This one stands on the table. Look higher up.}
+                - {place: front-3-1, mark: loop, text: This one stands on the table. Look higher up.}
+              otherwise: Which cube stands high up with no cube under it in sight?
+          - stage: key
+            role: try
+            statement:
+              - text: "Each cube stands on the table or on a cube. Pip’s building stands on 5 squares: three behind, and two in front on the right. How many cubes are there?"
+            instruction: Tap each other cube you can see to cross it out. Tap again to take a cross off.
+            lines: ["Now mark what you can see: cross out each cube, tower by tower, from the top down to the table."]
+            leading_question: Start here, and go tower by tower, down to the table.
+            praise: Five crossed out and one ringed — every cube you can see is marked.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [back-1-1, back-1-2, back-3-1, front-2-1, front-3-1]
+              places:
+                - {place: back-2-2, mark: loop}
+                - {place: back-1-1, mark: cross_out}
+                - {place: back-1-2, mark: cross_out}
+                - {place: back-3-1, mark: cross_out}
+                - {place: front-2-1, mark: cross_out}
+                - {place: front-3-1, mark: cross_out}
+              wrong:
+                - {place: back-1-1, mark: none, text: Count the tower at the back on the left down to the table. Is its bottom cube crossed out?}
+              otherwise: Point at each tower and count down to the table. Is a cube you can see not crossed out yet?
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Each cube stands on the table or on a cube. Pip’s building stands on 5 squares: three behind, and two in front on the right. How many cubes are there?"
+            instruction: Tap the card that tells how many cubes there are.
+            lines: ["You crossed out the cubes you can see, and ringed one more. How many cubes does my building have? Tap the card."]
+            leading_question: What holds this cube up?
+            praise: "7! Six you can see, and one hidden under the cube you ringed."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-2-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-1, box-2, box-3, box-5, box-6, box-7]
+              places:
+                - {place: back-2-2, mark: loop}
+                - {place: back-1-1, mark: cross_out}
+                - {place: back-1-2, mark: cross_out}
+                - {place: back-3-1, mark: cross_out}
+                - {place: front-2-1, mark: cross_out}
+                - {place: front-3-1, mark: cross_out}
+                - {place: box-7, mark: loop}
+              wrong:
+                - {place: box-6, mark: loop, trap: true, text: You counted every cube you can see. What holds up the cube you ringed?}
+                - {place: box-5, mark: loop, text: That is the squares. Count the cubes.}
+              otherwise: Count again, tower by tower, from the top cube down to the table.
+          - stage: key
+            role: record
+            statement:
+              - text: "Each cube stands on the table or on a cube. Pip’s building stands on 5 squares: three behind, and two in front on the right. How many cubes are there?"
+            instruction: Tap a square of the plan, then the card of how many cubes stand on it.
+            lines: ["Now draw it as in your notebook: the floor seen from above, and on each square how many cubes stand there."]
+            leading_question: Count the tower on this square from its top cube down to the table.
+            praise: "2, 2 and 1 behind, 1 and 1 in front: 7, the hidden cube too."
+            view: {scene: plan, moves: []}
+            hint: {handle: highlight, arguments: {parts: [plan-back-2]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, filled: {back-1: 2, back-2: 2, back-3: 1, front-2: 1, front-3: 1}}
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, filled: {}}
+                  text: Tap a square of the plan, then the card of how many cubes stand on it.
+                - state: {painted: {}, chosen: null, eye: null, filled: {back-1: 2, back-2: 1, back-3: 1, front-2: 1, front-3: 1}}
+                  text: Count down from the top cube to the table. Can a cube float?
+                - state: {painted: {}, chosen: null, eye: null, filled: {back-1: 1, back-2: 2, back-3: 1, front-2: 1, front-3: 1}}
+                  text: Count the tower at the back on the left from its top cube down to the table.
+              otherwise: "Each framed square needs a number: count each tower down to the table."
+          - stage: fork
+            statement:
+              - text: On a die, the top and the bottom always add up to 7. What is on the bottom of Pip’s die?
+            instruction: What shall Pip try on the bottom? Tap your choice in Pip’s panel.
+            lines: [Let’s put each choice on the bottom of my die and see if it fits.]
+            leading_question: "Hold up fingers: what makes 7 with the top?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [die-top]}}
+            fork:
+              options:
+                - text: "3 dots"
+                  move: {suppose: {face: bottom, dots: 3}}
+                  feedback: "6 and 3 make 9, not 7. 3 goes with the 4 in front."
+                - text: "6 dots"
+                  move: {suppose: {face: bottom, dots: 6}}
+                  feedback: The top shows 6 already. A die has one 6.
+                - text: "1 dot"
+                  move: {suppose: {face: bottom, dots: 1}}
+                  right: true
+                  feedback: "6 and 1 make 7. That fits!"
+          - stage: fork
+            statement:
+              - text: The front and the back add up to 7 too. How many dots are on the back?
+            instruction: Tap the card of the dots on the back.
+            lines: ["The bottom has 1. Now the back: it is across from the front. Tap its card."]
+            leading_question: Which face is across from the back? Count its dots.
+            praise: "3! The front has 4, and 4 and 3 make 7."
+            view: {scene: fork, moves: [{suppose: {face: bottom, dots: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [die-front]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-2, box-3, box-5]
+              places:
+                - {place: box-3, mark: loop}
+              wrong:
+                - {place: box-5, mark: loop, text: "5 is the right face, and you can see it. The back is across from the front."}
+                - {place: box-2, mark: loop, text: "2 goes with the right face’s 5. Look at the front."}
+              otherwise: Which face is across from the back?
+  - task: cubes-and-dice-solids-tower-behind
+  - task: cubes-and-dice-solids-kofi-three-towers
+  - task: cubes-and-dice-solids-five-squares-hidden
+  - task: cubes-and-dice-solids-die-back-face
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: cubes-and-dice, label: Cubes and dice}, {id: views, label: "Seen from above, from behind"}, {id: figure-counting, label: How many triangles or squares}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Each cube stands on the table or on a cube. How many cubes are in Ben’s building?, signs: {class: cubes-and-dice}}
+                  - {id: th1, text: What does the building look like from above?, signs: {class: views}}
+                  - {id: th2, text: How many squares are in the picture?, signs: {class: figure-counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: cubes-and-dice}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for cubes to count, or a die.
+            praise: Yes! A building of cubes, and how many cubes — the hidden ones too.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one asks what the building looks like — it is Seen from above, from behind."}
+                - {state: {chosen: [th2]}, text: That one counts squares in a flat figure — it is How many triangles or squares.}
+              otherwise: "Look again: which one counts cubes, the hidden ones too?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            building: {rows: [[2, 2], [1, 1]]}
+            ground: [back-1, back-2, front-1, front-2]
+            box: [{number: 4}, {number: 5}, {number: 6}]
+            goal: {count: true}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Each cube stands on the table or on a cube. Pip’s building stands on 4 squares, two in front and two behind. How many cubes are there?
+            instruction: Tap the cube that stands on a cube you cannot see.
+            lines: ["My little house again! First: which cube stands on a cube nobody can see? Tap it."]
+            leading_question: This tower has 2 cubes, and you can see both. Which cube high up stands on a cube you cannot see?
+            praise: Yes! Nobody can see what it stands on, so a cube hides under it.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-1-2, back-2-1, back-2-2, front-1-1, front-2-1]
+              places:
+                - {place: back-1-2, mark: loop}
+              wrong:
+                - {place: back-2-2, mark: loop, text: Look under it. You can see the cube it stands on.}
+                - {place: back-2-1, mark: loop, text: This one stands on the table. Look higher up.}
+                - {place: front-1-1, mark: loop, text: This one stands on the table. Look higher up.}
+                - {place: front-2-1, mark: loop, text: This one stands on the table. Look higher up.}
+              otherwise: Which cube stands high up with no cube under it in sight?
+          - stage: box
+            statement:
+              - text: Each cube stands on the table or on a cube. Pip’s building stands on 4 squares, two in front and two behind. How many cubes are there?
+            instruction: Tap the card that tells how many cubes there are.
+            lines: [Now how many cubes are there? Tap the card.]
+            leading_question: What holds this cube up?
+            praise: "6! Five you can see, and one hidden under the cube you ringed."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-1-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-5, box-6]
+              places:
+                - {place: back-1-2, mark: loop}
+                - {place: box-6, mark: loop}
+              wrong:
+                - {place: box-5, mark: loop, trap: true, text: You counted the cubes you can see. What holds up the cube you ringed?}
+                - {place: box-4, mark: loop, text: That is the squares. Count the cubes.}
+              otherwise: Count tower by tower, down to the table.
+          - stage: box
+            lines: [Why 6? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "A cube cannot float: one hides under it"
+                  right: true
+                  feedback: That’s it — count each tower down to the table, the hidden cube too.
+                - text: I counted the cubes I can see
+                  feedback: And the cube under the one you ringed? Nobody sees it, but it is there.
+                - text: I counted the squares
+                  feedback: A square can hold a tower of two. Count the cubes on it.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — count each tower down to the table, the hidden cube too.
