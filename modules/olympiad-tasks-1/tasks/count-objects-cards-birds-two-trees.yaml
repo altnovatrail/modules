@@ -1,0 +1,80 @@
+# A task of On your own of the lesson count-objects, written by hand on the widget kind cards: the
+# widget draws the groups and their things, and the child may draw with the pen before tapping a
+# number; nothing of the drawing is checked. Its scene lays no option, as the answer is tapped
+# beside the sheet among the slot's options. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: count-objects-cards-birds-two-trees
+statement:
+  - text: How many birds are on the two trees?
+unknown: How many birds of every kind are on the two trees.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - {id: kind, label: kind, values: [{id: bird, label: bird}, {id: owl, label: owl}, {id: parrot, label: parrot}, {id: apple, label: apple}]}
+      - {id: family, label: family, values: [{id: bird, label: bird}, {id: fruit, label: fruit}]}
+    groups:
+      - id: t1
+        holder: tree
+        cards:
+          - {id: t1-bird-1, picture: bird, signs: {kind: bird, family: bird}}
+          - {id: t1-bird-2, picture: bird, signs: {kind: bird, family: bird}}
+          - {id: t1-bird-3, picture: bird, signs: {kind: bird, family: bird}}
+          - {id: t1-owl-1, picture: owl, signs: {kind: owl, family: bird}}
+          - {id: t1-owl-2, picture: owl, signs: {kind: owl, family: bird}}
+      - id: t2
+        holder: tree
+        cards:
+          - {id: t2-parrot-1, picture: parrot, signs: {kind: parrot, family: bird}}
+          - {id: t2-parrot-2, picture: parrot, signs: {kind: parrot, family: bird}}
+          - {id: t2-bird-1, picture: bird, signs: {kind: bird, family: bird}}
+          - {id: t2-apple-1, picture: apple, signs: {kind: apple, family: fruit}}
+          - {id: t2-apple-2, picture: apple, signs: {kind: apple, family: fruit}}
+          - {id: t2-apple-3, picture: apple, signs: {kind: apple, family: fruit}}
+          - {id: t2-apple-4, picture: apple, signs: {kind: apple, family: fruit}}
+    goal: {count: {sign: family, is: bird}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "5", "7", "8", "12"]
+        check:
+          kind: choice
+          key: "8"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "8", key: 8}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "4"
+              trap: kind-too-narrow
+              text: Owls and parrots are birds too.
+            - value: "5"
+              trap: one-clue-only
+              text: Look at the other tree too.
+            - value: "12"
+              trap: counted-the-picture-not-the-question
+              text: Apples are not birds. Leave them out.
+            - value: "7"
+              trap: off-by-one
+              text: Touch each bird once as you count.
+    simpler_case: A tree has 2 birds and 1 owl. How many birds are on it?
+leading_question: "Is an owl a bird? Say what you count, then count tree by tree."
+techniques:
+  - count-in-order
+  - mark-off
+class: count-what-is-asked
+leak_phrases:
+  - "8 birds"
+  - eight birds
+solution:
+  - text: "Owls and parrots are birds too. First tree: 3 birds and 2 owls, so 5. Second tree: 2 parrots and 1 bird, so 3; the apples are not birds. 5 + 3 = 8 birds."
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 3
