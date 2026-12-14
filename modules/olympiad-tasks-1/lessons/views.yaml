@@ -1,0 +1,342 @@
+# The lesson of the topic views, written by hand to the reference lessons attributes, patterns,
+# count-objects, positions, pieces, paths, cutting and balance: the Riddle over a row of three
+# towers, the Key over a building of two rows, the Fork over Ben's building and his picture, of the
+# widget kind solids, the four tasks of On your own, Recognize over cards of the kind cards, then
+# the Box on the Riddle's row again. The child taps a tower or a picture of Pip's box, a single
+# choice each, and paints a view on the squares of a grid by the widget's own taps; the program
+# rings what is tapped and judges each step by its expected marks, or by the widget's state, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key's first three steps
+# stand on one scene that keeps room for the grid from above, and its fourth on a scene of its own
+# that lays the grid there, the towers and pictures ringed before staying where they were. The
+# scenes of solids are those of the lesson on views among the vectors of the kind in the release
+# of widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: views
+title: Seen from above, from behind
+skills: [views]
+class: see-from-each-side
+technique: draw
+for_adult:
+  idea: "Put your eye where the person stands. From the front each column is as high as its tallest tower; from above every tower is one square; from behind left and right swap places."
+  drawing:
+    text: On squared paper, one column for each place, as high as the tallest tower in it; from above, one square for each tower, whatever its height.
+  ask:
+    - Where is your eye?
+    - Which tower is the tallest in this column?
+    - "Walk round with your finger: what is on your left now?"
+  mistakes:
+    - mistake: Gives the view from another side
+      say: “Where does Mo stand?”
+    - mistake: Keeps left and right from behind
+      say: "“Turn round: is your left still on the same side?”"
+    - mistake: Leaves out a tower at the back
+      say: “Is anything behind the empty square?”
+    - mistake: Draws a tall tower bigger from above
+      say: “From above, how many squares does one tower make?”
+    - mistake: Looks at one row
+      say: “And the row behind?”
+    - mistake: Counts a tower one cube short
+      say: “Count from the top to the floor.”
+  avoid:
+    - draw the view for the child
+    - turn the real building round before the child has guessed
+    - say the answer
+  game: Build three towers of real cubes or bricks, sit on different sides of the table, and each draws what they see; then one draws a view and the other says which side it is from.
+  praise: The way, not the answer — “You walked round it in your head.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            building: {rows: [[2, 1, 3]]}
+            box:
+              - {id: a, shows: [2, 1, 3]}
+              - {id: b, shows: [3, 1, 2]}
+              - {id: c, top: [[1, 1, 1]]}
+            words: {arrow: Front}
+            goal: {view: back}
+          key: [box-b]
+        key:
+          scene:
+            building: {rows: [[1, 1, 0], [3, 0, 1]]}
+            views:
+              - {id: front, from: front, paint: true}
+            box:
+              - {id: a, shows: [1, 1, 3]}
+              - {id: b, shows: [3, 1, 1]}
+              - {id: c, top: [[1, 1, 0], [1, 0, 1]]}
+            words: {arrow: Front, front: From the front}
+            room: [top]
+            goal: {view: back}
+          key: [box-a]
+        top:
+          scene:
+            building: {rows: [[1, 1, 0], [3, 0, 1]]}
+            views:
+              - {id: front, from: front, shows: [3, 1, 1]}
+              - {id: top, from: top, paint: true}
+            box:
+              - {id: a, shows: [1, 1, 3]}
+              - {id: b, shows: [3, 1, 1]}
+              - {id: c, top: [[1, 1, 0], [1, 0, 1]]}
+            words: {arrow: Front, front: From the front, top: From above}
+            goal: {view: top}
+          key: [box-c]
+        fork:
+          scene:
+            building: {rows: [[1, 0, 2], [0, 3, 1]]}
+            views:
+              - {id: ben, shows: [2, 3, 1], label: Ben's picture}
+            words: {arrow: Front}
+            room: [front, right, back]
+            look: ben
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip built three towers in a row. Mo walks round to the back. Which picture does Mo see?
+            instruction: Tap the picture you think Mo sees.
+            lines: ["Mo is walking round my towers to look from behind. Which picture will Mo see? Just try — there is no score for this one."]
+            leading_question: Which tower will be on Mo’s left?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip built two rows of towers. Pip looks at them from the front. What does Pip see?
+            instruction: Tap the tower the tall one hides from Pip.
+            lines: ["Pip looks from the front, low, where the arrow is. One tower hides behind another. Tap it, and I’ll ring it."]
+            leading_question: Put your eye low at the front. What does this tall tower hide?
+            praise: Yes! The tower of three hides the little one behind it. Only a corner of its top shows.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [front-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-1, back-2, front-1, front-3]
+              places:
+                - {place: back-1, mark: loop}
+              wrong:
+                - {place: back-2, mark: loop, text: Nothing stands in front of it. Pip sees it over the empty square.}
+                - {place: front-1, mark: loop, text: That is the tallest tower. Pip sees it first of all.}
+                - {place: front-3, mark: loop, text: It stands at the front. Nothing hides it.}
+              otherwise: Which tower stands behind a taller one?
+          - stage: key
+            role: try
+            statement:
+              - text: Pip built two rows of towers. Pip looks at them from the front. What does Pip see?
+            instruction: Tap the squares of the grid to draw what Pip sees. Tap again to empty one.
+            lines: ["Now draw what Pip sees: one column for each place, as high as its tallest tower. Tap a square to fill it."]
+            leading_question: Which tower is the tallest in this column, front or back?
+            praise: "Columns of 3, 1 and 1: the tall tower makes the first column, the little one behind it does not show."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [view-front-2-1, view-front-2-2, view-front-2-3]}}
+            state:
+              state: {painted: {front: ["1-1", "1-2", "1-3", "2-1", "3-1"]}, chosen: null, eye: null}
+              goal: {view: front}
+              key: [box-b]
+              wrong:
+                - state: {painted: {front: []}, chosen: null, eye: null}
+                  text: Tap the squares of the grid to draw what Pip sees from the front.
+                - state: {painted: {front: ["1-1", "1-2", "1-3", "3-1"]}, chosen: null, eye: null}
+                  text: Look past the empty square. What stands behind it?
+                - state: {painted: {front: ["1-1", "1-2", "2-1", "3-1"]}, chosen: null, eye: null}
+                  text: Count the cubes of the tall tower again, from the top to the floor.
+                - state: {painted: {front: ["1-1", "2-1", "3-1", "3-2", "3-3"]}, chosen: null, eye: null}
+                  text: That is the building seen from behind. Pip stands at the front, where the arrow is.
+              otherwise: Each column is as high as the tallest tower in it, and its squares stand on the floor.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip built two rows of towers. Pip looks at them from the front. What does Pip see?
+            instruction: Tap the picture Lia sees from behind.
+            lines: [Lia walks round to the back. Which of my pictures does Lia see? Tap it.]
+            leading_question: Walk round to the back with your finger. Which tower is on your left now?
+            praise: A! From behind, the tall tower is on Lia’s right. The little one stands in front of it, and it is lower.
+            view:
+              scene: key
+              moves: [{paint: view-front-1-1}, {paint: view-front-1-2}, {paint: view-front-1-3}, {paint: view-front-2-1}, {paint: view-front-3-1}]
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-a, box-b, box-c]
+              places:
+                - {place: back-1, mark: loop}
+                - {place: box-a, mark: loop}
+              wrong:
+                - {place: box-b, mark: loop, trap: true, text: "That is Pip’s picture. Lia stands behind: what is on Pip’s left is on Lia’s right."}
+                - {place: box-c, mark: loop, text: That is what a bird sees from above. Lia stands on the floor.}
+              otherwise: Walk round to the back with your finger.
+          - stage: key
+            role: record
+            statement:
+              - text: Pip built two rows of towers. Pip looks at them from the front. What does Pip see?
+            instruction: Tap a square of the new grid for each tower a bird sees.
+            lines: ["A bird flies over the town. Draw what it sees, as you would in your notebook: one square for each tower."]
+            leading_question: From above, every tower is one square. Point at each one.
+            praise: "Four towers, four squares — the little one too: a bird sees every tower."
+            view: {scene: top, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-1]}}
+            state:
+              state: {painted: {top: ["1-1", "1-2", "2-2", "3-1"]}, chosen: null, eye: null}
+              wrong:
+                - state: {painted: {top: []}, chosen: null, eye: null}
+                  text: Tap a square of the grid for each tower a bird sees.
+                - state: {painted: {top: ["1-1", "2-2", "3-1"]}, chosen: null, eye: null}
+                  text: The little tower hides from the front. Does it hide from a bird?
+                - state: {painted: {top: ["1-1", "1-2", "2-1", "2-2", "3-1"]}, chosen: null, eye: null}
+                  text: Is any cube on the front middle square?
+                - state: {painted: {top: ["1-1", "3-1"]}, chosen: null, eye: null}
+                  text: And the back row? A bird sees it too.
+              otherwise: From above, every tower is one square. Point at each tower, then tap its square.
+          - stage: fork
+            statement:
+              - text: Ben drew Pip’s new building from one side. Where did Ben stand?
+            instruction: Where shall Pip look from? Tap your choice in Pip’s panel.
+            lines: ["Let’s look from each side and lay what we see beside Ben’s picture. Where shall I stand?"]
+            leading_question: Look at Ben’s tallest column. Where is it from each side?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [view-ben]}}
+            fork:
+              options:
+                - text: In front
+                  move: {look: front}
+                  feedback: From the front the left column is 1, but Ben drew 2. Try another side.
+                - text: At the right side
+                  move: {look: right}
+                  feedback: From the right there are only two columns. Ben drew three.
+                - text: Behind
+                  move: {look: back}
+                  right: true
+                  feedback: "From behind: 2, 3 and 1 — Ben’s picture!"
+          - stage: fork
+            statement:
+              - text: Ben drew Pip’s new building from one side. Where did Ben stand?
+            instruction: Tap the tower that makes Ben’s left column.
+            lines: [Ben stood behind. Which tower makes the left column of his picture? Tap it.]
+            leading_question: "Ben stands behind. Walk round with your finger: which end is on his left?"
+            praise: "Yes! From behind, this end is on Ben’s left, and the tower of two is the tallest there. From behind, left and right swap places — and each column is as high as its tallest tower."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-1, back-3, front-2, front-3]
+              places:
+                - {place: back-3, mark: loop}
+              wrong:
+                - {place: back-1, mark: loop, text: Ben stands behind. His left is your right.}
+                - {place: front-3, mark: loop, text: "It stands on that side, but is it the tallest there?"}
+                - {place: front-2, mark: loop, text: "That one makes Ben’s middle column, the tallest."}
+              otherwise: Which end is on Ben’s left?
+  - task: views-solids-tall-one-at-back
+  - task: views-solids-low-middle-front
+  - task: views-solids-steps-from-behind
+  - task: views-solids-two-rows-from-above
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: views, label: "Seen from above, from behind"}, {id: mirror-and-turn, label: "Mirrors, folds and turns"}, {id: cubes-and-dice, label: Cubes and dice}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Kim stands at the left side of a stack of boxes. Which picture shows what Kim sees?, signs: {class: views}}
+                  - {id: th1, text: Which card shows the flag in a mirror?, signs: {class: mirror-and-turn}}
+                  - {id: th2, text: How many cubes are in the tower?, signs: {class: cubes-and-dice}}
+            choose: {}
+            goal: {signs: {sign: class, is: views}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a building, and someone looking at it.
+            praise: Yes! A building, and someone looking at it from one side.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one turns a flat card in a mirror — it is Mirrors, folds and turns."}
+                - {state: {chosen: [th2]}, text: "That one counts cubes, not what someone sees — it is Cubes and dice."}
+              otherwise: "Look again: which one has a building, and someone looking at it?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            building: {rows: [[2, 1, 3]]}
+            box:
+              - {id: a, shows: [2, 1, 3]}
+              - {id: b, shows: [3, 1, 2]}
+              - {id: c, top: [[1, 1, 1]]}
+            words: {arrow: Front}
+            goal: {view: back}
+          key: [box-b]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip built three towers in a row. Mo walks round to the back. Which picture does Mo see?
+            instruction: Tap the tower Mo sees on his left.
+            lines: ["Mo again! First: which tower is on Mo’s left? Tap it."]
+            leading_question: Walk round to the back with your finger. Which tower is on your left now?
+            praise: Yes! From behind, the tower of three is on Mo’s left.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [front-1, front-2, front-3]
+              places:
+                - {place: front-3, mark: loop}
+              wrong:
+                - {place: front-1, mark: loop, text: Mo stands behind. Is his left your left?}
+                - {place: front-2, mark: loop, text: That one is in the middle. Which end is on Mo’s left?}
+              otherwise: Which end is on Mo’s left?
+          - stage: box
+            statement:
+              - text: Pip built three towers in a row. Mo walks round to the back. Which picture does Mo see?
+            instruction: Tap the picture Mo sees.
+            lines: [Now which picture does Mo see? Tap it.]
+            leading_question: Mo’s left column is the tower you ringed. Which picture starts with a column that high?
+            praise: "B! 3, 1 and 2 — the tall tower first, on Mo’s left."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [front-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-a, box-b, box-c]
+              places:
+                - {place: front-3, mark: loop}
+                - {place: box-b, mark: loop}
+              wrong:
+                - {place: box-a, mark: loop, trap: true, text: "That is the row from the front. Mo stands behind: left and right swap places."}
+                - {place: box-c, mark: loop, text: That is what a bird sees from above. Mo stands on the floor.}
+              otherwise: Which picture starts with the tower you ringed?
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: From behind, left and right swap places
+                  right: true
+                  feedback: That’s it — put your eye where Mo stands, and left and right swap.
+                - text: The tallest tower is the biggest
+                  feedback: Is the tallest one on the same side from behind?
+                - text: I guessed
+                  feedback: A guess is a start. Walk round it with your finger to be sure.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — put your eye where Mo stands, and left and right swap.
