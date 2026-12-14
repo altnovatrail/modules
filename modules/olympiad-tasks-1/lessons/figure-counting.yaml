@@ -1,0 +1,335 @@
+# The lesson of the topic figure-counting, written by hand to the reference lessons of grade 1: the
+# Riddle on Pip's flag, a square with a line from each corner to the corner across, the Key on a big
+# triangle cut by two lines from its top, the Fork on rubber bands stretched on pegs, of the widget
+# kind dots, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's flag again. The child shades pieces of the drawing and keeps each figure on a copy by
+# the widget's own taps — a piece, then the empty copy —, taps the numbers of Pip's box and the
+# bands, rung by the program, and chooses how many bands are squares in Pip's panel; the program
+# judges each step by the widget's state, by its expected marks or by the picks, at once and with
+# no AI; the pen is the child's own and nothing reads it. A figure of several pieces is no part of
+# the kind, so a step that asks for figures expects the copies kept, and no step marks a piece, a
+# copy or a stretch. The Key lays one scene for its four steps, which plays no choice, so a tap on
+# Pip's box leaves the copies a step compares; each step's view keeps again the copies of the steps
+# before it. The scenes of dots are those of the lesson of figure counting among the vectors of the
+# kind in the release of widgets the module pins, and modules' gate proves the key of each scene by
+# its kind solver.
+id: figure-counting
+title: How many triangles
+skills: [figure-counting]
+class: count-the-figures
+technique: count-in-order
+for_adult:
+  idea: Big figures hide in the drawing too. Count in order — the small pieces, then two together, then three, then the whole — so none is missed and none counted twice.
+  drawing:
+    text: "Number the small pieces; write each figure as its pieces — 1, 2, 3, 1 + 2, 2 + 3, 1 + 2 + 3 —, or draw the figure again for each one and shade it."
+  ask:
+    - "Touch its corners: how many?"
+    - Do these two make a triangle together?
+    - Is the whole drawing one too?
+    - "Turn the page: is it still a square?"
+  mistakes:
+    - mistake: Counts only the small pieces
+      say: “Do the big ones count too?”
+    - mistake: Misses one that overlaps another
+      say: “Which ones use this piece?”
+    - mistake: Counts one twice
+      say: “Is it on your list already?”
+    - mistake: Takes a long shape for a square
+      say: “Are all its sides the same?”
+    - mistake: Leaves out a square on its corner
+      say: “Turn the page round.”
+  avoid:
+    - point at the figures for the child
+    - say the count
+    - skip the order of sizes
+  game: Fold a paper square along both lines from corner to corner, open it, and hunt the triangles together, each one shaded on a new little drawing.
+  praise: The way, not the answer — “You counted the small ones first, then the big ones.”
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            points: {A: [0, 0], B: [8, 0], C: [8, 8], D: [0, 8], O: [4, 4]}
+            lines: [[A, B], [B, C], [C, D], [D, A], [A, O, C], [B, O, D]]
+            box: [4, 6, 8]
+            operations: {choose: {}}
+            goal: {count: {of: triangle}}
+          key: 8
+        key:
+          scene:
+            points: {T: [6, 0], A: [0, 9], P: [4, 9], Q: [8, 9], B: [12, 9]}
+            lines: [[T, A], [T, P], [T, Q], [T, B], [A, P, Q, B]]
+            box: [3, 5, 6, 7]
+            operations: {pick: {}, keep: {}}
+            goal: {count: {of: triangle}}
+          key: 6
+        fork:
+          scene:
+            lattice: {across: 10, down: 5, look: pegs}
+            bands:
+              - {id: a, color: red, corners: [[0, 0], [2, 0], [2, 2], [0, 2]]}
+              - {id: b, color: blue, corners: [[3, 0], [6, 0], [6, 1], [3, 1]]}
+              - {id: c, color: green, corners: [[8, 0], [9, 1], [8, 2], [7, 1]]}
+              - {id: d, color: orange, corners: [[1, 3], [3, 3], [4, 4], [2, 4]]}
+            operations: {check: {}}
+            goal: {count: {of: square, in: bands}}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip’s flag is a square with a line from each corner to the corner across. How many triangles can you see?
+            instruction: Tap your guess in Pip’s box.
+            lines: ["Here is my party flag! A square, and two lines from corner to corner. How many triangles hide in it? Just guess — there is no score for this one."]
+            leading_question: "Touch the corners of the top piece: one, two, three. Are there more like it?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [piece-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip draws a big triangle and two lines from its top to its bottom side. How many triangles can you see?
+            instruction: Tap a piece to shade it, then tap the empty copy to keep it.
+            lines: ["My ruler cut the big triangle into small pieces. Keep each small piece on a copy of its own: tap a piece to shade it, then tap the empty copy."]
+            leading_question: "Touch its corners: one, two, three. How many pieces like it?"
+            praise: Three small pieces, each a triangle, each on a copy of its own.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [piece-1]}}
+            state:
+              state: {picked: [], kept: [[1], [2], [3]]}
+              wrong:
+                - state: {picked: [], kept: []}
+                  text: Tap a small piece to shade it, then tap the empty copy.
+                - state: {picked: [], kept: [[1], [2]]}
+                  text: Is there one more small piece? Point along the bottom.
+                - state: {picked: [], kept: [[1], [3]]}
+                  text: Is there one more small piece? Point along the bottom.
+                - state: {picked: [], kept: [[2], [3]]}
+                  text: Is there one more small piece? Point along the bottom.
+              otherwise: "One small piece on each copy: shade one piece, then tap the empty copy."
+          - stage: key
+            role: try
+            statement:
+              - text: Pip draws a big triangle and two lines from its top to its bottom side. How many triangles can you see?
+            instruction: Shade two pieces side by side, then tap the empty copy. Find every such pair.
+            lines: ["Two pieces side by side can make a triangle too! Shade both and keep them on a copy. Find every such pair."]
+            leading_question: Which two pieces lie on each side of this line?
+            praise: "Two triangles of two pieces: 1 and 2, then 2 and 3."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 3}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["seg:T-P"]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [2], [2, 3], [3]]}
+              wrong:
+                - state: {picked: [], kept: [[1], [2], [3]]}
+                  text: Shade two pieces side by side, then tap the empty copy.
+                - state: {picked: [], kept: [[1], [1, 2], [2], [3]]}
+                  text: Two pieces side by side — is there another pair?
+                - state: {picked: [], kept: [[1], [2], [2, 3], [3]]}
+                  text: Two pieces side by side — is there another pair?
+                - state: {picked: [], kept: [[1], [1, 3], [2], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Do they make one triangle?
+                - state: {picked: [], kept: [[1], [1, 2], [1, 3], [2], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Do they make one triangle?
+                - state: {picked: [], kept: [[1], [1, 3], [2], [2, 3], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Do they make one triangle?
+                - state: {picked: [], kept: [[1], [1, 2], [1, 3], [2], [2, 3], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Do they make one triangle?
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]}
+                  text: That copy is the whole, three pieces. Two pieces now — tap the copy of the whole to let it go.
+              otherwise: Two pieces side by side make a triangle. Shade both, then tap the empty copy.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip draws a big triangle and two lines from its top to its bottom side. How many triangles can you see?
+            instruction: Tap how many triangles there are in all.
+            lines: ["Look at your copies and at the drawing. How many triangles are there in all? Tap the number in my box."]
+            leading_question: Is the whole drawing a triangle too?
+            praise: "Six: three small ones, two of two pieces, and the whole."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 3}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 3}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: [piece-1, piece-2, piece-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-3, box-5, box-6, box-7]
+              places:
+                - {place: box-6, mark: loop}
+              wrong:
+                - {place: box-3, mark: loop, trap: true, text: Those are the small ones. Do the big ones count too?}
+                - {place: box-5, mark: loop, text: Is the whole drawing a triangle too?}
+                - {place: box-7, mark: loop, text: Did you count one triangle twice?}
+              otherwise: Count your copies, and the whole.
+          - stage: key
+            role: record
+            statement:
+              - text: Pip draws a big triangle and two lines from its top to its bottom side. How many triangles can you see?
+            instruction: "Keep the triangle that has no copy yet: shade its pieces, then tap the empty copy."
+            lines: ["In your notebook every triangle gets a drawing of its own, from the small ones to the whole. Which one has no copy yet?"]
+            leading_question: Which triangle has no copy yet? Look at the whole drawing.
+            praise: "Six copies, in order: the small ones, two together, the whole."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 3}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 3}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: [copy-new]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]}
+              wrong:
+                - state: {picked: [], kept: [[1], [1, 2], [2], [2, 3], [3]]}
+                  text: Is the whole drawing a triangle too? Shade all three pieces, then tap the empty copy.
+                - state: {picked: [], kept: [[1], [1, 2], [1, 3], [2], [2, 3], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Tap that copy to let it go.
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 3], [2], [2, 3], [3]]}
+                  text: Pieces 1 and 3 only touch at the top. Tap that copy to let it go.
+              otherwise: "Count your copies in order: small ones, two together, the whole."
+          - stage: fork
+            statement:
+              - text: Pip stretched four rubber bands on the pegs. How many of them are squares?
+            instruction: How many are squares? Tap one in Pip’s panel — Pip checks those bands.
+            lines: ["Rubber bands on a peg board! Choose how many squares you see, and I check those bands: each side counted peg to peg, and a little square in each square corner."]
+            leading_question: Count each side of the green one, peg to peg.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [band-c]}}
+            fork:
+              options:
+                - text: "1 — only the red one"
+                  move: {check: [a, c]}
+                  feedback: The green one has four equal sides and square corners. Standing on its corner, it is still a square.
+                - text: "2 — the red and the green"
+                  move: {check: [a, c]}
+                  right: true
+                  feedback: "The red and the green: four equal sides and four square corners each."
+                - text: "3 — the red, the blue and the green"
+                  move: {check: [b]}
+                  feedback: "The blue one’s sides are not all equal: it is long."
+          - stage: fork
+            statement:
+              - text: Pip stretched four rubber bands on the pegs. How many of them are squares?
+            instruction: Tap the band with four square corners that is not a square.
+            lines: ["The red and the green are squares. One more band has four square corners, but it is no square. Tap it."]
+            leading_question: The red one’s sides are all the same. Count the sides of each band, peg to peg.
+            praise: "The blue one! Its corners are all square, but its sides are 3 and 1: it is long, not a square."
+            view: {scene: fork, moves: [{check: [a, c]}]}
+            hint: {handle: highlight, arguments: {parts: [band-a]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [band-a, band-b, band-c, band-d]
+              places:
+                - {place: band-b, mark: loop}
+              wrong:
+                - {place: band-a, mark: loop, text: "The red one has four equal sides and square corners: it is a square."}
+                - {place: band-c, mark: loop, text: The green one is a square standing on its corner.}
+                - {place: band-d, mark: loop, text: "Look at the orange one’s corners: are they square?"}
+              otherwise: Count each side peg to peg.
+  - task: figure-counting-dots-house-wall-line
+  - task: figure-counting-dots-middles-joined
+  - task: figure-counting-dots-paper-boot
+  - task: figure-counting-dots-bands-leaning-squares
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: posts-and-gaps, label: Posts and gaps}, {id: figure-counting, label: How many triangles}, {id: patterns, label: What comes next}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Ten lamps stand along a road. How many gaps are there between them?, signs: {class: posts-and-gaps}}
+                  - {id: th1, text: A long shape has two lines from one corner to the side across. How many triangles can you see?, signs: {class: figure-counting}}
+                  - {id: th2, text: "Red, red, blue, red, red, blue, … What comes next?", signs: {class: patterns}}
+            choose: {}
+            goal: {signs: {sign: class, is: figure-counting}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a drawing of straight lines — and a question about the shapes hiding in it.
+            praise: Yes! A drawing of straight lines, and the question asks how many triangles hide in it.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one counts the gaps between lamps — it is Posts and gaps.}
+                - {state: {chosen: [th2]}, text: That one finds what comes next in a row — it is What comes next.}
+              otherwise: "Look again: which one is a drawing of lines that asks how many shapes hide in it?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            points: {A: [0, 0], B: [8, 0], C: [8, 8], D: [0, 8], O: [4, 4]}
+            lines: [[A, B], [B, C], [C, D], [D, A], [A, O, C], [B, O, D]]
+            box: [4, 6, 8]
+            operations: {pick: {}, keep: {}}
+            goal: {count: {of: triangle}}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip’s flag is a square with a line from each corner to the corner across. How many triangles can you see?
+            instruction: "Shade two pieces side by side, then tap the empty copy: keep each half of the flag."
+            lines: ["My flag from the riddle! Two pieces side by side make half of the flag. Keep each half on a copy."]
+            leading_question: Which two pieces lie on each side of this line?
+            praise: "Four halves: left and top, left and bottom, top and right, bottom and right."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["seg:A-O"]}}
+            state:
+              state: {picked: [], kept: [[1, 2], [1, 3], [2, 4], [3, 4]]}
+              wrong:
+                - state: {picked: [], kept: []}
+                  text: Shade two pieces side by side, then tap the empty copy.
+                - state: {picked: [], kept: [[1, 3], [2, 4], [3, 4]]}
+                  text: There is one more half. Go round the flag.
+                - state: {picked: [], kept: [[1, 2], [2, 4], [3, 4]]}
+                  text: There is one more half. Go round the flag.
+                - state: {picked: [], kept: [[1, 2], [1, 3], [3, 4]]}
+                  text: There is one more half. Go round the flag.
+                - state: {picked: [], kept: [[1, 2], [1, 3], [2, 4]]}
+                  text: There is one more half. Go round the flag.
+                - state: {picked: [], kept: [[1, 2], [1, 3], [2, 3], [2, 4], [3, 4]]}
+                  text: Top and bottom only touch in the middle. Is that one triangle?
+                - state: {picked: [], kept: [[1, 2], [1, 3], [1, 4], [2, 4], [3, 4]]}
+                  text: Left and right only touch in the middle. Is that one triangle?
+              otherwise: Two pieces side by side make half of the flag. Find all four halves.
+          - stage: box
+            statement:
+              - text: Pip’s flag is a square with a line from each corner to the corner across. How many triangles can you see?
+            instruction: Tap how many triangles there are in all.
+            lines: ["Four small pieces, and your halves. How many triangles are there in all? Tap it in my box."]
+            leading_question: Count the small pieces, then your copies.
+            praise: "Eight: four small pieces and four halves."
+            view: {scene: box, moves: [{pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 3}, {keep: {}}, {pick: 2}, {pick: 4}, {keep: {}}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: [copies]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-6, box-8]
+              places:
+                - {place: box-8, mark: loop}
+              wrong:
+                - {place: box-4, mark: loop, trap: true, text: Those are the small ones. Do the halves count too?}
+                - {place: box-6, mark: loop, text: "Count again: the small pieces, then your halves."}
+              otherwise: Count the small pieces, then your halves.
+          - stage: box
+            lines: [Why 8? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 3}, {keep: {}}, {pick: 2}, {pick: 4}, {keep: {}}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            fork:
+              options:
+                - text: "4 small pieces and 4 halves: 8."
+                  right: true
+                  feedback: That’s it — counted in order, none missed and none twice.
+                - text: I counted the small ones.
+                  feedback: Those are only the small ones. The halves count too.
+                - text: I guessed.
+                  feedback: "A guess is a start! Check it: the small ones first, then two together."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — counted in order, none missed and none twice.

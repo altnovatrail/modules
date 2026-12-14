@@ -515,13 +515,38 @@ const writes = (goal: Json | undefined): boolean =>
 /**
  * The moves that write a state of a kind whose search does not play them, in the order they lay
  * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
- * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card.
+ * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card;
+ * `dots` searches the copies of the count in its order alone, small figures first, and a learner
+ * keeps any figure on a copy by its pieces shaded, then the empty copy; the sticks laid, the bands
+ * checked and the thing chosen beside the copies are played after them.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
   sums: (state) => {
     const filled = (state as { readonly filled?: Json }).filled;
     if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
     return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
+  },
+  dots: (state) => {
+    const { picked, kept, laid, checked, chosen } = state as {
+      readonly picked?: Json;
+      readonly kept?: Json;
+      readonly laid?: Json;
+      readonly checked?: Json;
+      readonly chosen?: Json;
+    };
+    const pieces = (list: Json | undefined) =>
+      Array.isArray(list) ? list.map((piece) => ({ pick: piece })) : undefined;
+    if (!Array.isArray(kept)) return undefined;
+    const copies = kept.map((copy) => pieces(copy));
+    const shaded = pieces(picked);
+    if (shaded === undefined || copies.some((moves) => moves === undefined)) return undefined;
+    return [
+      ...copies.flatMap((moves) => [...moves!, { keep: {} }]),
+      ...shaded,
+      ...(Array.isArray(laid) ? laid.map((place) => ({ lay: place })) : []),
+      ...(Array.isArray(checked) && checked.length > 0 ? [{ check: checked }] : []),
+      ...(chosen === undefined || chosen === null ? [] : [{ choose: chosen }]),
+    ];
   },
 };
 

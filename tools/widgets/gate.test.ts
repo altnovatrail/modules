@@ -710,6 +710,97 @@ test("a wall filled place by place, which the search of sums never plays, is rea
   );
 });
 
+test("copies kept out of the count's order, which the search of dots never plays, are reached by their picks and keeps played from the start", async (t) => {
+  // The search of dots keeps the figures of the count in its order alone, small ones first.
+  const triangle = {
+    points: { T: [6, 0], A: [0, 9], P: [4, 9], Q: [8, 9], B: [12, 9] },
+    lines: [
+      ["T", "A"],
+      ["T", "P"],
+      ["T", "Q"],
+      ["T", "B"],
+      ["A", "P", "Q", "B"],
+    ],
+    box: [3, 5, 6, 7],
+    operations: { pick: {}, keep: {} },
+    goal: { count: { of: "triangle" } },
+  };
+  const at = (picked: number[], kept: number[][], chosen?: number) =>
+    step({
+      view: { scene: chosen === undefined ? "triangle" : "choosing", moves: [] },
+      state: {
+        state: chosen === undefined ? { picked, kept } : { picked, kept, chosen },
+        otherwise: "No.",
+      },
+    });
+  const lessonOfCopies = {
+    id: "copies",
+    title: "Copies",
+    skills: ["figure-counting"],
+    segments: [
+      {
+        interactive: {
+          kind: "dots",
+          scene_schema: 1,
+          scenes: {
+            triangle: { scene: triangle, key: 6 },
+            choosing: {
+              scene: { ...triangle, operations: { pick: {}, keep: {}, choose: {} } },
+              key: 6,
+            },
+          },
+          walkthrough: {
+            steps: [
+              // Every triangle, a piece shaded besides: met, and reached by the search too.
+              at([2], [[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]),
+              // The pairs alone and a piece shaded: reached by their picks and keeps, and no goal met.
+              at(
+                [3],
+                [
+                  [1, 2],
+                  [2, 3],
+                ],
+              ),
+              // Copies in an order the widget never reports, and a piece the drawing lacks.
+              at(
+                [],
+                [
+                  [2, 3],
+                  [1, 2],
+                ],
+              ),
+              at([], [[4]]),
+              // The pairs alone beside the count chosen: reached by the choice played after them.
+              at(
+                [],
+                [
+                  [1, 2],
+                  [2, 3],
+                ],
+                6,
+              ),
+            ],
+          },
+        },
+      },
+    ],
+  };
+  const { folder } = moduleOf(t, [lessonOfCopies]);
+  const found = await checkModule(folder, widgets, sums);
+  const why = (f: Finding) =>
+    /never reaches|meets no goal|no state of the kind/.exec(f.message)?.[0] ?? f.message;
+  assert.deepEqual(
+    found.map((f) => `${f.where}: ${f.rule}: ${why(f)}`),
+    [
+      "lessons/copies.yaml segment 1 step 2: widget.state: meets no goal",
+      "lessons/copies.yaml segment 1 step 3: widget.state: never reaches",
+      "lessons/copies.yaml segment 1 step 3: widget.state: meets no goal",
+      "lessons/copies.yaml segment 1 step 4: widget.state: never reaches",
+      "lessons/copies.yaml segment 1 step 4: widget.state: meets no goal",
+    ],
+  );
+});
+
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
   const walkthrough = scene({ table: undefined });
   const { folder } = moduleOf(
