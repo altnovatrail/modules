@@ -1,0 +1,79 @@
+# A task of On your own of the lesson count-objects, written by hand on the widget kind cards: the
+# widget draws the groups and their things, and the child may draw with the pen before tapping a
+# number; nothing of the drawing is checked. Its scene lays no option, as the answer is tapped
+# beside the sheet among the slot's options. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: count-objects-cards-kinds-two-ponds
+statement:
+  - text: How many kinds of animals live in the two ponds?
+unknown: How many different kinds of animals are in the two ponds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - {id: kind, label: kind, values: [{id: duck, label: duck}, {id: frog, label: frog}, {id: fish, label: fish}, {id: swan, label: swan}]}
+    groups:
+      - id: p1
+        holder: pond
+        cards:
+          - {id: p1-duck-1, picture: duck, signs: {kind: duck}}
+          - {id: p1-duck-2, picture: duck, signs: {kind: duck}}
+          - {id: p1-duck-3, picture: duck, signs: {kind: duck}}
+          - {id: p1-frog-1, picture: frog, signs: {kind: frog}}
+          - {id: p1-frog-2, picture: frog, signs: {kind: frog}}
+      - id: p2
+        holder: pond
+        cards:
+          - {id: p2-fish-1, picture: fish, signs: {kind: fish}}
+          - {id: p2-fish-2, picture: fish, signs: {kind: fish}}
+          - {id: p2-fish-3, picture: fish, signs: {kind: fish}}
+          - {id: p2-fish-4, picture: fish, signs: {kind: fish}}
+          - {id: p2-swan-1, picture: swan, signs: {kind: swan}}
+          - {id: p2-swan-2, picture: swan, signs: {kind: swan}}
+          - {id: p2-frog-1, picture: frog, signs: {kind: frog}}
+    goal: {kinds: kind}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "5", "12"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "5"
+              trap: double-count
+              text: Frogs are one kind in both ponds.
+            - value: "12"
+              trap: things-not-kinds
+              text: "Count the kinds, not each animal."
+            - value: "3"
+              trap: missed-case
+              text: Look in both ponds for every kind.
+            - value: "2"
+              trap: one-clue-only
+              text: Look in the other pond too.
+    simpler_case: One pond has ducks and frogs. Another has frogs. How many kinds of animals are there?
+leading_question: Which kind of animal is in both ponds? Give a number only to a new kind.
+techniques:
+  - count-in-order
+  - mark-off
+class: count-what-is-asked
+leak_phrases:
+  - "4 kinds"
+  - four kinds
+solution:
+  - text: "Name each kind once. Ducks, frogs, swans, fish. The frogs in the second pond are the same kind as in the first. That is 4 kinds."
+skills:
+  primary:
+    - count-objects
+band: grade-1
+difficulty: 3

@@ -1,0 +1,71 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat:
+# the widget draws the five pieces apart, each with its letter, and the child draws with the pen
+# before tapping a letter of the options; nothing of the drawing is checked. It writes no key of
+# its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: pieces-cells-four-squares-own-shape
+statement:
+  - text: Leila's paper pieces all have four squares. Four are the same shape, only turned. Which one is different?
+unknown: Which piece has another shape.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+    view: flat
+    operations: {}
+    options:
+      - {id: a, operations: {polyomino: {shapes: [[A2, B1, B2, C2]], flip: false}}}
+      - {id: b, operations: {polyomino: {shapes: [[A1, A2, A3, B2]], flip: false}}}
+      - {id: c, operations: {polyomino: {shapes: [[A1, B1, B2, C1]], flip: false}}}
+      - {id: d, operations: {polyomino: {shapes: [[A2, B1, B2, B3]], flip: false}}}
+      - {id: e, operations: {polyomino: {shapes: [[A2, A3, B1, B2]], flip: false}}}
+    goal:
+      odd_shape: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: E
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: turned-is-different
+              text: This one only stands on its side.
+            - value: B
+              trap: judged-by-look
+              text: B stands upright; the others are just turned.
+            - value: C
+              trap: turned-is-different
+              text: Turn it a quarter in your mind.
+            - value: D
+              trap: turned-is-different
+              text: This one is only upside down.
+    simpler_case: Two pieces are 2 squares side by side, one is 2 squares one above the other. Are they the same piece?
+leading_question: Where is the fourth square in each piece?
+techniques:
+  - try
+  - count-in-order
+class: which-piece-fits
+leak_phrases:
+  - E is different
+  - E is a zigzag
+  - the zigzag
+solution:
+  - text: "A, B, C and D are 3 squares in a line with 1 more by the middle one. They are only turned. E is a zigzag: 2 squares on top, 2 below, moved over. The answer is E."
+skills:
+  primary:
+    - pieces
+band: grade-1
+difficulty: 3

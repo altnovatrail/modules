@@ -1,0 +1,376 @@
+# The lesson of the topic balance, written by hand to the reference lessons attributes, patterns,
+# count-objects, positions, pieces, paths and cutting: the Riddle over two balances and a kite, a
+# bus and a ship, the Key over two balances and a drum, a teddy bear and a bell, the Fork over a
+# car, a tractor and a helicopter, of the widget kind balance, the four tasks of On your own,
+# Recognize over cards of the kind cards, then the Box on the Riddle's balances again. The child
+# taps the pans that went down, the toy on both balances on each of them, and the heaviest or the
+# lightest among Pip's options, and fills the row of the chain by the widget's own taps; the program
+# rings what is tapped and judges each step by its expected marks, or by the widget's state, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for
+# its four steps, its row hidden whole, its room kept, until the fourth step fills it. The scenes
+# of balance are those of the lesson on balance among the vectors of the kind in the release
+# of widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: balance
+title: Follow the balances
+skills: [balance]
+class: follow-the-balances
+technique: chain
+for_adult:
+  idea: The pan that goes down holds the heavier thing, wherever it stands. Two balances that share a thing make one line, and the line’s ends are the heaviest and the lightest.
+  drawing:
+    text: Circle the heavier thing on each balance, join the thing that is on both, and write the line — drum > teddy > bell —, then read its ends.
+  ask:
+    - Which pan went down?
+    - Say it as a sentence.
+    - Which thing is on both balances?
+  mistakes:
+    - mistake: Takes the higher pan for the heavier
+      say: "“Hold out your hands like pans: which hand goes down?”"
+    - mistake: Reads one balance only
+      say: “What does the other balance say?”
+    - mistake: Gives the heaviest for the lightest
+      say: “Read the question again.”
+    - mistake: Picks the bigger-looking thing
+      say: “The balance knows, not the eye.”
+    - mistake: Picks one of two that may be the heaviest
+      say: “Does any balance put these two together?”
+  avoid:
+    - say which pan is lower
+    - read the balances for the child
+    - give weights in grams
+  game: "Hold two things, one in each hand, and play the balance — the heavier hand goes down. Then three things and two weighings: the child says which is the heaviest."
+  praise: The way, not the answer — “You joined the two balances.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              kite: {picture: kite, name: kite}
+              bus: {picture: bus, name: bus}
+              ship: {picture: ship, name: ship}
+            balances:
+              - {left: [{thing: kite}], right: [{thing: bus}], tilt: right}
+              - {left: [{thing: bus}], right: [{thing: ship}], tilt: right}
+            options: [kite, bus, ship, same, untold]
+            words: {same: They weigh the same, untold: It cannot be told}
+            goal: {which: heaviest}
+          key: [option-ship]
+        key:
+          scene:
+            things:
+              drum: {picture: drum, name: drum}
+              teddy-bear: {picture: teddy-bear, name: teddy bear}
+              bell: {picture: bell, name: bell}
+            balances:
+              - {left: [{thing: drum}], right: [{thing: teddy-bear}], tilt: left}
+              - {left: [{thing: bell}], right: [{thing: teddy-bear}], tilt: right}
+            options: [drum, teddy-bear, bell, same, untold]
+            words: {same: They weigh the same, untold: It cannot be told}
+            order: {places: 3}
+            goal: {order: heaviest-first}
+          key: 3
+        fork:
+          scene:
+            things:
+              car: {picture: car, name: car}
+              tractor: {picture: tractor, name: tractor}
+              helicopter: {picture: helicopter, name: helicopter}
+            balances:
+              - {left: [{thing: car}], right: [{thing: tractor}], tilt: right}
+              - {left: [{thing: helicopter}], right: [{thing: car}], tilt: left}
+            options: [car, tractor, helicopter, same, untold]
+            words: {same: They weigh the same, untold: It cannot be told}
+            suppose: true
+            goal: {which: heaviest}
+          key: untold
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip sorts the toys of a toy shop with an old pan balance. Which toy is the heaviest?
+            instruction: Tap the toy among Pip’s options you think is the heaviest.
+            lines: ["I put the heaviest toys on the bottom shelf, and I never weigh in grams — only the balances tell. Which toy is the heaviest? Just try — there is no score for this one."]
+            leading_question: Which pan went down on each balance?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1, b2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip weighs three toys. Which toy is the lightest?
+            instruction: On each balance, tap the pan that went down.
+            lines: ["Look at the balances with me. The pan that goes down holds the heavier toy. Tap it on each balance, and I’ll ring it."]
+            leading_question: Which pan went down?
+            praise: "Yes: the drum’s pan went down on balance 1, the teddy bear’s on balance 2."
+            view: {scene: key, moves: [], hidden: [order-1, order-2, order-3]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left, b1-right, b2-left, b2-right]
+              places:
+                - {place: b1-left, mark: loop}
+                - {place: b2-right, mark: loop}
+              wrong:
+                - {place: b1-right, mark: loop, text: That pan went up. The pan that goes down holds the heavier toy.}
+                - {place: b2-left, mark: loop, text: That pan went up. The pan that goes down holds the heavier toy.}
+                - {place: b1-left, mark: none, text: "Balance 1: which pan went down?"}
+                - {place: b2-right, mark: none, text: "Now balance 2: which pan went down?"}
+              otherwise: On each balance, tap the pan that hangs lower.
+          - stage: key
+            role: try
+            statement:
+              - text: Pip weighs three toys. Which toy is the lightest?
+            instruction: Tap the toy you see on both balances — on each of them.
+            lines: ["One toy stands on both balances. Tap it on each: two rings join the balances into one line."]
+            leading_question: Where else do you see this toy?
+            praise: Yes — the teddy bear is on both balances. It joins them into one line.
+            view: {scene: key, moves: [], hidden: [order-1, order-2, order-3]}
+            hint: {handle: highlight, arguments: {parts: [b1-right-teddy-bear]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left-drum, b1-right-teddy-bear, b2-left-bell, b2-right-teddy-bear]
+              places:
+                - {place: b1-left, mark: loop}
+                - {place: b2-right, mark: loop}
+                - {place: b1-right-teddy-bear, mark: loop}
+                - {place: b2-right-teddy-bear, mark: loop}
+              wrong:
+                - {place: b1-left-drum, mark: loop, text: The drum stands on balance 1 only. Which toy do you see on both balances?}
+                - {place: b2-left-bell, mark: loop, text: The bell stands on balance 2 only. Which toy do you see on both balances?}
+                - {place: b2-right-teddy-bear, mark: none, text: The teddy bear is on balance 2 too. Tap it there as well.}
+                - {place: b1-right-teddy-bear, mark: none, text: The teddy bear is on balance 1 too. Tap it there as well.}
+              otherwise: Which toy stands on both balances? Tap it on each.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip weighs three toys. Which toy is the lightest?
+            instruction: Tap the lightest toy among Pip’s options.
+            lines: ["Read along your rings: the drum, the teddy bear, the bell. Which is the lightest?"]
+            leading_question: "Say both balances as one line: the drum, then …?"
+            praise: "The bell! The drum is heavier than the teddy bear, the teddy bear than the bell — the bell is at the light end."
+            view: {scene: key, moves: [], hidden: [order-1, order-2, order-3]}
+            hint: {handle: highlight, arguments: {parts: [b2-right-teddy-bear]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-drum, option-teddy-bear, option-bell, option-same, option-untold]
+              places:
+                - {place: b1-left, mark: loop}
+                - {place: b2-right, mark: loop}
+                - {place: b1-right-teddy-bear, mark: loop}
+                - {place: b2-right-teddy-bear, mark: loop}
+                - {place: option-bell, mark: loop}
+              wrong:
+                - {place: option-teddy-bear, mark: loop, trap: true, text: On balance 1 the teddy bear is the lighter. Follow your rings to balance 2.}
+                - {place: option-drum, mark: loop, text: "The drum went down: it is the heaviest. Which is the lightest?"}
+                - {place: option-untold, mark: loop, text: The teddy bear joins the two balances. Read along the line.}
+                - {place: option-same, mark: loop, text: No balance here is level.}
+              otherwise: Read the two balances as one line, through the teddy bear.
+          - stage: key
+            role: record
+            statement:
+              - text: Pip weighs three toys. Which toy is the lightest?
+            instruction: Tap a place of the row, then a toy among the options. Fill the row heaviest first.
+            lines: ["Now write the line as in your notebook: the heaviest first, then the next, then the lightest."]
+            leading_question: Which toy is heavier than every other?
+            praise: Drum > teddy bear > bell — the line from the heaviest to the lightest.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [order-1]}}
+            state:
+              state: {chosen: null, order: {"1": drum, "2": teddy-bear, "3": bell}}
+              wrong:
+                - state: {chosen: null, order: {}}
+                  text: Tap a place of the row, then a toy among the options.
+                - state: {chosen: null, order: {"1": bell, "2": teddy-bear, "3": drum}}
+                  text: "That is the line lightest first. The row starts with the heaviest: which toy went down on balance 1?"
+                - state: {chosen: null, order: {"1": teddy-bear, "2": drum, "3": bell}}
+                  text: "The drum went down against the teddy bear: which of them goes first?"
+              otherwise: Some places are empty, or a toy is off. Say the line heaviest first, along your rings.
+          - stage: fork
+            statement:
+              - text: Which toy is the heaviest?
+            instruction: Which toy could be the heaviest? Try each in Pip’s panel.
+            lines: [Try each toy as the heaviest. The balances show where it breaks.]
+            leading_question: Does this balance put anything over the toy you try?
+            praise: The tractor fits, and the helicopter fits too.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            fork:
+              pick: all
+              options:
+                - text: the car
+                  move: {suppose: {thing: car}}
+                  feedback: "Both balances put a toy over the car: it cannot be the heaviest."
+                - text: the tractor
+                  move: {suppose: {thing: tractor}}
+                  right: true
+                  feedback: Nothing breaks. The tractor could be the heaviest.
+                - text: the helicopter
+                  move: {suppose: {thing: helicopter}}
+                  right: true
+                  feedback: Nothing breaks here either! The helicopter could be the heaviest too.
+          - stage: fork
+            statement:
+              - text: Which toy is the heaviest?
+            instruction: Two toys fit. Tap what you can say among Pip’s options.
+            lines: ["The tractor fits, and the helicopter fits too. What can you say about the heaviest?"]
+            leading_question: Is there a balance with both the tractor and the helicopter?
+            praise: "Yes: no balance puts the tractor and the helicopter together, so it cannot be told. Sometimes the balances do not tell — and saying so is the right answer."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1, b2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-car, option-tractor, option-helicopter, option-same, option-untold]
+              places:
+                - {place: option-untold, mark: loop}
+              wrong:
+                - {place: option-tractor, mark: loop, trap: true, text: The tractor fits — and so does the helicopter. Is there a balance with both of them on it?}
+                - {place: option-helicopter, mark: loop, trap: true, text: The helicopter fits — and so does the tractor. Is there a balance with both of them on it?}
+                - {place: option-car, mark: loop, text: Both balances put something over the car.}
+                - {place: option-same, mark: loop, text: Both balances tip.}
+              otherwise: Two toys fit. Can any balance tell them apart?
+  - task: balance-balance-pear-apple
+  - task: balance-balance-cat-rabbit-mouse
+  - task: balance-balance-toys-order
+  - task: balance-balance-gift-or-teddy
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: balance, label: Follow the balances}, {id: shape-sums, label: Shapes stand for numbers}, {id: counting, label: Counting in a picture}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The plum goes down against the cherry, the cherry against the grape. Which fruit is the lightest?", signs: {class: balance}}
+                  - {id: th1, text: Two hearts make 10. Which number is a heart?, signs: {class: shape-sums}}
+                  - {id: th2, text: How many fish are in the pond?, signs: {class: counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: balance}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for balances, and a pan that goes down.
+            praise: "Yes! Two balances, a pan that goes down, and “which is the lightest?”."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one finds what a shape stands for — it is Shapes stand for numbers.}
+                - {state: {chosen: [th2]}, text: That one counts what is in a picture — it is Counting in a picture.}
+              otherwise: "Look again: which one has balances?"
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              kite: {picture: kite, name: kite}
+              bus: {picture: bus, name: bus}
+              ship: {picture: ship, name: ship}
+            balances:
+              - {left: [{thing: kite}], right: [{thing: bus}], tilt: right}
+              - {left: [{thing: bus}], right: [{thing: ship}], tilt: right}
+            options: [kite, bus, ship, same, untold]
+            words: {same: They weigh the same, untold: It cannot be told}
+            goal: {which: heaviest}
+          key: [option-ship]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip sorts the toys of a toy shop with an old pan balance. Which toy is the heaviest?
+            instruction: On each balance, tap the pan that went down.
+            lines: [The riddle’s balances again! Tap the pans that went down first.]
+            leading_question: Which pan went down?
+            praise: "Yes: the bus’s pan went down on balance 1, the ship’s on balance 2."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left, b1-right, b2-left, b2-right]
+              places:
+                - {place: b1-right, mark: loop}
+                - {place: b2-right, mark: loop}
+              wrong:
+                - {place: b1-left, mark: loop, text: That pan went up. The pan that goes down holds the heavier toy.}
+                - {place: b2-left, mark: loop, text: That pan went up. The pan that goes down holds the heavier toy.}
+                - {place: b1-right, mark: none, text: "Balance 1: which pan went down?"}
+                - {place: b2-right, mark: none, text: "Now balance 2: which pan went down?"}
+              otherwise: On each balance, tap the pan that hangs lower.
+          - stage: box
+            statement:
+              - text: Pip sorts the toys of a toy shop with an old pan balance. Which toy is the heaviest?
+            instruction: Tap the toy you see on both balances — on each of them.
+            lines: ["Now join the balances: tap the toy that stands on both."]
+            leading_question: Where else do you see this toy?
+            praise: "Yes: the bus joins the two balances."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1-right-bus]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left-kite, b1-right-bus, b2-left-bus, b2-right-ship]
+              places:
+                - {place: b1-right, mark: loop}
+                - {place: b2-right, mark: loop}
+                - {place: b1-right-bus, mark: loop}
+                - {place: b2-left-bus, mark: loop}
+              wrong:
+                - {place: b1-left-kite, mark: loop, text: The kite stands on balance 1 only. Which toy do you see on both balances?}
+                - {place: b2-right-ship, mark: loop, text: The ship stands on balance 2 only. Which toy do you see on both balances?}
+                - {place: b2-left-bus, mark: none, text: The bus is on balance 2 too. Tap it there as well.}
+                - {place: b1-right-bus, mark: none, text: The bus is on balance 1 too. Tap it there as well.}
+              otherwise: Which toy stands on both balances? Tap it on each.
+          - stage: box
+            statement:
+              - text: Pip sorts the toys of a toy shop with an old pan balance. Which toy is the heaviest?
+            instruction: Tap the heaviest toy among Pip’s options.
+            lines: [Read along your rings. Which toy is the heaviest?]
+            leading_question: "Say both balances as one line: the ship, then …?"
+            praise: "The ship! The bus is heavier than the kite, and the ship is heavier than the bus."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b2-left-bus]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-kite, option-bus, option-ship, option-same, option-untold]
+              places:
+                - {place: b1-right, mark: loop}
+                - {place: b2-right, mark: loop}
+                - {place: b1-right-bus, mark: loop}
+                - {place: b2-left-bus, mark: loop}
+                - {place: option-ship, mark: loop}
+              wrong:
+                - {place: option-bus, mark: loop, trap: true, text: "The bus went down on balance 1 — but on balance 2 it went up. Follow your rings."}
+                - {place: option-kite, mark: loop, text: "The kite went up: it is the lighter one."}
+                - {place: option-untold, mark: loop, text: The bus joins the two balances. Read along the line.}
+                - {place: option-same, mark: loop, text: No balance here is level.}
+              otherwise: Read the two balances as one line, through the bus.
+          - stage: box
+            lines: [Why the ship? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "The ship: the bus is heavier than the kite, and the ship is heavier than the bus"
+                  right: true
+                  feedback: That’s it — two balances joined through the bus make one line.
+                - text: "The bus: it went down on balance 1"
+                  feedback: Balance 1 says the bus is heavier than the kite. What does balance 2 say about the bus?
+                - text: "The ship: it looks the biggest"
+                  feedback: The balance knows, not the eye. Which balances tell you?
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — two balances joined through the bus make one line.

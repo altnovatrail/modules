@@ -1,0 +1,369 @@
+# The lesson of the topic pieces, written by hand to the reference lessons attributes, patterns,
+# count-objects and positions: the Riddle, the Key and the Fork over Pip's mat, the floor of its toy
+# house and four pieces of four squares, of the widget kind cells seen flat, the four tasks of On
+# your own, Recognize over cards of the kind cards, then the Box on the Riddle's mat again. The
+# child taps the empty squares of a hole and the pieces, and lays a piece in the hole, choosing it,
+# turning it and putting it down by taps, and the program crosses out and rings what is tapped and
+# judges each step by its expected marks, or by the widget's state, at once and with no AI; the pen
+# is the child's own and nothing reads it. The scenes are those of the lesson on pieces among the
+# vectors of the kinds cells and cards in the release of widgets the module pins, and modules' gate
+# proves each key by the kind solver.
+id: pieces
+title: Which piece fits
+skills: [pieces]
+class: which-piece-fits
+technique: try
+for_adult:
+  idea: Count the squares first and cross out what cannot fit; then lay the last pieces on the hole, turning them — a turned piece is the same piece.
+  drawing:
+    text: Cross out the squares of the hole as you count them; write the count beside each piece; cross out the wrong counts; draw the last piece’s squares into the hole in pencil.
+  ask:
+    - How many squares has the hole?
+    - And this piece?
+    - Turn it a quarter in your mind. Does it fit now?
+  mistakes:
+    - mistake: Right count, wrong shape
+      say: "“Lay it on the hole: does a square stick out?”"
+    - mistake: Rejects the right piece because it is turned
+      say: “Turn it. Is it still the same piece?”
+    - mistake: Picks by colour
+      say: “Does the colour change the squares?”
+    - mistake: A piece one square too big
+      say: “Count both again.”
+  avoid:
+    - turn the piece for the child
+    - skip the counting because the shape “looks right”
+    - flip a piece over — in these tasks pieces only turn
+  game: "Cut three pieces of three and four squares from squared paper; one lays a “floor” with a hole, the other finds the piece and turns it in; then swap."
+  praise: The way, not the answer — “You counted before you tried.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              marks: {A1: {color: blue}, A2: {color: blue}, A3: {color: blue}, B1: {color: blue}, C1: {color: blue}, C2: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A1, A2, A3]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A1, B1, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A1, A2]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A1, A2, B1, B2]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-b]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              marks: {A1: {color: yellow}, A2: {color: yellow}, A3: {color: yellow}, A4: {color: yellow}, B1: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}, C1: {color: yellow}}
+            view: flat
+            operations:
+              polyomino:
+                set:
+                  - {id: a, cells: [A1, A2, A3]}
+                  - {id: b, cells: [A1, A2, A3, B2]}
+                  - {id: c, cells: [A2, B2, C1, C2]}
+                  - {id: d, cells: [A1, A2, B1, B2, C1]}
+                flip: false
+                pieces: 1
+                tiles: true
+            goal:
+              polyomino_fill: {}
+          key: [figure-c]
+        fork:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+            view: flat
+            operations:
+              lay_on: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A1, B1, C1, C2]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A1, A2, A3, B1]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A1, A2, B2, C2]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A1, A2, A3, B2]], flip: false}}}
+            goal:
+              odd_shape: {}
+          key: [option-d]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Which piece fills the hole in Pip’s mat?
+            instruction: Tap the piece you think fills the hole.
+            lines: ["My mat has a hole! Which piece fills it? Just try — there is no score for this one."]
+            leading_question: Count the squares of the hole. Which pieces have as many?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2, B3, C3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip lays a floor for its toy house. Four squares are missing. A piece may be turned. Which piece fills the hole?
+            instruction: Tap each empty square of the hole as you count it.
+            lines: ["First count the hole. Tap each empty square as you say its number, and I’ll cross it out."]
+            leading_question: Start at this empty square. Which empty squares touch it?
+            praise: "Four empty squares: the hole wants a piece of four."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: cross_out
+              tap_on: [A1, A2, A3, A4, B1, B2, B3, B4, C1, C2, C3, C4]
+              places:
+                - {place: B2, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+                - {place: C4, mark: cross_out}
+              wrong:
+                - {place: A1, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: A2, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: A3, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: A4, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: B1, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: B3, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: B4, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: C1, mark: cross_out, text: That square has a tile. Count only the empty ones.}
+                - {place: B2, mark: none, text: Is every empty square crossed?}
+                - {place: C2, mark: none, text: Is every empty square crossed?}
+                - {place: C3, mark: none, text: Is every empty square crossed?}
+                - {place: C4, mark: none, text: Is every empty square crossed?}
+              otherwise: Tap each empty square of the hole once, as you count it.
+          - stage: key
+            role: try
+            statement:
+              - text: Pip lays a floor for its toy house. Four squares are missing. A piece may be turned. Which piece fills the hole?
+            instruction: Tap each piece that has not as many squares as the hole.
+            lines: ["Now count each piece. Tap a piece that has not as many squares as the hole, and I’ll cross it out."]
+            leading_question: How many squares has A? And the hole?
+            praise: A has three, D has five. B and C have four, as the hole.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-a]}}
+            marks:
+              tap: cross_out
+              tap_on: [figure-a, figure-b, figure-c, figure-d]
+              places:
+                - {place: B2, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+                - {place: C4, mark: cross_out}
+                - {place: figure-a, mark: cross_out}
+                - {place: figure-d, mark: cross_out}
+              wrong:
+                - {place: figure-c, mark: cross_out, trap: true, text: "Count C’s squares. Lying another way does not change them."}
+                - {place: figure-b, mark: cross_out, text: B has four squares too. Keep it for now.}
+                - {place: figure-a, mark: none, text: Count A’s squares. As many as the hole?}
+                - {place: figure-d, mark: none, text: Count D’s squares again.}
+              otherwise: Cross out each piece whose squares are not four.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip lays a floor for its toy house. Four squares are missing. A piece may be turned. Which piece fills the hole?
+            instruction: Tap the piece that fills the hole.
+            lines: ["Two pieces are left. Which one fills the hole? Lay each on it in your mind, turning it."]
+            leading_question: Lay each in your mind on the hole, turning it a quarter at a time.
+            praise: C! Turned a quarter, its long arm lies along the bottom of the hole.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-b, figure-c]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [figure-b, figure-c]
+              places:
+                - {place: B2, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+                - {place: C4, mark: cross_out}
+                - {place: figure-a, mark: cross_out}
+                - {place: figure-d, mark: cross_out}
+                - {place: figure-c, mark: loop}
+              wrong:
+                - {place: figure-b, mark: loop, trap: true, text: "B has four squares, but lay it on the hole in your mind: one square sticks out."}
+              otherwise: Lay each in your mind on the hole, turning it.
+          - stage: key
+            role: record
+            statement:
+              - text: Pip lays a floor for its toy house. Four squares are missing. A piece may be turned. Which piece fills the hole?
+            instruction: Tap C, tap it again to turn it, then tap the hole’s first square.
+            lines: ["Now lay it in, as you would draw it in your notebook: tap C, turn it with more taps, then tap the hole."]
+            leading_question: Turn C until its long arm lies along the bottom.
+            praise: "C, turned a quarter, fills the hole: four squares, no gap."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-c]}}
+            state:
+              state:
+                marks: {A1: {color: yellow}, A2: {color: yellow}, A3: {color: yellow}, A4: {color: yellow}, B1: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}, C1: {color: yellow}}
+                polyomino: [[B2, C2, C3, C4]]
+              wrong:
+                - state:
+                    marks: {A1: {color: yellow}, A2: {color: yellow}, A3: {color: yellow}, A4: {color: yellow}, B1: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}, C1: {color: yellow}}
+                    polyomino: []
+                  text: Tap C, turn it, then tap the hole.
+                - state:
+                    marks: {A1: {color: yellow}, A2: {color: yellow}, A3: {color: yellow}, A4: {color: yellow}, B1: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}, C1: {color: yellow}}
+                    polyomino: [[C2, C3, C4]]
+                  text: "A lies in the hole, but B2 stays bare. Tap A to lift it, and lay the piece you ringed."
+              otherwise: Lay the piece you ringed in the hole.
+          - stage: fork
+            statement:
+              - text: Three of these are one piece, only turned. Which one is not?
+            instruction: Which piece shall Pip lay on A? Tap your choice in Pip’s panel.
+            lines: ["Let’s lay a piece on A and see whether it covers A. Which one shall I try?"]
+            leading_question: Which piece could lie on A with no square left over?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-a]}}
+            fork:
+              options:
+                - text: B
+                  move: {lay_on: {piece: b, "on": a}}
+                  feedback: Turned, it covers A square for square. It is the same piece. Try another.
+                - text: C
+                  move: {lay_on: {piece: c, "on": a}}
+                  feedback: Turned, it covers A square for square. It is the same piece. Try another.
+                - text: D
+                  move: {lay_on: {piece: d, "on": a}}
+                  right: true
+                  feedback: However D turns, it never covers A.
+          - stage: fork
+            statement:
+              - text: Three of these are one piece, only turned. Which one is not?
+            instruction: Tap the piece that is not like the others.
+            lines: ["B and C covered A when they turned. D never did. Which piece is not like the others? Tap it."]
+            leading_question: Which piece never covered A, however it turned?
+            praise: D! A T is no turned A, however it turns.
+            view: {scene: fork, moves: [{lay_on: {piece: d, "on": a}}]}
+            hint: {handle: highlight, arguments: {parts: [option-a, option-b, option-c, option-d]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-d, mark: loop}
+              wrong:
+                - {place: option-b, mark: loop, text: That one covered A when it turned. Which one never did?}
+                - {place: option-c, mark: loop, text: That one covered A when it turned. Which one never did?}
+                - {place: option-a, mark: loop, text: A is the piece we laid the others on. Which one never covered it?}
+              otherwise: Which piece never covered A?
+  - task: pieces-cells-garden-path-hole
+  - task: pieces-cells-corner-tiles-rug
+  - task: pieces-cells-four-squares-own-shape
+  - task: pieces-cells-box-lid-pair
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pieces, label: Which piece fits}, {id: positions, label: "Left, right, above, below"}, {id: counting, label: Counting in a picture}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which piece fills the gap in the wall?, signs: {class: pieces}}
+                  - {id: th1, text: Who sits just left of the cat?, signs: {class: positions}}
+                  - {id: th2, text: How many apples are on the tree?, signs: {class: counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: pieces}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a gap, and pieces to choose from.
+            praise: Yes! A wall with a gap, and pieces to choose from.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one asks where things sit — it is Left, right, above, below."}
+                - {state: {chosen: [th2]}, text: That one counts what is in a picture — it is Counting in a picture.}
+              otherwise: "Look again: which one has a gap to fill?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              marks: {A1: {color: blue}, A2: {color: blue}, A3: {color: blue}, B1: {color: blue}, C1: {color: blue}, C2: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A1, A2, A3]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A1, B1, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A1, A2]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A1, A2, B1, B2]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-b]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Which piece fills the hole in Pip’s mat?
+            instruction: Tap each piece that has not as many squares as the hole.
+            lines: ["Pip’s mat again! Count first: cross out the pieces that cannot fit."]
+            leading_question: How many squares has the hole? And each piece?
+            praise: C has two squares, D has four. A and B have three, as the hole.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-c, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+              wrong:
+                - {place: option-a, mark: cross_out, text: "A has three squares, as the hole. Keep it for now."}
+                - {place: option-b, mark: cross_out, text: "B has three squares, as the hole. Keep it for now."}
+                - {place: option-c, mark: none, text: Count C’s squares. And the hole’s?}
+                - {place: option-d, mark: none, text: Count D’s squares again.}
+              otherwise: Cross out each piece whose squares are not three.
+          - stage: box
+            statement:
+              - text: Which piece fills the hole in Pip’s mat?
+            instruction: Tap the piece that fills the hole.
+            lines: [Two are left. Which one fills the hole? Tap it.]
+            leading_question: Which of the two turns a corner, as the hole does?
+            praise: B! Turned half round, it turns the corner of the hole.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-a, option-b]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-b]
+              places:
+                - {place: option-c, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+                - {place: option-b, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, trap: true, text: "Three squares, but does A turn a corner?"}
+              otherwise: Which of the two turns a corner, as the hole does?
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: I counted the squares, then turned it in my mind
+                  right: true
+                  feedback: That’s it — count first, then try the ones left.
+                - text: It looked like the hole
+                  feedback: Looks can trick you. Did you count its squares and turn it?
+                - text: It was the same colour
+                  feedback: Does the colour change the squares? Count them.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — count first, then try the ones left.

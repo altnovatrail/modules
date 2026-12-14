@@ -1,0 +1,73 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat:
+# the widget draws the rooms, their walls and doors, the toys and the frog, a step that leaves its
+# trail, and the child draws with the pen before tapping a toy of the options; nothing of the
+# drawing is checked. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver, the toys the frog can reach, and maps the proof to the option whose option key it is.
+id: paths-cells-frog-toy-rooms
+statement:
+  - text: The frog hops from room to room through gaps in the walls. Which toy can it reach?
+unknown: Which toy the frog can reach.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      doors: [[A1, A2], [A2, B2], [B2, C2], [C1, C2], [A3, B3], [B3, C3]]
+      things:
+        drum: {picture: drum}
+        kite: {picture: kite}
+        balloon: {picture: balloon}
+        football: {picture: football}
+        teddy-bear: {picture: teddy-bear}
+      holds: {A3: drum, B1: kite, B3: balloon, C1: football, C3: teddy-bear}
+    view: flat
+    operations:
+      step: {cell: A1, figure: {picture: frog}, trail: true}
+    goal:
+      step_reach_thing: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Football, Kite, Drum, Balloon, Teddy bear]
+        check:
+          kind: choice
+          key: Football
+          option_keys:
+            - {option: Football, key: [thing-football]}
+            - {option: Kite, key: [thing-kite]}
+            - {option: Drum, key: [thing-drum]}
+            - {option: Balloon, key: [thing-balloon]}
+            - {option: Teddy bear, key: [thing-teddy-bear]}
+          trap_values:
+            - value: Kite
+              trap: judged-by-look
+              text: A wall parts the frog and the kite.
+            - value: Drum
+              trap: ignored-condition
+              text: Can you trace a way to the drum?
+            - value: Balloon
+              trap: ignored-condition
+              text: The balloon's rooms never join the frog's.
+            - value: Teddy bear
+              trap: ignored-condition
+              text: "Follow the gaps: they never reach the teddy."
+    simpler_case: Two rooms share a wall with no gap. The frog is in one, a drum in the other. Can it reach the drum?
+leading_question: Which gap can the frog go through first?
+techniques:
+  - draw
+  - point
+class: follow-the-way
+leak_phrases:
+  - reach the football
+  - the football
+solution:
+  - text: Out of the frog's room there is one gap, on its right. Through it the way runs down two rooms and then left, to the football. The kite is beside the frog, but their wall has no gap. The drum, the balloon and the teddy share rooms this way never enters. So the frog reaches the football.
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 1

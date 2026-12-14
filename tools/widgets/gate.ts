@@ -437,39 +437,15 @@ function checkStep(
     checkState(step.state, where, step.view.scene, segment, loaded, scene, out);
 }
 
-type Part = Readonly<Record<string, unknown> & { id: string; of?: string }>;
-
 /**
- * Whether the kind lays a part inside another on the paper, as the paper tells it by a part's
- * middle in the other's box: of `cards`, a group holds its cards, their halves and its joints, a
- * card its halves, a column and a row of the table their cells. The gate lays nothing out, so it
- * knows it by the kind's parts; of another kind it admits a part by its name alone.
- */
-function inside(inner: Part, outer: Part, all: ReadonlyMap<string, Part>): boolean {
-  const groupOf = (card: unknown) => all.get(String(card))?.group;
-  switch (outer.of) {
-    case "group":
-      if (inner.of === "card") return inner.group === outer.group;
-      if (inner.of === "half") return groupOf(inner.card) === outer.group;
-      if (inner.of === "join")
-        return (inner.cards as readonly unknown[]).every((card) => groupOf(card) === outer.group);
-      return false;
-    case "card":
-      return inner.of === "half" && inner.card === outer.card;
-    case "column":
-      return inner.of === "cell" && inner.column === outer.column;
-    case "row":
-      return inner.of === "cell" && inner.card === outer.card;
-    default:
-      return false;
-  }
-}
-
-/**
- * The parts that a step's tap_on admits take each new mark of its tap that the step expects, and
- * each its words for a wrong mark name: a part it names, or one the kind lays inside such a part. A
- * mark an earlier step of the stage expects or lays last on a place, in earlier, stays fixed
- * and takes no tap. With no tap_on, which module-kit refuses beside a tap, there is nothing to hold.
+ * A step's tap lands only on the parts its tap_on names, each by its ID: a part the kind lays
+ * inside one it names takes none, so that the step, not an area, says whether a tap rings a group
+ * or a card in it. Each new mark of its tap that the step expects, and each its words for a wrong
+ * mark name, stands on such a part; a mark an earlier step of the stage expects or lays last on a
+ * place, in earlier, stays fixed and takes no tap. A bar or a hop goes across a gap, so every part
+ * the tap_on of such a step names is one the kind reports as a gap. A place that is no part of the
+ * scene is checkStep's to report. With no tap_on, which module-kit refuses beside a tap, there is
+ * nothing to hold.
  */
 function checkTapOn(
   step: Step,
@@ -489,26 +465,52 @@ function checkTapOn(
   )
     return;
   const taps = marks.tap === "tick" ? ["tick", "cross"] : [marks.tap];
-  const parts = loaded.parts(scene.scene, step.view.hidden ?? []) as readonly Part[];
+  const parts = loaded.parts(scene.scene, step.view.hidden ?? []) as readonly {
+    readonly id: string;
+    readonly of?: unknown;
+  }[];
   const byId = new Map(parts.map((part) => [part.id, part]));
-  const on = marks.tap_on.flatMap((id) => byId.get(id) ?? []);
-  const admitted = (id: string): boolean => {
-    const part = byId.get(id);
-    return part === undefined || on.some((outer) => outer.id === id || inside(part, outer, byId));
-  };
+  const on = new Set(marks.tap_on);
   const tapped = [
     ...marks.places.filter((entry) => earlier.get(entry.place) !== entry.mark),
     ...(marks.wrong ?? []),
   ].filter((entry) => entry.mark !== undefined && taps.includes(entry.mark));
   for (const id of new Set(tapped.map((entry) => entry.place))) {
-    if (!admitted(id))
+    if (byId.has(id) && !on.has(id))
       out.push({
         rule: "widget.parts",
         where,
-        message: `marks expect a tap on ${id}, which tap_on admits neither by name nor inside a part it names`,
+        message: `marks expect a tap on ${id}, which tap_on does not name`,
       });
   }
+  if (marks.tap === "bar" || marks.tap === "hop") {
+    for (const id of on) {
+      const part = byId.get(id);
+      if (part !== undefined && part.of !== "gap")
+        out.push({
+          rule: "widget.gap",
+          where,
+          message: `tap_on names ${id} for a tap of ${marks.tap}, which goes on a gap, and the kind reports ${id} as no gap`,
+        });
+    }
+  }
 }
+
+/**
+ * Whether a goal names what the learner is to write, as `strip_end {written}` names the arrows of
+ * a strip to fill: a member of the goal whose options give `written`.
+ */
+const writes = (goal: Json | undefined): boolean =>
+  goal !== null &&
+  typeof goal === "object" &&
+  !Array.isArray(goal) &&
+  Object.values(goal).some(
+    (options) =>
+      options !== null &&
+      typeof options === "object" &&
+      !Array.isArray(options) &&
+      Object.hasOwn(options, "written"),
+  );
 
 function checkState(
   expected: NonNullable<Step["state"]>,
@@ -545,7 +547,14 @@ function checkState(
       where,
       message: `the kind solver builds no graph of the scene ${sceneName}'s states (${graph.undecided}), so no state of it is proved reachable`,
     });
-  } else if (graph.graph.at(expected.state) === undefined) {
+  } else if (
+    graph.graph.at(expected.state) === undefined &&
+    !(writes((json as { goal?: Json }).goal) && !graph.graph.nodes.some((node) => node.goal))
+  ) {
+    // A kind's search plays no move of what a learner writes, as the arrows put on a strip to
+    // fill, so its graph holds no state of such writing. A goal that names what is written, and
+    // that no state the search reaches meets, holds such a state alone; any other state the
+    // search lacks is one the widget never reports.
     out.push({
       rule: "widget.state",
       where,

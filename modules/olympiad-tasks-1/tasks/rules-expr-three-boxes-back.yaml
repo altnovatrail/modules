@@ -1,0 +1,62 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr: the widget
+# draws the number machine and Pip's box of the answer's options, and the child may fill the tile
+# asked from Pip's box for their own work before tapping the answer beside the sheet, once a touch
+# on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing
+# of it is checked. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rules-expr-three-boxes-back
+statement:
+  - text: Yusuf's number went through all three boxes. Which number did he start with?
+unknown: The number that went into the machine.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["+5", "-8", "+6"], tiles: ["?", null, null, 17]}
+    box: [11, 19, 20, 17, 14]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["11", "19", "20", "17", "14"]
+        check:
+          kind: choice
+          key: "14"
+          option_keys:
+            - {option: "11", key: 11}
+            - {option: "19", key: 19}
+            - {option: "20", key: 20}
+            - {option: "17", key: 17}
+            - {option: "14", key: 14}
+          trap_values:
+            - value: "11"
+              trap: stopped-early
+              text: Undo the other boxes too.
+            - value: "19"
+              trap: stopped-early
+              text: Undo the first box as well.
+            - value: "20"
+              trap: wrong-operation
+              text: Going back, do the opposite of each box.
+            - value: "17"
+              trap: number-from-text
+              text: That one comes out. Find what goes in.
+    simpler_case: One box adds 5 and 9 comes out. What went in?
+leading_question: What is the opposite of the last box?
+techniques:
+  - work-backwards
+  - try
+class: follow-the-rule
+leak_phrases:
+  - fourteen
+  - started with 14
+  - "14 went in"
+solution:
+  - text: "Go back from 17. Undo add 6: 17 take away 6 is 11. Undo take away 8: 11 add 8 is 19. Undo add 5: 19 take away 5 is 14. Yusuf started with 14."
+skills:
+  primary:
+    - rules
+band: grade-1
+difficulty: 4

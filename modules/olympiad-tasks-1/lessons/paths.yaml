@@ -1,0 +1,330 @@
+# The lesson of the topic paths, written by hand to the reference lessons attributes, patterns,
+# count-objects, positions and pieces: the Riddle over the robot's three strips of arrows, the Key
+# over the snail's board of flowers and its strip, the Fork over the hedgehog's board of rocks, of
+# the widget kind cells seen flat, the four tasks of On your own, Recognize over cards of the kind
+# cards, then the Box on the Riddle's strips again. The child walks the walker square by square by
+# taps on the panel, the widget drawing its trail, and taps flowers, arrows and strips, and the
+# program rings and crosses out what is tapped and judges each step by its expected marks, or by
+# the widget's state, the trail in it, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key lays one board for its four steps, each step's view playing the walk of
+# the steps before. The scenes are those of the lesson on paths among the vectors of the kinds
+# cells and cards in the release of widgets the module pins, and modules' gate proves each key by
+# the kind solver.
+id: paths
+title: Mazes, paths and commands
+skills: [paths]
+class: follow-the-way
+technique: draw
+for_adult:
+  idea: Walk the way square by square — every square, not only where it ends —, and cross out each arrow once it is done.
+  drawing:
+    text: Put a finger on the walker; draw one square for each arrow; cross the arrow out; for the fewest steps, try each first step and count the squares, the start no step.
+  ask:
+    - Which arrow is next?
+    - Is that square a rock?
+    - Is every arrow crossed out?
+    - Could it go another way first?
+  mistakes:
+    - mistake: Stops one arrow short
+      say: “Is every arrow crossed out?”
+    - mistake: Skips an arrow in the middle
+      say: “Say each arrow aloud as you go.”
+    - mistake: Looks only where a strip ends
+      say: "“Walk it: does it step on a rock?”"
+    - mistake: Counts the start square
+      say: “Standing still is no step.”
+    - mistake: Takes the first way found
+      say: “Try going the other way first.”
+  avoid:
+    - move your finger for the child
+    - count the steps aloud for them
+    - say which strip is safe
+  game: "Draw a 4 by 4 grid and put a coin on it; one says arrows — “up, up, right” — and the other moves the coin; then put a button on a square as a rock and write a strip that goes round it."
+  praise: The way, not the answer — “You checked every square of the way.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              things:
+                gift: {picture: gift}
+                rock: {picture: rock, blocks: true}
+              holds: {A4: gift, B2: rock, C3: rock}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [up, up, right, right, right]}}}
+              - {id: b, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [right, up, up, right, right]}}}
+              - {id: c, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [up, up, right, right]}}}
+            goal:
+              strip_to: {thing: gift}
+          key: [option-a]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              things:
+                clover: {picture: clover}
+                tulip: {picture: tulip}
+                rose: {picture: rose}
+                sunflower: {picture: sunflower}
+                cactus: {picture: cactus}
+              holds: {C1: clover, C2: tulip, C3: rose, B2: sunflower, A4: cactus}
+            view: flat
+            operations:
+              step: {cell: A1, figure: {picture: snail}, trail: true}
+              strip: {from: A1, arrows: [right, right, down, down, left], shown: true}
+            goal:
+              strip_end: {}
+          key: [thing-tulip]
+        fork:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              things:
+                apple: {picture: apple}
+                rock: {picture: rock, blocks: true}
+              holds: {B3: apple, B2: rock, C2: rock}
+            view: flat
+            operations:
+              step: {cell: B1, figure: {picture: hedgehog}, trail: true}
+            goal:
+              step_on: {cell: B3}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Which strip brings the robot to the gift without stepping on a rock?
+            instruction: Tap the strip you think works.
+            lines: ["My robot follows a strip of arrows, one square for each. Which strip gets it to the gift without bumping a rock? Just try — there is no score for this one."]
+            leading_question: Put a finger on the robot and walk a strip, arrow by arrow.
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [C1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Pip’s snail does every arrow of the strip, one square for each: right, right, down, down, left. On which flower does it stop?"
+            instruction: Tap the square the first arrow takes the snail to.
+            lines: ["My snail follows the arrows, one square for each. Where does the first arrow take it? Tap that square — the board draws the snail’s trail."]
+            leading_question: Which way does the first arrow point? One square that way.
+            praise: "Yes: right, one square. The line is the snail’s trail."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow-1]}}
+            state:
+              state: {marks: {}, step_at: A2, step_trail: [A1, A2], strip_at: 0}
+              goal: {step_on: {cell: A2}}
+              key: 1
+              wrong:
+                - state: {marks: {}, step_at: A1, step_trail: [A1], strip_at: 0}
+                  text: Tap the square next to the snail where the first arrow takes it.
+                - state: {marks: {}, step_at: B1, step_trail: [A1, B1], strip_at: 0}
+                  text: This arrow points right.
+              otherwise: One square, the way the first arrow points.
+          - stage: key
+            role: try
+            statement:
+              - text: "Pip’s snail does every arrow of the strip, one square for each: right, right, down, down, left. On which flower does it stop?"
+            instruction: Tap a square for each of arrows 2, 3 and 4.
+            lines: ["Go on: say each arrow aloud and tap its square. Stop after arrow 4."]
+            leading_question: Say each arrow aloud as you tap its square.
+            praise: "Right, down, down — the snail is on the rose. One arrow is left."
+            view: {scene: key, moves: [{step: {to: A2}}]}
+            hint: {handle: highlight, arguments: {parts: [arrow-3]}}
+            state:
+              state: {marks: {}, step_at: C3, step_trail: [A1, A2, A3, B3, C3], strip_at: 0}
+              goal: {step_on: {cell: C3}}
+              key: 4
+              wrong:
+                - state: {marks: {}, step_at: A2, step_trail: [A1, A2], strip_at: 0}
+                  text: "Point at each arrow, then tap its square: right, down, down."
+                - state: {marks: {}, step_at: B3, step_trail: [A1, A2, A3, B3], strip_at: 0}
+                  text: Arrows 3 and 4 both point down.
+                - state: {marks: {}, step_at: C2, step_trail: [A1, A2, A3, B3, C3, C2], strip_at: 0}
+                  text: "Stop after arrow 4: the last arrow is for the next step."
+                - state: {marks: {}, step_at: A4, step_trail: [A1, A2, A3, A4], strip_at: 0}
+                  text: There are just two right arrows.
+              otherwise: "Point at each arrow, then tap its square: right, down, down."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Pip’s snail does every arrow of the strip, one square for each: right, right, down, down, left. On which flower does it stop?"
+            instruction: Tap the flower the snail stops on.
+            lines: ["One arrow is left. Where does the snail stop? Tap that flower."]
+            leading_question: Which way does the last arrow point? Go one square that way from the snail.
+            praise: The tulip! Left from the rose is one square.
+            view: {scene: key, moves: [{step: {to: A2}}, {step: {to: A3}}, {step: {to: B3}}, {step: {to: C3}}]}
+            hint: {handle: highlight, arguments: {parts: [arrow-5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [thing-cactus, thing-sunflower, thing-clover, thing-tulip, thing-rose]
+              places:
+                - {place: thing-tulip, mark: loop}
+              wrong:
+                - {place: thing-rose, mark: loop, trap: true, text: "The snail is on the rose, but is every arrow done? One is left: left."}
+                - {place: thing-sunflower, mark: loop, text: "Left goes along the row: one square, not up."}
+                - {place: thing-clover, mark: loop, text: "There is just one left arrow: one square."}
+              otherwise: Start where the snail is. Which way does the last arrow point?
+          - stage: key
+            role: record
+            statement:
+              - text: "Pip’s snail does every arrow of the strip, one square for each: right, right, down, down, left. On which flower does it stop?"
+            instruction: Tap each arrow whose square is on the trail, to cross it out.
+            lines: ["The snail did the last arrow — here it is on the tulip. In your notebook you cross out each arrow once it is done: tap each arrow here."]
+            leading_question: Put a finger on arrow 1. Is its square on the trail?
+            praise: Every arrow crossed out, every square on the trail — just as in your notebook.
+            view: {scene: key, moves: [{step: {to: A2}}, {step: {to: A3}}, {step: {to: B3}}, {step: {to: C3}}, {step: {to: C2}}]}
+            hint: {handle: highlight, arguments: {parts: [arrow-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [arrow-1, arrow-2, arrow-3, arrow-4, arrow-5]
+              places:
+                - {place: thing-tulip, mark: loop}
+                - {place: arrow-1, mark: cross_out}
+                - {place: arrow-2, mark: cross_out}
+                - {place: arrow-3, mark: cross_out}
+                - {place: arrow-4, mark: cross_out}
+                - {place: arrow-5, mark: cross_out}
+              otherwise: One arrow is not crossed out yet. Is its square on the trail?
+          - stage: fork
+            statement:
+              - text: The hedgehog steps up, down, left or right, never onto a rock. What is the fewest steps to the apple?
+            instruction: Which way first? Tap your choice in Pip’s panel.
+            lines: ["My hedgehog wants the apple, but two rocks are in the way. Which way first? Try one — I’ll count the steps left."]
+            leading_question: The rock is in the way. Which way round is shorter?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            fork:
+              options:
+                - text: Down
+                  move: {step: {to: C1}}
+                  feedback: "From here it takes five more: six in all. Try the other way."
+                - text: Up
+                  move: {step: {to: A1}}
+                  right: true
+                  feedback: "From here it takes three more: four in all."
+          - stage: fork
+            statement:
+              - text: The hedgehog steps up, down, left or right, never onto a rock. What is the fewest steps to the apple?
+            instruction: Tap the squares to walk the hedgehog on to the apple.
+            lines: ["Up it is. Now walk the hedgehog on to the apple, square by square."]
+            leading_question: The rocks stand in the middle. Which square next to the hedgehog is free?
+            praise: "Up, right, right, down: four in all, the fewest. Trying both first steps is how you know."
+            view: {scene: fork, moves: [{step: {to: A1}}]}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            state:
+              state: {marks: {}, step_at: B3, step_trail: [B1, A1, A2, A3, B3]}
+              wrong:
+                - state: {marks: {}, step_at: A1, step_trail: [B1, A1]}
+                  text: Go on round the rocks to the apple.
+                - state: {marks: {}, step_at: A3, step_trail: [B1, A1, A2, A3]}
+                  text: "The apple is one more square: down."
+              otherwise: Go on round the rocks to the apple.
+  - task: paths-cells-penguin-open-board
+  - task: paths-cells-duck-bread-strip
+  - task: paths-cells-bee-flower-strip
+  - task: paths-cells-frog-toy-rooms
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: paths, label: "Mazes, paths and commands"}, {id: pieces, label: Which piece fits}, {id: positions, label: "Left, right, above, below"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which strip of arrows brings the cat to the fish?, signs: {class: paths}}
+                  - {id: th1, text: Which piece fills the hole?, signs: {class: pieces}}
+                  - {id: th2, text: Who is third from the left?, signs: {class: positions}}
+            choose: {}
+            goal: {signs: {sign: class, is: paths}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a walker on a board of squares.
+            praise: Yes! A walker on a board of squares, and a strip of arrows.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one fits a piece into a hole — it is Which piece fits.}
+                - {state: {chosen: [th2]}, text: "That one counts places in a row — it is Left, right, above, below."}
+              otherwise: "Look again: which one has a walker and arrows?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              things:
+                gift: {picture: gift}
+                rock: {picture: rock, blocks: true}
+              holds: {A4: gift, B2: rock, C3: rock}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [up, up, right, right, right]}}}
+              - {id: b, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [right, up, up, right, right]}}}
+              - {id: c, operations: {strip: {from: C1, figure: {picture: robot}, arrows: [up, up, right, right]}}}
+            goal:
+              strip_to: {thing: gift}
+          key: [option-a]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Which strip brings the robot to the gift without stepping on a rock?
+            instruction: Tap each strip that fails, to cross it out.
+            lines: ["The robot’s strips again! Walk each strip with your finger, and cross out the ones that fail."]
+            leading_question: Where are the rocks? Does a way step on one?
+            praise: "Only A is left: it reaches the gift and steps on no rock."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-a, mark: loop}
+              wrong:
+                - {place: option-a, mark: cross_out, text: "Walk A square by square: does it step on a rock? Where does it end?"}
+                - {place: option-b, mark: none, trap: true, text: "Check every square of B’s way, not only where it ends."}
+                - {place: option-c, mark: none, text: Where does C’s way end?}
+              otherwise: Cross out each strip that steps on a rock or stops short.
+          - stage: box
+            lines: [Why A? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: I walked every square and looked for rocks
+                  right: true
+                  feedback: That’s it — walk every square, not only to the end.
+                - text: It ended at the gift
+                  feedback: B’s arrows end at the gift too — but they step on a rock on the way.
+                - text: It was the shortest
+                  feedback: C is shorter, and stops short. A is the one with no rock on the way.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — walk every square, not only to the end.

@@ -1,0 +1,72 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat:
+# the widget draws the flower bed, the bee and its strip of five arrows, which ▶ plays an arrow at a
+# time, and the child draws with the pen before tapping a flower of the options; nothing of the
+# drawing or the strip played is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: paths-cells-bee-flower-strip
+statement:
+  - text: Each arrow moves the bee one square that way. The bee does every arrow. Where does it land?
+unknown: What the bee lands on.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      things:
+        tulip: {picture: tulip}
+        rose: {picture: rose}
+        sunflower: {picture: sunflower}
+        clover: {picture: clover}
+        mushroom: {picture: mushroom}
+      holds: {B3: tulip, C2: rose, C3: sunflower, D3: clover, B2: mushroom}
+    view: flat
+    operations:
+      strip: {from: D1, figure: {picture: bee}, arrows: [up, up, right, right, down]}
+    goal:
+      strip_end: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Tulip, Sunflower, Rose, Four-leaf clover, Mushroom]
+        check:
+          kind: choice
+          key: Sunflower
+          option_keys:
+            - {option: Tulip, key: [thing-tulip]}
+            - {option: Sunflower, key: [thing-sunflower]}
+            - {option: Rose, key: [thing-rose]}
+            - {option: Four-leaf clover, key: [thing-clover]}
+            - {option: Mushroom, key: [thing-mushroom]}
+          trap_values:
+            - value: Tulip
+              trap: stopped-early
+              text: Do the last arrow too.
+            - value: Rose
+              trap: skipped-a-step
+              text: Touch both right arrows.
+            - value: Four-leaf clover
+              trap: off-by-one
+              text: Count the up arrows again.
+            - value: Mushroom
+              trap: stopped-early
+              text: Follow the strip to its end.
+    simpler_case: "The bee does two arrows: up, right. Where does it land?"
+leading_question: Where is the bee after the two up arrows?
+techniques:
+  - draw
+  - mark-off
+class: follow-the-way
+leak_phrases:
+  - the sunflower
+  - on the sunflower
+solution:
+  - text: "Up, up: the bee is two squares higher. Right, right: it passes the mushroom and reaches the tulip. Down: one square down, on the sunflower. The answer is the sunflower."
+skills:
+  primary:
+    - paths
+band: grade-1
+difficulty: 2

@@ -1,0 +1,735 @@
+{
+  "handles": [
+    {
+      "name": "highlight",
+      "description": "Highlight parts of the widget, by the IDs its parts carry, so that the learner looks there. A highlight stays until clear, until your next reply, or until its part changes.",
+      "inputSchema": {
+        "description": "The parts to highlight.",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "description": "The IDs of the parts, as the widget's parts give them.",
+            "type": "array",
+            "items": {
+              "description": "A part's ID.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["parts"],
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "camera",
+      "description": "Turn the widget's camera to frame the parts named, by their IDs, or the whole widget where none are named. The state does not change.",
+      "inputSchema": {
+        "description": "The parts to frame; none for the whole widget.",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "description": "The IDs of the parts, as the widget's parts give them.",
+            "type": "array",
+            "items": {
+              "description": "A part's ID.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "clear",
+      "description": "Take away every highlight and showing your calls laid on the widget. The state does not change.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "undo",
+      "description": "Bring back the widget's state from before its last change: the learner's last move, an earlier call of this reply, or the whole of an earlier reply of yours. Refused where there is no change to undo.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "rewind"
+    },
+    {
+      "name": "reset",
+      "description": "Lay again the state the widget started from: the scene's own, or in a lesson the view of the step shown. The learner can undo it.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "rewind"
+    },
+    {
+      "name": "fold",
+      "description": "Fold the sheet along a line of its grid and open it again, as the learner would: every cell that lands on a cell of the fold's colour takes the colour. Only where the scene allows folds; refused where the line is none of the sheet. The learner can undo it.",
+      "inputSchema": {
+        "description": "The line to fold along.",
+        "type": "object",
+        "properties": {
+          "line": {
+            "description": "The line, \"v<k>\" between the columns k and k + 1, or \"h<k>\" between the rows k and k + 1, counted from 1.",
+            "type": "string",
+            "pattern": "^[vh]([1-9]|1[0-9]|2[0-5])$"
+          }
+        },
+        "required": ["line"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "paint",
+      "description": "Paint a cell in the scene's colour of paint, as the learner would. Only where the scene allows paint; refused on a hole, on a cell painted already, or on no cell of the sheet. The learner can undo it.",
+      "inputSchema": {
+        "description": "The cell to paint.",
+        "type": "object",
+        "properties": {
+          "cell": {
+            "description": "The cell, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["cell"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "step",
+      "description": "Move the piece that steps to a cell, as the learner would: across a side of its cell into the next one, never through a wall or onto a hole. Only where the scene has this piece; refused where the rules refuse the move. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the piece goes.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "The cell it goes to, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "knight",
+      "description": "Move the knight to a cell, as the learner would: a chess knight's jump, two cells in a line and one to the side, never onto a hole. Only where the scene has this piece; refused where the rules refuse the move. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the piece goes.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "The cell it goes to, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "bishop",
+      "description": "Move the bishop to a cell, as the learner would: any number of cells along a diagonal, stopping before a hole. Only where the scene has this piece; refused where the rules refuse the move. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the piece goes.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "The cell it goes to, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "counter",
+      "description": "Move the counter of a table of numbers on or back by one of the scene's steps, to the cell it lands on, as the learner would: past a row's end it goes on into the next row. Only where the scene has a counter; refused where the rules refuse the move. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the counter goes.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "The cell it goes to, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "sieve",
+      "description": "Count out the numbers of a table of numbers by one of the scene's widths, crossing out each number whose remainder by it is not the one the scene leaves, as the learner would. Only where the scene has a sieve; refused where the width is not the scene's or was counted out already. The learner can undo it.",
+      "inputSchema": {
+        "description": "The width counted out by.",
+        "type": "object",
+        "properties": {
+          "by": {
+            "description": "The width, one the scene gives.",
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 10674
+          }
+        },
+        "required": ["by"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "path",
+      "description": "Draw the path one step on, onto a cell beside its last one, as the learner would; a step back onto its first cell closes it into a route. Only where the scene allows a path; refused where the step goes in a direction the scene does not allow, into a hole, through a wall, onto a cell the path has visited, or on from a closed route. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the path steps.",
+        "type": "object",
+        "properties": {
+          "to": {
+            "description": "The cell it steps onto, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "cut",
+      "description": "Cut from a side between two cells, as the learner would: the side alone, along its line through the part it lies in, or along its whole line, as the scene runs a cut. Only where the scene allows cuts; refused where the side is on the sheet's edge, beside a hole, a wall, or cut already — but where the scene's cut is a sketch, a side cut already, but for one the scene starts cut, is taken back with the run a cut there cuts. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where the cut starts.",
+        "type": "object",
+        "properties": {
+          "side": {
+            "description": "The side between two cells, by its line and the row or column it lies beside: \"v2:B\" between B2 and B3, \"h1:3\" between A3 and B3; v2 is the line between the columns 2 and 3, h1 the line between the rows A and B.",
+            "type": "string",
+            "pattern": "^(v(0|[1-9]|1[0-9]|2[0-6]):[A-Z]|h(0|[1-9]|1[0-9]|2[0-6]):([1-9]|1[0-9]|2[0-6]))$"
+          }
+        },
+        "required": ["side"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "choose",
+      "description": "Choose a cell that holds a thing, as the learner's tap on it does, the answer to which thing lies where the statement says: the cell chosen is ringed, another takes its place, and the cell chosen again is let go. Only where the scene allows a choice; refused off the sheet and on a cell that holds no thing. The learner can undo it.",
+      "inputSchema": {
+        "description": "The cell to choose.",
+        "type": "object",
+        "properties": {
+          "cell": {
+            "description": "The cell, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["cell"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "fill",
+      "description": "Put a thing of Pip's box on a cell the sheet leaves empty, the \"?\" among them, as the learner's two taps do, on the cell and then on the thing, in place of the thing put there before. It gives no verdict: a thing twice in a row or a column is put all the same. Only where the scene allows filling, with Pip's box under the sheet, parts box-<id>; refused off the sheet, on a hole and on a cell the sheet gives a thing, and for a thing Pip's box lacks. The learner can undo it.",
+      "inputSchema": {
+        "description": "The cell and the thing put there.",
+        "type": "object",
+        "properties": {
+          "at": {
+            "description": "The cell, named by its row's letter from the top and its column's number from the left, as \"B2\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          },
+          "thing": {
+            "description": "The thing, by its ID, one of those in Pip's box, as its part box-<id> names it.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 12
+          }
+        },
+        "required": ["at", "thing"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "candidates",
+      "description": "Lay in a cell the sheet leaves empty what its row and its column leave it of Pip's box, as a lesson's fork does with its option: the one thing left faded, or the things left small, the cell ringed; a thing put on the cell hides them. It answers nothing, but shows what can still go there, which the cell's look says too; another cell's candidates take their place. Only where the scene allows them, beside filling; refused off the sheet, on a hole and on a cell the sheet gives a thing. The learner can undo it.",
+      "inputSchema": {
+        "description": "The cell whose candidates to lay.",
+        "type": "object",
+        "properties": {
+          "cell": {
+            "description": "The cell, named by its row's letter from the top and its column's number from the left, as \"C3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["cell"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "count_from",
+      "description": "Count the things of a sheet of one row or one column from an end, as a lesson's fork does: 1, 2, … is written beside the things from that end, empty cells not counted, in place of a count from the other end. It shows a count and answers nothing: no cell is chosen. Only where the scene allows the count; refused for an end the sheet's line has not, as left on a column. The learner can undo it.",
+      "inputSchema": {
+        "description": "The end to count from.",
+        "type": "object",
+        "properties": {
+          "end": {
+            "description": "The end: left or right on a sheet of one row, top or bottom on a sheet of one column.",
+            "enum": ["left", "right", "top", "bottom"]
+          }
+        },
+        "required": ["end"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "lay_on",
+      "description": "Lay a piece of the scene over another piece, or over the hole of the board, or a part of the sheet over another part, as a lesson's fork does with its option: it lies faded in the way that covers the most, turned by quarters only, and each square left over and each left bare is ringed. It answers nothing: what is laid is shown, and which is asked stays the learner's to find; another lay takes its place. Only where the scene allows it; a piece where the scene gives pieces, a set's figures or a task's options, refused on an ID no piece has and over the hole of a sheet that has none; a part where it gives none, named by the letter one of its cells holds, as the sheet is cut now, refused on a letter the sheet lacks and for two letters of one part. The learner can undo it.",
+      "inputSchema": {
+        "description": "A piece and the piece it is laid over, or a part of the sheet and the part it is laid over.",
+        "type": "object",
+        "oneOf": [
+          {
+            "description": "A piece of the scene, laid over another piece or over the hole.",
+            "properties": {
+              "piece": {
+                "description": "The piece laid, by its ID: a figure of the set, as its part figure-<id> names it, or an option, as option-<id>.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "maxLength": 12
+              },
+              "on": {
+                "description": "The piece it is laid over, by its ID; left out, the hole of the board.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "maxLength": 12
+              }
+            },
+            "required": ["piece"]
+          },
+          {
+            "description": "A part of the sheet, laid over another, where the scene gives no piece.",
+            "properties": {
+              "part": {
+                "description": "The part laid, by the ID of the thing one of its cells holds, its letter, as its part thing-<id> names it.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "maxLength": 12
+              },
+              "on": {
+                "description": "The part it is laid over, by the ID of the thing one of its cells holds.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "maxLength": 12
+              }
+            },
+            "required": ["part", "on"]
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "rectangle",
+      "description": "Draw a rectangle along the lines of the grid by two cells at its opposite corners, in either order, as the learner would; it takes the place of the rectangle drawn before. Only where the scene allows a rectangle; refused where it would go over a hole. The learner can undo it.",
+      "inputSchema": {
+        "description": "The rectangle's opposite corners.",
+        "type": "object",
+        "properties": {
+          "from": {
+            "description": "A cell at one corner, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          },
+          "to": {
+            "description": "The cell at the opposite corner, named as from is; the same cell, for a rectangle of one cell.",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["from", "to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "polyomino_lay",
+      "description": "Lay a figure on the cells it covers, as the learner would: one of the scene's shapes, turned or turned over only as the scene allows, or any shape of the scene's count of cells joined by their sides. Only where the scene allows figures; refused on a hole, over another figure, for cells of no shape the scene gives, or once as many figures lie as the scene has. The learner can undo it.",
+      "inputSchema": {
+        "description": "The cells the figure covers.",
+        "type": "object",
+        "properties": {
+          "cells": {
+            "description": "The cells, in any order, each named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "array",
+            "items": {
+              "description": "A cell the figure covers.",
+              "type": "string",
+              "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["cells"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "polyomino_lift",
+      "description": "Lift a figure off the sheet, as the learner would, so that it may be laid again elsewhere. Only where the scene allows figures; refused where no figure covers the cell. The learner can undo it.",
+      "inputSchema": {
+        "description": "A cell the figure covers.",
+        "type": "object",
+        "properties": {
+          "cell": {
+            "description": "The cell, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["cell"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "paper_fold",
+      "description": "Fold the paper over in layers along a line of its grid, laying the part on one side over the other, as the learner would. Only where the scene allows paper, before its punch; refused where the line is off the paper or the part laid over is wider than the other. The learner can undo it.",
+      "inputSchema": {
+        "description": "The line and the part laid over.",
+        "type": "object",
+        "properties": {
+          "line": {
+            "description": "The line, \"v<k>\" between the columns k and k + 1, or \"h<k>\" between the rows k and k + 1, counted from 1.",
+            "type": "string",
+            "pattern": "^[vh]([1-9]|1[0-9]|2[0-5])$"
+          },
+          "lay": {
+            "description": "The part laid over the other: left or right of a vertical line, top or bottom of a horizontal one.",
+            "enum": ["left", "right", "top", "bottom"]
+          }
+        },
+        "required": ["line", "lay"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "paper_punch",
+      "description": "Punch through every layer of the folded paper at a cell and open the sheet, as the learner would. Only where the scene allows paper, once; refused off the paper or where only holes lie. The learner can undo it.",
+      "inputSchema": {
+        "description": "Where to punch.",
+        "type": "object",
+        "properties": {
+          "cell": {
+            "description": "The place of the paper, named by its row's letter from the top and its column's number from the left, as \"B3\".",
+            "type": "string",
+            "pattern": "^[A-Z]([1-9]|1[0-9]|2[0-6])$"
+          }
+        },
+        "required": ["cell"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "strip_fill",
+      "description": "Put an arrow of Pip's box on an empty arrow of the strip under the sheet, as the learner's two taps do, in place of the arrow put there before; the figure goes back to the cell it starts on, so the strip is walked again from its first arrow. Only where the scene's strip has arrows to write, parts arrow-<n> whose look says an arrow or empty; refused for a place the strip lacks, an arrow or a frame the scene gives, and an arrow Pip's box lacks. The learner can undo it.",
+      "inputSchema": {
+        "description": "The place on the strip and the arrow put there.",
+        "type": "object",
+        "properties": {
+          "at": {
+            "description": "The place of the empty arrow on the strip, counted from 1 at its first item, as the part arrow-<n> numbers it.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "arrow": {
+            "description": "The arrow, one of those in Pip's box, parts box-<arrow>.",
+            "enum": ["up", "left", "right", "down"]
+          }
+        },
+        "required": ["at", "arrow"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "strip",
+      "description": "Do the strip's next arrow, as the learner's tap on the part strip-play does: the figure goes one cell that way. Only where the scene has a strip; refused on a strip only shown, which has no strip-play, while an arrow of the strip is still empty, once every arrow is done, and where the next arrow leads off the sheet, onto a hole or a stone, or through a wall. The learner can undo it.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "turn",
+      "description": "Turn the card on the table so many quarters the way clock hands go, about its middle, in one move, as the learner's taps on ⟳ do a quarter each, or a fork's option a half turn: every colour, dot, band and sign goes along. Only where the scene allows the card; refused on another number of quarters. The learner can undo it.",
+      "inputSchema": {
+        "description": "The quarters to turn; nothing else.",
+        "type": "object",
+        "properties": {
+          "quarters": {
+            "description": "Quarter turns clockwise in the one move, 2 a half turn; 1 where left out.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "mirror",
+      "description": "Show the card as a mirror at one of its edges shows it, as the learner's tap on the mirror does: at the left or the right, left and right change and top and bottom stay; at the top or the bottom, top and bottom change. Only where the scene allows the card; where the scene stands its own mirror, at that edge alone, refused at another. The learner can undo it.",
+      "inputSchema": {
+        "description": "The edge the mirror stands at.",
+        "type": "object",
+        "properties": {
+          "edge": {
+            "description": "The card's edge, as the part mirror names the scene's own.",
+            "enum": ["top", "right", "bottom", "left"]
+          }
+        },
+        "required": ["edge"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "option",
+      "description": "Choose an option of the task, as the learner's tap on its row or on its piece does, the answer to which of the options leads to the goal: the row or the piece chosen is ringed, another takes its place, and the option chosen again is let go. It plays no option's strip: show_way tries one. Only where the scene has options; refused on an ID no option has. The learner can undo it.",
+      "inputSchema": {
+        "description": "The option to choose.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "description": "The option's ID, as its part option-<id> names it.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 12
+          }
+        },
+        "required": ["id"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_best_path",
+      "description": "Show on the sheet the solver's best path from the state now to the goal — where the key is a count, to the nearest state counted; a maximum or a minimum, to its best —: the parts each move acts on, numbered in turn. It stays while the state is this one, until clear or your next reply. Refused where the scene has no goal.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_outcomes",
+      "description": "Mark on the sheet each move the learner can make now by what it does to the fewest moves left to the goal, as the best path leads: closer, as far, farther, or where the goal — on a maximum or a minimum, its best — can no longer be reached. It stays while the state is this one, until clear or your next reply. Refused where the scene has no goal.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_distance",
+      "description": "Say in the widget's bar, or under a sheet seen from above, the fewest moves left from the state now to the goal, as the best path leads, or that it can no longer be reached; on a maximum or a minimum whose best can no longer be reached, that the goal is met, or can still be met, short of its best. It stays while the state is this one, until clear or your next reply. Refused where the scene has no goal.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_graph",
+      "description": "Say in the widget's bar, or under a sheet seen from above, how many states each count of moves from the scene's start reaches, the layer of the state now marked. It stays while the state is this one, until clear or your next reply. Refused where the scene has no goal.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_way",
+      "description": "Show how the scene's goal finds its answer, on a sheet seen from above: a green ring with 1, 2, … in turn on the thing the statement starts from and on each cell a step leaves, on the two things the answer lies between, on the things counted before the n-th from an end, on the things whose row and column meet, or on each thing a goal counts; on a strip, on each cell its figure reaches, by its arrow's number. On a task's options of strips it tries one without playing it: the row of the option named — of the one that leads to the goal where none is — is ringed in dashes, the cells its figure reaches are numbered, and the cell a strip that misses the goal ends on is ringed in red. The answer is not marked: show_answer rings it. It chooses nothing, and stays until clear, your next reply or the next move. Refused with no goal, on a goal that asks no thing by where it lies and no strip's end, or that names no cell on the way, on an option the scene lacks, and on a sheet on the table.",
+      "inputSchema": {
+        "description": "The option whose strip to try, on a task's options of strips; nothing else.",
+        "type": "object",
+        "properties": {
+          "option": {
+            "description": "The option's ID, as its part option-<id> names it; left out, the option that leads to the goal.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 12
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_answer",
+      "description": "Show the answer the solver reads off the scene, on a sheet seen from above: a green ring in the cell of the thing the goal asks; on a goal that counts things, in the cell of each thing counted, so that the rings are the count; on a goal that asks where a strip's figure lands, in the cell it lands on; on a task's options of strips, round the row of the option that leads to the goal; where the scene lays pieces, round each piece the goal asks, slot and letter; on a task's options of cuts or of pictures of the card, round the copy or the picture of the option the goal asks; on a square of each thing once in every line, in the \"?\" and round its thing in Pip's box, the filling faded in each empty cell the lines fix. It chooses nothing, and stays until clear, your next reply or the next move. Refused where the scene has no goal, where its goal asks no thing by where it lies, no strip's end and no piece, where the count is none, and on a sheet that lies on the table.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_cover",
+      "description": "Show on a sheet seen from above a piece of the scene laid faded on the hole of the board, in the way that covers the most, turned as the scene lets it: the piece named, tried as the learner would lay it in the mind, each square it leaves over and each it leaves bare ringed in red; or, with none named, each piece of the answer in the way that fills the hole. It changes no state and lays nothing, and stays until clear, your next reply or the next move. Refused where the scene lays no pieces, on an ID no piece has, where the board has no hole or none is laid, and with none named where the scene has no goal or its answer is no piece.",
+      "inputSchema": {
+        "description": "The piece to lay over the hole; nothing else.",
+        "type": "object",
+        "properties": {
+          "piece": {
+            "description": "The piece's ID, a figure of the set or an option, as its part figure-<id> or option-<id> names it; left out, each piece of the answer.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 12
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_parts",
+      "description": "Tint each part of the sheet, on a sheet seen from above, in a colour of its own, as the learner colours each piece: the parts as the sheet is cut now, by the cuts made, its walls and its holes; or, an option named, as that option's cut would leave it, its cut not made. It says no count, changes no state, and stays until clear, your next reply or the next move. Refused on an option the scene lacks or whose cut is no copy under the sheet, where the sheet is one part or more than eight, and on a sheet on the table.",
+      "inputSchema": {
+        "description": "The option whose cut to tint by; nothing else.",
+        "type": "object",
+        "properties": {
+          "option": {
+            "description": "The option's ID, as its part option-<id> names it; left out, the sheet as it is cut now.",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+            "maxLength": 12
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_result",
+      "description": "Show beside the card, faded in a dashed green frame, the card as the turn or the mirror the goal asks leaves it, every colour, dot and sign where it goes, so that the learner compares the pictures with it; the card itself does not move. It chooses nothing, and stays until clear, your next reply or the next move. Refused where the scene has no goal, where its goal asks no turn or mirror of the card, and on a sheet that lies on the table.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_lines",
+      "description": "Shade in green the row and the column of the \"?\" of a square where each thing stands once in every row and every column, as the solution's picture does: the two lines whose things the \"?\" cannot take. It changes no state, and stays until clear, your next reply or the next move. Refused where the scene has no goal, where its goal is no such square, and on a sheet that lies on the table.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_candidates",
+      "description": "Lay small in every empty cell of a square where each thing stands once in every row and every column the things of Pip's box its row and its column leave it, as they stand now, the things the learner put counted and a frame's sum not; a cell the learner filled keeps its thing. It changes no state, and stays until clear, your next reply or the next move. Refused where the scene has no goal, where its goal is no such square, where no cell is left empty, and on a sheet that lies on the table.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_names",
+      "description": "Write each cell's name in it, as \"B3\", so that the learner finds the cells your words name. The state does not change; the names stay until clear or your next reply.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "turn_camera",
+      "description": "Only for a sheet on the table: a sheet seen from above, whose parts are its cells and things with no lines to fold along, has no camera to turn, and the call is refused there. Turn the camera around the sheet, smoothly, so that the learner sees it from another side or from higher or lower: to one of its two places, on the table, a little west of the sheet's last row and high over it, or straight above the sheet; or to an azimuth and an elevation. What is not given is kept from where the camera stands, or from the place given. The camera stays where it is turned until the learner or you turn it again; the learner turns it by a drag begun off the sheet, and the switch in the bar brings it back to its place. The state does not change.",
+      "inputSchema": {
+        "description": "Where the camera goes: a place, an azimuth, an elevation, or a place with either angle.",
+        "type": "object",
+        "properties": {
+          "place": {
+            "description": "One of the camera's two places, \"table\" or \"above\".",
+            "type": "string",
+            "enum": ["table", "above"]
+          },
+          "azimuth": {
+            "description": "The side the camera looks from, in degrees: 0 from the side of the sheet's last row, 90 from the side of its last column, -90 from the side of its first column, 180 from the side of its first row.",
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
+          "elevation": {
+            "description": "The camera's height over the table, in degrees: 20 low beside the sheet, 90 straight above it.",
+            "type": "number",
+            "minimum": 20,
+            "maximum": 90
+          }
+        },
+        "minProperties": 1,
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    }
+  ]
+}

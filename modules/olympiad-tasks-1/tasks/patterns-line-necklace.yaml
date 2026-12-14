@@ -1,0 +1,64 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line: the widget
+# draws the necklace round a ring and Pip's box, and the child taps a bead of the options. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: patterns-line-necklace
+statement:
+  - text: Read the necklace from the top, the way the hands of a clock go. The beads follow a rule. Which bead is under the ?
+unknown: Which bead stands on the place marked with a question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 12
+      first: 1
+      closed: true
+      things:
+        blue: {bead: blue}
+        green: {bead: green}
+        yellow: {bead: yellow}
+        red: {bead: red}
+        pink: {bead: pink}
+      holds: [blue, green, green, yellow, blue, green, green, yellow, blue, green, green, "?"]
+      box: [blue, green, yellow, red, pink]
+    operations:
+      choose: {}
+    goal:
+      pattern: {ask: thing}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [blue, green, yellow, red, pink]
+        check:
+          kind: choice
+          key: yellow
+          option_keys:
+            - {option: blue, key: [box-blue]}
+            - {option: green, key: [box-green]}
+            - {option: yellow, key: [box-yellow]}
+            - {option: red, key: [box-red]}
+            - {option: pink, key: [box-pink]}
+          trap_values:
+            - value: green
+              trap: last-seen
+              text: Green stands just before the ?. Say the whole part aloud from the top.
+            - value: blue
+              trap: wrong-rule
+              text: "Blue, green, green — and then blue again? Look at the place after the first two greens."
+    simpler_case: "A necklace goes red, blue, red, blue, red, ? from the top. Which bead is under the ?"
+leading_question: Go round from the top and say each bead. Where does the part start again?
+techniques:
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - a yellow bead goes under
+solution:
+  - text: "Blue, green, green, yellow comes back round the necklace. The third copy starts at the last blue: blue, green, green — and then yellow. The answer is yellow."
+skills:
+  primary:
+    - patterns
+band: grade-1
+difficulty: 2

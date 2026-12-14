@@ -305,7 +305,7 @@ test("a part not laid, a handle of another class or none, and arguments its sche
   ]);
 });
 
-test("tap_on names parts of the scene, and admits each new mark of the tap the step expects or has words for", async (t) => {
+test("tap_on names parts of the scene, each new mark of the tap the step expects or has words for on a part it names", async (t) => {
   const clues = scene({
     groups: [
       { id: "clues", cards: [card("P", "no", "no")] },
@@ -315,12 +315,12 @@ test("tap_on names parts of the scene, and admits each new mark of the tap the s
   const { folder } = moduleOf(t, [
     lesson(
       [
-        // The cards of the group and the cells of the column are admitted; a card crossed out on
-        // the step before stays and needs none.
+        // The cards and the cells named take the tap; a card crossed out on the step before
+        // stays and needs none.
         step({
           marks: {
             tap: "cross_out",
-            tap_on: ["cards"],
+            tap_on: ["A", "B", "C", "D"],
             places: [{ place: "C", mark: "cross_out" }],
             otherwise: "No.",
           },
@@ -340,19 +340,19 @@ test("tap_on names parts of the scene, and admits each new mark of the tap the s
           stage: "fork",
           marks: {
             tap: "tick",
-            tap_on: ["col:horns"],
+            tap_on: ["cell:A:horns", "cell:B:horns"],
             others: "ignored",
             places: [{ place: "cell:A:horns", mark: "tick" }],
             otherwise: "No.",
           },
         }),
-        // A clue's card is no card to sift: words for a cross on it, and a part tap_on names that
-        // is none of the scene, are refused.
+        // A clue's card is no card to sift: words for a cross on it are refused, and a part
+        // tap_on names that is none of the scene.
         step({
           stage: "box",
           marks: {
             tap: "cross_out",
-            tap_on: ["cards", "Z"],
+            tap_on: ["A", "B", "C", "D", "Z"],
             places: [{ place: "C", mark: "cross_out" }],
             wrong: [{ place: "P", mark: "cross_out", text: "No." }],
             otherwise: "No.",
@@ -368,6 +368,26 @@ test("tap_on names parts of the scene, and admits each new mark of the tap the s
             otherwise: "No.",
           },
         }),
+        // A group named takes the tap itself, not its cards; a column, not its cells.
+        step({
+          stage: "group",
+          marks: {
+            tap: "cross_out",
+            tap_on: ["cards"],
+            places: [{ place: "C", mark: "cross_out" }],
+            otherwise: "No.",
+          },
+        }),
+        step({
+          stage: "column",
+          marks: {
+            tap: "tick",
+            tap_on: ["col:horns"],
+            others: "ignored",
+            places: [{ place: "cell:A:horns", mark: "tick" }],
+            otherwise: "No.",
+          },
+        }),
       ],
       { signs: { scene: clues, key: ["B"] } },
     ),
@@ -376,6 +396,67 @@ test("tap_on names parts of the scene, and admits each new mark of the tap the s
     "lessons/signs.yaml segment 1 step 4: widget.parts",
     "lessons/signs.yaml segment 1 step 4: widget.parts",
     "lessons/signs.yaml segment 1 step 5: widget.parts",
+    "lessons/signs.yaml segment 1 step 6: widget.parts",
+    "lessons/signs.yaml segment 1 step 7: widget.parts",
+  ]);
+});
+
+test("the tap_on of a step of bar or hop names only gaps that the kind reports", async (t) => {
+  const beads = {
+    line: {
+      places: 4,
+      first: 1,
+      things: { red: { bead: "red" }, blue: { bead: "blue" } },
+      holds: ["red", "blue", "red", "blue"],
+      box: ["red", "blue"],
+    },
+    operations: {},
+  };
+  const onLine = (stage: string, marks: object) => ({
+    stage,
+    lines: ["Look."],
+    view: { scene: "beads", moves: [] },
+    marks: { ...marks, otherwise: "No." },
+  });
+  const { folder } = moduleOf(t, [
+    {
+      id: "beads",
+      title: "Beads",
+      skills: ["patterns"],
+      segments: [
+        {
+          interactive: {
+            kind: "line",
+            scene_schema: 1,
+            scenes: { beads: { scene: beads } },
+            walkthrough: {
+              steps: [
+                onLine("key", {
+                  tap: "bar",
+                  tap_on: ["1-2", "2-3", "3-4"],
+                  places: [{ place: "2-3", mark: "bar" }],
+                }),
+                // A place is no gap, nor a thing of the box.
+                onLine("fork", {
+                  tap: "bar",
+                  tap_on: ["2", "2-3"],
+                  places: [{ place: "2-3", mark: "bar" }],
+                }),
+                onLine("box", {
+                  tap: "hop",
+                  tap_on: ["box-red"],
+                  places: [{ place: "box-red", mark: "hop" }],
+                }),
+              ],
+            },
+          },
+        },
+      ],
+    },
+  ]);
+  assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/beads.yaml segment 1 step 2: widget.gap",
+    "lessons/beads.yaml segment 1 step 3: widget.gap",
   ]);
 });
 
@@ -487,6 +568,82 @@ test("a state that is none, one never reached, one that meets no goal, and a ste
     "lessons/signs.yaml segment 1 step 5 state.key: widget.key",
     "lessons/signs.yaml segment 1 step 6 state.goal: widget.scene",
   ]);
+});
+
+test("a state of what a learner writes, which no search reaches, is held to the goal that names it alone", async (t) => {
+  const sheet = {
+    rows: 2,
+    cols: 2,
+    things: { drum: { picture: "drum" }, boat: { picture: "boat" }, bell: { picture: "bell" } },
+    holds: { A1: "drum", B1: "boat", B2: "bell" },
+  };
+  const goal = { thing_at: { from: "drum", go: ["down", "right"] } };
+  const strip = { from: "A1", arrows: [null, null], box: ["up", "down", "left", "right"] };
+  const written = { strip_end: { written: ["down", "right"] } };
+  const filled = (second: string) => ({ "1": "down", "2": second });
+  const at = (scene: string, state: object, own: object, key: unknown) =>
+    step({ view: { scene, moves: [] }, state: { state, goal: own, key, otherwise: "No." } });
+  const cells = {
+    id: "cells",
+    title: "Cells",
+    skills: ["positions"],
+    segments: [
+      {
+        interactive: {
+          kind: "cells",
+          scene_schema: 3,
+          scenes: {
+            strip: {
+              scene: { sheet, view: "flat", operations: { strip }, goal },
+              key: ["thing-bell"],
+            },
+            way: {
+              scene: { sheet, view: "flat", operations: { path: { from: "A1" } }, goal },
+              key: ["thing-bell"],
+            },
+            written: {
+              scene: { sheet, view: "flat", operations: { strip }, goal: written },
+              key: ["thing-bell"],
+            },
+          },
+          walkthrough: {
+            steps: [
+              at("strip", { marks: {}, strip_at: 2, strip_filled: filled("right") }, written, [
+                "thing-bell",
+              ]),
+              at("strip", { marks: {}, strip_at: 1, strip_filled: filled("right") }, written, [
+                "thing-bell",
+              ]),
+              at("way", { marks: {}, path: ["A1", "B1"] }, { path_to: { cell: "B1" } }, 1),
+              at("way", { marks: {}, path: ["A1", "B2", "B1"] }, { path_to: { cell: "B1" } }, 1),
+              // A goal no state of the search meets, which names nothing written: a jump is refused.
+              at("way", { marks: {}, path: ["A1", "B2"] }, goal, ["thing-bell"]),
+              step({
+                view: { scene: "written", moves: [] },
+                state: {
+                  state: { marks: {}, strip_at: 2, strip_filled: filled("right") },
+                  otherwise: "No.",
+                },
+              }),
+            ],
+          },
+        },
+      },
+    ],
+  };
+  const { folder } = moduleOf(t, [cells]);
+  const found = await checkModule(folder, widgets, sums);
+  const why = (f: Finding) => /never reaches|meets no goal/.exec(f.message)?.[0] ?? f.message;
+  assert.deepEqual(
+    found.map((f) => `${f.where}: ${f.rule}: ${why(f)}`),
+    [
+      "lessons/cells.yaml segment 1 step 2: widget.state: meets no goal",
+      "lessons/cells.yaml segment 1 step 4: widget.state: never reaches",
+      "lessons/cells.yaml segment 1 step 4: widget.state: meets no goal",
+      "lessons/cells.yaml segment 1 step 5: widget.state: never reaches",
+      "lessons/cells.yaml segment 1 step 5: widget.state: meets no goal",
+    ],
+  );
 });
 
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
