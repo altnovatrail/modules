@@ -1,0 +1,68 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat:
+# the widget draws the paper, and the child may cut it by taps on its sides and draw with the pen
+# before tapping a number of the options; nothing of the cutting or the drawing is checked. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver, the squares of each
+# of three parts of one shape, and maps the proof to the option whose option key it is.
+id: cutting-cells-paper-three-parts
+statement:
+  - text: Lin cuts this paper along the lines into three parts. All three parts are the same shape. How many squares are in each part?
+unknown: How many squares each of the three equal parts has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      holes: [C3, C4, D3, D4]
+    view: flat
+    operations:
+      cut: {sketch: true}
+    goal:
+      parts_alike_cells: {parts: 3}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "4", "5", "6", "12"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "6"
+              trap: ignored-condition
+              text: "Look again: three parts, not two."
+            - value: "3"
+              trap: answered-other-question
+              text: That is how many parts.
+            - value: "12"
+              trap: answered-other-question
+              text: That is the whole paper.
+            - value: "5"
+              trap: off-by-one
+              text: Count the squares of one part again.
+    simpler_case: A strip of 6 squares is cut into three parts of one shape. How many squares are in each part?
+leading_question: Can you see a part that is a square block?
+techniques:
+  - draw
+  - count-in-order
+class: cut-into-parts
+leak_phrases:
+  - four squares
+  - "4 squares"
+  - four each
+  - blocks of 4
+solution:
+  - text: Look for three parts of one shape. The top left is a square block of 4. The top right is another block of 4. The bottom is a third block of 4. Each part has 4 squares.
+skills:
+  primary:
+    - cutting
+band: grade-1
+difficulty: 3

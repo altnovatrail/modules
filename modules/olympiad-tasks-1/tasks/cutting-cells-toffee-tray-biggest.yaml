@@ -1,0 +1,66 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat:
+# the widget draws the tray of toffee with its thick lines, and the child may cut it by taps on its
+# sides and draw with the pen before tapping a number of the options; nothing of the cutting or the
+# drawing is checked. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver, the squares of the biggest piece, and maps the proof to the option whose option key it is.
+id: cutting-cells-toffee-tray-biggest
+statement:
+  - text: A tray of toffee is cut along the thick lines. How many squares are in the biggest piece?
+unknown: How many squares the biggest piece holds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 2
+      cols: 4
+      walls: [[A1, A2], [A2, B2], [A3, B3], [A4, B4], [B3, B4]]
+    view: flat
+    operations:
+      cut: {sketch: true}
+    goal:
+      largest_part: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "3", "4", "5", "8"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "8", key: 8}
+          trap_values:
+            - value: "3"
+              trap: judged-by-look
+              text: The long piece looks big. Count it.
+            - value: "8"
+              trap: answered-other-question
+              text: That is the whole tray, not one piece.
+            - value: "1"
+              trap: reversed-relation
+              text: That is the smallest piece.
+            - value: "5"
+              trap: off-by-one
+              text: Count each square of the piece once.
+    simpler_case: A tray of 3 squares is cut into a piece of 1 and a piece of 2. How many squares are in the biggest piece?
+leading_question: How many squares does each piece have?
+techniques:
+  - count-in-order
+  - mark-off
+class: cut-into-parts
+leak_phrases:
+  - four squares
+  - "4 squares"
+solution:
+  - text: Count the squares of each piece. The top row piece has 3. The small piece has 1. The bent piece has 4. The biggest piece has 4 squares.
+skills:
+  primary:
+    - cutting
+band: grade-1
+difficulty: 1

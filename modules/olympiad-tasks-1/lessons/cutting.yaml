@@ -1,0 +1,330 @@
+# The lesson of the topic cutting, written by hand to the reference lessons attributes, patterns,
+# count-objects, positions, pieces and paths: the Riddle over Pip's cake and its three cuts, the Key
+# over the chocolate bar and its four cuts, the Fork over Pip's mat cut into three parts, of the
+# widget kind cells seen flat, the four tasks of On your own, Recognize over cards of the kind
+# cards, then the Box on the Riddle's cake again. The child taps the cuts and the letters of the
+# parts, and cuts the bar by a tap on each side its cut runs along, and the program crosses out and
+# rings what is tapped and judges each step by its expected marks, or by the widget's state, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key lays one bar for its
+# four steps, its cuts pictures that take no tap, its own cut a sketch that the fourth step's goal
+# alone reads. The scenes are those of the lesson on cutting among the vectors of the kinds cells
+# and cards in the release of widgets the module pins, and modules' gate proves each key by the
+# kind solver.
+id: cutting
+title: Cut into parts
+skills: [cutting]
+class: cut-into-parts
+technique: count-in-order
+for_adult:
+  idea: Fair parts have as many squares, the same shape — a part turned round is the same part —, and the same things on each; and the pieces of a cut are counted, not its lines.
+  drawing:
+    text: Count the squares of each part row by row and write the count in it; colour each piece in its own colour, then count the colours; draw the cut on the shape.
+  ask:
+    - How many squares has each part?
+    - Cut it out in your head and lay one on the other. Turn it if you must.
+    - Has each part its cherry?
+  mistakes:
+    - mistake: As many squares, but another shape
+      say: “Lay one on the other.”
+    - mistake: A turned part taken as another shape
+      say: “Turn it half round.”
+    - mistake: Forgets the cherries
+      say: “Has each part one?”
+    - mistake: Counts the lines, not the pieces
+      say: “Colour each piece and count the colours.”
+    - mistake: Picks the piece that looks biggest
+      say: “Count its squares.”
+  avoid:
+    - cut it for the child
+    - say “they look the same”
+    - skip the counting of squares
+  game: Draw a 2 by 4 bar on squared paper, cut it into two parts with scissors and lay one on the other; then try a cut that gives as many squares but two shapes.
+  praise: The way, not the answer — “You counted, then checked the shape, then the cherries.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 2
+              cols: 3
+              things:
+                cherry: {picture: cherry}
+              holds: {A1: cherry, A3: cherry}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {cut: {sides: ["h1:1", "h1:2", "h1:3"]}}}
+              - {id: b, operations: {cut: {sides: ["v1:B", "v2:A", "h1:2"]}}}
+              - {id: c, operations: {cut: {sides: ["v1:A", "v1:B"]}}}
+            goal:
+              parts_alike: {parts: 2, flip: false, things: true}
+          key: [option-b]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              things:
+                nut: {picture: nut}
+              holds: {A2: nut, C2: nut}
+            view: flat
+            operations:
+              cut: {sketch: true}
+            options:
+              - {id: a, operations: {cut: {sides: ["v2:A", "v2:B", "v2:C"]}}}
+              - {id: b, operations: {cut: {sides: ["v2:B", "h1:3", "h1:4", "h2:1", "h2:2"]}}}
+              - {id: c, operations: {cut: {sides: ["v3:B", "h1:4", "h2:1", "h2:2", "h2:3"]}}}
+              - {id: d, operations: {cut: {sides: ["v3:A", "v3:B", "h2:1", "h2:2", "h2:3"]}}}
+            options_tap: false
+            goal:
+              parts_alike: {parts: 2, flip: false, things: true}
+          key: [option-b]
+        fork:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              walls: [[A2, A3], [A2, B2], [B1, B2], [B1, C1], [B2, C2], [B3, C3]]
+              things:
+                a: {letter: A}
+                b: {letter: B}
+                c: {letter: C}
+              holds: {A1: a, A3: b, C1: c}
+            view: flat
+            operations:
+              lay_on: {}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Pip and Mo share the cake along the lines: two parts of one shape, a cherry on each. Which cut is right?"
+            instruction: Tap the cut you think is fair.
+            lines: ["I’m sharing my cake with my friend Mo. Which cut is fair? Just try — there is no score for this one."]
+            leading_question: "Look at each part of a cut: how many squares, and a cherry?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1, A3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip and Mo share this chocolate bar along the lines. The two parts must be the same shape, and each must have a nut. A part may be turned. Which cut is right?
+            instruction: Tap each cut whose two parts have not as many squares.
+            lines: ["Count the squares of each part, row by row. Tap a cut whose parts are not six and six, and I’ll cross it out."]
+            leading_question: "Count A’s left part row by row: two, four, six. Now its right part, then each other cut."
+            praise: "Yes: C’s parts have seven squares and five. A, B and D give six and six."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-a]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-c, mark: cross_out}
+              wrong:
+                - {place: option-a, mark: cross_out, text: "Count A’s parts row by row: six and six."}
+                - {place: option-b, mark: cross_out, text: "Count B’s parts row by row: six and six."}
+                - {place: option-d, mark: cross_out, text: "Count D’s parts: six and six."}
+                - {place: option-c, mark: none, text: "Count C’s parts again: seven and five."}
+              otherwise: Count the squares of each part, row by row.
+          - stage: key
+            role: try
+            statement:
+              - text: Pip and Mo share this chocolate bar along the lines. The two parts must be the same shape, and each must have a nut. A part may be turned. Which cut is right?
+            instruction: Of the cuts left, tap each whose parts are not one shape.
+            lines: ["Six and six is not enough: the parts must be one shape. A part may be turned. Tap a cut whose parts are not."]
+            leading_question: "Turn one part of B half round in your mind: does it lie on the other?"
+            praise: "Yes: D’s parts are a block and a step. A’s are one shape, and so are B’s — one turned half round."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-b]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-d]
+              places:
+                - {place: option-c, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+              wrong:
+                - {place: option-b, mark: cross_out, text: Turn one part of B half round in your mind. Does it lie on the other?}
+                - {place: option-a, mark: cross_out, text: "A’s parts are two blocks of two by three: one shape."}
+                - {place: option-d, mark: none, text: "Six and six, but is each part of D a block, or a step?"}
+              otherwise: Lay one part on the other in your mind. Turn it if you must.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip and Mo share this chocolate bar along the lines. The two parts must be the same shape, and each must have a nut. A part may be turned. Which cut is right?
+            instruction: Tap the cut whose parts each have a nut.
+            lines: [Two cuts are left. Which one gives Mo a nut too? Tap it.]
+            leading_question: Where are the nuts? Is there one on each part?
+            praise: "B! Six and six, one shape, and a nut on each part."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A2, C2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-b]
+              places:
+                - {place: option-c, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+                - {place: option-b, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, trap: true, text: "A’s parts are one shape, but where are both nuts?"}
+              otherwise: Where are the nuts? Is there one on each part?
+          - stage: key
+            role: record
+            statement:
+              - text: Pip and Mo share this chocolate bar along the lines. The two parts must be the same shape, and each must have a nut. A part may be turned. Which cut is right?
+            instruction: "Cut the bar like B: tap each side B’s thick line runs along."
+            lines: ["Now cut the real bar, as in your notebook. Tap a side between two squares, and it splits; tap it again, and it mends."]
+            leading_question: Follow B’s thick line on the bar, side by side.
+            praise: "The bar falls into two parts, just like B: six squares and a nut on each."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-b]}}
+            state:
+              state: {marks: {}, cut: ["v2:B", "h1:3", "h1:4", "h2:1", "h2:2"], option: null}
+              goal: {cut_as: {option: b}}
+              key: [option-b]
+              wrong:
+                - state: {marks: {}, cut: [], option: null}
+                  text: Tap a side between two squares to cut it.
+                - state: {marks: {}, cut: ["v2:A", "v2:B", "v2:C"], option: null}
+                  text: That is A’s line. Tap each of its cuts again to mend it, then follow B’s thick line.
+                - state: {marks: {}, cut: ["v3:B", "h1:4", "h2:1", "h2:2", "h2:3"], option: null}
+                  text: That is C’s line. Tap each of its cuts again to mend it, then follow B’s thick line.
+                - state: {marks: {}, cut: ["v3:A", "v3:B", "h2:1", "h2:2", "h2:3"], option: null}
+                  text: That is D’s line. Tap each of its cuts again to mend it, then follow B’s thick line.
+              otherwise: "Lay your finger on B’s thick line and follow it: cut each side it runs along, and no other. A tap on a wrong cut mends it."
+          - stage: fork
+            statement:
+              - text: Pip’s mat is cut into three parts. Which part shall Pip lay on A?
+            instruction: "Choose a part in Pip’s panel: the mat lays it on A."
+            lines: ["Lay a part on A and see whether it covers it. The mat turns it the best way for you."]
+            leading_question: Which part could lie on A with no square left over?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [thing-a]}}
+            fork:
+              options:
+                - text: B
+                  move: {lay_on: {part: b, "on": a}}
+                  right: true
+                  feedback: Turned, B covers A.
+                - text: C
+                  move: {lay_on: {part: c, "on": a}}
+                  feedback: Three squares too, but it never covers A.
+          - stage: fork
+            statement:
+              - text: Which part is the same shape as part A?
+            instruction: Tap the letter of the part that is the same shape as A.
+            lines: ["Lay one on the other, and turn it — that is how you see one shape."]
+            leading_question: Which part covered A with no square left over?
+            praise: "B! Turned half round, it covers A with no square left over."
+            view: {scene: fork, moves: [{lay_on: {part: b, "on": a}}]}
+            hint: {handle: highlight, arguments: {parts: [thing-a, thing-b, thing-c]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [thing-a, thing-b, thing-c]
+              places:
+                - {place: thing-b, mark: loop}
+              wrong:
+                - {place: thing-c, mark: loop, text: "C has three squares, but lay it on A: does it cover it?"}
+                - {place: thing-a, mark: loop, text: That is A itself. Which other part is like it?}
+              otherwise: Which part could lie on A with no square left over?
+  - task: cutting-cells-arch-biscuit-share
+  - task: cutting-cells-stamps-tear
+  - task: cutting-cells-toffee-tray-biggest
+  - task: cutting-cells-paper-three-parts
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: cutting, label: Cut into parts}, {id: pieces, label: Which piece fits}, {id: patterns, label: What comes next}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which cut gives two parts of the same shape?, signs: {class: cutting}}
+                  - {id: th1, text: Which piece fills the gap?, signs: {class: pieces}}
+                  - {id: th2, text: "Star, moon, moon, star, moon, moon, … What comes next?", signs: {class: patterns}}
+            choose: {}
+            goal: {signs: {sign: class, is: cutting}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for one shape cut along its lines.
+            praise: Yes! One shape cut along the lines of its squares, and which cut is fair.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one fits a piece into a gap — it is Which piece fits.}
+                - {state: {chosen: [th2]}, text: That one asks what comes next in a row — it is What comes next.}
+              otherwise: "Look again: which one cuts a shape into parts?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 2
+              cols: 3
+              things:
+                cherry: {picture: cherry}
+              holds: {A1: cherry, A3: cherry}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {cut: {sides: ["h1:1", "h1:2", "h1:3"]}}}
+              - {id: b, operations: {cut: {sides: ["v1:B", "v2:A", "h1:2"]}}}
+              - {id: c, operations: {cut: {sides: ["v1:A", "v1:B"]}}}
+            goal:
+              parts_alike: {parts: 2, flip: false, things: true}
+          key: [option-b]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Pip and Mo share the cake along the lines: two parts of one shape, a cherry on each. Which cut is right?"
+            instruction: Tap each cut that is not fair. The one left gets a ring.
+            lines: [Pip’s cake again! Tap away the cuts that are not fair.]
+            leading_question: Where are the cherries?
+            praise: "Yes: B is left — the same squares, the same shape and a cherry on each part."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1, A3]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-b, mark: loop}
+              wrong:
+                - {place: option-b, mark: cross_out, text: Turn one part of B half round. Does it lie on the other?}
+                - {place: option-a, mark: none, text: "Same shape, but does each part have a cherry?"}
+                - {place: option-c, mark: none, text: "Count the squares of each part: two and four."}
+              otherwise: Count the squares, check the shape, then the cherries.
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: Same squares, same shape, a cherry each
+                  right: true
+                  feedback: That’s it — count, then the shape, then what lies on each part.
+                - text: The parts look the same
+                  feedback: Looking is not enough. How many squares has each part?
+                - text: Each part has a cherry
+                  feedback: C has a cherry on each part too. Check the shape and the squares as well.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — count, then the shape, then what lies on each part.
