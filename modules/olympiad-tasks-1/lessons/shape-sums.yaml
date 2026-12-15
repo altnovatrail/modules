@@ -1,0 +1,335 @@
+# The lesson of the topic shape-sums, written by hand to the reference lessons of grade 1: the
+# Riddle on two rows of an orange star and a purple heart, the Key on two rows of a blue circle and
+# a yellow star, the Fork on one row with a green square on both sides, of the widget kind balance
+# in its mode of rows of shapes beside Pip's box of numbers, each row a level balance, the four
+# tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's rows
+# again. The child taps the row to start from and the numbers of Pip's box, rung by the program,
+# writes a shape's number into every copy of it by the widget's own taps, a second tap on the
+# number taking it back, and tries what to take off a row in Pip's panel; the program judges each
+# step by its expected marks, by the widget's state or by the picks, at once and with no AI; the
+# pen is the child's own and nothing reads it. The Key lays one scene for its four steps, so the
+# rings of its first steps stay where they were put; its goal asks the shapes' numbers written, so
+# a tap on the box with no shape chosen plays nothing there. The scenes of balance are those of the
+# lesson of shape sums among the vectors of the kind in the release of widgets the module pins,
+# and modules' gate proves the key of each scene by its kind solver.
+id: shape-sums
+title: A row is a level balance
+skills: [shape-sums]
+class: shapes-stand-for-numbers
+technique: swap
+for_adult:
+  idea: Each row is a level balance — what is before “=” weighs as much as what is after it. Start from the row with one kind of shape, then write its number into every copy and read the next row.
+  drawing:
+    text: Ring the row to start from, share its total into equal piles, and write the number inside every copy of that shape; cross out a shape that is on both sides.
+  ask:
+    - Which row can you start from?
+    - If two make 8, what is one?
+    - What is left if you take the same off both sides?
+  mistakes:
+    - mistake: Gives the total
+      say: “That is what they make together. What is one?”
+    - mistake: Stops at the first shape found
+      say: “Which shape does the question ask?”
+    - mistake: Adds where it should take away
+      say: “What goes with the 4 to make 11?”
+    - mistake: Reads two shapes as 2
+      say: “Each shape is a number, not a 1.”
+  avoid:
+    - tell the number of a shape
+    - do the sharing for the child
+    - hurry past the row to start from
+  game: Hide the same number of beans under two cups and say how many in all — the child finds how many under one; then swap roles.
+  praise: The way, not the answer — “You started from the row you could work out.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              star: {shape: star, color: orange}
+              heart: {shape: heart, color: purple}
+            balances:
+              - {left: [{thing: star, count: 2}], right: [{number: 12}], tilt: level}
+              - {left: [{thing: star}, {thing: heart}], right: [{number: 10}], tilt: level}
+            box: [2, 4, 6, 10, 12]
+            goal: {weight: [{thing: heart}]}
+          key: 4
+        key:
+          scene:
+            things:
+              circle: {shape: circle, color: blue}
+              star: {shape: star, color: yellow}
+            balances:
+              - {left: [{thing: circle}, {thing: star}], right: [{number: 11}], tilt: level}
+              - {left: [{thing: circle, count: 2}], right: [{number: 8}], tilt: level}
+            box: [3, 4, 7, 8, 11, 15]
+            goal: {values: [{thing: star}]}
+          key: 1
+        fork:
+          scene:
+            things:
+              square: {shape: square, color: green}
+            balances:
+              - {left: [{thing: square, count: 2}, {number: 3}], right: [{thing: square}, {number: 10}], tilt: level}
+            box: [3, 7, 10, 13]
+            suppose: true
+            goal: {weight: [{thing: square}]}
+          key: 7
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the number in Pip’s box you think the heart is.
+            lines: ["My magic shapes each hide a number, and my old balance tells them: every row stays level. Which number is the heart? Just try — there is no score for this one."]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: The same shape always stands for the same number. Which number is the star?
+            instruction: Tap the row to start from.
+            lines: ["Each row is a balance that stays level. Find the row you can work out first: the one with just one kind of shape."]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            praise: "Yes: row 2 has circles only. Two circles make 8 — that you can work out."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2, row-3]
+              places:
+                - {place: row-2, mark: loop}
+              wrong:
+                - {place: row-1, mark: loop, text: "Row 1 has a circle and a star: two numbers you don’t know yet. Which row has just one kind?"}
+                - {place: row-3, mark: loop, text: Row 3 is the question. Which row can you start from?}
+              otherwise: Find the row with just one kind of shape.
+          - stage: key
+            role: try
+            statement:
+              - text: The same shape always stands for the same number. Which number is the star?
+            instruction: Tap a circle, then its number in Pip’s box.
+            lines: ["Two circles make 8. Which number is one circle? Write it in: tap a circle, then the number."]
+            leading_question: Two circles make 8. Share 8 into two equal piles.
+            praise: "Yes: 4 and 4 make 8. Every circle is 4 now."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-2-right-1]}}
+            state:
+              state: {chosen: null, values: {circle: 4}, taken: {}}
+              wrong:
+                - state: {chosen: null, values: {}, taken: {}}
+                  text: Tap a circle, then its number in Pip’s box.
+                - state: {chosen: null, values: {circle: 8}, taken: {}}
+                  text: "8 is what two circles make together. Share 8 into two equal piles."
+                - state: {chosen: null, values: {circle: 4, star: 3}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 4, star: 4}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 4, star: 7}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 4, star: 8}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 4, star: 11}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 4, star: 15}, taken: {}}
+                  text: "The circles are right. The star waits for later: tap a star, then its number again, to take it back."
+              otherwise: "Two circles make 8: which number is one circle? Write it into the circles."
+          - stage: key
+            role: conclude
+            statement:
+              - text: The same shape always stands for the same number. Which number is the star?
+            instruction: Tap the star’s number in Pip’s box.
+            lines: ["Now every circle is 4. Read row 1 again: 4 and the star make 11."]
+            leading_question: "Read row 1 with the circle’s number in it: 4 and the star make 11."
+            praise: "7! 4 and 7 make 11 — row 1 stays level."
+            view: {scene: key, moves: [{swap: {shape: circle, number: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [row-1-right-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-3, number-4, number-7, number-8, number-11, number-15]
+              places:
+                - {place: row-2, mark: loop}
+                - {place: number-7, mark: loop}
+              wrong:
+                - {place: number-4, mark: loop, trap: true, text: "4 is the circle. The question asks the star."}
+                - {place: number-11, mark: loop, text: "11 is row 1’s total. What goes with the 4 to make it?"}
+                - {place: number-15, mark: loop, text: You added. Take the circle’s 4 away from 11.}
+                - {place: number-3, mark: loop, text: Count on from 4 to 11.}
+                - {place: number-8, mark: loop, text: Count on from 4 to 11.}
+              otherwise: Read row 1 with the 4 in it.
+          - stage: key
+            role: record
+            statement:
+              - text: The same shape always stands for the same number. Which number is the star?
+            instruction: Tap a star, then its number. Fill the rows as in your notebook.
+            lines: ["Write the star’s number in, as in your notebook: every star gets it."]
+            leading_question: Which number did you ring for the star?
+            praise: "4 + 7 = 11 and 4 + 4 = 8: every row stays level. The star is 7."
+            view: {scene: key, moves: [{swap: {shape: circle, number: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [row-1-left-2]}}
+            state:
+              state: {chosen: null, values: {circle: 4, star: 7}, taken: {}}
+              wrong:
+                - state: {chosen: null, values: {circle: 4}, taken: {}}
+                  text: A star still has no number. Tap a star, then its number.
+                - state: {chosen: null, values: {circle: 4, star: 4}, taken: {}}
+                  text: "4 is the circle’s number. Which number goes with 4 to make 11?"
+                - state: {chosen: null, values: {circle: 4, star: 11}, taken: {}}
+                  text: "11 is row 1’s total. What goes with the 4 to make it?"
+              otherwise: "Read each row with your numbers in it: does every row stay level?"
+          - stage: fork
+            statement:
+              - text: Which number is the square?
+            instruction: What do you take off? Try in Pip’s panel.
+            lines: ["A square stands on both sides of the row. Take something off — the balance shows whether the row stays level."]
+            leading_question: Whatever you take off, does the row stay level?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-1-eq]}}
+            fork:
+              options:
+                - text: a square off the left side
+                  move: {suppose: {take: square, from: left, row: 1}}
+                  feedback: "The row tips: the left side lost a square and the right did not."
+                - text: a square off each side
+                  move: {take: {thing: square, row: 1}}
+                  right: true
+                  feedback: "The row stays level: square + 3 = 10."
+                - text: the 10 off the right side
+                  move: {suppose: {take: 10, from: right, row: 1}}
+                  feedback: "The row tips: only the right side lost the 10."
+          - stage: fork
+            statement:
+              - text: Which number is the square?
+            instruction: Tap the square’s number in Pip’s box.
+            lines: [Square + 3 = 10 now. Which number is the square?]
+            leading_question: What goes with 3 to make 10?
+            praise: "7! 7 and 3 make 10 — the row stays level."
+            view: {scene: fork, moves: [{take: {thing: square, row: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [row-1-right-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-3, number-7, number-10, number-13]
+              places:
+                - {place: number-7, mark: loop}
+              wrong:
+                - {place: number-13, mark: loop, trap: true, text: You added 3 and 10. What goes with 3 to make 10?}
+                - {place: number-10, mark: loop, text: "10 is the total. Take the 3 away."}
+                - {place: number-3, mark: loop, text: "3 is in the row already. What is left with it?"}
+              otherwise: Square + 3 = 10. Which number is the square?
+  - task: shape-sums-balance-two-squares
+  - task: shape-sums-balance-three-triangles-and-ten
+  - task: shape-sums-balance-triangle-then-star
+  - task: shape-sums-balance-heart-beside-circle
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: shape-sums, label: Shapes stand for numbers}, {id: balance, label: Follow the balances}, {id: counting, label: Counting in a picture}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: A heart and a heart make 6. A heart and a square make 7. Which number is the square?, signs: {class: shape-sums}}
+                  - {id: th1, text: Which toy is the heaviest?, signs: {class: balance}}
+                  - {id: th2, text: How many dots hide under the cloud?, signs: {class: counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: shape-sums}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for rows of shapes, and the sign =.
+            praise: "Yes! Rows of shapes with + and =, and “which number is …?”."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one weighs toys on balances — it is Follow the balances.}
+                - {state: {chosen: [th2]}, text: That one counts what is in a picture — it is Counting in a picture.}
+              otherwise: "Look again: which one has shapes that stand for numbers?"
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              star: {shape: star, color: orange}
+              heart: {shape: heart, color: purple}
+            balances:
+              - {left: [{thing: star, count: 2}], right: [{number: 12}], tilt: level}
+              - {left: [{thing: star}, {thing: heart}], right: [{number: 10}], tilt: level}
+            box: [2, 4, 6, 10, 12]
+            goal: {weight: [{thing: heart}]}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the row to start from.
+            lines: [The riddle’s rows again! Which row do you start from?]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            praise: "Yes: row 1 has stars only. Two stars make 12."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2, row-3]
+              places:
+                - {place: row-1, mark: loop}
+              wrong:
+                - {place: row-2, mark: loop, text: "Row 2 has a star and a heart: two numbers you don’t know yet. Which row has just one kind?"}
+                - {place: row-3, mark: loop, text: Row 3 is the question. Which row can you start from?}
+              otherwise: Find the row with just one kind of shape.
+          - stage: box
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the heart’s number in Pip’s box.
+            lines: ["Row 1 tells the star. Then read row 2: the star and the heart make 10. Which number is the heart?"]
+            leading_question: "Row 1 gives the star. Then: the star and the heart make 10."
+            praise: "4! The star is 6, and 6 and 4 make 10."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-2-right-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-2, number-4, number-6, number-10, number-12]
+              places:
+                - {place: row-1, mark: loop}
+                - {place: number-4, mark: loop}
+              wrong:
+                - {place: number-6, mark: loop, trap: true, text: "6 is the star. The question asks the heart."}
+                - {place: number-10, mark: loop, text: "10 is what the star and the heart make together. Take the star’s 6 away."}
+                - {place: number-12, mark: loop, text: "12 is what two stars make. Which number is one star?"}
+                - {place: number-2, mark: loop, text: "Find the star first: two stars make 12."}
+              otherwise: Row 1 tells the star. Then read row 2.
+          - stage: box
+            lines: [Why 4? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "Row 1 gives the star, 6; then row 2: 6 and the heart make 10, so the heart is 4"
+                  right: true
+                  feedback: That’s it — a number found in one row goes into the next.
+                - text: The star is 6
+                  feedback: "6 is the star. The question asks the heart."
+                - text: Row 2 makes 10
+                  feedback: "10 is what the star and the heart make together. What is the heart alone?"
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — a number found in one row goes into the next.

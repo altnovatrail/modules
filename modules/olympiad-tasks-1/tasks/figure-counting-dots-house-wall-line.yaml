@@ -1,0 +1,60 @@
+# A task of On your own of the lesson figure-counting, written by hand on the widget kind dots, the
+# twin of the topic's task figure-counting-house-wall-line: the widget draws Tariq's house, its roof
+# and its wall cut by a line from corner to corner, with no box and no move. The child may mark the
+# drawing with the pen for their own work; nothing of it is checked, and the answer is an option
+# tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: figure-counting-dots-house-wall-line
+statement:
+  - text: Tariq drew a house with a roof. A line crosses the wall from corner to corner. How many triangles are in his drawing?
+unknown: How many triangles the drawing of the house holds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    points: {P: [4, 0], Q: [0, 4], R: [8, 4], S: [8, 12], T: [0, 12]}
+    lines: [[Q, P], [P, R], [Q, R], [R, S], [T, S], [Q, T], [Q, S]]
+    goal: {count: {of: triangle}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "5"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: The roof is a triangle too.
+            - value: "1"
+              trap: missed-case
+              text: The wall holds triangles too.
+            - value: "4"
+              trap: wrong-shape
+              text: The wall has four corners, not three.
+            - value: "5"
+              trap: wrong-shape
+              text: Count only shapes with three corners.
+    simpler_case: A house has a roof and a wall with no line in it. How many triangles are there?
+leading_question: How many triangles does the line make in the wall?
+techniques:
+  - count-in-order
+  - point
+class: count-the-figures
+leak_phrases:
+  - three triangles
+solution:
+  - text: "The roof is 1 triangle. The line cuts the wall into 2 triangles. The whole wall has 4 corners, so it is no triangle. 1 + 2 = 3 triangles."
+skills:
+  primary:
+    - figure-counting
+band: grade-1
+difficulty: 2

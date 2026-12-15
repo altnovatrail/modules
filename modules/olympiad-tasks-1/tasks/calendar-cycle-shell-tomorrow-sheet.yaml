@@ -1,0 +1,79 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-shell-tomorrow-sheet: the widget draws the wheel of the days with the
+# sheet tomorrow, the 17th, by Wednesday, in place of the topic's picture of the sheet, and the peg
+# on it, which hops a day on or back by its buttons; today, Tuesday, no sheet names. The child may
+# draw on the sheet for their own work, and hop the peg once a touch on a task of a choice reaches
+# the widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked, and the
+# answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: calendar-cycle-shell-tomorrow-sheet
+statement:
+  - text: The sheet shows tomorrow. Mira found a shell yesterday. On which day of the week did she find it?
+givens:
+  - The sheet shows tomorrow
+  - Mira found the shell yesterday
+unknown: The day of the week Mira found the shell.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      today: tue
+      start: wed
+      sheets: [{at: wed, tag: tomorrow, day: 17}]
+      dates: true
+    operations:
+      hop: {}
+    goal: {before: {days: 1}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Monday, Tuesday, Wednesday, Thursday, Sunday]
+        check:
+          kind: choice
+          key: Monday
+          option_keys:
+            - {option: Monday, key: [mon]}
+            - {option: Tuesday, key: [tue]}
+            - {option: Wednesday, key: [wed]}
+            - {option: Thursday, key: [thu]}
+            - {option: Sunday, key: [sun]}
+          trap_values:
+            - value: Tuesday
+              trap: stopped-early
+              text: That is today. Go back one more.
+            - value: Wednesday
+              trap: wrong-start
+              text: That is tomorrow, the day on the sheet.
+            - value: Thursday
+              trap: reversed-relation
+              text: Yesterday is before today. Count back.
+            - value: Sunday
+              trap: off-by-one
+              text: Go back one day at a time.
+    simpler_case: Today is Thursday. Which day was yesterday?
+leading_question: If tomorrow is Wednesday, which day is today?
+techniques:
+  - count-in-order
+  - draw
+class: count-on-the-calendar
+leak_phrases:
+  - found it on Monday
+  - yesterday was Monday
+solution:
+  - text: The sheet shows Wednesday, and that is tomorrow. So today is Tuesday. Yesterday was Monday.
+skills:
+  primary:
+    - calendar
+band: grade-1
+difficulty: 2

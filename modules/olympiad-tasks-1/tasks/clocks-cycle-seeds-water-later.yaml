@@ -1,0 +1,69 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-seeds-water-later: the widget draws Tess's clock at half past 10, which
+# turns by its buttons. The child may draw on the sheet for their own work, and turn the clock once
+# a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's;
+# nothing of it is checked, and the answer is an option tapped beside the sheet. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: clocks-cycle-seeds-water-later
+statement:
+  - text: Tess plants seeds at the time on the clock. Two hours later she waters them. At what time does she water them?
+givens:
+  - She waters them 2 hours later
+unknown: The time when Tess waters the seeds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "10:30"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A]}
+    goal: {later: {from: A, hours: [2]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1:30", "8:30", "11:30", "12:00", "12:30"]
+        check:
+          kind: choice
+          key: "12:30"
+          option_keys:
+            - {option: "1:30", key: [1, 30]}
+            - {option: "8:30", key: [8, 30]}
+            - {option: "11:30", key: [11, 30]}
+            - {option: "12:00", key: [12, 0]}
+            - {option: "12:30", key: [12, 30]}
+          trap_values:
+            - value: "1:30"
+              trap: misread-hands
+              text: Which number has the short hand just passed?
+            - value: "8:30"
+              trap: reversed-relation
+              text: She waters them later, so count on.
+            - value: "11:30"
+              trap: stopped-early
+              text: Two hours later is two hops.
+            - value: "12:00"
+              trap: misread-hands
+              text: The long hand stays down at half past.
+    simpler_case: The clock shows half past 6. What time is it 1 hour later?
+leading_question: Which number has the short hand just passed?
+techniques:
+  - count-in-order
+  - point
+class: count-on-the-clock
+leak_phrases:
+  - half past 12
+  - half past twelve
+solution:
+  - text: "The clock shows half past 10. Hop on 2 hours: half past 11, half past 12. She waters the seeds at half past 12."
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 2

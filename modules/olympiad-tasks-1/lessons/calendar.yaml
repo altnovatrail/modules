@@ -1,0 +1,381 @@
+# The lesson of the topic calendar, written by hand to the reference lessons of grade 1: the Riddle
+# on Granny Owl's cake, the Key on Pip's kite party and the Fork on Pip's swim class, of the widget
+# kind cycle in its mode the wheel — the seven days round a ring, a torn-off sheet beside a day and
+# Pip's peg —, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's wheel again. The child taps the days and the gaps between them, rung and hopped by the
+# program, hops the peg by the widget's own buttons, and tries where to start counting in Pip's
+# panel; the program judges each step by its expected marks, by the widget's state or by the picks,
+# at once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene
+# for its four steps, its buttons there from the first: a step of marks gives every tap to the
+# sheet, so they hop the peg only on the last, and the ring round Saturday, the week's hops and the
+# ring round Tuesday stay where they were put. The scene plays no choice, so a tap on a day on the
+# last step chooses nothing and the state is the hops alone. The scenes of cycle are those of the
+# lesson on the days of the week among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver.
+id: calendar
+title: Days of the week
+skills: [calendar]
+class: count-on-the-calendar
+technique: look-for-pattern
+for_adult:
+  idea: The week goes round — seven days on is the same day again; you stand on today, so your first hop lands on tomorrow.
+  drawing:
+    text: Draw the seven days as a circle and circle today; draw a hop for each day; for more than seven, walk once round — back on the same day — and hop on the days left.
+  ask:
+    - Which day is today?
+    - Where does your first hop land?
+    - Once round — where are you?
+    - How many days are left?
+  mistakes:
+    - mistake: Counts today as a day
+      say: “Where do you stand? Hop first.”
+    - mistake: Starts from yesterday or tomorrow
+      say: “Which day is today?”
+    - mistake: Stops after a week
+      say: “Is that all the days?”
+    - mistake: Counts back for “after”
+      say: “After is later in the week.”
+    - mistake: Reads the next column on a month’s page
+      say: “Slide your finger straight up.”
+  avoid:
+    - say the days for the child
+    - count on fingers for them
+    - skip the circle for a long count
+  game: Seven chairs in a ring, each a day — the child sits on today, the adult says “4 days after today”, and the child moves a chair a day, saying each day aloud; then “9 days after”.
+  praise: The way, not the answer — “You walked a whole week and knew you were back.”
+segments:
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            wheel:
+              days:
+                - {id: mon, label: Monday, short: Mon}
+                - {id: tue, label: Tuesday, short: Tue}
+                - {id: wed, label: Wednesday, short: Wed}
+                - {id: thu, label: Thursday, short: Thu}
+                - {id: fri, label: Friday, short: Fri}
+                - {id: sat, label: Saturday, short: Sat}
+                - {id: sun, label: Sunday, short: Sun}
+              today: fri
+              sheets: [{at: fri, tag: today}]
+            operations:
+              choose: {}
+            goal: {after: {days: 8}}
+          key: [sat]
+        key:
+          scene:
+            wheel:
+              days:
+                - {id: mon, label: Monday, short: Mon}
+                - {id: tue, label: Tuesday, short: Tue}
+                - {id: wed, label: Wednesday, short: Wed}
+                - {id: thu, label: Thursday, short: Thu}
+                - {id: fri, label: Friday, short: Fri}
+                - {id: sat, label: Saturday, short: Sat}
+                - {id: sun, label: Sunday, short: Sun}
+              today: sat
+              start: sat
+              sheets: [{at: sat, tag: today}]
+            operations:
+              hop: {week: true}
+            goal: {after: {days: 10}}
+          key: [tue]
+        fork:
+          scene:
+            wheel:
+              days:
+                - {id: mon, label: Monday, short: Mon}
+                - {id: tue, label: Tuesday, short: Tue}
+                - {id: wed, label: Wednesday, short: Wed}
+                - {id: thu, label: Thursday, short: Thu}
+                - {id: fri, label: Friday, short: Fri}
+                - {id: sat, label: Saturday, short: Sat}
+                - {id: sun, label: Sunday, short: Sun}
+              today: tue
+              start: mon
+              sheets: [{at: mon, tag: yesterday}]
+            operations:
+              hop: {}
+            goal: {after: {days: 2}}
+          key: [thu]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Today is Friday. Granny Owl’s cake is ready 8 days after today. On which day of the week is it ready?
+            instruction: Tap the day you think the cake is ready.
+            lines: ["I keep a wheel of the seven days on my wall, and my peg moves one day every morning. Granny Owl’s cake takes 8 days! Just guess — there is no score for this one."]
+            leading_question: Which sheet says today?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sheet-fri]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Today is Saturday. Pip’s kite party is 10 days after today. On which day of the week is it?
+            instruction: Tap the day Pip stands on today.
+            lines: ["Find today first: that is where you stand, and where the count starts. Which day is it?"]
+            leading_question: Which sheet says today?
+            praise: "Yes: today is Saturday. That is where you stand, and where the count starts."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sheet-sat]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [mon, tue, wed, thu, fri, sat, sun]
+              places:
+                - {place: sat, mark: loop}
+              wrong:
+                - {place: sun, mark: loop, trap: true, text: Sunday is tomorrow. Where do you stand today?}
+              otherwise: Find the sheet that says today. Which day is it beside?
+          - stage: key
+            role: try
+            statement:
+              - text: Today is Saturday. Pip’s kite party is 10 days after today. On which day of the week is it?
+            instruction: Tap a hop in every gap, from Saturday all the way round to Saturday.
+            lines: ["A week is seven days. Walk one whole week: tap the gap between two days for each day, and I’ll draw the hop."]
+            leading_question: Hop from Saturday to the next day. Go on until you are on Saturday again.
+            praise: Seven hops — and you are back on Saturday! A week on is the same day.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sat-sun]}}
+            marks:
+              tap: hop
+              tap_on: [mon-tue, tue-wed, wed-thu, thu-fri, fri-sat, sat-sun, sun-mon]
+              places:
+                - {place: sat, mark: loop}
+                - {place: mon-tue, mark: hop}
+                - {place: tue-wed, mark: hop}
+                - {place: wed-thu, mark: hop}
+                - {place: thu-fri, mark: hop}
+                - {place: fri-sat, mark: hop}
+                - {place: sat-sun, mark: hop}
+                - {place: sun-mon, mark: hop}
+              wrong:
+                - {place: sat-sun, mark: none, text: "Start at Saturday: the first hop goes from Saturday to Sunday."}
+                - {place: fri-sat, mark: none, trap: true, text: Is that a whole week? One more hop takes you back to Saturday.}
+              otherwise: A week has seven gaps. Hop in every one, all the way round.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Today is Saturday. Pip’s kite party is 10 days after today. On which day of the week is it?
+            instruction: Tap the day of the party.
+            lines: ["Seven of the ten days are walked, and you stand on Saturday again. Three days are left. Where do they take you?"]
+            leading_question: Seven of the ten days are walked. Where does the next hop land?
+            praise: "Yes: Tuesday. A week on is Saturday again, then Sunday, Monday, Tuesday."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sat-sun]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [mon, tue, wed, thu, fri, sun]
+              places:
+                - {place: sat, mark: loop}
+                - {place: mon-tue, mark: hop}
+                - {place: tue-wed, mark: hop}
+                - {place: wed-thu, mark: hop}
+                - {place: thu-fri, mark: hop}
+                - {place: fri-sat, mark: hop}
+                - {place: sat-sun, mark: hop}
+                - {place: sun-mon, mark: hop}
+                - {place: tue, mark: loop}
+              wrong:
+                - {place: mon, mark: loop, trap: true, text: "That counts Saturday as a day. Hop first: three hops on from Saturday."}
+                - {place: wed, mark: loop, text: That is four days more. Ten is seven and three.}
+                - {place: sun, mark: loop, text: That is one day more. Ten is seven and three.}
+              otherwise: "Ten is seven and three: hop three more days on from Saturday."
+          - stage: key
+            role: record
+            statement:
+              - text: Today is Saturday. Pip’s kite party is 10 days after today. On which day of the week is it?
+            instruction: Tap «+7» for a whole week, then «+1» for each day more.
+            lines: ["Now hop my peg, as in your notebook: «+7» walks a whole week at once, «+1» a day. I’ll number the hops and count the days."]
+            leading_question: One tap of +7 walks a whole week.
+            praise: "Ten hops: a week and three days. The peg stands on Tuesday — the party day!"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [week]}}
+            state:
+              state: {hops: 10}
+              wrong:
+                - state: {hops: 0}
+                  text: Tap «+7» once for the week, then «+1» once for each day more.
+                - state: {hops: 3}
+                  text: Three days on is a week too soon. Tap «+7» for the week as well.
+                - state: {hops: 7}
+                  text: "That is one week. Three days more: tap «+1»."
+                - state: {hops: 9}
+                  text: The party is 10 days after today. Count your hops.
+                - state: {hops: 11}
+                  text: "One hop too many: tap «−1» once."
+                - state: {hops: -1}
+                  text: "After today is on round the wheel: hop on with «+1»."
+              otherwise: "Count the days from Saturday: «+7» is a week, «+1» a day."
+          - stage: fork
+            statement:
+              - text: "The sheet is from yesterday: Monday. Pip’s swim class is 2 days after today. On which day of the week is it?"
+            instruction: Where do you start? Pick in Pip’s panel, and the peg shows you.
+            lines: ["The sheet is yesterday’s. Where do we start counting the 2 days? Try one — the peg will show you."]
+            leading_question: The sheet is yesterday. Which day is today?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sheet-mon]}}
+            fork:
+              options:
+                - text: From Monday, 2 days on
+                  move: {hop: {by: 2}}
+                  feedback: Monday was yesterday. The peg stands on Wednesday — only 1 day after today.
+                - text: Back 2 days from Monday
+                  move: {hop: {by: -2}}
+                  feedback: After today is on round the wheel, not back. That is 3 days before today.
+                - text: From today, Tuesday, 2 days on
+                  move: {hop: {by: 3}}
+                  right: true
+                  feedback: "Tuesday is today: one hop to it, then 2 days on. It fits!"
+          - stage: fork
+            statement:
+              - text: "The sheet is from yesterday: Monday. Pip’s swim class is 2 days after today. On which day of the week is it?"
+            instruction: Tap the day of the swim class.
+            lines: ["From today, 2 days on — the peg shows the swim class. Which day is it?"]
+            leading_question: "Follow the peg: which day does it stand beside now?"
+            praise: "Thursday! Today is Tuesday: Wednesday is 1, Thursday is 2."
+            view: {scene: fork, moves: [{hop: {by: 3}}]}
+            hint: {handle: highlight, arguments: {parts: [peg]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [mon, tue, wed, thu, fri, sat, sun]
+              places:
+                - {place: thu, mark: loop}
+              wrong:
+                - {place: wed, mark: loop, text: That is 1 day after today. The class is 2 days after.}
+                - {place: tue, mark: loop, text: Tuesday is today. Where does the peg stand now?}
+                - {place: mon, mark: loop, text: Monday was the sheet’s day. Where does the peg stand now?}
+              otherwise: "Find the peg: which day does it stand beside?"
+  - task: calendar-cycle-play-twelve-days
+  - task: calendar-cycle-dad-home-sixteen-days
+  - task: calendar-cycle-kitten-three-days-ago
+  - task: calendar-cycle-shell-tomorrow-sheet
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: calendar, label: Days of the week}, {id: clocks, label: Clock times}, {id: patterns, label: What comes next}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Today is Tuesday. Which day of the week is 9 days after today?, signs: {class: calendar}}
+                  - {id: th1, text: The film starts at 4 o’clock. It lasts 2 hours. When does it end?, signs: {class: clocks}}
+                  - {id: th2, text: "Star, moon, moon, star, moon, moon, … What comes next?", signs: {class: patterns}}
+            choose: {}
+            goal: {signs: {sign: class, is: calendar}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for days of the week, and days after or before today.
+            praise: Yes! Days of the week, and days after today.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one hops round a clock face — it is Clock times.}
+                - {state: {chosen: [th2]}, text: That one finds what repeats in a row — it is What comes next.}
+              otherwise: "Look again: which one has days of the week, and days after or before today?"
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            wheel:
+              days:
+                - {id: mon, label: Monday, short: Mon}
+                - {id: tue, label: Tuesday, short: Tue}
+                - {id: wed, label: Wednesday, short: Wed}
+                - {id: thu, label: Thursday, short: Thu}
+                - {id: fri, label: Friday, short: Fri}
+                - {id: sat, label: Saturday, short: Sat}
+                - {id: sun, label: Sunday, short: Sun}
+              today: fri
+              sheets: [{at: fri, tag: today}]
+            operations:
+              choose: {}
+            goal: {after: {days: 8}}
+          key: [sat]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Today is Friday. Granny Owl’s cake is ready 8 days after today. On which day of the week is it ready?
+            instruction: "Tap a hop in every gap: walk a whole week, from Friday round to Friday."
+            lines: ["The riddle’s wheel again! First walk a whole week: that is 7 of the cake’s 8 days."]
+            leading_question: Hop from Friday to the next day. Go on until you are on Friday again.
+            praise: "Seven hops, and you are back on Friday: a whole week."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [fri-sat]}}
+            marks:
+              tap: hop
+              tap_on: [mon-tue, tue-wed, wed-thu, thu-fri, fri-sat, sat-sun, sun-mon]
+              places:
+                - {place: mon-tue, mark: hop}
+                - {place: tue-wed, mark: hop}
+                - {place: wed-thu, mark: hop}
+                - {place: thu-fri, mark: hop}
+                - {place: fri-sat, mark: hop}
+                - {place: sat-sun, mark: hop}
+                - {place: sun-mon, mark: hop}
+              wrong:
+                - {place: fri-sat, mark: none, text: "Start at Friday: the first hop goes from Friday to Saturday."}
+                - {place: thu-fri, mark: none, trap: true, text: Is that a whole week? One more hop takes you back to Friday.}
+              otherwise: A week has seven gaps. Hop in every one, all the way round.
+          - stage: box
+            statement:
+              - text: Today is Friday. Granny Owl’s cake is ready 8 days after today. On which day of the week is it ready?
+            instruction: Tap the day the cake is ready.
+            lines: ["A week is 7 days. The cake takes 8: which day is one more?"]
+            leading_question: A week on is Friday again. Where does one more hop land?
+            praise: Saturday! A week on is Friday again, then one more day.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [sheet-fri]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [mon, tue, wed, thu, fri, sat, sun]
+              places:
+                - {place: mon-tue, mark: hop}
+                - {place: tue-wed, mark: hop}
+                - {place: wed-thu, mark: hop}
+                - {place: thu-fri, mark: hop}
+                - {place: fri-sat, mark: hop}
+                - {place: sat-sun, mark: hop}
+                - {place: sun-mon, mark: hop}
+                - {place: sat, mark: loop}
+              wrong:
+                - {place: fri, mark: loop, trap: true, text: "That is a whole week, 7 days. The cake takes 8."}
+                - {place: sun, mark: loop, text: "That is 9 days. Your first hop lands on Saturday: count from Friday."}
+                - {place: thu, mark: loop, text: That is 8 days back. Is the cake ready before or after today?}
+              otherwise: A week on is Friday again. Where does one more day take you?
+          - stage: box
+            lines: [Why that day? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: A week on is Friday again, then one more day.
+                  right: true
+                  feedback: That’s it — a week on is the same day, then hop the days left.
+                - text: I count today too.
+                  feedback: Today is where you stand. Hop first, then count.
+                - text: "8 days is one day on."
+                  feedback: "8 days is a whole week and one day more."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — a week on is the same day, then hop the days left.

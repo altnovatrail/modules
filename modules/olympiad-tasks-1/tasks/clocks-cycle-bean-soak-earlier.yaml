@@ -1,0 +1,69 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-bean-soak-earlier: the widget draws the clock at half past 5, when Sami
+# takes the seeds out, which turns by its buttons. The child may draw on the sheet for their own
+# work, and turn the clock once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked, and the answer is an option tapped
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: clocks-cycle-bean-soak-earlier
+statement:
+  - text: Sami soaks bean seeds in water for 2 hours. He takes them out at the time on the clock. When did he put them in?
+givens:
+  - The seeds soak for 2 hours
+unknown: The time when Sami put the seeds in.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "5:30"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A]}
+    goal: {earlier: {from: A, hours: [2]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2:30", "3:00", "3:30", "4:30", "7:30"]
+        check:
+          kind: choice
+          key: "3:30"
+          option_keys:
+            - {option: "2:30", key: [2, 30]}
+            - {option: "3:00", key: [3, 0]}
+            - {option: "3:30", key: [3, 30]}
+            - {option: "4:30", key: [4, 30]}
+            - {option: "7:30", key: [7, 30]}
+          trap_values:
+            - value: "7:30"
+              trap: reversed-relation
+              text: He put them in earlier. Count back.
+            - value: "4:30"
+              trap: stopped-early
+              text: Two hours back is two hops.
+            - value: "2:30"
+              trap: off-by-one
+              text: That is one hop too far back.
+            - value: "3:00"
+              trap: misread-hands
+              text: The long hand stays down at half past.
+    simpler_case: The clock shows 5 o'clock. What time was it 1 hour before?
+leading_question: What time does the clock show?
+techniques:
+  - count-in-order
+  - work-backwards
+class: count-on-the-clock
+leak_phrases:
+  - half past 3
+  - half past three
+solution:
+  - text: "The clock shows half past 5. Hop back 2 hours: half past 4, half past 3. He put the seeds in at half past 3."
+skills:
+  primary:
+    - clocks
+band: grade-1
+difficulty: 2

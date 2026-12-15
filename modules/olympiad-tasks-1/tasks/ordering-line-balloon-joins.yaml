@@ -1,0 +1,83 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind line, the twin of
+# the topic's task ordering-balloon-queue-joins: the widget draws the balloons at the front, the four
+# children and Pip's box of the places' numbers and Kai, who waits to join, and the child may play
+# the two changes for their own work before tapping a number beside the sheet, once a touch on a task
+# of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: ordering-line-balloon-joins
+statement:
+  - text: Children wait for balloons. Tom gets his balloon and goes. Then Kai joins the end of the line. In which place is Kai now?
+unknown: In which place Kai stands, counted from the balloons.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 5
+      things:
+        balloon: {picture: balloon}
+        tom: {picture: boy, name: Tom}
+        ana: {picture: girl, name: Ana}
+        eli: {picture: boy, name: Eli}
+        zoe: {picture: girl, name: Zoe}
+        kai: {picture: boy, name: Kai}
+        n1: {card: 1}
+        n3: {card: 3}
+        n4: {card: 4}
+        n5: {card: 5}
+        untold: {words: It cannot be told}
+      holds: [balloon, tom, ana, eli, zoe]
+      box: [n1, n3, n4, n5, kai, untold]
+      story:
+        - {leaves: tom}
+        - {joins: kai}
+    operations:
+      choose: {}
+      change: {}
+    goal:
+      order: {where: kai}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "3", "4", "5", It cannot be told]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: Kai joins at the end, not the front.
+            - value: "3"
+              trap: off-by-one
+              text: Kai counts as one of the line too.
+            - value: "5"
+              trap: ignored-condition
+              text: Tom has gone with his balloon.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the picture and both changes.
+    simpler_case: Ana and Eli wait in a line. Kai joins the end. In which place is Kai?
+leading_question: Who is left in the line once Tom has gone?
+techniques:
+  - draw
+  - act-it-out
+class: put-in-order
+leak_phrases:
+  - Kai is fourth
+  - fourth place
+solution:
+  - text: "The line is Tom, Ana, Eli and Zoe. Tom goes, so Ana, Eli and Zoe are left: 3 children. Kai joins the end, behind Zoe. Kai is in place 4."
+skills:
+  primary:
+    - ordering
+band: grade-1
+difficulty: 2

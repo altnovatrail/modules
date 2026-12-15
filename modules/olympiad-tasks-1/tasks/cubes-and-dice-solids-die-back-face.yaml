@@ -1,0 +1,64 @@
+# A task of On your own of the lesson cubes-and-dice, written by hand on the widget kind solids, the
+# twin of the topic's task cubes-and-dice-die-back-face: the widget draws the die and its back laid
+# flat with "?" and Pip's box of the answer's numbers, and the child may choose a card for their own
+# work before tapping a number beside the sheet, once a touch on a task of a choice reaches the
+# widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: cubes-and-dice-solids-die-back-face
+statement:
+  - text: The face with 6 dots is the front of this die. The front and back faces always make 7. How many dots are on the back?
+unknown: The dots on the back of the die.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: solids
+  scene_schema: 1
+  scene:
+    dice:
+      - {id: die, top: 2, front: 6, right: 3}
+    faces:
+      - {id: back, of: die, face: back, label: back}
+    box: [{number: 1}, {number: 4}, {number: 5}, {number: 6}, {number: 7}]
+    goal: {opposite: back}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "4", "5", "6", "7"]
+        check:
+          kind: choice
+          key: "1"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+          trap_values:
+            - value: "6"
+              trap: answered-other-question
+              text: That is the front itself. Look behind it.
+            - value: "5"
+              trap: wrong-part
+              text: The top pairs with the bottom, not back.
+            - value: "4"
+              trap: wrong-part
+              text: The side pairs with the other side.
+            - value: "7"
+              trap: number-from-text
+              text: Seven is both faces together.
+    simpler_case: A die has 5 dots in front. How many dots are on its back?
+leading_question: How many dots are on the front?
+techniques:
+  - act-it-out
+class: count-what-hides
+leak_phrases:
+  - "1 dot on the back"
+  - one dot on the back
+solution:
+  - text: The front has 6 dots. 6 and 1 make 7. So the back has 1 dot.
+skills:
+  primary:
+    - cubes-and-dice
+band: grade-1
+difficulty: 2

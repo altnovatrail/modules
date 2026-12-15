@@ -1,0 +1,74 @@
+# A task of On your own of the lesson legs-and-ears, written by hand on the widget kind bars, the
+# twin of the topic's task legs-and-ears-group-most-legs: the widget draws the groups of Mina, Joss
+# and Tavi side by side, each animal with the strip of its legs, in place of the topic's picture.
+# The child may draw on the sheet for their own work; nothing of it is checked, and the answer is an
+# option tapped beside the sheet, as a touch on a task of a choice is the pen's until spec's Д360 is
+# closed. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof — the group or groups with the most legs — to the option whose option key it is; the
+# options come in the topic's order, the order of the kind's vector.
+id: legs-and-ears-bars-group-most-legs
+statement:
+  - text: Mina, Joss and Tavi each look after a group of animals. A dog has 4 legs. A duck has 2 legs. Whose group has the most legs?
+unknown: Whose group of animals has the most legs.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        dog: {picture: dog, parts: 4, part: leg}
+        duck: {picture: duck, parts: 2, part: leg}
+      groups:
+        - {id: mina, label: Mina, items: {duck: 4}}
+        - {id: joss, label: Joss, items: {dog: 1, duck: 3}}
+        - {id: tavi, label: Tavi, items: {dog: 2}}
+    goal: {most-parts: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mina
+          - Mina and Joss
+          - Tavi
+          - Mina and Tavi
+          - Joss
+        check:
+          kind: choice
+          key: Joss
+          option_keys:
+            - {option: Mina, key: [mina]}
+            - {option: Mina and Joss, key: [mina, joss]}
+            - {option: Tavi, key: [tavi]}
+            - {option: Mina and Tavi, key: [mina, tavi]}
+            - {option: Joss, key: [joss]}
+          trap_values:
+            - value: Mina
+              trap: missed-case
+              text: Count the dogs' legs too.
+            - value: Mina and Joss
+              trap: counted-items-not-values
+              text: Count the legs, not the animals.
+            - value: Tavi
+              trap: missed-case
+              text: Count the ducks' legs too.
+            - value: Mina and Tavi
+              trap: reversed-relation
+              text: Those have the fewest legs. Look for most.
+    simpler_case: Ana has 3 ducks. Ben has 1 dog. Whose animals have more legs?
+leading_question: How many legs does each group have?
+techniques:
+  - count-in-steps
+  - draw
+class: count-the-legs
+leak_phrases:
+  - Joss's group has the most
+  - Joss has the most legs
+solution:
+  - text: "Mina: four ducks, 2, 4, 6, 8 legs. Joss: the dog has 4, and the ducks make 6, 8, 10. Tavi: two dogs, 4 and 8. Joss's group has the most legs, 10."
+skills:
+  primary:
+    - legs-and-ears
+band: grade-1
+difficulty: 3

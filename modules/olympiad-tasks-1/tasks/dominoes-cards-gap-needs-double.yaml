@@ -1,0 +1,77 @@
+# A task of On your own of the lesson dominoes, written by hand on the widget kind cards, the twin
+# of the topic's task dominoes-gap-needs-double: the widget lays the chain with its gap and the
+# tiles to choose from in a row under it, from which a tile is laid in the gap by a tap on the gap,
+# then on the tile, and turned by a tap on the gap again. The child may lay tiles and draw on the
+# sheet for their own work; nothing of it is checked, and the answer is an option tapped beside the
+# sheet, as a touch on a task of a choice is the pen's until spec's Д360 is closed. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: dominoes-cards-gap-needs-double
+statement:
+  - text: One tile is missing from Mira's chain. Each half must match the half it touches. Which tile is missing?
+unknown: The tile that is missing from the chain.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    groups:
+      - id: chain
+        layout: chain
+        cards:
+          - {id: t1, tile: [5, 4]}
+          - {id: gap, tile: ["?", "?"]}
+          - {id: t3, tile: [4, 1]}
+          - {id: t4, tile: [1, 6]}
+      - id: options
+        cards:
+          - {id: A, tile: [4, 6]}
+          - {id: B, tile: [5, 4]}
+          - {id: C, tile: [4, 4]}
+          - {id: D, tile: [2, 4]}
+          - {id: E, tile: [5, 1]}
+    place: {box: options}
+    goal: {domino: fits}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: C
+          option_keys:
+            - {option: A, key: [A]}
+            - {option: B, key: [B]}
+            - {option: C, key: [C]}
+            - {option: D, key: [D]}
+            - {option: E, key: [E]}
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: Check the half on the right too.
+            - value: B
+              trap: wrong-part
+              text: Look at the half that touches the gap.
+            - value: D
+              trap: half-checked
+              text: Both ends of the gap must match.
+            - value: E
+              trap: wrong-part
+              text: Look at the halves beside the gap.
+    simpler_case: "A gap sits between a half of 2 and a half of 2. Which tile fits: 2 and 2, or 2 and 5?"
+leading_question: How many dots touch the gap on each side?
+techniques:
+  - try
+  - point
+class: match-the-halves
+leak_phrases:
+  - C is missing
+  - C fills the gap
+solution:
+  - text: "The gap touches 4 dots on the left and 4 dots on the right. So the missing tile has 4 and 4: it is a double. Only C has 4 and 4."
+skills:
+  primary:
+    - dominoes
+band: grade-1
+difficulty: 3

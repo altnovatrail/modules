@@ -1,0 +1,61 @@
+# A task of On your own of the lesson number-puzzles, written by hand on the widget kind sums, the
+# twin of the topic's task number-puzzles-brick-below-eleven: the widget draws the wall of two rows,
+# the top 11 on 4 and the "?", and Pip's box of the answer's numbers, and the child may fill the "?"
+# for their own work before tapping a number beside the sheet, once a touch on a task of a choice
+# reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: number-puzzles-sums-brick-below
+statement:
+  - text: Each brick is the sum of the two bricks under it. Which number goes in the brick with the question mark?
+unknown: The number in the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    wall: [[11], [4, "?"]]
+    box: [4, 6, 7, 8, 15]
+    goal: {value: brick-1-2}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "6", "7", "8", "15"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "8", key: 8}
+            - {option: "15", key: 15}
+          trap_values:
+            - value: "15"
+              trap: ignored-condition
+              text: The top is the sum. Take away.
+            - value: "4"
+              trap: wrong-part
+              text: That number is in the other brick.
+            - value: "6"
+              trap: off-by-one
+              text: Count up from the brick again, slowly.
+            - value: "8"
+              trap: off-by-one
+              text: Count on again, one step at a time.
+    simpler_case: A brick shows 6 and sits on 2 and an empty brick. What goes in the empty brick?
+leading_question: Which number and 4 make 11?
+techniques:
+  - try
+  - point
+class: fill-the-figure
+leak_phrases:
+  - question mark is 7
+solution:
+  - text: The top 11 sits on 4 and the question mark. 4 and 7 make 11. So the question mark is 7.
+skills:
+  primary:
+    - number-puzzles
+band: grade-1
+difficulty: 2

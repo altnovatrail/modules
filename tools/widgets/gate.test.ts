@@ -75,12 +75,25 @@ const step = (extra: object = {}) => ({
   ...extra,
 });
 
-const lesson = (steps: object[], scenes: object = { signs: { scene: scene(), key: ["B"] } }) => ({
-  id: "signs",
-  title: "Signs",
-  skills: ["attributes"],
-  segments: [{ interactive: { kind: "cards", scene_schema: 1, scenes, walkthrough: { steps } } }],
+/** A lesson of one segment, a walkthrough of the kind's scenes by its steps. */
+const lessonOn = (
+  id: string,
+  skill: string,
+  widget: { kind: string; scene_schema: number; scenes: object },
+  steps: object[],
+) => ({
+  id,
+  title: id,
+  skills: [skill],
+  segments: [{ interactive: { ...widget, walkthrough: { steps } } }],
 });
+
+const lesson = (steps: object[], scenes: object = { signs: { scene: scene(), key: ["B"] } }) =>
+  lessonOn("signs", "attributes", { kind: "cards", scene_schema: 1, scenes }, steps);
+
+/** A step on a scene that ends in a state, with words for any other. */
+const stateStep = (scene: string, state: object, held: object = {}) =>
+  step({ view: { scene, moves: [] }, state: { state, ...held, otherwise: "No." } });
 
 const OPTION_KEYS = ["A", "B", "C", "D"].map((option) => ({ option, key: [option] }));
 
@@ -144,6 +157,14 @@ function moduleOf(t: { after: (fn: () => void) => void }, lessons: object[], tas
 
 const sums = readRelease(join(ROOT, "widgets"), widgets);
 const rules = (findings: Finding[]) => findings.map((f) => `${f.where}: ${f.rule}`);
+
+/** The findings of a module of one lesson, each by its place, its rule and the gist of its message. */
+async function gistsOf(t: { after: (fn: () => void) => void }, oneLesson: object) {
+  const { folder } = moduleOf(t, [oneLesson]);
+  const why = (f: Finding) =>
+    /never reaches|meets no goal|no state of the kind/.exec(f.message)?.[0] ?? f.message;
+  return (await checkModule(folder, widgets, sums)).map((f) => `${f.where}: ${f.rule}: ${why(f)}`);
+}
 
 test("the module of grade 1 passes the gate, with its lesson and its tasks on cards", async () => {
   assert.deepEqual(await checkModule(join(ROOT, "modules", "olympiad-tasks-1"), widgets, sums), []);
@@ -419,40 +440,29 @@ test("the tap_on of a step of bar or hop names only gaps that the kind reports",
     marks: { ...marks, otherwise: "No." },
   });
   const { folder } = moduleOf(t, [
-    {
-      id: "beads",
-      title: "Beads",
-      skills: ["patterns"],
-      segments: [
-        {
-          interactive: {
-            kind: "line",
-            scene_schema: 1,
-            scenes: { beads: { scene: beads } },
-            walkthrough: {
-              steps: [
-                onLine("key", {
-                  tap: "bar",
-                  tap_on: ["1-2", "2-3", "3-4"],
-                  places: [{ place: "2-3", mark: "bar" }],
-                }),
-                // A place is no gap, nor a thing of the box.
-                onLine("fork", {
-                  tap: "bar",
-                  tap_on: ["2", "2-3"],
-                  places: [{ place: "2-3", mark: "bar" }],
-                }),
-                onLine("box", {
-                  tap: "hop",
-                  tap_on: ["box-red"],
-                  places: [{ place: "box-red", mark: "hop" }],
-                }),
-              ],
-            },
-          },
-        },
+    lessonOn(
+      "beads",
+      "patterns",
+      { kind: "line", scene_schema: 1, scenes: { beads: { scene: beads } } },
+      [
+        onLine("key", {
+          tap: "bar",
+          tap_on: ["1-2", "2-3", "3-4"],
+          places: [{ place: "2-3", mark: "bar" }],
+        }),
+        // A place is no gap, nor a thing of the box.
+        onLine("fork", {
+          tap: "bar",
+          tap_on: ["2", "2-3"],
+          places: [{ place: "2-3", mark: "bar" }],
+        }),
+        onLine("box", {
+          tap: "hop",
+          tap_on: ["box-red"],
+          places: [{ place: "box-red", mark: "hop" }],
+        }),
       ],
-    },
+    ),
   ]);
   assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
     "lessons/beads.yaml segment 1 step 2: widget.gap",
@@ -582,68 +592,143 @@ test("a state of what a learner writes, which no search reaches, is held to the 
   const written = { strip_end: { written: ["down", "right"] } };
   const filled = (second: string) => ({ "1": "down", "2": second });
   const at = (scene: string, state: object, own: object, key: unknown) =>
-    step({ view: { scene, moves: [] }, state: { state, goal: own, key, otherwise: "No." } });
-  const cells = {
-    id: "cells",
-    title: "Cells",
-    skills: ["positions"],
-    segments: [
-      {
-        interactive: {
-          kind: "cells",
-          scene_schema: 3,
-          scenes: {
-            strip: {
-              scene: { sheet, view: "flat", operations: { strip }, goal },
-              key: ["thing-bell"],
-            },
-            way: {
-              scene: { sheet, view: "flat", operations: { path: { from: "A1" } }, goal },
-              key: ["thing-bell"],
-            },
-            written: {
-              scene: { sheet, view: "flat", operations: { strip }, goal: written },
-              key: ["thing-bell"],
-            },
-          },
-          walkthrough: {
-            steps: [
-              at("strip", { marks: {}, strip_at: 2, strip_filled: filled("right") }, written, [
-                "thing-bell",
-              ]),
-              at("strip", { marks: {}, strip_at: 1, strip_filled: filled("right") }, written, [
-                "thing-bell",
-              ]),
-              at("way", { marks: {}, path: ["A1", "B1"] }, { path_to: { cell: "B1" } }, 1),
-              at("way", { marks: {}, path: ["A1", "B2", "B1"] }, { path_to: { cell: "B1" } }, 1),
-              // A goal no state of the search meets, which names nothing written: a jump is refused.
-              at("way", { marks: {}, path: ["A1", "B2"] }, goal, ["thing-bell"]),
-              step({
-                view: { scene: "written", moves: [] },
-                state: {
-                  state: { marks: {}, strip_at: 2, strip_filled: filled("right") },
-                  otherwise: "No.",
-                },
-              }),
-            ],
-          },
-        },
-      },
-    ],
+    stateStep(scene, state, { goal: own, key });
+  const scenes = {
+    strip: { scene: { sheet, view: "flat", operations: { strip }, goal }, key: ["thing-bell"] },
+    way: {
+      scene: { sheet, view: "flat", operations: { path: { from: "A1" } }, goal },
+      key: ["thing-bell"],
+    },
+    written: {
+      scene: { sheet, view: "flat", operations: { strip }, goal: written },
+      key: ["thing-bell"],
+    },
   };
-  const { folder } = moduleOf(t, [cells]);
-  const found = await checkModule(folder, widgets, sums);
-  const why = (f: Finding) => /never reaches|meets no goal/.exec(f.message)?.[0] ?? f.message;
-  assert.deepEqual(
-    found.map((f) => `${f.where}: ${f.rule}: ${why(f)}`),
+  const strip2 = { marks: {}, strip_at: 2, strip_filled: filled("right") };
+  const cells = lessonOn("cells", "positions", { kind: "cells", scene_schema: 3, scenes }, [
+    at("strip", strip2, written, ["thing-bell"]),
+    at("strip", { marks: {}, strip_at: 1, strip_filled: filled("right") }, written, ["thing-bell"]),
+    at("way", { marks: {}, path: ["A1", "B1"] }, { path_to: { cell: "B1" } }, 1),
+    at("way", { marks: {}, path: ["A1", "B2", "B1"] }, { path_to: { cell: "B1" } }, 1),
+    // A goal no state of the search meets, which names nothing written: a jump is refused.
+    at("way", { marks: {}, path: ["A1", "B2"] }, goal, ["thing-bell"]),
+    stateStep("written", strip2),
+  ]);
+  assert.deepEqual(await gistsOf(t, cells), [
+    "lessons/cells.yaml segment 1 step 2: widget.state: meets no goal",
+    "lessons/cells.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/cells.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/cells.yaml segment 1 step 5: widget.state: never reaches",
+    "lessons/cells.yaml segment 1 step 5: widget.state: meets no goal",
+  ]);
+});
+
+test("a wall filled place by place, which the search of sums never plays, is reached by its fills played from the start", async (t) => {
+  // The search of sums fills the "?" alone, so a wall filled brick by brick is in no graph.
+  const wall = {
+    wall: [[15], [null, null], [2, "?", 7]],
+    box: [2, 3, 4, 5, 6, 7, 9, 10, 12],
+    choose: false,
+    goal: { value: "brick-1-2" },
+  };
+  const filled = (fills: object, chosen: number | null = null) => ({ filled: fills, chosen });
+  const wallOf = (under: number, left: number, right: number) =>
+    filled({ "brick-1-2": under, "brick-2-1": left, "brick-2-2": right });
+  const at = (state: object, own: object, key: unknown) =>
+    stateStep("wall", state, { goal: own, key });
+  const full = { fill: true };
+  const scenes = { wall: { scene: wall, key: 3 } };
+  const lessonOfWall = lessonOn(
+    "wall",
+    "number-puzzles",
+    { kind: "sums", scene_schema: 1, scenes },
     [
-      "lessons/cells.yaml segment 1 step 2: widget.state: meets no goal",
-      "lessons/cells.yaml segment 1 step 4: widget.state: never reaches",
-      "lessons/cells.yaml segment 1 step 4: widget.state: meets no goal",
-      "lessons/cells.yaml segment 1 step 5: widget.state: never reaches",
-      "lessons/cells.yaml segment 1 step 5: widget.state: meets no goal",
+      at(wallOf(5, 7, 12), { fill: { "brick-1-2": 5 } }, [5, 7, 12]),
+      at(wallOf(3, 5, 10), full, [3, 5, 10]),
+      // Reached, and held to its own goal still: the right brick is not 3 and 7.
+      at(wallOf(3, 5, 12), full, [3, 5, 10]),
+      // A card chosen on a scene that takes no choice, a fill of a brick given and a number the box
+      // lacks are laid by no fill.
+      at(filled({ "brick-1-2": 3, "brick-2-1": 5, "brick-2-2": 10 }, 3), full, [3, 5, 10]),
+      at(
+        filled({ "brick-1-1": 2, "brick-1-2": 3, "brick-2-1": 5, "brick-2-2": 10 }),
+        full,
+        [3, 5, 10],
+      ),
+      at(wallOf(3, 5, 11), full, [3, 5, 10]),
+      // A wall with no member of its fills at all, which the widget never reports.
+      at({ chosen: null }, full, [3, 5, 10]),
     ],
   );
+  assert.deepEqual(await gistsOf(t, lessonOfWall), [
+    "lessons/wall.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/wall.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/wall.yaml segment 1 step 5: widget.state: never reaches",
+    "lessons/wall.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/wall.yaml segment 1 step 6: widget.state: meets no goal",
+    "lessons/wall.yaml segment 1 step 7: widget.state: never reaches",
+    "lessons/wall.yaml segment 1 step 7: widget.state: meets no goal",
+  ]);
+});
+
+test("copies kept out of the count's order, which the search of dots never plays, are reached by their picks and keeps played from the start", async (t) => {
+  // The search of dots keeps the figures of the count in its order alone, small ones first.
+  const triangle = {
+    points: { T: [6, 0], A: [0, 9], P: [4, 9], Q: [8, 9], B: [12, 9] },
+    lines: [
+      ["T", "A"],
+      ["T", "P"],
+      ["T", "Q"],
+      ["T", "B"],
+      ["A", "P", "Q", "B"],
+    ],
+    box: [3, 5, 6, 7],
+    operations: { pick: {}, keep: {} },
+    goal: { count: { of: "triangle" } },
+  };
+  const at = (picked: number[], kept: number[][], chosen?: number) =>
+    chosen === undefined
+      ? stateStep("triangle", { picked, kept })
+      : stateStep("choosing", { picked, kept, chosen });
+  const pairs = [
+    [1, 2],
+    [2, 3],
+  ];
+  const scenes = {
+    triangle: { scene: triangle, key: 6 },
+    choosing: { scene: { ...triangle, operations: { pick: {}, keep: {}, choose: {} } }, key: 6 },
+  };
+  const lessonOfCopies = lessonOn(
+    "copies",
+    "figure-counting",
+    { kind: "dots", scene_schema: 1, scenes },
+    [
+      // Every triangle, a piece shaded besides: met, and reached by the search too.
+      at([2], [[1], [1, 2], [1, 2, 3], [2], [2, 3], [3]]),
+      // The pairs alone and a piece shaded: reached by their picks and keeps, and no goal met.
+      at([3], pairs),
+      // Copies in an order the widget never reports, and a piece the drawing lacks.
+      at([], pairs.toReversed()),
+      at([], [[4]]),
+      // The pairs alone beside the count chosen: reached by the choice played after them.
+      at([], pairs, 6),
+      // A scene that keeps reports its pieces shaded and its copies both: a state that lacks either
+      // is none it reports, whatever its copies.
+      stateStep("triangle", { picked: [1] }),
+      stateStep("triangle", { kept: pairs }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfCopies), [
+    "lessons/copies.yaml segment 1 step 2: widget.state: meets no goal",
+    "lessons/copies.yaml segment 1 step 3: widget.state: never reaches",
+    "lessons/copies.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/copies.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/copies.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/copies.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/copies.yaml segment 1 step 6: widget.state: meets no goal",
+    "lessons/copies.yaml segment 1 step 7: widget.state: never reaches",
+    "lessons/copies.yaml segment 1 step 7: widget.state: meets no goal",
+  ]);
 });
 
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
