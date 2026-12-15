@@ -1,0 +1,350 @@
+# The lesson of the topic matchsticks, written by hand to the reference lessons of grade 1: the
+# Riddle on Pip's big square of four small ones whose stick between the two top squares the wind
+# blew away, the Key on a row of two squares that grows to four, the Fork on a 2 laid with sticks,
+# of the widget kind dots, the four tasks of On your own, Recognize over cards of the kind cards,
+# then the Box on the Riddle's square again. The child taps sticks, empty places, cells and numbers
+# of Pip's box, rung or crossed out by the program, lays sticks in empty places and moves a stick of
+# a digit by the widget's own taps, and tries a move of the 2 in Pip's panel; the program judges
+# each step by its expected marks, by the widget's state or by the picks, at once and with no AI;
+# the pen is the child's own and nothing reads it. A figure of several cells — the big square — is
+# no part of the kind, so no step marks it. The Key's four steps stand on two scenes that lay the
+# row in one place, so the rings of its first three steps stay; the fourth's scene writes the
+# sticks so far under each whole square, and plays no choice, so a tap on Pip's box leaves the
+# state the step compares. The fork's second part moves one stick of a 3 on a scene of its own,
+# whose state counts the moves, so a 5 made in two is another state; the widget's own Undo and
+# Start again take a move back. The scenes of dots are those of the lesson on matchstick shapes
+# among the vectors of the kind in the release of widgets the module pins, and modules' gate proves
+# the key of each scene by its kind solver.
+id: matchsticks
+title: Matchstick shapes
+skills: [matchsticks]
+class: lay-the-sticks
+technique: act-it-out
+for_adult:
+  idea: Squares side by side share a stick, so each new square takes three sticks, not four; and one stick taken away breaks every square it was a side of.
+  drawing:
+    text: "Lay one square, then the next beside it, and write under each square the sticks so far — 4, 7, 10, 13 —; for a stick taken away, mark its place and cross out every square that had it as a side."
+  ask:
+    - Which squares share this stick?
+    - How many new sticks did one more square take?
+    - Which squares had this place as a side?
+    - Did you move just one?
+  mistakes:
+    - mistake: Four sticks for every square
+      say: “Is that side there already?”
+    - mistake: Counts the row drawn, not the one asked
+      say: “How many squares does the question want?”
+    - mistake: One off
+      say: “The first square takes 4, then 3 each.”
+    - mistake: Misses a square that lost a side, or the big one
+      say: “Which squares had this side? Is there a big square too?”
+    - mistake: Adds or takes a stick
+      say: “Move one; add none and take none away.”
+  avoid:
+    - move the sticks for the child
+    - say the answer
+    - hurry past laying real sticks
+  game: "Real sticks, cotton buds or pencils on the table: build a row of squares together and count as you go; then one player lays a digit and the other moves one stick to make another."
+  praise: The way, not the answer — “You saw that the new square shares a stick.”
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            lattice: {across: 3, down: 3}
+            sticks: ["0.0-1.0", "1.0-2.0", "0.1-1.1", "1.1-2.1", "0.2-1.2", "1.2-2.2", "0.0-0.1", "0.1-0.2", "1.1-1.2", "2.0-2.1", "2.1-2.2"]
+            empty: ["1.0-1.1"]
+            box: [2, 3, 4, 5]
+            operations: {choose: {}}
+            goal: {count: {of: square}}
+          key: 3
+        key:
+          scene:
+            lattice: {across: 5, down: 2}
+            sticks: ["0.0-1.0", "1.0-2.0", "0.1-1.1", "1.1-2.1", "0.0-0.1", "1.0-1.1", "2.0-2.1"]
+            empty: ["2.0-3.0", "3.0-4.0", "2.1-3.1", "3.1-4.1", "3.0-3.1", "4.0-4.1"]
+            box: [10, 12, 13, 16]
+            operations: {lay: {}}
+            goal: {count: {of: sticks, row: 4}}
+          key: 13
+        notebook:
+          scene:
+            lattice: {across: 5, down: 2}
+            sticks: ["0.0-1.0", "1.0-2.0", "0.1-1.1", "1.1-2.1", "0.0-0.1", "1.0-1.1", "2.0-2.1"]
+            empty: ["2.0-3.0", "3.0-4.0", "2.1-3.1", "3.1-4.1", "3.0-3.1", "4.0-4.1"]
+            box: [10, 12, 13, 16]
+            operations: {lay: {}}
+            goal: {count: {of: sticks, row: 4}}
+            tally: true
+          key: 13
+        fork:
+          scene:
+            text: "2"
+            operations: {lay: {}, move: {}}
+            goal: {reach: {text: "3"}}
+          key: 1
+        fork_five:
+          scene:
+            text: "3"
+            operations: {move: {}}
+            goal: {reach: {text: "5"}}
+          key: 1
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip laid a big square of four small squares with sticks. The wind blew one stick away. The empty place shows where it was. How many squares are still whole?
+            instruction: Tap your guess in Pip’s box.
+            lines: ["Whoosh! The wind blew a stick off my big square. How many squares are still whole? Just guess — there is no score for this one."]
+            leading_question: This place lost its stick. Which squares had it as a side?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1.0-1.1"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip laid two squares side by side with sticks. Squares side by side share a stick. How many sticks make a row of four squares?
+            instruction: Tap the stick the two squares share.
+            lines: ["Here are my two squares. They share one stick. Tap it!"]
+            leading_question: Which stick is a side of both squares?
+            praise: "That one! It is a side of both squares: they share it."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-0.0, cell-1.0]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: ["0.0-1.0", "1.0-2.0", "0.0-0.1", "1.0-1.1", "2.0-2.1", "0.1-1.1", "1.1-2.1"]
+              places:
+                - {place: "1.0-1.1", mark: loop}
+              wrong:
+                - {place: "0.0-1.0", mark: loop, text: Which squares have this stick as a side? Just one.}
+                - {place: "1.0-2.0", mark: loop, text: Which squares have this stick as a side? Just one.}
+                - {place: "0.0-0.1", mark: loop, text: Which squares have this stick as a side? Just one.}
+                - {place: "2.0-2.1", mark: loop, text: Which squares have this stick as a side? Just one.}
+                - {place: "0.1-1.1", mark: loop, text: Which squares have this stick as a side? Just one.}
+                - {place: "1.1-2.1", mark: loop, text: Which squares have this stick as a side? Just one.}
+              otherwise: Which stick is a side of both squares?
+          - stage: key
+            role: try
+            statement:
+              - text: Pip laid two squares side by side with sticks. Squares side by side share a stick. How many sticks make a row of four squares?
+            instruction: Tap each empty place square 3 needs. Tap again to let one go.
+            lines: ["Square 3 goes next to square 2. Which empty places does it need? Ring each one."]
+            leading_question: Which sides of square 3 are there already?
+            praise: "Three new sticks: the top, the bottom and the right side. Square 3 shares its left side."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-2.0]}}
+            marks:
+              tap: loop
+              tap_on: ["2.0-3.0", "3.0-4.0", "2.0-2.1", "3.0-3.1", "4.0-4.1", "2.1-3.1", "3.1-4.1"]
+              places:
+                - {place: "1.0-1.1", mark: loop}
+                - {place: "2.0-3.0", mark: loop}
+                - {place: "2.1-3.1", mark: loop}
+                - {place: "3.0-3.1", mark: loop}
+              wrong:
+                - {place: "2.0-2.1", mark: loop, trap: true, text: That stick is there already. Square 3 shares it.}
+                - {place: "3.0-4.0", mark: loop, text: Square 3 comes next. Does it need this one?}
+                - {place: "3.1-4.1", mark: loop, text: Square 3 comes next. Does it need this one?}
+                - {place: "4.0-4.1", mark: loop, text: Square 3 comes next. Does it need this one?}
+                - {place: "2.0-3.0", mark: none, text: Is square 3 closed all round?}
+                - {place: "2.1-3.1", mark: none, text: Is square 3 closed all round?}
+                - {place: "3.0-3.1", mark: none, text: Is square 3 closed all round?}
+              otherwise: Ring each empty place square 3 needs.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip laid two squares side by side with sticks. Squares side by side share a stick. How many sticks make a row of four squares?
+            instruction: Tap how many sticks make four squares.
+            lines: ["The first square took 4 sticks, and each new one takes 3. How many sticks make four squares? Tap the number in my box."]
+            leading_question: How many new sticks did one more square take?
+            praise: "13: four sticks for the first square, and three for each of the other three."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["2.0-3.0", "2.1-3.1", "3.0-3.1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-10, box-12, box-13, box-16]
+              places:
+                - {place: "1.0-1.1", mark: loop}
+                - {place: "2.0-3.0", mark: loop}
+                - {place: "2.1-3.1", mark: loop}
+                - {place: "3.0-3.1", mark: loop}
+                - {place: box-13, mark: loop}
+              wrong:
+                - {place: box-16, mark: loop, trap: true, text: Four sticks for each square counts the shared sides twice.}
+                - {place: box-10, mark: loop, text: That is three squares. The question asks for four.}
+                - {place: box-12, mark: loop, text: The first square takes 4. Each one after it takes 3.}
+              otherwise: The first square takes 4. How many does each new one take?
+          - stage: key
+            role: record
+            statement:
+              - text: Pip laid two squares side by side with sticks. Squares side by side share a stick. How many sticks make a row of four squares?
+            instruction: "Tap each empty place to lay a stick: square 3, then square 4."
+            lines: ["In your notebook the row grows square by square, and under each one go the sticks so far. Lay squares 3 and 4!"]
+            leading_question: Lay square 4 the same way.
+            praise: "Four squares in a row: 4, 7, 10, 13. Your notebook’s drawing!"
+            view: {scene: notebook, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-3.0]}}
+            state:
+              state: {laid: ["2.0-3.0", "2.1-3.1", "3.0-3.1", "3.0-4.0", "3.1-4.1", "4.0-4.1"]}
+              wrong:
+                - state: {laid: []}
+                  text: "Tap each empty place to lay a stick: square 3 first, then square 4."
+                - state: {laid: ["2.0-3.0", "2.1-3.1", "3.0-3.1"]}
+                  text: Square 4 still has gaps. How many new sticks does it take?
+              otherwise: Lay every empty place, then read the numbers under the squares.
+          - stage: fork
+            statement:
+              - text: Pip laid a 2 with sticks. Move one stick to make a 3.
+            instruction: Which stick? Tap one in Pip’s panel — Pip plays it on the 2.
+            lines: ["My 2 wants to be a 3! Which stick should move? Choose, and I play your move on the sticks."]
+            leading_question: Which stick of the 2 is in the way of a 3?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["s1:lower-right"]}}
+            fork:
+              options:
+                - text: A new stick at the lower right
+                  move: {lay: "s1:lower-right"}
+                  trap: true
+                  feedback: That is a new stick. Move one stick; add none and take none away.
+                - text: The lower-left stick to the lower right
+                  move: {move: {from: "s1:lower-left", to: "s1:lower-right"}}
+                  right: true
+                  feedback: A 3! One stick moved, none added and none taken away.
+                - text: The middle stick to the lower right
+                  move: {move: {from: "s1:middle", to: "s1:lower-right"}}
+                  feedback: Without its middle, is it a digit?
+          - stage: fork
+            statement:
+              - text: Now move one stick of the 3 to make a 5.
+            instruction: Tap a stick to lift it, then tap an empty place to put it down.
+            lines: ["Your turn to move! Lift one stick of my 3 and put it where a 5 needs it."]
+            leading_question: Draw a 5 in the air with your finger. After its top, which side does it go down?
+            praise: "A 5! The upper right stick went to the upper left: one stick moved."
+            view: {scene: fork_five, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+            state:
+              state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left]}, moves: 1}
+              wrong:
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right]}, moves: 0}
+                  text: Tap a stick of the 3 to lift it, then tap an empty place to put it down.
+                - state: {symbols: {s1: [bottom, lower-left, middle, top, upper-right]}, moves: 1}
+                  text: That is a 2. Which stick of the 3 stands where a 5 has none?
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left]}, moves: 2}
+                  trap: true
+                  text: That is a 5 — in two moves. Can one stick do it?
+              otherwise: "Is it a 5, with just one stick moved? Start again, and move one stick."
+  - task: matchsticks-dots-row-of-four-shared-gone
+  - task: matchsticks-dots-pair-of-squares-sticks
+  - task: matchsticks-dots-row-end-stick-gone
+  - task: matchsticks-dots-five-to-new-digit
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: posts-and-gaps, label: Posts and gaps}, {id: matchsticks, label: Matchstick shapes}, {id: figure-counting, label: How many triangles}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Ten lamps stand along a road. How many gaps are there between them?, signs: {class: posts-and-gaps}}
+                  - {id: th1, text: Sticks make a 9. Move one stick to make another digit. Which digit can it be?, signs: {class: matchsticks}}
+                  - {id: th2, text: A long shape has two lines from one corner to the side across. How many triangles can you see?, signs: {class: figure-counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: matchsticks}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for sticks laid as squares or as digits — and a question about the sticks.
+            praise: Yes! A digit laid with sticks, and one stick to move.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one counts the gaps between lamps — it is Posts and gaps.}
+                - {state: {chosen: [th2]}, text: That one counts triangles in a drawing of lines — it is How many triangles.}
+              otherwise: "Look again: which one has sticks laid as a digit, and a stick to move?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            lattice: {across: 3, down: 3}
+            sticks: ["0.0-1.0", "1.0-2.0", "0.1-1.1", "1.1-2.1", "0.2-1.2", "1.2-2.2", "0.0-0.1", "0.1-0.2", "1.1-1.2", "2.0-2.1", "2.1-2.2"]
+            empty: ["1.0-1.1"]
+            box: [2, 3, 4, 5]
+            operations: {choose: {}}
+            goal: {count: {of: square}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip laid a big square of four small squares with sticks. The wind blew one stick away. The empty place shows where it was. How many squares are still whole?
+            instruction: Tap each small square that lost a side to cross it out. Tap again to take a cross off.
+            lines: ["My windy square from the riddle! Which small squares lost a side? Cross them out."]
+            leading_question: Which squares had this place as a side?
+            praise: "The two top squares: the empty place was a side of both."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1.0-1.1"]}}
+            marks:
+              tap: cross_out
+              tap_on: [cell-0.0, cell-1.0, cell-0.1, cell-1.1]
+              places:
+                - {place: cell-0.0, mark: cross_out}
+                - {place: cell-1.0, mark: cross_out}
+              wrong:
+                - {place: cell-0.1, mark: cross_out, text: This square keeps all four sides. It is still whole.}
+                - {place: cell-1.1, mark: cross_out, text: This square keeps all four sides. It is still whole.}
+                - {place: cell-0.0, mark: none, trap: true, text: The empty place was a side of two squares. Which other one lost it?}
+                - {place: cell-1.0, mark: none, trap: true, text: The empty place was a side of two squares. Which other one lost it?}
+              otherwise: Cross out each small square that lost a side.
+          - stage: box
+            statement:
+              - text: Pip laid a big square of four small squares with sticks. The wind blew one stick away. The empty place shows where it was. How many squares are still whole?
+            instruction: Tap how many squares are still whole.
+            lines: ["Two small squares are broken. How many squares are still whole — small and big? Tap it in my box."]
+            leading_question: Look at the sticks all round. Do they make a square too?
+            praise: "Three: the two bottom squares and the big one."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["0.0-1.0", "1.0-2.0", "0.0-0.1", "2.0-2.1", "0.1-0.2", "2.1-2.2", "0.2-1.2", "1.2-2.2"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-2, box-3, box-4, box-5]
+              places:
+                - {place: cell-0.0, mark: cross_out}
+                - {place: cell-1.0, mark: cross_out}
+                - {place: box-3, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, trap: true, text: Is there a big square too? Look at the sticks all round.}
+                - {place: box-4, mark: loop, text: "The empty place was a side of two squares, not one."}
+                - {place: box-5, mark: loop, text: One stick has gone. Which squares lost a side?}
+              otherwise: Count the whole squares, small and big.
+          - stage: box
+            lines: [Why 3? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "The two bottom squares and the big one: 3."
+                  right: true
+                  feedback: That’s it — the empty place broke the two top squares, and the big one keeps every side.
+                - text: I counted the small squares.
+                  feedback: "The big square counts too: all its sides lie."
+                - text: I guessed.
+                  feedback: "A guess is a start! Check it: which squares had the empty place as a side?"
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — the empty place broke the two top squares, and the big one keeps every side.
