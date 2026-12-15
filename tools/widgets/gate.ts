@@ -517,8 +517,9 @@ const writes = (goal: Json | undefined): boolean =>
  * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
  * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card;
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
- * keeps any figure on a copy by its pieces shaded, then the empty copy; the sticks laid, the bands
- * checked and the thing chosen beside the copies are played after them.
+ * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
+ * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
+ * checks no band: a state of copies with sticks laid or bands checked is none the widget reports.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
   sums: (state) => {
@@ -527,11 +528,9 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
     return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
   },
   dots: (state) => {
-    const { picked, kept, laid, checked, chosen } = state as {
+    const { picked, kept, chosen } = state as {
       readonly picked?: Json;
       readonly kept?: Json;
-      readonly laid?: Json;
-      readonly checked?: Json;
       readonly chosen?: Json;
     };
     const pieces = (list: Json | undefined) =>
@@ -543,8 +542,6 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
     return [
       ...copies.flatMap((moves) => [...moves!, { keep: {} }]),
       ...shaded,
-      ...(Array.isArray(laid) ? laid.map((place) => ({ lay: place })) : []),
-      ...(Array.isArray(checked) && checked.length > 0 ? [{ check: checked }] : []),
       ...(chosen === undefined || chosen === null ? [] : [{ choose: chosen }]),
     ];
   },

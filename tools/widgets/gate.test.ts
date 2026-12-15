@@ -688,6 +688,8 @@ test("a wall filled place by place, which the search of sums never plays, is rea
                 [3, 5, 10],
               ),
               at(wallOf(3, 5, 11), full, [3, 5, 10]),
+              // A wall with no member of its fills at all, which the widget never reports.
+              at({ chosen: null }, full, [3, 5, 10]),
             ],
           },
         },
@@ -706,6 +708,8 @@ test("a wall filled place by place, which the search of sums never plays, is rea
       "lessons/wall.yaml segment 1 step 5: widget.state: never reaches",
       "lessons/wall.yaml segment 1 step 6: widget.state: never reaches",
       "lessons/wall.yaml segment 1 step 6: widget.state: meets no goal",
+      "lessons/wall.yaml segment 1 step 7: widget.state: never reaches",
+      "lessons/wall.yaml segment 1 step 7: widget.state: meets no goal",
     ],
   );
 });
@@ -779,6 +783,24 @@ test("copies kept out of the count's order, which the search of dots never plays
                 ],
                 6,
               ),
+              // A scene that keeps reports its pieces shaded and its copies both: a state that lacks
+              // either is none it reports, whatever its copies.
+              step({
+                view: { scene: "triangle", moves: [] },
+                state: { state: { picked: [1] }, otherwise: "No." },
+              }),
+              step({
+                view: { scene: "triangle", moves: [] },
+                state: {
+                  state: {
+                    kept: [
+                      [1, 2],
+                      [2, 3],
+                    ],
+                  },
+                  otherwise: "No.",
+                },
+              }),
             ],
           },
         },
@@ -797,6 +819,10 @@ test("copies kept out of the count's order, which the search of dots never plays
       "lessons/copies.yaml segment 1 step 3: widget.state: meets no goal",
       "lessons/copies.yaml segment 1 step 4: widget.state: never reaches",
       "lessons/copies.yaml segment 1 step 4: widget.state: meets no goal",
+      "lessons/copies.yaml segment 1 step 6: widget.state: never reaches",
+      "lessons/copies.yaml segment 1 step 6: widget.state: meets no goal",
+      "lessons/copies.yaml segment 1 step 7: widget.state: never reaches",
+      "lessons/copies.yaml segment 1 step 7: widget.state: meets no goal",
     ],
   );
 });
