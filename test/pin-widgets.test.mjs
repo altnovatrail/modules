@@ -87,7 +87,6 @@ test("a tag package.json does not pin is refused", (t) => {
 
 test(".github/pins.json names pin-widgets, a file of each kind modules keeps, and the paths it writes", () => {
   const pins = JSON.parse(readFileSync(join(ROOT, ".github", "pins.json"), "utf8"));
-  assert.deepEqual(Object.keys(pins), ["widgets"]);
   assert.equal(pins.widgets.recipe, "pin-widgets");
   assert.deepEqual(pins.widgets.paths, ["widgets", "modules"]);
   const patterns = pins.widgets.files.map((f) => new RegExp(`^${f.replaceAll(".", "\\.").replaceAll("*", ".*")}$`));

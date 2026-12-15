@@ -39,7 +39,8 @@ ARG BUF_VERSION=1.75.0
 # accepted it. Its sums below are those of the release's SHA256SUMS, a file that release-verify
 # accepted before they were written here, and CI checks that signature again on every run, `just
 # module-kit-verify`. This is how this container differs from spec's. Dependabot does not see
-# it: the tag and both sums are raised by hand, together. The Dockerfile is not among the
+# it: the tag and both sums are raised together, by `just pin-module-kit`, which spec's xrepo ship
+# runs on a release by .github/pins.json. The Dockerfile is not among the
 # release's paths, so raising them gives no release. It is in this stage, the core, since
 # `release-files` runs it, and so do the checks the core runs.
 ARG MODULE_KIT_VERSION=v0.7.0
@@ -137,8 +138,8 @@ SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 # one the release's SHA256SUMS lists, a file that release-verify accepted before it was written
 # here, and CI checks that signature again on every run, `just canvas-verify`. The file is the
 # same on every architecture, so it has one sum. Like module-kit, it is how this container
-# differs from spec's, Dependabot does not see it, and the tag and the sum are raised by hand,
-# together.
+# differs from spec's, Dependabot does not see it, and the tag and the sum are raised together,
+# by `just pin-canvas`.
 ARG CANVAS_VERSION=v0.8.0
 # The sum, as above: the one SHA256SUMS of the canvas release lists for the generator, one file for
 # every architecture. The helper below is the toolchain-core stage's, written again as the
