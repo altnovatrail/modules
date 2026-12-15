@@ -1,0 +1,75 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-flower-row-left-of: the widget lays the
+# rose, the tulip and the daisy as one group in every order, with the rule that the rose stands left
+# of the daisy, a tick cell beside each leaf for the pen, and the tree's root grown with its first
+# column, with no option and no move, so a touch on the sheet goes to the pen. The child may draw
+# the branches on and cross out the orders the rule takes away for their own work; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: enumeration-tree-flower-row
+statement:
+  - text: Hiro plants a rose, a tulip and a daisy in a row. The rose must be somewhere to the left of the daisy. In how many ways can he plant them?
+givens:
+  - Hiro plants a rose, a tulip and a daisy in a row.
+  - The rose is somewhere to the left of the daisy.
+unknown: In how many orders the three flowers can stand with the rose left of the daisy.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      rose: {picture: rose}
+      tulip: {picture: tulip}
+      daisy: {picture: daisy}
+    from: [rose, tulip, daisy]
+    pick: 3
+    ways: lists
+    rules:
+      - {who: rose, is: left-of, of: daisy}
+    ticks: true
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "6"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+          trap_values:
+            - value: "1"
+              trap: missed-case
+              text: More orders work. List them all.
+            - value: "2"
+              trap: missed-case
+              text: The rose need not be right beside it.
+            - value: "4"
+              trap: double-count
+              text: Count each order only once.
+            - value: "6"
+              trap: ignored-condition
+              text: The rose must stay left of the daisy.
+    simpler_case: Hiro plants a rose and a daisy in a row, the rose left of the daisy. In how many ways can he plant them?
+leading_question: Where can the tulip go if the rose is first?
+techniques:
+  - list-in-order
+  - act-it-out
+class: count-the-ways
+leak_phrases:
+  - three ways
+  - "3 ways"
+solution:
+  - text: List every order and keep those with the rose left of the daisy. Rose, tulip, daisy. Rose, daisy, tulip. Tulip, rose, daisy. That is 3 ways.
+skills:
+  primary:
+    - enumeration
+band: grade-1
+difficulty: 4

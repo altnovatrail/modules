@@ -1,0 +1,67 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-rocket-fewest-any: the widget lays the rocket and its
+# tag of 18, the strip of 10, 5, 2 and 1, as many of each as needed, and a tray of six, and plays
+# take with the goal of the fewest coins, so the tutor's showings work, with no option and no
+# choose: a touch on the sheet goes to the pen, and the child may draw coins in the tray or count on
+# beside it; nothing of it is checked, and the answer is an option tapped beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: coins-tree-rocket
+statement:
+  - text: You have as many coins of each kind as you like. You pay exactly for the rocket. Use as few coins as you can. How many coins do you use?
+unknown: The fewest coins that make 18 exactly.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      goods:
+        - {id: rocket, picture: rocket, price: 18}
+      strip: [10, 5, 2, 1]
+      tray: 6
+    moves: [take]
+    goal: {coins: {ask: fewest, good: rocket}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "5", "18"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "18", key: 18}
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Check the coins make the price exactly.
+            - value: "3"
+              trap: ignored-condition
+              text: Can three coins make 18 exactly? Try them.
+            - value: "5"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "18"
+              trap: number-from-text
+              text: That is the price, not the coins.
+    simpler_case: A yo-yo costs 6. You have many coins of 1, 2 and 5. Pay with as few coins as you can. How many is that?
+leading_question: What is the biggest coin that is not too much?
+techniques:
+  - try
+  - count-in-order
+class: pay-with-coins
+leak_phrases:
+  - four coins
+  - "10, 5, 2 and 1"
+solution:
+  - text: Take the biggest coin that fits each time. 10, then 5 makes 15, then 2 makes 17, then 1 makes 18. That is 4 coins. Two coins of 10 make 20, which is too much.
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 4

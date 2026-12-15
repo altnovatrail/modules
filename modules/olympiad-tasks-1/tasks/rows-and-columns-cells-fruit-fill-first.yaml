@@ -1,0 +1,76 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-fruit-fill-first: the widget lays the
+# square to fill with its "?" and Pip's box of three things; the child fills squares by the widget's
+# own taps — a square, then a thing of Pip's box — and draws with the pen before tapping an option
+# beside the sheet, and nothing of the fills or the drawing is checked. Its options are the things
+# of Pip's box in their order, then the topic's thing the square lacks and “It cannot be told”, as
+# every task shows five. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rows-and-columns-cells-fruit-fill-first
+statement:
+  - text: Each row gets a peach, a kiwi and a lemon. So does each column. Which fruit goes at the question mark?
+unknown: Which fruit goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      things:
+        peach: {picture: peach}
+        kiwi: {picture: kiwi}
+        lemon: {picture: lemon}
+      holds: {A3: lemon, B1: lemon, C2: lemon, C3: peach}
+      asked: A1
+    view: flat
+    operations:
+      fill:
+        box: [peach, kiwi, lemon]
+      candidates: {}
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Peach, Kiwi, Lemon, Banana, It cannot be told]
+        check:
+          kind: choice
+          key: Peach
+          option_keys:
+            - {option: Peach, key: [thing-peach]}
+            - {option: Kiwi, key: [thing-kiwi]}
+            - {option: Lemon, key: [thing-lemon]}
+            - {option: Banana, key: [thing-banana]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Kiwi
+              trap: stopped-early
+              text: Fill the bottom row first.
+            - value: Lemon
+              trap: missed-case
+              text: A lemon is already in this row.
+            - value: Banana
+              trap: ignored-condition
+              text: The table has no bananas.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a line with one gap first.
+    simpler_case: A row has a lemon, a peach and a gap. Each row has a peach, a kiwi and a lemon. What fills the gap?
+leading_question: Which row has only one empty square?
+techniques:
+  - make-a-table
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - the peach goes there
+  - it is the peach
+solution:
+  - text: The question mark is a peach or a kiwi. The bottom row has a lemon and a peach, so its gap is a kiwi. Now the left column has a lemon and a kiwi. The answer is the peach.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 3

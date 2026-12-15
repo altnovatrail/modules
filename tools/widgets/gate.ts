@@ -38,14 +38,16 @@ type AnyKind = Kind<any, Json, Json>;
 
 /**
  * A kind of the pinned package: its rules and solver, its schema and, where it has them, its parts —
- * those a step lays with the parts named hidden, where a part the kind cannot hide stays.
+ * those a step lays at the state its view reaches, with the parts named hidden, where a part the
+ * kind cannot hide stays. A kind whose parts follow the scene alone ignores the state.
  */
 export interface LoadedKind {
   readonly kind: AnyKind;
   readonly validState: ValidateFunction;
   readonly validMove: ValidateFunction;
   readonly parts: // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
-  ((scene: any, hidden?: readonly string[]) => readonly { readonly id: string }[]) | undefined;
+    | ((scene: any, hidden?: readonly string[], state?: Json) => readonly { readonly id: string }[])
+    | undefined;
 }
 
 /** The pinned package of widgets: its version and its kinds by name. */
@@ -321,6 +323,11 @@ function handlesOf(moduleFolder: string, kind: string): Map<string, Handle> {
   return new Map(handles.map((handle) => [handle.name, handle]));
 }
 
+/**
+ * Checks a step against its scene, and gives the state its view lays, or undefined where its scene
+ * is not proven or a move of its view is refused: the parts are those of a state, and the refusal,
+ * which it reports, is what is wrong, not each part the step names.
+ */
 function checkStep(
   step: Step,
   where: string,
@@ -329,9 +336,9 @@ function checkStep(
   proven: ReadonlyMap<string, Proven>,
   handles: ReadonlyMap<string, Handle>,
   out: Finding[],
-): void {
+): Json | undefined {
   const scene = proven.get(step.view.scene);
-  if (scene === undefined) return;
+  if (scene === undefined) return undefined;
   const start = loaded.kind.start(scene.scene);
   const position = play(loaded, scene, start, step.view.moves ?? [], `${where} view.moves`, out);
   if (position !== undefined) {
@@ -394,23 +401,26 @@ function checkStep(
       message: `view.hidden names parts of the kind ${segment.kind}, which hides none`,
     });
   }
-  if (named.length > 0 || (hidden.length > 0 && loaded.parts !== undefined)) {
+  if (
+    position !== undefined &&
+    (named.length > 0 || (hidden.length > 0 && loaded.parts !== undefined))
+  ) {
     if (loaded.parts === undefined) {
       throw new GateError(
         `widgets: the kind ${segment.kind} has no parts the gate can read, which ${where} names`,
       );
     }
     const partsOf = loaded.parts;
-    const all = new Set(partsOf(scene.scene).map((part) => part.id));
+    const all = new Set(partsOf(scene.scene, [], position).map((part) => part.id));
     for (const id of hidden) {
-      if (!all.has(id) || partsOf(scene.scene, [id]).some((part) => part.id === id))
+      if (!all.has(id) || partsOf(scene.scene, [id], position).some((part) => part.id === id))
         out.push({
           rule: "widget.hidden",
           where,
           message: `view.hidden names ${id}, which is no part of the scene ${step.view.scene} that the kind ${segment.kind} hides`,
         });
     }
-    const shown = new Set(partsOf(scene.scene, hidden).map((part) => part.id));
+    const shown = new Set(partsOf(scene.scene, hidden, position).map((part) => part.id));
     if (hidden.length > 0 && shown.size === 0) {
       out.push({
         rule: "widget.hidden",
@@ -435,6 +445,7 @@ function checkStep(
   }
   if (step.state !== undefined)
     checkState(step.state, where, step.view.scene, segment, loaded, scene, out);
+  return position;
 }
 
 /**
@@ -444,8 +455,8 @@ function checkStep(
  * mark name, stands on such a part; a mark an earlier step of the stage expects or lays last on a
  * place, in earlier, stays fixed and takes no tap. A bar or a hop goes across a gap, so every part
  * the tap_on of such a step names is one the kind reports as a gap. A place that is no part of the
- * scene is checkStep's to report. With no tap_on, which module-kit refuses beside a tap, there is
- * nothing to hold.
+ * scene is checkStep's to report. The parts are those of the state the step's view lays, from
+ * checkStep, and none is held where a move of the view is refused. With no tap_on, which module-kit refuses beside a tap, there is nothing to hold.
  */
 function checkTapOn(
   step: Step,
@@ -453,6 +464,7 @@ function checkTapOn(
   loaded: LoadedKind,
   proven: ReadonlyMap<string, Proven>,
   earlier: ReadonlyMap<string, string | undefined>,
+  laid: Json | undefined,
   out: Finding[],
 ): void {
   const marks = step.marks;
@@ -461,11 +473,12 @@ function checkTapOn(
     marks?.tap === undefined ||
     marks.tap_on === undefined ||
     scene === undefined ||
-    loaded.parts === undefined
+    loaded.parts === undefined ||
+    laid === undefined
   )
     return;
   const taps = marks.tap === "tick" ? ["tick", "cross"] : [marks.tap];
-  const parts = loaded.parts(scene.scene, step.view.hidden ?? []) as readonly {
+  const parts = loaded.parts(scene.scene, step.view.hidden ?? [], laid) as readonly {
     readonly id: string;
     readonly of?: unknown;
   }[];
@@ -519,9 +532,23 @@ const writes = (goal: Json | undefined): boolean =>
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
- * checks no band: a state of copies with sticks laid or bands checked is none the widget reports.
+ * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
+ * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
+ * square of a square to fill by a tap on it, then on a thing of Pip's box, after the candidates of
+ * the cell the state names, which a fill keeps.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+  cells: (state) => {
+    const { filled, candidates_at: shown } = state as {
+      readonly filled?: Json;
+      readonly candidates_at?: Json;
+    };
+    if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
+    return [
+      ...(typeof shown === "string" ? [{ candidates: { cell: shown } }] : []),
+      ...Object.entries(filled).map(([at, thing]) => ({ fill: { at, thing } })),
+    ];
+  },
   sums: (state) => {
     const filled = (state as { readonly filled?: Json }).filled;
     if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
@@ -705,9 +732,17 @@ export async function checkModule(
       const handles = handlesOf(folder, interactive.kind);
       const stays = new Map<string, Map<string, string | undefined>>();
       for (const [at, step] of interactive.walkthrough.steps.entries()) {
-        checkStep(step, `${where} step ${at + 1}`, interactive, loaded, proven, handles, out);
+        const laid = checkStep(
+          step,
+          `${where} step ${at + 1}`,
+          interactive,
+          loaded,
+          proven,
+          handles,
+          out,
+        );
         const earlier = stays.get(step.stage ?? "") ?? new Map<string, string | undefined>();
-        checkTapOn(step, `${where} step ${at + 1}`, loaded, proven, earlier, out);
+        checkTapOn(step, `${where} step ${at + 1}`, loaded, proven, earlier, laid, out);
         for (const entry of [...(step.marks?.places ?? []), ...(step.marks?.lays ?? [])])
           earlier.set(entry.place, entry.mark);
         stays.set(step.stage ?? "", earlier);

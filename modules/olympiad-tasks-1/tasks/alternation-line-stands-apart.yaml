@@ -1,0 +1,76 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind line, the
+# twin of the topic's task alternation-gear-stands-apart: the widget draws its four gears A to D in
+# the task's colours, A with its arrow, D apart from C with a "?" on its hub, and the child draws
+# with the pen before tapping a way beside the sheet; nothing of the drawing is checked. The
+# topic's "back and forth" is no way of the panel, and stands for both turning ways at once, the two
+# parts it names. It writes no key of its scene: modules' gate proves the scene by the kind solver
+# and maps the proof to the option whose option key it is.
+id: alternation-line-stands-apart
+statement:
+  - text: The arrow shows how the first gear turns. Which way does the gear with the question mark turn?
+unknown: Which way the gear with the question mark turns.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 4
+      first: 1
+      gears:
+        driver: 1
+        way: clockwise
+        apart: [3]
+        looks:
+          - {color: blue, letter: A}
+          - {color: orange, letter: B}
+          - {color: green, letter: C}
+          - {color: purple, letter: D}
+    operations:
+      turn: {}
+    goal:
+      gears: {way: 4}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [clockwise, anticlockwise, not at all, back and forth, It cannot be told]
+        check:
+          kind: choice
+          key: not at all
+          option_keys:
+            - {option: clockwise, key: [way-clockwise]}
+            - {option: anticlockwise, key: [way-anticlockwise]}
+            - {option: not at all, key: [way-still]}
+            - {option: back and forth, key: [way-anticlockwise, way-clockwise]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: clockwise
+              trap: gears-same-way
+              text: This gear touches no other gear.
+            - value: anticlockwise
+              trap: ignored-condition
+              text: Look at the gap before this gear.
+            - value: back and forth
+              trap: ignored-condition
+              text: Does this gear touch any gear that turns?
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The gap tells you. Look closely.
+    simpler_case: Two gears stand apart, not touching. One turns. Does the other turn?
+leading_question: Does the last gear touch the green gear?
+techniques:
+  - point
+  - act-it-out
+  - look-for-pattern
+class: every-other-one
+leak_phrases:
+  - it does not turn
+  - it stays still
+solution:
+  - text: "The first gear turns clockwise, the next anticlockwise, the green one clockwise. The last gear stands apart: its teeth do not touch the green gear. Nothing turns it, so it does not turn at all."
+skills:
+  primary:
+    - alternation
+band: grade-1
+difficulty: 2

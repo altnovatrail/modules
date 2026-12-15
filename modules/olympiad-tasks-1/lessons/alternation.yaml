@@ -1,0 +1,351 @@
+# The lesson of the topic alternation, written by hand to the reference lessons of grade 1: the
+# Riddle on Pip's music box of seven gears, the Key on a chain of six whose last gear stands apart,
+# the Fork on six gears whose chain breaks in the middle, of the widget kind line drawn as gears in
+# a chain, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's gears again. The child taps ways in the panel under the gears and the gears
+# themselves, rung or crossed out by the program, marks the way of each gear by the widget's own
+# taps — a gear, then its way —, and tries a rule of the whole chain in Pip's panel; the program
+# judges each step by its expected marks, by the widget's state or by the picks, at once and with
+# no AI; the pen is the child's own and nothing reads it. The Key lays one scene for its four
+# steps, so the ring, the cross and the rings of its first steps stay. The scenes of line are those
+# of the lesson on alternation among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver.
+id: alternation
+title: Every other one
+skills: [alternation]
+class: every-other-one
+technique: look-for-pattern
+for_adult:
+  idea: Gears that touch turn opposite ways, so along a chain every other gear turns like the first; a gear that touches nothing stands still. The same “every other one” holds for two things by turns and for a hop over one.
+  drawing:
+    text: Walk along the chain and draw an arrow on each gear, this way, that way; cross out a gear nothing turns; for a far gear, say odd or even instead of walking.
+  ask:
+    - Which way does the next one turn?
+    - Does this gear touch the one before it?
+    - Is it one of the every-other ones?
+  mistakes:
+    - mistake: Thinks touching gears turn the same way
+      say: "“Roll your fists together: which way does the other go?”"
+    - mistake: Counts a gear that touches nothing
+      say: “What turns this one?”
+    - mistake: Counts the other kind
+      say: “Which ones does the question ask about?”
+    - mistake: On a ring, forgets the last place stands next to the first
+      say: "“Go round: who sits next to the first one?”"
+  avoid:
+    - mark the gears for the child
+    - say the answer
+    - skip the walk along the chain before the shortcut of odd and even
+  game: "Two fists, knuckles together, rolled against each other; a row of children, each turning the other way from the one before — who turns like the first?"
+  praise: The way, not the answer — “You saw it is every other one.”
+segments:
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            line:
+              places: 7
+              first: 1
+              gears: {driver: 1, way: clockwise}
+            operations:
+              turn: {}
+            goal:
+              gears: {way: 7}
+          key: [way-clockwise]
+        key:
+          scene:
+            line:
+              places: 6
+              first: 1
+              gears: {driver: 1, way: clockwise, apart: [5]}
+            operations:
+              turn: {}
+            goal:
+              gears: {like: 1}
+          key: ["3", "5"]
+        fork:
+          scene:
+            line:
+              places: 6
+              first: 1
+              gears: {driver: 1, way: clockwise, apart: [3]}
+            operations:
+              turn: {}
+              suppose: {}
+        fork_answer:
+          scene:
+            line:
+              places: 6
+              first: 1
+              gears: {driver: 1, way: clockwise, apart: [3]}
+            operations:
+              turn: {}
+            goal:
+              gears: {like: 1}
+          key: ["3"]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip’s music box has seven gears in a row, each touching the next. Gear 1 turns clockwise. Which way does gear 7 turn?
+            instruction: Tap gear 7, then the way you think it turns.
+            lines: ["This is my music box! Seven gears in a row, and gear 1 turns clockwise. Which way does gear 7 turn? Just guess — there is no score for this one."]
+            leading_question: Roll two fists, knuckles together. Which way does the other one turn?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1", "2"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip’s music box has six gears in a row. Gear 1 turns as its arrow shows. Each gear touches the next, but gear 6 stands a little apart. Which other gears turn the same way as gear 1?
+            instruction: Which way does gear 2 turn?
+            lines: ["Gear 1 turns clockwise, as its arrow shows. Gear 2 touches it. Which way does gear 2 turn? Tap the way under the gears."]
+            leading_question: "Gear 2 touches gear 1. Roll your fists: which way does the other one go?"
+            praise: Anticlockwise! Gear 2 touches gear 1, so it turns the other way.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["2"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [way-clockwise, way-anticlockwise, way-still]
+              places:
+                - {place: way-anticlockwise, mark: loop}
+              wrong:
+                - {place: way-clockwise, mark: loop, trap: true, text: "Make two fists, knuckles together, and roll them. Do they turn the same way?"}
+                - {place: way-still, mark: loop, text: "Gear 2 touches a turning gear. Can it stand still?"}
+              otherwise: "Roll your fists: which way does the other one go?"
+          - stage: key
+            role: try
+            statement:
+              - text: Pip’s music box has six gears in a row. Gear 1 turns as its arrow shows. Each gear touches the next, but gear 6 stands a little apart. Which other gears turn the same way as gear 1?
+            instruction: "Tap each gear that does not turn: it gets crossed out."
+            lines: ["Some gear here does not turn at all. Which? Tap it to cross it out."]
+            leading_question: Go along from gear 4. Do the teeth meet each time?
+            praise: Gear 6! It touches no gear, so nothing turns it.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["4", "5", "6"]}}
+            marks:
+              tap: cross_out
+              tap_on: ["1", "2", "3", "4", "5", "6"]
+              places:
+                - {place: way-anticlockwise, mark: loop}
+                - {place: "6", mark: cross_out}
+              wrong:
+                - {place: "6", mark: none, trap: true, text: "Is there a gear that nothing turns? Look at the gaps."}
+                - {place: "5", mark: cross_out, text: "Gear 5 touches gear 4. What does gear 4 do to it?"}
+                - {place: "1", mark: cross_out, text: That gear touches a turning one.}
+                - {place: "2", mark: cross_out, text: That gear touches a turning one.}
+                - {place: "3", mark: cross_out, text: That gear touches a turning one.}
+                - {place: "4", mark: cross_out, text: That gear touches a turning one.}
+              otherwise: Cross out each gear that nothing turns.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip’s music box has six gears in a row. Gear 1 turns as its arrow shows. Each gear touches the next, but gear 6 stands a little apart. Which other gears turn the same way as gear 1?
+            instruction: Tap each other gear that turns the same way as gear 1.
+            lines: ["Now the question: which other gears turn the same way as gear 1? Tap each one to ring it."]
+            leading_question: "Say it along the chain: this way, that way, …"
+            praise: "Gears 3 and 5: this way, that way, this way — every other one."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1", "2", "3", "4", "5"]}}
+            marks:
+              tap: loop
+              tap_on: ["1", "2", "3", "4", "5"]
+              places:
+                - {place: way-anticlockwise, mark: loop}
+                - {place: "6", mark: cross_out}
+                - {place: "3", mark: loop}
+                - {place: "5", mark: loop}
+              wrong:
+                - {place: "2", mark: loop, trap: true, text: "Say it along the chain: this way, that way, …"}
+                - {place: "4", mark: loop, trap: true, text: "Say it along the chain: this way, that way, …"}
+                - {place: "1", mark: loop, trap: true, text: The question asks about the other gears.}
+                - {place: "3", mark: none, text: "Gear 3 is two gears on from gear 1: this way, that way, … which way?"}
+                - {place: "5", mark: none, text: Go on to the end of the chain.}
+              otherwise: "Say it along the chain: this way, that way, …"
+          - stage: key
+            role: record
+            statement:
+              - text: Pip’s music box has six gears in a row. Gear 1 turns as its arrow shows. Each gear touches the next, but gear 6 stands a little apart. Which other gears turn the same way as gear 1?
+            instruction: Mark how each gear turns, as in your notebook.
+            lines: ["Now as in your notebook: tap each gear, then the way it turns, one after another."]
+            leading_question: Tap gear 2, then the way it turns. Then gear 3, …
+            praise: "This way, that way, this way, that way, this way — and gear 6 stands still. Your notebook’s drawing!"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["2"]}}
+            state:
+              state: {posts: [], turns: {"2": anticlockwise, "3": clockwise, "4": anticlockwise, "5": clockwise, "6": still}}
+              wrong:
+                - state: {posts: [], turns: {}}
+                  text: Tap gear 2, then the way it turns, under the gears.
+                - state: {posts: [], turns: {"2": anticlockwise, "3": clockwise, "4": anticlockwise, "5": clockwise, "6": anticlockwise}}
+                  trap: true
+                  text: Gear 6 touches no gear. What would turn it?
+                - state: {posts: [], turns: {"2": clockwise, "3": clockwise, "4": clockwise, "5": clockwise, "6": clockwise}}
+                  trap: true
+                  text: "Gears that touch turn opposite ways. Roll your fists: this way, that way, …"
+              otherwise: "Go along the chain from gear 1: this way, that way, … A gear that nothing turns stands still. Is every gear marked?"
+          - stage: fork
+            statement:
+              - text: Six gears in a row. Gear 1 turns as its arrow shows. Gears 4, 5 and 6 touch each other, but gear 4 does not touch gear 3. Which other gears turn the same way as gear 1?
+            instruction: Which rule is right here? Tap one in Pip’s panel — the gears show it.
+            lines: ["The chain breaks in the middle! Choose a rule, and I lay its way on every gear."]
+            leading_question: Go along from gear 1 and check each gear.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            fork:
+              options:
+                - text: They all turn the same way
+                  move: {suppose: {ways: [clockwise, clockwise, clockwise, clockwise, clockwise, clockwise]}}
+                  trap: true
+                  feedback: Gears 1 and 2 touch. Can they turn the same way?
+                - text: Every other one, to the end
+                  move: {suppose: {ways: [clockwise, anticlockwise, clockwise, anticlockwise, clockwise, anticlockwise]}}
+                  trap: true
+                  feedback: Gear 4 does not touch gear 3. What would turn it?
+                - text: Every other one up to the gap, then they stand still
+                  move: {suppose: {ways: [clockwise, anticlockwise, clockwise, still, still, still]}}
+                  right: true
+                  feedback: Every gear keeps the rule.
+          - stage: fork
+            statement:
+              - text: Six gears in a row. Gear 1 turns as its arrow shows. Gears 4, 5 and 6 touch each other, but gear 4 does not touch gear 3. Which other gears turn the same way as gear 1?
+            instruction: Tap each other gear that turns the same way as gear 1.
+            lines: ["Up to the gap, then they stand still. So which other gears turn like gear 1? Tap each one."]
+            leading_question: Do gears 3 and 4 touch?
+            praise: Gear 3! Past the gap nothing turns, so gears 4, 5 and 6 stand still.
+            view: {scene: fork_answer, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["3", "4"]}}
+            marks:
+              tap: loop
+              tap_on: ["1", "2", "3", "4", "5", "6"]
+              places:
+                - {place: "3", mark: loop}
+              wrong:
+                - {place: "5", mark: loop, trap: true, text: Does anything turn gear 5?}
+                - {place: "4", mark: loop, text: Does anything turn it? Look at the gap.}
+                - {place: "6", mark: loop, text: Does anything turn it? Look at the gap.}
+                - {place: "2", mark: loop, text: "Gears 1 and 2 touch: they turn opposite ways."}
+                - {place: "1", mark: loop, text: The question asks about the other gears.}
+                - {place: "3", mark: none, text: "Go along from gear 1: this way, that way, …"}
+              otherwise: Go along from gear 1 up to the gap.
+  - task: alternation-line-stands-apart
+  - task: alternation-line-column-like-d
+  - task: alternation-line-mo-turns-d
+  - task: alternation-line-pair-apart
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: patterns, label: What comes next}, {id: alternation, label: Every other one}, {id: posts-and-gaps, label: Posts and gaps}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Red, red, blue, red, red, blue, … What comes next?", signs: {class: patterns}}
+                  - {id: th1, text: "Five gears stand in a column, each touching the next. The bottom one turns clockwise. Which way does the top one turn?", signs: {class: alternation}}
+                  - {id: th2, text: "Ten lamps stand along a road. How many gaps are there between them?", signs: {class: posts-and-gaps}}
+            choose: {}
+            goal: {signs: {sign: class, is: alternation}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for things that take turns — and a question about which way, or which ones.
+            praise: Yes! Gears that touch, and the question asks which way one turns.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one finds what comes next in a row — it is What comes next."}
+                - {state: {chosen: [th2]}, text: "That one counts the gaps between lamps — it is Posts and gaps."}
+              otherwise: "Look again: which one has gears that touch, and asks which way one turns?"
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            line:
+              places: 7
+              first: 1
+              gears: {driver: 1, way: clockwise}
+            operations:
+              turn: {}
+            goal:
+              gears: {way: 7}
+          key: [way-clockwise]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip’s music box has seven gears in a row, each touching the next. Gear 1 turns clockwise. Which way does gear 7 turn?
+            instruction: "Tap each other gear that turns like gear 1: it gets a ring."
+            lines: ["My music box from the riddle! Which gears turn like gear 1? Ring them, every other one."]
+            leading_question: "Say it along: this way, that way, …"
+            praise: Gears 3, 5 and 7 — every other one, to the end.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1", "2", "3"]}}
+            marks:
+              tap: loop
+              tap_on: ["1", "2", "3", "4", "5", "6", "7"]
+              places:
+                - {place: "3", mark: loop}
+                - {place: "5", mark: loop}
+                - {place: "7", mark: loop}
+              wrong:
+                - {place: "2", mark: loop, trap: true, text: "Say it along: this way, that way, …"}
+                - {place: "4", mark: loop, trap: true, text: "Say it along: this way, that way, …"}
+                - {place: "6", mark: loop, trap: true, text: "Say it along: this way, that way, …"}
+                - {place: "1", mark: loop, text: Gear 1 is the one we compare with. Ring the others.}
+                - {place: "3", mark: none, text: "Every other one, to the end."}
+                - {place: "5", mark: none, text: "Every other one, to the end."}
+                - {place: "7", mark: none, text: "Every other one, to the end."}
+              otherwise: "Say it along: this way, that way, …"
+          - stage: box
+            statement:
+              - text: Pip’s music box has seven gears in a row, each touching the next. Gear 1 turns clockwise. Which way does gear 7 turn?
+            instruction: Tap the way gear 7 turns, under the gears.
+            lines: [Every other one turns like gear 1. So which way does gear 7 turn?]
+            leading_question: Is gear 7 one of your rings?
+            praise: Clockwise! Gear 7 is one of the every-other gears, so it turns like gear 1.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["7"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [way-clockwise, way-anticlockwise, way-still]
+              places:
+                - {place: "3", mark: loop}
+                - {place: "5", mark: loop}
+                - {place: "7", mark: loop}
+                - {place: way-clockwise, mark: loop}
+              wrong:
+                - {place: way-anticlockwise, mark: loop, text: Is gear 7 one of your rings?}
+                - {place: way-still, mark: loop, text: Gear 7 touches gear 6. Can it stand still?}
+              otherwise: Is gear 7 one of your rings?
+          - stage: box
+            lines: [Why clockwise? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: Every other gear turns like gear 1, and 7 is one of them.
+                  right: true
+                  feedback: That’s it — every other one turns like the first.
+                - text: The last gear always turns like the first one.
+                  feedback: Not always! With six gears, the last one turns the other way.
+                - text: Gears that touch turn the same way.
+                  trap: true
+                  feedback: "Roll your fists together: they turn opposite ways."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — every other one turns like the first.
