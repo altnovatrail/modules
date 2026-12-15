@@ -1393,6 +1393,33 @@ _widgets-sums release copy:
     fi
     echo "widgets: "{{quote(copy)}}" is the release's SHA256SUMS"
 
+# spec's xrepo ship runs this by .github/pins.json once it has verified the release <tag> of
+# widgets and raised package.json to its package: the folder holds the release's SHA256SUMS, its
+# signature and the files the pins name, each held to its sum. It refuses, before it writes
+# anything, a tag package.json does not pin and a release without a file that modules keeps.
+# Lay widgets/ and each module's widgets/<kind>.* anew from the verified files of widgets <tag>.
+pin-widgets tag folder:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    folder={{quote(folder)}}
+    pinned=$(jq -r '.devDependencies["@altnovatrail/widgets"] // ""' package.json)
+    if [[ "v${pinned}" != {{quote(tag)}} ]]; then
+        echo "pin-widgets: package.json pins @altnovatrail/widgets ${pinned:-at no version}, not "{{quote(tag)}} >&2
+        exit 1
+    fi
+    mapfile -t kept < <(git ls-files -- widgets/withdrawn-bundles.json ':(glob)modules/*/widgets/*')
+    missing=()
+    for file in widgets/SHA256SUMS "${kept[@]}"; do
+        if [[ ! -f "${folder}/$(basename "$file")" ]]; then missing+=("$(basename "$file")"); fi
+    done
+    if ((${#missing[@]})); then
+        echo "pin-widgets: the files of widgets "{{quote(tag)}}" hold no ${missing[*]}, which modules keeps" >&2
+        exit 1
+    fi
+    for file in "${kept[@]}"; do cp "${folder}/$(basename "$file")" "$file"; done
+    cp "${folder}/SHA256SUMS" widgets/SHA256SUMS
+    echo "pin-widgets: widgets/ and ${#kept[@]} files of widgets "{{quote(tag)}}
+
 # The tests run this same just, and the module-kit on the PATH: the toolchain stage's. Those of
 # eval-check run spec's sample-check too, from the spec/ submodule, which installs its tools from
 # their lock file through npm once, as docs-check-repo does.
