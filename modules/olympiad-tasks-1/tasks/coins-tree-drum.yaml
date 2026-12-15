@@ -1,0 +1,67 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-drum-fewest: the widget lays the drum and its tag of 12,
+# a purse of 5, 5, 2, 2, 2, 1 and 1 and a tray of seven, and plays take with the goal of the fewest
+# coins, so the tutor's showings work, with no option and no choose: a touch on the sheet goes to
+# the pen, and the child may draw coins in the tray or count on beside it; nothing of it is checked,
+# and the answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: coins-tree-drum
+statement:
+  - text: You pay for the drum exactly with coins from the purse. What is the smallest number of coins you can use?
+unknown: The fewest coins from the purse that pay for the drum exactly.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: purse, look: purse, coins: [5, 5, 2, 2, 2, 1, 1]}
+      goods:
+        - {id: drum, picture: drum, price: 12}
+      tray: 7
+    moves: [take]
+    goal: {coins: {ask: fewest, good: drum}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "5", "12"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Check that the coins make the price exactly.
+            - value: "4"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "5"
+              trap: first-found-not-best
+              text: Try the biggest coins first.
+            - value: "12"
+              trap: number-from-text
+              text: That is the price, not the coins.
+    simpler_case: A ball costs 7. A purse holds coins of 5, 2, 1 and 1. What is the fewest coins that pay exactly?
+leading_question: Which coins would you take first?
+techniques:
+  - try
+  - count-in-order
+class: pay-with-coins
+leak_phrases:
+  - three coins pay
+  - "5, 5 and 2"
+solution:
+  - text: "Take the biggest coins first. Two coins of 5 make 10. A coin of 2 makes 12. That is 3 coins: 5, 5 and 2. Two coins cannot make 12."
+skills:
+  primary:
+    - coins
+band: grade-1
+difficulty: 5
