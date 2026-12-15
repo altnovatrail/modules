@@ -1,0 +1,76 @@
+# A task of On your own of the lesson dominoes, written by hand on the widget kind cards, new, the
+# one task of On your own whose tile fits only turned round: the widget lays the chain with its gap
+# and the tiles to choose from in a row under it, from which a tile is laid in the gap by a tap on
+# the gap, then on the tile, and turned by a tap on the gap again. The child may lay tiles and draw
+# on the sheet for their own work; nothing of it is checked, and the answer is an option tapped
+# beside the sheet, as a touch on a task of a choice is the pen's until spec's Д360 is closed. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: dominoes-cards-turn-to-fit
+statement:
+  - text: Omar's chain has a gap. Touching halves must match. Which tile fills the gap?
+unknown: The tile that fills the gap.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    groups:
+      - id: chain
+        layout: chain
+        cards:
+          - {id: t1, tile: [2, 6]}
+          - {id: gap, tile: ["?", "?"]}
+          - {id: t3, tile: [1, 4]}
+      - id: options
+        cards:
+          - {id: A, tile: [6, 2]}
+          - {id: B, tile: [1, 6]}
+          - {id: C, tile: [6, 3]}
+          - {id: D, tile: [4, 1]}
+          - {id: E, tile: [2, 4]}
+    place: {box: options}
+    goal: {domino: fits}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: B
+          option_keys:
+            - {option: A, key: [A]}
+            - {option: B, key: [B]}
+            - {option: C, key: [C]}
+            - {option: D, key: [D]}
+            - {option: E, key: [E]}
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: Check the tile on the right too.
+            - value: C
+              trap: half-checked
+              text: Check the tile on the right too.
+            - value: D
+              trap: half-checked
+              text: Check the tile on the left too.
+            - value: E
+              trap: wrong-part
+              text: "Look at the halves next to the gap: 2 and 4 are at the far ends."
+    simpler_case: "A gap sits between a half of 3 and a half of 5. Which tile fits: 5 and 3, or 3 and 1?"
+leading_question: Which halves touch the gap on each side? A tile can turn round.
+techniques:
+  - try
+  - point
+class: match-the-halves
+leak_phrases:
+  - B fills the gap
+  - B fits the gap
+solution:
+  - text: "The gap touches 6 dots on the left and 1 dot on the right. So the tile needs 6 and 1. B has 1 and 6: turned round, it is 6 and 1, and both ends match."
+skills:
+  primary:
+    - dominoes
+band: grade-1
+difficulty: 3

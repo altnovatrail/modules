@@ -1,0 +1,377 @@
+# The lesson of the topic dominoes, written by hand to the reference lessons of grade 1: the Riddle
+# on Pip's snake of domino tiles with a gap, the Key on a longer snake and the Fork on a third, of the
+# widget kind cards in its mode of tiles, the four tasks of On your own, Recognize over cards of the
+# kind cards, then the Box on the Riddle's snake again. A snake lays its tiles end to end, the gap a
+# tile of two dashed halves, and Pip's tiles lie apart in a row under it, each with its letter. The
+# child taps halves, tiles and the joints between them, rung or crossed out by the program, lays a
+# tile in the gap and turns it round by the widget's own taps — the gap, then the tile, then the gap
+# again —, and tries a tile in the gap in Pip's panel; the program judges each step by its expected
+# marks, by the widget's state or by the picks, at once and with no AI; the pen is the child's own
+# and nothing reads it. The Key lays one scene with no choice of a tile for its four steps, so the
+# rings and crosses stay, and the state its last step expects holds no choice. The scenes of cards
+# are those of the lesson on dominoes among the vectors of the kind in the release of widgets the
+# module pins, and modules' gate proves the key of each scene by its kind solver.
+id: dominoes
+title: Tiles hold hands
+skills: [dominoes]
+class: match-the-halves
+technique: try
+for_adult:
+  idea: In a chain the tiles hold hands — the halves that touch show the same dots —, so a tile for a gap must hold hands on both sides, and may have to turn round.
+  drawing:
+    text: Circle the two halves that touch the gap; cross out each tile that misses one side; draw the tile in the gap the right way round.
+  ask:
+    - Which half touches the gap?
+    - Does it hold hands on the other side too?
+    - Can it turn round?
+  mistakes:
+    - mistake: Matches the far half of the tile
+      say: “Put two fingers on the halves that touch.”
+    - mistake: Checks one side only
+      say: “Now the other end.”
+    - mistake: Rules a tile out because it lies the wrong way
+      say: “Turn it in your head.”
+  avoid:
+    - lay the tile for the child
+    - point at the matching half
+    - hurry past checking both ends
+  game: Play real dominoes — each in turn lays a tile that holds hands, and says the matching number aloud; or hide a tile and ask which fits the gap.
+  praise: The way, not the answer — “You checked both ends.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            groups:
+              - id: snake
+                layout: chain
+                cards:
+                  - {id: t1, tile: [1, 4]}
+                  - {id: gap, tile: ["?", "?"]}
+                  - {id: t3, tile: [3, 6]}
+              - id: pip
+                cards:
+                  - {id: A, tile: [4, 1]}
+                  - {id: B, tile: [3, 4]}
+                  - {id: C, tile: [6, 3]}
+            options:
+              - {id: unsure, label: Not sure yet}
+            choose: {from: [pip]}
+            goal: {domino: fits}
+          key: [B]
+        key:
+          scene:
+            groups:
+              - id: snake
+                layout: chain
+                cards:
+                  - {id: t1, tile: [3, 5]}
+                  - {id: gap, tile: ["?", "?"]}
+                  - {id: t3, tile: [2, 6]}
+                  - {id: t4, tile: [6, 1]}
+              - id: pip
+                cards:
+                  - {id: A, tile: [3, 2]}
+                  - {id: B, tile: [5, 4]}
+                  - {id: C, tile: [2, 5]}
+                  - {id: D, tile: [1, 2]}
+                  - {id: E, tile: [5, 6]}
+            place: {box: pip}
+            goal: {domino: fits}
+          key: [C]
+        fork:
+          scene:
+            groups:
+              - id: snake
+                layout: chain
+                cards:
+                  - {id: t1, tile: [1, 3]}
+                  - {id: gap, tile: ["?", "?"]}
+                  - {id: t3, tile: [3, 4]}
+                  - {id: t4, tile: [4, 6]}
+              - id: pip
+                cards:
+                  - {id: A, tile: [3, 1]}
+                  - {id: B, tile: [4, 3]}
+                  - {id: C, tile: [3, 3]}
+            options:
+              - {id: try-a, label: A, try: A}
+              - {id: try-b, label: B, try: B}
+              - {id: try-c, label: C, try: C}
+            goal: {domino: fits}
+          key: [C]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which of Pip’s tiles fills the gap?
+            instruction: Tap your guess under the snake.
+            lines: ["I’m building a domino snake! In a snake the tiles hold hands: the halves that touch show the same dots. Which of my tiles fills the gap? Just guess — there is no score for this one."]
+            leading_question: Which halves touch the gap, on the left and on the right?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which tile fills the gap?
+            instruction: Tap the two halves that touch the gap.
+            lines: ["A new snake, and a gap again. First find what the gap must hold hands with: tap the two halves that touch it."]
+            leading_question: Which halves touch the gap, on the left and on the right?
+            praise: "Yes: the 5 on the left and the 2 on the right touch the gap."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            marks:
+              tap: loop
+              tap_on: ["half:t1:1", "half:t1:2", "half:gap:1", "half:gap:2", "half:t3:1", "half:t3:2", "half:t4:1", "half:t4:2"]
+              places:
+                - {place: "half:t1:2", mark: loop}
+                - {place: "half:t3:1", mark: loop}
+              wrong:
+                - {place: "half:t1:1", mark: loop, trap: true, text: That half is at the far end of its tile. Which half holds hands with the gap?}
+                - {place: "half:t3:2", mark: loop, trap: true, text: That half is at the far end of its tile. Which half holds hands with the gap?}
+                - {place: "half:gap:1", mark: loop, text: That is the gap itself. Which halves touch it?}
+                - {place: "half:gap:2", mark: loop, text: That is the gap itself. Which halves touch it?}
+                - {place: "half:t4:1", mark: loop, text: That tile is far from the gap. Which tiles touch it?}
+                - {place: "half:t4:2", mark: loop, text: That tile is far from the gap. Which tiles touch it?}
+                - {place: "half:t1:2", mark: none, text: The gap has two sides. What touches it on the left?}
+                - {place: "half:t3:1", mark: none, text: The gap has two sides. What touches it on the right?}
+              otherwise: Which halves touch the gap, on the left and on the right?
+          - stage: key
+            role: try
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which tile fills the gap?
+            instruction: Tap each tile with no 5. Tap it again to take the cross off.
+            lines: ["The gap needs a 5 on its left. Tap each of my tiles with no 5 at all, and I’ll cross it out."]
+            leading_question: The gap needs a 5 on its left. Which tiles have no 5 at all?
+            praise: "Yes: A and D have no 5. B, C and E stay for now."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["half:t1:2"]}}
+            marks:
+              tap: cross_out
+              tap_on: [A, B, C, D, E]
+              places:
+                - {place: "half:t1:2", mark: loop}
+                - {place: "half:t3:1", mark: loop}
+                - {place: A, mark: cross_out}
+                - {place: D, mark: cross_out}
+              wrong:
+                - {place: C, mark: cross_out, trap: true, text: "Look at C again: it has a 5 — at its other end. A tile can turn round."}
+                - {place: B, mark: cross_out, text: B has five dots on one half. Keep it for now.}
+                - {place: E, mark: cross_out, text: E has five dots on one half. Keep it for now.}
+                - {place: A, mark: none, text: Is there a 5 on A? Count the dots of both halves.}
+                - {place: D, mark: none, text: Is there a 5 on D? Count the dots of both halves.}
+              otherwise: Look for a 5 on each tile, on either half.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which tile fills the gap?
+            instruction: Tap each tile left with no 2.
+            lines: [The gap needs a 2 on its right too. Tap each tile left with no 2.]
+            leading_question: The gap needs a 2 on its right too. Which tiles left have no 2?
+            praise: Yes! Only C has a 5 and a 2 — the one left.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["half:t3:1"]}}
+            marks:
+              tap: cross_out
+              tap_on: [B, C, E]
+              places:
+                - {place: "half:t1:2", mark: loop}
+                - {place: "half:t3:1", mark: loop}
+                - {place: A, mark: cross_out}
+                - {place: D, mark: cross_out}
+                - {place: B, mark: cross_out}
+                - {place: E, mark: cross_out}
+              lays:
+                - {place: C, mark: loop}
+              wrong:
+                - {place: B, mark: none, trap: true, text: B holds hands with the 5. Does it hold hands with the 2 on the right?}
+                - {place: E, mark: none, trap: true, text: E holds hands with the 5. Does it hold hands with the 2 on the right?}
+                - {place: C, mark: cross_out, text: "C has a 2 — at its left end. Turned round, it meets the 2."}
+              otherwise: The gap needs a 2 on its right too. Which tiles left have no 2?
+          - stage: key
+            role: record
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which tile fills the gap?
+            instruction: Tap the gap, then the tile you kept. Tap the gap again to turn it.
+            lines: ["Now like in your notebook: lay the tile you kept in the gap. Tap the gap, then the tile — and tap the gap again to turn it round."]
+            leading_question: Do the halves that touch here match?
+            praise: "3|5, 5|2, 2|6, 6|1 — the snake holds hands all the way."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["join:t1:gap"]}}
+            state:
+              state: {chosen: [], laid: {gap: {card: C, turned: true}}}
+              wrong:
+                - state: {chosen: []}
+                  text: Tap the gap, then the tile you kept.
+                - state: {chosen: [], laid: {gap: {card: C, turned: false}}}
+                  text: "Point at the two halves that touch: 5 and 2. Are they the same? Tap the gap to turn the tile."
+                - state: {chosen: [], laid: {gap: {card: B, turned: false}}}
+                  text: B holds hands on the left only. Which tile did you keep?
+              otherwise: Which tile was left after the crosses? Lay it in the gap, and check both ends.
+          - stage: fork
+            statement:
+              - text: Which tile fills the gap?
+            instruction: Which tile do you try? Tap it in Pip’s panel.
+            lines: ["Another snake! Which tile do you try in the gap? Choose — the snake will try it for you."]
+            leading_question: Try a tile and check both ends.
+            view: {scene: fork, moves: [], hidden: [try-a, try-b, try-c]}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            fork:
+              options:
+                - text: A
+                  move: {try: {card: A}}
+                  feedback: "A meets the 3 on the left — but on the right its 1 meets a 3. Both ends must match."
+                - text: B
+                  move: {try: {card: B}}
+                  feedback: "Turned round, B meets the 3 on the left — but its 4 meets the 3 on the right."
+                - text: C
+                  move: {try: {card: C}}
+                  right: true
+                  feedback: "A double! 3 and 3 — it holds hands on both sides."
+          - stage: fork
+            statement:
+              - text: Which tile fills the gap?
+            instruction: Ring each place where two tiles hold hands.
+            lines: ["C it is. Now look along the whole snake: ring each place where two tiles hold hands."]
+            leading_question: Look between every two tiles, to the end of the snake.
+            praise: "Yes: three places where two tiles meet, and each pair matches — 3 and 3, 3 and 3, 4 and 4."
+            view: {scene: fork, moves: [{try: {card: C}}], hidden: [try-a, try-b, try-c]}
+            hint: {handle: highlight, arguments: {parts: ["join:t3:t4"]}}
+            marks:
+              tap: loop
+              tap_on: [t1, "join:t1:gap", gap, "join:gap:t3", t3, "join:t3:t4", t4]
+              places:
+                - {place: "join:t1:gap", mark: loop}
+                - {place: "join:gap:t3", mark: loop}
+                - {place: "join:t3:t4", mark: loop}
+              wrong:
+                - {place: t1, mark: loop, text: These two halves are one tile. Ring the place where two tiles meet.}
+                - {place: gap, mark: loop, text: These two halves are one tile. Ring the place where two tiles meet.}
+                - {place: t3, mark: loop, text: These two halves are one tile. Ring the place where two tiles meet.}
+                - {place: t4, mark: loop, text: These two halves are one tile. Ring the place where two tiles meet.}
+                - {place: "join:t3:t4", mark: none, text: One more pair touches. Look between the last two tiles.}
+                - {place: "join:t1:gap", mark: none, text: Does C hold hands on that side too? Ring it.}
+                - {place: "join:gap:t3", mark: none, text: Does C hold hands on that side too? Ring it.}
+              otherwise: Ring each place where two tiles meet.
+  - task: dominoes-cards-gap-of-three
+  - task: dominoes-cards-gap-needs-double
+  - task: dominoes-cards-tile-goes-back
+  - task: dominoes-cards-turn-to-fit
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: count-objects, label: Count what is asked}, {id: dominoes, label: Tiles hold hands}, {id: balance, label: Follow the balances}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which basket holds the most fruit?, signs: {class: count-objects}}
+                  - {id: th1, text: "Ana's tiles make a snake, and the halves that touch match. How many dots hide under the star?", signs: {class: dominoes}}
+                  - {id: th2, text: Which toy is the heaviest?, signs: {class: balance}}
+            choose: {}
+            goal: {signs: {sign: class, is: dominoes}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for tiles that touch, and a gap or a “?”.
+            praise: Yes! Tiles in a snake, and halves that touch match — a task on dominoes.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one counts what is in baskets — it is Count what is asked.}
+                - {state: {chosen: [th2]}, text: That one weighs toys on balances — it is Follow the balances.}
+              otherwise: "Look again: which one has tiles whose halves touch?"
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            groups:
+              - id: snake
+                layout: chain
+                cards:
+                  - {id: t1, tile: [1, 4]}
+                  - {id: gap, tile: ["?", "?"]}
+                  - {id: t3, tile: [3, 6]}
+              - id: pip
+                cards:
+                  - {id: A, tile: [4, 1]}
+                  - {id: B, tile: [3, 4]}
+                  - {id: C, tile: [6, 3]}
+            goal: {domino: fits}
+          key: [B]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which of Pip’s tiles fills the gap?
+            instruction: Tap the two halves that touch the gap.
+            lines: [The riddle’s snake again! Which halves touch the gap? Tap them.]
+            leading_question: Which halves touch the gap, on the left and on the right?
+            praise: "Yes: the 4 on the left and the 3 on the right touch the gap."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            marks:
+              tap: loop
+              tap_on: ["half:t1:1", "half:t1:2", "half:gap:1", "half:gap:2", "half:t3:1", "half:t3:2"]
+              places:
+                - {place: "half:t1:2", mark: loop}
+                - {place: "half:t3:1", mark: loop}
+              wrong:
+                - {place: "half:t1:1", mark: loop, trap: true, text: That 1 is at the far end of its tile. Which half holds hands with the gap?}
+                - {place: "half:t3:2", mark: loop, trap: true, text: That 6 is at the far end of its tile. Which half holds hands with the gap?}
+                - {place: "half:gap:1", mark: loop, text: That is the gap itself. Which halves touch it?}
+                - {place: "half:gap:2", mark: loop, text: That is the gap itself. Which halves touch it?}
+                - {place: "half:t1:2", mark: none, text: What touches the gap on the left?}
+                - {place: "half:t3:1", mark: none, text: What touches the gap on the right?}
+              otherwise: Which halves touch the gap, on the left and on the right?
+          - stage: box
+            statement:
+              - text: Pip’s snake has a gap. Touching halves have the same dots. Which of Pip’s tiles fills the gap?
+            instruction: Tap the tile that fills the gap.
+            lines: [Now which of my tiles fills the gap? Tap it — turn it in your head if it helps.]
+            leading_question: Check both ends of the gap.
+            praise: "B! Turned round, it is 4|3: 4 meets 4, and 3 meets 3."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [A, B, C]
+              places:
+                - {place: "half:t1:2", mark: loop}
+                - {place: "half:t3:1", mark: loop}
+                - {place: B, mark: loop}
+              wrong:
+                - {place: A, mark: loop, trap: true, text: A holds hands with the 4 on the left. Does it hold hands with the 3 on the right?}
+                - {place: C, mark: loop, text: C holds hands with the 3 on the right. What about the 4 on the left?}
+              otherwise: Check both ends of the gap.
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "B, turned round: 4 meets 4, and 3 meets 3."
+                  right: true
+                  feedback: That’s it — try the tile, check both ends, and turn it if it helps.
+                - text: "A: its 4 meets the 4."
+                  feedback: And on the right? A’s 1 meets a 3.
+                - text: "C: it lies the right way."
+                  feedback: As it lies, C’s 6 meets the 4. Check both ends.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — try the tile, check both ends, and turn it if it helps.
