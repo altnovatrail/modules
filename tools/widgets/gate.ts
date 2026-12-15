@@ -519,9 +519,23 @@ const writes = (goal: Json | undefined): boolean =>
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
- * checks no band: a state of copies with sticks laid or bands checked is none the widget reports.
+ * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
+ * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
+ * square of a square to fill by a tap on it, then on a thing of Pip's box, after the candidates of
+ * the cell the state names, which a fill keeps.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+  cells: (state) => {
+    const { filled, candidates_at: shown } = state as {
+      readonly filled?: Json;
+      readonly candidates_at?: Json;
+    };
+    if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
+    return [
+      ...(typeof shown === "string" ? [{ candidates: { cell: shown } }] : []),
+      ...Object.entries(filled).map(([at, thing]) => ({ fill: { at, thing } })),
+    ];
+  },
   sums: (state) => {
     const filled = (state as { readonly filled?: Json }).filled;
     if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;

@@ -1,0 +1,76 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-moon-square-triangle: the widget lays the
+# square to fill with its "?" and Pip's box of three things; the child fills squares by the widget's
+# own taps — a square, then a thing of Pip's box — and draws with the pen before tapping an option
+# beside the sheet, and nothing of the fills or the drawing is checked. Its options are the things
+# of Pip's box in their order, then the topic's thing the square lacks and “It cannot be told”, as
+# every task shows five. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rows-and-columns-cells-moon-square-triangle
+statement:
+  - text: Each row has one square, one triangle and one moon. Each column has them too. Which shape belongs at the question mark?
+unknown: Which shape goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      things:
+        square: {shape: square, color: green}
+        triangle: {shape: triangle, color: purple}
+        moon: {shape: moon, color: yellow}
+      holds: {A1: square, A2: triangle, B1: moon, C2: moon, C3: square}
+      asked: B3
+    view: flat
+    operations:
+      fill:
+        box: [square, triangle, moon]
+      candidates: {}
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Square, Triangle, Moon, Star, It cannot be told]
+        check:
+          kind: choice
+          key: Triangle
+          option_keys:
+            - {option: Square, key: [thing-square]}
+            - {option: Triangle, key: [thing-triangle]}
+            - {option: Moon, key: [thing-moon]}
+            - {option: Star, key: [thing-star]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Square
+              trap: half-checked
+              text: Check the column of the question mark too.
+            - value: Moon
+              trap: missed-case
+              text: A moon is already in this row.
+            - value: Star
+              trap: ignored-condition
+              text: The table has no stars at all.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Look at the row and the column together.
+    simpler_case: A row has a moon. A column has a triangle. Where they meet is empty. Which of square, triangle and moon fits?
+leading_question: Which shape is in the column of the question mark?
+techniques:
+  - point
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - the triangle goes there
+  - it is the triangle
+solution:
+  - text: The row of the question mark has a moon. Its column has a square. So it is not a moon and not a square. The answer is the triangle.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 2

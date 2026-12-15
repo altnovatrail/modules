@@ -731,6 +731,56 @@ test("copies kept out of the count's order, which the search of dots never plays
   ]);
 });
 
+test("a square filled square by square, which the search of cells never plays, is reached by its fills played from the start", async (t) => {
+  // The search of cells fills the "?" alone and tries no candidates, so a square filled whole is in
+  // no graph.
+  const square = {
+    sheet: {
+      rows: 3,
+      cols: 3,
+      things: { owl: { picture: "owl" }, fox: { picture: "fox" }, rabbit: { picture: "rabbit" } },
+      holds: { A1: "owl", A2: "fox", B3: "owl", C1: "rabbit" },
+      asked: "B2",
+    },
+    view: "flat",
+    operations: { fill: { box: ["owl", "fox", "rabbit"] }, candidates: {} },
+    goal: { latin: {} },
+  };
+  const at = (filled: object, shown: string | null = null) =>
+    stateStep("square", { marks: {}, filled, candidates_at: shown });
+  const whole = { A3: "rabbit", B1: "fox", B2: "rabbit", C2: "owl", C3: "fox" };
+  const scenes = { square: { scene: square, key: ["thing-rabbit"] } };
+  const lessonOfSquare = lessonOn(
+    "square",
+    "rows-and-columns",
+    { kind: "cells", scene_schema: 3, scenes },
+    [
+      // Every empty square filled: reached by its fills, and the goal met.
+      at(whole),
+      // The candidates of a square shown before the fills, which a fill keeps.
+      at(whole, "C3"),
+      // A thing twice in a row is no refusal: reached, and no goal met.
+      at({ B1: "owl", B2: "rabbit" }),
+      // A square the sheet gives, a thing out of Pip's box and no square of the sheet are filled by
+      // no move, whether or not the rabbit on the "?" meets the goal.
+      at({ A1: "fox", B2: "rabbit" }),
+      at({ B2: "bell" }),
+      at({ D1: "owl", B2: "rabbit" }),
+      // A state with no member of its fills at all, which the widget never reports.
+      stateStep("square", { marks: {}, candidates_at: null }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfSquare), [
+    "lessons/square.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/square.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/square.yaml segment 1 step 5: widget.state: never reaches",
+    "lessons/square.yaml segment 1 step 5: widget.state: meets no goal",
+    "lessons/square.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/square.yaml segment 1 step 7: widget.state: never reaches",
+    "lessons/square.yaml segment 1 step 7: widget.state: meets no goal",
+  ]);
+});
+
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
   const walkthrough = scene({ table: undefined });
   const { folder } = moduleOf(

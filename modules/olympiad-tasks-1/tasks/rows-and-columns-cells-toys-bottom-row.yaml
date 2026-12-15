@@ -1,0 +1,76 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-toys-bottom-row: the widget lays the
+# square to fill with its "?" and Pip's box of three things; the child fills squares by the widget's
+# own taps — a square, then a thing of Pip's box — and draws with the pen before tapping an option
+# beside the sheet, and nothing of the fills or the drawing is checked. Its options are the things
+# of Pip's box in their order, then the topic's thing the square lacks and “It cannot be told”, as
+# every task shows five. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rows-and-columns-cells-toys-bottom-row
+statement:
+  - text: Look at the toys. Each row holds a kite, a drum and a bell. Each column does too. Which toy is missing at the question mark?
+unknown: Which toy goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      things:
+        kite: {picture: kite}
+        drum: {picture: drum}
+        bell: {picture: bell}
+      holds: {A2: drum, B1: bell, B3: drum, C1: drum, C3: kite}
+      asked: C2
+    view: flat
+    operations:
+      fill:
+        box: [kite, drum, bell]
+      candidates: {}
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Kite, Drum, Bell, Balloon, It cannot be told]
+        check:
+          kind: choice
+          key: Bell
+          option_keys:
+            - {option: Kite, key: [thing-kite]}
+            - {option: Drum, key: [thing-drum]}
+            - {option: Bell, key: [thing-bell]}
+            - {option: Balloon, key: [thing-balloon]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Kite
+              trap: last-seen
+              text: The kite is already in this row.
+            - value: Drum
+              trap: missed-case
+              text: The drum is already in this row.
+            - value: Balloon
+              trap: ignored-condition
+              text: The table holds only kites, drums and bells.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: Each row holds every toy once.
+    simpler_case: A row has a cup, a spoon and one empty square. Each row has a cup, a spoon and a pot. What goes in it?
+leading_question: Which toys does the bottom row have already?
+techniques:
+  - point
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - the bell goes there
+  - it is the bell
+solution:
+  - text: The bottom row has a drum and a kite. It still needs a bell. The answer is the bell.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-1
+difficulty: 1

@@ -1,0 +1,338 @@
+# The lesson of the topic rows-and-columns, written by hand to the reference lessons of grade 1: the
+# Riddle on Pip's garden square of stars, circles and hearts, the Key on Pip's forest square of an
+# owl, a fox and a rabbit, the Fork on Pip's toy box of four by four, of the widget kind cells seen
+# flat as a square to fill, the four tasks of On your own, Recognize over cards of the kind cards,
+# then the Box on the Riddle's square again. The child taps a row, a column or a thing of Pip's
+# box, rung or crossed out by the program, fills squares by the widget's own taps — a square, then
+# a thing of Pip's box —, and tries a square in Pip's panel, where the widget lays what its row and
+# its column leave it; the program judges each step by its expected marks, by the widget's state or
+# by the picks, at once and with no AI; the pen is the child's own and nothing reads it. The Key's
+# four steps stand on one scene, so the rings round the row and the column of the "?" stay and
+# cross on it; a step names rows or columns, never both, as a tap on a square lies in one of each.
+# The Riddle's guess is the thing the child fills the "?" with. The scenes of cells are those of
+# the lesson on rows and columns among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver.
+id: rows-and-columns
+title: Rows and columns
+skills: [rows-and-columns]
+class: fill-by-rows-and-columns
+technique: point
+for_adult:
+  idea: The “?” belongs to one row and one column; what neither of them holds yet is what goes in.
+  drawing:
+    text: "One finger on the “?”, another along its row, saying each thing; then down its column. Cross out each thing met in a list of the things; the one not crossed goes in. When two are left, fill first a square whose line has one gap."
+  ask:
+    - Which squares are in its row? In its column?
+    - What have you met already?
+    - Is there a line with only one gap?
+  mistakes:
+    - mistake: Checks the row and not the column
+      say: “Now go down the column too.”
+    - mistake: Repeats the thing beside the “?”
+      say: "“A row holds each one once: is it there already?”"
+    - mistake: Takes the next row
+      say: “Put your finger on the ? first.”
+    - mistake: Picks one of two that fit
+      say: "“Fill another square first: which line has one gap?”"
+  avoid:
+    - fill the square for the child
+    - say the answer
+    - skip the saying aloud along the row
+  game: "Draw a square of three by three on paper and take three kinds of small things — buttons, coins, beans. Lay some, leave one “?”, and the child finds what goes there; then the child lays one for you."
+  praise: The way, not the answer — “You checked both the row and the column.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              things:
+                star: {shape: star, color: yellow}
+                circle: {shape: circle, color: red}
+                heart: {shape: heart, color: blue}
+              holds: {A1: star, A3: heart, B3: circle, C1: circle, C2: heart}
+              asked: B2
+            view: flat
+            operations:
+              fill:
+                box: [star, circle, heart]
+              candidates: {}
+            goal:
+              latin: {}
+          key: [thing-star]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              things:
+                owl: {picture: owl}
+                fox: {picture: fox}
+                rabbit: {picture: rabbit}
+              holds: {A1: owl, A2: fox, B3: owl, C1: rabbit}
+              asked: B2
+            view: flat
+            operations:
+              fill:
+                box: [owl, fox, rabbit]
+              candidates: {}
+            goal:
+              latin: {}
+          key: [thing-rabbit]
+        fork:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                bell: {picture: bell}
+                drum: {picture: drum}
+                kite: {picture: kite}
+                balloon: {picture: balloon}
+              holds: {A3: kite, B1: drum, C1: kite, C2: balloon, C4: drum, D3: drum}
+              asked: B3
+            view: flat
+            operations:
+              fill:
+                box: [bell, drum, kite, balloon]
+              candidates: {}
+            goal:
+              latin: {}
+          key: [thing-balloon]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Each row and each column has a star, a circle and a heart. Which shape goes in the square with ?
+            instruction: Tap the ?, then the shape you think goes there.
+            lines: ["I’m planting a square garden: each row and each column gets a star, a circle and a heart. Which goes in the “?” square? Just try — there is no score for this one."]
+            leading_question: Put a finger on the ?. What is in its row? In its column?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: In Pip’s forest each row and each column has an owl, a fox and a rabbit. Which animal goes in the square with ?
+            instruction: Tap the row the ? stands in.
+            lines: ["Put your finger on the ? and slide it left and right. That is its row. Tap it, and I’ll ring it."]
+            leading_question: Put your finger on the ?. Which row goes through it, left to right?
+            praise: "Yes: row B goes through the ?, left to right."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-A, row-B, row-C]
+              places:
+                - {place: row-B, mark: loop}
+              wrong:
+                - {place: row-A, mark: loop, text: "Row A is the top row. Put your finger on the ?: which row goes through it, left to right?"}
+                - {place: row-C, mark: loop, text: "Row C is the bottom row. Put your finger on the ?: which row goes through it?"}
+              otherwise: Put your finger on the ? and slide it left and right.
+          - stage: key
+            role: try
+            statement:
+              - text: In Pip’s forest each row and each column has an owl, a fox and a rabbit. Which animal goes in the square with ?
+            instruction: Now tap the column the ? stands in.
+            lines: [Now slide your finger up and down from the ?. That is its column. Tap it.]
+            leading_question: From the ?, run your finger up and down. Which column is that?
+            praise: "Yes: column 2 goes down through the ?. The two rings cross on it."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [column-1, column-2, column-3]
+              places:
+                - {place: row-B, mark: loop}
+                - {place: column-2, mark: loop}
+              wrong:
+                - {place: column-1, mark: loop, text: "Put your finger on the ? and run it up and down. Which column is that?"}
+                - {place: column-3, mark: loop, text: "Put your finger on the ? and run it up and down. Which column is that?"}
+              otherwise: Run your finger up and down from the ?.
+          - stage: key
+            role: conclude
+            statement:
+              - text: In Pip’s forest each row and each column has an owl, a fox and a rabbit. Which animal goes in the square with ?
+            instruction: Tap the animal in my box that goes at the ?.
+            lines: [Point along the ringed row and say each animal. Then down the ringed column. Which animal have you not met?]
+            leading_question: Which animals are in the ringed row? And in the ringed column? The one left goes in.
+            praise: The rabbit! Its row has the owl, its column the fox, so the rabbit is left.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-B]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-owl, box-fox, box-rabbit]
+              places:
+                - {place: row-B, mark: loop}
+                - {place: column-2, mark: loop}
+                - {place: box-rabbit, mark: loop}
+              wrong:
+                - {place: box-fox, mark: loop, trap: true, text: "The fox fits the row. Now run your finger down the column: the fox is at its top."}
+                - {place: box-owl, mark: loop, text: "The owl sits just beside the ?, in its row. A row holds each animal once."}
+              otherwise: Which animal is in neither ring?
+          - stage: key
+            role: record
+            statement:
+              - text: In Pip’s forest each row and each column has an owl, a fox and a rabbit. Which animal goes in the square with ?
+            instruction: "Fill every empty square: tap a square, then an animal in my box."
+            lines: [Now fill the whole square, as in your notebook. Tap an empty square, then an animal in my box.]
+            leading_question: Which row has only one empty square? Start there.
+            praise: Every row and every column has an owl, a fox and a rabbit once — just like your notebook.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-A]}}
+            state:
+              state: {marks: {}, filled: {A3: rabbit, B1: fox, B2: rabbit, C2: owl, C3: fox}, candidates_at: null}
+              wrong:
+                - state: {marks: {}, filled: {}, candidates_at: null}
+                  text: Tap an empty square, then an animal in Pip’s box.
+                - state: {marks: {}, filled: {B2: rabbit}, candidates_at: null}
+                  text: The ? is right. Now fill every other empty square, as in your notebook.
+              otherwise: "Point along each row and down each column: does each have an owl, a fox and a rabbit once?"
+          - stage: fork
+            statement:
+              - text: Each row and each column of Pip’s toy box has a bell, a drum, a kite and a balloon. Which toy goes in the square with ?
+            instruction: "Which square can you fill first? Choose in Pip’s panel: the square shows what can go there."
+            lines: ["Two toys still fit the “?” square. Which square can we be sure of first? Choose one, and watch the square."]
+            leading_question: How many toys still fit the “?” square? If more than one, look for a line with one gap.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B3]}}
+            fork:
+              options:
+                - text: The ? itself
+                  move: {candidates: {cell: B3}}
+                  trap: true
+                  feedback: "Two can still go here: the bell and the balloon. Don’t stop — is there a line with only one gap?"
+                - text: The square left of the ?
+                  move: {candidates: {cell: B2}}
+                  feedback: "Two are left here too: the bell and the kite."
+                - text: The square under the ?
+                  move: {candidates: {cell: C3}}
+                  right: true
+                  feedback: Row C has one gap, and only the bell is left for it. The bell goes under the ?.
+          - stage: fork
+            statement:
+              - text: Each row and each column of Pip’s toy box has a bell, a drum, a kite and a balloon. Which toy goes in the square with ?
+            instruction: Tap the toy in my box that goes at the ?.
+            lines: [The bell goes under the ?. So which toy goes in the “?” square? Tap it in my box.]
+            leading_question: "Go down the ?’s column: what is in it now?"
+            praise: The balloon! The bell goes under the ?, and a column holds each toy once.
+            view: {scene: fork, moves: [{candidates: {cell: C3}}]}
+            hint: {handle: highlight, arguments: {parts: [column-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-bell, box-drum, box-kite, box-balloon]
+              places:
+                - {place: box-balloon, mark: loop}
+              wrong:
+                - {place: box-bell, mark: loop, trap: true, text: "The bell goes in the square under the ?. Can one column hold two bells?"}
+                - {place: box-drum, mark: loop, text: "Is that toy in the ?’s row or column already?"}
+                - {place: box-kite, mark: loop, text: "Is that toy in the ?’s row or column already?"}
+              otherwise: "Go down the ?’s column: what is in it now?"
+  - task: rows-and-columns-cells-toys-bottom-row
+  - task: rows-and-columns-cells-moon-square-triangle
+  - task: rows-and-columns-cells-pond-four
+  - task: rows-and-columns-cells-fruit-fill-first
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: rows-and-columns, label: Rows and columns}, {id: who-has-what, label: Who has what}, {id: positions, label: "Left, right, above, below"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Each row and each column has a cup, a spoon and a key. What goes in the square with ?", signs: {class: rows-and-columns}}
+                  - {id: th1, text: "Mia, Leo and Sam each have one pet: a cat, a dog and a fish. Leo has the dog. Mia has no fish. Who has the fish?", signs: {class: who-has-what}}
+                  - {id: th2, text: Which toy sits just under the kite?, signs: {class: positions}}
+            choose: {}
+            goal: {signs: {sign: class, is: rows-and-columns}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a square of rows and columns with a ?.
+            praise: Yes! A square of rows and columns, each thing once in every line, and a “?”.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one matches names to pets by clues — it is Who has what.}
+                - {state: {chosen: [th2]}, text: "That one finds a place beside a thing — it is Left, right, above, below."}
+              otherwise: "Look again: which one has a square of rows and columns with a ?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 3
+              cols: 3
+              things:
+                star: {shape: star, color: yellow}
+                circle: {shape: circle, color: red}
+                heart: {shape: heart, color: blue}
+              holds: {A1: star, A3: heart, B3: circle, C1: circle, C2: heart}
+              asked: B2
+            view: flat
+            operations:
+              fill:
+                box: [star, circle, heart]
+              candidates: {}
+            goal:
+              latin: {}
+          key: [thing-star]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Each row and each column has a star, a circle and a heart. Which shape goes in the square with ?
+            instruction: Tap away in my box each shape the ?’s row or column already holds. The one left gets a ring.
+            lines: [Pip’s garden square again! Tap away in my box each shape the ?’s row or column already holds.]
+            leading_question: Point along the ?’s row, then down its column. What do they hold?
+            praise: "Yes: the star is left. The ?’s row has a circle, its column a heart."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2]}}
+            marks:
+              tap: cross_out
+              tap_on: [box-star, box-circle, box-heart]
+              places:
+                - {place: box-circle, mark: cross_out}
+                - {place: box-heart, mark: cross_out}
+              lays:
+                - {place: box-star, mark: loop}
+              wrong:
+                - {place: box-star, mark: cross_out, text: "Is there a star in the ?’s row or in its column? Point along them."}
+                - {place: box-circle, mark: none, text: "Point along the ?’s row: which shape is there?"}
+                - {place: box-heart, mark: none, text: "Now run your finger down the ?’s column: which shape is there?"}
+              otherwise: Point along the ?’s row, then down its column.
+          - stage: box
+            lines: [Why the star? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: Its row has a circle, its column a heart
+                  right: true
+                  feedback: That’s it — along the row, down the column, and the one left goes in.
+                - text: The star is far from the ?
+                  feedback: Near or far does not matter. What do its row and its column hold?
+                - text: The heart fits the row
+                  feedback: It does — but the column has a heart already.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — along the row, down the column, and the one left goes in.
