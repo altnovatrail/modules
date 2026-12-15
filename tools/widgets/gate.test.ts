@@ -781,6 +781,76 @@ test("a square filled square by square, which the search of cells never plays, i
   ]);
 });
 
+test("the parts a step names are those of the state its view lays, as a tree lays a node only once its parent is grown", async (t) => {
+  // A tree lays a leaf only once its ride is grown, so the parts of tree follow the state.
+  const trips = {
+    things: {
+      bus: { picture: "bus" },
+      ship: { picture: "ship" },
+      kite: { picture: "kite" },
+      drum: { picture: "drum" },
+    },
+    levels: [
+      { label: "Go by", things: ["bus", "ship"] },
+      { label: "Take", things: ["kite", "drum"] },
+    ],
+    options: [
+      { id: "2", label: "2" },
+      { id: "4", label: "4" },
+    ],
+    moves: ["grow"],
+    goal: { ways: { ask: "count" } },
+  };
+  const grownBus = [{ grow: "bus" }];
+  const cross = (places: object[], tapOn = ["bus.kite", "bus.drum"]) => ({
+    tap: "cross_out",
+    tap_on: tapOn,
+    places,
+    otherwise: "No.",
+  });
+  const lessonOfTrips = lessonOn(
+    "trips",
+    "enumeration",
+    {
+      kind: "tree",
+      scene_schema: 1,
+      scenes: { trips: { scene: trips, key: 4 } },
+    },
+    [
+      // The bus grown by the view: its leaves are parts, to hint at and to tap.
+      step({
+        view: { scene: "trips", moves: grownBus },
+        hint: { handle: "highlight", arguments: { parts: ["bus.kite", "bus.drum"] } },
+        marks: cross([{ place: "bus.drum", mark: "cross_out" }]),
+      }),
+      // The bus not grown: no leaf of it is laid, whatever the step names.
+      step({
+        view: { scene: "trips", moves: [] },
+        hint: { handle: "highlight", arguments: { parts: ["bus.kite"] } },
+      }),
+      // A leaf laid that the tap takes is one tap_on names: the tap rests on the state, too. A stage
+      // of its own, as the crosses of the first step would stay fixed on its stage.
+      step({
+        stage: "box",
+        view: { scene: "trips", moves: grownBus },
+        marks: cross([{ place: "bus.drum", mark: "cross_out" }], ["bus.kite"]),
+      }),
+      // A move of the view refused: the refusal is the finding, not each leaf the step names.
+      step({
+        stage: "fork",
+        view: { scene: "trips", moves: [{ grow: "boat" }] },
+        hint: { handle: "highlight", arguments: { parts: ["bus.kite"] } },
+        marks: cross([{ place: "bus.drum", mark: "cross_out" }], ["bus.kite"]),
+      }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfTrips), [
+    "lessons/trips.yaml segment 1 step 2: widget.parts: hint names bus.kite, which is no part of the scene trips",
+    "lessons/trips.yaml segment 1 step 3: widget.parts: marks expect a tap on bus.drum, which tap_on does not name",
+    'lessons/trips.yaml segment 1 step 4 view.moves move 1: widget.moves: the move {"grow":"boat"} is refused: no-node',
+  ]);
+});
+
 test("a task whose key the proof does not map to, with no goal, or a walkthrough's scene, by any goal, is refused", async (t) => {
   const walkthrough = scene({ table: undefined });
   const { folder } = moduleOf(
