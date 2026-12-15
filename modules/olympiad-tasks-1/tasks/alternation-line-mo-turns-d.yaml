@@ -1,0 +1,81 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind line, the
+# twin of the topic's task alternation-gears-a-to-f-told: the widget draws its six gears A to F in a
+# row in the colours of the task's solution, a knob on D's hub as the statement does not tell which
+# way Mo turns it, and the child draws with the pen before tapping the letters beside the sheet;
+# nothing of the drawing is checked. Each option's key is the places of the gears it names. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: alternation-line-mo-turns-d
+statement:
+  - text: Six gears A to F stand in a row. Each touches the next. Gears that touch turn opposite ways. Mo turns gear D. Which other gears turn the same way as D?
+givens:
+  - Six gears A to F stand in a row
+  - Each gear touches the next
+  - Gears that touch turn opposite ways
+  - Mo turns gear D
+unknown: Which other gears turn the same way as gear D.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 6
+      first: 1
+      gears:
+        driver: 4
+        looks:
+          - {color: red, letter: A}
+          - {color: blue, letter: B}
+          - {color: green, letter: C}
+          - {color: yellow, letter: D}
+          - {color: purple, letter: E}
+          - {color: orange, letter: F}
+    operations:
+      turn: {}
+    goal:
+      gears: {like: 4}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["A, C and E", B and F, "B, C, E and F", C and E, F]
+        check:
+          kind: choice
+          key: B and F
+          option_keys:
+            - {option: "A, C and E", key: ["1", "3", "5"]}
+            - {option: B and F, key: ["2", "6"]}
+            - {option: "B, C, E and F", key: ["2", "3", "5", "6"]}
+            - {option: C and E, key: ["3", "5"]}
+            - {option: F, key: ["6"]}
+          trap_values:
+            - value: C and E
+              trap: gears-same-way
+              text: Those touch D, so they turn back.
+            - value: A, C and E
+              trap: answered-other-question
+              text: Those turn the other way from D.
+            - value: F
+              trap: ignored-condition
+              text: Look on both sides of D.
+            - value: B, C, E and F
+              trap: gears-same-way
+              text: C and E touch D. Check them.
+    simpler_case: Three gears A, B and C stand in a row, and Mo turns gear B. Which gears turn the other way from B?
+leading_question: Which way do C and E turn, next to D?
+techniques:
+  - look-for-pattern
+  - point
+  - act-it-out
+class: every-other-one
+leak_phrases:
+  - B and F turn
+  - B and F, like D
+solution:
+  - text: Gears that touch turn opposite ways. C and E touch D, so they turn the other way. B and F touch C and E, so they turn like D. A touches B, so it turns like C. So B and F turn the same way as D.
+skills:
+  primary:
+    - alternation
+band: grade-1
+difficulty: 3

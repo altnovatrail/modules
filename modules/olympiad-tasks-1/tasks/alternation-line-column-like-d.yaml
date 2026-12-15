@@ -1,0 +1,76 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind line, the
+# twin of the topic's task alternation-gear-column-like-d: the widget draws its four gears upright,
+# a column whose first place is its bottom, D green, C blue, B yellow and A red with its arrow on
+# top, and the child draws with the pen before tapping the letters beside the sheet; nothing of
+# the drawing is checked. Each option's key is the places of the gears it names, A on place 4. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: alternation-line-column-like-d
+statement:
+  - text: The top gear turns as its arrow shows. Which gears turn the same way as gear D?
+unknown: Which gears turn the same way as gear D.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 4
+      first: 1
+      vertical: true
+      gears:
+        driver: 4
+        way: clockwise
+        looks:
+          - {color: green, letter: D}
+          - {color: blue, letter: C}
+          - {color: yellow, letter: B}
+          - {color: red, letter: A}
+    operations:
+      turn: {}
+    goal:
+      gears: {like: 1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, A and C, "A, B and C", B, C]
+        check:
+          kind: choice
+          key: B
+          option_keys:
+            - {option: A, key: ["4"]}
+            - {option: A and C, key: ["2", "4"]}
+            - {option: "A, B and C", key: ["2", "3", "4"]}
+            - {option: B, key: ["3"]}
+            - {option: C, key: ["2"]}
+          trap_values:
+            - value: C
+              trap: gears-same-way
+              text: Gears that touch turn opposite ways.
+            - value: A and C
+              trap: answered-other-question
+              text: Those turn the other way from D.
+            - value: A
+              trap: answered-other-question
+              text: A turns the other way from D.
+            - value: A, B and C
+              trap: gears-same-way
+              text: The whole chain does not turn one way.
+    simpler_case: Three gears touch in a column. Which gear turns like the bottom one?
+leading_question: Which way does gear D turn?
+techniques:
+  - point
+  - act-it-out
+  - look-for-pattern
+class: every-other-one
+leak_phrases:
+  - only B
+  - B turns like D
+solution:
+  - text: A turns clockwise, so B turns anticlockwise, C clockwise and D anticlockwise. Only B turns like D.
+skills:
+  primary:
+    - alternation
+band: grade-1
+difficulty: 2
