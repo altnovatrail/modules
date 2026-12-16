@@ -8,13 +8,15 @@
 // <folder>, widgets/ by default, holds the release's SHA256SUMS and withdrawn-bundles.json, as
 // just widgets-verify holds them to the release's signature; the gate reads no network. With
 // --write it writes the scene vectors of each task whose answer is its widget's state, which it
-// otherwise holds to those it would write. It exits with 0 when every module passes, 1 when one is
-// refused, each finding with the ID of its rule, and 2 when it could not do its work.
+// otherwise holds to those it would write. shown.yaml beside it keeps the parts a step shows on
+// purpose though a later step takes them, by the rule it opens with. It exits with 0 when every
+// module passes, 1 when one is refused, each finding with the ID of its rule, and 2 when it could
+// not do its work.
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalKey } from "@altnovatrail/widgets/cores/key";
 import type { Json, Kind, SceneError } from "@altnovatrail/widgets/cores/kind";
@@ -135,6 +137,52 @@ export function readRelease(folder: string, widgets: Widgets): Map<string, strin
     throw new GateError(`${withdrawn}: not the withdrawn-bundles.json that ${sumsFile} lists`);
   }
   return sums;
+}
+
+/**
+ * Parts a step shows on purpose though a later step of its stage takes them by its tap: those its
+ * fork's options are compared with, `fork`, or those its own moves take toward the state it
+ * expects, `move`, which no kind reports. `step` names the step as a finding does.
+ */
+export interface Shown {
+  readonly module: string;
+  readonly step: string;
+  readonly parts: readonly string[];
+  readonly why: "fork" | "move";
+}
+
+/**
+ * The parts steps show on purpose, from the gate's file beside it; with no file, none. A step has
+ * one entry at most, so that each part it keeps has one reason.
+ */
+export function readShown(file = join(import.meta.dirname, "shown.yaml")): Shown[] {
+  if (!existsSync(file)) return [];
+  const read = readYaml<unknown>(file) ?? [];
+  if (!Array.isArray(read)) throw new GateError(`${file}: not a list of entries`);
+  return read.map((entry: Partial<Shown>, at) => {
+    const strings = (value: unknown) =>
+      Array.isArray(value) && value.length > 0 && value.every((id) => typeof id === "string");
+    if (
+      typeof entry?.module !== "string" ||
+      typeof entry.step !== "string" ||
+      !strings(entry.parts) ||
+      (entry.why !== "fork" && entry.why !== "move")
+    )
+      throw new GateError(
+        `${file} entry ${at + 1}: module, step, parts and why, fork or move, each as the file's opening says`,
+      );
+    if (
+      read
+        .slice(0, at)
+        .some(
+          (other: Partial<Shown>) => other?.module === entry.module && other?.step === entry.step,
+        )
+    )
+      throw new GateError(
+        `${file} entry ${at + 1}: a second entry of ${entry.module} ${entry.step}`,
+      );
+    return entry as Shown;
+  });
 }
 
 // The shapes of a module's files that the gate reads; module-kit has held them to the format.
@@ -448,6 +496,102 @@ function checkStep(
   return position;
 }
 
+/** The parts a step names itself: those it highlights, its places, its tap_on and its hint's. */
+function namedBy(step: Step): string[] {
+  const hinted = (step.hint?.arguments as { parts?: unknown } | undefined)?.parts;
+  return [
+    ...(step.view.parts ?? []),
+    ...(step.marks?.places ?? []).map((p) => p.place),
+    ...(step.marks?.lays ?? []).map((laid) => laid.place),
+    ...(step.marks?.wrong ?? []).map((entry) => entry.place),
+    ...(step.marks?.tap_on ?? []),
+    ...(Array.isArray(hinted) ? (hinted as string[]) : []),
+  ];
+}
+
+/**
+ * A step shows no part, by its ID, that the tap of a later step of its stage on its scene takes and
+ * its own tap does not, where the kind hides the part with no part the step names itself, as the learner would
+ * tap the answer in place of the step. A part the kind cannot hide stays, as does one whose hiding
+ * takes a part the step names — a gap of a line takes every place after it —, and one that its
+ * entry of shown.yaml keeps, whose use it adds to used. The parts are those of the state the step's
+ * view lays, from checkStep; a step whose parts cannot be read, for a finding of its own, goes into
+ * unread, and its entry keeps what it lists.
+ */
+function checkHideLater(
+  steps: readonly Step[],
+  at: number,
+  where: string,
+  loaded: LoadedKind,
+  proven: ReadonlyMap<string, Proven>,
+  laid: Json | undefined,
+  shown: readonly Shown[],
+  used: Map<Shown, Set<string>>,
+  unread: Set<string>,
+  out: Finding[],
+): void {
+  const step = steps[at]!;
+  const entries = shown.filter((entry) => entry.step === where);
+  for (const entry of entries) {
+    if (entry.why === "fork" ? step.fork === undefined : step.state === undefined)
+      out.push({
+        rule: "widget.shown",
+        where,
+        message: `shown.yaml keeps parts for the ${entry.why === "fork" ? "fork of a step with none" : "own moves of a step that expects no state"}`,
+      });
+  }
+  const scene = proven.get(step.view.scene);
+  if (scene === undefined || laid === undefined || loaded.parts === undefined) {
+    unread.add(where);
+    return;
+  }
+  const taken = new Map<string, number>();
+  for (let next = at + 1; next < steps.length; next++) {
+    const later = steps[next]!;
+    if ((later.stage ?? "") !== (step.stage ?? "") || later.view.scene !== step.view.scene)
+      continue;
+    for (const id of later.marks?.tap_on ?? []) if (!taken.has(id)) taken.set(id, next + 1);
+  }
+  if (taken.size === 0) return;
+  const hidden = step.view.hidden ?? [];
+  const partsOf = loaded.parts;
+  const shownNow = new Set(partsOf(scene.scene, hidden, laid).map((part) => part.id));
+  const own = new Set(step.marks?.tap_on ?? []);
+  const named = namedBy(step).filter((id) => shownNow.has(id));
+  const afterHiding = new Map<string, Set<string>>();
+  const without = (id: string) => {
+    let after = afterHiding.get(id);
+    if (after === undefined) {
+      after = new Set(partsOf(scene.scene, [...hidden, id], laid).map((part) => part.id));
+      afterHiding.set(id, after);
+    }
+    return after;
+  };
+  const hides = (by: string, id: string) =>
+    !without(by).has(id) && named.every((name) => without(by).has(name));
+  const refused = new Map<number, string[]>();
+  for (const [id, by] of taken) {
+    if (own.has(id) || !shownNow.has(id)) continue;
+    // A part the kind hides only with another, as a cell of cards with its column, is hidden by the
+    // part that takes the fewest with it.
+    const with_ = hides(id, id)
+      ? id
+      : [...shownNow]
+          .filter((other) => other !== id && hides(other, id))
+          .sort((a, b) => without(b).size - without(a).size || (a < b ? -1 : 1))[0];
+    if (with_ === undefined) continue;
+    const entry = entries.find((e) => e.parts.includes(id));
+    if (entry !== undefined) used.set(entry, (used.get(entry) ?? new Set()).add(id));
+    else refused.set(by, [...(refused.get(by) ?? []), with_ === id ? id : `${id} (with ${with_})`]);
+  }
+  for (const [by, ids] of refused)
+    out.push({
+      rule: "widget.hide-later",
+      where,
+      message: `the view shows ${ids.join(", ")}, which step ${by} takes by its tap and the kind hides: view.hidden names each, or the part it goes with, or shown.yaml keeps it`,
+    });
+}
+
 /**
  * A step's tap lands only on the parts its tap_on names, each by its ID: a part the kind lays
  * inside one it names takes none, so that the step, not an area, says whether a tap rings a group
@@ -693,8 +837,12 @@ export async function checkModule(
   widgets: Widgets,
   sums: ReadonlyMap<string, string>,
   write = false,
+  shown: readonly Shown[] = [],
 ): Promise<Finding[]> {
   const out: Finding[] = [];
+  const mine = shown.filter((entry) => entry.module === basename(resolve(folder)));
+  const used = new Map<Shown, Set<string>>();
+  const unread = new Set<string>();
   const uses = new Map<string, Set<number>>();
   const use = (kind: string, schema: number) =>
     uses.set(kind, (uses.get(kind) ?? new Set()).add(schema));
@@ -715,6 +863,8 @@ export async function checkModule(
           where,
           message: `widgets ${widgets.version} has no kind ${interactive.kind}`,
         });
+        for (const at of interactive.walkthrough.steps.keys())
+          unread.add(`${where} step ${at + 1}`);
         continue;
       }
       use(interactive.kind, interactive.scene_schema);
@@ -731,7 +881,8 @@ export async function checkModule(
       }
       const handles = handlesOf(folder, interactive.kind);
       const stays = new Map<string, Map<string, string | undefined>>();
-      for (const [at, step] of interactive.walkthrough.steps.entries()) {
+      const steps = interactive.walkthrough.steps;
+      for (const [at, step] of steps.entries()) {
         const laid = checkStep(
           step,
           `${where} step ${at + 1}`,
@@ -743,11 +894,32 @@ export async function checkModule(
         );
         const earlier = stays.get(step.stage ?? "") ?? new Map<string, string | undefined>();
         checkTapOn(step, `${where} step ${at + 1}`, loaded, proven, earlier, laid, out);
+        checkHideLater(
+          steps,
+          at,
+          `${where} step ${at + 1}`,
+          loaded,
+          proven,
+          laid,
+          mine,
+          used,
+          unread,
+          out,
+        );
         for (const entry of [...(step.marks?.places ?? []), ...(step.marks?.lays ?? [])])
           earlier.set(entry.place, entry.mark);
         stays.set(step.stage ?? "", earlier);
       }
     }
+  }
+
+  for (const entry of mine.filter((e) => !unread.has(e.step))) {
+    for (const id of entry.parts.filter((part) => !used.get(entry)?.has(part)))
+      out.push({
+        rule: "widget.shown",
+        where: entry.step,
+        message: `shown.yaml keeps ${id}, which the step would not show against the rule`,
+      });
   }
 
   for (const file of yamlFiles(join(folder, "tasks"))) {
@@ -850,6 +1022,7 @@ export async function checkModule(
 export async function main(
   args: readonly string[],
   widgets: Widgets = installedWidgets(),
+  shownFile?: string,
 ): Promise<number> {
   let write = false;
   let release = "widgets";
@@ -873,9 +1046,16 @@ export async function main(
   }
   try {
     const sums = readRelease(release, widgets);
+    const shown = readShown(shownFile);
     let refused = false;
+    for (const entry of shown) {
+      if (!existsSync(join(import.meta.dirname, "..", "..", "modules", entry.module))) {
+        console.error(`shown.yaml: ${entry.step}: widget.shown: no module ${entry.module}`);
+        refused = true;
+      }
+    }
     for (const folder of modules) {
-      const findings = await checkModule(folder, widgets, sums, write);
+      const findings = await checkModule(folder, widgets, sums, write, shown);
       for (const f of findings) console.error(`${folder}: ${f.where}: ${f.rule}: ${f.message}`);
       if (findings.length > 0) refused = true;
       else console.log(`${folder}: the kinds of widgets ${widgets.version} accept it`);

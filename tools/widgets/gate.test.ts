@@ -3,7 +3,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { stringify } from "yaml";
+import { parse, stringify } from "yaml";
 import {
   checkModule,
   type Finding,
@@ -11,7 +11,9 @@ import {
   installedWidgets,
   main,
   readRelease,
+  readShown,
   readSums,
+  type Shown,
   sceneVectors,
   type Widgets,
 } from "./gate.ts";
@@ -167,7 +169,8 @@ async function gistsOf(t: { after: (fn: () => void) => void }, oneLesson: object
 }
 
 test("the module of grade 1 passes the gate, with its lesson and its tasks on cards", async () => {
-  assert.deepEqual(await checkModule(join(ROOT, "modules", "olympiad-tasks-1"), widgets, sums), []);
+  const folder = join(ROOT, "modules", "olympiad-tasks-1");
+  assert.deepEqual(await checkModule(folder, widgets, sums, false, readShown()), []);
 });
 
 test("a module with no lesson over a widget and no task on one has nothing to check", async () => {
@@ -522,6 +525,131 @@ test("a part hidden is one the kind hides, one part stays shown, and a step name
   assert.deepEqual(rules(await checkModule(bare.folder, hidesAll, sums)), [
     "lessons/signs.yaml segment 1 step 1: widget.hidden",
   ]);
+});
+
+/** Four cards under a table of two columns, horns and hat, whose cells a tap of tick fills. */
+const twoColumns = {
+  signs: {
+    scene: scene({
+      table: {
+        columns: [
+          { id: "horns", label: "horns", sign: "horns", is: "yes" },
+          { id: "hat", label: "hat", sign: "hat", is: "yes" },
+        ],
+      },
+    }),
+    key: ["B"],
+  },
+};
+const HORNS = ["cell:A:horns", "cell:B:horns"];
+const tickHorns = step({
+  marks: {
+    tap: "tick",
+    tap_on: HORNS,
+    places: [{ place: "cell:B:horns", mark: "tick" }],
+    otherwise: "No.",
+  },
+});
+
+test("a step hides what a later step of its stage taps and the kind hides, alone or with another, but what it names itself", async (t) => {
+  const { folder } = moduleOf(t, [
+    lesson(
+      [
+        step({ stage: "riddle" }),
+        step(),
+        step({ view: { scene: "signs", moves: [], hidden: ["col:horns"] } }),
+        step({ view: { scene: "signs", moves: [], parts: ["cell:A:horns"] } }),
+        tickHorns,
+      ],
+      twoColumns,
+    ),
+  ]);
+  const findings = await checkModule(folder, widgets, sums);
+  assert.deepEqual(rules(findings), ["lessons/signs.yaml segment 1 step 2: widget.hide-later"]);
+  const elsewhere = moduleOf(t, [
+    lesson([step(), { ...tickHorns, view: { scene: "other", moves: [] } }], {
+      ...twoColumns,
+      other: twoColumns.signs,
+    }),
+  ]);
+  assert.deepEqual(await checkModule(elsewhere.folder, widgets, sums), []);
+  assert.match(
+    findings[0]!.message,
+    /shows cell:A:horns \(with col:horns\), cell:B:horns \(with col:horns\), which step 5 takes/,
+  );
+});
+
+test("shown.yaml keeps parts for a fork or a step's own moves, and an entry that keeps nothing is refused", async (t) => {
+  const { folder } = moduleOf(t, [
+    lesson(
+      [step({ fork: { options: [{ text: "B", right: true }, { text: "C" }] } }), step(), tickHorns],
+      twoColumns,
+    ),
+  ]);
+  const at = (n: number) => `lessons/signs.yaml segment 1 step ${n}`;
+  const shown: Shown[] = [
+    { module: "module", step: at(1), parts: HORNS, why: "fork" },
+    { module: "module", step: at(2), parts: [...HORNS, "D"], why: "move" },
+    { module: "module", step: at(3), parts: ["A"], why: "fork" },
+    { module: "module", step: at(9), parts: ["A"], why: "fork" },
+    { module: "another", step: at(2), parts: ["A"], why: "fork" },
+  ];
+  const findings = await checkModule(folder, widgets, sums, false, shown);
+  const unread = moduleOf(t, [
+    lesson([step({ view: { scene: "signs", moves: [{ fly: true }] } }), tickHorns], twoColumns),
+  ]);
+  assert.deepEqual(
+    rules(await checkModule(unread.folder, widgets, sums, false, [{ ...shown[0]!, why: "move" }])),
+    [
+      "lessons/signs.yaml segment 1 step 1 view.moves move 1: widget.moves",
+      "lessons/signs.yaml segment 1 step 1: widget.shown",
+    ],
+  );
+  assert.deepEqual(
+    findings.map((f) => `${f.where}: ${f.rule}: ${f.message}`),
+    [
+      `${at(2)}: widget.shown: shown.yaml keeps parts for the own moves of a step that expects no state`,
+      `${at(3)}: widget.shown: shown.yaml keeps parts for the fork of a step with none`,
+      `${at(2)}: widget.shown: shown.yaml keeps D, which the step would not show against the rule`,
+      `${at(3)}: widget.shown: shown.yaml keeps A, which the step would not show against the rule`,
+      `${at(9)}: widget.shown: shown.yaml keeps A, which the step would not show against the rule`,
+    ],
+  );
+});
+
+test("shown.yaml is read as a list of entries, none with no file, and a bad entry stops the gate", (t) => {
+  assert.ok(Array.isArray(readShown()));
+  const root = temporary(t);
+  assert.deepEqual(readShown(join(root, "none.yaml")), []);
+  const file = join(root, "shown.yaml");
+  writeFileSync(file, "module: olympiad-tasks-1\n");
+  assert.throws(() => readShown(file), GateError);
+  writeFileSync(file, "- {module: m, step: s, parts: [], why: fork}\n");
+  assert.throws(() => readShown(file), /entry 1/);
+  writeFileSync(file, "- {module: m, step: s, parts: [a], why: tap}\n");
+  assert.throws(() => readShown(file), /entry 1/);
+  writeFileSync(file, "- {module: m, step: s, parts: [a], why: fork}\n".repeat(2));
+  assert.throws(() => readShown(file), /entry 2: a second entry/);
+  writeFileSync(file, "- {module: m, step: s, parts: [a], why: move}\n");
+  assert.deepEqual(readShown(file), [{ module: "m", step: "s", parts: ["a"], why: "move" }]);
+});
+
+test("count-objects with no parts hidden on the steps of its key before the tap is refused", async (t) => {
+  const folder = join(temporary(t), "olympiad-tasks-1");
+  cpSync(join(ROOT, "modules", "olympiad-tasks-1"), folder, { recursive: true });
+  const file = join(folder, "lessons", "count-objects.yaml");
+  const lesson = parse(readFileSync(file, "utf8"));
+  const steps = lesson.segments[0].interactive.walkthrough.steps as {
+    view: { hidden?: string[] };
+  }[];
+  const bare = steps.flatMap((s, at) => (s.view.hidden?.includes("n3") ? [at + 1] : []));
+  for (const at of bare) delete steps[at - 1]!.view.hidden;
+  writeFileSync(file, stringify(lesson));
+  assert.ok(bare.length > 0);
+  assert.deepEqual(
+    rules(await checkModule(folder, widgets, sums, false, readShown())),
+    bare.map((at) => `lessons/count-objects.yaml segment 1 step ${at}: widget.hide-later`),
+  );
 });
 
 test("a state that is none, one never reached, one that meets no goal, and a step's own wrong key are refused", async (t) => {
@@ -1018,6 +1146,10 @@ test("the command says each finding and exits with 0, 1 or 2", async (t) => {
   const bad = moduleOf(t, [lesson([step()], { signs: { scene: scene(), key: ["A"] } })]);
   assert.equal(await main(["--release", bad.release, bad.folder], widgets), 1);
   assert.match(errors.at(-1)!, /widget\.key/);
+  const shownFile = join(temporary(t), "shown.yaml");
+  writeFileSync(shownFile, "- {module: gone, step: s, parts: [a], why: fork}\n");
+  assert.equal(await main(["--release", good.release, good.folder], widgets, shownFile), 1);
+  assert.match(errors.at(-1)!, /^shown\.yaml: s: widget\.shown: no module gone$/);
   const state = moduleOf(t, [], [stateTask("tap-b")]);
   assert.equal(await main(["--write", "--release", state.release, state.folder], widgets), 0);
   assert.equal(await main(["--release", join(state.release, "none"), state.folder], widgets), 2);
