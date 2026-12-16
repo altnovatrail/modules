@@ -1393,6 +1393,210 @@ _widgets-sums release copy:
     fi
     echo "widgets: "{{quote(copy)}}" is the release's SHA256SUMS"
 
+# spec's xrepo ship runs this by .github/pins.json once it has verified the release <tag> of
+# widgets and raised package.json to its package: the folder holds the release's SHA256SUMS, its
+# signature and the files the pins name, each held to its sum. It refuses, before it writes
+# anything, a tag package.json does not pin and a release without a file that modules keeps.
+# Lay widgets/ and each module's widgets/<kind>.* anew from the verified files of widgets <tag>.
+pin-widgets tag folder:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    folder={{quote(folder)}}
+    pinned=$(jq -r '.devDependencies["@altnovatrail/widgets"] // ""' package.json)
+    if [[ "v${pinned}" != {{quote(tag)}} ]]; then
+        echo "pin-widgets: package.json pins @altnovatrail/widgets ${pinned:-at no version}, not "{{quote(tag)}} >&2
+        exit 1
+    fi
+    mapfile -t kept < <(git ls-files -- widgets/withdrawn-bundles.json ':(glob)modules/*/widgets/*')
+    missing=()
+    for file in widgets/SHA256SUMS "${kept[@]}"; do
+        if [[ ! -f "${folder}/$(basename "$file")" ]]; then missing+=("$(basename "$file")"); fi
+    done
+    if ((${#missing[@]})); then
+        echo "pin-widgets: the files of widgets "{{quote(tag)}}" hold no ${missing[*]}, which modules keeps" >&2
+        exit 1
+    fi
+    for file in "${kept[@]}"; do cp "${folder}/$(basename "$file")" "$file"; done
+    cp "${folder}/SHA256SUMS" widgets/SHA256SUMS
+    echo "pin-widgets: widgets/ and ${#kept[@]} files of widgets "{{quote(tag)}}
+
+# pin-module-kit and pin-canvas are what spec's xrepo ship runs by .github/pins.json once it has
+# verified a release of module-kit or of canvas: the folder holds the release's SHA256SUMS, its
+# signature and the files the pins name, each held to its sum. Each lays the release's file where
+# the stage installs it — module-kit's binary over the one on the PATH, canvas's generator beside
+# the others by its tag —, by sudo where the user may not write, so that the checks after the pin
+# run the release with no rebuild, then writes its tag and sums into the Dockerfile, which the next
+# rebuild installs from. Each refuses, before it writes anything, a tag that is no vX.Y.Z and a file
+# the folder lacks or holds otherwise than its SHA256SUMS lists; the same tag writes the same again.
+# A pin of module-kit taken back leaves the container on its binary, which _pinned-module-kit then
+# names: a rebuild, or pin-module-kit of the tag before, lays the pinned one again.
+# Raise module-kit's CLI to a release, from a folder of its verified files.
+pin-module-kit tag folder:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tag={{quote(tag)}}
+    folder={{quote(folder)}}
+    if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "pin-module-kit: ${tag} is no tag vX.Y.Z of a release of module-kit" >&2
+        exit 1
+    fi
+    if ! installed=$(command -v module-kit); then
+        echo "pin-module-kit: there is no module-kit on the PATH to lay the release over; the stage toolchain-core installs it" >&2
+        exit 1
+    fi
+    arch=$(dpkg --print-architecture)
+    if [[ "$arch" != amd64 && "$arch" != arm64 ]]; then
+        echo "pin-module-kit: module-kit has no linux binary for ${arch}" >&2
+        exit 1
+    fi
+    amd64=$({{quote(just_executable())}} _listed "$folder" "module-kit_${tag}_linux_amd64")
+    arm64=$({{quote(just_executable())}} _listed "$folder" "module-kit_${tag}_linux_arm64")
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    install -m 0755 "${folder}/module-kit_${tag}_linux_${arch}" "${work}/module-kit"
+    version=$("${work}/module-kit" --version | sed -n 1p) || true
+    if [ "$version" != "module-kit ${tag}" ]; then
+        echo "pin-module-kit: the binary of ${tag} says \"${version}\", not module-kit ${tag}" >&2
+        exit 1
+    fi
+    for name in MODULE_KIT_VERSION MODULE_KIT_SHA256_AMD64 MODULE_KIT_SHA256_ARM64; do
+        {{quote(just_executable())}} _dockerfile-arg .devcontainer/Dockerfile "$name" > /dev/null
+    done
+    {{quote(just_executable())}} _lay "${work}/module-kit" "$installed" 0755
+    {{quote(just_executable())}} _set-args .devcontainer/Dockerfile "MODULE_KIT_VERSION=${tag}" \
+        "MODULE_KIT_SHA256_AMD64=${amd64}" "MODULE_KIT_SHA256_ARM64=${arm64}"
+    {{quote(just_executable())}} _pinned-module-kit
+    echo "pin-module-kit: module-kit ${tag} in .devcontainer/Dockerfile and at ${installed}"
+
+# Raise canvas's generator of synthetic samples to a release, from a folder of its verified files.
+pin-canvas tag folder:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tag={{quote(tag)}}
+    folder={{quote(folder)}}
+    lib={{quote(canvas_lib)}}
+    if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "pin-canvas: ${tag} is no tag vX.Y.Z of a release of canvas" >&2
+        exit 1
+    fi
+    if [ -L "$lib" ] || [ ! -d "$lib" ]; then
+        echo "pin-canvas: ${lib} is no folder to lay the generator in; the stage toolchain installs it" >&2
+        exit 1
+    fi
+    name="synthetic-module_${tag}.mjs"
+    sum=$({{quote(just_executable())}} _listed "$folder" "$name")
+    for arg in CANVAS_VERSION CANVAS_SYNTHETIC_SHA256; do
+        {{quote(just_executable())}} _dockerfile-arg .devcontainer/Dockerfile "$arg" > /dev/null
+    done
+    {{quote(just_executable())}} _lay "${folder}/${name}" "${lib}/${name}" 0644
+    {{quote(just_executable())}} _set-args .devcontainer/Dockerfile "CANVAS_VERSION=${tag}" "CANVAS_SYNTHETIC_SHA256=${sum}"
+    {{quote(just_executable())}} _generator > /dev/null
+    echo "pin-canvas: canvas ${tag} in .devcontainer/Dockerfile and at ${lib}/${name}"
+
+# The sum of a file of a release, printed once SHA256SUMS in the folder lists it once, by 64
+# lowercase hexadecimal digits, and the folder holds the file, a regular one with that sum.
+[private]
+_listed folder name:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    folder={{quote(folder)}}
+    name={{quote(name)}}
+    if [ -L "${folder}/SHA256SUMS" ] || [ ! -f "${folder}/SHA256SUMS" ]; then
+        echo "_listed: ${folder} holds no SHA256SUMS" >&2
+        exit 1
+    fi
+    listed=$(awk -v name="$name" '$2 == name || $2 == "*" name { print $1 }' "${folder}/SHA256SUMS")
+    count=$(grep -c . <<< "$listed" || true)
+    if [ "$count" -ne 1 ] || ! [[ "$listed" =~ ^[0-9a-f]{64}$ ]]; then
+        echo "_listed: SHA256SUMS lists ${name} not once by a sha256 but ${count} times" >&2
+        exit 1
+    fi
+    if [ -L "${folder}/${name}" ] || [ ! -f "${folder}/${name}" ]; then
+        echo "_listed: ${folder} holds no file ${name}" >&2
+        exit 1
+    fi
+    sum=$(sha256sum < "${folder}/${name}" | cut -d ' ' -f 1)
+    if [ "$sum" != "$listed" ]; then
+        echo "_listed: ${name} is ${sum}, and SHA256SUMS lists ${listed}" >&2
+        exit 1
+    fi
+    echo "$listed"
+
+# Each `ARG <name>=<value>` given written into a Dockerfile that sets each once, all of them or,
+# when one is not set once or a value is no tag or sum, none.
+[private]
+[positional-arguments]
+_set-args dockerfile +args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dockerfile=$1
+    shift
+    script=()
+    for arg in "$@"; do
+        name=${arg%%=*} value=${arg#*=}
+        {{quote(just_executable())}} _dockerfile-arg "$dockerfile" "$name" > /dev/null
+        if ! [[ "$name" =~ ^[A-Z0-9_]+$ && "$value" =~ ^(v[0-9]+\.[0-9]+\.[0-9]+|[0-9a-f]{64})$ ]]; then
+            echo "_set-args: ${arg} is no ARG with a tag or a sha256" >&2
+            exit 1
+        fi
+        script+=(-e "s/^ARG ${name}=.*$/ARG ${name}=${value}/")
+    done
+    sed -i "${script[@]}" "$dockerfile"
+
+# A file laid over another of the stage, with the mode given: by sudo where the user may not write
+# there, as in the folders the Dockerfile installs into.
+[private]
+_lay from to mode:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    to={{quote(to)}}
+    if [ -w "$(dirname "$to")" ] && { [ ! -e "$to" ] || [ -w "$to" ]; }; then
+        install -m {{quote(mode)}} {{quote(from)}} "$to"
+    else
+        sudo -n install -m {{quote(mode)}} {{quote(from)}} "$to"
+    fi
+
+# The remote of sim that pin-sim reads the tags of; the tests name a repository of their own.
+sim_remote := env("SIM_REMOTE", "https://github.com/altnovatrail/sim")
+
+# spec's xrepo ship runs this by .github/pins.json on a release of sim, of which it needs no file:
+# SIM_TAG and SIM_COMMIT of ci.yml are the tag and the commit it is on, read by git ls-remote as
+# the job "Gate" reads them. It refuses, before it writes anything, a tag that is no vX.Y.Z or that
+# sim does not have; the same tag writes the same again.
+# Raise the gate of sim in ci.yml to a release, by its tag and its commit.
+pin-sim tag folder:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    tag={{quote(tag)}}
+    ci=.github/workflows/ci.yml
+    if ! [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+        echo "pin-sim: ${tag} is no tag vX.Y.Z of a release of sim" >&2
+        exit 1
+    fi
+    if ! tags=$(GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 GIT_TERMINAL_PROMPT=0 \
+        git ls-remote {{quote(sim_remote)}} "refs/tags/${tag}" "refs/tags/${tag}^{}"); then
+        echo "pin-sim: the tags of sim cannot be read" >&2
+        exit 1
+    fi
+    tagged=$(awk -v ref="refs/tags/${tag}^{}" '$2 == ref { print $1 }' <<< "$tags")
+    if [ -z "$tagged" ]; then
+        tagged=$(awk '{ print $1 }' <<< "$tags")
+    fi
+    if ! [[ "$tagged" =~ ^[0-9a-f]{40}$ ]]; then
+        echo "pin-sim: sim has no tag ${tag}" >&2
+        exit 1
+    fi
+    for name in SIM_TAG SIM_COMMIT; do
+        count=$(grep -cE "^[[:space:]]*${name}:[[:space:]]" "$ci" || true)
+        if [ "$count" -ne 1 ]; then
+            echo "pin-sim: ${ci} sets ${name} not once but ${count} times" >&2
+            exit 1
+        fi
+    done
+    sed -i -E -e "s/^([[:space:]]*SIM_TAG:[[:space:]]*).*$/\1${tag}/" \
+        -e "s/^([[:space:]]*SIM_COMMIT:[[:space:]]*).*$/\1${tagged}/" "$ci"
+    echo "pin-sim: sim ${tag} at ${tagged} in ${ci}"
+
 # The tests run this same just, and the module-kit on the PATH: the toolchain stage's. Those of
 # eval-check run spec's sample-check too, from the spec/ submodule, which installs its tools from
 # their lock file through npm once, as docs-check-repo does.
