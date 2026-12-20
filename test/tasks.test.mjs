@@ -28,15 +28,15 @@ test("every package is pinned to an exact version", () => {
 });
 
 // The recipe refuses what it cannot do before it installs a package: the converter, the gates, the
-// review page, the stamp, the learner's view, the record and the pictures of techniques themselves
-// are tested by tools/tasks/convert.test.ts, tools/tasks/gates/*.test.ts, tools/tasks/page/*.test.ts,
-// tools/tasks/stamp.test.ts, tools/tasks/learner.test.ts, tools/tasks/record.test.ts and
-// tools/tasks/techniques.test.ts.
-test("just tasks builds, runs the gates, serves the review, stamps, writes the learner's view, records and draws techniques only, and only of a module with a source", (t) => {
+// review page, the stamp, the learner's view, the record, the pictures of techniques and the gate of
+// translations themselves are tested by tools/tasks/convert.test.ts, tools/tasks/gates/*.test.ts,
+// tools/tasks/page/*.test.ts, tools/tasks/stamp.test.ts, tools/tasks/learner.test.ts,
+// tools/tasks/record.test.ts, tools/tasks/techniques.test.ts and tools/tasks/translate.test.ts.
+test("just tasks builds, runs the gates, serves the review, stamps, writes the learner's view, records, draws techniques and translates only, and only of a module with a source", (t) => {
   const repo = repository(t);
   const other = run(repo, "tasks", ["draw", "olympiad-tasks-1"]);
   assert.equal(other.status, 2);
-  assert.match(other.stderr, /tasks: the command is build, gates, review, stamp, learner, record or techniques, not "draw"/);
+  assert.match(other.stderr, /tasks: the command is build, gates, review, stamp, learner, record, techniques or translate, not "draw"/);
   mkdirSync(join(repo, "modules", "olympiad-tasks-1"), { recursive: true });
   const unsourced = run(repo, "tasks", ["build", "olympiad-tasks-1"]);
   assert.equal(unsourced.status, 2);
@@ -54,6 +54,11 @@ test("just tasks builds, runs the gates, serves the review, stamps, writes the l
   const unrecorded = run(repo, "tasks", ["record", "olympiad-tasks-1"]);
   assert.equal(unrecorded.status, 2);
   assert.match(unrecorded.stderr, /tasks: record olympiad-tasks-1 needs a file of the results of an AI gate/);
+  for (const args of [[], ["--topic", "gears"]]) {
+    const unlanguaged = run(repo, "tasks", ["translate", "olympiad-tasks-1", ...args]);
+    assert.equal(unlanguaged.status, 2);
+    assert.match(unlanguaged.stderr, /tasks: translate olympiad-tasks-1 needs a language, as ru, before its options/);
+  }
 });
 
 test("just tasks-sources has nothing to check without sources", (t) => {

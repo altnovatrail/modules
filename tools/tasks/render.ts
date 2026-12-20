@@ -3,7 +3,7 @@
 // do not depend on the fonts of the machine that draws. The module format takes no SVG, and the
 // model that reads a learner's work reads none.
 
-import { noto, render } from "@altnovatrail/picture-kit";
+import { noto, render, type Say } from "@altnovatrail/picture-kit";
 import { Resvg, type ResvgRenderOptions } from "@resvg/resvg-js";
 import { FAMILY, FONT_FILES } from "./fonts.ts";
 
@@ -42,10 +42,10 @@ export function rasterise(svg: string): { png: Buffer; width: number; height: nu
 }
 
 /**
- * A scene drawn as PNG. picture-kit checks it first and throws its SceneError, with every
- * problem, for a scene its kind refuses.
+ * A scene drawn as PNG, in the language say names, English by default. picture-kit checks it first
+ * and throws its SceneError, with every problem, for a scene its kind refuses.
  */
-export function draw(scene: unknown): Picture {
-  const { svg, alt } = render(scene, noto);
+export function draw(scene: unknown, say?: Say): Picture {
+  const { svg, alt } = render(scene, noto, say);
   return { ...rasterise(svg), alt, svg };
 }

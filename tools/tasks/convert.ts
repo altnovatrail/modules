@@ -15,7 +15,11 @@
 // not write is removed by a build and refused by a check. A task written by hand, as a task on a
 // widget, has no mark, and the converter leaves it in place, unless the source gives a task of its
 // ID, which a build and a check refuse. The rest of the module — its manifest, catalogs, lessons —
-// is written by hand, and the converter reads only the band of its manifest.
+// is written by hand, and the converter reads only the band of its manifest and the languages it
+// names translations in. For each such language it writes the module's translations/<language>/
+// and the pictures the language draws in words of its own, media/translations/<language>/, from
+// the source's translation, as translation.ts says; a language the manifest does not name stays in
+// the source, however much of it is there.
 
 import { createHash } from "node:crypto";
 import {
@@ -27,11 +31,12 @@ import {
   readdirSync,
   readFileSync,
   readSync,
+  rmdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-kit";
+import { type Lang, SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
@@ -44,10 +49,32 @@ import {
   readSource,
   SourceError,
 } from "./source.ts";
+import {
+  languagesOf,
+  readDictionary,
+  TranslationError,
+  translationFiles,
+  walks,
+} from "./translation.ts";
 import { document, type Yaml } from "./yaml.ts";
 
 /** The text of the option "it cannot be told". */
 export const UNDECIDED = "It cannot be told";
+
+/** The words of the options Yes and No, of a truth. */
+export const YES = "Yes";
+export const NO = "No";
+
+/**
+ * The language a task is converted in other than the source's own: picture-kit's language, the
+ * texts its scenes write of their own in it, and the phrases of the options the converter words
+ * itself — UNDECIDED, YES and NO — each by its English text.
+ */
+export type Speech = {
+  lang: Lang;
+  texts: Readonly<Record<string, string>>;
+  phrases: Readonly<Record<string, string>>;
+};
 
 /** Where the module keeps the pictures the converter draws, from its media/. */
 export const PICTURES = "pictures";
@@ -107,15 +134,29 @@ function numberText(value: number, where: string, problems: string[]): string {
  * picture-kit's word for it, a text and a letter as they are, a truth as Yes or No, "it cannot be
  * told" as UNDECIDED, and a scene by its letter in the picture of choices.
  */
-export function optionTexts(options: readonly SourceOption[], where: string, problems: string[]) {
+export function optionTexts(
+  options: readonly SourceOption[],
+  where: string,
+  problems: string[],
+  speech?: Speech,
+) {
   let scenes = 0;
+  const phrase = (text: string, i: number) => {
+    if (speech === undefined) return text;
+    const words = speech.phrases[text];
+    if (words === undefined)
+      problems.push(
+        `${where}options[${i}]: the dictionary of ${speech.lang} has no phrase "${text}"`,
+      );
+    return words ?? text;
+  };
   return options.map((option, i) => {
     if ("number" in option) return numberText(option.number, `${where}options[${i}]`, problems);
-    if ("thing" in option) return capital(wordOf(option.thing as Thing));
+    if ("thing" in option) return capital(wordOf(option.thing as Thing, 1, speech?.lang ?? "en"));
     if ("text" in option) return option.text;
     if ("letter" in option) return option.letter;
-    if ("truth" in option) return option.truth ? "Yes" : "No";
-    if ("undecided" in option) return UNDECIDED;
+    if ("truth" in option) return phrase(option.truth ? YES : NO, i);
+    if ("undecided" in option) return phrase(UNDECIDED, i);
     return LETTERS[scenes++]!;
   });
 }
@@ -130,9 +171,15 @@ export function alike(a: string, b: string): boolean {
   return normal(a) === normal(b);
 }
 
-function drawn(path: string, scene: unknown, where: string, problems: string[]): Drawn | undefined {
+function drawn(
+  path: string,
+  scene: unknown,
+  where: string,
+  problems: string[],
+  speech?: Speech,
+): Drawn | undefined {
   try {
-    const picture = draw(scene);
+    const picture = draw(scene, speech && { lang: speech.lang, texts: speech.texts });
     return { path, ...picture };
   } catch (error) {
     if (!(error instanceof SceneError)) throw error;
@@ -194,12 +241,20 @@ export function choicesScene(options: readonly Scene[], scene: unknown): Scene {
   return { kind: "choices", options: [...options], ...(unit === undefined ? {} : { unit }) };
 }
 
-/** The task of the module format a task of the source is, with the pictures it shows. */
-export function convertTask(placed: Placed, module: string, band: string): Converted {
+/**
+ * The task of the module format a task of the source is, with the pictures it shows; with speech,
+ * its options worded and its pictures drawn and said in that language.
+ */
+export function convertTask(
+  placed: Placed,
+  module: string,
+  band: string,
+  speech?: Speech,
+): Converted {
   const { task, file } = placed;
   const where = `${file}: ${task.id}: `;
   const problems: string[] = [];
-  const texts = optionTexts(task.options, where, problems);
+  const texts = optionTexts(task.options, where, problems, speech);
   texts.forEach((text, i) => {
     const same = texts.findIndex((other) => alike(other, text));
     if (same < i)
@@ -209,7 +264,7 @@ export function convertTask(placed: Placed, module: string, band: string): Conve
   const statement: Yaml[] = [{ text: task.statement }];
   const solution: Yaml[] = [{ text: task.solution }];
   const add = (into: Yaml[], name: string, scene: unknown, member: string) => {
-    const picture = drawn(`${PICTURES}/${name}.png`, scene, `${where}${member}`, problems);
+    const picture = drawn(`${PICTURES}/${name}.png`, scene, `${where}${member}`, problems, speech);
     if (!picture) return;
     pictures.push(picture);
     into.push(part(picture));
@@ -316,15 +371,24 @@ export function build(sourceFolder: string, band: string, all = false): Output {
   };
 }
 
-/** The folders of a module the converter writes into, from its folder. */
-export const OWNED = ["tasks", `media/${PICTURES}`] as const;
+/** The folder of a module and of its source that holds the translations, a folder for each language. */
+export const TRANSLATIONS = "translations";
+
+/** The folder of media/ that holds the pictures a translation draws in its own words, by language. */
+export const TRANSLATED_PICTURES = TRANSLATIONS;
+
+/** The folders of a module the converter writes its tasks into, from its folder. */
+export const OWNED_TASKS = ["tasks", `media/${PICTURES}`] as const;
+
+/** The folders of a module the converter writes into, its translations' among them. */
+export const OWNED = [...OWNED_TASKS, TRANSLATIONS, `media/${TRANSLATED_PICTURES}`] as const;
 
 /** The first line of every task the converter writes, by which it knows the files it owns. */
 export const MARK = "# Written by tools/tasks/convert.ts ";
 
 /** Whether a file of the module, by its path from the module's folder, is the converter's. */
 export function owned(moduleFolder: string, path: string): boolean {
-  if (!path.startsWith("tasks/")) return true;
+  if (!path.startsWith("tasks/") && !path.startsWith(`${TRANSLATIONS}/`)) return true;
   // One descriptor for the check and the read, so that the file read is the file checked.
   const fd = openSync(join(moduleFolder, path), "r");
   try {
@@ -337,12 +401,34 @@ export function owned(moduleFolder: string, path: string): boolean {
   }
 }
 
-/** The files of the owned folders there are, the converter's or not. */
+/**
+ * What the owned folders hold, the converter's or not: of the tasks' folders the entries, a folder
+ * among them, which is never a task's file; of the translations' every file at any depth.
+ */
 function present(moduleFolder: string): string[] {
   return OWNED.flatMap((folder) => {
     const path = join(moduleFolder, folder);
-    return existsSync(path) ? readdirSync(path).map((name) => `${folder}/${name}`) : [];
+    if (!existsSync(path)) return [];
+    if ((OWNED_TASKS as readonly string[]).includes(folder))
+      return readdirSync(path).map((name) => `${folder}/${name}`);
+    return readdirSync(path, { recursive: true, withFileTypes: true })
+      .filter((entry) => !entry.isDirectory())
+      .map((entry) => `${folder}/${join(entry.parentPath, entry.name).slice(path.length + 1)}`)
+      .sort(byCode);
   });
+}
+
+/** Remove each folder below an owned folder of the module that holds nothing, deepest first. */
+function prune(moduleFolder: string): void {
+  for (const folder of OWNED) {
+    const path = join(moduleFolder, folder);
+    if (!existsSync(path) || folder === "tasks" || folder === `media/${PICTURES}`) continue;
+    const folders = readdirSync(path, { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => join(entry.parentPath, entry.name))
+      .sort((a, b) => b.length - a.length);
+    for (const inner of [...folders, path]) if (readdirSync(inner).length === 0) rmdirSync(inner);
+  }
 }
 
 const listed = (moduleFolder: string) =>
@@ -361,6 +447,7 @@ function taken(output: Output, moduleFolder: string): string[] {
  */
 export function writeFiles(output: Output, folder: string): void {
   for (const path of listed(folder)) rmSync(join(folder, path), { recursive: true, force: true });
+  prune(folder);
   for (const [path, bytes] of output.files) {
     const target = join(folder, path);
     mkdirSync(join(target, ".."), { recursive: true });
@@ -428,8 +515,62 @@ export function compare(output: Output, sourceFolder: string, moduleFolder: stri
   return problems;
 }
 
+/**
+ * A build with the module's translations: for each language its manifest names, the files of the
+ * source's translation into it, of the tasks the build writes; a language whose source has no
+ * dictionary, or whose files have problems, is refused, with every problem.
+ */
+export async function translated(
+  output: Output,
+  sourceFolder: string,
+  moduleFolder: string,
+  band: string,
+): Promise<Output> {
+  const languages = languagesOf(moduleFolder);
+  if (languages.length === 0) return output;
+  const module = readSource(sourceFolder).module;
+  const written = new Set(
+    [...output.files.keys()].flatMap((path) => /^tasks\/(.+)\.yaml$/.exec(path)?.[1] ?? []),
+  );
+  const files = new Map(output.files);
+  const lock = JSON.parse(output.lock) as Record<string, unknown>;
+  const problems: string[] = [];
+  const w = await walks();
+  for (const lang of languages) {
+    const dictionary = readDictionary(sourceFolder, lang);
+    if (dictionary === undefined) {
+      problems.push(
+        `${TRANSLATIONS}/${lang}.yaml: the manifest names ${lang}, and the source has no dictionary of it`,
+      );
+      continue;
+    }
+    const found = translationFiles(
+      sourceFolder,
+      moduleFolder,
+      module,
+      band,
+      lang,
+      dictionary,
+      w,
+      written,
+    );
+    problems.push(...found.problems);
+    for (const [path, bytes] of found.files) files.set(path, bytes);
+    Object.assign(lock, found.lock);
+  }
+  if (problems.length > 0) throw new SourceError(problems);
+  const sorted = Object.fromEntries(Object.entries(lock).sort(([a], [b]) => byCode(a, b)));
+  return {
+    ...output,
+    files: new Map([...files].sort(([a], [b]) => byCode(a, b))),
+    lock: `${JSON.stringify(sorted, null, 2)}\n`,
+  };
+}
+
 /** The problems of a build or a check, none when it is done; the status a run exits with. */
-export function main(args: readonly string[]): { problems: string[]; status: number } {
+export async function main(
+  args: readonly string[],
+): Promise<{ problems: string[]; status: number }> {
   const check = args.includes("--check");
   const at = args.indexOf("--all");
   const all = at < 0 ? undefined : args[at + 1];
@@ -441,7 +582,10 @@ export function main(args: readonly string[]): { problems: string[]; status: num
     };
   const [sourceFolder, moduleFolder] = rest as [string, string];
   try {
-    const output = build(sourceFolder, bandOf(moduleFolder), all !== undefined);
+    const band = bandOf(moduleFolder);
+    const built = build(sourceFolder, band, all !== undefined);
+    const output =
+      all === undefined ? await translated(built, sourceFolder, moduleFolder, band) : built;
     if (all !== undefined) {
       writeFiles(output, all);
       return { problems: output.problems, status: output.problems.length === 0 ? 0 : 1 };
@@ -453,13 +597,14 @@ export function main(args: readonly string[]): { problems: string[]; status: num
     write(output, sourceFolder, moduleFolder);
     return { problems: [], status: 0 };
   } catch (error) {
+    if (error instanceof TranslationError) return { problems: [error.message], status: 2 };
     if (!(error instanceof SourceError)) throw error;
     return { problems: [...error.problems], status: 1 };
   }
 }
 
 if (import.meta.main) {
-  const { problems, status } = main(process.argv.slice(2));
+  const { problems, status } = await main(process.argv.slice(2));
   for (const problem of problems) console.error(problem);
   process.exitCode = status;
 }

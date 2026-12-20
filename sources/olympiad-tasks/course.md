@@ -27,7 +27,9 @@ task and no module.
 
 ## Language
 - English, with British spelling: colour, grey, centre, metre, neighbour, favourite, practise (the
-  verb). One explanation language for every text of a module; a translation is another module.
+  verb). One explanation language for every text of a module. A translation into another language
+  is the source's `translations/` beside it, written after the author's verdict and held by the gate of
+  translations alone, as `tools/tasks/prompts/translate.md` says; it never changes a task's text.
 - Plain words a child of the grade uses. A word a topic needs that the grade may not know — balance,
   pan, domino — is in the topic's `words` in `gates.json`, and the idea says it.
 - Numbers in digits in a statement, but for small counts said as words where the sentence reads

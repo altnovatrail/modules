@@ -55,13 +55,17 @@ modules-check:
         echo "modules-check: the published versions of the modules cannot be read, so nothing is compared" >&2
         exit 2
     fi
-    # The gate of widget kinds runs here, and not in _modules-check: it installs the packages of the
-    # lock file, and release-files, which runs _modules-check, builds with no network.
+    # The gates of widget kinds and of translations run here, and not in _modules-check: they install
+    # the packages of the lock file, and release-files, which runs _modules-check, builds with no
+    # network.
     status=0
     {{quote(just_executable())}} _modules-check "${published}/published" || status=$?
     widgets=(modules/*/widgets)
     if [ "$status" -eq 0 ] && [ "${#widgets[@]}" -gt 0 ]; then
         {{quote(just_executable())}} widgets-check || status=$?
+    fi
+    if [ "$status" -eq 0 ]; then
+        {{quote(just_executable())}} translations-check || status=$?
     fi
     exit "$status"
 
@@ -1361,6 +1365,14 @@ _dockerfile-arg dockerfile name:
 widgets-check *args: _tasks-install
     node tools/widgets/gate.ts {{args}} modules/*/
 
+# The gate of translations, tools/tasks/translate.ts, on each language every module's manifest
+# names, with the module's source where it has one, and on what a source holds of a language its
+# module's manifest does not name yet: module-kit on the module in the language, the gate of widget
+# kinds on its lessons and tasks in it, and its words against the base's.
+# Check every translation the modules carry or their sources stage.
+translations-check: _tasks-install
+    node tools/tasks/translate.ts --all modules sources
+
 # As module-kit-verify does for module-kit's binary: the SHA256SUMS of the widgets release whose
 # package package.json pins, and its bundle, from its public address with no token, the signature
 # by spec's release-verify, and that SHA256SUMS against the copy in widgets/, which the gate reads.
@@ -1693,7 +1705,8 @@ tasks command module *options:
         learner) program=tools/tasks/learner.ts ;;
         record) program=tools/tasks/record.ts ;;
         techniques) program=tools/tasks/techniques.ts ;;
-        *) echo "tasks: the command is build, gates, review, stamp, learner, record or techniques, not \"$1\"" >&2; exit 2 ;;
+        translate) program=tools/tasks/translate.ts ;;
+        *) echo "tasks: the command is build, gates, review, stamp, learner, record, techniques or translate, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
@@ -1701,6 +1714,10 @@ tasks command module *options:
     fi
     if [ "$1" = stamp ] && [ $# -lt 3 ]; then
         echo "tasks: stamp $2 needs a file of tasks of sources/$2/topics/" >&2
+        exit 2
+    fi
+    if [ "$1" = translate ] && { [ $# -lt 3 ] || [[ "$3" == -* ]]; }; then
+        echo "tasks: translate $2 needs a language, as ru, before its options" >&2
         exit 2
     fi
     if [ "$1" = record ] && [ $# -lt 3 ]; then
@@ -1713,6 +1730,9 @@ tasks command module *options:
     fi
     if [ "$1" = record ]; then
         exec node "$program" "sources/$2" "${@:3}"
+    fi
+    if [ "$1" = translate ]; then
+        exec node "$program" --source "sources/$2" "${@:4}" "modules/$2" "$3"
     fi
     node "$program" "sources/$2" "modules/$2" "${@:3}"
 
