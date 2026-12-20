@@ -678,7 +678,7 @@ const writes = (goal: Json | undefined): boolean =>
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
  * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
  * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
- * square of a square to fill by a tap on it, then on a thing of Pip's box, after the candidates of
+ * square of a square to fill by a tap on it, then on a thing of the options, after the candidates of
  * the cell the state names, which a fill keeps.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {

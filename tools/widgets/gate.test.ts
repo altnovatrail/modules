@@ -889,7 +889,7 @@ test("a square filled square by square, which the search of cells never plays, i
       at(whole, "C3"),
       // A thing twice in a row is no refusal: reached, and no goal met.
       at({ B1: "owl", B2: "rabbit" }),
-      // A square the sheet gives, a thing out of Pip's box and no square of the sheet are filled by
+      // A square the sheet gives, a thing out of the row of options and no square of the sheet are filled by
       // no move, whether or not the rabbit on the "?" meets the goal.
       at({ A1: "fox", B2: "rabbit" }),
       at({ B2: "bell" }),
