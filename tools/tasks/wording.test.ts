@@ -44,6 +44,9 @@ test("an ending is the class of the last mark, quotation marks and brackets asid
   assert.equal(ending("Так:"), ":");
   assert.equal(ending("Привет"), "none");
   assert.equal(ending(""), "none");
+  assert.equal(ending("Он спросил: «Да?»)"), "?");
+  assert.equal(ending('Say "yes."’)]'), ".");
+  assert.equal(ending("»”"), "none");
 });
 
 test("a stem is what the nominative and the genitive share, two letters at least", () => {
@@ -138,6 +141,9 @@ test("a scene's string changed is refused unless a kind draws it as words", () =
 
 test("Russian quotation marks inside «» are „“, and numbers in words take every form", () => {
   assert.deepEqual(rules('The word "Lapki" is short.', "Слово „Лапки“ короткое."), []);
+  assert.deepEqual(rules('Words "a" and "b".', "Слова „а“ и „б“."), []);
+  assert.notDeepEqual(rules('The word "Lapki" is short.', "Слово „Лапки” короткое."), []);
+  assert.notDeepEqual(rules('The word "Lapki" is short.', "Слово „Лапки короткое“ — “вот”."), []);
   assert.deepEqual(rules("Take 1 pear.", "Возьми одну грушу."), []);
   assert.deepEqual(rules("Put 2 apples with 3 pears.", "Положи двумя руками тремя."), []);
   assert.deepEqual(numbersInWords("сто двадцать пять и две тысячи", "ru"), [125, 2000]);

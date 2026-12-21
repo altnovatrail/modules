@@ -30,7 +30,31 @@ const CYRILLIC = /\p{Script=Cyrillic}/u;
  * them, whose closing mark is English's opening one, English “” and ‘’.
  */
 const FOREIGN_QUOTES: Readonly<Record<string, RegExp>> = { ru: /[“”‘"]/u, en: /[«»„]/u };
-const OWN_PAIRS: Readonly<Record<string, RegExp>> = { ru: /„[^“”"]*“/gu };
+
+/** A Russian text without its inner pairs „“, whose closing mark is English's opening one. */
+function withoutInnerPairs(text: string): string {
+  let out = "";
+  let from = 0;
+  for (let open = text.indexOf("„"); open >= 0; open = text.indexOf("„", from)) {
+    let at = open + 1;
+    while (at < text.length && !'“”"'.includes(text[at] ?? "")) at++;
+    if (text[at] === "“") {
+      out += text.slice(from, open);
+      from = at + 1;
+    } else {
+      out += text.slice(from, open + 1);
+      from = open + 1;
+    }
+  }
+  return out + text.slice(from);
+}
+
+/** The text with what closes it — quotation marks and brackets — taken off its end. */
+function withoutClosing(text: string): string {
+  let end = text.length;
+  while (end > 0 && "»”\"’')]".includes(text[end - 1] ?? "")) end--;
+  return text.slice(0, end);
+}
 
 const lower = (text: string) => text.toLowerCase().replaceAll("ё", "е");
 
@@ -245,7 +269,7 @@ export function numbersInDigits(text: string, lang = "en"): number[] {
  * question, an exclamation, an ellipsis, a full stop, a colon, or none of them.
  */
 export function ending(text: string): string {
-  const end = text.trimEnd().replace(/[»”"’')\]]+$/u, "");
+  const end = withoutClosing(text.trimEnd());
   if (end.endsWith("…") || end.endsWith("...")) return "…";
   const last = end.at(-1) ?? "";
   return "?!.:;".includes(last) && last !== "" ? last : "none";
@@ -285,8 +309,7 @@ export function wordingOf(
     add("translation.script", "Cyrillic letters in an English text");
   }
   const quotes = FOREIGN_QUOTES[to];
-  const pairs = OWN_PAIRS[to];
-  if (quotes?.test(pairs ? given.replace(pairs, "") : given))
+  if (quotes?.test(to === "ru" ? withoutInnerPairs(given) : given))
     add(
       "translation.form",
       `quotation marks of another language: ${to === "ru" ? "«» and „“" : "“” and ‘’"} here`,
