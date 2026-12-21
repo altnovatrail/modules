@@ -7,7 +7,6 @@ import {
   accessSync,
   constants,
   cpSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
@@ -39,6 +38,16 @@ export function moduleKitOnPath(path = process.env.PATH ?? ""): string | undefin
     }
   }
   return undefined;
+}
+
+/** A file's text, or null where there is none: read at once, with no check before it to race. */
+function readIfThere(file: string): string | null {
+  try {
+    return readFileSync(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 /** What module-kit found: the breaches of each task, by its ID, and those of the module. */
@@ -122,8 +131,9 @@ export function checkFormat(
       },
     });
     const manifest = join(folder, "manifest.yaml");
-    if (existsSync(manifest)) {
-      const doc = parseDocument(readFileSync(manifest, "utf8"));
+    const text = readIfThere(manifest);
+    if (text !== null) {
+      const doc = parseDocument(text);
       if (doc.hasIn(["languages", "translations"])) {
         doc.deleteIn(["languages", "translations"]);
         writeFileSync(manifest, doc.toString({ lineWidth: 0 }));
