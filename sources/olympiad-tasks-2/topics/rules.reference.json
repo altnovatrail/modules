@@ -1,0 +1,598 @@
+[
+  {
+    "id": "rules-machine-take-twenty-add-eight",
+    "topic": "rules",
+    "difficulty": 1,
+    "statement": "Pia feeds a number into the machine. Which number comes out at the end?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-20",
+            "+8"
+          ],
+          "values": [
+            47,
+            null,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "output"
+    },
+    "options": [
+      {
+        "number": 27
+      },
+      {
+        "number": 19
+      },
+      {
+        "number": 35
+      },
+      {
+        "number": 75
+      },
+      {
+        "number": 36
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "There is one more box to go."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Look at the sign on the second box."
+      },
+      null,
+      {
+        "trap": "wrong-operation",
+        "text": "Look at the sign on the first box."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count on carefully from the middle number."
+      }
+    ],
+    "solution": "47 goes into the first box: 47 take away 20 is 27. 27 goes into the second box: 27 and 8 more is 35. The machine gives 35.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-20",
+            "+8"
+          ],
+          "values": [
+            47,
+            27,
+            35
+          ]
+        }
+      ]
+    },
+    "unknown": "The number that comes out of the machine.",
+    "leading_question": "What number comes out of the first box?",
+    "simpler_case": "47 goes into a box that takes away 20. What comes out?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "thirty-five"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "c90cd2026da871d9d09e705bbdd9b8cf94ff9100fcf0a00309eb9172fa37a59d",
+        "note": "chose C, the key is C: 47 - 20 = 27, then 27 + 8 = 35.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "c90cd2026da871d9d09e705bbdd9b8cf94ff9100fcf0a00309eb9172fa37a59d",
+        "note": "original; tone: ok; Two-box output machine, take away first then across a ten; the next rung after example 1."
+      }
+    }
+  },
+  {
+    "id": "rules-beads-two-cards-blue",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "Both cards work on the whole row at the same time. That is one step. How many blue beads does the row have after 2 steps?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            {
+              "ball": "red"
+            }
+          ],
+          "to": [
+            {
+              "ball": "red"
+            },
+            {
+              "ball": "blue"
+            }
+          ]
+        },
+        {
+          "from": [
+            {
+              "ball": "blue"
+            }
+          ],
+          "to": [
+            {
+              "ball": "blue"
+            },
+            {
+              "ball": "blue"
+            }
+          ]
+        }
+      ],
+      "mode": "all",
+      "word": [
+        {
+          "ball": "red"
+        },
+        {
+          "ball": "blue"
+        },
+        {
+          "ball": "red"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "count-after",
+      "steps": 2,
+      "of": {
+        "ball": "blue"
+      }
+    },
+    "options": [
+      {
+        "number": 4
+      },
+      {
+        "number": 12
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 9
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "That is after one step. Do one more."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Count only the blue beads."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "The red beads add blue ones too."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count the new blue beads once more."
+      }
+    ],
+    "solution": "Each red bead stays and gets a blue bead after it. Each blue bead becomes two blue beads. Step 1: the 2 red beads give 2 blue beads, and the 1 blue bead gives 2. That is 4 blue beads. Step 2: the 2 red beads give 2 blue beads, and the 4 blue beads give 8. That is 10 blue beads.",
+    "unknown": "How many blue beads the row has after two steps.",
+    "leading_question": "How many blue beads are there after the first step?",
+    "simpler_case": "The row is one red bead and one blue bead. How many blue beads are there after 1 step?",
+    "techniques": [
+      "draw",
+      "point"
+    ],
+    "leak_phrases": [
+      "ten blue beads",
+      "10 blue beads"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f93080038e73e4efa4d3f8cc839d8c2a3381f27314dac556b0272d88aeb514f9",
+        "note": "chose D, the key is D: R B R gives 4 blue after step 1, then 2 + 8 = 10 blue.; reading: ok; at the same time may need a word"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f93080038e73e4efa4d3f8cc839d8c2a3381f27314dac556b0272d88aeb514f9",
+        "note": "original; tone: ok; Two cards, one of them doubling the blue beads: a new step beyond grade 1 card tasks."
+      }
+    }
+  },
+  {
+    "id": "rules-stickers-back-from-forty",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Sami has some stickers. He gives away 14 of them. Then his sister gives him 9. Now he has 40 stickers. How many stickers did Sami have at first?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-14",
+            "+9"
+          ],
+          "values": [
+            "?",
+            null,
+            40
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "He gives away 14 stickers",
+      "His sister gives him 9",
+      "Now he has 40 stickers"
+    ],
+    "options": [
+      {
+        "number": 35
+      },
+      {
+        "number": 63
+      },
+      {
+        "number": 31
+      },
+      {
+        "number": 46
+      },
+      {
+        "number": 45
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "wrong-operation",
+        "text": "Go back: undo each step, last first."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "His sister's stickers must come back off."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Undo the stickers he gave away too."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count back carefully across the ten."
+      },
+      null
+    ],
+    "solution": "Go back from the end. Before his sister gave him 9, he had 40 take away 9, which is 31. Before he gave away 14, he had 31 and 14 more, which is 45. Sami had 45 stickers.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-14",
+            "+9"
+          ],
+          "values": [
+            45,
+            31,
+            40
+          ]
+        }
+      ]
+    },
+    "unknown": "How many stickers Sami had at first.",
+    "leading_question": "How many stickers did Sami have before his sister gave him 9?",
+    "simpler_case": "Sami's sister gives him 9 stickers, and now he has 40. How many did he have before?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "45 stickers",
+      "forty-five stickers"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "fb3c6209264e83c125a608587044006a7882ab20c06f3299788b14db8937aa93",
+        "note": "chose E, the key is E: 40 - 9 = 31, and 31 + 14 = 45.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "fb3c6209264e83c125a608587044006a7882ab20c06f3299788b14db8937aa93",
+        "note": "original; tone: ok; Works backwards as a sticker story with new steps and numbers."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-add-then-halve-back",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "Dev puts a number into the machine and gets the number shown at the end. Which number did Dev put in?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+8",
+            "halve"
+          ],
+          "values": [
+            "?",
+            null,
+            15
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "input"
+    },
+    "options": [
+      {
+        "number": 14
+      },
+      {
+        "number": 22
+      },
+      {
+        "number": 30
+      },
+      {
+        "number": 38
+      },
+      {
+        "number": 7
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "undid-from-the-start",
+        "text": "Undo the last box first."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Now undo the first box too."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Going back, take the eight away."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Undo the halve box as well."
+      }
+    ],
+    "solution": "Go back from 15, the last box first. The opposite of halve is double: double 15 is 30. The opposite of add 8 is take away 8: 30 take away 8 is 22. Check: 22 and 8 is 30, and half of 30 is 15.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+8",
+            "halve"
+          ],
+          "values": [
+            22,
+            30,
+            15
+          ]
+        }
+      ]
+    },
+    "unknown": "The number Dev put into the machine.",
+    "leading_question": "Which number was halved to give 15?",
+    "simpler_case": "A box halves a number, and 15 comes out. Which number went in?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "twenty-two"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f1023a7e0acbcc118935a6c02622eefebafce41ecdccc595935d76473e7fd3df",
+        "note": "chose B, the key is B: Before halve it was 30, before +8 it was 22.; reading: the word 'halve' may stop some children"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f1023a7e0acbcc118935a6c02622eefebafce41ecdccc595935d76473e7fd3df",
+        "note": "original; tone: ok; Mirrors example 4, but a halve box changes the way back; passes, close."
+      }
+    }
+  },
+  {
+    "id": "rules-snail-days-ago-ring",
+    "topic": "rules",
+    "difficulty": 5,
+    "statement": "Each day, a snail crawls one place along the arrows. Today it sits at the place with two rings. Where was the snail 22 days ago?",
+    "scene": {
+      "kind": "states",
+      "states": [
+        "nature.sunflower",
+        "nature.tulip",
+        "nature.rose",
+        "veg.mushroom",
+        "nature.rock",
+        "nature.leaf"
+      ],
+      "arrows": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "to": 0
+        }
+      ],
+      "ends": [
+        3
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "before",
+      "steps": 22
+    },
+    "options": [
+      {
+        "thing": "nature.leaf"
+      },
+      {
+        "thing": "veg.mushroom"
+      },
+      {
+        "thing": "nature.sunflower"
+      },
+      {
+        "thing": "nature.rock"
+      },
+      {
+        "thing": "nature.tulip"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Some days are left after the whole rounds."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the days left once more."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Check the last days back one by one."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Go back against the arrows, not along."
+      }
+    ],
+    "solution": "Every 6 days the snail comes round to the same place. 6, 12, 18: three whole rounds, and 4 days are left. From the mushroom, go back 4 places against the arrows: the rose, the tulip, the sunflower, the leaf. 22 days ago the snail was at the leaf.",
+    "unknown": "The place where the snail was 22 days ago.",
+    "leading_question": "After how many days is the snail back at the same place?",
+    "simpler_case": "The snail sits at the mushroom today. Where was it 4 days ago?",
+    "techniques": [
+      "look-for-pattern",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "was at the leaf",
+      "at the leaf"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "18a2b15086ffa550c1ad6c218c0d9d2a0bd5b3f6abf88cfddd43b452accc3142",
+        "note": "chose A, the key is A: 22 days is 3 rounds of 6 and 4 more; 4 back from the mushroom is the leaf.; reading: the picture's caption does not fit the snail story, but the statement is enough"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "18a2b15086ffa550c1ad6c218c0d9d2a0bd5b3f6abf88cfddd43b452accc3142",
+        "note": "original; tone: ok; A walk back told as days ago, 22 = 3 rounds + 4; nearest to example 5 but not new nouns only."
+      }
+    }
+  }
+]

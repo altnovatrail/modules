@@ -1,0 +1,657 @@
+[
+  {
+    "id": "ordering-ends-swap-cow-stays",
+    "topic": "ordering",
+    "difficulty": 1,
+    "statement": "The horse and the duck swap places in the line for the bridge. Counting from the flag, in which place is the cow now?",
+    "scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "thing.flag",
+        "animal.horse",
+        "animal.pig",
+        "animal.goat",
+        "animal.cow",
+        "animal.sheep",
+        "animal.duck"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "place-of"
+    },
+    "givens": {
+      "marker": true,
+      "child": "animal.cow",
+      "events": [
+        {
+          "who": "animal.horse",
+          "does": "swaps",
+          "whom": "animal.duck"
+        }
+      ]
+    },
+    "facts": [
+      "The horse and the duck swap places"
+    ],
+    "options": [
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 1
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "wrong-end",
+        "text": "Count from the flag end."
+      },
+      null,
+      {
+        "trap": "answered-other-question",
+        "text": "That is where the horse stands now."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "The flag is not a place."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "That is where the duck stands now."
+      }
+    ],
+    "solution": "The horse and the duck swap: the duck goes to the front, and the horse goes to the back. Nobody else moves. The cow was 4th, so it is still 4th.",
+    "solution_scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "thing.flag",
+        "animal.duck",
+        "animal.pig",
+        "animal.goat",
+        "animal.cow",
+        "animal.sheep",
+        "animal.horse"
+      ]
+    },
+    "unknown": "The cow's place after the swap.",
+    "leading_question": "Who moves when the horse and the duck swap places?",
+    "simpler_case": "In a line of three, the first and the last swap places. Where is the middle one now?",
+    "techniques": [
+      "act-it-out",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "still 4th",
+      "still fourth"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "088f9ee9b26232dbf544c4240a062a505694985a9ef97c62e81cd857bf77930c",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "44b9cb6f40af76fc1c7e0f80f9a2b5238707cdcabe23ad69b3c0124070340fd9",
+        "note": "chose B, the key is B: After the swap the line is duck, pig, goat, cow, sheep, horse; the cow stays 4th.; reading: ok; a child may count the flag as a place, the trap"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "44b9cb6f40af76fc1c7e0f80f9a2b5238707cdcabe23ad69b3c0124070340fd9",
+        "note": "original; tone: ok; Line and swap as in example 1, but the animal asked takes no part in the swap and stays 4th; options and key differ."
+      }
+    }
+  },
+  {
+    "id": "ordering-shelf-book-two-counts",
+    "topic": "ordering",
+    "difficulty": 2,
+    "statement": "Zara counts the books on a shelf from the left end. Her favourite book is the 6th. Omid counts from the right end, and it is his 13th. How many books are on the shelf?",
+    "show_picture": false,
+    "question": {
+      "ask": "line-length"
+    },
+    "givens": {
+      "fromFront": 6,
+      "fromBack": 13
+    },
+    "facts": [
+      "From the left, the book is the 6th",
+      "From the right, it is the 13th"
+    ],
+    "options": [
+      {
+        "number": 19
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 13
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 17
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "double-count",
+        "text": "The favourite book was counted twice."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Add the two counts, do not take away."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is only Omid's count."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Take the favourite book away just once."
+      }
+    ],
+    "solution": "Zara counts 6 books up to the favourite one, and Omid counts 13. 6 and 13 make 19, but the favourite book is in both counts. Take it away once: 18 books are on the shelf.",
+    "solution_scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "thing.book",
+        "thing.book",
+        "thing.book",
+        "thing.book",
+        "thing.book",
+        "thing.book",
+        "thing.book",
+        "thing.book"
+      ],
+      "labels": [
+        "1st",
+        "2nd",
+        "3rd",
+        "4th",
+        "5th",
+        "6th",
+        "7th",
+        "18th"
+      ],
+      "unseen": 7
+    },
+    "unknown": "How many books are on the shelf.",
+    "leading_question": "Which book do Zara and Omid both count?",
+    "simpler_case": "A book is 2nd from the left and 3rd from the right. How many books are on the shelf?",
+    "techniques": [
+      "draw",
+      "count-in-order"
+    ],
+    "leak_phrases": [
+      "18 books",
+      "eighteen books"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "088f9ee9b26232dbf544c4240a062a505694985a9ef97c62e81cd857bf77930c",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "ee0693e4d584ad40eab1dcb9775d35145ffc7e2768af7b154b6167fae1791e30",
+        "note": "chose D, the key is D: 6 + 13 counts the favourite book twice: 18 books.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "ee0693e4d584ad40eab1dcb9775d35145ffc7e2768af7b154b6167fae1791e30",
+        "note": "original; tone: ok; A common both-ends type in its own frame, two children counting from opposite ends; numbers its own."
+      }
+    }
+  },
+  {
+    "id": "ordering-queue-who-second",
+    "topic": "ordering",
+    "difficulty": 3,
+    "statement": "Five children stand in a queue. Eva is last. Ben stands right behind Ada. Mia is ahead of Ada. Kai is ahead of Ben, but Kai is not first. Who is second in the queue?",
+    "show_picture": false,
+    "question": {
+      "ask": "at-place"
+    },
+    "givens": {
+      "children": [
+        "Eva",
+        "Ben",
+        "Ada",
+        "Mia",
+        "Kai"
+      ],
+      "place": 2,
+      "clues": [
+        {
+          "who": "Eva",
+          "is": "at",
+          "place": "last"
+        },
+        {
+          "who": "Ben",
+          "is": "right-behind",
+          "of": "Ada"
+        },
+        {
+          "who": "Mia",
+          "is": "ahead",
+          "of": "Ada"
+        },
+        {
+          "who": "Kai",
+          "is": "ahead",
+          "of": "Ben"
+        },
+        {
+          "who": "Kai",
+          "is": "not-at",
+          "place": 1
+        }
+      ]
+    },
+    "facts": [
+      "Eva is last",
+      "Ben stands right behind Ada",
+      "Mia is ahead of Ada",
+      "Kai is ahead of Ben",
+      "Kai is not first"
+    ],
+    "options": [
+      {
+        "text": "Kai"
+      },
+      {
+        "text": "Mia"
+      },
+      {
+        "text": "Ben"
+      },
+      {
+        "text": "Ada"
+      },
+      {
+        "text": "Eva"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "Kai is not first. Who is, then?"
+      },
+      {
+        "trap": "wrong-end",
+        "text": "Count from the front of the queue."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Ben is behind Ada, not in front."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Eva stands at the very end."
+      }
+    ],
+    "solution": "Eva is last. Ada and Ben stand together, Ben right behind. Mia is ahead of Ada, and Kai is ahead of Ben. Kai is not first, so Mia is first. The queue is Mia, Kai, Ada, Ben, Eva. Kai is second.",
+    "solution_scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "person.child",
+        "person.child",
+        "person.child",
+        "person.child",
+        "person.child"
+      ],
+      "labels": [
+        "Mia",
+        "Kai",
+        "Ada",
+        "Ben",
+        "Eva"
+      ]
+    },
+    "unknown": "Who stands second in the queue.",
+    "leading_question": "If Kai is not first, who can be first?",
+    "simpler_case": "Three children stand in a queue. Ben is right behind Ada, and Eva is last. Who is first?",
+    "techniques": [
+      "draw",
+      "try"
+    ],
+    "leak_phrases": [
+      "Kai is second",
+      "Kai is 2nd"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "088f9ee9b26232dbf544c4240a062a505694985a9ef97c62e81cd857bf77930c",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "3aa8fafec40bf0d457dc37783100169ca14dc068370dd74476b8150d5e40e17d",
+        "note": "chose A, the key is A: Eva is 5th; Mia must be first; Kai, Ada, Ben fill places 2 to 4. Kai is second.; reading: ok: 'right behind' and 'ahead of' need care"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "3aa8fafec40bf0d457dc37783100169ca14dc068370dd74476b8150d5e40e17d",
+        "note": "original; tone: ok; Five children by last, right behind, ahead and not first; its own set of clues; key checks."
+      }
+    }
+  },
+  {
+    "id": "ordering-slide-queue-three-changes",
+    "topic": "ordering",
+    "difficulty": 4,
+    "statement": "The animals queue at the flag for the slide. The pig lets the mouse step in front of it. Then the owl goes home. Then the frog and the pig swap places. In which place is the frog now?",
+    "scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "thing.flag",
+        "animal.owl",
+        "animal.pig",
+        "animal.mouse",
+        "animal.bear",
+        "animal.frog",
+        "animal.panda"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "place-of"
+    },
+    "givens": {
+      "marker": true,
+      "child": "animal.frog",
+      "events": [
+        {
+          "who": "animal.mouse",
+          "does": "passes",
+          "whom": "animal.pig"
+        },
+        {
+          "who": "animal.owl",
+          "does": "leaves"
+        },
+        {
+          "who": "animal.frog",
+          "does": "swaps",
+          "whom": "animal.pig"
+        }
+      ]
+    },
+    "facts": [
+      "The mouse steps in front of the pig",
+      "The owl goes home",
+      "The frog and the pig swap places"
+    ],
+    "options": [
+      {
+        "number": 1
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 2
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "The mouse stepped in front of the pig."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "The owl went home, so count again."
+      },
+      {
+        "trap": "wrong-end",
+        "text": "Count from the flag end."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "That was before the changes."
+      },
+      null
+    ],
+    "solution": "Start: owl, pig, mouse, bear, frog, panda. The mouse steps in front of the pig: owl, mouse, pig, bear, frog, panda. The owl goes home: mouse, pig, bear, frog, panda. The frog and the pig swap: mouse, frog, bear, pig, panda. The frog is 2nd.",
+    "solution_scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        "thing.flag",
+        "animal.mouse",
+        "animal.frog",
+        "animal.bear",
+        "animal.pig",
+        "animal.panda"
+      ]
+    },
+    "unknown": "The frog's place after the three changes.",
+    "leading_question": "Who stands where after each change, one at a time?",
+    "simpler_case": "A queue is owl, pig, frog. The frog and the pig swap places. In which place is the frog now?",
+    "techniques": [
+      "act-it-out",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "second place",
+      "2nd place"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "088f9ee9b26232dbf544c4240a062a505694985a9ef97c62e81cd857bf77930c",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "c23e290cc85ab0e7a2cd7108d20966c8fe3c19dd7cfcd8b6098635573b37b377",
+        "note": "chose E, the key is E: After the pass, the owl leaving and the swap: mouse, frog, bear, pig, panda. The frog is 2nd.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "c23e290cc85ab0e7a2cd7108d20966c8fe3c19dd7cfcd8b6098635573b37b377",
+        "note": "original; tone: ok; Three changes in turn, a pass, one leaving and a swap: beyond the example and grade 1."
+      }
+    }
+  },
+  {
+    "id": "ordering-cards-any-two-swaps",
+    "topic": "ordering",
+    "difficulty": 5,
+    "statement": "Pia wants the cards in order, the smallest on the left. In one move she swaps any two cards, near or far. What is the smallest number of moves she needs?",
+    "scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        {
+          "card": "55"
+        },
+        {
+          "card": "94"
+        },
+        {
+          "card": "38"
+        },
+        {
+          "card": "71"
+        },
+        {
+          "card": "12"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "fewest-swaps",
+      "swap": "any"
+    },
+    "givens": {
+      "target": [
+        {
+          "card": "12"
+        },
+        {
+          "card": "38"
+        },
+        {
+          "card": "55"
+        },
+        {
+          "card": "71"
+        },
+        {
+          "card": "94"
+        }
+      ]
+    },
+    "facts": [
+      "Any two cards may swap"
+    ],
+    "options": [
+      {
+        "number": 2
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 5
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "Check: is every card in order now?"
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Cards far apart may swap too."
+      },
+      null,
+      {
+        "trap": "counted-misplaced",
+        "text": "One swap can put two cards right."
+      },
+      {
+        "trap": "counted-misplaced",
+        "text": "Not every card has to move."
+      }
+    ],
+    "solution": "In order the cards go 12, 38, 55, 71, 94. 71 is in its place already. Swap 55 and 12: 12, 94, 38, 71, 55. Swap 94 and 38: 12, 38, 94, 71, 55. Swap 94 and 55: 12, 38, 55, 71, 94. That is 3 moves, and the last one puts two cards right at once.",
+    "solution_scene": {
+      "kind": "line",
+      "style": "row",
+      "things": [
+        {
+          "card": "12"
+        },
+        {
+          "card": "38"
+        },
+        {
+          "card": "55"
+        },
+        {
+          "card": "71"
+        },
+        {
+          "card": "94"
+        }
+      ]
+    },
+    "unknown": "The fewest swaps that put the cards in order.",
+    "leading_question": "Which card is in its right place already?",
+    "simpler_case": "The cards are 30, 10, 20. Any two may swap. How many moves put them in order?",
+    "techniques": [
+      "act-it-out",
+      "try"
+    ],
+    "leak_phrases": [
+      "three moves",
+      "3 moves"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "088f9ee9b26232dbf544c4240a062a505694985a9ef97c62e81cd857bf77930c",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "a08363523aeeb43969c000e23170618efb62990b3c00fe1da2bb0ffefbc5b790",
+        "note": "chose C, the key is C: 71 is in place; the other four cards make one ring, so 3 swaps.; reading: ok: hard to see why 2 moves cannot do it"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "a08363523aeeb43969c000e23170618efb62990b3c00fe1da2bb0ffefbc5b790",
+        "note": "original; tone: ok; Swaps of any two cards, a ring of four; not example 4's neighbours; key 3 checks."
+      }
+    }
+  }
+]

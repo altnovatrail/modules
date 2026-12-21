@@ -66,7 +66,7 @@ over need one more box, or none, as the question says.
    Answer: 6. Options: 6, 2, 8, 12, 24.
    Trap: 24 (stopped-early: found the crayons in all and did not share them); 2 (missed-case:
    shared the crayons of one box only).
-   Given: solver `groups`, `{"ask": "in-each", "of": "thing.crayon", "among": 4}`, givens none;
+   Given: solver `groups`, `{"ask": "in-each", "of": "thing.crayon", "into": 4}`, givens none;
    number options. Solution picture: `groups`, four groups with no holder, each with 6 crayons.
 4. **Difficulty 4.** "Which flag is a quarter red?"
    Picture: `fraction` — five figures in a row, labelled A to E: A a square cut along both
@@ -126,7 +126,7 @@ are the same size. Four parts that are not the same size are not quarters.
 - `total-in-groups` shows one group and the statement says how many groups like it there are; the
   other questions show every thing they count. `in-each` and `how-many-groups` show the things to
   share in one group or more, never the friends or the empty boxes, which the question tells by
-  `among` and `size`. Never draw a group of the answer: no plate already holding the share.
+  `into` and `size`. Never draw a group of the answer: no plate already holding the share.
 - `fraction` draws one figure, or up to five labelled A to E for `which-figure-share`: a square, a
   rectangle, a circle or a bar, cut into two to eight parts — columns, rows, a grid or along the
   diagonals —, equal unless the scene gives `sizes`, some of them in one colour and the rest white.
@@ -154,10 +154,10 @@ are the same size. Four parts that are not the same size are not quarters.
   whole number from 2 to 10; givens none; reads every item of that holder; answers `{number}`, the
   holder's count added `groups` times. Refused: a scene with more than one group and no `in`, a
   total above 100.
-- `in-each` (groups, new): how many things of the selection each of `among` friends, plates or
-  bags gets when all of them are shared equally; question members `{"among", "of"?, "not"?,
-  "in"?}`, `among` a whole number from 2 to 10; givens none; reads every item of its holders;
-  answers `{number}`. Refused: a count that `among` does not share equally (things left over).
+- `in-each` (groups, new): how many things of the selection each of `into` friends, plates or
+  bags gets when all of them are shared equally; question members `{"into", "of"?, "not"?,
+  "in"?}`, `into` a whole number from 2 to 10; givens none; reads every item of its holders;
+  answers `{number}`. Refused: a count that `into` does not share equally (things left over).
 - `how-many-groups` (groups, new): how many groups of `size` the things of the selection make;
   question members `{"size", "round"?, "of"?, "not"?, "in"?}`, `size` a whole number from 2 to 10,
   `round` "up" to count a last group that is not full (boxes needed for all), "down" to count full

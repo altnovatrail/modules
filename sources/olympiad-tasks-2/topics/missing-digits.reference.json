@@ -1,0 +1,539 @@
+[
+  {
+    "id": "missing-digits-ones-box-carry",
+    "topic": "missing-digits",
+    "difficulty": 1,
+    "statement": "One digit of this sum is hidden. Which digit hides behind the question mark?",
+    "scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "3?",
+        45
+      ],
+      "result": 81
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "digit"
+    },
+    "options": [
+      {
+        "number": 1
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 36
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "number-from-text",
+        "text": "That digit is already in the answer."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "This is a sum, so add the ones."
+      },
+      null,
+      {
+        "trap": "number-from-text",
+        "text": "That digit is already on the second row."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Only one digit is asked for."
+      }
+    ],
+    "solution": "Start with the ones. 6 + 5 = 11, so the ones digit of the answer is 1 and one ten is carried. Check the tens: 3 + 4 + 1 = 8. So 36 + 45 = 81, and the hidden digit is 6.",
+    "unknown": "The hidden ones digit of the top number.",
+    "leading_question": "Which digit added to 5 makes a number that ends in 1?",
+    "simpler_case": "In 2? + 3 = 27, which digit is hidden?",
+    "techniques": [
+      "ones-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "the hidden digit is 6",
+      "36 + 45",
+      "6 + 5 = 11"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "dca70157ab997c0d22a9579abc3a58849637a875d58683bf241d5aafb15b6fd6",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f7f69e178ca0fc1ef3ebcc9af5398b0a6d817669a09f322c3d4c37002bdbd4aa",
+        "note": "chose C, the key is C: In the ones column, ? + 5 must end in 1, so ? + 5 = 11 and ? = 6. Check: 36 + 45 = 81.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f7f69e178ca0fc1ef3ebcc9af5398b0a6d817669a09f322c3d4c37002bdbd4aa",
+        "note": "original; tone: ok; Common missing-digit column sum; matches no contest problem."
+      }
+    }
+  },
+  {
+    "id": "missing-digits-two-shape-code-note",
+    "topic": "missing-digits",
+    "difficulty": 2,
+    "statement": "In this code, each digit is written with two shapes. Read the note with the key. Which number is it?",
+    "scene": {
+      "kind": "codes",
+      "glyphs": {
+        "c": {
+          "shape": "circle",
+          "color": "red"
+        },
+        "t": {
+          "shape": "triangle",
+          "color": "green"
+        },
+        "q": {
+          "shape": "square",
+          "color": "blue"
+        },
+        "s": {
+          "shape": "star",
+          "color": "yellow"
+        },
+        "h": {
+          "shape": "heart",
+          "color": "pink"
+        }
+      },
+      "table": [
+        {
+          "value": "4",
+          "code": "tc"
+        },
+        {
+          "value": "9",
+          "code": "ct"
+        },
+        {
+          "value": "7",
+          "code": "sq"
+        },
+        {
+          "value": "1",
+          "code": "qs"
+        },
+        {
+          "value": "6",
+          "code": "hh"
+        }
+      ],
+      "strip": [
+        "tc",
+        "sq"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "decode"
+    },
+    "options": [
+      {
+        "text": "47"
+      },
+      {
+        "text": "74"
+      },
+      {
+        "text": "97"
+      },
+      {
+        "text": "41"
+      },
+      {
+        "text": "91"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "wrong-order",
+        "text": "Read the note from the left."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "Look at which shape comes first."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "Check the order of the two shapes."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "In each code, which shape comes first?"
+      }
+    ],
+    "solution": "The first code is a triangle, then a circle: in the key that is 4, not 9. The second code is a star, then a square: that is 7, not 1. The note says 47.",
+    "unknown": "The number the note says.",
+    "leading_question": "Which line of the key starts with a triangle?",
+    "simpler_case": "A note has one code: a heart, then a heart. Which digit is it?",
+    "techniques": [
+      "point",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "the note says 47",
+      "forty-seven"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "dca70157ab997c0d22a9579abc3a58849637a875d58683bf241d5aafb15b6fd6",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f7bdc8db8388525933e303489e92e7a8720a73aca5f05d08316d2fb7ad9d73f5",
+        "note": "chose A, the key is A: In the key, triangle then circle is 4, and star then square is 7. So the note reads 47.; reading: ok. A child has to see that order matters, since 9 is circle then triangle. The key shows this side by side."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "f7bdc8db8388525933e303489e92e7a8720a73aca5f05d08316d2fb7ad9d73f5",
+        "note": "original; tone: ok; Two-shape digit codes with mirror pairs; not a copy of grade 1 ciphers."
+      }
+    }
+  },
+  {
+    "id": "missing-digits-stickers-given-away",
+    "topic": "missing-digits",
+    "difficulty": 3,
+    "statement": "Ravi has 53 stickers. He gives some to his sister. Now he has 26 stickers. How many stickers did he give her?",
+    "scene": {
+      "kind": "column",
+      "operator": "-",
+      "operands": [
+        53,
+        "__"
+      ],
+      "result": 26
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "number",
+      "row": 1
+    },
+    "facts": [
+      "Ravi had 53 stickers.",
+      "He gives some to his sister.",
+      "He has 26 stickers left."
+    ],
+    "options": [
+      {
+        "number": 33
+      },
+      {
+        "number": 79
+      },
+      {
+        "number": 26
+      },
+      {
+        "number": 72
+      },
+      {
+        "number": 27
+      }
+    ],
+    "key": 4,
+    "units": [
+      "sticker",
+      "stickers"
+    ],
+    "traps": [
+      {
+        "trap": "missed-carry",
+        "text": "Take a ten from the tens first."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "He gave stickers away, so take away."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is how many he has left."
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Check which digit is the tens digit."
+      },
+      null
+    ],
+    "solution": "Ravi gave some away, so 53 − ? = 26. Go back: 53 − 26. Take 20 from 53: 33. Take 6 more: 27. Check: 26 + 27 = 53. He gave her 27 stickers.",
+    "unknown": "How many stickers Ravi gave to his sister.",
+    "leading_question": "What do you add to 26 to make 53?",
+    "simpler_case": "Ravi has 15 stickers and gives some away. Now he has 9. How many did he give?",
+    "techniques": [
+      "work-backwards",
+      "ones-first"
+    ],
+    "leak_phrases": [
+      "27 stickers",
+      "twenty-seven",
+      "26 + 27 = 53"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "dca70157ab997c0d22a9579abc3a58849637a875d58683bf241d5aafb15b6fd6",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "34ea61f320472788a1cc3d044b64cfac550ba33ab1516bac0f7f06ede3c21645",
+        "note": "chose E, the key is E: He gave away 53 - 26 = 27 stickers. Check: 26 + 27 = 53.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "34ea61f320472788a1cc3d044b64cfac550ba33ab1516bac0f7f06ede3c21645",
+        "note": "original; tone: ok; Standard give-away story; near example 3 in form only, another operator and story."
+      }
+    }
+  },
+  {
+    "id": "missing-digits-arrow-note-smudge",
+    "topic": "missing-digits",
+    "difficulty": 4,
+    "statement": "Zara wrote a number in this arrow code. One arrow of the note got smudged. How many different numbers could the note be?",
+    "scene": {
+      "kind": "codes",
+      "glyphs": {
+        "u": "up",
+        "d": "down",
+        "l": "left",
+        "r": "right"
+      },
+      "table": [
+        {
+          "value": "1",
+          "code": "ur"
+        },
+        {
+          "value": "3",
+          "code": "uu"
+        },
+        {
+          "value": "6",
+          "code": "ul"
+        },
+        {
+          "value": "5",
+          "code": "du"
+        },
+        {
+          "value": "8",
+          "code": "dd"
+        }
+      ],
+      "strip": [
+        "u?",
+        "dd"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "readings"
+    },
+    "options": [
+      {
+        "number": 1
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 18
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "guessed-undecided",
+        "text": "The smudge could hide more than one arrow."
+      },
+      null,
+      {
+        "trap": "missed-case",
+        "text": "Try every code that starts with up."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "The first arrow must point up."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Count the numbers; do not read one."
+      }
+    ],
+    "solution": "The second code is down, down: that is 8. The first code starts with up, and its second arrow is smudged. Up, right is 1; up, up is 3; up, left is 6. So the note is 18, 38 or 68: 3 numbers.",
+    "unknown": "How many numbers the smudged note could say.",
+    "leading_question": "Which codes in the key start with an up arrow?",
+    "simpler_case": "A key has up, up for 3 and up, right for 1. A note shows up, then a smudge. How many digits could it be?",
+    "techniques": [
+      "list-in-order",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "3 numbers",
+      "three numbers",
+      "18, 38 or 68"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "dca70157ab997c0d22a9579abc3a58849637a875d58683bf241d5aafb15b6fd6",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "3fd00fd4333796c1d253237cc4fd02099383889636a843ef21e534d0e20ca3b7",
+        "note": "chose B, the key is B: The second digit is down-down, which is 8. The first digit starts with an up arrow, and the key has three such codes: 1 (up-right), 3 (up-up) and 6 (up-left). So the note could be 18, 38 or 68, which is 3 numbers.; reading: ok. 'Smudged' may need explaining, but the grey patch with a question mark shows what it means."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "3fd00fd4333796c1d253237cc4fd02099383889636a843ef21e534d0e20ca3b7",
+        "note": "original; tone: ok; Readings of a smudged arrow note; distinct from grade 1."
+      }
+    }
+  },
+  {
+    "id": "missing-digits-pear-banana-double",
+    "topic": "missing-digits",
+    "difficulty": 5,
+    "statement": "Each fruit hides a digit. The same fruit always hides the same digit. The pear and the banana hide different digits. Which digit hides under the banana?",
+    "scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "AB",
+        "AB"
+      ],
+      "result": "9A",
+      "masks": {
+        "A": "fruit.pear",
+        "B": "fruit.banana"
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "letter",
+      "letter": "B"
+    },
+    "options": [
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 47
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Check the tens column too."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "That is the pear's digit."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That digit is already in the answer."
+      },
+      null,
+      {
+        "trap": "answered-other-question",
+        "text": "Only the banana's digit is asked for."
+      }
+    ],
+    "solution": "Tens: pear + pear is an even number, but the tens of the answer is 9. So a ten is carried from the ones: pear + pear + 1 = 9, and the pear is 4. Ones: banana + banana ends in 4 and is 10 or more, so the banana is 7. Check: 47 + 47 = 94.",
+    "unknown": "The digit the banana hides.",
+    "leading_question": "Can pear + pear make 9 with no ten carried?",
+    "simpler_case": "The same digit added to itself makes 12. Which digit is it?",
+    "techniques": [
+      "ones-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "the banana is 7",
+      "47 + 47 = 94",
+      "banana hides 7"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "dca70157ab997c0d22a9579abc3a58849637a875d58683bf241d5aafb15b6fd6",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "431978b7c8731f4ee521bde9734ce06087011aa4d9cc89481a2f297874e38b67",
+        "note": "chose D, the key is D: The picture shows a column sum: pear-banana + pear-banana = 9-pear. Two pears plus a carry make 9, so the carry is 1 and the pear is 4. Two bananas make 14 (4 ones and a carry of 1), so the banana is 7. Check: 47 + 47 = 94.; reading: ok. A child has to read the picture as a column addition of two-digit numbers with a 9 in the tens of the result. The words 'digit' and 'hide' may need a grown-up's help but change no answer. 4 (the pear) and 47 (the whole number) are fair distractors and give nothing away."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "431978b7c8731f4ee521bde9734ce06087011aa4d9cc89481a2f297874e38b67",
+        "note": "original; tone: ok; AB + AB = 9A is a common doubling cryptarithm type, but I know of no contest or MathTrail problem with this column (no letter-sum task in MathTrail's examples). The key is unique: 19A + 2B = 90 gives A=4, B=7, so 47 + 47 = 94. It differs from the idea's examples: A+A+A=BA with apple and cherries, and AB+B=2A. It uses new fruits and copies no other task of the topic. Each wrong option's words are kind and say what to look at."
+      }
+    }
+  }
+]
