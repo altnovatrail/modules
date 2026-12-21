@@ -163,6 +163,7 @@ is two triangles, you may put two triangles where the circle was.
 
 ## Not allowed
 - a shape whose number is not a whole number from 1 to 100, or a total above 100;
+- a shape whose number is above the largest number shown (or 20, where none is larger): the solver never tries it, so "■ − 18 = 25" cannot be proved; show the larger number in another row or ask it another way;
 - a shape the rows leave open, even one the question does not ask;
 - a task the child cannot start: one row always holds a single kind of shape, or becomes one when the same shape is taken off both sides or a shape is swapped for the row it equals;
 - a first row with three kinds of shape, or a later row that brings two kinds not met above it;
