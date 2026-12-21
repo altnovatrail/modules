@@ -221,4 +221,5 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["goal", "same", "a"]), false, "a group's ID under same");
   assert.equal(isSceneWord(["words", "same"]), true);
   assert.equal(isSceneWord(["things", "max", "name"]), true);
+  assert.equal(isSceneWord(["sheets", "0", "tag"]), true, "the words on a sheet of cycle");
 });

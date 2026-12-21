@@ -447,6 +447,7 @@ export const SCENE_WORDS = new Set([
   "back",
   "top",
   "title",
+  "tag",
 ]);
 
 // The members under which every string is an ID the kind reads, whatever member holds it: a clue
