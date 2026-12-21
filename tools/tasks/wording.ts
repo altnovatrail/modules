@@ -372,9 +372,9 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 // after ты, with at most two of the words that may stand between, a short adjective after ты, and
 // a past tense alone before an exclamation mark, as «Нашёл!». A heuristic: a word in -л or -ла right
 // after ты and those words is taken for a past tense, so «ты видишь два числа» is none, and a noun
-// there, as «ты стола», would be taken for one.
+// there, as «ты стола», would be taken for one; an adverb in -ла, as «сначала», is none.
 const GENDERED = [
-  /(?<!\p{L})ты\s+(?:(?:не|уже|ещё|еще|всё|все|верно|правильно|сразу|тоже|только|точно|сам|сама)\s+){0,2}\p{L}+(?:л|ла|лся|лась)(?!\p{L})/iu,
+  /(?<!\p{L})ты\s+(?:(?:не|уже|ещё|еще|всё|все|верно|правильно|сразу|сначала|потом|тоже|только|точно|сам|сама)\s+){0,2}(?!(?:сначала|дотла)(?!\p{L}))\p{L}+(?:л|ла|лся|лась)(?!\p{L})/iu,
   /(?<!\p{L})ты\s+(?:\p{L}+\s+)?(?:прав|права|готов|готова|уверен|уверена|рад|рада|должен|должна|сам|сама)(?!\p{L})/iu,
   /(?:^|[.!?…]\s+|[«"]\s*)\p{L}+(?:л|ла|лся|лась)!/u,
 ];

@@ -32,6 +32,7 @@ import {
   stagedLanguages,
   startedTopics,
   textFiles,
+  topicTerms,
   wordingFindings,
 } from "./translate.ts";
 import { emptyDictionary, TranslationError, type Walks } from "./translation.ts";
@@ -268,6 +269,38 @@ test(
     assert.ok(!existsSync(join(source, "translations", "ru", "manifest.yaml")));
   },
 );
+
+test("a topic's terms hold its own files, and none every topic shares", async (t) => {
+  const { source, module } = await translated(t);
+  const term = { base: ["pan", "pans"], words: ["чаш"] };
+  writeFileSync(
+    join(source, "topics", "balance.ru.json"),
+    JSON.stringify({ terms: [term], tasks: { "pear-apple": pearApple() } }),
+  );
+  const termsOf = topicTerms({
+    moduleFolder: module,
+    lang: "ru",
+    sourceFolder: source,
+    w: {} as Walks,
+    bin: "",
+  });
+  assert.deepEqual(termsOf("tasks/pear-apple.yaml"), [term]);
+  assert.deepEqual(termsOf("traps.yaml"), []);
+  assert.deepEqual(termsOf("tasks/none.yaml"), []);
+  writeFileSync(join(source, "topics", "balance.ru.json"), "{");
+  assert.deepEqual(
+    topicTerms({ moduleFolder: module, lang: "ru", sourceFolder: source, w: {} as Walks, bin: "" })(
+      "tasks/pear-apple.yaml",
+    ),
+    [],
+  );
+  assert.deepEqual(
+    topicTerms({ moduleFolder: module, lang: "ru", w: {} as Walks, bin: "" })(
+      "tasks/pear-apple.yaml",
+    ),
+    [],
+  );
+});
 
 test("a module with no source is gated by its own translations", needsModuleKit, async (t) => {
   const folder = join(temporary(t), "m");

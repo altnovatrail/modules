@@ -141,19 +141,26 @@ function givenFiles(g: Gated, dictionary: Dictionary | undefined) {
   return { files, problems: [] as string[] };
 }
 
-/** The terms the topics of the source add to its dictionary: one topic's, or every topic's. */
-function topicTerms(g: Gated): Terms {
-  if (g.sourceFolder === undefined) return [];
-  if (g.topic === null) return [];
-  const topics = g.topic === undefined ? topicsOf(g.sourceFolder) : [g.topic];
-  return topics.flatMap((topic) => {
-    try {
-      return readTopic(g.sourceFolder!, topic, g.lang)?.terms ?? [];
-    } catch (error) {
-      if (error instanceof SourceError) return [];
-      throw error;
+/**
+ * The terms the topics of the source add to its dictionary, by the file of the module they hold: a
+ * file of a topic takes its topic's alone, since a word one topic fixes may mean another thing in
+ * another, and a file every topic shares takes none.
+ */
+export function topicTerms(g: Gated): (path: string) => Terms {
+  const read = new Map<string, Terms>();
+  return (path) => {
+    const topic = g.sourceFolder === undefined ? undefined : topicOfFile(g.moduleFolder, path);
+    if (topic === undefined) return [];
+    if (!read.has(topic)) {
+      try {
+        read.set(topic, readTopic(g.sourceFolder!, topic, g.lang)?.terms ?? []);
+      } catch (error) {
+        if (!(error instanceof SourceError)) throw error;
+        read.set(topic, []);
+      }
     }
-  });
+    return read.get(topic)!;
+  };
 }
 
 const topicsOf = (sourceFolder: string) =>
@@ -380,7 +387,7 @@ export async function gate(g: Gated): Promise<string[]> {
     rmSync(root, { recursive: true, force: true });
   }
   const from = explanationOf(g.moduleFolder);
-  const terms = topicTerms(g);
+  const termsOf = topicTerms(g);
   const inLanguage = new Map<string, unknown>();
   for (const path of scope) {
     const bytes = files.get(`${TRANSLATIONS}/${g.lang}/${path}`);
@@ -404,7 +411,7 @@ export async function gate(g: Gated): Promise<string[]> {
         from,
         g.lang,
         dictionary ?? emptyDictionary(g.lang),
-        terms,
+        termsOf(path),
         g.w,
         partOf(path) === "task" && owned(g.moduleFolder, path),
       ),

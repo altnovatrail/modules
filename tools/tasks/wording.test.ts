@@ -151,6 +151,8 @@ test("Russian quotation marks inside «» are „“, and numbers in words take 
 test("a noun in -ла after ты is no past tense", () => {
   assert.deepEqual(genderOf("Сколько ты видишь два числа?"), []);
   assert.equal(genderOf("Ты уже нашла его?").length, 1);
+  assert.deepEqual(genderOf("Ты сначала считаешь, потом проверяешь."), []);
+  assert.equal(genderOf("Ты сначала нашла его?").length, 1);
 });
 
 test("a term's excepted phrase and a code in capitals are no use of the term", () => {

@@ -130,15 +130,16 @@ export function balanceSource(t: { after: (fn: () => void) => void }): string {
 }
 
 /**
- * The manifest of grade 1, which names one band, grade-1, with no examples: a module of a test
- * holds only some of the tasks, and an example must be a task of its module.
+ * The manifest of grade 1, which names one band, grade-1, with no examples and no translation: a
+ * module of a test holds only some of the tasks, an example must be a task of its module, and a
+ * test names a language where it gives its translation.
  */
 export function manifestOf(moduleFolder: string): void {
   mkdirSync(moduleFolder, { recursive: true });
   const manifest = readFileSync(join(GRADE_1.module, "manifest.yaml"), "utf8");
   writeFileSync(
     join(moduleFolder, "manifest.yaml"),
-    manifest.replace(/^examples:\n(?: {2}- .*\n)+/m, ""),
+    manifest.replace(/^examples:\n(?: {2}- .*\n)+/m, "").replace(/^ {2}translations: .*\n/m, ""),
   );
 }
 

@@ -1,0 +1,66 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/translations/ru/tasks/calendar-cycle-shell-tomorrow-sheet.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "На листке — завтрашний день. Мира нашла ракушку вчера. В какой день недели она её нашла?"
+givens:
+  - "На листке — завтрашний день"
+  - "Мира нашла ракушку вчера"
+unknown: "День недели, когда Мира нашла ракушку."
+widget:
+  scene:
+    wheel:
+      days:
+        - id: "mon"
+          label: "Понедельник"
+          short: "Пн"
+        - id: "tue"
+          label: "Вторник"
+          short: "Вт"
+        - id: "wed"
+          label: "Среда"
+          short: "Ср"
+        - id: "thu"
+          label: "Четверг"
+          short: "Чт"
+        - id: "fri"
+          label: "Пятница"
+          short: "Пт"
+        - id: "sat"
+          label: "Суббота"
+          short: "Сб"
+        - id: "sun"
+          label: "Воскресенье"
+          short: "Вс"
+      today: "tue"
+      start: "wed"
+      sheets:
+        - at: "wed"
+          tag: "tomorrow"
+          day: 17
+      dates: true
+    operations:
+      hop: {}
+    goal:
+      before:
+        days: 1
+items:
+  - answer_slots:
+      - options:
+          - "Понедельник"
+          - "Вторник"
+          - "Среда"
+          - "Четверг"
+          - "Воскресенье"
+        check:
+          trap_values:
+            - text: "Это сегодня. Отступи ещё на один день."
+            - text: "Это завтра, день на листке."
+            - text: "Вчера — раньше, чем сегодня. Считай назад."
+            - text: "Иди назад по одному дню."
+    simpler_case: "Сегодня четверг. Какой день был вчера?"
+leading_question: "Если завтра среда, какой день сегодня?"
+leak_phrases:
+  - "нашла в понедельник"
+  - "вчера был понедельник"
+solution:
+  - text: "На листке среда, и это завтра. Значит, сегодня вторник. Вчера был понедельник."
