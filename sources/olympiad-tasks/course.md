@@ -48,8 +48,9 @@ task and no module.
 | 6 | 25 | 130 | none | 8 |
 
 - The reading grade is Flesch–Kincaid's, with the words of the topic's list counted as one syllable.
-- Grade 1 is decided, and its `gates.json` holds it. Grades 2 to 6 are a proposal, which the author
-  confirms or changes when the grade's module is planned; its `gates.json` then holds the figures.
+- Grades 1 and 2 are decided, and the `gates.json` of each holds them. Grades 3 to 6 are a proposal,
+  which the author confirms or changes when the grade's module is planned; its `gates.json` then
+  holds the figures.
 - A topic may raise the largest number for a fact it reads off, as a calendar's dates up to 31, by
   its entry under `topics` of `gates.json`; never a count the child works out.
 
