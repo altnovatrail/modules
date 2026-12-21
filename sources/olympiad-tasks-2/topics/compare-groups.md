@@ -34,7 +34,7 @@ A glassful is counted in steps of its size: a jug of 12 cups fills 2, 4, 6 … g
 
 ## Harder
 - two groups → three → four
-- counts within 12 a group → within 24 → up to 100 told in words, once picture-kit draws packs of ten
+- counts within 12 a group → within 24 → up to 99 a group drawn in packs of ten (difficulty 4–5)
 - how many more → how many to reach → how many more after a move → how many to give
 - one kind in each group → two kinds, compared in all
 - two groups to equal → three plates to equal with the fewest moved (difficulty 5)
@@ -100,11 +100,10 @@ cups in steps of the glass: 2, 4, 6 … until you reach the jug's cups; the step
 - `groups` draws two to four groups side by side, each with a `holder` (none, tree, bush, plate,
   basket, box, pond, jar), a `label` the statement names — a letter, or a short made-up name for a
   child's things — and `items` `{thing, count}`, one or two kinds a group. picture-kit draws at most
-  24 things in a group: every count of a scene, shown or hidden, stays within 24 a group until
-  `groups` draws packs of ten. The proposed `{thing, count, packs: true}` draws a count up to 99
-  as full packs of ten — a closed box or a bag with ten things in two rows of five — and the loose
-  ones beside them, its words saying "4 packs of ten and 7 loose"; then the statement may give
-  counts up to 100.
+  24 things in a group one by one. A group with no holder may hold `{thing, count, packs: true}`:
+  a count of 10 to 99 drawn as full packs of ten — a box of ten in two rows of five — and the loose
+  ones beside them, so the statement may give counts up to 99 a group; it says once what a pack
+  holds ("each box holds 10"). The limit `of-a-kind` counts what a group draws: a pack is one.
 - The picture shows the groups as they are before anything moves; a move the statement tells is
   the givens' `moves`, made in order before the question. Every group the picture shows is one the
   question reads; a third plate is never there for show.
@@ -133,7 +132,7 @@ cups in steps of the glass: 2, 4, 6 … until you reach the jug's cups; the step
 ## Not allowed
 - a key of 0 for "how many more" (0 may stand as a wrong option);
 - a move that leaves a group with fewer than none, an odd gap to make equal, or a total of three plates that does not split equally;
-- more than 24 things in a group in a scene, shown or hidden, and more than three kinds of thing in a task, until `groups` draws packs of ten;
+- more than 24 things drawn one by one in a group, shown or hidden, and more than three kinds of thing in a task; packs below difficulty 4;
 - to-equal and pour-to-equal below difficulty 3; even-out below difficulty 5;
 - litres, millilitres or any unit but cups; a level between two marks;
 - a group the picture shows that the question does not read;

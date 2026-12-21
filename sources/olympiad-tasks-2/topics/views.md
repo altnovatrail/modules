@@ -145,6 +145,7 @@ but from the front a can is a rectangle and a cone a triangle.
 ## Not allowed
 - more than 20 cubes in a building, more than two hidden cubes, a tower more than five high, or more than three rows of four places;
 - a building with a place where a cube could hide or not, by the picture and the statement;
+- two stacks on one line of the picture's diagonal — a stack and another one place to the right and one row nearer: the drawing sets the back one straight above the front one, so it reads as standing on it;
 - adding the stacks of a column, or any rule but "the tallest stack", for a view;
 - which-building and which-tower below difficulty 4, and a plan with "?" (stack) below difficulty 5;
 - which-view and which-tower of solids until picture-kit draws a scene of solids by its panels alone;
