@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-1/translations/ru/tasks/enumeration-tree-flower-row.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Хиро сажает розу, тюльпан и ромашку в ряд. Роза должна быть где-то левее ромашки. Сколькими способами он может их посадить?"
+givens:
+  - "Хиро сажает розу, тюльпан и ромашку в ряд."
+  - "Роза где-то левее ромашки."
+unknown: "Сколько есть порядков трёх цветов, где роза левее ромашки."
+widget:
+  scene:
+    things:
+      rose:
+        picture: "rose"
+      tulip:
+        picture: "tulip"
+      daisy:
+        picture: "daisy"
+    from:
+      - "rose"
+      - "tulip"
+      - "daisy"
+    pick: 3
+    ways: "lists"
+    rules:
+      - who: "rose"
+        is: "left-of"
+        of: "daisy"
+    ticks: true
+    goal:
+      ways:
+        ask: "count"
+items:
+  - answer_slots:
+      - options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - "6"
+        check:
+          trap_values:
+            - text: "Подходит больше порядков. Выпиши их все."
+            - text: "Розе не нужно стоять прямо рядом."
+            - text: "Считай каждый порядок только один раз."
+            - text: "Роза должна остаться левее ромашки."
+    simpler_case: "Хиро сажает розу и ромашку в ряд, розу левее ромашки. Сколькими способами он может их посадить?"
+leading_question: "Куда можно посадить тюльпан, если роза первая?"
+leak_phrases:
+  - "три способа"
+  - "3 способа"
+solution:
+  - text: "Выпиши каждый порядок и оставь те, где роза левее ромашки. Роза, тюльпан, ромашка. Роза, ромашка, тюльпан. Тюльпан, роза, ромашка. Это 3 способа."

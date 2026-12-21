@@ -1,0 +1,59 @@
+statement:
+  - text: "Две лягушки прыгают из пруда A в пруд C. В каком пруду теперь меньше всего лягушек?"
+givens:
+  - "Две лягушки прыгают из пруда A в пруд C."
+unknown: "В каком пруду меньше всего лягушек, когда две лягушки перепрыгнут."
+widget:
+  scene:
+    bars:
+      things:
+        frog:
+          picture: "frog"
+      groups:
+        - id: "a"
+          holder: "pond"
+          label: "A"
+          items:
+            frog: 7
+        - id: "b"
+          holder: "pond"
+          label: "B"
+          items:
+            frog: 6
+        - id: "c"
+          holder: "pond"
+          label: "C"
+          items:
+            frog: 5
+      rows: "aligned"
+    operations:
+      move:
+        - from: "a"
+          to: "c"
+    goal:
+      fewest:
+        after:
+          - move:
+              from: "a"
+              to: "c"
+              count: 2
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "A и B"
+          - "Во всех поровну"
+        check:
+          trap_values:
+            - text: "Пруд A теряет лягушек, которые прыгают."
+            - text: "Так было до прыжка."
+            - text: "Меньше всего теперь в одном пруду."
+            - text: "Посчитай каждый пруд после прыжка."
+    simpler_case: "В пруду A 3 лягушки, в пруду B — 4. Одна лягушка прыгает из A в B. В каком пруду теперь больше лягушек?"
+leading_question: "Сколько лягушек в пруду A после прыжка?"
+leak_phrases:
+  - "в пруду A меньше всего"
+solution:
+  - text: "Пруд A теряет 2 лягушки: 7 - 2 = 5. Пруд C получает 2 лягушки: 5 + 2 = 7. В пруду B остаётся 6. Теперь в пруду A меньше всего лягушек."

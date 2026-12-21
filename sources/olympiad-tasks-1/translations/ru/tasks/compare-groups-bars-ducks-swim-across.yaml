@@ -1,0 +1,59 @@
+statement:
+  - text: "Две утки переплывают из пруда B в пруд A. На сколько больше уток теперь в пруду B?"
+givens:
+  - "Две утки переплывают из пруда B в пруд A."
+unknown: "На сколько больше уток в пруду B, чем в пруду A, когда утки переплывут."
+widget:
+  scene:
+    bars:
+      things:
+        duck:
+          picture: "duck"
+      groups:
+        - id: "a"
+          holder: "pond"
+          label: "A"
+          items:
+            duck: 3
+        - id: "b"
+          holder: "pond"
+          label: "B"
+          items:
+            duck: 9
+      rows: "aligned"
+    operations:
+      move:
+        - from: "b"
+          to: "a"
+    goal:
+      difference:
+        a:
+          in: "b"
+        b:
+          in: "a"
+        after:
+          - move:
+              from: "b"
+              to: "a"
+              count: 2
+items:
+  - answer_slots:
+      - options:
+          - "2"
+          - "4"
+          - "6"
+          - "7"
+          - "12"
+        check:
+          trap_values:
+            - text: "Так было, пока утки не переплыли."
+            - text: "Когда утки плывут, меняются оба пруда."
+            - text: "Это все утки в пруду B."
+            - text: "Не складывай два пруда."
+    simpler_case: "В пруду A 1 утка, в пруду B — 6. Одна утка переплывает из B в A. На сколько больше уток теперь в B?"
+leading_question: "Сколько уток в каждом пруду, когда утки переплывут?"
+leak_phrases:
+  - "на 2 утки больше"
+  - "на две утки больше"
+solution:
+  - text: "Пруд B теряет 2 утки: 9 - 2 = 7. Пруд A получает 2 утки: 3 + 2 = 5. Теперь в пруду B на 2 утки больше: 7 - 5 = 2."

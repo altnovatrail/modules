@@ -334,7 +334,7 @@ test("a build is refused, with every problem, for a task refused or two tasks of
   );
 });
 
-test("a build writes the module's tasks and pictures and the source's lock, and a check finds every difference", (t) => {
+test("a build writes the module's tasks and pictures and the source's lock, and a check finds every difference", async (t) => {
   const { source, module } = made(t, {
     balance: [sourceTask(), sourceTask({ id: "told", show_picture: false })],
   });
@@ -342,8 +342,8 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
   writeFileSync(join(module, "tasks", "hello-world.yaml"), "id: hello-world\n");
   mkdirSync(join(module, "media", "lessons"), { recursive: true });
   writeFileSync(join(module, "media", "lessons", "kept.png"), "lesson");
-  assert.deepEqual(main([source, module, "--check"]).status, 1);
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual((await main([source, module, "--check"])).status, 1);
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   assert.deepEqual(readdirSync(join(module, "tasks")), [
     "hello-world.yaml",
     "pear-apple.yaml",
@@ -358,7 +358,7 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
     "a picture the converter does not own stays",
   );
   assert.ok(existsSync(join(source, LOCK)));
-  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module, "--check"]), { problems: [], status: 0 });
 
   writeFileSync(join(module, "tasks", "pear-apple.yaml"), `${MARK}changed`);
   writeFileSync(join(module, "tasks", "stray.yaml"), `${MARK}from a task of the source no more`);
@@ -383,33 +383,51 @@ test("a build writes the module's tasks and pictures and the source's lock, and 
   );
 });
 
-test("a task written by hand stays in tasks/, and one of a source task's ID is refused", (t) => {
+test("a task written by hand stays in tasks/, and one of a source task's ID is refused", async (t) => {
   const { source, module } = made(t, { balance: [sourceTask()] });
   mkdirSync(join(module, "tasks"));
   writeFileSync(join(module, "tasks", "on-a-widget.yaml"), "id: on-a-widget\n");
   mkdirSync(join(module, "tasks", "drafts"));
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   assert.ok(existsSync(join(module, "tasks", "drafts")), "a folder is not the converter's");
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  writeFileSync(join(module, "tasks", "drafts", "copy.yaml"), `${MARK}a copy`);
+  mkdirSync(join(module, "translations", "ru"), { recursive: true });
+  writeFileSync(join(module, "translations", "ru", "memo.yaml"), "steps: []\n");
+  writeFileSync(join(module, "translations", "ru", "old.yaml"), `${MARK}from a build`);
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
+  assert.ok(
+    existsSync(join(module, "tasks", "drafts", "copy.yaml")),
+    "a folder of tasks/ is not looked into",
+  );
+  assert.ok(
+    existsSync(join(module, "translations", "ru", "memo.yaml")),
+    "a translation by hand stays",
+  );
+  assert.ok(
+    !existsSync(join(module, "translations", "ru", "old.yaml")),
+    "a translation of a build goes",
+  );
+  rmSync(join(module, "translations"), { recursive: true });
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   assert.equal(
     readFileSync(join(module, "tasks", "on-a-widget.yaml"), "utf8"),
     "id: on-a-widget\n",
   );
-  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module, "--check"]), { problems: [], status: 0 });
   assert.ok(readFileSync(join(module, "tasks", "pear-apple.yaml"), "utf8").startsWith(MARK));
 
   writeFileSync(join(module, "tasks", "pear-apple.yaml"), "id: pear-apple\n");
   const taken = ["tasks/pear-apple.yaml: written by hand, and the source gives a task of its ID"];
-  assert.deepEqual(main([source, module, "--check"]), { problems: taken, status: 1 });
-  assert.deepEqual(main([source, module]), { problems: taken, status: 1 });
+  assert.deepEqual(await main([source, module, "--check"]), { problems: taken, status: 1 });
+  assert.deepEqual(await main([source, module]), { problems: taken, status: 1 });
   assert.equal(readFileSync(join(module, "tasks", "pear-apple.yaml"), "utf8"), "id: pear-apple\n");
 });
 
-test("a run is refused with its usage, and a source refused with its problems", (t) => {
-  assert.equal(main([]).status, 2);
-  assert.equal(main(["a", "b", "c"]).status, 2);
+test("a run is refused with its usage, and a source refused with its problems", async (t) => {
+  assert.equal((await main([])).status, 2);
+  assert.equal((await main(["a", "b", "c"])).status, 2);
   const { source, module } = made(t, { balance: [sourceTask({ key: 7 })] });
-  const run = main([source, module]);
+  const run = await main([source, module]);
   assert.equal(run.status, 1);
   assert.match(run.problems.join("\n"), /key: must be <= 4/);
 });
@@ -466,7 +484,7 @@ test("module-kit finds the tasks of the topic balance valid in the module format
   assert.match(run.stdout, /breaks no rule of the format/);
 });
 
-test("only a task the author found good on its present text enters the module", (t) => {
+test("only a task the author found good on its present text enters the module", async (t) => {
   const good = sourceTask({ id: "good" });
   const edited = sourceTask({ id: "edited" });
   const fix = sourceTask({ id: "fix" });
@@ -479,18 +497,18 @@ test("only a task the author found good on its present text enters the module", 
   const tasks = JSON.parse(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"));
   tasks[1].statement = "Which fruit is the heavier one?";
   writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify(tasks));
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   assert.deepEqual(readdirSync(join(module, "tasks")), ["good.yaml"]);
-  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module, "--check"]), { problems: [], status: 0 });
   reviewed(source, [{ ...good, statement: "Which fruit is the heavier one?" }]);
-  assert.deepEqual(main([source, module, "--check"]).problems, [
+  assert.deepEqual((await main([source, module, "--check"])).problems, [
     "media/pictures/good.png: no task of the source writes it",
     "tasks/good.yaml: no task of the source writes it",
     `${LOCK}: not the sums of the pictures the source gives; build the tasks again`,
   ]);
 });
 
-test("a task the author dropped leaves the source at a build, and its ID is retired", (t) => {
+test("a task the author dropped leaves the source at a build, and its ID is retired", async (t) => {
   const kept = sourceTask({ id: "kept" });
   const dropped = sourceTask({ id: "dropped" });
   const { source, module } = made(t, { balance: [kept, dropped] }, ["hello-world"], false);
@@ -504,11 +522,11 @@ test("a task the author dropped leaves the source at a build, and its ID is reti
     ]),
   );
   assert.ok(
-    main([source, module, "--check"]).problems.includes(
+    (await main([source, module, "--check"])).problems.includes(
       "topics/balance.tasks.json: dropped: the author dropped it; build the tasks again to retire it",
     ),
   );
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   const left = JSON.parse(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"));
   assert.deepEqual(
     left.map((task: SourceTask) => task.id),
@@ -519,19 +537,19 @@ test("a task the author dropped leaves the source at a build, and its ID is reti
     `${JSON.stringify(left, null, 2)}\n`,
   );
   assert.equal(readFileSync(join(source, "retired.json"), "utf8"), '["hello-world","dropped"]\n');
-  assert.deepEqual(main([source, module, "--check"]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module, "--check"]), { problems: [], status: 0 });
 });
 
-test("a source with no retired.json gets one when a task is dropped", (t) => {
+test("a source with no retired.json gets one when a task is dropped", async (t) => {
   const dropped = sourceTask({ id: "dropped" });
   const { source, module } = made(t, { balance: [dropped] }, undefined, false);
   reviewed(source, [dropped], "drop");
-  assert.deepEqual(main([source, module]), { problems: [], status: 0 });
+  assert.deepEqual(await main([source, module]), { problems: [], status: 0 });
   assert.equal(readFileSync(join(source, "retired.json"), "utf8"), '["dropped"]\n');
   assert.equal(readFileSync(join(source, "topics", "balance.tasks.json"), "utf8"), "[]\n");
 });
 
-test("--all writes every task into a folder of its own, and the problems of those it cannot convert", (t) => {
+test("--all writes every task into a folder of its own, and the problems of those it cannot convert", async (t) => {
   const { source, module } = made(
     t,
     {
@@ -544,7 +562,7 @@ test("--all writes every task into a folder of its own, and the problems of thos
     false,
   );
   const folder = join(temporary(t), "all");
-  const run = main([source, module, "--all", folder]);
+  const run = await main([source, module, "--all", folder]);
   assert.equal(run.status, 1);
   assert.match(
     run.problems.join("\n"),
@@ -554,10 +572,10 @@ test("--all writes every task into a folder of its own, and the problems of thos
   assert.ok(!existsSync(join(module, "tasks")), "the module is not written");
   assert.ok(!existsSync(join(source, LOCK)), "nor the lock");
   const { source: fine, module: other } = made(t, { balance: [sourceTask()] }, undefined, false);
-  assert.deepEqual(main([fine, other, "--all", folder]), { problems: [], status: 0 });
+  assert.deepEqual(await main([fine, other, "--all", folder]), { problems: [], status: 0 });
   assert.deepEqual(readdirSync(join(folder, "tasks")), ["pear-apple.yaml"]);
-  assert.equal(main([fine, other, "--all"]).status, 2);
-  assert.equal(main([fine, other, "--all", folder, "--check"]).status, 2);
+  assert.equal((await main([fine, other, "--all"])).status, 2);
+  assert.equal((await main([fine, other, "--all", folder, "--check"])).status, 2);
 });
 
 test("pieces that fill a hole of square tiles are drawn with the tiles' squares, other options as they are", () => {

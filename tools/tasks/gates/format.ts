@@ -9,12 +9,21 @@ import {
   cpSync,
   mkdirSync,
   mkdtempSync,
+  readFileSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { delimiter, join, relative } from "node:path";
-import { type Converted, convertTask, OWNED, owned } from "../convert.ts";
+import { parseDocument } from "yaml";
+import {
+  type Converted,
+  convertTask,
+  OWNED_TASKS,
+  owned,
+  TRANSLATED_PICTURES,
+  TRANSLATIONS,
+} from "../convert.ts";
 import { type Placed, SourceError } from "../source.ts";
 
 /** The module-kit on the PATH, as the stage toolchain-core holds it; none when it is not there. */
@@ -29,6 +38,16 @@ export function moduleKitOnPath(path = process.env.PATH ?? ""): string | undefin
     }
   }
   return undefined;
+}
+
+/** A file's text, or null where there is none: read at once, with no check before it to race. */
+function readIfThere(file: string): string | null {
+  try {
+    return readFileSync(file, "utf8");
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
 }
 
 /** What module-kit found: the breaches of each task, by its ID, and those of the module. */
@@ -98,15 +117,28 @@ export function checkFormat(
   try {
     const folder = join(root, "module");
     // The converter's files give way to the tasks as the source converts them now; a task written by
-    // hand in tasks/ stays, as build leaves it, since a lesson may name it.
+    // hand in tasks/ stays, as build leaves it, since a lesson may name it. The translations go, and
+    // the manifest names none: the gate of translations holds them, and a language with a file
+    // missing — of a task not built yet — would be a breach of the module here.
     cpSync(moduleFolder, folder, {
       recursive: true,
       filter: (path) => {
         const at = relative(moduleFolder, path);
-        if (at === "tasks" || !OWNED.some((o) => at === o || at.startsWith(`${o}/`))) return true;
+        const under = (o: string) => at === o || at.startsWith(`${o}/`);
+        if ([TRANSLATIONS, `media/${TRANSLATED_PICTURES}`].some(under)) return false;
+        if (at === "tasks" || !OWNED_TASKS.some(under)) return true;
         return !owned(moduleFolder, at);
       },
     });
+    const manifest = join(folder, "manifest.yaml");
+    const text = readIfThere(manifest);
+    if (text !== null) {
+      const doc = parseDocument(text);
+      if (doc.hasIn(["languages", "translations"])) {
+        doc.deleteIn(["languages", "translations"]);
+        writeFileSync(manifest, doc.toString({ lineWidth: 0 }));
+      }
+    }
     const pictures = new Map<string, string>();
     mkdirSync(join(folder, "tasks"), { recursive: true });
     for (const converted of tasks) {

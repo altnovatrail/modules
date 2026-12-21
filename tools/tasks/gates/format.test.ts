@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { test } from "node:test";
 import { MARK } from "../convert.ts";
@@ -80,4 +80,28 @@ test("the format is module-kit's check of the module with every task that conver
   ]);
   const missing = checkFormat(module, [], join(temporary(t), "none"));
   assert.match(missing.module.join(), /module-kit could not check the module: spawnSync .* ENOENT/);
+});
+
+test("the format's check leaves the translations to their own gate, and the manifest names none", (t) => {
+  const module = join(temporary(t), "test-module");
+  manifestOf(module);
+  const manifest = join(module, "manifest.yaml");
+  writeFileSync(
+    manifest,
+    readFileSync(manifest, "utf8").replace(
+      /^ {2}explanation: en$/m,
+      "  explanation: en\n  translations: [ru]",
+    ),
+  );
+  mkdirSync(join(module, "translations", "ru", "tasks"), { recursive: true });
+  writeFileSync(join(module, "translations", "ru", "tasks", "pear-apple.yaml"), `${MARK}0\n`);
+  const bin = join(temporary(t), "module-kit");
+  writeFileSync(
+    bin,
+    `#!/bin/sh\n[ -d "$2/translations" ] && echo "$2/translations/ru/tasks/pear-apple.yaml copied"\ngrep -q "translations:" "$2/manifest.yaml" && echo "$2/manifest.yaml names a translation"\ngrep -q "version: \\"" "$2/manifest.yaml" || echo "$2/manifest.yaml lost its quotes"\nexit 0\n`,
+  );
+  chmodSync(bin, 0o755);
+  const found = checkFormat(module, [], bin);
+  assert.deepEqual(found.module, []);
+  assert.deepEqual(Object.fromEntries(found.tasks), {});
 });

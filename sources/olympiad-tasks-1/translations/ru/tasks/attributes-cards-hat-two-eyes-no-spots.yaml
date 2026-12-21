@@ -1,0 +1,132 @@
+statement:
+  - text: "У какого существа есть шляпа и два глаза, но нет пятен?"
+unknown: "У какого существа есть шляпа, два глаза и нет пятен."
+widget:
+  scene:
+    signs:
+      - id: "colour"
+        label: "цвет"
+        values:
+          - id: "blue"
+            label: "синий"
+          - id: "pink"
+            label: "розовый"
+          - id: "yellow"
+            label: "жёлтый"
+          - id: "purple"
+            label: "фиолетовый"
+          - id: "green"
+            label: "зелёный"
+          - id: "orange"
+            label: "оранжевый"
+      - id: "pattern"
+        label: "узор"
+        values:
+          - id: "plain"
+            label: "нет узора"
+          - id: "stripes"
+            label: "полоски"
+          - id: "spots"
+            label: "пятна"
+      - id: "eyes"
+        label: "глаза"
+        values:
+          - id: "1"
+            label: "один глаз"
+          - id: "2"
+            label: "два глаза"
+          - id: "3"
+            label: "три глаза"
+      - id: "horns"
+        label: "рога"
+        values:
+          - id: "no"
+            label: "нет рогов"
+          - id: "yes"
+            label: "рога"
+      - id: "hat"
+        label: "шляпа"
+        values:
+          - id: "no"
+            label: "нет шляпы"
+          - id: "yes"
+            label: "шляпа"
+      - id: "legs"
+        label: "ноги"
+        values:
+          - id: "2"
+            label: "две ноги"
+          - id: "3"
+            label: "три ноги"
+    groups:
+      - id: "cards"
+        cards:
+          - id: "A"
+            signs:
+              colour: "orange"
+              pattern: "spots"
+              eyes: "2"
+              horns: "no"
+              hat: "yes"
+              legs: "2"
+          - id: "B"
+            signs:
+              colour: "blue"
+              pattern: "plain"
+              eyes: "1"
+              horns: "no"
+              hat: "yes"
+              legs: "2"
+          - id: "C"
+            signs:
+              colour: "green"
+              pattern: "plain"
+              eyes: "2"
+              horns: "no"
+              hat: "no"
+              legs: "2"
+          - id: "D"
+            signs:
+              colour: "pink"
+              pattern: "stripes"
+              eyes: "3"
+              horns: "no"
+              hat: "yes"
+              legs: "2"
+          - id: "E"
+            signs:
+              colour: "yellow"
+              pattern: "stripes"
+              eyes: "2"
+              horns: "no"
+              hat: "yes"
+              legs: "2"
+    goal:
+      signs:
+        all:
+          - sign: "hat"
+            is: "yes"
+          - sign: "eyes"
+            is: "2"
+          - sign: "pattern"
+            not: "spots"
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+        check:
+          trap_values:
+            - text: "У A пятна. Прочитай задачу ещё раз — без пятен."
+            - text: "У B есть шляпа. Теперь посчитай глаза."
+            - text: "У C два глаза. А где шляпа?"
+            - text: "У D есть шляпа. Теперь посчитай глаза."
+    simpler_case: "Два существа со шляпой и двумя глазами: у одного пятна, у другого полоски. У какого нет пятен?"
+leading_question: "Три признака: шляпа, два глаза, нет пятен. Зачеркни карточки без первого признака."
+leak_phrases:
+  - "у E шляпа, два глаза"
+solution:
+  - text: "У C нет шляпы. У B один глаз, а у D три. У A шляпа и два глаза, но есть пятна. У E шляпа, два глаза и полоски — полоски не пятна. Ответ — E."

@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { digestOf, REVIEW, type Verdict } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
+import { LIMITS, type TaskTexts } from "./translation.ts";
 
 /** The repository's root, from which the recipes run the writer. */
 export const ROOT = resolve(import.meta.dirname, "..", "..");
@@ -129,15 +130,16 @@ export function balanceSource(t: { after: (fn: () => void) => void }): string {
 }
 
 /**
- * The manifest of grade 1, which names one band, grade-1, with no examples: a module of a test
- * holds only some of the tasks, and an example must be a task of its module.
+ * The manifest of grade 1, which names one band, grade-1, with no examples and no translation: a
+ * module of a test holds only some of the tasks, an example must be a task of its module, and a
+ * test names a language where it gives its translation.
  */
 export function manifestOf(moduleFolder: string): void {
   mkdirSync(moduleFolder, { recursive: true });
   const manifest = readFileSync(join(GRADE_1.module, "manifest.yaml"), "utf8");
   writeFileSync(
     join(moduleFolder, "manifest.yaml"),
-    manifest.replace(/^examples:\n(?: {2}- .*\n)+/m, ""),
+    manifest.replace(/^examples:\n(?: {2}- .*\n)+/m, "").replace(/^ {2}translations: .*\n/m, ""),
   );
 }
 
@@ -324,4 +326,38 @@ export function mirrorTask(change: Partial<SourceTask> = {}): SourceTask {
     leak_phrases: [],
     ...change,
   });
+}
+
+/** The dictionary of the tests' Russian: the phrases the converter words options by. */
+export const DICTIONARY = {
+  phrases: {
+    "It cannot be told": "Нельзя сказать",
+    Yes: "Да",
+    No: "Нет",
+    "They weigh the same": "Весят одинаково",
+  },
+  pictures: { Farm: "Ферма" },
+  terms: [{ base: ["pan", "pans"], words: ["чаш"] }],
+  limits: LIMITS.ru!,
+};
+
+/** The Russian texts of sourceTask(), as a topic's file holds them. */
+export function pearApple(change: Partial<TaskTexts> = {}): TaskTexts {
+  return {
+    statement: "Какой фрукт тяжелее?",
+    unknown: "Какой фрукт тяжелее.",
+    leading_question: "Какая чаша ниже?",
+    simpler_case: "Весы наклонились влево. На какой чаше более тяжёлая вещь?",
+    solution: "Груша на нижней чаше, поэтому она тяжелее.",
+    leak_phrases: ["груша тяжелее"],
+    traps: [
+      null,
+      { text: "Более тяжёлый фрукт на нижней чаше." },
+      { text: "Весы не в равновесии." },
+      { text: "Весы наклонились, значит, сказать можно." },
+      { text: "Банана на весах нет." },
+    ],
+    options: [null, null, "Весят одинаково", null, null],
+    ...change,
+  };
 }

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A translation of a module's source",
+  "description": "The files of a source by which a module is translated into one more language: its dictionary, sources/<module>/translations/<language>.yaml, and the texts of each topic's tasks, sources/<module>/topics/<topic>.<language>.json.",
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "words": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/text" }
+    },
+    "terms": {
+      "type": "array",
+      "description": "The words a translation keeps the same: a text of the base that holds one of a term's words of the base, a word whole and in any case but all in capitals, which is a code, has a word in its translation that begins with one of the term's beginnings of words of the language.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "$ref": "#/$defs/words",
+            "description": "The term in the base language, each form of it that a text may hold."
+          },
+          "words": {
+            "$ref": "#/$defs/words",
+            "description": "The beginnings of the words of the language that translate it, one of which the translation holds."
+          },
+          "except": {
+            "$ref": "#/$defs/words",
+            "description": "Phrases of the base that hold a word of the term and are no use of it, as \"ear of corn\" of the term ear: a text that holds the term only in them need not hold its words."
+          }
+        },
+        "required": ["base", "words"],
+        "additionalProperties": false
+      }
+    },
+    "dictionary": {
+      "type": "object",
+      "description": "The dictionary of a module's translation into a language.",
+      "properties": {
+        "phrases": {
+          "type": "object",
+          "description": "Whole texts of the base, each with its one translation: a text of the base that is one of them is translated by these words alone, and the converter words an option by them — It cannot be told, Yes and No.",
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
+        "pictures": {
+          "type": "object",
+          "description": "The texts that the scenes of the source's pictures write of their own, a label or a title, each with its words in the language, which picture-kit draws and says the pictures in, beside its table of names.",
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
+        "terms": { "$ref": "#/$defs/terms" },
+        "limits": {
+          "type": "object",
+          "description": "How long a translated text may be: its words at most the base's words times ratio, rounded up, and slack more.",
+          "properties": {
+            "ratio": { "type": "number", "minimum": 1 },
+            "slack": { "type": "integer", "minimum": 0 }
+          },
+          "required": ["ratio", "slack"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["phrases", "pictures", "terms", "limits"],
+      "additionalProperties": false
+    },
+    "task": {
+      "type": "object",
+      "description": "The texts of a task of the source in the language, each the translation of the source's member of its name; traps and options as many as the source's, null where the source's trap is null or its option is no text.",
+      "properties": {
+        "statement": { "$ref": "#/$defs/text" },
+        "facts": { "$ref": "#/$defs/words" },
+        "unknown": { "$ref": "#/$defs/text" },
+        "leading_question": { "$ref": "#/$defs/text" },
+        "simpler_case": { "$ref": "#/$defs/text" },
+        "solution": { "$ref": "#/$defs/text" },
+        "units": { "$ref": "#/$defs/words" },
+        "leak_phrases": { "$ref": "#/$defs/words" },
+        "traps": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "properties": { "text": { "$ref": "#/$defs/text" } },
+                "required": ["text"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "options": {
+          "type": "array",
+          "items": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/text" }] }
+        }
+      },
+      "required": [
+        "statement",
+        "unknown",
+        "leading_question",
+        "simpler_case",
+        "solution",
+        "leak_phrases",
+        "traps"
+      ],
+      "additionalProperties": false
+    },
+    "topic": {
+      "type": "object",
+      "description": "A topic's file of a translation: the terms the topic adds to the dictionary, and the texts of each of its tasks by ID.",
+      "properties": {
+        "terms": { "$ref": "#/$defs/terms" },
+        "tasks": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "additionalProperties": { "$ref": "#/$defs/task" }
+        }
+      },
+      "required": ["terms", "tasks"],
+      "additionalProperties": false
+    }
+  }
+}
