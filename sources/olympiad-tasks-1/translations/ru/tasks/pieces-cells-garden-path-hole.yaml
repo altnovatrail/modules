@@ -1,0 +1,89 @@
+statement:
+  - text: "Садовая дорожка выложена квадратными плитками. Нескольких плиток нет. Фигурку можно поворачивать. Какая фигурка точно закроет дырку?"
+unknown: "Какая фигурка закроет дырку в дорожке."
+widget:
+  scene:
+    sheet:
+      rows: 3
+      cols: 5
+      marks:
+        A1:
+          color: "green"
+        A2:
+          color: "green"
+        A3:
+          color: "green"
+        A4:
+          color: "green"
+        A5:
+          color: "green"
+        B1:
+          color: "green"
+        B5:
+          color: "green"
+        C1:
+          color: "green"
+        C2:
+          color: "green"
+        C3:
+          color: "green"
+        C4:
+          color: "green"
+        C5:
+          color: "green"
+    view: "flat"
+    operations:
+      polyomino:
+        set:
+          - id: "a"
+            cells:
+              - "A1"
+              - "B1"
+              - "B2"
+          - id: "b"
+            cells:
+              - "A1"
+              - "A2"
+          - id: "c"
+            cells:
+              - "A1"
+              - "B1"
+              - "C1"
+          - id: "d"
+            cells:
+              - "A1"
+              - "B1"
+              - "C1"
+              - "D1"
+          - id: "e"
+            cells:
+              - "A1"
+              - "A2"
+              - "B1"
+              - "B2"
+        flip: false
+        pieces: 1
+        tiles: true
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+        check:
+          trap_values:
+            - text: "Три клетки, но не в линию."
+            - text: "Посчитай клетки дырки."
+            - text: "На одну клетку длиннее дырки."
+            - text: "Посмотри на форму дырки."
+    simpler_case: "Дырка — 2 клетки рядом. Что подходит: 2 клетки одна над другой или 3?"
+leading_question: "Сколько клеток в дырке и как они стоят?"
+leak_phrases:
+  - "фигурка C"
+  - "C закроет дырку"
+solution:
+  - text: "Дырка — 3 клетки в линию. C — 3 клетки в линию, стоя. Положи её набок, и она закроет дырку. Ответ — C."
