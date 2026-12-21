@@ -108,7 +108,8 @@ liar. So that child lies, and whoever calls that child a liar tells the truth.
 
 ## Pictures
 - signs draws the statement picture: `items` in a row of two to four, `look` boxes, doors, chests
-  or people, each with a `label` (A to D, or a name of at most three letters for people) and its
+  or people, each with a `label` (A to D; 1 to 4 where the options are the items, so that an option reads
+  "B: 4" and no label reads as an option's letter; or a name of at most three letters for people) and its
   `says`, one sentence of the kind's closed language; a `prize`, a thing a child knows
   (toy.yo-yo, thing.key, toy.medal, toy.gift, fruit.cherries), for `where`; and the `rule`:
   `all-false`, `one-true`, `one-false`, `knights-liars` or `gold` for chests. People carry a

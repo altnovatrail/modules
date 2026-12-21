@@ -40,7 +40,7 @@ times, and never needs the times tables.
 - four friends → five → six; once in all → once each way
 - streets of 2 by 1 blocks → 2 by 2 → 3 by 2, a closed street among them
 - cards with no 0 → a card 0 → a rule on the numbers ("more than 40")
-- every way allowed → one rule → two rules at once
+- one rule → two rules at once (an order always has a rule: `how-many-orders` asks none without one)
 - how many ways → which way is missing from a picture of all but one
 
 ## Examples
@@ -116,7 +116,8 @@ bench, first put Ana and Bo together as one pair, then move the pair along.
 - For `how-many-numbers`, groups draws one group with no holder of two to four digit cards,
   `{"card": "4"}`, each a different digit, each once.
 - For `which-is-missing`, groups draws the ways already made, one group with no holder for each
-  way (at most eleven), and choices draws the options (A)–(E), each a groups scene of one way. Each
+  way (at most six: a groups scene draws six groups, so a task has at most seven ways in all: 2 × 2 or 2 × 3),
+  and choices draws the options (A)–(E), each a groups scene of one way. Each
   group of the picture is a way, one thing of each kind the givens name, and no two groups the same
   way. The `choices` kind is used only here.
 - streets draws a town of 2 by 2 to 4 by 3 crossings, `cols` and `rows`, the start and the end as
