@@ -126,8 +126,8 @@ down again: the right question sends each one to the box it stands under.
 ## Pictures
 - features draws creature cards, each with a `label` A to J and its signs — `color`, `body`,
   `eyes` 1 to 3, `mouth`, `horns` 0 to 3, `legs` 0 to 6, `pattern`, `hat`, `tail` —; or two or
-  three `groups` (the third is `among` of `belongs`), each framed with a `title` ("Zogs", "Not
-  Zogs", "Which one?") and at most five cards, the cards of `among` labelled. At most ten
+  three `groups` (the third is `from` of `belongs`), each framed with a `title` ("Zogs", "Not
+  Zogs", "Which one?") and at most five cards, the cards of `from` labelled. At most ten
   cards, and at most four signs that differ between them. No `rules` drawn beside the cards and no
   `tree` under them: the topic's trees are `branches`.
 - venn draws one or two circles, `layout` overlap (the default), `inside` or `apart`, each set with
@@ -166,8 +166,8 @@ down again: the right question sends each one to the box it stands under.
   and no creature of `no` does; question members `yes`, `no`, the groups' titles; givens none;
   reads every creature of both groups; answers {text} in the words of the rules, "2 horns", "not
   red", "spots and 3 legs", so text options in those words; two rules that fit prove nothing.
-- `belongs` (features): which creature of the group `among` belongs to `yes` and not to `no`;
-  question members `yes`, `no`, `among`, the groups' titles; givens none; reads every creature of
+- `belongs` (features): which creature of the group `from` belongs to `yes` and not to `no`;
+  question members `yes`, `no`, `from`, the groups' titles; givens none; reads every creature of
   the three groups; answers {text} of its label. No picture options: the topic draws no choices.
 - `count-in` (venn): how many stand in the part the question names. Question members `in`, a list
   of sets by their place in `sets` from 1, maybe empty; `out`, a list of sets, optional; `either`,

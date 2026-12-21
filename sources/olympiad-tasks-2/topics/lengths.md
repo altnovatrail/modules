@@ -131,7 +131,7 @@ On a map, add the roads of each way, then choose the smaller sum.
   centimetre a numbered mark (`step` 1, `tick` 1), at most 21 numbers a ruler, `from` 0 or more and
   `to` at most 100. A piece of a ruler is `broken` "left", "right" or "both". Things lie along it
   as `objects` — pencil, crayon, ribbon, stick, nail or caterpillar —, each from a mark to a mark,
-  at most three on a ruler, each with a `label` A, B or C when the question names it. A thing whose
+  at most five on a ruler, each with a `label` A to E when the question names it. A thing whose
   length is asked never lies from the mark 0: its end mark would be the key.
 - `plane` draws one figure, or up to three labelled A to C for `perimeter` of one of them: corners
   on whole numbers, sides marked with a `label` "9 cm" or "9 m", with `ticks` for equal sides, and
@@ -141,8 +141,8 @@ On a map, add the roads of each way, then choose the smaller sum.
   roads between them, each `label` a length, "25 m", and "?" on the one road `road-length` asks.
   `route` highlights the route `route-length` reads. No arrows, no sea, and no road the question
   does not read.
-- `dotgrid` draws squared paper (`lattice` "square", `look` "lines" or "dots") with one to three
-  shapes, each side along a line of the paper, each labelled A to C when the question names it.
+- `dotgrid` draws squared paper (`lattice` "square", `look` "lines" or "dots") with one to five
+  shapes, each side along a line of the paper, each labelled A to E when the question names it.
   No `facts`, no rubber bands, no shapes that touch.
 - The statement says the size of a small square ("each small square has sides of 1 cm") and the
   unit; the picture shows the lengths.
@@ -165,7 +165,7 @@ On a map, add the roads of each way, then choose the smaller sum.
   `{number}`. Refused: `a` not longer than `b`, rulers of different units.
 - `longest`, `shortest` (gauges): the thing that is the longest or the shortest; question members
   none; givens none; reads every thing of every ruler; every thing needs a label of its own;
-  answers `{text}` of its label, "B", so text options "A", "B", "C", beside which "They are all as
+  answers `{text}` of its label, "B", so text options of the labels, up to five, or four beside which "They are all as
   long" stands as a wrong option. A tie at the top (or bottom) is refused.
 - `perimeter` (plane): the length all the way round a figure, the sum of its sides; question members
   `{"shape"?}`, a figure's index or label, left out when the scene has one; givens none; reads every
@@ -201,7 +201,7 @@ On a map, add the roads of each way, then choose the smaller sum.
   slants, shapes that touch or cross.
 - `longest-perimeter` (dotgrid): the shape with the longest perimeter; question members none;
   givens none; reads every shape; every shape needs a label of its own; answers `{text}` of its
-  label, so text options "A", "B", "C" and "They are all as long". A tie at the top is refused.
+  label, so text options of the labels, up to five, or four and "They are all as long". A tie at the top is refused.
 - Every question reads a scene: a task with no scene is refused, and a task told in words keeps a
   hidden scene.
 
