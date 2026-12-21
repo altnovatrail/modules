@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-frog-hop-then-frame
+statement:
+  - text: The frog does the arrows from left to right. A frame repeats its arrows, as many times in all as its number. On which letter does the frog stop?
+  - picture: pictures/paths-frog-hop-then-frame.png
+    alt: "A board of 7 rows and 7 columns. The frog stands at row 3, column 1. Cells marked with letters: A at row 5, column 5; B at row 6, column 7; C at row 7, column 7; D at row 4, column 3; E at row 5, column 7. The program, read from the left: arrow up, repeat 3 times (arrow right, arrow down, arrow right), arrow down."
+    width: 416
+    height: 496
+unknown: The letter where the frog stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: frame-once
+              text: Run the frame as often as its number.
+            - value: C
+              trap: skipped-a-step
+              text: Start with the first arrow, before the frame.
+            - value: D
+              trap: frame-once
+              text: The frame runs more than once.
+            - value: E
+              trap: stopped-early
+              text: Do the arrow after the frame too.
+    simpler_case: A frame with 2 on it holds right, down. Where is the frog after it?
+leading_question: Where is the frog after the frame has run once?
+techniques:
+  - mark-off
+  - point
+leak_phrases:
+  - stops on B
+  - letter B
+  - on B
+solution:
+  - text: "Up 1. The frame runs right, down, right three times: each time the frog goes 2 right and 1 down. Then down 1 more. Tick each run of the frame: the frog stops on B."
+  - picture: pictures/paths-frog-hop-then-frame-solution.png
+    alt: "A board of 7 rows and 7 columns. The frog stands at row 3, column 1. Cells marked with letters: A at row 5, column 5; B at row 6, column 7; C at row 7, column 7; D at row 4, column 3; E at row 5, column 7. A red line with an arrow goes from the frog through row 2, column 1, then row 2, column 2, then row 3, column 2, then row 3, column 3, then row 3, column 4, then row 4, column 4, then row 4, column 5, then row 4, column 6, then row 5, column 6, then row 5, column 7 to row 6, column 7. The program, read from the left: arrow up, repeat 3 times (arrow right, arrow down, arrow right), arrow down."
+    width: 416
+    height: 496
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 3

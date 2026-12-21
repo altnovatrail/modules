@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-garden-table-clockwise-clue
+statement:
+  - text: Six friends sit round a round garden table. Rumi, Zeki, Tia and Yusuf take the empty seats. Zeki sits opposite Sven. Tia sits in the next seat clockwise from Zeki. Rumi does not sit next to Sven. Who sits in the seat with the question mark?
+  - picture: pictures/round-garden-table-clockwise-clue.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: an empty seat; Sven, a boy; Pia, a girl; a question mark; an empty seat; an empty seat."
+    width: 272
+    height: 258
+unknown: Who sits in the seat with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Yusuf
+          - Tia
+          - Zeki
+          - It cannot be told
+          - Rumi
+        check:
+          kind: choice
+          key: Rumi
+          trap_values:
+            - value: Yusuf
+              trap: one-clue-only
+              text: Read the clue about Rumi again.
+            - value: Tia
+              trap: reversed-relation
+              text: Clockwise is the way a clock's hands go.
+            - value: Zeki
+              trap: off-by-one
+              text: Opposite is straight across from Sven.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use every clue; together they decide.
+    simpler_case: Zeki sits opposite Sven. Which seat is his?
+leading_question: Which seat is opposite Sven's?
+techniques:
+  - try
+  - draw
+leak_phrases:
+  - Rumi sits at the question mark
+  - Rumi sits there
+solution:
+  - text: "Zeki sits opposite Sven, three seats on. Tia sits in the next seat clockwise from Zeki. Two seats are left: one beside Sven, and the one with the question mark. Rumi is not next to Sven, so Rumi sits at the question mark."
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 5

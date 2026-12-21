@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.reference.json:
+# edit the source and build again, never this file.
+id: round-picnic-table-clockwise
+statement:
+  - text: Eight friends sit at a round table for a picnic. Who is the next friend after Tam, going clockwise?
+  - picture: pictures/round-picnic-table-clockwise.png
+    alt: "8 seats round a round table, the first at the top. Clockwise from the top: Ivo, a boy; Mei, a girl; Ugo, a boy; Ada, a girl; Kit, a boy; Fen, a girl; Lars, a boy; Tam, a boy."
+    width: 333
+    height: 298
+unknown: Who sits next to Tam, going clockwise.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lars
+          - Ada
+          - Mei
+          - Fen
+          - Ivo
+        check:
+          kind: choice
+          key: Ivo
+          trap_values:
+            - value: Lars
+              trap: reversed-relation
+              text: Go the way a clock's hands go.
+            - value: Ada
+              trap: opposite-for-next
+              text: That friend sits across the table.
+            - value: Mei
+              trap: off-by-one
+              text: Move just one seat on.
+            - value: Fen
+              trap: reversed-relation
+              text: Clockwise, and just one seat on.
+    simpler_case: Who is the next friend after Mei, going clockwise?
+leading_question: Which way do the hands of a clock go round?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - Ivo sits next to Tam
+  - the next seat is Ivo's
+solution:
+  - text: Clockwise is the way the hands of a clock go. Start at Tam and move one seat that way. The next seat is Ivo's.
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 1

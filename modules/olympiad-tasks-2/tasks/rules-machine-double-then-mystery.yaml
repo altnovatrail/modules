@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-double-then-mystery
+statement:
+  - text: One box of Elif's machine is a mystery. What does the box with the question mark do?
+  - picture: pictures/rules-machine-double-then-mystery.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 16 goes in; first a box that doubles; then a box with a question mark; 50 comes out."
+    width: 382
+    height: 98
+unknown: What the second box of the machine does.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "+34"
+          - "-18"
+          - "+22"
+          - "+18"
+          - "+17"
+        check:
+          kind: choice
+          key: "+18"
+          trap_values:
+            - value: "+34"
+              trap: skipped-a-step
+              text: The first box doubles the number first.
+            - value: "-18"
+              trap: wrong-operation
+              text: From the middle to the end, it grows.
+            - value: "+22"
+              trap: smaller-from-larger
+              text: Count up; do not take digits apart.
+            - value: "+17"
+              trap: off-by-one
+              text: Count on once more, carefully.
+    simpler_case: A box takes 32 to 40. What does it do?
+leading_question: What is double 16?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - adds 18
+  - add 18
+  - adds eighteen
+solution:
+  - text: "Double 16 is 32. The second box takes 32 to 50. From 32 to 50: 8 more is 40, then 10 more is 50. That is 18 more. The box adds 18: +18."
+  - picture: pictures/rules-machine-double-then-mystery-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 16 goes in; first a box that doubles, and the tile after it shows 32; then a box that adds 18 (+18); 50 comes out."
+    width: 468
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 3

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-four-children-count-liars
+statement:
+  - text: How many of the four children are liars?
+  - picture: pictures/true-and-false-four-children-count-liars.png
+    alt: "4 people in a row, left to right: Zak, a boy; Ivy, a girl; Rio, a boy; Mae, a girl. Each is a knight, who always tells the truth, or a liar, who always lies. Zak says: \"Exactly 3 of us are liars.\" Ivy says: \"Mae is a liar.\" Rio says: \"Mae is a knight.\" Mae says: \"Zak is a liar.\""
+    width: 640
+    height: 226
+unknown: How many of the four children are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - liar
+            - liars
+          trap_values:
+            - value: "0"
+              trap: trusted-a-liar
+              text: Ivy and Rio cannot both be right.
+            - value: "1"
+              trap: one-clue-only
+              text: Check what Mae and Zak say too.
+            - value: "3"
+              trap: trusted-a-liar
+              text: Zak's words may be a lie.
+            - value: "4"
+              trap: reversed-relation
+              text: Somebody here does tell the truth.
+    simpler_case: "Ivy says, \"Mae is a liar.\" Mae says, \"Ivy is a liar.\" Mae is a knight. How many liars are there?"
+leading_question: Ivy and Rio say opposite things about Mae. What does that tell you?
+techniques:
+  - sure-first
+  - try
+leak_phrases:
+  - "2 liars"
+  - two liars
+  - Zak and Ivy are the liars
+solution:
+  - text: "Ivy and Rio say opposite things about Mae, so one of them lies. Suppose Mae lies. Then Zak tells the truth, so 3 are liars. Ivy is right about Mae, so only Rio and Mae lie: 2, not 3. That cannot be. So Mae tells the truth: Zak lies, Rio is right and Ivy lies. Zak and Ivy are the liars: 2."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 5

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-ladybird-six-plants
+statement:
+  - text: "Six plants stand in a ring: rose, tulip, sunflower, cactus, seedling, fir tree. A ladybird starts on the rose. Each move takes it to the next plant in that order. Where is it after 16 moves?"
+givens:
+  - Six plants in a ring
+  - It starts on the rose
+  - It makes 16 moves
+unknown: Where the ladybird is after 16 moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Fir tree
+          - Rose
+          - Seedling
+          - Sunflower
+          - Cactus
+        check:
+          kind: choice
+          key: Seedling
+          trap_values:
+            - value: Fir tree
+              trap: off-by-one
+              text: Count the last moves again, one by one.
+            - value: Rose
+              trap: stopped-early
+              text: Some moves are left after the rounds.
+            - value: Sunflower
+              trap: reversed-relation
+              text: Go on to the next plant, not back.
+            - value: Cactus
+              trap: off-by-one
+              text: The rose itself is not a move.
+    simpler_case: The ladybird starts on the rose. Where is it after 4 moves?
+leading_question: Where is the ladybird after 12 moves?
+techniques:
+  - look-for-pattern
+  - draw
+leak_phrases:
+  - on the seedling
+  - at the seedling
+solution:
+  - text: "Every 6 moves the ladybird is back on the rose. 6 and 6 is 12, so after 12 moves it is on the rose. 4 moves are left: tulip, sunflower, cactus, seedling. After 16 moves it is on the seedling."
+  - picture: pictures/rules-ladybird-six-plants-solution.png
+    alt: "A diagram of 6 states and 6 arrows. The states, clockwise round a ring, are a rose, a tulip, a sunflower, a cactus, a seedling and a fir tree. Arrows go from the rose to the tulip, from the tulip to the sunflower, from the sunflower to the cactus, from the cactus to the seedling, from the seedling to the fir tree and from the fir tree to the rose. The start arrow points to the rose. Written beneath: a walk follows the arrows and writes the picture of each state it passes. Start at the start arrow."
+    width: 622
+    height: 458
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 3

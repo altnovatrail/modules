@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-queue-who-second
+statement:
+  - text: Five children stand in a queue. Eva is last. Ben stands right behind Ada. Mia is ahead of Ada. Kai is ahead of Ben, but Kai is not first. Who is second in the queue?
+givens:
+  - Eva is last
+  - Ben stands right behind Ada
+  - Mia is ahead of Ada
+  - Kai is ahead of Ben
+  - Kai is not first
+unknown: Who stands second in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kai
+          - Mia
+          - Ben
+          - Ada
+          - Eva
+        check:
+          kind: choice
+          key: Kai
+          trap_values:
+            - value: Mia
+              trap: ignored-condition
+              text: Kai is not first. Who is, then?
+            - value: Ben
+              trap: wrong-end
+              text: Count from the front of the queue.
+            - value: Ada
+              trap: reversed-relation
+              text: Ben is behind Ada, not in front.
+            - value: Eva
+              trap: ignored-condition
+              text: Eva stands at the very end.
+    simpler_case: Three children stand in a queue. Ben is right behind Ada, and Eva is last. Who is first?
+leading_question: If Kai is not first, who can be first?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Kai is second
+  - Kai is 2nd
+solution:
+  - text: Eva is last. Ada and Ben stand together, Ben right behind. Mia is ahead of Ada, and Kai is ahead of Ben. Kai is not first, so Mia is first. The queue is Mia, Kai, Ada, Ben, Eva. Kai is second.
+  - picture: pictures/ordering-queue-who-second-solution.png
+    alt: "5 things in a row, from left to right: a child (Mia), a child (Kai), a child (Ada), a child (Ben), a child (Eva)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-2
+difficulty: 3

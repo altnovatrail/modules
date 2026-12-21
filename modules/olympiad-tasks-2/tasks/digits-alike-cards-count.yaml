@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-alike-cards-count
+statement:
+  - text: Two of these cards are alike. Ivy makes two-digit numbers, each card at most once in a number. How many different numbers can she make?
+  - picture: pictures/digits-alike-cards-count.png
+    alt: A row of 4 cards, left to right worth 5, 0, 5 and 2. Every card lies face up.
+    width: 304
+    height: 142
+unknown: How many different two-digit numbers the cards make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - number
+            - numbers
+          trap_values:
+            - value: "9"
+              trap: double-count
+              text: Count each number only once.
+            - value: "7"
+              trap: leading-zero
+              text: A number never starts with zero.
+            - value: "6"
+              trap: ignored-condition
+              text: There is only one card with two.
+            - value: "4"
+              trap: missed-case
+              text: Two alike cards can stand together.
+    simpler_case: Ivy has the cards 3, 3 and 1. How many two-digit numbers can she make?
+leading_question: Which cards can go first, and what can follow each?
+techniques:
+  - list-in-order
+leak_phrases:
+  - "5 numbers"
+  - five numbers
+  - five different numbers
+solution:
+  - text: "List by the tens card. With 5 first: 50, 52 and 55, using both cards with 5. With 2 first: 20 and 25. The 0 card cannot go first. So Ivy can make 5 different numbers."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 5

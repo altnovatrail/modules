@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-pear-banana-lemon
+statement:
+  - text: Pia weighs fruit for a fruit salad. Which fruit is the lightest?
+  - picture: pictures/balance-pear-banana-lemon.png
+    alt: "2 balances. Balance 1: on the left pan 1 pear, on the right pan 1 banana; the pans are level. Balance 2: on the left pan 1 lemon, on the right pan 1 pear; the right pan is lower."
+    width: 431
+    height: 230
+unknown: Which fruit is the lightest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Banana
+          - Pear
+          - Lemon
+          - They weigh the same
+          - It cannot be told
+        check:
+          kind: choice
+          key: Lemon
+          trap_values:
+            - value: Banana
+              trap: misread-balance
+              text: Balance one is level, not tipped.
+            - value: Pear
+              trap: reversed-relation
+              text: The pear's lower pan makes it heavier.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Balance two tips to one side.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: The level balance says what the banana weighs.
+    simpler_case: A lemon is heavier than a kiwi. Which of the two is lighter?
+leading_question: What does the level balance tell you about the banana?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - lemon is the lightest
+  - lemon is lightest
+solution:
+  - text: "Balance 1: the pear weighs as much as the banana. Balance 2: the pear is heavier than the lemon. So the banana is heavier than the lemon too. The lemon is the lightest."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 2

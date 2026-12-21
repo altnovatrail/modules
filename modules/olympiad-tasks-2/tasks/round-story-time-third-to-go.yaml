@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-story-time-third-to-go
+statement:
+  - text: Nine children sit on cushions in a ring at story time. They count one, two along the arrow. Erin says one first. Each child who says two goes to pick a book. Who is the third to go?
+  - picture: pictures/round-story-time-third-to-go.png
+    alt: "A ring of 9 places, the first at the top. Clockwise from the top: Ade, a boy; Cleo, a girl; Erin, a girl; Jun, a boy; Lia, a girl; Malik, a boy; Nur, a girl; Paulo, a boy; Sofi, a girl. The start, ringed in red, is Erin. An arrow in the middle points the way round: anticlockwise."
+    width: 403
+    height: 298
+unknown: Which child is the third to go and pick a book.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Paulo
+          - Sofi
+          - Malik
+          - Cleo
+          - Nur
+        check:
+          kind: choice
+          key: Nur
+          trap_values:
+            - value: Paulo
+              trap: reversed-relation
+              text: Count the way the arrow points.
+            - value: Sofi
+              trap: stopped-early
+              text: That child goes second; keep counting.
+            - value: Malik
+              trap: off-by-one
+              text: Erin herself says one.
+            - value: Cleo
+              trap: stopped-early
+              text: That child goes first; keep counting.
+    simpler_case: Who is the first to go and pick a book?
+leading_question: Who says two first?
+techniques:
+  - mark-off
+  - point
+leak_phrases:
+  - Nur is the third
+  - Nur goes third
+solution:
+  - text: "Start at Erin and go the way of the arrow. Erin one, Cleo two: Cleo goes. Ade one, Sofi two: Sofi goes. Paulo one, Nur two: Nur is the third to go."
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 2

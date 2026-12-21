@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/patterns.reference.json:
+# edit the source and build again, never this file.
+id: patterns-cards-jump-of-nine
+statement:
+  - text: Jun counts on by the same jump from card to card. Which number is missing?
+  - picture: pictures/patterns-cards-jump-of-nine.png
+    alt: "6 things in a row, from left to right: a card \"15\", a card \"24\", a card \"33\", a question mark, a card \"51\", a card \"60\"."
+    width: 564
+    height: 76
+unknown: The number on the missing card.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "42"
+          trap_values:
+            - value: "32"
+              trap: missed-carry
+              text: The ones cross a ten. Keep that ten.
+            - value: "34"
+              trap: wrong-rule
+              text: The jump is bigger than one.
+            - value: "33"
+              trap: last-seen
+              text: That is the card just before.
+            - value: "51"
+              trap: off-by-one
+              text: That is the card after the gap.
+    simpler_case: The cards go 10, 15, 20, ?, 30. Which number is missing?
+leading_question: How much bigger is 24 than 15?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+leak_phrases:
+  - "42"
+  - forty-two
+solution:
+  - text: "From 15 to 24 is a jump of 9, and from 24 to 33 too. 33 and 9 more: 33 + 7 = 40, and 2 more is 42. Check: 42 and 9 more is 51."
+skills:
+  primary:
+    - patterns
+band: grade-2
+difficulty: 2

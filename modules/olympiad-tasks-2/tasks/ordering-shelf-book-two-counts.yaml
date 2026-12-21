@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-shelf-book-two-counts
+statement:
+  - text: Zara counts the books on a shelf from the left end. Her favourite book is the 6th. Omid counts from the right end, and it is his 13th. How many books are on the shelf?
+givens:
+  - From the left, the book is the 6th
+  - From the right, it is the 13th
+unknown: How many books are on the shelf.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "18"
+          trap_values:
+            - value: "19"
+              trap: double-count
+              text: The favourite book was counted twice.
+            - value: "7"
+              trap: wrong-operation
+              text: Add the two counts, do not take away.
+            - value: "13"
+              trap: number-from-text
+              text: That is only Omid's count.
+            - value: "17"
+              trap: off-by-one
+              text: Take the favourite book away just once.
+    simpler_case: A book is 2nd from the left and 3rd from the right. How many books are on the shelf?
+leading_question: Which book do Zara and Omid both count?
+techniques:
+  - draw
+  - count-in-order
+leak_phrases:
+  - "18 books"
+  - eighteen books
+solution:
+  - text: "Zara counts 6 books up to the favourite one, and Omid counts 13. 6 and 13 make 19, but the favourite book is in both counts. Take it away once: 18 books are on the shelf."
+  - picture: pictures/ordering-shelf-book-two-counts-solution.png
+    alt: "Things in a row, from left to right: a book (1st), a book (2nd), a book (3rd), a book (4th), a book (5th), a book (6th), a book (7th), …, a book (18th). The row goes on; its middle is not shown: dots stand between the things at its left end and those at its right end."
+    width: 656
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-2
+difficulty: 2

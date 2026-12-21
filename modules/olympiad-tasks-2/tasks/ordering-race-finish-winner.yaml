@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-race-finish-winner
+statement:
+  - text: Five friends run a race. Lia finishes before Jon. Ida finishes before Hoa. Hoa finishes before Ned. Ida does not win. Who wins the race?
+givens:
+  - Lia finishes before Jon
+  - Ida finishes before Hoa
+  - Hoa finishes before Ned
+  - Ida does not win
+unknown: Who wins the race.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lia
+          - Ida
+          - Ned
+          - Hoa
+          - Jon
+        check:
+          kind: choice
+          key: Lia
+          trap_values:
+            - value: Ida
+              trap: ignored-condition
+              text: Read the clue about Ida again.
+            - value: Ned
+              trap: reversed-relation
+              text: Ned finishes after Hoa.
+            - value: Hoa
+              trap: one-clue-only
+              text: Look at who finishes before Hoa.
+            - value: Jon
+              trap: reversed-relation
+              text: Jon finishes after Lia.
+    simpler_case: Ann finishes before Bo. Cy does not win. Who wins the race of three?
+leading_question: Which friends finish after someone else?
+techniques:
+  - try
+  - chain
+leak_phrases:
+  - Lia wins
+  - Lia is first
+  - winner is Lia
+solution:
+  - text: Jon finishes after Lia, so Jon does not win. Hoa finishes after Ida, and Ned after Hoa, so they do not win. Ida does not win either. Lia, Ida, Hoa, Ned, Jon is one finish that fits. The winner is Lia.
+  - picture: pictures/ordering-race-finish-winner-solution.png
+    alt: "6 things in a row, from left to right: a flag, a girl (Lia), a girl (Ida), a girl (Hoa), a boy (Ned), a boy (Jon)."
+    width: 564
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-2
+difficulty: 2

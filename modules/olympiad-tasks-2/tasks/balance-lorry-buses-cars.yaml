@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-lorry-buses-cars
+statement:
+  - text: Oskar plays with his toy cars. How many cars weigh as much as the lorry?
+  - picture: pictures/balance-lorry-buses-cars.png
+    alt: "3 balances. Balance 1: on the left pan 1 lorry, on the right pan 2 buses; the pans are level. Balance 2: on the left pan 1 bus, on the right pan 1 tractor and 2 cars; the pans are level. Balance 3: on the left pan 1 tractor, on the right pan 3 cars; the pans are level."
+    width: 1186
+    height: 195
+unknown: How many cars weigh as much as the lorry.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - car
+            - cars
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: That is one bus. The lorry is two.
+            - value: "6"
+              trap: missed-case
+              text: Count the cars beside the tractor too.
+            - value: "4"
+              trap: missed-case
+              text: Swap the tractor for cars too.
+            - value: "2"
+              trap: number-from-text
+              text: Those are buses. Count the cars.
+    simpler_case: A bus weighs as much as a tractor and 1 car. The tractor weighs as much as 2 cars. How many cars weigh as much as the bus?
+leading_question: How many cars weigh as much as one bus?
+techniques:
+  - swap
+  - count-in-steps
+leak_phrases:
+  - "10 cars"
+  - ten cars
+  - ten
+solution:
+  - text: "Balance 3: the tractor weighs as much as 3 cars. Balance 2: a bus is the tractor and 2 cars, so 3 + 2 = 5 cars. Balance 1: the lorry is 2 buses, so 5 + 5 = 10 cars."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 4

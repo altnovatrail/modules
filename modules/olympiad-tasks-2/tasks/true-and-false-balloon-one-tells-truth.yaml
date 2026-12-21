@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-balloon-one-tells-truth
+statement:
+  - text: Who has the balloon?
+  - picture: pictures/true-and-false-balloon-one-tells-truth.png
+    alt: "4 people in a row, left to right: Abi, a girl; Dev, a boy; Ezi, a girl; Ugo, a boy. One of them has the balloon. Exactly one of them tells the truth. Abi says: \"Dev has the balloon.\" Dev says: \"Ezi does not have the balloon.\" Ezi says: \"Ugo has the balloon.\" Ugo says: \"Dev does not have the balloon.\""
+    width: 640
+    height: 226
+unknown: Which child has the balloon.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ezi
+          - Abi
+          - Dev
+          - Ugo
+          - None of them
+        check:
+          kind: choice
+          key: Ezi
+          trap_values:
+            - value: Abi
+              trap: rule-unchecked
+              text: Then Dev and Ugo both tell the truth.
+            - value: Dev
+              trap: trusted-a-liar
+              text: Abi's words make two true; count them.
+            - value: Ugo
+              trap: trusted-a-liar
+              text: Then three of them tell the truth.
+            - value: None of them
+              trap: ignored-condition
+              text: One of them does have the balloon.
+    simpler_case: Exactly one of Sam, Tia and Ugo tells the truth. Sam says that he has the balloon. Tia says that Sam has it. Ugo says that he does not have it. Who has the balloon?
+leading_question: If Dev has the balloon, who tells the truth?
+techniques:
+  - try
+  - make-a-table
+leak_phrases:
+  - Ezi has the balloon
+  - Ezi has it
+solution:
+  - text: "Try each child and count who tells the truth. Balloon with Abi: Dev and Ugo, two. With Dev: Abi and Dev, two. With Ugo: Dev, Ezi and Ugo, three. With Ezi: only Ugo. So Ezi has the balloon."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 2

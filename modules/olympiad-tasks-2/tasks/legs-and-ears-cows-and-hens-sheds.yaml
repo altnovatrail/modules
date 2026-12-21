@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/legs-and-ears.tasks.json:
+# edit the source and build again, never this file.
+id: legs-and-ears-cows-and-hens-sheds
+statement:
+  - text: At night, cows and hens sleep in sheds A, B and C. A cow has 4 legs, and a hen has 2. Which shed holds the most legs?
+  - picture: pictures/legs-and-ears-cows-and-hens-sheds.png
+    alt: "3 groups, from left to right: group A with 1 cow and 4 hens; group B with 3 cows and 2 hens; group C with 3 cows and 1 hen."
+    width: 480
+    height: 154
+givens:
+  - A cow has 4 legs
+  - A hen has 2 legs
+unknown: Which shed holds the most legs.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - A and B
+          - B and C
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: That shed has the fewest legs.
+            - value: C
+              trap: off-by-one
+              text: Count in fours once for each cow.
+            - value: A and B
+              trap: counted-items-not-values
+              text: Count the legs, not the animals.
+            - value: B and C
+              trap: missed-case
+              text: Count the hens' legs too.
+    simpler_case: Shed A has 3 hens, and shed B has 2 cows. Which shed holds more legs?
+leading_question: How many legs do the animals of shed C have?
+techniques:
+  - count-in-steps
+  - point
+leak_phrases:
+  - shed B holds the most
+  - B holds the most
+  - B has 16 legs
+  - shed B has the most
+solution:
+  - text: "Shed A: 1 cow has 4 legs, and 4 hens 8 more, so 12. Shed B: 3 cows have 4, 8, 12 legs, and 2 hens 4 more, so 16. Shed C: 3 cows have 12 legs, and 1 hen 2 more, so 14. Shed B holds the most legs."
+skills:
+  primary:
+    - legs-and-ears
+band: grade-2
+difficulty: 3

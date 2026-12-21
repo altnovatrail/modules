@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-toy-train-started-where
+statement:
+  - text: Ana's toy train runs along the arrows, one toy a move. It made 10 moves and stopped at the toy with two rings. At which toy did it start?
+  - picture: pictures/rules-toy-train-started-where.png
+    alt: "A diagram of 6 states and 6 arrows. The states, clockwise round a ring, are a teddy bear, a balloon, a drum, a nesting doll, a robot and a kite. Arrows go from the teddy bear to the balloon, from the balloon to the drum, from the drum to the nesting doll, from the nesting doll to the robot, from the robot to the kite and from the kite to the teddy bear. The balloon has a double ring. Written beneath: a walk followed the arrows and stopped at the double ring."
+    width: 500
+    height: 434
+unknown: The toy where the train started.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Robot
+          - Nesting doll
+          - Kite
+          - Balloon
+          - Drum
+        check:
+          kind: choice
+          key: Nesting doll
+          trap_values:
+            - value: Robot
+              trap: off-by-one
+              text: Count the moves back once more.
+            - value: Kite
+              trap: reversed-relation
+              text: To find the start, walk against the arrows.
+            - value: Balloon
+              trap: stopped-early
+              text: Moves are left after the whole round.
+            - value: Drum
+              trap: off-by-one
+              text: Check the last moves back, one by one.
+    simpler_case: The train stopped at the balloon after 2 moves. Where did it start?
+leading_question: Where was the train 6 moves before it stopped?
+techniques:
+  - look-for-pattern
+  - work-backwards
+leak_phrases:
+  - at the doll
+  - the doll
+solution:
+  - text: "Every 6 moves the train comes back to the same toy. 10 is 6 and 4. Go back 4 toys against the arrows from the balloon: teddy, kite, robot, doll. The train started at the doll."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 4

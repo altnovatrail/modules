@@ -1,0 +1,47 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.reference.json:
+# edit the source and build again, never this file.
+id: missing-digits-pear-banana-double
+statement:
+  - text: Each fruit hides a digit. The same fruit always hides the same digit. The pear and the banana hide different digits. Which digit hides under the banana?
+  - picture: pictures/missing-digits-pear-banana-double.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: a pear, a banana. The 2nd number: a pear, a banana. The sum: 9, a pear."
+    width: 162
+    height: 192
+unknown: The digit the banana hides.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: Check the tens column too.
+            - value: "4"
+              trap: answered-other-question
+              text: That is the pear's digit.
+            - value: "9"
+              trap: number-from-text
+              text: That digit is already in the answer.
+            - value: "47"
+              trap: answered-other-question
+              text: Only the banana's digit is asked for.
+    simpler_case: The same digit added to itself makes 12. Which digit is it?
+leading_question: "Can pear + pear make 9 with no ten carried?"
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - the banana is 7
+  - "47 + 47 = 94"
+  - banana hides 7
+solution:
+  - text: "Tens: pear + pear is an even number, but the tens of the answer is 9. So a ten is carried from the ones: pear + pear + 1 = 9, and the pear is 4. Ones: banana + banana ends in 4 and is 10 or more, so the banana is 7. Check: 47 + 47 = 94."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 5

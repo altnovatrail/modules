@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-houses-sami-middle
+statement:
+  - text: Ines, Mo and Sami live in these three houses. Ines lives at the left end. Mo does not live next to Ines. Who lives in the middle house?
+  - picture: pictures/who-has-what-houses-sami-middle.png
+    alt: "3 things in a row, from left to right: a house (?), a house (?), a house (?)."
+    width: 276
+    height: 108
+givens:
+  - Ines lives at the left end
+  - Mo does not live next to Ines
+unknown: Who lives in the middle house.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sami
+          - Mo
+          - Ines
+          - It cannot be told
+          - Nobody
+        check:
+          kind: choice
+          key: Sami
+          trap_values:
+            - value: Mo
+              trap: reversed-relation
+              text: Mo does not live next to Ines.
+            - value: Ines
+              trap: answered-other-question
+              text: Ines lives at the left end.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use Mo's clue too.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each house has one child in it.
+    simpler_case: Ann and Bo live in two houses side by side. Ann does not live in the left one. Who does?
+leading_question: Which house is next to Ines's?
+techniques:
+  - draw
+  - mark-off
+leak_phrases:
+  - Sami lives in the middle
+  - Sami is in the middle
+  - Mo lives at the right end
+solution:
+  - text: "Ines is in the first house. Mo is not next to Ines, so Mo is not in the middle: Mo lives at the right end. Sami lives in the middle house."
+  - picture: pictures/who-has-what-houses-sami-middle-solution.png
+    alt: "3 things in a row, from left to right: a house (Ines), a house (Sami), a house (Mo)."
+    width: 276
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 1

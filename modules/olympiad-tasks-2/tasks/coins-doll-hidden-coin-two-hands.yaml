@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-doll-hidden-coin-two-hands
+statement:
+  - text: Mila and Jon put the coins of their two hands together. They pay for the doll exactly. What number is on the coin with a question mark?
+  - picture: pictures/coins-doll-hidden-coin-two-hands.png
+    alt: "Goods on a shelf, each with a price tag: a nesting doll: price 77. Hand 1: 2 yellow coins of 20 and 1 yellow coin of 5. Hand 2: 1 yellow coin of 10, 1 yellow coin of 2 and 1 yellow coin with a question mark instead of the value."
+    width: 506
+    height: 320
+unknown: The number on the coin with a question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          trap_values:
+            - value: "57"
+              trap: wrong-operation
+              text: That is the coins you can read.
+            - value: "40"
+              trap: missed-case
+              text: There are two coins of twenty.
+            - value: "21"
+              trap: off-by-one
+              text: Count up from the coins, not with them.
+            - value: "77"
+              trap: number-from-text
+              text: That is the price of the doll.
+    simpler_case: Two coins pay for a ball that costs 15. One is a coin of 10. What is the other?
+leading_question: How much do the coins you can read make together?
+techniques:
+  - work-backwards
+  - count-in-order
+leak_phrases:
+  - is a coin of 20
+  - coin of twenty
+solution:
+  - text: "Add the coins you can read: 20, 40, 45, then 55, 57. Count up from 57 to 77: that is 20. The coin with a question mark is a coin of 20."
+  - picture: pictures/coins-doll-hidden-coin-two-hands-solution.png
+    alt: "Goods on a shelf, each with a price tag: a nesting doll: price 77. Hand 1: 2 yellow coins of 20 and 1 yellow coin of 5. Hand 2: 1 yellow coin of 10, 1 yellow coin of 2 and 1 yellow coin of 20."
+    width: 506
+    height: 320
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 4

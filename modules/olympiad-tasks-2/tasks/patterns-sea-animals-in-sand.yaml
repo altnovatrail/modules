@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-sea-animals-in-sand
+statement:
+  - text: Bisi draws sea animals in the sand. She keeps to the same order. Which animal is missing?
+  - picture: pictures/patterns-sea-animals-in-sand.png
+    alt: "9 things in a row, from left to right: a crab, a fish, a turtle, a crab, a fish, a turtle, a crab, a question mark, a turtle."
+    width: 656
+    height: 76
+unknown: Which animal is missing from the row.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Crab
+          - Turtle
+          - Fish
+          - Octopus
+          - Whale
+        check:
+          kind: choice
+          key: Fish
+          trap_values:
+            - value: Crab
+              trap: last-seen
+              text: That is the animal just before the gap.
+            - value: Turtle
+              trap: off-by-one
+              text: That one comes after the gap.
+            - value: Octopus
+              trap: wrong-rule
+              text: Only three animals come back in the row.
+            - value: Whale
+              trap: wrong-rule
+              text: Look which animals the sand shows.
+    simpler_case: A row goes cat, dog, cat, dog, cat. Which animal comes next?
+leading_question: Which animal always comes after a crab?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - a fish goes there
+  - the fish goes
+solution:
+  - text: The animals go crab, fish, turtle, and again. Before the gap is a crab, and after it a turtle. So a fish goes there.
+  - picture: pictures/patterns-sea-animals-in-sand-solution.png
+    alt: "9 things in a row, from left to right: a crab, a fish, a turtle, a crab, a fish, a turtle, a crab, a fish, a turtle."
+    width: 656
+    height: 76
+skills:
+  primary:
+    - patterns
+band: grade-2
+difficulty: 1

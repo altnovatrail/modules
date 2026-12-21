@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-houses-diego-ends
+statement:
+  - text: Mina, Olu, Diego and Yara live in four houses in a row. Mina lives next to Yara. Diego does not live next to Olu. Olu does not live at the left end. Which house from the left is Diego's?
+givens:
+  - Four houses in a row
+  - Mina lives next to Yara
+  - Diego does not live next to Olu
+  - Olu does not live at the left end
+unknown: Which house from the left is Diego's.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "1"
+          - "2"
+          - "3"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "4"
+              trap: wrong-end
+              text: Count the houses from the left.
+            - value: "2"
+              trap: reversed-relation
+              text: Diego does not live next to Olu.
+            - value: "3"
+              trap: ignored-condition
+              text: Mina and Yara live side by side.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use Olu's clue as well.
+    simpler_case: Ann, Bo and Cy live in three houses in a row. Ann does not live next to Bo. Which house from the left is Cy's?
+leading_question: Which houses can Diego and Olu take if they are not neighbours?
+techniques:
+  - try
+  - draw
+leak_phrases:
+  - Diego lives at the left end
+  - Diego lives in the first house
+  - Diego's house is the first
+  - Olu lives at the right end
+solution:
+  - text: Diego and Olu are not next to each other, and Mina and Yara live side by side. So Mina and Yara take the two middle houses, and Diego and Olu live at the two ends. Olu is not at the left end, so Olu is at the right end. Diego lives in the first house.
+  - picture: pictures/who-has-what-houses-diego-ends-solution.png
+    alt: "4 things in a row, from left to right: a house (Diego), a house, a house, a house (Olu)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 3

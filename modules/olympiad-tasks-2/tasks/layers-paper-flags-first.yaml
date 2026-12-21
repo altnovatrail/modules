@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.tasks.json:
+# edit the source and build again, never this file.
+id: layers-paper-flags-first
+statement:
+  - text: Zola glued five paper flags on a poster, one at a time. Which flag did she glue on first?
+  - picture: pictures/layers-paper-flags-first.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: a red triangle pointing up at the top right. Sheet B: a red triangle pointing up in the middle. Sheet C: a blue triangle pointing up at the bottom right. Sheet D: a blue triangle pointing up at the top left. Sheet E: a yellow triangle pointing up at the bottom left. Sheet A lies on sheet B and lies under sheet C. Sheet B lies under sheet A, sheet C, sheet D and sheet E. Sheet C lies on sheet A and sheet B. Sheet D lies on sheet B and lies under sheet E. Sheet E lies on sheet B and sheet D."
+    width: 469
+    height: 369
+unknown: Which flag was glued on first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: stopped-early
+              text: Flag A lies on another flag. Look there.
+            - value: C
+              trap: reversed-relation
+              text: Flag C lies on top of others.
+            - value: D
+              trap: stopped-early
+              text: Find the flag under flag D.
+            - value: E
+              trap: reversed-relation
+              text: Flag E lies on top of others.
+    simpler_case: Flag A lies on flag B. Which flag was glued on first?
+leading_question: Which flag lies on no other flag?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - flag B was first
+  - B was first
+  - B came first
+  - B is at the bottom
+solution:
+  - text: The first flag lies on no other flag. Flags D and A lie on flag B. Flag E lies on B and D. Flag C lies on B and A. Flag B lies on no flag, so Zola glued B on first.
+  - picture: pictures/layers-paper-flags-first-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: a red triangle pointing up at the top right. Sheet B: a red triangle pointing up in the middle. Sheet C: a blue triangle pointing up at the bottom right. Sheet D: a blue triangle pointing up at the top left. Sheet E: a yellow triangle pointing up at the bottom left. Sheet A lies on sheet B and lies under sheet C. Sheet B lies under sheet A, sheet C, sheet D and sheet E. Sheet C lies on sheet A and sheet B. Sheet D lies on sheet B and lies under sheet E. Sheet E lies on sheet B and sheet D."
+    width: 469
+    height: 369
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 2

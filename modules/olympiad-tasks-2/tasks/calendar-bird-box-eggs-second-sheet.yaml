@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-bird-box-eggs-second-sheet
+statement:
+  - text: Chicks hatch in Taro's bird box today. The first sheet shows today. The eggs were laid on the day of the second sheet. On which day of the week was that?
+  - picture: pictures/calendar-bird-box-eggs-second-sheet.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 24, Saturday. Sheet 2: 8, ?."
+    width: 322
+    height: 210
+givens:
+  - The first sheet shows today
+  - The eggs were laid on the day of the second sheet
+unknown: The day of the week the eggs were laid.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Thursday
+          - Friday
+          - Wednesday
+          - Monday
+          - Saturday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Friday
+              trap: off-by-one
+              text: Today is not one of the days counted.
+            - value: Wednesday
+              trap: off-by-one
+              text: That is one day too far back.
+            - value: Monday
+              trap: reversed-relation
+              text: The eggs came before today. Count back.
+            - value: Saturday
+              trap: stopped-early
+              text: Two weeks back. Count the days left.
+    simpler_case: Today is Saturday the 24th. Which day of the week was the 17th?
+leading_question: How many days are there from the 8th to the 24th?
+techniques:
+  - look-for-pattern
+  - count-in-order
+leak_phrases:
+  - on Thursday
+  - laid on Thursday
+  - was Thursday
+  - was a Thursday
+solution:
+  - text: "From the 8th to the 24th is 16 days. 16 days are 2 weeks and 2 days. 2 weeks before Saturday is Saturday again. 2 more days back: Friday, Thursday. The eggs were laid on Thursday."
+  - picture: pictures/calendar-bird-box-eggs-second-sheet-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 8, Thursday. Sheet 2: 24, Saturday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 2

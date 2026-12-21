@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ages.tasks.json:
+# edit the source and build again, never this file.
+id: ages-yara-pony-pom-sum
+statement:
+  - text: Yara is 8 years old. Two years ago, her pony Pom was 3. What will their two ages add up to in 6 years?
+givens:
+  - Yara is 8 years old now.
+  - Pom was 3 years old two years ago.
+unknown: What the ages of Yara and Pom will add up to in 6 years.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "25"
+          units:
+            - year
+            - years
+          trap_values:
+            - value: "19"
+              trap: years-once
+              text: Both Yara and Pom get older.
+            - value: "13"
+              trap: answered-other-question
+              text: That is what they add up to now.
+            - value: "14"
+              trap: answered-other-question
+              text: That is only Yara's age then.
+            - value: "21"
+              trap: reversed-relation
+              text: Pom is older now than back then.
+    simpler_case: Yara is 8 years old. Her pony Pom is 5. What will their two ages add up to in 1 year?
+leading_question: How old is Pom now?
+techniques:
+  - make-a-table
+  - work-backwards
+leak_phrases:
+  - add up to 25
+  - "25 years"
+  - twenty-five
+  - "14 + 11"
+solution:
+  - text: "Two years ago Pom was 3, so now he is 3 + 2 = 5. In 6 years Yara will be 8 + 6 = 14 and Pom will be 5 + 6 = 11. 14 + 11 = 25."
+skills:
+  primary:
+    - ages
+band: grade-2
+difficulty: 3

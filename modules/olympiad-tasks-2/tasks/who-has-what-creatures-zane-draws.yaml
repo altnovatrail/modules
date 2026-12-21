@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creatures-zane-draws
+statement:
+  - text: Ilya, Mae, Tomo and Zane each drew one of these creatures. Ilya's creature has one horn. Mae's creature is blue. Tomo's creature has no horns. Which creature did Zane draw?
+  - picture: pictures/who-has-what-creatures-zane-draws.png
+    alt: "4 cards of creatures in a row. Every creature is round; each has 2 eyes, a smile, 2 legs, no pattern, no hat and no tail. From left to right: A: a blue creature with 1 horn; B: a blue creature with no horns; C: a green creature with no horns; D: a green creature with 2 horns."
+    width: 396
+    height: 149
+givens:
+  - Ilya's creature has one horn
+  - Mae's creature is blue
+  - Tomo's creature has no horns
+unknown: Which creature Zane drew.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - C
+          - B
+          - It cannot be told
+          - D
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: answered-other-question
+              text: A has one horn. It is Ilya's.
+            - value: C
+              trap: reversed-relation
+              text: Tomo's creature has no horns.
+            - value: B
+              trap: answered-other-question
+              text: B is blue. It is Mae's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Ilya's creature first.
+    simpler_case: Mae and Zane each drew one creature, B or D. Mae's creature is blue. Which creature did Zane draw?
+leading_question: Which creature has one horn?
+techniques:
+  - chain
+  - mark-off
+leak_phrases:
+  - Zane drew D
+  - D is Zane's
+  - Zane drew creature D
+solution:
+  - text: Only A has one horn, so Ilya drew A. Mae's is blue, A or B, and A is taken, so Mae drew B. Tomo's has no horns, B or C, so Tomo drew C. Zane drew D.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 3

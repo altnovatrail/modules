@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-dance-ring-opposite-chen
+statement:
+  - text: Ten friends hold hands in a ring for a dance. Who is opposite Chen in the ring?
+  - picture: pictures/round-dance-ring-opposite-chen.png
+    alt: "A ring of 10 places, the first at the top. Clockwise from the top: Akin, a boy; Bea, a girl; Chen, a boy; Dana, a girl; Efe, a boy; Freya, a girl; Hiro, a boy; Iris, a girl; Jamal, a boy; Leila, a girl."
+    width: 340
+    height: 298
+unknown: Which friend is opposite Chen in the ring.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Dana
+          - Hiro
+          - Jamal
+          - Iris
+          - Bea
+        check:
+          kind: choice
+          key: Iris
+          trap_values:
+            - value: Dana
+              trap: opposite-for-next
+              text: That friend holds Chen's hand.
+            - value: Hiro
+              trap: off-by-one
+              text: Go on one more place.
+            - value: Jamal
+              trap: off-by-one
+              text: Count on half the ring exactly.
+            - value: Bea
+              trap: opposite-for-next
+              text: Look straight across the ring.
+    simpler_case: Who is opposite Akin in the ring?
+leading_question: What is half of the ten friends?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - Iris is opposite Chen
+  - Iris stands across from Chen
+solution:
+  - text: "The ring has 10 friends. Opposite is half the ring away: 5 places. Count 5 places on from Chen: Dana, Efe, Freya, Hiro, Iris. Iris is opposite Chen."
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 2

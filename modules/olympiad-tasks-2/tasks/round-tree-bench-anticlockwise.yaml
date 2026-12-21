@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-tree-bench-anticlockwise
+statement:
+  - text: Nine friends sit on a round bench round a tree. Who sits next to Zara, going anticlockwise?
+  - picture: pictures/round-tree-bench-anticlockwise.png
+    alt: "A ring of 9 places, the first at the top. Clockwise from the top: Zara, a girl; Bilal, a boy; Elif, a girl; Felix, a boy; Gita, a girl; Hamid, a boy; Ines, a girl; Joss, a boy; Kemi, a girl."
+    width: 340
+    height: 298
+unknown: Who sits next to Zara, going anticlockwise.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bilal
+          - Joss
+          - Gita
+          - Elif
+          - Kemi
+        check:
+          kind: choice
+          key: Kemi
+          trap_values:
+            - value: Bilal
+              trap: reversed-relation
+              text: Go against the way a clock's hands go.
+            - value: Joss
+              trap: off-by-one
+              text: Move just one seat on.
+            - value: Gita
+              trap: opposite-for-next
+              text: That friend sits across the tree.
+            - value: Elif
+              trap: reversed-relation
+              text: Turn the other way, one seat.
+    simpler_case: Who sits next to Zara, going clockwise?
+leading_question: Which way do the hands of a clock go round?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - Kemi sits next to Zara
+  - one seat that way sits Kemi
+solution:
+  - text: Anticlockwise is against the way the hands of a clock go. Zara sits at the top. One seat that way, to the left, sits Kemi.
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 2

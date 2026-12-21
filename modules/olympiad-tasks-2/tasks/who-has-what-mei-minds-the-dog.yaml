@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-mei-minds-the-dog
+statement:
+  - text: Kofi, Lina, Mei and Nils each have one of these pets. Nils has the rabbit. Mei looks after the dog when its owner is away. Kofi has no dog. Mei has no fish. Who has the fish?
+  - picture: pictures/who-has-what-mei-minds-the-dog.png
+    alt: "A table of 4 rows and 4 columns, every place empty. The rows are named on the left, from the top: Kofi, Lina, Mei, Nils. Above the columns, from the left: a cat, a dog, a rabbit, a fish."
+    width: 361
+    height: 367
+givens:
+  - Nils has the rabbit
+  - Mei looks after the dog when its owner is away
+  - Kofi has no dog
+  - Mei has no fish
+unknown: Who has the fish.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lina
+          - Mei
+          - Kofi
+          - It cannot be told
+          - Nils
+        check:
+          kind: choice
+          key: Kofi
+          trap_values:
+            - value: Lina
+              trap: reversed-relation
+              text: Kofi has no dog. Read it again.
+            - value: Mei
+              trap: ignored-condition
+              text: Mei has no fish.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The dog's owner is not Mei.
+            - value: Nils
+              trap: answered-other-question
+              text: Nils has the rabbit.
+    simpler_case: Lina and Mei have a dog and a cat. Mei looks after the dog when its owner is away. Who has the dog?
+leading_question: Who can have the dog, if Mei is not its owner and Kofi has none?
+techniques:
+  - make-a-table
+  - chain
+leak_phrases:
+  - Kofi has the fish
+  - Lina has the dog
+  - Mei has the cat
+solution:
+  - text: "Nils has the rabbit. Mei looks after the dog for its owner, so the dog is not Mei's, and Kofi has no dog: Lina has the dog. Mei has no fish, so Mei has the cat. Kofi has the fish."
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 5

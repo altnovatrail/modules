@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-swim-club-three-steps
+statement:
+  - text: Ivo's swim club starts at the time on the clock. First there is a warm-up for 15 minutes. Then they swim for 45 minutes. Getting dressed takes 20 minutes. When is Ivo ready?
+  - picture: pictures/clocks-swim-club-three-steps.png
+    alt: "A clock with marks but no numbers, showing 11:50: the minute hand points at 10, the hour hand is between 11 and 12."
+    width: 196
+    height: 202
+givens:
+  - The warm-up is 15 minutes
+  - They swim for 45 minutes
+  - Getting dressed takes 20 minutes
+unknown: The time when Ivo is ready.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:50"
+          - "12:70"
+          - "1:10"
+          - "12:55"
+          - "10:30"
+        check:
+          kind: choice
+          key: "1:10"
+          trap_values:
+            - value: "12:50"
+              trap: stopped-early
+              text: Getting dressed comes after the swim.
+            - value: "12:70"
+              trap: past-sixty
+              text: An hour stops at sixty minutes.
+            - value: "12:55"
+              trap: missed-case
+              text: Add the warm-up time too.
+            - value: "10:30"
+              trap: reversed-relation
+              text: He is ready later, so count on.
+    simpler_case: "The club starts at 11:50 and the warm-up takes 15 minutes. When does it end?"
+leading_question: When does the warm-up end?
+techniques:
+  - draw
+  - count-in-steps
+leak_phrases:
+  - ten past 1
+  - ten past one
+solution:
+  - text: "The clock shows 11:50. The warm-up ends at 12:05. The swim ends at 12:50. 20 minutes after 12:50 is 1:10. Ivo is ready at 1:10."
+  - picture: pictures/clocks-swim-club-three-steps-solution.png
+    alt: "4 clocks in a row, each with marks but no numbers. Clock A: 11:50: the minute hand points at 10, the hour hand is between 11 and 12. Clock B: 12:05: the minute hand points at 1, the hour hand is between 12 and 1. Clock C: 12:50: the minute hand points at 10, the hour hand is between 12 and 1. Clock D: 1:10: the minute hand points at 2, the hour hand is between 1 and 2."
+    width: 624
+    height: 208
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 5

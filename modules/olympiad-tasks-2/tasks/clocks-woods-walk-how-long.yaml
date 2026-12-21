@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-woods-walk-how-long
+statement:
+  - text: Clock A shows when Kian's family starts a walk in the woods. Clock B shows when they get home. How long is the walk?
+  - picture: pictures/clocks-woods-walk-how-long.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock A: 8:35: the minute hand points at 7, the hour hand is between 8 and 9. Clock B: 10:20: the minute hand points at 4, the hour hand is between 10 and 11."
+    width: 376
+    height: 236
+unknown: How long the walk is.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2 hours"
+          - "45 minutes"
+          - "1 hour 25 minutes"
+          - "1 hour 45 minutes"
+          - "10:20"
+        check:
+          kind: choice
+          key: "1 hour 45 minutes"
+          trap_values:
+            - value: "2 hours"
+              trap: hour-numbers-only
+              text: Count from the start time, not the hour.
+            - value: "45 minutes"
+              trap: missed-case
+              text: Count the whole hour in the middle too.
+            - value: "1 hour 25 minutes"
+              trap: missed-case
+              text: Count the minutes after ten o'clock too.
+            - value: "10:20"
+              trap: answered-other-question
+              text: The question asks how long, not when.
+    simpler_case: "A walk starts at 9:00 and ends at 10:20. How long is it?"
+leading_question: How many minutes is it from clock A to the next o'clock?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - "1 hour 45 minutes"
+  - one hour 45 minutes
+  - "105 minutes"
+solution:
+  - text: "From 8:35 to 9:00 is 25 minutes. From 9:00 to 10:00 is 1 hour. From 10:00 to 10:20 is 20 minutes. 25 and 20 make 45 minutes. The walk is 1 hour 45 minutes."
+  - picture: pictures/clocks-woods-walk-how-long-solution.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock A: 8:35: the minute hand points at 7, the hour hand is between 8 and 9. Clock B: 9:00: the minute hand points at 12, the hour hand points at 9. Clock C: 10:00: the minute hand points at 12, the hour hand points at 10. Clock D: 10:20: the minute hand points at 4, the hour hand is between 10 and 11."
+    width: 624
+    height: 208
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 3

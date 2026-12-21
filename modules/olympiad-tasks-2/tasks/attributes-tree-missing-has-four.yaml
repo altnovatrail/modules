@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/attributes.reference.json:
+# edit the source and build again, never this file.
+id: attributes-tree-missing-has-four
+statement:
+  - text: Each number went down the tree to its box. One question is missing from the tree. Which question is it?
+  - picture: pictures/attributes-tree-missing-has-four.png
+    alt: "A tree diagram growing down from \"Less than 30?\" at the top; lines join each node to the nodes below it. Below \"Less than 30?\": \"A\" on the branch \"yes\", ? on the branch \"no\". Below \"A\": card \"12\", card \"27\". Below ?: \"B\" on the branch \"yes\", \"C\" on the branch \"no\". Below \"B\": card \"45\", card \"74\", card \"41\". Below \"C\": card \"53\", card \"63\", card \"38\"."
+    width: 476
+    height: 358
+unknown: The question missing from the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Has a 3?
+          - Ends in 4?
+          - More than 40?
+          - Has a 4?
+          - Less than 50?
+        check:
+          kind: choice
+          key: Has a 4?
+          trap_values:
+            - value: Has a 3?
+              trap: reversed-relation
+              text: That sends box C numbers down yes.
+            - value: Ends in 4?
+              trap: half-checked
+              text: Check every number under box B.
+            - value: More than 40?
+              trap: half-checked
+              text: Send the box C numbers down too.
+            - value: Less than 50?
+              trap: missed-case
+              text: Check each number under both boxes.
+    simpler_case: "Box B holds 15 and 25, box C holds 12 and 22. Which question sends them so: Ends in 5? or More than 20?"
+leading_question: What do all the numbers of box B share that no number of box C has?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - Has a 4?
+  - each has a 4
+solution:
+  - text: "Box B holds 45, 74 and 41: each has a 4. Box C holds 53, 63 and 38: none has a 4. So the question is \"Has a 4?\"."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 5

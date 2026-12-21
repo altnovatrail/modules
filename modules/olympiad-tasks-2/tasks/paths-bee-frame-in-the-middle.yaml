@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-bee-frame-in-the-middle
+statement:
+  - text: The bee must reach the sunflower without landing on a rock. A frame repeats its arrows. Its number tells how many times in all. Which program works?
+  - picture: pictures/paths-bee-frame-in-the-middle.png
+    alt: "A board of 5 rows and 6 columns. The bee stands at row 2, column 1. The target, a sunflower, is at row 5, column 6. Obstacles: rocks at row 2, column 3; row 4, column 3."
+    width: 360
+    height: 304
+  - picture: pictures/paths-bee-frame-in-the-middle-options.png
+    alt: "(A) The bee runs the program. The program, read from the left: arrow right, repeat 2 times (arrow down, arrow right, arrow right), arrow down. (B) The bee runs the program. The program, read from the left: arrow right, repeat 2 times (arrow right, arrow down, arrow right), arrow down. (C) The bee runs the program. The program, read from the left: arrow down, arrow right, repeat 2 times (arrow right, arrow down, arrow right). (D) The bee runs the program. The program, read from the left: arrow right, repeat 2 times (arrow down, arrow right, arrow right). (E) The bee runs the program. The program, read from the left: arrow right, arrow down, arrow right, arrow right, arrow down."
+    width: 475
+    height: 500
+unknown: Which program brings the bee to the sunflower safely.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: ignored-condition
+              text: "Watch every square: one has a rock."
+            - value: C
+              trap: ignored-condition
+              text: Check each square on the way.
+            - value: D
+              trap: stopped-early
+              text: Do the arrow after the frame too.
+            - value: E
+              trap: frame-once
+              text: These arrows run once. Look for a frame.
+    simpler_case: A frame with 2 on it holds down, right. Which four arrows does the bee do?
+leading_question: Where does each program stop, and does it pass a rock on the way?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - program A
+  - A is safe
+  - A takes the bee
+solution:
+  - text: "Try each program square by square. A: right; then down, right, right, two times; then down. The bee passes no rock and lands on the sunflower. B and C reach it too, but each steps on a rock on the way. D stops one square short, and E stops halfway. The answer is A."
+  - picture: pictures/paths-bee-frame-in-the-middle-solution.png
+    alt: "A board of 5 rows and 6 columns. The bee stands at row 2, column 1. The target, a sunflower, is at row 5, column 6. Obstacles: rocks at row 2, column 3; row 4, column 3. A red line with an arrow goes from the bee through row 2, column 2, then row 3, column 2, then row 3, column 3, then row 3, column 4, then row 4, column 4, then row 4, column 5, then row 4, column 6 to row 5, column 6. The program, read from the left: arrow right, repeat 2 times (arrow down, arrow right, arrow right), arrow down."
+    width: 640
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 4

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-farm-visit-hidden-names
+statement:
+  - text: Hamid's class visits a farm on the day with the cow. Three names of the days are hidden. On which day of the week is the visit?
+  - picture: pictures/calendar-farm-visit-hidden-names.png
+    alt: "A calendar page for March: 31 days in 6 rows of weeks, in 7 columns headed, from left to right: Monday, ?, ?, ?, Friday, Saturday, Sunday. The 1st is in the first row in the 6th column, and the dates follow in order, a row for each week, up to the 31st. The 19th has a cow drawn on it."
+    width: 472
+    height: 412
+givens:
+  - The visit is on the day with the cow
+unknown: The day of the week of the farm visit.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tuesday
+          - Saturday
+          - Wednesday
+          - Thursday
+          - Monday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Tuesday
+              trap: wrong-part
+              text: Count the columns on from Monday again.
+            - value: Saturday
+              trap: wrong-start
+              text: That is the column of the first date.
+            - value: Thursday
+              trap: wrong-part
+              text: Count back from Friday column by column.
+            - value: Monday
+              trap: wrong-part
+              text: That column is to the left. Count on.
+    simpler_case: The cow is in the column just after Monday. Which day is that?
+leading_question: Which day of the week comes after Monday?
+techniques:
+  - point
+leak_phrases:
+  - on Wednesday
+  - is Wednesday
+solution:
+  - text: "The cow is on the 19th. Slide up its column. The named column to its left is Monday. Count on: Tuesday, Wednesday. The farm visit is on Wednesday."
+  - picture: pictures/calendar-farm-visit-hidden-names-solution.png
+    alt: "A calendar page for March: 31 days in 6 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Saturday, and the dates follow in order, a row for each week, up to the 31st. The 19th is coloured yellow and has a cow drawn on it."
+    width: 472
+    height: 412
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 2

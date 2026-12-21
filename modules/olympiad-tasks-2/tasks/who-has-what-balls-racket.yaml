@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-balls-racket
+statement:
+  - text: Chidi, Juan, Mira and Tess each bring one of these to the park. Juan brings the football. Mira brings the racket or the volleyball. Tess passes the basketball back to its owner. Tess asks the racket's owner for a turn. Who brings the racket?
+  - picture: pictures/who-has-what-balls-racket.png
+    alt: "A table of 4 rows and 4 columns, every place empty. The rows are named on the left, from the top: Chidi, Juan, Mira, Tess. Above the columns, from the left: a football, a basketball, a volleyball, a tennis racket."
+    width: 373
+    height: 367
+givens:
+  - Juan brings the football
+  - Mira brings the racket or the volleyball
+  - Tess passes the basketball back to its owner
+  - Tess asks the racket's owner for a turn
+unknown: Who brings the racket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Juan
+          - Tess
+          - Chidi
+          - It cannot be told
+          - Mira
+        check:
+          kind: choice
+          key: Mira
+          trap_values:
+            - value: Juan
+              trap: answered-other-question
+              text: Juan brings the football.
+            - value: Tess
+              trap: ignored-condition
+              text: The racket's owner is not Tess.
+            - value: Chidi
+              trap: one-clue-only
+              text: Find Tess's thing first.
+            - value: It cannot be told
+              trap: half-checked
+              text: Tess's clues close one of Mira's two.
+    simpler_case: Mira and Tess bring a racket and a volleyball. Tess asks the racket's owner for a turn. Who brings the volleyball?
+leading_question: Which thing can Tess bring?
+techniques:
+  - make-a-table
+  - chain
+  - mark-off
+leak_phrases:
+  - the racket is Mira's
+  - Mira brings the racket, not the volleyball
+  - Mira does
+solution:
+  - text: Juan brings the football. Tess passes the basketball back to its owner, so it is not hers, and the racket's owner is not Tess either. So Tess brings the volleyball. Mira brings the racket or the volleyball, and the volleyball is Tess's, so Mira brings the racket. Chidi brings the basketball.
+  - picture: pictures/who-has-what-balls-racket-solution.png
+    alt: "A table of 4 rows and 4 columns. The rows are named on the left, from the top: Chidi, Juan, Mira, Tess. Above the columns, from the left: a football, a basketball, a volleyball, a tennis racket. Chidi's row, from the left: a cross, a tick, a cross, a cross. Juan's row, from the left: a tick, a cross, a cross, a cross. Mira's row, from the left: a cross, a cross, a cross, a tick. Tess's row, from the left: a cross, a cross, a tick, a cross."
+    width: 373
+    height: 367
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 5

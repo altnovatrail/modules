@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-hidden-ones-after-carry
+statement:
+  - text: One digit of this sum is hidden. Which digit is under the question mark?
+  - picture: pictures/digits-hidden-ones-after-carry.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 3, 7. The 2nd number: 2, 5. The sum: 6, a question mark."
+    width: 162
+    height: 192
+unknown: "The ones digit of 37 + 25."
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "12"
+              trap: missed-carry
+              text: Only the ones stay here; the ten moves.
+            - value: "7"
+              trap: number-from-text
+              text: That digit is in the top number.
+            - value: "5"
+              trap: number-from-text
+              text: Add the ones of both numbers.
+            - value: "3"
+              trap: off-by-one
+              text: Count on from seven once more.
+    simpler_case: "One digit of 24 + 13 is hidden in the ones. Which digit is it?"
+leading_question: What do 7 and 5 make?
+techniques:
+  - ones-first
+leak_phrases:
+  - the digit is 2
+  - "62"
+  - sixty-two
+solution:
+  - text: "The ones first: 7 + 5 = 12. Write 2 in the ones and carry 1 ten. The tens: 3 + 2 + 1 = 6. The sum is 62, so the hidden digit is 2."
+  - picture: pictures/digits-hidden-ones-after-carry-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 3, 7. The 2nd number: 2, 5. The sum: 6, 2. Small carried digits stand above the columns: 1 above the tens."
+    width: 162
+    height: 218
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 2

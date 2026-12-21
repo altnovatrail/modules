@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-leaves-on-the-way
+statement:
+  - text: Lucia walks from A to B along the streets by a shortest way. She picks up every leaf she passes. What is the most leaves she can pick up?
+  - picture: pictures/paths-leaves-on-the-way.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 1) and B at (4, 3). A maple leaf on the street between (1, 1) and (2, 1); a maple leaf on the street between (3, 1) and (4, 1); a maple leaf on the street between (2, 1) and (2, 2); a maple leaf at (1, 3); a maple leaf at (3, 2); a maple leaf on the street between (4, 2) and (4, 3); a maple leaf on the street between (2, 3) and (3, 3)."
+    width: 256
+    height: 192
+unknown: The most leaves on one shortest way from A to B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - leaf
+            - leaves
+          trap_values:
+            - value: "3"
+              trap: first-found-not-best
+              text: Try other shortest ways and compare them.
+            - value: "5"
+              trap: off-by-one
+              text: Count the leaves on that way again.
+            - value: "6"
+              trap: double-count
+              text: Each leaf is picked up only once.
+            - value: "7"
+              trap: ignored-condition
+              text: That way is not a shortest one.
+    simpler_case: A town of 1 block. A leaf lies on the top street only. What is the most leaves on a shortest way from one corner to the opposite one?
+leading_question: Which shortest ways pass the most leaves in the middle of the town?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - "4 leaves"
+  - four leaves
+  - pick up 4
+solution:
+  - text: "A shortest way goes 3 sides right and 2 sides down, never back. Along the top she gets 3 leaves. Better: right 1 (a leaf), down 1 (a leaf), right 1 to the leaf at the crossing, right 1 more, then down past the last leaf. That is 4 leaves."
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 5

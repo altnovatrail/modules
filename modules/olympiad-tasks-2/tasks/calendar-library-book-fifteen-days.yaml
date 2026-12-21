@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-library-book-fifteen-days
+statement:
+  - text: Today is Saturday the 3rd. Amir must take his library book back 15 days after today. On which day of the week must he take it back?
+givens:
+  - Today is Saturday the 3rd
+  - The book goes back 15 days after today
+unknown: The day of the week the book goes back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunday
+          - Saturday
+          - Tuesday
+          - Monday
+          - Friday
+        check:
+          kind: choice
+          key: Sunday
+          trap_values:
+            - value: Saturday
+              trap: stopped-early
+              text: Two weeks is not all. Count the rest.
+            - value: Tuesday
+              trap: wrong-operation
+              text: A week is seven days, not one.
+            - value: Monday
+              trap: off-by-one
+              text: That is one day too far.
+            - value: Friday
+              trap: reversed-relation
+              text: After today means count on, not back.
+    simpler_case: Today is Saturday. Which day of the week is 9 days after today?
+leading_question: Which day of the week is 14 days after a Saturday?
+techniques:
+  - look-for-pattern
+  - draw
+leak_phrases:
+  - on Sunday
+  - back on Sunday
+solution:
+  - text: "15 days are 2 whole weeks and 1 day. After 2 weeks it is Saturday again. 1 more day gives Sunday. Amir takes the book back on Sunday."
+  - picture: pictures/calendar-library-book-fifteen-days-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 3, Saturday. Sheet 2: 18, Sunday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 2

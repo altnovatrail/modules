@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-magic-square-full-column
+statement:
+  - text: Every row and every column adds up to the same number. So do the two lines from corner to corner. Which number goes in the box with the question mark?
+  - picture: pictures/number-puzzles-magic-square-full-column.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: empty, 29, 25. Row 2, from left to right: ?, 21, empty. Row 3, from left to right: empty, 13, empty."
+    width: 198
+    height: 198
+unknown: The number in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "37"
+          trap_values:
+            - value: "9"
+              trap: wrong-part
+              text: That box is above the question mark.
+            - value: "17"
+              trap: wrong-part
+              text: That box is below the question mark.
+            - value: "46"
+              trap: stopped-early
+              text: Take away the top box too.
+            - value: "47"
+              trap: missed-carry
+              text: Take away again, and check the tens.
+    simpler_case: Every line of a square adds up to 15, and a row holds 4 and 9. What is the third box of that row?
+leading_question: Which line is full, and what does it add up to?
+techniques:
+  - work-backwards
+  - ones-first
+leak_phrases:
+  - thirty-seven
+solution:
+  - text: "The middle column is full: 29 + 21 + 13 = 63, so every line makes 63. The top row has 29 and 25, which make 54, so its first box is 9. The line from the top right corner to the bottom left corner has 25 and 21, which make 46, so the bottom left box is 17. The left column is 9, the asked box and 17. 9 + 17 = 26, and 26 + 37 = 63. The box holds 37."
+  - picture: pictures/number-puzzles-magic-square-full-column-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 9, 29, 25. Row 2, from left to right: 37, 21, 5. Row 3, from left to right: 17, 13, 33."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 3

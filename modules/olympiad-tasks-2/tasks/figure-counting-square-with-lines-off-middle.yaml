@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-square-with-lines-off-middle
+statement:
+  - text: Davi drew a square. Then he drew one line across it and one line down it. How many squares can you see?
+  - picture: pictures/figure-counting-square-with-lines-off-middle.png
+    alt: "A figure of 9 points joined by straight lines. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), E (2, 0), B (6, 0), H (6, 2), C (6, 6), F (2, 6), D (0, 6), G (0, 2), O (2, 2). The straight lines: from A through E to B; from B through H to C; from D through F to C; from A through G to D; from E through O to F; from G through O to H."
+    width: 367
+    height: 367
+unknown: How many squares the picture holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: The whole picture is a square too.
+            - value: "4"
+              trap: wrong-shape
+              text: A long piece is no square.
+            - value: "5"
+              trap: wrong-shape
+              text: Check that all four sides are equal.
+            - value: "9"
+              trap: counted-the-picture-not-the-question
+              text: Count only squares, not every rectangle.
+    simpler_case: A square has one line down its middle. How many squares can you see?
+leading_question: Which pieces have four equal sides?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - "3 squares"
+  - three squares
+  - three
+solution:
+  - text: "The lines cut the square into 4 pieces. The small piece in the corner is a square, and so is the big piece across from it. The two long pieces are no squares. The whole picture is a square too. 1 + 1 + 1 = 3 squares."
+skills:
+  primary:
+    - figure-counting
+band: grade-2
+difficulty: 2

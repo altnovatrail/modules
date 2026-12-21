@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-three-boards-best-score
+statement:
+  - text: Ama, Bo and Cy each throw darts at a board. Who scores the most points?
+  - picture: pictures/coins-three-boards-best-score.png
+    alt: "3 boards side by side. Board 1, \"Ama\": a target of 3 rings; from the centre out: a yellow centre worth 20, a red ring worth 10 and a blue ring worth 5. 5 green darts have hit it: 3 in the red ring (10) and 2 in the blue ring (5). Board 2, \"Bo\": a target of 3 rings; from the centre out: a yellow centre worth 20, a red ring worth 10 and a blue ring worth 5. 3 green darts have hit it: 2 in the yellow centre (20) and 1 in the blue ring (5). Board 3, \"Cy\": a target of 3 rings; from the centre out: a yellow centre worth 20, a red ring worth 10 and a blue ring worth 5. 2 green darts have hit it: 2 in the yellow centre (20)."
+    width: 588
+    height: 232
+unknown: Whose darts score the most points.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ama
+          - Bo
+          - Cy
+          - Ama and Cy
+          - They all score the same
+        check:
+          kind: choice
+          key: Bo
+          trap_values:
+            - value: Ama
+              trap: counted-items-not-values
+              text: More darts are not always more points.
+            - value: Cy
+              trap: judged-by-look
+              text: Darts in the middle are not everything.
+            - value: Ama and Cy
+              trap: missed-case
+              text: Bo has two darts in the middle.
+            - value: They all score the same
+              trap: missed-case
+              text: Add every dart of Bo's board.
+    simpler_case: Ama's two darts hit 10 and 10. Bo's one dart hits 20. Who scores more?
+leading_question: How many points does each board score?
+techniques:
+  - mark-off
+  - count-in-order
+leak_phrases:
+  - Bo scores the most
+  - Bo wins
+solution:
+  - text: "Ama: 10, 20, 30, 35, 40. Bo: 20, 40, 45. Cy: 20, 40. Bo scores the most, 45 points."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 3

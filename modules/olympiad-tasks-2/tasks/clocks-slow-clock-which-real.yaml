@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-slow-clock-which-real
+statement:
+  - text: Mia's clock in the picture is 20 minutes slow. Which clock shows the real time?
+  - picture: pictures/clocks-slow-clock-which-real.png
+    alt: "A clock with only the numbers 12, 3, 6 and 9, showing 11:50: the minute hand points at 10, the hour hand is between 11 and 12."
+    width: 196
+    height: 202
+  - picture: pictures/clocks-slow-clock-which-real-options.png
+    alt: "(A) A clock with only the numbers 12, 3, 6 and 9, showing 11:30: the minute hand points at 6, the hour hand is halfway between 11 and 12. (B) A clock with only the numbers 12, 3, 6 and 9, showing 11:10: the minute hand points at 2, the hour hand is between 11 and 12. (C) A clock with only the numbers 12, 3, 6 and 9, showing 2:00: the minute hand points at 12, the hour hand points at 2. (D) A clock with only the numbers 12, 3, 6 and 9, showing 12:10: the minute hand points at 2, the hour hand is between 12 and 1. (E) A clock with only the numbers 12, 3, 6 and 9, showing 1:10: the minute hand points at 2, the hour hand is between 1 and 2."
+    width: 814
+    height: 174
+givens:
+  - Mia's clock is 20 minutes slow
+unknown: The real time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: A slow clock is behind the real time.
+            - value: B
+              trap: past-sixty
+              text: "The long hand passed twelve: a new hour."
+            - value: C
+              trap: misread-hands
+              text: The long hand tells the minutes.
+            - value: E
+              trap: misread-hands
+              text: The short hand has not reached twelve.
+    simpler_case: "A clock is 5 minutes slow and shows 3:00. What is the real time?"
+leading_question: Is the real time earlier or later than the time on a slow clock?
+techniques:
+  - point
+  - count-in-steps
+leak_phrases:
+  - ten past 12
+  - ten past twelve
+solution:
+  - text: "The clock shows 11:50. A slow clock is behind, so the real time is later. 10 minutes on is 12:00, and 10 more is 12:10."
+  - picture: pictures/clocks-slow-clock-which-real-solution.png
+    alt: "2 clocks in a row, each with only the numbers 12, 3, 6 and 9. Clock A: 11:50: the minute hand points at 10, the hour hand is between 11 and 12. Clock B: 12:10: the minute hand points at 2, the hour hand is between 12 and 1."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 4

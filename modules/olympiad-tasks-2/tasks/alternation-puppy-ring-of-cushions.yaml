@@ -1,0 +1,47 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-puppy-ring-of-cushions
+statement:
+  - text: Ten cushions lie in a ring round a rug, numbered 1 to 10. A puppy starts on cushion 3. Each jump goes over one cushion, as the arrow shows. On which cushion is the puppy after 44 jumps?
+  - picture: pictures/alternation-puppy-ring-of-cushions.png
+    alt: "10 seats round a round table, the first at the top, numbered 1 to 10 clockwise. Place 3: a dog; the other 9 seats are empty. The start, ringed in red, is place 3. A jump of 2 places clockwise is drawn from the start: to place 5."
+    width: 334
+    height: 298
+unknown: On which cushion the puppy is after 44 jumps.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: odd-for-even
+              text: The puppy only lands on odd cushions.
+            - value: "3"
+              trap: stopped-early
+              text: Some jumps are left after the whole rounds.
+            - value: "9"
+              trap: off-by-one
+              text: Count the jumps after the last round again.
+            - value: "11"
+              trap: ring-as-line
+              text: The ring goes on past the last cushion.
+    simpler_case: On which cushion is the puppy after 6 jumps?
+leading_question: After how many jumps is the puppy back on cushion 3?
+techniques:
+  - count-in-steps
+  - draw
+leak_phrases:
+  - cushion 1
+  - cushion one
+  - "40 jumps"
+solution:
+  - text: "From cushion 3 the puppy goes 5, 7, 9, 1 and back to 3: 5 jumps make a whole round. Count in fives: 5, 10, 15 and on to 40. After 40 jumps it is back on 3. 4 more jumps: 5, 7, 9, 1. The puppy is on cushion 1."
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 4

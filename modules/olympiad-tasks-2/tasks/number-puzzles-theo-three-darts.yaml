@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-theo-three-darts
+statement:
+  - text: Theo throws three darts, and all three hit this board. Darts may land in the same ring. Which score can Theo not get?
+  - picture: pictures/number-puzzles-theo-three-darts.png
+    alt: "A target of 3 rings; from the centre out: a yellow centre worth 16, a red ring worth 9 and a blue ring worth 5."
+    width: 328
+    height: 328
+givens:
+  - Theo throws three darts
+  - Darts may share a ring
+unknown: The score three darts cannot make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "32"
+          trap_values:
+            - value: "48"
+              trap: ignored-condition
+              text: All three darts may hit the centre.
+            - value: "15"
+              trap: ignored-condition
+              text: All three may land in the outer ring.
+            - value: "37"
+              trap: missed-case
+              text: Try two darts in the centre.
+            - value: "26"
+              trap: missed-case
+              text: Try one dart in the centre, two outside.
+    simpler_case: Two darts hit a board of 6 and 2. Can they score 10?
+leading_question: What scores can three darts make with no dart in the centre?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - thirty-two
+solution:
+  - text: "List the scores, the small rings first. No dart in the centre: 15, 19, 23, 27. One dart in the centre: 26, 30, 34. Two: 37, 41. Three: 48. 32 is not on the list."
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 4

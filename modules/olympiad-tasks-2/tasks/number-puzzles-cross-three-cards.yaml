@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-cross-three-cards
+statement:
+  - text: Put each card in one empty box, each card once. The row and the column each add up to 60. Which card goes in the box with the question mark?
+  - picture: pictures/number-puzzles-cross-three-cards.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 6, 15, ?, 20, empty. The column, from top to bottom: 12, empty, ?, 9, 14. Below are number cards: 8, 11 and 17."
+    width: 314
+    height: 386
+givens:
+  - Each card is used once
+  - The row and the column each add up to 60
+unknown: The card in the middle box.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "11"
+              trap: half-checked
+              text: Check the column with that card too.
+            - value: "17"
+              trap: wrong-part
+              text: That card fits another empty box.
+            - value: "19"
+              trap: stopped-early
+              text: That is both empty row boxes together.
+            - value: "25"
+              trap: stopped-early
+              text: That is both empty column boxes together.
+    simpler_case: A row of three boxes adds up to 20 and holds 9 and 4. Which card goes in it, 5 or 7?
+leading_question: What must the row's two empty boxes make together?
+techniques:
+  - try
+  - work-backwards
+leak_phrases:
+  - eight
+solution:
+  - text: "The row has 6, 15 and 20, which make 41, so its two empty boxes make 19. The column has 12, 9 and 14, which make 35, so its two empty boxes make 25. The middle box is in both. Try 8: the row needs 11 and the column needs 17. Both are cards, so the middle is 8."
+  - picture: pictures/number-puzzles-cross-three-cards-solution.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 6, 15, 8, 20, 11. The column, from top to bottom: 12, 17, 8, 9, 14."
+    width: 314
+    height: 314
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 4

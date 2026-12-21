@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-read-plants-watered
+statement:
+  - text: The clock shows when Omar waters the plants. What time does it show?
+  - picture: pictures/clocks-read-plants-watered.png
+    alt: "A clock with the numbers 1 to 12, showing 5:15: the minute hand points at 3, the hour hand is between 5 and 6."
+    width: 196
+    height: 202
+unknown: The time on the clock.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5:15"
+          - "5:03"
+          - "3:25"
+          - "5:20"
+          - "6:15"
+        check:
+          kind: choice
+          key: "5:15"
+          trap_values:
+            - value: "5:03"
+              trap: minute-number
+              text: Count the long hand in fives.
+            - value: "3:25"
+              trap: misread-hands
+              text: The short red hand tells the hour.
+            - value: "5:20"
+              trap: off-by-one
+              text: Start counting fives after the twelve.
+            - value: "6:15"
+              trap: misread-hands
+              text: Which hour has the short hand passed?
+    simpler_case: The short hand points at 2 and the long hand at 12. What time is it?
+leading_question: Which number has the short hand just passed?
+techniques:
+  - point
+  - count-in-steps
+leak_phrases:
+  - quarter past 5
+  - quarter past five
+solution:
+  - text: "The short hand has just passed 5, so the hour is 5. The long hand points at 3: 5, 10, 15 minutes. It is 5:15, quarter past 5."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 1

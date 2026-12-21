@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-four-hands-least
+statement:
+  - text: Four friends hold out their hands. Which hand holds the least money?
+  - picture: pictures/coins-four-hands-least.png
+    alt: "A, on an open hand: 1 yellow coin of 20. B, on an open hand: 1 yellow coin of 5, 3 yellow coins of 2 and 2 yellow coins of 1. C, on an open hand: 1 yellow coin of 10 and 1 yellow coin of 1. D, on an open hand: 3 yellow coins of 5."
+    width: 506
+    height: 530
+unknown: Which hand holds the least money.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - They all hold the same
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: counted-items-not-values
+              text: One coin can be a lot of money.
+            - value: B
+              trap: judged-by-look
+              text: Small coins can add up. Count them.
+            - value: D
+              trap: missed-case
+              text: Add every coin in each hand.
+            - value: They all hold the same
+              trap: missed-case
+              text: "Add up each hand: they differ."
+    simpler_case: Hand A holds a coin of 10. Hand B holds three coins of 2. Which holds less?
+leading_question: How much money is in hand B?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - hand C holds the least
+  - C holds the least
+solution:
+  - text: "Add each hand: A holds 20; B holds 5, 7, 9, 11, 12, 13; C holds 10 and 1, so 11; D holds 5, 10, 15. The least is 11, in hand C."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 2

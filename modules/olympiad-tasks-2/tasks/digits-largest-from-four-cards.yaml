@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-largest-from-four-cards
+statement:
+  - text: "Four cards lie on the table: 3, 8, 0 and 5. Tia picks two and lays them side by side. What is the largest two-digit number she can make?"
+givens:
+  - The cards are 3, 8, 0 and 5.
+  - Tia picks two cards.
+unknown: The largest two-digit number from the cards.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "85"
+          trap_values:
+            - value: "58"
+              trap: swapped-digits
+              text: The larger card goes in the tens.
+            - value: "88"
+              trap: ignored-condition
+              text: There is only one card with eight.
+            - value: "30"
+              trap: reversed-relation
+              text: That is the smallest. Look for the largest.
+            - value: "8"
+              trap: number-from-text
+              text: Use two cards, not one.
+    simpler_case: Tia has the cards 2, 6 and 4. What is the largest two-digit number?
+leading_question: Which card should go in the tens place?
+techniques:
+  - try
+  - split-tens-ones
+leak_phrases:
+  - "85"
+  - eighty-five
+solution:
+  - text: Tens are worth more, so the largest card, 8, goes in the tens place. The next largest, 5, goes in the ones. The number is 85.
+  - picture: pictures/digits-largest-from-four-cards-solution.png
+    alt: A row of 4 cards, left to right worth 3, 8, 0 and 5. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 2

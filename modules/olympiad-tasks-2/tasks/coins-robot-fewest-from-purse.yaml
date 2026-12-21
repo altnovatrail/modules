@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-robot-fewest-from-purse
+statement:
+  - text: Femi buys the robot with coins from his purse. He pays its price exactly, using as few coins as he can. How many coins does he use?
+  - picture: pictures/coins-robot-fewest-from-purse.png
+    alt: "Goods on a shelf, each with a price tag: a robot: price 37. In a purse: 1 yellow coin of 20, 3 yellow coins of 10, 1 yellow coin of 5, 3 yellow coins of 2 and 1 yellow coin of 1."
+    width: 330
+    height: 336
+unknown: The fewest coins that pay 37 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: "Add them up: they must make the price."
+            - value: "5"
+              trap: first-found-not-best
+              text: Try the biggest coin first.
+            - value: "6"
+              trap: first-found-not-best
+              text: Bigger coins need fewer of them.
+            - value: "9"
+              trap: counted-items-not-values
+              text: That is every coin in the purse.
+    simpler_case: The purse holds coins of 10, 5 and 2. How few of them pay 17 exactly?
+leading_question: Which is the biggest coin that is not more than 37?
+techniques:
+  - try
+  - count-in-order
+leak_phrases:
+  - "4 coins"
+  - four coins
+solution:
+  - text: "Take the biggest coin that fits, then the next: 20, then 10 makes 30, then 5 makes 35, then 2 makes 37. That is 4 coins. No three coins make 37: 20, 10 and 10 make 40, and 20, 10 and 5 make 35."
+  - picture: pictures/coins-robot-fewest-from-purse-solution.png
+    alt: "Goods on a shelf, each with a price tag: a robot: price 37. Money: 1 yellow coin of 20, 1 yellow coin of 10, 1 yellow coin of 5 and 1 yellow coin of 2."
+    width: 234
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 4

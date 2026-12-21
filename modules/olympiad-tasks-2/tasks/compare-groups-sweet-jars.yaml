@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-sweet-jars
+statement:
+  - text: Gus sorts sweets into four jars. Which jar holds the fewest sweets?
+  - picture: pictures/compare-groups-sweet-jars.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: jar A with 15 sweets; jar B with 12 sweets. Line 2 from the top, from left to right: jar C with 18 sweets; jar D with 13 sweets."
+    width: 530
+    height: 474
+unknown: Which jar holds the fewest sweets.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - C
+          - D
+          - They all hold the same
+          - B
+          - B and D
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: C
+              trap: reversed-relation
+              text: That jar holds the most sweets.
+            - value: D
+              trap: off-by-one
+              text: Count jars B and D again.
+            - value: They all hold the same
+              trap: answered-other-question
+              text: "Count each jar: they are not equal."
+            - value: B and D
+              trap: answered-other-question
+              text: Only one jar holds the fewest.
+    simpler_case: Jars hold 5, 3 and 4 sweets. Which jar holds the fewest?
+leading_question: How many sweets are in each jar?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - B holds the fewest
+  - jar B has the fewest
+solution:
+  - text: Jar A has 15 sweets, jar B 12, jar C 18 and jar D 13. 12 is the smallest number. Jar B holds the fewest.
+skills:
+  primary:
+    - compare-groups
+band: grade-2
+difficulty: 1

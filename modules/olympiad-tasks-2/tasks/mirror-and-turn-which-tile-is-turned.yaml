@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-which-tile-is-turned
+statement:
+  - text: Nils turns his tile round on the table. He does not flip it over. Which picture can show the tile after he turns it?
+  - picture: pictures/mirror-and-turn-which-tile-is-turned.png
+    alt: "A row of 1 square tile, touching, from left to right. Tile 1: white, with the orange top-left quarter, the purple triangle from the centre to the right edge."
+    width: 114
+    height: 114
+  - picture: pictures/mirror-and-turn-which-tile-is-turned-options.png
+    alt: "(A) A row of 1 square tile, touching, from left to right. Tile 1: white, with the orange top-right quarter, the purple triangle from the centre to the left edge. (B) A row of 1 square tile, touching, from left to right. Tile 1: white, with the orange bottom-left quarter, the purple triangle from the centre to the right edge. (C) A row of 1 square tile, touching, from left to right. Tile 1: white, with the orange bottom-right quarter, the purple triangle from the centre to the left edge. (D) A row of 1 square tile, touching, from left to right. Tile 1: white, with the orange top-left quarter, the purple triangle from the centre to the bottom edge. (E) A row of 1 square tile, touching, from left to right. Tile 1: white, with the purple bottom-right quarter, the orange triangle from the centre to the left edge."
+    width: 814
+    height: 174
+unknown: Which picture is the same tile, only turned.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: turn-for-mirror
+              text: That tile is mirrored, not turned.
+            - value: B
+              trap: turn-for-mirror
+              text: That tile was flipped over, not turned.
+            - value: D
+              trap: half-checked
+              text: The orange square turns along too.
+            - value: E
+              trap: half-checked
+              text: The colours stay with their shapes.
+    simpler_case: A tile has a red square at its top left. It is turned round. Can the square end up at the bottom right?
+leading_question: After each quarter turn, where are the orange square and the purple triangle?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - picture C
+  - C is the tile
+  - the orange square at the bottom right
+solution:
+  - text: Turn the tile in quarter turns and look for a match. One quarter turn puts the orange square at the top right and the purple triangle at the bottom. Two put the orange square at the bottom right and the triangle at the left edge. That is C. The others are flips, or have a part out of place.
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-2
+difficulty: 3

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-fast-bedroom-clock
+statement:
+  - text: The picture shows Tomo's bedroom clock. It is 25 minutes fast. What is the real time?
+  - picture: pictures/clocks-fast-bedroom-clock.png
+    alt: "A clock with the numbers 1 to 12, showing 4:10: the minute hand points at 2, the hour hand is between 4 and 5."
+    width: 196
+    height: 202
+givens:
+  - The clock is 25 minutes fast
+unknown: The real time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4:35"
+          - "3:45"
+          - "4:45"
+          - "3:50"
+          - "1:55"
+        check:
+          kind: choice
+          key: "3:45"
+          trap_values:
+            - value: "4:35"
+              trap: reversed-relation
+              text: "A fast clock is ahead: count back."
+            - value: "4:45"
+              trap: past-sixty
+              text: Going back past o'clock, the hour drops too.
+            - value: "3:50"
+              trap: off-by-one
+              text: Do not count the five you start on.
+            - value: "1:55"
+              trap: misread-hands
+              text: Check which hand is short and red.
+    simpler_case: "A clock is 10 minutes fast and shows 4:10. What is the real time?"
+leading_question: Is a fast clock ahead of the real time or behind it?
+techniques:
+  - work-backwards
+  - count-in-steps
+leak_phrases:
+  - quarter to 4
+  - quarter to four
+solution:
+  - text: "The clock shows 4:10. A fast clock is ahead, so the real time is earlier. 10 minutes back is 4:00. 15 more minutes back is 3:45."
+  - picture: pictures/clocks-fast-bedroom-clock-solution.png
+    alt: "3 clocks in a row, each with the numbers 1 to 12. Clock A: 3:45: the minute hand points at 9, the hour hand is between 3 and 4. Clock B: 4:00: the minute hand points at 12, the hour hand points at 4. Clock C: 4:10: the minute hand points at 2, the hour hand is between 4 and 5."
+    width: 556
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 3

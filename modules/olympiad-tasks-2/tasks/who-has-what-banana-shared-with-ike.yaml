@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-banana-shared-with-ike
+statement:
+  - text: "Ike, Lia and Sol each pick one fruit: a peach, a pear or a banana. Lia picks the pear. The child with the banana shares it with Ike. Who picks the peach?"
+givens:
+  - Each child picks one fruit
+  - Lia picks the pear
+  - The child with the banana shares it with Ike
+unknown: Who picks the peach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lia
+          - Sol
+          - It cannot be told
+          - Nobody
+          - Ike
+        check:
+          kind: choice
+          key: Ike
+          trap_values:
+            - value: Lia
+              trap: answered-other-question
+              text: Lia picks the pear, not the peach.
+            - value: Sol
+              trap: ignored-condition
+              text: Nobody shares a banana with themselves.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the banana clue too.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child picks one fruit.
+    simpler_case: Ike and Sol pick a peach and a banana. Ike has no banana. Who picks the peach?
+leading_question: Can Ike be the child who shares the banana with Ike?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Ike picks the peach
+  - Ike has the peach
+  - Sol has the banana
+solution:
+  - text: Lia has the pear. The child with the banana shares it with Ike, so Ike has no banana. Sol has the banana, and Ike picks the peach.
+  - picture: pictures/who-has-what-banana-shared-with-ike-solution.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Ike, Lia, Sol. Above the columns, from the left: a peach, a pear, a banana."
+    width: 280
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 2

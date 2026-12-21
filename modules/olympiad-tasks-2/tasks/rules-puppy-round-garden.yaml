@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-puppy-round-garden
+statement:
+  - text: Fumi's puppy sits at the house. It runs along the arrows, one place a move. Where is the puppy after 8 moves?
+  - picture: pictures/rules-puppy-round-garden.png
+    alt: "A diagram of 6 states and 6 arrows. The states, clockwise round a ring, are a house, a tree, a bucket, a sunflower, a tent and a rock. Arrows go from the house to the tree, from the tree to the bucket, from the bucket to the sunflower, from the sunflower to the tent, from the tent to the rock and from the rock to the house. The start arrow points to the house. Written beneath: a walk follows the arrows and writes the picture of each state it passes. Start at the start arrow."
+    width: 622
+    height: 458
+unknown: Where the puppy is after 8 moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bucket
+          - Tent
+          - Tree
+          - House
+          - Sunflower
+        check:
+          kind: choice
+          key: Bucket
+          trap_values:
+            - value: Tent
+              trap: reversed-relation
+              text: Go along the arrows, not against them.
+            - value: Tree
+              trap: off-by-one
+              text: The house itself is not a move.
+            - value: House
+              trap: stopped-early
+              text: Some moves are left after the round.
+            - value: Sunflower
+              trap: off-by-one
+              text: Count the moves again, one by one.
+    simpler_case: The puppy starts at the house. Where is it after 2 moves?
+leading_question: After how many moves is the puppy back at the house?
+techniques:
+  - look-for-pattern
+  - mark-off
+leak_phrases:
+  - at the bucket
+solution:
+  - text: "After 6 moves the puppy is back at the house. 2 moves are left: the tree, then the bucket. After 8 moves it is at the bucket."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 2

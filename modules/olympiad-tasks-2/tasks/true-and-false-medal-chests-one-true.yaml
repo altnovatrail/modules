@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-medal-chests-one-true
+statement:
+  - text: Which chest holds the medal?
+  - picture: pictures/true-and-false-medal-chests-one-true.png
+    alt: "4 chests in a row, left to right: chest A; chest B; chest C; chest D. One chest hides the medal. Exactly one sign is true. The sign on chest A says: \"The medal is in chest C.\" The sign on chest B says: \"The medal is not here.\" The sign on chest C says: \"The medal is not in chest A.\" The sign on chest D says: \"The medal is not in chest B.\""
+    width: 640
+    height: 226
+unknown: Which chest holds the medal.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - C
+          - A
+          - D
+          - B
+          - None of them
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: C
+              trap: trusted-a-liar
+              text: Then every sign is true; check them.
+            - value: A
+              trap: rule-unchecked
+              text: Then two signs are true; count them.
+            - value: D
+              trap: rule-unchecked
+              text: Count the true signs with the medal there.
+            - value: None of them
+              trap: ignored-condition
+              text: One chest does hold the medal.
+    simpler_case: Two chests. Sign A says the medal is here, sign B says it is in A. Exactly one sign is true. Where is the medal?
+leading_question: With the medal in chest A, how many signs are true?
+techniques:
+  - try
+  - make-a-table
+leak_phrases:
+  - the medal is in chest B
+  - chest B holds the medal
+solution:
+  - text: "Try each chest and count the true signs. Medal in A: signs B and D are true, two. In C: all four signs are true. In D: signs B, C and D are true, three. In B: only sign C is true. So the medal is in chest B."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 2

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-middle-used-twice
+statement:
+  - text: A brick's number is what the two bricks below it make together. Which number goes in the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-middle-used-twice.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 12, ?, 18. The 2nd row from the bottom: empty, empty. The top brick: 50."
+    width: 264
+    height: 162
+unknown: The number in the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          trap_values:
+            - value: "20"
+              trap: skipped-a-step
+              text: Build the middle row first, then check.
+            - value: "22"
+              trap: stopped-early
+              text: That is a brick of the middle row.
+            - value: "13"
+              trap: half-checked
+              text: Check the other middle brick too.
+            - value: "28"
+              trap: wrong-part
+              text: That brick sits above the bottom row.
+    simpler_case: The bottom row is 3, 4 and 5. Which number goes on top?
+leading_question: How many times does the asked brick add into the top?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - ten
+solution:
+  - text: "The top brick is the two middle bricks added. They hold 12, 18 and the asked brick twice. 12 and 18 make 30. 50 take away 30 is 20, so the asked brick twice makes 20. The brick holds 10. Check: 12 + 10 = 22, 10 + 18 = 28, and 22 + 28 = 50."
+  - picture: pictures/number-puzzles-wall-middle-used-twice-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 12, 10, 18. The 2nd row from the bottom: 22, 28. The top brick: 50."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 3

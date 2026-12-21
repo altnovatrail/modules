@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-row-of-four-how-many-liars
+statement:
+  - text: How many of them are liars?
+  - picture: pictures/true-and-false-row-of-four-how-many-liars.png
+    alt: "4 people in a row, left to right: Ayo, a boy; Eva, a girl; Ike, a boy; Zoe, a girl. Each is a knight, who always tells the truth, or a liar, who always lies. Ayo says: \"Eva is a liar.\" Eva says: \"Ayo is a liar.\" Ike says: \"At least one of my neighbours is a liar.\" Zoe says: \"All my neighbours are knights.\""
+    width: 640
+    height: 244
+unknown: How many of the four children are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          units:
+            - liar
+            - liars
+          trap_values:
+            - value: "0"
+              trap: trusted-a-liar
+              text: Ayo and Eva call each other liars.
+            - value: "2"
+              trap: one-clue-only
+              text: Look again at what Ike says.
+            - value: "3"
+              trap: reversed-relation
+              text: Suppose Zoe lies, then check Ike.
+            - value: "4"
+              trap: trusted-a-liar
+              text: If Eva lies, Ayo's words are true.
+    simpler_case: Sam, Tia and Ugo are each a knight or a liar. Sam says that Tia is a liar. Tia says that Ugo is a liar. Ugo says that none of the three is a knight. How many liars are there?
+leading_question: If Zoe is a liar, what is Ike?
+techniques:
+  - try
+  - sure-first
+leak_phrases:
+  - one liar
+  - "1 liar"
+  - only Eva
+  - Eva is the liar
+solution:
+  - text: Ayo and Eva call each other liars, so exactly one of them lies. Zoe says Ike is a knight. If Zoe lies, Ike lies, so Eva and Zoe are both knights. That cannot be. So Zoe and Ike are knights. Ike is right, so Eva lies, and Ayo is a knight. One liar.
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 4

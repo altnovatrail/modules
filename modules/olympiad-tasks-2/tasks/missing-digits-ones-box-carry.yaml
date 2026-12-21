@@ -1,0 +1,47 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.reference.json:
+# edit the source and build again, never this file.
+id: missing-digits-ones-box-carry
+statement:
+  - text: One digit of this sum is hidden. Which digit hides behind the question mark?
+  - picture: pictures/missing-digits-ones-box-carry.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 3, a question mark. The 2nd number: 4, 5. The sum: 8, 1."
+    width: 162
+    height: 192
+unknown: The hidden ones digit of the top number.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          trap_values:
+            - value: "1"
+              trap: number-from-text
+              text: That digit is already in the answer.
+            - value: "4"
+              trap: wrong-operation
+              text: This is a sum, so add the ones.
+            - value: "5"
+              trap: number-from-text
+              text: That digit is already on the second row.
+            - value: "36"
+              trap: answered-other-question
+              text: Only one digit is asked for.
+    simpler_case: "In 2? + 3 = 27, which digit is hidden?"
+leading_question: Which digit added to 5 makes a number that ends in 1?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - the hidden digit is 6
+  - "36 + 45"
+  - "6 + 5 = 11"
+solution:
+  - text: "Start with the ones. 6 + 5 = 11, so the ones digit of the answer is 1 and one ten is carried. Check the tens: 3 + 4 + 1 = 8. So 36 + 45 = 81, and the hidden digit is 6."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 1

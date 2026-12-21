@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-tent-house-two-barriers
+statement:
+  - text: Bea walks her dog from the tent to her house. Two streets are closed. She keeps to the streets and never passes a barrier. How many different shortest walks are there?
+  - picture: pictures/enumeration-tent-house-two-barriers.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a tent labelled A at (1, 1) and a house labelled B at (4, 3). The streets between (2, 1) and (2, 2); and between (3, 2) and (4, 2) are closed, with a barrier."
+    width: 256
+    height: 192
+unknown: How many shortest walks lead from the tent to the house without passing a barrier.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "7"
+              trap: half-checked
+              text: Both barriers close a street.
+            - value: "10"
+              trap: ignored-condition
+              text: No walk may pass a barrier.
+            - value: "4"
+              trap: missed-case
+              text: Check the walk down the left side too.
+            - value: "12"
+              trap: counted-the-picture-not-the-question
+              text: Count the walks, not the crossings.
+    simpler_case: With no barriers, how many shortest walks go from one corner of a square block to the opposite corner?
+leading_question: How many shortest walks reach the crossing just above the house?
+techniques:
+  - count-in-order
+  - list-in-order
+leak_phrases:
+  - "5 walks"
+  - five walks
+  - "5 shortest walks"
+  - five shortest walks
+solution:
+  - text: Write 1 at each crossing along the top and down the left side. At every other crossing, add the number from the left and the number from above; nothing comes past a barrier. The middle row gets 1, 1, 2, 1. The bottom row gets 1, 2, 4, 5. At the house the number is 5.
+skills:
+  primary:
+    - enumeration
+band: grade-2
+difficulty: 4

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-down-from-top
+statement:
+  - text: Two bricks side by side add up to the brick on top of them. Which number goes in the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-down-from-top.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, 11, empty. The 2nd row from the bottom: ?, 35. The top brick: 63. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 350
+    height: 162
+unknown: The number in the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          trap_values:
+            - value: "35"
+              trap: number-from-text
+              text: That brick is already filled in.
+            - value: "17"
+              trap: wrong-part
+              text: That brick is under the question mark.
+            - value: "24"
+              trap: wrong-part
+              text: That brick is in the bottom row.
+            - value: "38"
+              trap: missed-carry
+              text: Add it to the next brick to check.
+    simpler_case: The top brick is 20 and one brick under it is 12. What is the other one?
+leading_question: Which two bricks hold up the top brick?
+techniques:
+  - work-backwards
+  - point
+leak_phrases:
+  - twenty-eight
+solution:
+  - text: The top brick 63 sits on the asked brick and on 35. 35 and 28 make 63. So the brick holds 28.
+  - picture: pictures/number-puzzles-wall-down-from-top-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 17, 11, 24. The 2nd row from the bottom: 28, 35. The top brick: 63."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 2

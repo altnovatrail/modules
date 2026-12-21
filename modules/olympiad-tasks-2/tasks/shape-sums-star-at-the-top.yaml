@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/shape-sums.tasks.json:
+# edit the source and build again, never this file.
+id: shape-sums-star-at-the-top
+statement:
+  - text: Shapes that look alike are worth the same. Which number is the star?
+  - picture: pictures/shape-sums-star-at-the-top.png
+    alt: "Row 1: a yellow star plus a green square equals 90. Row 2: a green square minus a pink heart equals 8. Row 3: a pink heart plus a pink heart equals a blue circle plus 6. Row 4: a blue circle plus a blue circle plus a blue circle equals 54. Row 5: a yellow star equals a question mark."
+    width: 409
+    height: 380
+unknown: The number the star stands for.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "70"
+          trap_values:
+            - value: "20"
+              trap: answered-other-question
+              text: That is the square, not the star.
+            - value: "18"
+              trap: stopped-early
+              text: That is the circle. Go up a row.
+            - value: "90"
+              trap: number-from-text
+              text: That is the star and the square.
+            - value: "69"
+              trap: off-by-one
+              text: "Check the heart: add it to itself."
+    simpler_case: Two circles make 4, a square take away a circle is 3, and a star and a square make 9. What is the star?
+leading_question: Which row has only one kind of shape?
+techniques:
+  - chain
+  - work-backwards
+leak_phrases:
+  - seventy
+solution:
+  - text: "Start at the bottom: three circles make 54, so a circle is 18. Two hearts make 18 and 6, which is 24, so a heart is 12. The square take away 12 is 8, so the square is 20. The star and 20 make 90, so the star is 70."
+  - picture: pictures/shape-sums-star-at-the-top-solution.png
+    alt: "Row 1: a blue circle marked 18 plus a blue circle marked 18 plus a blue circle marked 18 equals 54. Row 2: a pink heart marked 12 plus a pink heart marked 12 equals a blue circle marked 18 plus 6. Row 3: a green square marked 20 minus a pink heart marked 12 equals 8. Row 4: a yellow star marked 70 plus a green square marked 20 equals 90."
+    width: 409
+    height: 306
+skills:
+  primary:
+    - shape-sums
+band: grade-2
+difficulty: 5

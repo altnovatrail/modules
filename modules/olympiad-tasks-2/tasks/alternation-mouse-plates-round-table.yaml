@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-mouse-plates-round-table
+statement:
+  - text: Eight plates stand in a ring round a table. A mouse jumps from plate to plate. The arrow shows its first jump, over one plate. Every jump is the same. On which plate is the mouse after 6 jumps?
+  - picture: pictures/alternation-mouse-plates-round-table.png
+    alt: "8 seats round a round table, the first at the top, numbered 1 to 8 clockwise. Place 1: a mouse; the other 7 seats are empty. The start, ringed in red, is place 1. A jump of 2 places clockwise is drawn from the start: to place 3."
+    width: 285
+    height: 318
+unknown: On which plate the mouse is after 6 jumps.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: That is only after the first jump.
+            - value: "6"
+              trap: odd-for-even
+              text: The mouse only reaches odd plates.
+            - value: "7"
+              trap: off-by-one
+              text: Count the jumps once more.
+            - value: "13"
+              trap: ring-as-line
+              text: After the last plate comes plate one.
+    simpler_case: On which plate is the mouse after 3 jumps?
+leading_question: After how many jumps is the mouse back on plate 1?
+techniques:
+  - count-in-steps
+  - draw
+leak_phrases:
+  - plate 5
+  - plate five
+solution:
+  - text: "The mouse goes 3, 5, 7, then back to 1 after 4 jumps. 2 more jumps: 3, then 5. After 6 jumps the mouse is on plate 5."
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 2

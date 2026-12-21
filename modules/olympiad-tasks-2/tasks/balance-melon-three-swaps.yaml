@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/balance.reference.json:
+# edit the source and build again, never this file.
+id: balance-melon-three-swaps
+statement:
+  - text: How many tangerines weigh as much as the melon?
+  - picture: pictures/balance-melon-three-swaps.png
+    alt: "3 balances. Balance 1: on the left pan 1 melon, on the right pan 2 coconuts; the pans are level. Balance 2: on the left pan 1 coconut, on the right pan 3 apples; the pans are level. Balance 3: on the left pan 1 apple, on the right pan 2 tangerines; the pans are level."
+    width: 1186
+    height: 195
+unknown: How many tangerines weigh as much as the melon.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - tangerine
+            - tangerines
+          trap_values:
+            - value: "6"
+              trap: stopped-early
+              text: Those are apples. Swap each apple too.
+            - value: "7"
+              trap: wrong-operation
+              text: Swap the fruit; do not add the counts.
+            - value: "2"
+              trap: number-from-text
+              text: The question asks about tangerines.
+            - value: "4"
+              trap: one-clue-only
+              text: Use all three balances, one after another.
+    simpler_case: A coconut weighs as much as 2 apples, and an apple as much as 2 tangerines. How many tangerines weigh as much as the coconut?
+leading_question: How many apples weigh as much as the melon?
+techniques:
+  - swap
+  - count-in-steps
+leak_phrases:
+  - "12 tangerines"
+  - twelve tangerines
+  - twelve
+solution:
+  - text: "Balance 1: the melon weighs as much as 2 coconuts. Balance 2: each coconut is 3 apples, so 3 + 3 = 6 apples. Balance 3: each apple is 2 tangerines, so six apples are 2 + 2 + 2 + 2 + 2 + 2 = 12 tangerines."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 4

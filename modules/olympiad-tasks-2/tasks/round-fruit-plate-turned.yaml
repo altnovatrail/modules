@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.reference.json:
+# edit the source and build again, never this file.
+id: round-fruit-plate-turned
+statement:
+  - text: Nell turns the fruit plate. The plate on the right shows it after the turn. Which fruit is now where the question mark is?
+  - picture: pictures/round-fruit-plate-turned.png
+    alt: "A round plate cut into 6 equal parts, the first at the top. Clockwise from the top: an apple; a pear; a banana; a strawberry; a kiwi; a pair of cherries. On the right, the same plate after it turned: the 1st part clockwise from the top holds a question mark and the 4th part holds a pear; the other parts are drawn empty."
+    width: 486
+    height: 216
+unknown: Which fruit is at the place with the question mark after the turn.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Banana
+          - Strawberry
+          - Pair of cherries
+          - Kiwi
+          - Apple
+        check:
+          kind: choice
+          key: Kiwi
+          trap_values:
+            - value: Banana
+              trap: wrong-way-turn
+              text: "Follow the pear: which way did it go?"
+            - value: Strawberry
+              trap: wrong-way-turn
+              text: Count how many places the pear moved.
+            - value: Pair of cherries
+              trap: off-by-one
+              text: Every fruit moves as far as the pear.
+            - value: Apple
+              trap: stopped-early
+              text: The apple moved too, just like the pear.
+    simpler_case: The plate turns one place clockwise. Which fruit comes to where the apple was?
+leading_question: How many places did the pear move, and which way?
+techniques:
+  - point
+  - act-it-out
+leak_phrases:
+  - the kiwi is at the top
+  - the kiwi moves to the top
+solution:
+  - text: "The pear moved 2 places clockwise. Every fruit on the plate moves the same way, 2 places. So the fruit at the question mark is the one 2 places before it on the first plate: the kiwi."
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 3

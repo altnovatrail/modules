@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-tree-red-star-box
+statement:
+  - text: Pita sends a red star down the tree. Which box does it reach?
+  - picture: pictures/attributes-tree-red-star-box.png
+    alt: "A tree diagram growing down from \"A heart?\" at the top; lines join each node to the nodes below it. Below \"A heart?\": \"Red?\" on the branch \"yes\", \"Red?\" on the branch \"no\". Below the first \"Red?\" from the left in row 2: \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below the second \"Red?\" from the left in row 2: \"C\" on the branch \"yes\", \"D\" on the branch \"no\"."
+    width: 337
+    height: 250
+givens:
+  - The shape is a red star.
+unknown: The box the red star reaches.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: "A star is not a heart: take no."
+            - value: B
+              trap: reversed-relation
+              text: Start again at the top box.
+            - value: D
+              trap: reversed-relation
+              text: "The star is red: take yes."
+            - value: None of them
+              trap: missed-case
+              text: Every shape reaches one of the boxes.
+    simpler_case: Send a blue heart down the same tree. Which box does it reach?
+leading_question: Is a red star a heart?
+techniques:
+  - point
+leak_phrases:
+  - box C
+  - reaches C
+solution:
+  - text: "Top box: is a red star a heart? No, so go down the no line. Next box: is it red? Yes, so go down the yes line. The star reaches box C."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 1

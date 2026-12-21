@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-ant-down-and-round
+statement:
+  - text: The ant walks the strip of arrows, one square for each arrow. Which letter does it reach after the last arrow?
+  - picture: pictures/paths-ant-down-and-round.png
+    alt: "A board of 6 rows and 6 columns. The ant stands at row 4, column 4. Cells marked with letters: A at row 3, column 5; B at row 2, column 6; C at row 6, column 5; D at row 2, column 4; E at row 2, column 5. The program, read from the left: arrow down, arrow left, arrow left, arrow up, arrow up, arrow up, arrow right, arrow right, arrow right."
+    width: 632
+    height: 360
+unknown: The letter where the ant stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: skipped-a-step
+              text: Do each up arrow, one by one.
+            - value: B
+              trap: skipped-a-step
+              text: Do each left arrow, one by one.
+            - value: C
+              trap: reversed-relation
+              text: Check which way each arrow points.
+            - value: D
+              trap: stopped-early
+              text: Keep going to the very last arrow.
+    simpler_case: The ant goes down, then up. Where is it now?
+leading_question: Where is the ant after the three up arrows?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - stops on E
+  - letter E
+  - on E
+solution:
+  - text: "Move a finger one square for each arrow. Down 1, left 2: the ant is below and left of its start. Up 3: two rows above its start. Right 3: it stops on E."
+  - picture: pictures/paths-ant-down-and-round-solution.png
+    alt: "A board of 6 rows and 6 columns. The ant stands at row 4, column 4. Cells marked with letters: A at row 3, column 5; B at row 2, column 6; C at row 6, column 5; D at row 2, column 4; E at row 2, column 5. A red line with an arrow goes from the ant through row 5, column 4, then row 5, column 3, then row 5, column 2, then row 4, column 2, then row 3, column 2, then row 2, column 2, then row 2, column 3, then row 2, column 4 to row 2, column 5. The program, read from the left: arrow down, arrow left, arrow left, arrow up, arrow up, arrow up, arrow right, arrow right, arrow right."
+    width: 632
+    height: 360
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 2

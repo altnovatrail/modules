@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.reference.json:
+# edit the source and build again, never this file.
+id: rules-snail-days-ago-ring
+statement:
+  - text: Each day, a snail crawls one place along the arrows. Today it sits at the place with two rings. Where was the snail 22 days ago?
+  - picture: pictures/rules-snail-days-ago-ring.png
+    alt: "A diagram of 6 states and 6 arrows. The states, clockwise round a ring, are a sunflower, a tulip, a rose, a mushroom, a rock and a leaf. Arrows go from the sunflower to the tulip, from the tulip to the rose, from the rose to the mushroom, from the mushroom to the rock, from the rock to the leaf and from the leaf to the sunflower. The mushroom has a double ring. Written beneath: a walk followed the arrows and stopped at the double ring."
+    width: 500
+    height: 434
+unknown: The place where the snail was 22 days ago.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Leaf
+          - Mushroom
+          - Sunflower
+          - Rock
+          - Tulip
+        check:
+          kind: choice
+          key: Leaf
+          trap_values:
+            - value: Mushroom
+              trap: stopped-early
+              text: Some days are left after the whole rounds.
+            - value: Sunflower
+              trap: off-by-one
+              text: Count the days left once more.
+            - value: Rock
+              trap: off-by-one
+              text: Check the last days back one by one.
+            - value: Tulip
+              trap: reversed-relation
+              text: Go back against the arrows, not along.
+    simpler_case: The snail sits at the mushroom today. Where was it 4 days ago?
+leading_question: After how many days is the snail back at the same place?
+techniques:
+  - look-for-pattern
+  - work-backwards
+leak_phrases:
+  - was at the leaf
+  - at the leaf
+solution:
+  - text: "Every 6 days the snail comes round to the same place. 6, 12, 18: three whole rounds, and 4 days are left. From the mushroom, go back 4 places against the arrows: the rose, the tulip, the sunflower, the leaf. 22 days ago the snail was at the leaf."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 5

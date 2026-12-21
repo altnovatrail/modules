@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-farm-animals-every-third
+statement:
+  - text: Eight farm animals play a counting game in a ring. They count one, two, three along the arrow. The sheep in the red ring says one. Each animal that says three goes off to rest in the barn. Which animal is left last?
+  - picture: pictures/round-farm-animals-every-third.png
+    alt: "A ring of 8 places, the first at the top. Clockwise from the top: a sheep; a cow; a pig; a goat; a hen; a horse; a duck; a rabbit. The start, ringed in red, is the sheep. An arrow in the middle points the way round: clockwise."
+    width: 254
+    height: 278
+unknown: Which animal is left in the ring last.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cow
+          - Pig
+          - Goat
+          - Duck
+          - Rabbit
+        check:
+          kind: choice
+          key: Duck
+          trap_values:
+            - value: Cow
+              trap: ring-as-line
+              text: Keep the count going round; do not restart.
+            - value: Pig
+              trap: answered-other-question
+              text: That animal is the first to go.
+            - value: Goat
+              trap: stopped-early
+              text: That animal leaves just before the last.
+            - value: Rabbit
+              trap: off-by-one
+              text: The sheep in the red ring says one.
+    simpler_case: Four farm animals play the same game, starting at the sheep. Which animal is left last?
+leading_question: Which animal goes off first, and which goes second?
+techniques:
+  - mark-off
+  - act-it-out
+leak_phrases:
+  - the duck is left last
+  - the duck stays
+solution:
+  - text: Cross out each animal that says three, and count on with the ones still in. The pig and the horse go, and the count runs on past the rabbit, so the sheep goes next. Then the hen, the cow, the rabbit and the goat go. The duck is left last.
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 4

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-fence-painting-how-long
+statement:
+  - text: "Dev and his dad paint the garden fence. They start at 10:45 and stop at 1:20. How long do they paint?"
+givens:
+  - "They start at 10:45"
+  - "They stop at 1:20"
+unknown: How long they paint.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3 hours"
+          - "2 hours 20 minutes"
+          - "35 minutes"
+          - "2 hours 35 minutes"
+          - "1:20"
+        check:
+          kind: choice
+          key: "2 hours 35 minutes"
+          trap_values:
+            - value: "3 hours"
+              trap: hour-numbers-only
+              text: Count on from the start, not the hour.
+            - value: "2 hours 20 minutes"
+              trap: missed-case
+              text: Count the minutes up to eleven too.
+            - value: "35 minutes"
+              trap: missed-case
+              text: The whole hours count too.
+            - value: "1:20"
+              trap: answered-other-question
+              text: The question asks how long, not when.
+    simpler_case: "They paint from 11:00 to 1:20. How long do they paint?"
+leading_question: "How many minutes is it from 10:45 to 11:00?"
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - "2 hours 35 minutes"
+  - two hours 35 minutes
+  - "155 minutes"
+solution:
+  - text: "From 10:45 to 11:00 is 15 minutes. From 11:00 to 1:00 is 2 hours. From 1:00 to 1:20 is 20 minutes. 15 and 20 make 35 minutes. They paint for 2 hours 35 minutes."
+  - picture: pictures/clocks-fence-painting-how-long-solution.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock A: 10:45: the minute hand points at 9, the hour hand is between 10 and 11. Clock B: 11:00: the minute hand points at 12, the hour hand points at 11. Clock C: 1:00: the minute hand points at 12, the hour hand points at 1. Clock D: 1:20: the minute hand points at 4, the hour hand is between 1 and 2."
+    width: 624
+    height: 208
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 4

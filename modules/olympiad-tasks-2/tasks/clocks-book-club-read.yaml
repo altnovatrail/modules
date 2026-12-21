@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-book-club-read
+statement:
+  - text: Leila's book club starts at the time on the clock. What time does the clock show?
+  - picture: pictures/clocks-book-club-read.png
+    alt: "A clock with the numbers 1 to 12, showing 12:35: the minute hand points at 7, the hour hand is between 12 and 1."
+    width: 196
+    height: 202
+unknown: The time the clock shows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1:35"
+          - "12:07"
+          - "12:35"
+          - "7:00"
+          - "12:40"
+        check:
+          kind: choice
+          key: "12:35"
+          trap_values:
+            - value: "1:35"
+              trap: misread-hands
+              text: The short hand has not reached one yet.
+            - value: "12:07"
+              trap: minute-number
+              text: Each number on the face is five minutes.
+            - value: "7:00"
+              trap: misread-hands
+              text: The long hand tells the minutes.
+            - value: "12:40"
+              trap: off-by-one
+              text: Count the fives again, one number each.
+    simpler_case: The short hand is just past 4 and the long hand points at 2. What time is it?
+leading_question: Which number does the long hand point at?
+techniques:
+  - point
+  - count-in-steps
+leak_phrases:
+  - "35 minutes past 12"
+  - twenty-five to one
+  - "25 to 1"
+solution:
+  - text: "The short hand has just passed 12, so the hour is 12. The long hand points at 7: 5, 10, 15, 20, 25, 30, 35 minutes. It is 12:35."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 1

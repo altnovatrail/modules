@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-tree-tent-letter-ways
+statement:
+  - text: Hana takes a letter from the tree to the tent along the streets. She always goes a shortest way. How many different shortest ways are there?
+  - picture: pictures/enumeration-tree-tent-letter-ways.png
+    alt: "A grid of streets round 2 by 3 square blocks, 3 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a tree labelled A at (3, 4) and a tent labelled B at (1, 1)."
+    width: 192
+    height: 256
+unknown: How many shortest ways lead from the tree to the tent.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "8"
+              trap: missed-case
+              text: Count the ways at each crossing in turn.
+            - value: "5"
+              trap: missed-case
+              text: Some ways zigzag; count those too.
+            - value: "12"
+              trap: counted-the-picture-not-the-question
+              text: Count the ways, not the crossings.
+            - value: "17"
+              trap: counted-the-picture-not-the-question
+              text: Count the ways, not the bits of street.
+    simpler_case: The tent is one block left and two blocks up from the tree. How many shortest ways are there?
+leading_question: How many shortest ways reach the crossing just right of the tent?
+techniques:
+  - count-in-order
+leak_phrases:
+  - "10 ways"
+  - ten ways
+  - "10 shortest ways"
+  - ten shortest ways
+solution:
+  - text: "Write 1 at each crossing along the bottom and up the right side. At every other crossing, add the number from below and the number from the right. The rows above the bottom, going up, read from the right: 1, 2, 3, then 1, 3, 6, then 1, 4, 10. At the tent the number is 10."
+skills:
+  primary:
+    - enumeration
+band: grade-2
+difficulty: 3

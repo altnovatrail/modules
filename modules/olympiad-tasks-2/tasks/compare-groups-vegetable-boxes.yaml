@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-vegetable-boxes
+statement:
+  - text: Four boxes hold carrots and potatoes. Which box holds the most vegetables?
+  - picture: pictures/compare-groups-vegetable-boxes.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: box A with 13 carrots and 2 potatoes; box B with 8 carrots and 9 potatoes. Line 2 from the top, from left to right: box C with 1 carrot and 14 potatoes; box D with 5 carrots and 6 potatoes."
+    width: 538
+    height: 474
+unknown: Which box holds the most vegetables, carrots and potatoes together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - D
+          - B
+          - C
+          - They all hold the same
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: kind-too-narrow
+              text: Count the potatoes as well.
+            - value: D
+              trap: reversed-relation
+              text: That box holds the fewest.
+            - value: C
+              trap: kind-too-narrow
+              text: Count the carrots as well.
+            - value: They all hold the same
+              trap: answered-other-question
+              text: "Count each box: they are not equal."
+    simpler_case: Box A has 3 carrots and 1 potato. Box B has 2 carrots and 3 potatoes. Which holds more?
+leading_question: How many vegetables are in box A, carrots and potatoes together?
+techniques:
+  - count-in-order
+leak_phrases:
+  - B holds the most
+  - box B has the most
+solution:
+  - text: "Add the two kinds in each box. A: 13 + 2 = 15. B: 8 + 9 = 17. C: 1 + 14 = 15. D: 5 + 6 = 11. Box B holds the most vegetables."
+skills:
+  primary:
+    - compare-groups
+band: grade-2
+difficulty: 2

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-four-rows-middle
+statement:
+  - text: Each brick holds the two numbers under it added together. Which number goes in the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-four-rows-middle.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 10, empty, 14, 9. The 2nd row from the bottom: empty, ?, empty. The 3rd row from the bottom: empty, empty. The top brick: 82."
+    width: 344
+    height: 208
+unknown: The number in the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "21"
+          trap_values:
+            - value: "7"
+              trap: stopped-early
+              text: Now find the brick with the question mark.
+            - value: "63"
+              trap: skipped-a-step
+              text: The top is not the bottom row added.
+            - value: "23"
+              trap: wrong-part
+              text: Look at the brick with the question mark.
+            - value: "44"
+              trap: wrong-part
+              text: That brick is one row too high.
+    simpler_case: The bottom row is 10, 5 and 14. What are the bricks above them?
+leading_question: Which number could go in the empty bottom brick?
+techniques:
+  - try
+  - work-backwards
+leak_phrases:
+  - twenty-one
+solution:
+  - text: "Try 5 in the empty bottom brick: the rows above are 15, 19, 23, then 34, 42, then 76. That is 6 too few. One more in that brick adds 3 to the top, so it holds 7. The brick with the question mark is 7 and 14, which is 21."
+  - picture: pictures/number-puzzles-wall-four-rows-middle-solution.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 10, 7, 14, 9. The 2nd row from the bottom: 17, 21, 23. The 3rd row from the bottom: 38, 44. The top brick: 82."
+    width: 344
+    height: 208
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 5

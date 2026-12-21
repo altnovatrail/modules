@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-table-three-by-three
+statement:
+  - text: Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+  - picture: pictures/number-puzzles-table-three-by-three.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 12, empty, 8. Row 2, from left to right: empty, ?, 19. Row 3, from left to right: 5, 16, empty. Tags at the ends of the lines show numbers: 45 at row 1, 56 at row 2, 54 at row 3, 47 at column 1, 48 at column 2 and 60 at column 3."
+    width: 253
+    height: 240
+unknown: The number in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "25"
+              trap: wrong-part
+              text: That box is above the question mark.
+            - value: "32"
+              trap: stopped-early
+              text: Take away the column's top box too.
+            - value: "30"
+              trap: wrong-part
+              text: That box is in the first column.
+            - value: "17"
+              trap: missed-carry
+              text: Carry the ten when adding the column.
+    simpler_case: A row of three boxes adds up to 30 and holds 10 and 12. What is the third box?
+leading_question: Which row has only one empty box?
+techniques:
+  - work-backwards
+  - ones-first
+leak_phrases:
+  - seven
+solution:
+  - text: "The top row has one empty box: 12 + 8 = 20, and 20 + 25 = 45, so it holds 25. The middle column is 25, the asked box and 16, and adds up to 48. 25 + 16 = 41, and 41 + 7 = 48. The box holds 7."
+  - picture: pictures/number-puzzles-table-three-by-three-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 12, 25, 8. Row 2, from left to right: 30, 7, 19. Row 3, from left to right: 5, 16, 33. Tags at the ends of the lines show numbers: 45 at row 1, 56 at row 2, 54 at row 3, 47 at column 1, 48 at column 2 and 60 at column 3."
+    width: 253
+    height: 240
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 3

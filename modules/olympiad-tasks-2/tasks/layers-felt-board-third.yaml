@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.tasks.json:
+# edit the source and build again, never this file.
+id: layers-felt-board-third
+statement:
+  - text: Rosa put six felt shapes on a board, one at a time. Which shape did she put on third?
+  - picture: pictures/layers-felt-board-third.png
+    alt: "6 sheets of paper lie on a table, put down one after another; each covers what lies under it. A purple rectangle at the bottom left. A green diamond on the left. A pink triangle pointing up at the bottom. A brown hexagon in the middle. A blue rectangle on the right. A yellow circle at the top right. The purple rectangle lies on the green diamond. The green diamond lies on the pink triangle and the brown hexagon and lies under the purple rectangle. The pink triangle lies on the brown hexagon and the blue rectangle and lies under the green diamond. The brown hexagon lies under the green diamond, the pink triangle, the blue rectangle and the yellow circle. The blue rectangle lies on the brown hexagon and the yellow circle and lies under the pink triangle. The yellow circle lies on the brown hexagon and lies under the blue rectangle."
+    width: 569
+    height: 369
+unknown: Which shape was put on third.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - yellow
+          - pink
+          - blue
+          - purple
+          - It cannot be told
+        check:
+          kind: choice
+          key: blue
+          trap_values:
+            - value: yellow
+              trap: off-by-one
+              text: Count up from the bottom once more.
+            - value: pink
+              trap: missed-case
+              text: The big brown shape lies under all.
+            - value: purple
+              trap: reversed-relation
+              text: That shape lies on top of all.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Look where blue meets yellow.
+    simpler_case: Blue lies on yellow, and yellow lies on brown. Which was put on second?
+leading_question: Which shapes lie on the brown one, and does one of them lie on the other?
+techniques:
+  - chain
+  - point
+leak_phrases:
+  - blue was third
+  - blue is third
+  - the third is blue
+solution:
+  - text: "Brown lies on no shape: first. Yellow lies only on brown: second. Blue lies on brown and on yellow: third. Pink lies on blue, green on pink, and purple on green. The third is blue."
+  - picture: pictures/layers-felt-board-third-solution.png
+    alt: "6 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet 1: a brown hexagon in the middle. Sheet 2: a yellow circle at the top right. Sheet 3: a blue rectangle on the right. Sheet 4: a pink triangle pointing up at the bottom. Sheet 5: a green diamond on the left. Sheet 6: a purple rectangle at the bottom left. Sheet 1 lies under sheet 2, sheet 3, sheet 4 and sheet 5. Sheet 2 lies on sheet 1 and lies under sheet 3. Sheet 3 lies on sheet 1 and sheet 2 and lies under sheet 4. Sheet 4 lies on sheet 1 and sheet 3 and lies under sheet 5. Sheet 5 lies on sheet 1 and sheet 4 and lies under sheet 6. Sheet 6 lies on sheet 5."
+    width: 569
+    height: 369
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 4

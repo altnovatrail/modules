@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creatures-hat-pair
+statement:
+  - text: Efe, Ida, Noor and Lio each drew one of these creatures. Ida's creature is green. Efe's creature is not red. Lio's creature wears a hat. Who drew creature C?
+  - picture: pictures/who-has-what-creatures-hat-pair.png
+    alt: "4 cards of creatures in a row. Every creature is round; each has 2 eyes, a smile, no horns, 2 legs, no pattern and no tail. From left to right: A: a red creature with no hat; B: a green creature with a hat; C: a red creature with a hat; D: a green creature with no hat."
+    width: 396
+    height: 156
+givens:
+  - Ida's creature is green
+  - Efe's creature is not red
+  - Lio's creature wears a hat
+unknown: Who drew creature C.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lio
+          - Efe
+          - Ida
+          - Noor
+          - It cannot be told
+        check:
+          kind: choice
+          key: Lio
+          trap_values:
+            - value: Efe
+              trap: reversed-relation
+              text: Efe's creature is not red.
+            - value: Ida
+              trap: ignored-condition
+              text: C is red. Ida's creature is green.
+            - value: Noor
+              trap: answered-other-question
+              text: Noor is left with A.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Ida and Efe take both green ones.
+    simpler_case: Ida and Lio each drew one creature, B or C. Lio's creature is red. Who drew B?
+leading_question: Which creatures are green?
+techniques:
+  - chain
+  - mark-off
+leak_phrases:
+  - Lio drew C
+  - C is Lio's
+  - Lio drew creature C
+solution:
+  - text: Ida's creature is green, B or D. Efe's is not red, so it is green too, B or D. Ida and Efe take B and D. Lio's wears a hat, B or C, and B is taken, so Lio drew C.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 4

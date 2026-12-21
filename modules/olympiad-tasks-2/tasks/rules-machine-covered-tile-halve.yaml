@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-covered-tile-halve
+statement:
+  - text: Yara runs a number through her machine. One tile is covered. Which number is under it?
+  - picture: pictures/rules-machine-covered-tile-halve.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 43 goes in; first a box that takes away 18 (−18); then a box that adds 25 (+25), and the tile after it shows a question mark; then a box that halves; 25 comes out."
+    width: 551
+    height: 98
+unknown: The number in the covered tile.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "50"
+          trap_values:
+            - value: "60"
+              trap: missed-carry
+              text: Take away across the ten carefully.
+            - value: "25"
+              trap: stopped-early
+              text: Go on through the second box too.
+            - value: "86"
+              trap: wrong-operation
+              text: The first box takes away, not adds.
+            - value: "49"
+              trap: off-by-one
+              text: Check the adding in the second box.
+    simpler_case: A box halves a number, and 25 comes out. Which number went in?
+leading_question: Which number comes out of the first box?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - fifty
+solution:
+  - text: "43 take away 18 is 25. 25 and 25 more is 50. Check from the end: half of 50 is 25. The covered tile holds 50."
+  - picture: pictures/rules-machine-covered-tile-halve-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 43 goes in; first a box that takes away 18 (−18), and the tile after it shows 25; then a box that adds 25 (+25), and the tile after it shows 50; then a box that halves; 25 comes out."
+    width: 637
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 3

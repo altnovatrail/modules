@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-houses-remy-in-between
+statement:
+  - text: Remy, Suki, Taro and Una live in these four houses. Suki lives next to Remy. Una lives next to Remy too. Neither Una nor Taro lives at the left end. Who lives at the left end?
+  - picture: pictures/who-has-what-houses-remy-in-between.png
+    alt: "4 things in a row, from left to right: a house (?), a house (?), a house (?), a house (?)."
+    width: 372
+    height: 108
+givens:
+  - Suki lives next to Remy
+  - Una lives next to Remy
+  - Una does not live at the left end
+  - Taro does not live at the left end
+unknown: Who lives in the house at the left end.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Suki
+          - Remy
+          - Una
+          - Taro
+          - It cannot be told
+        check:
+          kind: choice
+          key: Suki
+          trap_values:
+            - value: Remy
+              trap: answered-other-question
+              text: Remy has a neighbour on each side.
+            - value: Una
+              trap: ignored-condition
+              text: Una is not at the left end.
+            - value: Taro
+              trap: wrong-end
+              text: Look at the left end, not the right.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join the clues about Remy first.
+    simpler_case: Suki and Una live on each side of Remy in three houses. Una is not at the left end. Who is?
+leading_question: Remy has two neighbours. Can Remy live at an end?
+techniques:
+  - chain
+  - try
+leak_phrases:
+  - Suki lives at the left end
+  - Suki is at the left end
+solution:
+  - text: "Remy has two neighbours, Suki and Una, so the three live side by side with Remy in the middle. Taro is not at the left end, so Taro is at the right end. Una is not at the left end either, so Suki is: Suki, Remy, Una, Taro."
+  - picture: pictures/who-has-what-houses-remy-in-between-solution.png
+    alt: "4 things in a row, from left to right: a house (Suki), a house (Remy), a house (Una), a house (Taro)."
+    width: 372
+    height: 108
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 3

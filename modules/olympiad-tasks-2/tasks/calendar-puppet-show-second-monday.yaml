@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-puppet-show-second-monday
+statement:
+  - text: A month has 31 days. Its 1st is a Thursday. A puppet show visits Kofi's park on the month's second Monday. It comes back 17 days later. On which date does it come back?
+givens:
+  - The month has 31 days
+  - The 1st is a Thursday
+  - The show comes on the second Monday
+  - It comes back 17 days later
+unknown: The date the puppet show comes back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "29"
+          trap_values:
+            - value: "22"
+              trap: wrong-start
+              text: Start from the second Monday, not the first.
+            - value: "26"
+              trap: stopped-early
+              text: Two weeks is not all. Count the rest.
+            - value: "28"
+              trap: off-by-one
+              text: The Monday itself is not counted.
+            - value: "17"
+              trap: number-from-text
+              text: That is how many days. Find the date.
+    simpler_case: The puppet show is on the 12th. What is the date 7 days later?
+leading_question: If the 1st is a Thursday, what is the date of the first Monday?
+techniques:
+  - count-in-steps
+  - look-for-pattern
+leak_phrases:
+  - the 29th
+  - on the 29th
+  - twenty-ninth
+solution:
+  - text: "The 1st is a Thursday, so the first Monday is the 5th. The second Monday is 7 days later, the 12th. 17 days are 2 weeks and 3 days: 12, 19, 26, then 27, 28, 29. The show comes back on the 29th."
+  - picture: pictures/calendar-puppet-show-second-monday-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Thursday, and the dates follow in order, a row for each week, up to the 31st. The 12th is coloured yellow. The 29th is coloured red."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 5

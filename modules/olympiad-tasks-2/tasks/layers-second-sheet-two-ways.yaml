@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.reference.json:
+# edit the source and build again, never this file.
+id: layers-second-sheet-two-ways
+statement:
+  - text: Five sheets of paper lie on the table. They were put down one at a time. Which sheet was put down second?
+  - picture: pictures/layers-second-sheet-two-ways.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A green circle at the top left. An orange rectangle in the middle. A blue rectangle in the middle. A purple hexagon at the bottom. A pink diamond at the top right. The green circle lies on the orange rectangle and lies under the blue rectangle. The orange rectangle lies under the green circle, the blue rectangle and the pink diamond. The blue rectangle lies on the green circle, the orange rectangle and the pink diamond and lies under the purple hexagon. The purple hexagon lies on the blue rectangle. The pink diamond lies on the orange rectangle and lies under the blue rectangle."
+    width: 469
+    height: 329
+unknown: Which sheet was put down second.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - orange
+          - green
+          - pink
+          - blue
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: orange
+              trap: off-by-one
+              text: Orange lies on no sheet. Count again.
+            - value: green
+              trap: guessed-undecided
+              text: Pink could come second too.
+            - value: pink
+              trap: guessed-undecided
+              text: Green could come second too.
+            - value: blue
+              trap: wrong-end
+              text: Count from the bottom, not the top.
+    simpler_case: Red lies on a blue sheet and on a yellow one. Blue and yellow do not touch. Which was put down first?
+leading_question: Which sheets lie only on the orange one, and do they touch each other?
+techniques:
+  - chain
+  - point
+leak_phrases:
+  - it cannot be told
+  - green or pink
+  - either green or pink
+solution:
+  - text: "Orange lies on no sheet: it was first. Green and pink both lie on orange, and blue lies on both of them. Purple lies on blue. Green and pink never touch, so either one may have come second. It cannot be told."
+  - picture: pictures/layers-second-sheet-two-ways-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A green circle at the top left. An orange rectangle in the middle. A blue rectangle in the middle. A purple hexagon at the bottom. A pink diamond at the top right. The green circle lies on the orange rectangle and lies under the blue rectangle. The orange rectangle lies under the green circle, the blue rectangle and the pink diamond. The blue rectangle lies on the green circle, the orange rectangle and the pink diamond and lies under the purple hexagon. The purple hexagon lies on the blue rectangle. The pink diamond lies on the orange rectangle and lies under the blue rectangle."
+    width: 469
+    height: 329
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 5

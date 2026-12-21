@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-bun-trays-row
+statement:
+  - text: Grandad bakes trays of buns. The clocks show when each tray goes in. The time between trays stays the same. When does the next tray go in?
+  - picture: pictures/clocks-bun-trays-row.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock 1: 11:40: the minute hand points at 8, the hour hand is between 11 and 12. Clock 2: 12:15: the minute hand points at 3, the hour hand is between 12 and 1. Clock 3: 12:50: the minute hand points at 10, the hour hand is between 12 and 1. Clock 4: no hands, a question mark in the middle."
+    width: 624
+    height: 174
+unknown: The time when the next tray goes in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:85"
+          - "12:25"
+          - "2:25"
+          - "1:20"
+          - "1:25"
+        check:
+          kind: choice
+          key: "1:25"
+          trap_values:
+            - value: "12:85"
+              trap: past-sixty
+              text: An hour stops at sixty minutes.
+            - value: "12:25"
+              trap: past-sixty
+              text: Past o'clock, the hour goes on by one.
+            - value: "2:25"
+              trap: misread-hands
+              text: The short hand is not past one yet.
+            - value: "1:20"
+              trap: off-by-one
+              text: Count the fives from the last clock again.
+    simpler_case: "Trays go in at 11:00, 11:20 and 11:40. When does the next one go in?"
+leading_question: How many minutes is it from the first clock to the second?
+techniques:
+  - count-in-steps
+  - draw
+leak_phrases:
+  - twenty-five past 1
+  - twenty-five past one
+  - "25 past 1"
+solution:
+  - text: "Each tray goes in 35 minutes after the one before: 11:40, 12:15, 12:50. From 12:50 to 1:00 is 10 minutes. 25 more minutes is 1:25."
+  - picture: pictures/clocks-bun-trays-row-solution.png
+    alt: "3 clocks in a row, each with the numbers 1 to 12. Clock A: 12:50: the minute hand points at 10, the hour hand is between 12 and 1. Clock B: 1:00: the minute hand points at 12, the hour hand points at 1. Clock C: 1:25: the minute hand points at 5, the hour hand is between 1 and 2."
+    width: 556
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 3

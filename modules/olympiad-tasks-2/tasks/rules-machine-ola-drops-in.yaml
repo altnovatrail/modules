@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-ola-drops-in
+statement:
+  - text: Ola drops 25 into the machine. Which number comes out at the end?
+  - picture: pictures/rules-machine-ola-drops-in.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. The tile where the number goes in is empty; first a box that adds 40 (+40); then a box that takes away 2 (−2); a question mark comes out."
+    width: 354
+    height: 98
+givens:
+  - "25 goes into the machine"
+unknown: The number that comes out of Ola's machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "63"
+          trap_values:
+            - value: "65"
+              trap: stopped-early
+              text: There is one more box after that.
+            - value: "67"
+              trap: wrong-operation
+              text: The last box takes away, not adds.
+            - value: "62"
+              trap: off-by-one
+              text: Check how many the last box takes away.
+            - value: "64"
+              trap: off-by-one
+              text: Count back from the middle number again.
+    simpler_case: "25 goes into a box that adds 40. What comes out?"
+leading_question: What is 25 and 40 more?
+techniques:
+  - point
+leak_phrases:
+  - sixty-three
+solution:
+  - text: "25 goes into the first box: 25 and 40 more is 65. 65 goes into the second box: 65 take away 2 is 63. The machine gives 63."
+  - picture: pictures/rules-machine-ola-drops-in-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 25 goes in; first a box that adds 40 (+40), and the tile after it shows 65; then a box that takes away 2 (−2); 63 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 1
