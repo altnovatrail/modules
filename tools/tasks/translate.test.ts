@@ -315,3 +315,39 @@ test("a gate of a source not built yet, and walks that cannot read the format, a
     status: 2,
   });
 });
+
+test("of a task the converter writes, the alts and options keep picture-kit's ending and question marks", () => {
+  const w: Walks = {
+    skeletonOf: () => ({
+      statement: [{ alt: { mark: "text", value: "A post is marked ?" } }],
+      items: [{ answer_slots: [{ options: { mark: "text", value: ["?", "Yes"] } }] }],
+      solution: [{ text: { mark: "text", value: "So?" } }],
+    }),
+    textsOf: () => undefined,
+    translatedOf: () => undefined,
+    problemsOf: () => [],
+  };
+  const given = {
+    statement: [{ alt: "Столб подписан знаком вопроса." }],
+    items: [{ answer_slots: [{ options: ["знак вопроса", "Да"] }] }],
+    solution: [{ text: "Значит." }],
+  };
+  const run = (converted: boolean) =>
+    wordingFindings(
+      {},
+      given,
+      "task",
+      "t.yaml",
+      "en",
+      "ru",
+      emptyDictionary("ru"),
+      [],
+      w,
+      converted,
+    ).map((line) => /^\S+ (\S+):/.exec(line)?.[1]);
+  assert.deepEqual([...new Set(run(true))], ["#/solution/0/text"]);
+  assert.deepEqual(
+    [...new Set(run(false))],
+    ["#/statement/0/alt", "#/items/0/answer_slots/0/options/0", "#/solution/0/text"],
+  );
+});

@@ -4,6 +4,7 @@ import { emptyDictionary } from "./translation.ts";
 import {
   ending,
   genderOf,
+  isSceneWord,
   latinWords,
   numbersInDigits,
   numbersInWords,
@@ -150,4 +151,72 @@ test("Russian quotation marks inside «» are „“, and numbers in words take 
 test("a noun in -ла after ты is no past tense", () => {
   assert.deepEqual(genderOf("Сколько ты видишь два числа?"), []);
   assert.equal(genderOf("Ты уже нашла его?").length, 1);
+});
+
+test("a term's excepted phrase and a code in capitals are no use of the term", () => {
+  const dictionary = {
+    ...ru,
+    terms: [
+      { base: ["ear", "ears"], words: ["уш", "ух"], except: ["ear of corn", "ears of corn"] },
+      { base: ["star", "stars"], words: ["звезд"] },
+    ],
+  };
+  assert.deepEqual(
+    rules("A crow pecks an ear of corn.", "Ворона клюёт початок кукурузы.", dictionary),
+    [],
+  );
+  assert.deepEqual(rules("The ear of the cat.", "Початок кошки.", dictionary), [
+    "translation.terms",
+  ]);
+  assert.deepEqual(rules("An ear of corn and an ear.", "Початок и початок.", dictionary), [
+    "translation.terms",
+  ]);
+  assert.deepEqual(rules("The code word is STAR.", "Кодовое слово — STAR.", dictionary), []);
+  assert.deepEqual(rules("A Star shines.", "Светит луна.", dictionary), ["translation.terms"]);
+});
+
+test("Russian ordinals are their numbers, and no number joins across a mark", () => {
+  assert.deepEqual(numbersInWords("у первого и третьей, двадцать второй", "ru"), [1, 3, 22]);
+  assert.deepEqual(numbersInWords("четвёртое и сотых", "ru"), [4, 100]);
+  assert.deepEqual(numbersInWords("тридцать, шесть", "ru"), [30, 6]);
+  assert.deepEqual(numbersInWords("тридцать шесть", "ru"), [36]);
+  assert.deepEqual(rules("The 1st and the 2nd symbol.", "Знак первого и второго символа."), []);
+});
+
+test("the words picture-kit and the converter write keep their own ending and question marks", () => {
+  const picture = (base: string, given: string) =>
+    wordingOf(base, given, "en", "ru", ru, [], true).map((w) => w.rule);
+  assert.deepEqual(picture("A post is marked ?", "Столб подписан знаком вопроса."), []);
+  assert.deepEqual(picture("A post.", "A post."), ["translation.script"]);
+});
+
+test("a string under a member of words is a word, and one under clues is an ID", () => {
+  const views = { words: { arrow: "Front" } };
+  assert.deepEqual(sceneIds(views, { words: { arrow: "Спереди" } }), []);
+  const arrows = { symbols: { "arrow-left": { arrow: "left" } } };
+  assert.deepEqual(sceneIds(arrows, { symbols: { "arrow-left": { arrow: "влево" } } }), [
+    "symbols/arrow-left/arrow",
+  ]);
+  const line = {
+    things: { max: { picture: "boy", name: "Max" } },
+    clues: [{ id: "max-not-first", name: "max", not: [1] }],
+  };
+  assert.deepEqual(
+    sceneIds(line, {
+      things: { max: { picture: "boy", name: "Макс" } },
+      clues: [{ id: "max-not-first", name: "max", not: [1] }],
+    }),
+    [],
+  );
+  assert.deepEqual(
+    sceneIds(line, {
+      things: { max: { picture: "boy", name: "Макс" } },
+      clues: [{ id: "max-not-first", name: "макс", not: [1] }],
+    }),
+    ["clues/0/name"],
+  );
+  assert.equal(isSceneWord(["clues", "0", "name"]), false);
+  assert.equal(isSceneWord(["goal", "same", "a"]), false, "a group's ID under same");
+  assert.equal(isSceneWord(["words", "same"]), true);
+  assert.equal(isSceneWord(["things", "max", "name"]), true);
 });

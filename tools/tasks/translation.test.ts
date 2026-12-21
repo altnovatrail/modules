@@ -106,6 +106,10 @@ test("a task in the language takes its texts, and texts not of its shape are ref
   assert.deepEqual(ru.options[0], task.options[0]);
   assert.equal(ru.traps[0], null);
   assert.equal(ru.traps[1]?.trap, "higher-is-heavier");
+  const photos = sourceTask({ units: ["photo", "photos"] });
+  assert.deepEqual(inLanguage(photos, pearApple({ units: ["фото", "фото", "фото"] }), "").units, [
+    "фото",
+  ]);
   try {
     inLanguage(
       task,

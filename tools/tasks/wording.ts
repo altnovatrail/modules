@@ -134,7 +134,48 @@ export function russianNumber(word: string): number | undefined {
     if (w === `${stem}и` || w === `${stem}ью`) return value;
   }
   if (w === "восьми" || w === "восемью") return 8;
-  return undefined;
+  return russianOrdinal(w);
+}
+
+// The stems of the Russian ordinals, the forms of each its stem and an adjective's ending: первый,
+// второго, двадцатой. третий declines on its own stem, трет- with -ий, -ья, -ье, -ьего and so on.
+const RU_ORDINALS: Readonly<Record<string, number>> = {
+  перв: 1,
+  втор: 2,
+  четверт: 4,
+  пят: 5,
+  шест: 6,
+  седьм: 7,
+  восьм: 8,
+  девят: 9,
+  десят: 10,
+  одиннадцат: 11,
+  двенадцат: 12,
+  тринадцат: 13,
+  четырнадцат: 14,
+  пятнадцат: 15,
+  шестнадцат: 16,
+  семнадцат: 17,
+  восемнадцат: 18,
+  девятнадцат: 19,
+  двадцат: 20,
+  тридцат: 30,
+  сороков: 40,
+  пятидесят: 50,
+  шестидесят: 60,
+  семидесят: 70,
+  восьмидесят: 80,
+  девяност: 90,
+  сот: 100,
+};
+const ADJECTIVE = /^(.+?)(ый|ой|ий|ая|ое|ые|ого|ому|ым|ом|ую|ых|ыми)$/u;
+const THIRD = /^трет(ий|ья|ье|ьи|ьего|ьему|ьим|ьем|ью|ьей|ьих|ьими)$/u;
+
+/** The number a Russian ordinal names in one of its forms — первого, третья —, or none. */
+function russianOrdinal(w: string): number | undefined {
+  if (THIRD.test(w)) return 3;
+  const stem = ADJECTIVE.exec(w)?.[1];
+  return stem === undefined ? undefined : RU_ORDINALS[stem];
 }
 
 /** The place of a round number's last figure that is not 0: 1000 of 2000, 10 of 20, 1 of 25. */
@@ -149,6 +190,13 @@ function placeOf(n: number): number {
  * «сто двадцать пять» as 125, and hundreds and thousands as a product, «две тысячи» as 2000.
  */
 export function numbersInWords(text: string, lang: string): number[] {
+  const out: number[] = [];
+  for (const piece of text.split(/[,.;:!?…—–()«»"“”„]/u)) out.push(...numbersInRun(piece, lang));
+  return out;
+}
+
+/** The numbers a stretch of a text with no mark of punctuation names in words. */
+function numbersInRun(text: string, lang: string): number[] {
   const out: number[] = [];
   let run: number | undefined;
   for (const word of words(text)) {
@@ -225,6 +273,7 @@ export function wordingOf(
   to: string,
   dictionary: Dictionary,
   extraTerms: Dictionary["terms"] = [],
+  picture = false,
 ): Wording[] {
   const out: Wording[] = [];
   const add = (rule: string, message: string) => out.push({ rule, message });
@@ -245,10 +294,10 @@ export function wordingOf(
   const phrase = dictionary.phrases[base.trim()];
   if (phrase !== undefined && given.trim() !== phrase)
     add("translation.phrase", `the dictionary translates "${base.trim()}" as "${phrase}" alone`);
-  if (ending(base) !== ending(given))
+  if (!picture && ending(base) !== ending(given))
     add("translation.form", `ends as "${ending(given)}", and its base as "${ending(base)}"`);
   const questions = (text: string) => (text.match(/\?/gu) ?? []).length;
-  if (questions(base) !== questions(given))
+  if (!picture && questions(base) !== questions(given))
     add("translation.form", `${questions(given)} question marks, and its base ${questions(base)}`);
   const said = (text: string, lang: string) =>
     new Set([...numbersInDigits(text, lang), ...numbersInWords(text, lang)]);
@@ -292,8 +341,16 @@ export function wordingOf(
     }
   }
   for (const term of [...dictionary.terms, ...extraTerms]) {
+    // A phrase the term excepts is no use of it, and a word in capitals is a code, as STAR.
+    const read = (term.except ?? []).reduce(
+      (text, phrase) =>
+        text.replace(new RegExp(`(?<!\\p{L})${escaped(phrase)}(?!\\p{L})`, "giu"), " "),
+      base,
+    );
     const holds = term.base.some((word) =>
-      new RegExp(`(?<!\\p{L})${escaped(lower(word))}(?!\\p{L})`, "u").test(lower(base)),
+      [...read.matchAll(new RegExp(`(?<!\\p{L})${escaped(word)}(?!\\p{L})`, "giu"))].some(
+        ([found]) => found.length < 2 || found !== found.toUpperCase(),
+      ),
     );
     if (!holds) continue;
     const said = term.words.some((word) =>
@@ -386,21 +443,38 @@ export const SCENE_WORDS = new Set([
   "same",
   "untold",
   "none",
-  "arrow",
   "front",
   "back",
   "top",
   "title",
 ]);
 
+// The members under which every string is an ID the kind reads, whatever member holds it: a clue
+// of line names its thing by the thing's ID, {name: max}.
+export const SCENE_IDS = new Set(["clues"]);
+
+// The members that hold a map of words, each of its strings a word whatever its key: views' words,
+// {arrow: Front}.
+const WORD_MAPS = new Set(["words"]);
+
+/**
+ * Whether a string of a scene at its place is a word the kind draws: its member is one of
+ * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
+ * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, and no member above it
+ * is one of SCENE_IDS.
+ */
+export function isSceneWord(at: readonly string[]): boolean {
+  const keys = at.filter((key) => !/^\d+$/.test(key));
+  const member = keys.at(-1);
+  return (
+    !keys.some((key) => SCENE_IDS.has(key)) &&
+    ((member !== undefined && SCENE_WORDS.has(member)) || keys.some((key) => WORD_MAPS.has(key)))
+  );
+}
+
 /** Each string of a translated scene that changes what no word of the kind is, by its place. */
 export function sceneIds(base: unknown, given: unknown, at: string[] = []): string[] {
-  if (typeof base === "string") {
-    const member = at.findLast((key) => !/^\d+$/.test(key));
-    return given === base || (member !== undefined && SCENE_WORDS.has(member))
-      ? []
-      : [at.join("/")];
-  }
+  if (typeof base === "string") return given === base || isSceneWord(at) ? [] : [at.join("/")];
   if (Array.isArray(base))
     return base.flatMap((inner, i) =>
       sceneIds(inner, Array.isArray(given) ? given[i] : undefined, [...at, String(i)]),

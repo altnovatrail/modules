@@ -61,7 +61,15 @@ import {
   type Walks,
   walks,
 } from "./translation.ts";
-import { SCENE_WORDS, sceneIds, type Wording, wordingOf, wordsOf } from "./wording.ts";
+import {
+  isSceneWord,
+  SCENE_IDS,
+  SCENE_WORDS,
+  sceneIds,
+  type Wording,
+  wordingOf,
+  wordsOf,
+} from "./wording.ts";
 
 /** What the gate holds: a module, the language, its source, a topic, and how it reaches the tools. */
 export type Gated = {
@@ -219,8 +227,14 @@ export function wordingFindings(
   dictionary: Dictionary,
   terms: Terms,
   w: Walks,
+  converted = false,
 ): string[] {
   const out: string[] = [];
+  // Of a task the converter writes, the pictures' words and the options it words itself are
+  // picture-kit's and the dictionary's, not the translator's: their ending and question marks are
+  // picture-kit's to choose, «знак вопроса» for "?".
+  const theirs = (at: readonly (string | number)[]) =>
+    converted && (at.at(-1) === "alt" || at.includes("options"));
   const say = (at: (string | number)[], found: readonly Wording[]) => {
     for (const { rule, message } of found) out.push(`${file} ${pointer(at)}: ${rule}: ${message}`);
   };
@@ -233,7 +247,7 @@ export function wordingFindings(
         if (typeof text === "string" && typeof given[i] === "string" && text !== "")
           say(
             Array.isArray(place.base) ? [...place.at, i] : place.at,
-            wordingOf(text, given[i] as string, from, to, dictionary, terms),
+            wordingOf(text, given[i] as string, from, to, dictionary, terms, theirs(place.at)),
           );
       });
     } else if (place.mark === "words" && Array.isArray(place.given)) {
@@ -242,7 +256,7 @@ export function wordingFindings(
     } else if (place.mark === "strings") {
       for (const id of sceneIds(place.base, place.given))
         out.push(
-          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (${[...SCENE_WORDS].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
+          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (one under ${[...SCENE_WORDS].join(", ")}, and none under ${[...SCENE_IDS].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
         );
       for (const leaf of sceneWords(place.base, place.given))
         say(
@@ -254,13 +268,11 @@ export function wordingFindings(
   return out;
 }
 
-/** The words of a scene, base and translated, each at its place, as SCENE_WORDS names them. */
+/** The words of a scene, base and translated, each at its place, as isSceneWord tells them. */
 function sceneWords(base: unknown, given: unknown, at: string[] = []) {
   const out: { at: string[]; base: string; given: string }[] = [];
   if (typeof base === "string") {
-    const member = at.findLast((key) => !/^\d+$/.test(key));
-    if (member !== undefined && SCENE_WORDS.has(member) && typeof given === "string")
-      out.push({ at, base, given });
+    if (isSceneWord(at) && typeof given === "string") out.push({ at, base, given });
     return out;
   }
   if (Array.isArray(base))
@@ -394,6 +406,7 @@ export async function gate(g: Gated): Promise<string[]> {
         dictionary ?? emptyDictionary(g.lang),
         terms,
         g.w,
+        partOf(path) === "task" && owned(g.moduleFolder, path),
       ),
     );
     if (hasWidget(base)) inLanguage.set(path, g.w.translatedOf(base, skeleton, translation, part));

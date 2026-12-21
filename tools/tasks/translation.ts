@@ -153,7 +153,7 @@ export const pointer = (at: readonly (string | number)[]) =>
   `#${at.map((key) => `/${String(key).replaceAll("~", "~0").replaceAll("/", "~1")}`).join("")}`;
 
 /** A module's translation into a language: its dictionary, as its schema says. */
-export type Terms = { base: string[]; words: string[] }[];
+export type Terms = { base: string[]; words: string[]; except?: string[] }[];
 export type Dictionary = {
   phrases: Record<string, string>;
   pictures: Record<string, string>;
@@ -284,7 +284,8 @@ export function inLanguage(task: SourceTask, texts: TaskTexts, where: string): S
     leading_question: texts.leading_question,
     simpler_case: texts.simpler_case,
     solution: texts.solution,
-    ...(texts.units ? { units: texts.units } : {}),
+    // Forms of a word that do not change, «фото», are one unit.
+    ...(texts.units ? { units: [...new Set(texts.units)] } : {}),
     leak_phrases: texts.leak_phrases,
     traps: task.traps.map((trap, i) =>
       trap === null ? null : { ...trap, text: texts.traps[i]!.text },
