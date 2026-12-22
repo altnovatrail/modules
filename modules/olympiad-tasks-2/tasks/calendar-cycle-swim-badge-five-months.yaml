@@ -1,0 +1,82 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-swim-badge-five-months: the widget draws the wheel of the twelve
+# months with the sheet October 15 by October and the peg on it, which hops a month on or back by
+# its buttons. The child may draw on the sheet for their own work, and hop the peg once a touch on
+# a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing
+# of it is checked, and the answer is an option tapped beside the sheet. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: calendar-cycle-swim-badge-five-months
+statement:
+  - text: Nell starts swimming lessons on the 15th of October. She gets her first badge on the same date 5 months later. In which month does she get it?
+givens:
+  - Nell starts on the 15th of October
+  - She gets the badge 5 months later
+unknown: The month Nell gets her first badge.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      months:
+        - {id: jan, label: January, short: Jan}
+        - {id: feb, label: February, short: Feb}
+        - {id: mar, label: March, short: Mar}
+        - {id: apr, label: April, short: Apr}
+        - {id: may, label: May, short: May}
+        - {id: jun, label: June, short: June}
+        - {id: jul, label: July, short: July}
+        - {id: aug, label: August, short: Aug}
+        - {id: sep, label: September, short: Sep}
+        - {id: oct, label: October, short: Oct}
+        - {id: nov, label: November, short: Nov}
+        - {id: dec, label: December, short: Dec}
+      today: oct
+      sheets: [{at: oct, tag: October, day: 15}]
+    operations:
+      hop: {}
+    goal: {after: {months: 5}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [February, March, April, May, December]
+        check:
+          kind: choice
+          key: March
+          option_keys:
+            - {option: February, key: [feb]}
+            - {option: March, key: [mar]}
+            - {option: April, key: [apr]}
+            - {option: May, key: [may]}
+            - {option: December, key: [dec]}
+          trap_values:
+            - value: February
+              trap: off-by-one
+              text: Start counting with November.
+            - value: April
+              trap: off-by-one
+              text: Count just five months, one at a time.
+            - value: May
+              trap: reversed-relation
+              text: Later means count on, not back.
+            - value: December
+              trap: past-december
+              text: After December, January comes again.
+    simpler_case: Nell starts lessons in October. Which month is 2 months later?
+leading_question: Which month comes after December?
+techniques:
+  - count-in-order
+  - draw
+class: count-on-the-calendar
+leak_phrases:
+  - in March
+  - badge in March
+solution:
+  - text: "Count on 5 months from October: November, December, January, February, March. After December the year starts again with January. Nell gets her badge in March."
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 3

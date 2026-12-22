@@ -1,0 +1,79 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-kite-show-tomorrow-sheet: the widget draws the wheel of the days
+# with the sheet tomorrow by Wednesday, in place of the topic's picture of the sheet and without
+# its date, which the question does not need, and the peg on it, which hops a day or a whole week
+# by its buttons; today, Tuesday, no sheet names. The child may draw on the sheet for their own
+# work, and hop the peg once a touch on a task of a choice reaches the widget, spec's Д360 — until
+# then the touch is the pen's; nothing of it is checked, and the answer is an option tapped beside
+# the sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and
+# maps the proof to the option whose option key it is.
+id: calendar-cycle-kite-show-tomorrow-sheet
+statement:
+  - text: This sheet is for tomorrow. Yan's kite show is 23 days after today. On which day of the week is the show?
+givens:
+  - The sheet is for tomorrow
+  - The show is 23 days after today
+unknown: The day of the week of the kite show.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      today: tue
+      start: wed
+      sheets: [{at: wed, tag: tomorrow}]
+    operations:
+      hop: {week: true}
+    goal: {after: {days: 23}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Tuesday, Wednesday, Thursday, Friday, Sunday]
+        check:
+          kind: choice
+          key: Thursday
+          option_keys:
+            - {option: Tuesday, key: [tue]}
+            - {option: Wednesday, key: [wed]}
+            - {option: Thursday, key: [thu]}
+            - {option: Friday, key: [fri]}
+            - {option: Sunday, key: [sun]}
+          trap_values:
+            - value: Tuesday
+              trap: stopped-early
+              text: Three weeks is not all. Count the rest.
+            - value: Wednesday
+              trap: wrong-start
+              text: That is the day on the sheet.
+            - value: Friday
+              trap: wrong-start
+              text: Count from today, the day before tomorrow.
+            - value: Sunday
+              trap: reversed-relation
+              text: After today means count on, not back.
+    simpler_case: Today is Tuesday. Which day of the week is 7 days after today?
+leading_question: If tomorrow is Wednesday, which day is today?
+techniques:
+  - look-for-pattern
+  - draw
+class: count-on-the-calendar
+leak_phrases:
+  - on Thursday
+  - is Thursday
+solution:
+  - text: Tomorrow is Wednesday, so today is Tuesday. 23 days are 3 whole weeks and 2 days. After 3 weeks it is Tuesday again; 2 more days give Wednesday, then Thursday. The show is on Thursday.
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 4

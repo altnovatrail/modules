@@ -1,0 +1,65 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/calendar-cycle-kite-show-tomorrow-sheet.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Этот листок — завтрашний. Шоу воздушных змеев Яна будет через 23 дня. В какой день недели будет шоу?"
+givens:
+  - "Листок — завтрашний"
+  - "Шоу будет через 23 дня"
+unknown: "День недели шоу воздушных змеев."
+widget:
+  scene:
+    wheel:
+      days:
+        - id: "mon"
+          label: "Понедельник"
+          short: "Пн"
+        - id: "tue"
+          label: "Вторник"
+          short: "Вт"
+        - id: "wed"
+          label: "Среда"
+          short: "Ср"
+        - id: "thu"
+          label: "Четверг"
+          short: "Чт"
+        - id: "fri"
+          label: "Пятница"
+          short: "Пт"
+        - id: "sat"
+          label: "Суббота"
+          short: "Сб"
+        - id: "sun"
+          label: "Воскресенье"
+          short: "Вс"
+      today: "tue"
+      start: "wed"
+      sheets:
+        - at: "wed"
+          tag: "завтра"
+    operations:
+      hop:
+        week: true
+    goal:
+      after:
+        days: 23
+items:
+  - answer_slots:
+      - options:
+          - "Вторник"
+          - "Среда"
+          - "Четверг"
+          - "Пятница"
+          - "Воскресенье"
+        check:
+          trap_values:
+            - text: "Трёх недель мало. Досчитай остальные дни."
+            - text: "Это день на листке."
+            - text: "Считай от сегодняшнего дня, а не от завтрашнего."
+            - text: "Позже — значит, считай вперёд, а не назад."
+    simpler_case: "Сегодня вторник. Какой день недели будет через 7 дней?"
+leading_question: "Если завтра среда, какой день сегодня?"
+leak_phrases:
+  - "в четверг"
+  - "шоу в четверг"
+solution:
+  - text: "Завтра среда, значит, сегодня вторник. 23 дня — это 3 целые недели и 2 дня. Через 3 недели снова вторник; ещё 2 дня — среда, потом четверг. Шоу будет в четверг."
