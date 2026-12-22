@@ -108,11 +108,12 @@ the dictionary lacks goes into your topic's `terms`.
 - A picture's `alt` is the Russian of the base's alt, and empty only where the base's is.
 - **Scenes.** A scene is given whole, as its base, and you translate only the strings whose
   member is one of `label`, `name`, `text`, `short`, `words`, `same`, `untold`, `none`, `front`,
-  `back`, `top`, `title`, and every string of a map under `words`, as `{arrow: Front}` — never
-  one under `clues`, whose strings name things by their IDs, `{name: max}`. Every other string of
-  a scene — an `id`, a colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in
-  `{same: {a: guests}}` — is what the widget reads, and stays the base's; the gate refuses a change
-  of it, and plays the lesson in Russian so that its key and its steps hold.
+  `back`, `top`, `title`, `tag`, `unit` — «см» for `cm` —, and every string of a map under
+  `words`, as `{arrow: Front}` — never one under `clues`, whose strings name things by their
+  IDs, `{name: max}`. Every other string of a scene — an `id`, a colour, a thing's picture, a
+  place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}` — is what the widget reads,
+  and stays the base's; the gate refuses a change of it, and plays the lesson in Russian so that
+  its key and its steps hold.
 - The options of a task on a widget keep their order and their letters.
 
 ## Ciphers
