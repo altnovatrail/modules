@@ -456,7 +456,8 @@ export function wordsOf(
 // Of a widget's scene, the members whose strings a translation may change: the words a kind draws
 // or says. Every other string of a scene is an ID, a reference or a value the kind reads, which the
 // translation keeps, so that its parts and its key stay the base's. A kind that draws words under
-// another member needs it here before its scene is translated.
+// another member needs it here before its scene is translated; a letter of a node's mark, one of a
+// word written on a card, is a word too, and any other letter names a thing.
 export const SCENE_WORDS = new Set([
   "label",
   "name",
@@ -485,15 +486,17 @@ const WORD_MAPS = new Set(["words"]);
 /**
  * Whether a string of a scene at its place is a word the kind draws: its member is one of
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
- * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, and no member above it
- * is one of SCENE_IDS.
+ * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
+ * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
   const member = keys.at(-1);
   return (
     !keys.some((key) => SCENE_IDS.has(key)) &&
-    ((member !== undefined && SCENE_WORDS.has(member)) || keys.some((key) => WORD_MAPS.has(key)))
+    ((member !== undefined && SCENE_WORDS.has(member)) ||
+      keys.some((key) => WORD_MAPS.has(key)) ||
+      (member === "letter" && keys.includes("node_marks")))
   );
 }
 

@@ -110,10 +110,11 @@ the dictionary lacks goes into your topic's `terms`.
   member is one of `label`, `name`, `text`, `short`, `words`, `same`, `untold`, `none`, `front`,
   `back`, `top`, `title`, `tag`, `unit` — «см» for `cm` —, and every string of a map under
   `words`, as `{arrow: Front}` — never one under `clues`, whose strings name things by their
-  IDs, `{name: max}`. Every other string of a scene — an `id`, a colour, a thing's picture, a
-  place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}` — is what the widget reads,
-  and stays the base's; the gate refuses a change of it, and plays the lesson in Russian so that
-  its key and its steps hold.
+  IDs, `{name: max}`. The letters of a word written on a card, `letter` under `node_marks`, spell a
+  Russian word of letters a mirror leaves as they are. Every other string of a scene — an `id`, a
+  colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}`
+  — is what the widget reads, and stays the base's; the gate refuses a change of it, and plays the
+  lesson in Russian so that its key and its steps hold.
 - The options of a task on a widget keep their order and their letters.
 
 ## Ciphers

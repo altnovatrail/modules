@@ -1,0 +1,75 @@
+# A task of On your own of the lesson mirror-and-turn, written by hand on the widget kind cells seen
+# flat, the twin of the topic's task mirror-and-turn-clear-card-like-a-page with its words: the
+# widget draws Leo's two clear cards, card 2 marked as turned over, and the five pictures, which
+# take no tap. The child may lay card 2 on card 1 for their own work before tapping a letter beside
+# the sheet; nothing of it is checked. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: mirror-and-turn-cells-clear-card-page
+statement:
+  - text: Leo has two clear cards. He flips card 2 over like a page of a book. Then he lays it on card 1. Where two colours meet, you see the top one. Which picture shows what Leo sees?
+unknown: What is seen through the two cards once card 2 is turned over and laid on card 1.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 2
+      cols: 3
+      marks: {A3: {color: red}, B2: {color: red}}
+    view: flat
+    operations:
+      overlay: {cards: [{marks: {A1: {color: blue}, A2: {color: blue}, B3: {color: blue}}, mirrored: true}]}
+    options:
+      - {id: a, sheet: {rows: 2, cols: 3, marks: {A1: {color: blue}, A2: {color: blue}, A3: {color: red}, B2: {color: red}, B3: {color: blue}}}}
+      - {id: b, sheet: {rows: 2, cols: 3, marks: {A1: {color: blue}, A3: {color: red}, B2: {color: blue}, B3: {color: blue}}}}
+      - {id: c, sheet: {rows: 2, cols: 3, marks: {A2: {color: blue}, A3: {color: blue}, B1: {color: blue}, B2: {color: red}}}}
+      - {id: d, sheet: {rows: 2, cols: 3, marks: {A2: {color: blue}, A3: {color: red}, B1: {color: blue}, B2: {color: red}}}}
+      - {id: e, sheet: {rows: 2, cols: 3, marks: {A2: {color: blue}, A3: {color: blue}, B2: {color: red}, B3: {color: blue}}}}
+    options_tap: false
+    goal:
+      overlay_seen: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: C
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Turn the top card over first.
+            - value: B
+              trap: turn-for-mirror
+              text: That card was turned round, not over.
+            - value: D
+              trap: reversed-relation
+              text: The top card's colour shows where they meet.
+            - value: E
+              trap: half-checked
+              text: Move every blue square when you flip it.
+    simpler_case: A clear card has one blue square at the top left. It is turned over like a page. Where is the square now?
+leading_question: When card 2 is turned over, where does each blue square go?
+techniques:
+  - draw
+  - point
+class: turn-or-mirror
+leak_phrases:
+  - picture C
+  - Leo sees C
+  - blue at the top right
+solution:
+  - text: Turned over like a page, card 2 swaps left and right. Its blue squares go to the top middle, the top right and the bottom left. Laid on card 1, blue covers the red at the top right. The red in the bottom middle still shows. That is C.
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-2
+difficulty: 2
