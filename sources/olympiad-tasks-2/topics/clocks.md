@@ -131,8 +131,9 @@ slow is behind: the real time is later.
   `how-long` and `duration` never have picture options.
 - Never drawn: the time asked; a `digital` clock or a `mirror` clock, which the solver refuses;
   a fast or slow clock drawn beside the right one.
-- Read-off: the alt says each clock's time ("showing 9:45"), so `read-time` and `which-clock` are
-  read-off: reading the clock is the skill. Such tasks are at most a quarter of the topic's.
+- Read-off: the alt says where each clock's hands point, never the time, and to tell the time from
+  them is all that `read-time` and `which-clock` ask, so both are read-off: reading the clock is
+  the skill. Such tasks are at most a quarter of the topic's.
   Every other question keeps its key step out of both the picture and the alt: the alt gives the
   start, never the time asked or the duration.
 - About one task in five has no picture: a time-after, time-before or duration told in words

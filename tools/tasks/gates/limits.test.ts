@@ -54,18 +54,29 @@ test("the measures of a building, a chain of gears, a program and a board", () =
   const gears = {
     kind: "gears",
     gears: [
-      { id: "a", next: "b" },
-      { id: "b", next: "c" },
-      { id: "c" },
-      { id: "d", next: "e", gap: true },
-      { id: "e", next: "nowhere" },
+      { id: "a", teeth: 8 },
+      { id: "b", teeth: 8, next: "a", at: "right" },
+      { id: "c", teeth: 8, next: "b", at: "right" },
     ],
   };
   assert.equal(of("gears-in-chain", { scene: gears }), 3);
+  const pulleys = [
+    { id: "p", size: 10 },
+    { id: "q", size: 10, next: "p", at: "right", gap: 8 },
+  ];
+  const belted = { kind: "gears", gears: pulleys, belts: [{ from: "p", to: "q" }] };
+  assert.equal(of("gears-in-chain", { scene: belted }), 2, "a belt joins wheels that stand apart");
+  // b stands apart from a, and c, set on a, meets b where the layout puts it.
+  const between = [
+    { id: "a", teeth: 8 },
+    { id: "b", teeth: 8, next: "a", at: "right", gap: 1 },
+    { id: "c", teeth: 8, next: "a", at: 47 },
+  ];
+  assert.equal(of("gears-in-chain", { scene: { kind: "gears", gears: between } }), 3);
   assert.equal(
-    of("gears-in-chain", { scene: { ...gears, belts: [{ from: "c", to: "d" }, "x"] } }),
-    4,
-    "a belt joins two chains",
+    of("gears-in-chain", { scene: { kind: "gears", gears: [{ id: "a" }, "x"] } }),
+    0,
+    "a scene picture-kit refuses has no chain",
   );
 
   const program = {
