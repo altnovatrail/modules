@@ -1,0 +1,71 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-koala-leaf-two-gaps: the widget draws the board, the rocks, the
+# leaf and the koala, a step that leaves its trail, bounded at the way through the far gap; the
+# child walks the koala by taps or draws with the pen, which nothing checks, and taps a number of
+# the options. It writes no key of its scene: modules' gate proves the fewest steps by the kind
+# solver and maps the proof to the option whose option key it is.
+id: paths-cells-koala-leaf-two-gaps
+statement:
+  - text: One step takes the koala to the next square up, down, left or right. It never steps on a rock. What is the fewest steps it needs to reach the leaf?
+unknown: The fewest steps from the koala to the leaf.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 5
+      cols: 5
+      things:
+        leaf: {picture: maple-leaf}
+        rock: {picture: rock, blocks: true}
+      holds: {A1: leaf, C1: rock, C2: rock, C3: rock}
+    view: flat
+    operations:
+      step: {cell: E1, figure: {picture: koala}, trail: true, most: 12}
+    goal:
+      step_on: {cell: A1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "7", "10", "11", "12"]
+        check:
+          kind: choice
+          key: "10"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "7", key: 7}
+            - {option: "10", key: 10}
+            - {option: "11", key: 11}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: The rocks are in the way.
+            - value: "7"
+              trap: stopped-early
+              text: Count the steps back to the leaf too.
+            - value: "11"
+              trap: off-by-one
+              text: The koala's own square is no step.
+            - value: "12"
+              trap: first-found-not-best
+              text: Try the gap nearer to the koala.
+    simpler_case: The koala and the leaf are in one row, three squares apart, with nothing between. How many steps?
+leading_question: Which gap in the rocks is nearer to the koala?
+techniques:
+  - count-in-order
+  - draw
+class: follow-the-way
+leak_phrases:
+  - "10 steps"
+  - ten steps
+  - needs 10
+solution:
+  - text: "The rocks block the way straight up. Go right 3 to the first gap, up 4, then left 3. 3 + 4 + 3 = 10 steps. The far gap takes 4 + 4 + 4 = 12."
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 2

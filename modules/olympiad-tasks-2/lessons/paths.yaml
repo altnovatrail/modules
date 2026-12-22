@@ -1,0 +1,335 @@
+# The lesson of the topic paths of grade 2, written by hand in the form of grade 1's: the Riddle
+# over the robot's three programs, the Key over the mouse's board of fruit and its strip with a
+# frame, the Fork over the rabbit's two programs, of the widget kind cells seen flat, the four tasks
+# of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's programs
+# again. The child walks the mouse square by square by taps on the panel, the widget drawing its
+# trail, and taps fruit, arrows, runs of the frame and programs; a pick of the Fork plays a program,
+# stopped before a rock. The program judges each step by its expected marks, or by the widget's
+# state, the trail in it, at once and with no AI; the pen is the child's own and nothing reads it.
+# The Key lays one board for its four steps, each step's view playing the walk of the steps before.
+# The scenes are those of the lesson among the vectors of the kinds cells and cards in the release
+# of widgets the module pins, and modules' gate proves each key by the kind solver.
+id: paths
+title: Mazes, routes and arrows
+skills: [paths]
+class: follow-the-way
+technique: mark-off
+for_adult:
+  idea: Do a program arrow by arrow, and run a frame as many times as its number, ticking off each run; then check every square of the way, not only where it ends.
+  drawing:
+    text: Put a finger on the walker; for each arrow, move one square and tick the arrow; for a frame, tick one run each time its arrows are done, until the runs are its number.
+  ask:
+    - Which run of the frame is this?
+    - Is every run ticked?
+    - Is that square a rock?
+    - Where does it end — and what does it pass?
+  mistakes:
+    - mistake: Runs a frame once
+      say: “How many times does the number say?”
+    - mistake: Forgets the arrow after the frame
+      say: “Is every arrow ticked?”
+    - mistake: Skips the arrow before the frame
+      say: “Start with the first arrow.”
+    - mistake: Looks only where a program ends
+      say: "“Walk it: does it step on a rock?”"
+  avoid:
+    - move your finger for the child
+    - count the runs aloud for them
+    - say which program is safe
+  game: "Draw a 5 by 5 grid and put a coin on it; write a program with a frame — “right, then 3 times: up, right” — and let the child move the coin, ticking each run; then swap."
+  praise: The way, not the answer — “You ticked off every run.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 4
+              cols: 5
+              things:
+                gift: {picture: gift}
+                rock: {picture: rock, blocks: true}
+              holds: {A5: gift, B3: rock, D4: rock}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [right, {repeat: 3, arrows: [right, up]}]}}}
+              - {id: b, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [{repeat: 3, arrows: [up, right]}, right]}}}
+              - {id: c, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [right, {repeat: 2, arrows: [right, up]}, right]}}}
+            goal:
+              strip_to: {thing: gift}
+          key: [option-a]
+        key:
+          scene:
+            sheet:
+              rows: 5
+              cols: 5
+              things:
+                lemon: {picture: lemon}
+                pear: {picture: pear}
+                banana: {picture: banana}
+                apple: {picture: apple}
+                grapes: {picture: grapes}
+              holds: {A4: lemon, A5: pear, B4: banana, B5: apple, C3: grapes}
+            view: flat
+            operations:
+              step: {cell: E1, figure: {picture: mouse}, trail: true, most: 8}
+              strip: {from: E1, arrows: [right, {repeat: 3, arrows: [up, right]}, up], shown: true, runs: true}
+            goal:
+              strip_end: {}
+          key: [thing-pear]
+        fork:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                carrot: {picture: carrot}
+                rock: {picture: rock, blocks: true}
+              holds: {D4: carrot, A3: rock, C4: rock}
+            view: flat
+            operations:
+              walk_option: {}
+            options:
+              - {id: a, operations: {strip: {from: A1, figure: {picture: rabbit}, arrows: [{repeat: 3, arrows: [down, right]}]}}}
+              - {id: b, operations: {strip: {from: A1, figure: {picture: rabbit}, arrows: [{repeat: 3, arrows: [right, down]}]}}}
+            goal:
+              strip_to: {thing: carrot}
+          key: [option-a]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: A frame runs its arrows as many times as its number. Which program brings the robot to the gift without stepping on a rock?
+            instruction: Tap the program you think works.
+            lines: ["Lena writes programs for her robot. A frame runs its arrows again and again, as many times as its number. Which program works? Just try — there is no score for this one."]
+            leading_question: Put a finger on the robot and run each program, frame and all.
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [D1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Lena’s mouse does the arrows from left to right, one square for each. The frame runs its arrows 3 times. On which fruit does it stop?
+            instruction: Tap a square for the first arrow, then for the frame’s two arrows, once.
+            lines: ["Lena’s mouse follows this strip. Do the first arrow, then run the frame one time: tap each square, and the board draws the mouse’s trail."]
+            leading_question: Which way does the first arrow point? Then do the frame’s two arrows.
+            praise: "Yes: right, then up, right. That was one run of the frame."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow-1]}}
+            state:
+              state: {marks: {}, step_at: D3, step_trail: [E1, E2, D2, D3], strip_at: 0}
+              goal: {step_on: {cell: D3}}
+              key: 3
+              wrong:
+                - state: {marks: {}, step_at: E1, step_trail: [E1], strip_at: 0}
+                  text: Tap the square the first arrow takes the mouse to.
+                - state: {marks: {}, step_at: E2, step_trail: [E1, E2], strip_at: 0}
+                  text: "Now the frame’s arrows, once: up, right."
+                - state: {marks: {}, step_at: D1, step_trail: [E1, D1], strip_at: 0}
+                  text: "Start with the first arrow, before the frame: right."
+                - state: {marks: {}, step_at: D2, step_trail: [E1, E2, D2], strip_at: 0}
+                  text: "A run is both of the frame’s arrows: up, then right."
+                - state: {marks: {}, step_at: C3, step_trail: [E1, E2, D2, D3, C3], strip_at: 0}
+                  text: "Stop after one run of the frame: the other runs are for the next step."
+              otherwise: "One square for each arrow: right, then up, right."
+          - stage: key
+            role: try
+            statement:
+              - text: Lena’s mouse does the arrows from left to right, one square for each. The frame runs its arrows 3 times. On which fruit does it stop?
+            instruction: Run the frame two more times. Stop before the last arrow.
+            lines: ["One run is done, and the number says 3. Say the run’s number aloud as you start it."]
+            leading_question: "Say the run’s number aloud as you start it: two, then three."
+            praise: Three runs — the frame is done. One arrow is left.
+            view: {scene: key, moves: [{step: {to: E2}}, {step: {to: D2}}, {step: {to: D3}}]}
+            hint: {handle: highlight, arguments: {parts: [run-2-2]}}
+            state:
+              state: {marks: {}, step_at: B5, step_trail: [E1, E2, D2, D3, C3, C4, B4, B5], strip_at: 0}
+              goal: {step_on: {cell: B5}}
+              key: 7
+              wrong:
+                - state: {marks: {}, step_at: D3, step_trail: [E1, E2, D2, D3], strip_at: 0}
+                  text: "Run the frame again: up, right — and then once more."
+                - state: {marks: {}, step_at: C3, step_trail: [E1, E2, D2, D3, C3], strip_at: 0}
+                  text: "A run is both of the frame’s arrows: up, then right."
+                - state: {marks: {}, step_at: C4, step_trail: [E1, E2, D2, D3, C3, C4], strip_at: 0}
+                  trap: true
+                  text: "That is two runs. The frame says 3: one more run."
+                - state: {marks: {}, step_at: B4, step_trail: [E1, E2, D2, D3, C3, C4, B4], strip_at: 0}
+                  text: "The third run is not done yet: its second arrow is left, right."
+                - state: {marks: {}, step_at: A5, step_trail: [E1, E2, D2, D3, C3, C4, B4, B5, A5], strip_at: 0}
+                  text: "Stop after the third run: the last arrow is for the next step."
+              otherwise: "Run the frame twice more: up, right; up, right."
+          - stage: key
+            role: conclude
+            statement:
+              - text: Lena’s mouse does the arrows from left to right, one square for each. The frame runs its arrows 3 times. On which fruit does it stop?
+            instruction: Tap the fruit the mouse stops on.
+            lines: ["One arrow is left after the frame. Where does the mouse stop? Tap that fruit."]
+            leading_question: Which way does the last arrow point? Go one square that way.
+            praise: "The pear! The arrow before the frame, 3 runs, the arrow after it: all done."
+            view: {scene: key, moves: [{step: {to: E2}}, {step: {to: D2}}, {step: {to: D3}}, {step: {to: C3}}, {step: {to: C4}}, {step: {to: B4}}, {step: {to: B5}}]}
+            hint: {handle: highlight, arguments: {parts: [arrow-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [thing-lemon, thing-pear, thing-banana, thing-apple, thing-grapes]
+              places:
+                - {place: thing-pear, mark: loop}
+              wrong:
+                - {place: thing-apple, mark: loop, trap: true, text: "The mouse is on the apple, but is every arrow done? One is left after the frame: up."}
+                - {place: thing-grapes, mark: loop, trap: true, text: "The mouse stops there if the frame runs once. It runs 3 times."}
+                - {place: thing-banana, mark: loop, trap: true, text: "The mouse stops there if the frame runs 2 times. Its number is 3."}
+                - {place: thing-lemon, mark: loop, text: "The mouse stops there if the first arrow is skipped: right, before the frame."}
+              otherwise: Start where the mouse is. Which way does the last arrow point?
+          - stage: key
+            role: record
+            statement:
+              - text: Lena’s mouse does the arrows from left to right, one square for each. The frame runs its arrows 3 times. On which fruit does it stop?
+            instruction: Cross out each arrow before and after the frame, and each run of the frame.
+            lines: ["The mouse did the last arrow — here it is on the pear. In your notebook you tick each arrow and each run once it is done: tap them here to cross them out."]
+            leading_question: The frame ran 3 times. Cross out one run for each, under the frame.
+            praise: Every arrow and every run ticked off — just as in your notebook.
+            view: {scene: key, moves: [{step: {to: E2}}, {step: {to: D2}}, {step: {to: D3}}, {step: {to: C3}}, {step: {to: C4}}, {step: {to: B4}}, {step: {to: B5}}, {step: {to: A5}}]}
+            hint: {handle: highlight, arguments: {parts: [run-2-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [arrow-1, arrow-2-1, arrow-2-2, arrow-3, run-2-1, run-2-2, run-2-3]
+              places:
+                - {place: thing-pear, mark: loop}
+                - {place: arrow-1, mark: cross_out}
+                - {place: arrow-3, mark: cross_out}
+                - {place: run-2-1, mark: cross_out}
+                - {place: run-2-2, mark: cross_out}
+                - {place: run-2-3, mark: cross_out}
+              wrong:
+                - {place: arrow-2-1, mark: cross_out, trap: true, text: "The frame’s arrows run again each time. Cross out its runs, under the frame."}
+                - {place: arrow-2-2, mark: cross_out, trap: true, text: "The frame’s arrows run again each time. Cross out its runs, under the frame."}
+                - {place: run-2-1, mark: none, text: "The frame ran 3 times: is each run crossed out?"}
+                - {place: run-2-2, mark: none, text: "The frame ran 3 times: is each run crossed out?"}
+                - {place: run-2-3, mark: none, text: "The frame ran 3 times: is each run crossed out?"}
+                - {place: arrow-3, mark: none, text: The arrow after the frame is done too.}
+                - {place: arrow-1, mark: none, text: The first arrow is done too.}
+              otherwise: Cross out the arrow before the frame, each run of the frame, and the arrow after it.
+          - stage: fork
+            statement:
+              - text: Both programs end on the carrot. Which one gets the rabbit there without stepping on a rock?
+            instruction: Tap your choice in the tutor’s panel, and watch the rabbit.
+            lines: ["Lena wrote two programs for her rabbit. Count the squares, and both end on the carrot. Play one and watch where the rabbit goes."]
+            leading_question: Where are the rocks? Whose way goes over one?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [C4]}}
+            fork:
+              options:
+                - text: Play A
+                  move: {walk_option: {option: a}}
+                  right: true
+                  feedback: "A goes down and right in turn and passes no rock: the rabbit gets the carrot."
+                - text: Play B
+                  move: {walk_option: {option: b}}
+                  trap: true
+                  feedback: "B stops at a rock in its third run. On paper it ends on the carrot, but the rabbit never gets there."
+                - text: "Both: each ends on the carrot"
+                  trap: true
+                  feedback: Ending on the carrot is not enough. Play them and watch every square.
+  - task: paths-cells-koala-leaf-two-gaps
+  - task: paths-cells-frog-hop-then-frame
+  - task: paths-cells-piglet-long-way-round
+  - task: paths-cells-dog-ball-wall-frame
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: paths, label: "Mazes, routes and arrows"}, {id: pieces, label: Pieces that fit}, {id: ordering, label: "Places, order and swaps"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which program brings the cat to the fish?, signs: {class: paths}}
+                  - {id: th1, text: Which piece fills the hole?, signs: {class: pieces}}
+                  - {id: th2, text: Who stands third from the left?, signs: {class: ordering}}
+            choose: {}
+            goal: {signs: {sign: class, is: paths}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for someone who walks by a program.
+            praise: Yes! A program of arrows, and someone who walks it.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one fits a piece into a hole — it is Pieces that fit.}
+                - {state: {chosen: [th2]}, text: "That one counts places in a row — it is Places, order and swaps."}
+              otherwise: "Look again: which one has a program to follow?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 4
+              cols: 5
+              things:
+                gift: {picture: gift}
+                rock: {picture: rock, blocks: true}
+              holds: {A5: gift, B3: rock, D4: rock}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [right, {repeat: 3, arrows: [right, up]}]}}}
+              - {id: b, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [{repeat: 3, arrows: [up, right]}, right]}}}
+              - {id: c, operations: {strip: {from: D1, figure: {picture: robot}, arrows: [right, {repeat: 2, arrows: [right, up]}, right]}}}
+            goal:
+              strip_to: {thing: gift}
+          key: [option-a]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: A frame runs its arrows as many times as its number. Which program brings the robot to the gift without stepping on a rock?
+            instruction: Tap each program that fails, to cross it out.
+            lines: ["The robot’s programs again! Run each one with your finger, tick off the frame’s runs, and cross out the programs that fail."]
+            leading_question: Where are the rocks? Does a way step on one? Where does each end?
+            praise: "Only A is left: it reaches the gift and steps on no rock."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B3]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-a, mark: loop}
+              wrong:
+                - {place: option-a, mark: cross_out, text: "Run A square by square: does it step on a rock? Where does it end?"}
+                - {place: option-b, mark: none, trap: true, text: "Run B square by square: in its second run it steps on a rock."}
+                - {place: option-c, mark: none, text: C runs its frame 2 times. Where does it end?}
+              otherwise: Cross out each program that steps on a rock or stops short.
+          - stage: box
+            lines: [Why A? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: It ends on the gift
+                  feedback: B ends on the gift too — but it steps on a rock on the way.
+                - text: I ran every square of each program and looked for rocks
+                  right: true
+                  feedback: That’s it — every square, every run, not only the end.
+                - text: Its frame has the biggest number
+                  feedback: "B’s frame runs 3 times too. The number is not enough: walk every square."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — every square, every run, not only the end.
