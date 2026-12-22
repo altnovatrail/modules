@@ -1,0 +1,70 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task pieces-corner-pieces-on-steps: the widget draws the board like
+# steps and the one piece, which the child may lay by taps as many times as it goes. The child
+# draws with the pen for their own work, which nothing checks, and taps an answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: pieces-cells-corner-pieces-on-steps
+statement:
+  - text: Dev has many pieces like this one, and a board shaped like steps. The pieces may be turned round. How many pieces cover the steps with no gap and no overlap?
+unknown: How many pieces cover the steps.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 6
+      holes: [A2, A3, A4, A5, A6, B4, B5, B6, C6]
+    view: flat
+    operations:
+      polyomino:
+        shapes: [[A1, B1, B2]]
+        flip: false
+    goal:
+      polyomino_cover: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "4", "5", "6", "15"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "15", key: 15}
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: That is the squares of one piece.
+            - value: "4"
+              trap: off-by-one
+              text: Count on in threes to the last square.
+            - value: "6"
+              trap: off-by-one
+              text: Count the squares of the steps again.
+            - value: "15"
+              trap: answered-other-question
+              text: That is the squares of the whole board.
+    simpler_case: A board of 2 rows of 3 squares. How many corner pieces of 3 squares cover it?
+leading_question: How many squares do the steps have, and how many does one piece have?
+techniques:
+  - count-in-order
+  - draw
+class: which-piece-fits
+leak_phrases:
+  - five pieces
+  - "5 pieces"
+  - takes five
+solution:
+  - text: "The steps have 1 + 3 + 5 + 6 = 15 squares. One piece has 3. Count in threes: 3, 6, 9, 12, 15. That is 5 pieces, and they fit on the steps."
+skills:
+  primary:
+    - pieces
+band: grade-2
+difficulty: 3

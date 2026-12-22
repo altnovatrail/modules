@@ -1,0 +1,390 @@
+# The lesson of the topic pieces of grade 2, written by hand in the form of grade 1's: the Riddle on
+# the floor of Nina's dolls' house with a hole of five squares, the Key and the Fork on a boat of ten
+# squares and a set of six pieces, two of which make it, all of the widget kind cells seen flat, the
+# four tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# floor again. The child taps the squares of the boat and the pieces, crossed out or rung by the
+# program, and lays two pieces on the boat, choosing, turning and putting each down by taps; the
+# program judges each step by its expected marks, by the widget's state or by the picks, at once and
+# with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for its four
+# steps, so the marks of a step stay on the next: its third step expects two rings and is no single
+# choice, since a pair is two parts. The Fork lays its piece over the hole alone, that is the boat,
+# so its set keeps the slots it has in the Key. The scenes of cells are those of the lesson of pieces
+# of grade 2 among the vectors of the kind in the release of widgets the module pins, and modules'
+# gate proves the key of each scene by its kind solver.
+id: pieces
+title: Which pieces fit
+skills: [pieces]
+class: which-piece-fits
+technique: count-in-order
+for_adult:
+  idea: Count the board’s squares, then each piece’s, and keep only the pieces whose counts can make the board’s together. Then lay the last pairs in the mind — the count must fit, and so must the shape.
+  drawing:
+    text: Write the board’s count beside it and each piece’s count under it; cross out the pieces no other piece makes up to the board; ring the pair; draw both pieces into the board in pencil.
+  ask:
+    - How many squares has the board?
+    - Which piece makes this one up to that?
+    - "Lay them in your mind: does a square stick out?"
+  mistakes:
+    - mistake: The count fits, the shape does not
+      say: "“Lay them on the board: does a gap stay?”"
+    - mistake: Rejects the right piece because it is turned
+      say: “Turn it. Is it still the same piece?”
+    - mistake: Turns a piece over where the task does not allow it
+      say: “Does the task let you turn it over?”
+    - mistake: Two pieces one square too many
+      say: “Add their squares again.”
+  avoid:
+    - lay the pieces for the child
+    - stop at the count because “the numbers add up”
+    - turn a piece over unless the task says so
+  game: Cut six pieces of two to six squares from squared paper; one draws a board that two of them make, the other finds the pair; then swap.
+  praise: The way, not the answer — “You counted before you laid them.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              marks: {A1: {color: blue}, A5: {color: blue}, B1: {color: blue}, B2: {color: blue}, B4: {color: blue}, B5: {color: blue}, C1: {color: blue}, C2: {color: blue}, C4: {color: blue}, C5: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A2, B1, B2, B3, C2]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A1, A2, A3, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A2, B2, C1, C2, C3]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A1, A2, A3, B2, C2, D2]], flip: false}}}
+              - {id: e, operations: {polyomino: {shapes: [[A1, B1, C1, C2, C3]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-c]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              holes: [C1, C4]
+            view: flat
+            operations:
+              polyomino:
+                set:
+                  - {id: a, cells: [A1, B1, B2]}
+                  - {id: b, cells: [A1, A2, A3, A4, B1, B2]}
+                  - {id: c, cells: [A1, A2, A3, B1, B2]}
+                  - {id: d, cells: [A1, A2, A3, A4]}
+                  - {id: e, cells: [A1, B1]}
+                  - {id: f, cells: [A2, B1, B2, C1, C2]}
+                flip: false
+                pieces: 2
+            goal:
+              polyomino_fill: {}
+          key: [figure-c, figure-f]
+        fork:
+          scene:
+            sheet:
+              rows: 3
+              cols: 4
+              holes: [C1, C4]
+            view: flat
+            operations:
+              polyomino:
+                set:
+                  - {id: a, cells: [A1, B1, B2]}
+                  - {id: b, cells: [A1, A2, A3, A4, B1, B2]}
+                  - {id: c, cells: [A1, A2, A3, B1, B2]}
+                  - {id: d, cells: [A1, A2, A3, A4]}
+                  - {id: e, cells: [A1, B1]}
+                  - {id: f, cells: [A2, B1, B2, C1, C2]}
+                flip: false
+                pieces: 2
+              lay_on: {"on": hole}
+            goal:
+              polyomino_fill: {}
+          key: [figure-c, figure-f]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Some tiles are missing from the floor of Nina’s dolls’ house. Which piece fills the hole?
+            instruction: Tap the piece you think fills the hole.
+            lines: ["The dolls’ floor has a hole! Which piece fills it? Just try — there is no score for this one."]
+            leading_question: Count the squares of the hole. Which pieces have as many?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A2, A3, A4, B3, C3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Nina makes a boat for her dolls from two of these pieces. A piece may be turned round, but not turned over. Which two pieces make the boat?
+            instruction: Tap each square of the boat as you count it.
+            lines: ["First count the boat. Tap each square as you say its number, and it is crossed out."]
+            leading_question: Start at this corner and go along each row, as you read.
+            praise: Ten squares. The two pieces must have 10 together.
+            view: {scene: key, moves: [], hidden: [figure-a, figure-b, figure-c, figure-d, figure-e, figure-f]}
+            hint: {handle: highlight, arguments: {parts: [A1]}}
+            marks:
+              tap: cross_out
+              tap_on: [A1, A2, A3, A4, B1, B2, B3, B4, C2, C3]
+              places:
+                - {place: A1, mark: cross_out}
+                - {place: A2, mark: cross_out}
+                - {place: A3, mark: cross_out}
+                - {place: A4, mark: cross_out}
+                - {place: B1, mark: cross_out}
+                - {place: B2, mark: cross_out}
+                - {place: B3, mark: cross_out}
+                - {place: B4, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+              wrong:
+                - {place: A1, mark: none, text: Is every square of the boat crossed?}
+                - {place: A2, mark: none, text: Is every square of the boat crossed?}
+                - {place: A3, mark: none, text: Is every square of the boat crossed?}
+                - {place: A4, mark: none, text: Is every square of the boat crossed?}
+                - {place: B1, mark: none, text: Is every square of the boat crossed?}
+                - {place: B2, mark: none, text: Is every square of the boat crossed?}
+                - {place: B3, mark: none, text: Is every square of the boat crossed?}
+                - {place: B4, mark: none, text: Is every square of the boat crossed?}
+                - {place: C2, mark: none, text: Is every square of the boat crossed?}
+                - {place: C3, mark: none, text: Is every square of the boat crossed?}
+              otherwise: Tap each square of the boat once, as you count it.
+          - stage: key
+            role: try
+            statement:
+              - text: Nina makes a boat for her dolls from two of these pieces. A piece may be turned round, but not turned over. Which two pieces make the boat?
+            instruction: Tap each piece that no other piece makes up to 10.
+            lines: ["Now count each piece. Two pieces must make 10 together. Cross out a piece that no other piece makes up to 10."]
+            leading_question: A has 3 squares. Which piece has the 7 that would make 10?
+            praise: "A has 3 and E has 2: no piece makes them up to 10. B and D make 10, and so do C and F."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-a]}}
+            marks:
+              tap: cross_out
+              tap_on: [figure-a, figure-b, figure-c, figure-d, figure-e, figure-f]
+              places:
+                - {place: A1, mark: cross_out}
+                - {place: A2, mark: cross_out}
+                - {place: A3, mark: cross_out}
+                - {place: A4, mark: cross_out}
+                - {place: B1, mark: cross_out}
+                - {place: B2, mark: cross_out}
+                - {place: B3, mark: cross_out}
+                - {place: B4, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+                - {place: figure-a, mark: cross_out}
+                - {place: figure-e, mark: cross_out}
+              wrong:
+                - {place: figure-b, mark: cross_out, text: "B has 6 squares, and D has 4: that makes 10. Keep B for now."}
+                - {place: figure-d, mark: cross_out, text: "D has 4 squares, and B has 6: that makes 10. Keep D for now."}
+                - {place: figure-c, mark: cross_out, text: "C has 5 squares, and F has 5 too: that makes 10. Keep C for now."}
+                - {place: figure-f, mark: cross_out, text: "F has 5 squares, and C has 5 too: that makes 10. Keep F for now."}
+                - {place: figure-a, mark: none, text: A has 3 squares. Which piece has the 7 that would make 10?}
+                - {place: figure-e, mark: none, text: E has 2 squares. Which piece has the 8 that would make 10?}
+              otherwise: Cross out each piece that no other piece makes up to 10.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Nina makes a boat for her dolls from two of these pieces. A piece may be turned round, but not turned over. Which two pieces make the boat?
+            instruction: Tap the two pieces that make the boat.
+            lines: ["Two pairs make 10: B and D, and C and F. Which pair makes the boat? Lay them on it in your mind."]
+            leading_question: Lay B on the boat in your mind. Do the squares left make a line, like D?
+            praise: C and F! Turned, each fills one half of the boat.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-b]}}
+            marks:
+              tap: loop
+              tap_on: [figure-b, figure-c, figure-d, figure-f]
+              places:
+                - {place: A1, mark: cross_out}
+                - {place: A2, mark: cross_out}
+                - {place: A3, mark: cross_out}
+                - {place: A4, mark: cross_out}
+                - {place: B1, mark: cross_out}
+                - {place: B2, mark: cross_out}
+                - {place: B3, mark: cross_out}
+                - {place: B4, mark: cross_out}
+                - {place: C2, mark: cross_out}
+                - {place: C3, mark: cross_out}
+                - {place: figure-a, mark: cross_out}
+                - {place: figure-e, mark: cross_out}
+                - {place: figure-c, mark: loop}
+                - {place: figure-f, mark: loop}
+              wrong:
+                - {place: figure-b, mark: loop, trap: true, text: "B and D make 10 too, but lay B on the boat in your mind: the four squares left never make a line, and D is a line."}
+                - {place: figure-d, mark: loop, trap: true, text: "D and B make 10 too, but lay D on the boat in your mind: the six squares left are not B’s shape."}
+                - {place: figure-c, mark: none, text: Which piece goes with F? Ring it too.}
+                - {place: figure-f, mark: none, text: Which piece goes with C? Ring it too.}
+              otherwise: Ring the two pieces that make the boat.
+          - stage: key
+            role: record
+            statement:
+              - text: Nina makes a boat for her dolls from two of these pieces. A piece may be turned round, but not turned over. Which two pieces make the boat?
+            instruction: Tap C, turn it with more taps, then tap where its top left square goes. Then lay F.
+            lines: ["Now lay them on the boat, as you would draw them in your notebook: tap a piece, turn it with more taps, then tap where its top left square goes."]
+            leading_question: Turn C until it stands three squares tall.
+            praise: "C and F fill the boat: ten squares, no gap, nothing sticks out."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-c]}}
+            state:
+              state:
+                marks: {}
+                polyomino: [[A1, A2, B1, B2, C2], [A3, A4, B3, B4, C3]]
+              wrong:
+                - state:
+                    marks: {}
+                    polyomino: []
+                  text: Tap C, turn it, then tap where its top left square goes. Then lay F.
+                - state:
+                    marks: {}
+                    polyomino: [[A1, A2, B1, B2, C2]]
+                  text: C lies well. Now turn F and lay it on the five squares left.
+                - state:
+                    marks: {}
+                    polyomino: [[A3, A4, B3, B4, C3]]
+                  text: F lies well. Now turn C and lay it on the five squares left.
+              otherwise: Both pieces must cover every square of the boat. Tap a piece to lift it, and try another way.
+          - stage: fork
+            statement:
+              - text: B and D have 10 squares, as C and F do. Do B and D make the boat too?
+            instruction: "Choose in the tutor’s panel: lay a piece, or answer."
+            lines: ["6 and 4 make 10. So do B and D make the boat? Lay one of them and see."]
+            leading_question: "Lay B on the boat: which squares stay bare?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-b]}}
+            fork:
+              options:
+                - text: Lay B on the boat
+                  move: {lay_on: {piece: b}}
+                  feedback: "Four squares stay bare, and they go in steps. D is a straight line: it cannot fill them."
+                - text: Lay D on the boat
+                  move: {lay_on: {piece: d}}
+                  feedback: "Six squares stay bare, two of them under the middle. B has its two under one end: it cannot fill them."
+                - text: "Yes: 6 and 4 make 10"
+                  trap: true
+                  feedback: The count fits, but does the shape? Lay one of them and see.
+                - text: "No: the count fits, the shape does not"
+                  right: true
+                  feedback: Yes! B and D add up, but they do not fit. Count first, then lay.
+  - task: pieces-cells-playroom-floor-open-hole
+  - task: pieces-cells-corner-pieces-on-steps
+  - task: pieces-cells-desk-two-of-six
+  - task: pieces-cells-yard-hole-turned-over
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pieces, label: Tasks on pieces}, {id: cutting, label: Equal parts and squares}, {id: figure-counting, label: Shapes to count}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which two pieces make the shelf?, signs: {class: pieces}}
+                  - {id: th1, text: Cut the square into four equal parts., signs: {class: cutting}}
+                  - {id: th2, text: How many triangles are in the picture?, signs: {class: figure-counting}}
+            choose: {}
+            goal: {signs: {sign: class, is: pieces}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: Look for a board, and pieces to choose from.
+            praise: Yes! A shape to make, and pieces to choose from.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one cuts a shape into equal parts — it is Equal parts and squares.}
+                - {state: {chosen: [th2]}, text: That one counts the shapes in a picture — it is Shapes to count.}
+              otherwise: "Look again: which one has a shape to make, and pieces to choose from?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              marks: {A1: {color: blue}, A5: {color: blue}, B1: {color: blue}, B2: {color: blue}, B4: {color: blue}, B5: {color: blue}, C1: {color: blue}, C2: {color: blue}, C4: {color: blue}, C5: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A2, B1, B2, B3, C2]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A1, A2, A3, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A2, B2, C1, C2, C3]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A1, A2, A3, B2, C2, D2]], flip: false}}}
+              - {id: e, operations: {polyomino: {shapes: [[A1, B1, C1, C2, C3]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-c]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Some tiles are missing from the floor of Nina’s dolls’ house. Which piece fills the hole?
+            instruction: Tap each piece whose squares are not as many as the hole’s.
+            lines: ["Nina’s floor again! Count first: cross out the pieces that cannot fit."]
+            leading_question: How many squares has the hole? And each piece?
+            praise: B has 4 squares, D has 6. A, C and E have 5, as the hole.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B3]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d, option-e]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+              wrong:
+                - {place: option-c, mark: cross_out, trap: true, text: "C has 5 squares too. Upside down, it is still the same piece."}
+                - {place: option-a, mark: cross_out, text: "A has 5 squares, as the hole. Keep it for now."}
+                - {place: option-e, mark: cross_out, text: "E has 5 squares, as the hole. Keep it for now."}
+                - {place: option-b, mark: none, text: Count B’s squares. And the hole’s?}
+                - {place: option-d, mark: none, text: Count D’s squares again.}
+              otherwise: Cross out each piece whose squares are not 5.
+          - stage: box
+            statement:
+              - text: Some tiles are missing from the floor of Nina’s dolls’ house. Which piece fills the hole?
+            instruction: Tap the piece that fills the hole.
+            lines: [Three are left. Which one fills the hole? Tap it.]
+            leading_question: "Which of the three is a T, like the hole?"
+            praise: "C! Turned half round, it is the T of the hole."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-a, option-c, option-e]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-c, option-e]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-d, mark: cross_out}
+                - {place: option-c, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, trap: true, text: "5 squares, but lay A on the hole in your mind: one square sticks out, and one stays bare."}
+                - {place: option-e, mark: loop, trap: true, text: "5 squares, but E turns a corner. Does the hole?"}
+              otherwise: "Which of the three is a T, like the hole?"
+          - stage: box
+            lines: [Why C? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: I counted the squares, then laid the last ones in my mind
+                  right: true
+                  feedback: That’s it — count first, then try the ones left.
+                - text: It looked like the hole
+                  feedback: Looks can trick you. Count its squares, and lay it on the hole.
+                - text: It was the first one I tried
+                  feedback: The first one is not always right. Count, then lay the last ones.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — count first, then try the ones left.
