@@ -1,0 +1,62 @@
+# A task of On your own of the lesson missing-digits, written by hand on the widget kind sums, the
+# twin of the topic's task missing-digits-rubbed-off-tens-carry: the widget draws the column 56 + ?7
+# = 83 with the tens digit of its second number under the "?", a carry place over the tens, and the
+# box of digits, and the child may fill the column for their own work before tapping a number beside
+# the sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until then the
+# touch is the pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: missing-digits-sums-rubbed-off-tens-carry
+statement:
+  - text: Kemal checks his sum. One digit has rubbed off. Which digit goes in place of the question mark?
+unknown: The hidden tens digit of the second number.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[5, 6], ["?", 7]], result: [8, 3]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {value: cell-2-2}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "7", "27"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "7", key: 7}
+            - {option: "27", key: 27}
+          trap_values:
+            - value: "3"
+              trap: missed-carry
+              text: Did the ones carry a ten over?
+            - value: "7"
+              trap: number-from-text
+              text: That digit is already on that row.
+            - value: "4"
+              trap: wrong-operation
+              text: The carried ten is added, not taken.
+            - value: "27"
+              trap: answered-other-question
+              text: Only the hidden digit is asked for.
+    simpler_case: "In 34 + ?2 = 76, which digit is hidden?"
+leading_question: Do the ones, 6 and 7, make ten or more?
+techniques:
+  - ones-first
+  - try
+class: find-the-hidden-digits
+leak_phrases:
+  - the hidden digit is 2
+  - "56 + 27"
+solution:
+  - text: "Start with the ones: 6 + 7 = 13. Write 3 and carry one ten. The tens: 5 + ? + 1 = 8, so ? = 2. Check: 56 + 27 = 83. The hidden digit is 2."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 2
