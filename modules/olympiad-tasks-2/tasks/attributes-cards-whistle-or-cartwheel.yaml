@@ -1,0 +1,67 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards, the
+# twin of the topic's task attributes-whistle-or-cartwheel: the widget draws two circles with
+# their totals and the middle, and the child draws with the pen for their own count, which nothing
+# checks, and taps a number beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-whistle-or-cartwheel
+statement:
+  - text: In a group of friends, 9 can whistle and 7 can do a cartwheel. 4 of them can do both. How many friends can whistle, do a cartwheel, or both?
+givens:
+  - "9 can whistle."
+  - "7 can do a cartwheel."
+  - "4 can do both."
+unknown: How many friends can do at least one of the two.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    circles:
+      sets:
+        - {label: can whistle, total: 9}
+        - {label: cartwheel, total: 7}
+      regions: {in-1-2: 4}
+    goal: {regions: [in-1, in-1-2, in-2]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "5", "8", "12", "16"]
+        check:
+          kind: choice
+          key: "12"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "8", key: 8}
+            - {option: "12", key: 12}
+            - {option: "16", key: 16}
+          trap_values:
+            - value: "16"
+              trap: double-count
+              text: The four who do both were counted twice.
+            - value: "5"
+              trap: answered-other-question
+              text: Those can only whistle. Add the rest.
+            - value: "4"
+              trap: number-from-text
+              text: Those are the friends who do both.
+            - value: "8"
+              trap: double-count
+              text: The four were taken away twice.
+    simpler_case: "3 can whistle, 2 can do a cartwheel, and 1 can do both. How many can do at least one?"
+leading_question: How many friends can whistle but cannot do a cartwheel?
+techniques:
+  - draw
+  - middle-first
+class: find-by-signs
+leak_phrases:
+  - "12 friends"
+  - twelve friends
+solution:
+  - text: "Both: 4. Only whistle: 9 − 4 = 5. Only a cartwheel: 7 − 4 = 3. Whistle, a cartwheel or both: 5 + 3 + 4 = 12 friends."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 3

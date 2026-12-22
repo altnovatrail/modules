@@ -1,0 +1,68 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards, the
+# twin of the topic's task attributes-juggle-skip-whole-club: the widget draws two circles in a
+# box, with their totals, the middle and the children outside, and the child draws with the pen
+# for their own count, which nothing checks, and taps a number beside the sheet. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: attributes-cards-juggle-skip-whole-club
+statement:
+  - text: In a circus club, 15 children can juggle and 12 can skip. How many children are in the club?
+givens:
+  - "15 can juggle."
+  - "12 can skip."
+unknown: How many children are in the club in all.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    circles:
+      sets:
+        - {label: can juggle, total: 15}
+        - {label: can skip, total: 12}
+      outside: {}
+      regions: {in-1-2: 5, out: 4}
+    goal: {regions: [in-1, in-1-2, in-2, out]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["15", "21", "22", "26", "31"]
+        check:
+          kind: choice
+          key: "26"
+          option_keys:
+            - {option: "15", key: 15}
+            - {option: "21", key: 21}
+            - {option: "22", key: 22}
+            - {option: "26", key: 26}
+            - {option: "31", key: 31}
+          trap_values:
+            - value: "31"
+              trap: double-count
+              text: The middle is in both totals already.
+            - value: "22"
+              trap: missed-case
+              text: Add the children outside the circles too.
+            - value: "21"
+              trap: kind-too-narrow
+              text: The middle children are in the club too.
+            - value: "15"
+              trap: number-from-text
+              text: Those are only the jugglers.
+    simpler_case: "6 can juggle, 4 can skip, 2 can do both, and 1 can do neither. How many children are there?"
+leading_question: How many children can juggle but cannot skip?
+techniques:
+  - middle-first
+  - count-in-order
+class: find-by-signs
+leak_phrases:
+  - "26 children"
+  - twenty-six children
+solution:
+  - text: "Both: 5. Juggle only: 15 − 5 = 10. Skip only: 12 − 5 = 7. Neither: 4. In the club: 10 + 5 + 7 + 4 = 26 children."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 4
