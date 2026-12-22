@@ -1,0 +1,409 @@
+# The lesson of the topic true-and-false of grade 2, written by hand in the form of grade 1's: the
+# Riddle on three children, each a knight or a liar, the Key on three chests with a sign on each, the
+# Fork on four children one of whom lies, of the widget kind logic in its mode of tellers, the four
+# tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# children again, now with the table of both cases of the first of them. The child taps the line that
+# is surely true, the cells of the table, a tick and then a cross, the heads of the rows, which a tap
+# crosses out, and an option, and tries a case in the tutor's panel, which the widget lays by each
+# sentence with its count. The program judges each step by its expected marks or by the picks, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for
+# its five steps, so the marks stay where they were put, and its first row is a step of its own: to
+# say where the trophy is without knowing it is the new move, and the two rows after it repeat it.
+# No child of a scene says left or right: the children face the learner, who may take the speaker's
+# own side for the picture's, while a chest has no face to turn. The scenes of logic are those of
+# the second year's lesson on true and false among the vectors of the kind in the release of widgets
+# the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: true-and-false
+title: Who tells the truth
+skills: [true-and-false]
+class: find-who-tells-the-truth
+technique: try
+for_adult:
+  idea: "Some of the words here are false, and a rule says how many. So do not start by believing anyone. Suppose one case, read every sentence as true or false in it, and check the rule. Go through all the cases: the right one is the one that keeps the rule."
+  drawing:
+    text: A row for each case, a column for each sign. Put ✓ or ✗ in every cell of a row, then write how many are true. Cross out the rows that break the rule.
+  ask:
+    - What if it is here? What does each sign say then?
+    - How many are true now? What does the rule say?
+    - Have we tried every case?
+  mistakes:
+    - mistake: Believes a sign at once
+      say: “How do you know this one is true?”
+    - mistake: Finds one false sentence and stops
+      say: “And the others? Shall we check them all?”
+    - mistake: Forgets the rule
+      say: “How many true ones does the rule allow?”
+    - mistake: Mixes up left and right
+      say: “Look at the picture. Which way is right?”
+    - mistake: Takes the first case that fits
+      say: “Is there another one that fits too?”
+  avoid:
+    - fill in the table for the child
+    - say which sign is false
+    - "hurry: trying a case that fails is part of the way"
+  game: "Hide a coin under one of three cups. Put a note by each cup and agree: exactly one note is true. The child finds the coin without lifting a cup. Then the child writes the notes."
+  praise: The way, not the answer — “You did not trust the sign at once. You tried it and checked the rule.”
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nico, label: Nico, picture: boy, text: Emi is a liar., says: {is: liar, of: emi}}
+                - {id: emi, label: Emi, picture: girl, text: Hugo is a knight., says: {is: knight, of: hugo}}
+                - {id: hugo, label: Hugo, picture: boy, text: None of us is a knight., says: {knights: 0}}
+              rule: {is: knights-liars, text: A knight always tells the truth. A liar always lies.}
+              sets: [{id: emi-hugo, of: [emi, hugo], words: Emi and Hugo}]
+            words: {none: Nobody}
+            box: [nico, emi, hugo, emi-hugo, none]
+            goal: {which: knights}
+          key: [box-nico]
+        key:
+          scene:
+            truth:
+              look: chests
+              tellers:
+                - {id: c1, label: "1", text: The trophy is somewhere to the right., says: {prize: right}}
+                - {id: c2, label: "2", text: The trophy is not here., says: {prize: not-here}}
+                - {id: c3, label: "3", text: The trophy is in chest 1., says: {prize: in, at: c1}}
+              prize: {picture: trophy}
+              rule: {is: one-true, text: One chest hides the trophy. Exactly one sign is true.}
+            table: true
+            words: {untold: It cannot be told}
+            box: [c1, c2, c3, untold]
+            goal: {where: prize}
+          key: [box-c2]
+        fork:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: lulu, label: Lulu, picture: girl, text: Romy has the bell., says: {prize: in, at: romy}}
+                - {id: enzo, label: Enzo, picture: boy, text: Someone next to me has the bell., says: {prize: next}}
+                - {id: toni, label: Toni, picture: boy, text: I do not have the bell., says: {prize: not-here}}
+                - {id: romy, label: Romy, picture: girl, text: Enzo is telling the truth., says: {is: knight, of: enzo}}
+              prize: {picture: bell}
+              rule: {is: one-false, text: One of them has the bell. Exactly one of them is lying.}
+            box: [lulu, enzo, toni, romy]
+            operations: {suppose: {}}
+            goal: {where: prize}
+          key: [box-lulu]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Each of these three children is a knight or a liar. Who is a knight?
+            instruction: Tap the option you think is right.
+            lines: ["Some of them lie, and some don’t! Who is who? Just try — there is no score for this one."]
+            leading_question: Read Nico’s words. What if they are true, and what if they are a lie?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:nico"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Three chests stand in a row, and one of them hides a trophy. Which chest is it?
+            instruction: Tap the line that is surely true.
+            lines: ["Careful: a sign can be false here! But one line can be trusted for sure. Which one?"]
+            leading_question: Each sign is about the trophy. Which line is about the signs themselves?
+            praise: "Yes! The rule never lies: exactly one sign is true, and the other two are false."
+            view: {scene: key, moves: [], hidden: [box]}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [rule, "says:c1", "says:c2", "says:c3"]
+              places:
+                - {place: rule, mark: loop}
+              wrong:
+                - {place: "says:c1", mark: loop, trap: true, text: "That is a sign on a chest, and a sign can be false here. Which line is about all the signs?"}
+                - {place: "says:c2", mark: loop, trap: true, text: "That is a sign on a chest, and a sign can be false here. Which line is about all the signs?"}
+                - {place: "says:c3", mark: loop, trap: true, text: "That is a sign on a chest, and a sign can be false here. Which line is about all the signs?"}
+              otherwise: Which line is about all the signs at once?
+          - stage: key
+            role: try
+            statement:
+              - text: Three chests stand in a row, and one of them hides a trophy. Which chest is it?
+            instruction: "Say the trophy is in chest 1. Fill in row 1: one tap ✓ true, two taps ✗ false."
+            lines: ["We don’t know where the trophy is, so let’s try! Put it in chest 1, in your mind. Now read each sign: is it true or false?"]
+            leading_question: "Here is row 1: the trophy is in chest 1. Is it to the right of sign 1?"
+            praise: "Row 1 is ready: you have read every sign. Two chests are left to try!"
+            view: {scene: key, moves: [], hidden: [box], parts: ["row:in-c1"]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-c1"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-c1:c1", "cell:in-c1:c2", "cell:in-c1:c3"]
+              places:
+                - {place: rule, mark: loop}
+                - {place: "cell:in-c1:c1", mark: cross}
+                - {place: "cell:in-c1:c2", mark: tick}
+                - {place: "cell:in-c1:c3", mark: tick}
+              wrong:
+                - {place: "cell:in-c1:c1", mark: tick, trap: true, text: "Sign 1 says “to the right”. We put the trophy in chest 1 itself. Is that to the right?"}
+                - {place: "cell:in-c1:c2", mark: cross, trap: true, text: "Sign 2 says “not here”. Look at chest 2: is the trophy there now?"}
+                - {place: "cell:in-c1:c3", mark: cross, text: Read sign 3 again. Which chest did we put the trophy in?}
+                - {place: "cell:in-c1:c1", mark: none, text: "Row 1 has an empty cell. Read the sign of that chest: is it true now?"}
+                - {place: "cell:in-c1:c2", mark: none, text: "Row 1 has an empty cell. Read the sign of that chest: is it true now?"}
+                - {place: "cell:in-c1:c3", mark: none, text: "Row 1 has an empty cell. Read the sign of that chest: is it true now?"}
+              otherwise: "Put the trophy in chest 1, in your mind, and read the signs one by one."
+          - stage: key
+            role: try
+            statement:
+              - text: Three chests stand in a row, and one of them hides a trophy. Which chest is it?
+            instruction: "Do the same for chests 2 and 3: fill in both rows with ✓ and ✗."
+            lines: ["Now move the trophy to chest 2, in your mind, and read all the signs again. Then to chest 3."]
+            leading_question: "Here is row 2: the trophy is in chest 2. Is it to the right of chest 1?"
+            praise: Every chest has had its turn. Now the rule decides!
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-c2"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-c2:c1", "cell:in-c2:c2", "cell:in-c2:c3", "cell:in-c3:c1", "cell:in-c3:c2", "cell:in-c3:c3"]
+              places:
+                - {place: rule, mark: loop}
+                - {place: "cell:in-c1:c1", mark: cross}
+                - {place: "cell:in-c1:c2", mark: tick}
+                - {place: "cell:in-c1:c3", mark: tick}
+                - {place: "cell:in-c2:c1", mark: tick}
+                - {place: "cell:in-c2:c2", mark: cross}
+                - {place: "cell:in-c2:c3", mark: cross}
+                - {place: "cell:in-c3:c1", mark: tick}
+                - {place: "cell:in-c3:c2", mark: tick}
+                - {place: "cell:in-c3:c3", mark: cross}
+              wrong:
+                - {place: "cell:in-c2:c3", mark: tick, trap: true, text: "Sign 3 says “in chest 1”. In this row, is the trophy in chest 1?"}
+                - {place: "cell:in-c3:c3", mark: tick, trap: true, text: "Sign 3 says “in chest 1”. In this row, is the trophy in chest 1?"}
+                - {place: "cell:in-c2:c2", mark: tick, trap: true, text: In row 2 the trophy is in chest 2. And what does the sign on that chest say?}
+                - {place: "cell:in-c2:c1", mark: cross, text: "“Somewhere to the right” means any chest to the right: the next one or one farther on."}
+                - {place: "cell:in-c3:c1", mark: cross, text: "“Somewhere to the right” means any chest to the right: the next one or one farther on."}
+                - {place: "cell:in-c3:c2", mark: cross, text: "Sign 2 says “not here”. In row 3, is the trophy in chest 2?"}
+                - {place: "cell:in-c2:c1", mark: none, text: Row 2 has an empty cell. Put the trophy in chest 2 and read the sign again.}
+                - {place: "cell:in-c2:c2", mark: none, text: Row 2 has an empty cell. Put the trophy in chest 2 and read the sign again.}
+                - {place: "cell:in-c2:c3", mark: none, text: Row 2 has an empty cell. Put the trophy in chest 2 and read the sign again.}
+                - {place: "cell:in-c3:c1", mark: none, text: Row 3 has an empty cell. Put the trophy in chest 3 and read the sign again.}
+                - {place: "cell:in-c3:c2", mark: none, text: Row 3 has an empty cell. Put the trophy in chest 3 and read the sign again.}
+                - {place: "cell:in-c3:c3", mark: none, text: Row 3 has an empty cell. Put the trophy in chest 3 and read the sign again.}
+              otherwise: "Move the trophy, and read all three signs again."
+          - stage: key
+            role: conclude
+            statement:
+              - text: Three chests stand in a row, and one of them hides a trophy. Which chest is it?
+            instruction: "Cross out the cases that break the rule: tap them on the left."
+            lines: [The rule says that exactly one sign is true. Count the ✓ in each row. Which rows break the rule?]
+            leading_question: Here is row 1. Does it have as many ✓ as the rule allows?
+            praise: Two cases broke the rule and are out. Just one case is left!
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-c1"]}}
+            marks:
+              tap: cross_out
+              tap_on: ["head:in-c1", "head:in-c2", "head:in-c3"]
+              places:
+                - {place: rule, mark: loop}
+                - {place: "cell:in-c1:c1", mark: cross}
+                - {place: "cell:in-c1:c2", mark: tick}
+                - {place: "cell:in-c1:c3", mark: tick}
+                - {place: "cell:in-c2:c1", mark: tick}
+                - {place: "cell:in-c2:c2", mark: cross}
+                - {place: "cell:in-c2:c3", mark: cross}
+                - {place: "cell:in-c3:c1", mark: tick}
+                - {place: "cell:in-c3:c2", mark: tick}
+                - {place: "cell:in-c3:c3", mark: cross}
+                - {place: "head:in-c1", mark: cross_out}
+                - {place: "head:in-c3", mark: cross_out}
+              wrong:
+                - {place: "head:in-c2", mark: cross_out, text: Count the ✓ in row 2. Does the rule allow that?}
+                - {place: "head:in-c3", mark: none, trap: true, text: Sign 1 is true in row 3. Is it the only one? Count every ✓ there.}
+                - {place: "head:in-c1", mark: none, text: Count the ✓ in row 1. How many does the rule allow?}
+              otherwise: Count the ✓ in each row. The rule allows exactly one.
+          - stage: key
+            role: record
+            statement:
+              - text: Three chests stand in a row, and one of them hides a trophy. Which chest is it?
+            instruction: Tap the chest among the options.
+            lines: [One case is left. So where is the trophy?]
+            leading_question: Look at the left of the table. Which case is not crossed out?
+            praise: "Chest 2! Only sign 1 is true there, just as the rule says."
+            view: {scene: key, moves: []}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-c1, box-c2, box-c3, box-untold]
+              places:
+                - {place: rule, mark: loop}
+                - {place: "cell:in-c1:c1", mark: cross}
+                - {place: "cell:in-c1:c2", mark: tick}
+                - {place: "cell:in-c1:c3", mark: tick}
+                - {place: "cell:in-c2:c1", mark: tick}
+                - {place: "cell:in-c2:c2", mark: cross}
+                - {place: "cell:in-c2:c3", mark: cross}
+                - {place: "cell:in-c3:c1", mark: tick}
+                - {place: "cell:in-c3:c2", mark: tick}
+                - {place: "cell:in-c3:c3", mark: cross}
+                - {place: "head:in-c1", mark: cross_out}
+                - {place: "head:in-c3", mark: cross_out}
+                - {place: box-c2, mark: loop}
+              wrong:
+                - {place: box-c1, mark: loop, trap: true, text: "Sign 3 says so, but that sign is false. Which row is not crossed out?"}
+                - {place: box-c3, mark: loop, trap: true, text: "Then two signs are true, and the rule allows one. Which row is not crossed out?"}
+                - {place: box-untold, mark: loop, text: "Just one case is left, so it can be told! Which chest is it?"}
+              otherwise: Find the row that is not crossed out.
+          - stage: fork
+            statement:
+              - text: One of these four children has the bell. Who is it?
+            instruction: "Which way is right? Tap your choice, and the picture checks it."
+            lines: ["Now children speak! And look at the rule: this time exactly one is lying. Which way is right?"]
+            leading_question: Here is the rule. If the bell is where you choose, how many of the four lie?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            fork:
+              options:
+                - text: "Romy has the bell: Lulu says so."
+                  move: {suppose: {case: in-romy}}
+                  trap: true
+                  feedback: "Then Enzo and Romy lie. That is two, and the rule allows one. First check the words, then trust them!"
+                - text: "Toni has the bell. Then Lulu lies, and that is one."
+                  move: {suppose: {case: in-toni}}
+                  trap: true
+                  feedback: "Lulu lies, that is so. But Toni says “I do not have the bell”, so Toni lies too. Check all four, not just one!"
+                - text: "Lulu has the bell. Check all four: only Lulu lies."
+                  move: {suppose: {case: in-lulu}}
+                  right: true
+                  feedback: "Yes! One case, all four checked, and the rule holds. That is how to try."
+  - task: true-and-false-logic-robot-doors-one-true
+  - task: true-and-false-logic-drum-one-is-lying
+  - task: true-and-false-logic-nobody-lies-says-ken
+  - task: true-and-false-logic-rocket-doors-two-fit
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: true-and-false, label: Who tells the truth}, {id: who-has-what, label: Who has what}, {id: equal-groups, label: "Equal groups, doubles and halves"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "One of three drawers hides a ring. Drawer 1: “It is here.” Drawer 2: “It is not here.” Drawer 3: “It is not in drawer 1.” Exactly one sign is true. Where is the ring?", signs: {class: true-and-false}}
+                  - {id: th1, text: "Three drawers hold a pencil, a ring and a nut. The pencil is not in drawer 1. The ring is in drawer 3. Where is the nut?", signs: {class: who-has-what}}
+                  - {id: th2, text: "4 drawers stand in a row, with 6 nuts in each. How many nuts are there in all?", signs: {class: equal-groups}}
+            choose: {}
+            goal: {signs: {sign: class, is: true-and-false}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for words that can be false, and for a rule about how many are true.
+            praise: "Yes! Some signs are false there, and a rule says how many are true."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "Every clue there is true — it is Who has what. Look for a task where some words are false."}
+                - {state: {chosen: [th2]}, text: "Nobody says anything there — it is Equal groups, doubles and halves."}
+              otherwise: "Look again: where can some of the words be false?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        cases:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nico, label: Nico, picture: boy, text: Emi is a liar., says: {is: liar, of: emi}}
+                - {id: emi, label: Emi, picture: girl, text: Hugo is a knight., says: {is: knight, of: hugo}}
+                - {id: hugo, label: Hugo, picture: boy, text: None of us is a knight., says: {knights: 0}}
+              rule: {is: knights-liars, text: A knight always tells the truth. A liar always lies.}
+              sets: [{id: emi-hugo, of: [emi, hugo], words: Emi and Hugo}]
+              try: nico
+            table: true
+            words: {none: Nobody}
+            box: [nico, emi, hugo, emi-hugo, none]
+            goal: {which: knights}
+          key: [box-nico]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Each of these three children is a knight or a liar. Who is a knight?
+            instruction: "Fill in both rows: one tap ✓ for the truth, two taps ✗ for a lie."
+            lines: ["Now you have a way! Try both cases: Nico tells the truth, or Nico lies. Then see what comes of it."]
+            leading_question: Here is the first row. If Nico tells the truth, who is Emi?
+            praise: "Both cases are written down. Now check them: can each one be?"
+            view: {scene: cases, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:true-nico"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:true-nico:nico", "cell:true-nico:emi", "cell:true-nico:hugo", "cell:false-nico:nico", "cell:false-nico:emi", "cell:false-nico:hugo"]
+              places:
+                - {place: "cell:true-nico:nico", mark: tick}
+                - {place: "cell:true-nico:emi", mark: cross}
+                - {place: "cell:true-nico:hugo", mark: cross}
+                - {place: "cell:false-nico:nico", mark: cross}
+                - {place: "cell:false-nico:emi", mark: tick}
+                - {place: "cell:false-nico:hugo", mark: tick}
+              wrong:
+                - {place: "cell:true-nico:nico", mark: cross, text: In the first row we say that Nico tells the truth. Which mark is that?}
+                - {place: "cell:true-nico:emi", mark: tick, text: "In the first row Nico tells the truth. So what is Emi, by Nico’s words?"}
+                - {place: "cell:true-nico:hugo", mark: tick, trap: true, text: "In the first row Emi lies. So can Hugo be a knight, as Emi says?"}
+                - {place: "cell:false-nico:nico", mark: tick, text: In the second row we say that Nico lies. Which mark is that?}
+                - {place: "cell:false-nico:emi", mark: cross, trap: true, text: "In the second row Nico lies. Then “Emi is a liar” is false. So what is Emi?"}
+                - {place: "cell:false-nico:hugo", mark: cross, text: In the second row Emi tells the truth. What does Emi say about Hugo?}
+                - {place: "cell:true-nico:nico", mark: none, text: "The first row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+                - {place: "cell:true-nico:emi", mark: none, text: "The first row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+                - {place: "cell:true-nico:hugo", mark: none, text: "The first row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+                - {place: "cell:false-nico:nico", mark: none, text: "The second row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+                - {place: "cell:false-nico:emi", mark: none, text: "The second row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+                - {place: "cell:false-nico:hugo", mark: none, text: "The second row has an empty cell. Go in turn: Nico, then Emi, then Hugo."}
+              otherwise: "Go in turn: Nico, then Emi, then Hugo."
+          - stage: box
+            statement:
+              - text: Each of these three children is a knight or a liar. Who is a knight?
+            instruction: Tap the answer among the options.
+            lines: ["Two cases, and one of them cannot be. Read the words of each ✓ again. So who is a knight?"]
+            leading_question: Here is the second row. Hugo has a ✓ in it, so can Hugo’s words be true there?
+            praise: "Nico! The second row cannot be, so the first one is right."
+            view: {scene: cases, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:false-nico"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-nico, box-emi, box-hugo, box-emi-hugo, box-none]
+              places:
+                - {place: "cell:true-nico:nico", mark: tick}
+                - {place: "cell:true-nico:emi", mark: cross}
+                - {place: "cell:true-nico:hugo", mark: cross}
+                - {place: "cell:false-nico:nico", mark: cross}
+                - {place: "cell:false-nico:emi", mark: tick}
+                - {place: "cell:false-nico:hugo", mark: tick}
+                - {place: box-nico, mark: loop}
+              wrong:
+                - {place: box-emi-hugo, mark: loop, trap: true, text: "That is the second row. Hugo is a knight there. Can a knight say “None of us is a knight”?"}
+                - {place: box-none, mark: loop, trap: true, text: "Hugo says so. But then Hugo’s words are true, and Hugo is a knight!"}
+                - {place: box-hugo, mark: loop, text: "Can a knight say “None of us is a knight”?"}
+                - {place: box-emi, mark: loop, text: "If Emi is a knight, then Hugo is a knight too. Now read Hugo’s words."}
+              otherwise: Find the row where the words of a knight are false.
+          - stage: box
+            lines: [Why Nico? Tell your grown-up — or choose the reason.]
+            view: {scene: cases, moves: []}
+            fork:
+              options:
+                - text: Nico speaks first
+                  feedback: A liar can speak first too. Which case broke down?
+                - text: "If Nico lies, Hugo is a knight who says there are no knights: that cannot be"
+                  right: true
+                  feedback: "That’s it — one case breaks down, so the other one is right."
+                - text: Nobody says that Nico is a knight
+                  feedback: "True, but nobody has to say so. Which case broke down?"
+                - text: I told my grown-up
+                  right: true
+                  feedback: "That’s it — one case breaks down, so the other one is right."

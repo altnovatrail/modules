@@ -1,0 +1,77 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic,
+# the twin of the topic's task true-and-false-nobody-lies-says-ken: the widget draws the rule,
+# what each child says, the three children and the table of Ken's two cases, and the row of the
+# task's options. The child may put ticks and crosses in the table with the pen for their own
+# work; nothing of it is checked, and the answer is an option tapped beside the sheet. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: true-and-false-logic-nobody-lies-says-ken
+statement:
+  - text: "Ken, Fay and Rae each always tell the truth or always lie. Ken says that none of the three lies. Fay says that Ken lies. Rae says that Ken tells the truth. Who lies?"
+givens:
+  - "Ken says none of the three lies."
+  - "Fay says Ken lies."
+  - "Rae says Ken tells the truth."
+unknown: "Which of the three children lie."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: ken, label: "Ken", text: "None of us is a liar.", says: {liars: 0}}
+        - {id: fay, label: "Fay", text: "Ken is a liar.", says: {is: liar, of: ken}}
+        - {id: rae, label: "Rae", text: "Ken is a knight.", says: {is: knight, of: ken}}
+      rule: {is: knights-liars, text: "Each of them always tells the truth or always lies."}
+      sets:
+        - {id: set-k-f, of: [ken, fay], words: "Ken and Fay"}
+        - {id: set-k-r, of: [ken, rae], words: "Ken and Rae"}
+    table: true
+    words: {none: "None of them"}
+    box: [fay, ken, set-k-f, set-k-r, none]
+    goal: {which: liars}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Fay", "Ken", "Ken and Fay", "Ken and Rae", "None of them"]
+        check:
+          kind: choice
+          key: "Ken and Rae"
+          option_keys:
+            - {option: "Fay", key: [box-fay]}
+            - {option: "Ken", key: [box-ken]}
+            - {option: "Ken and Fay", key: [box-set-k-f]}
+            - {option: "Ken and Rae", key: [box-set-k-r]}
+            - {option: "None of them", key: [box-none]}
+          trap_values:
+            - value: "Fay"
+              trap: answered-other-question
+              text: "That names who tells the truth."
+            - value: "Ken"
+              trap: one-clue-only
+              text: "Now check what Rae says about Ken."
+            - value: "Ken and Fay"
+              trap: reversed-relation
+              text: "Fay's words about Ken are true."
+            - value: "None of them"
+              trap: trusted-a-liar
+              text: "Fay and Ken disagree, so someone lies."
+    simpler_case: "Ade and Nia each always tell the truth or always lie. Ade says that neither of them lies. Nia says that Ade lies. Who lies?"
+leading_question: "Can Ken tell the truth if Fay says he lies?"
+techniques:
+  - try
+  - sure-first
+class: find-who-tells-the-truth
+leak_phrases:
+  - "Ken and Rae lie"
+  - "Fay tells the truth"
+solution:
+  - text: "Suppose Ken tells the truth. Then nobody lies, but Fay says Ken lies, so Fay would lie. That cannot be, so Ken lies. Then Fay is right and tells the truth. Rae says Ken tells the truth, so Rae lies. Ken and Rae lie."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 3

@@ -1,0 +1,81 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/true-and-false-logic-drum-one-is-lying.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "У кого барабан?"
+givens:
+  - "У кого-то из них барабан"
+  - "Ровно один из них лжёт"
+  - "Леа говорит, что барабан не у неё"
+  - "Олу говорит, что барабан у Леа"
+  - "Рен говорит, что барабан не у Леа"
+  - "Ния говорит, что у Рена барабан"
+unknown: "У кого из детей барабан."
+widget:
+  scene:
+    truth:
+      look: "people"
+      tellers:
+        - id: "lea"
+          label: "Леа"
+          picture: "girl"
+          text: "Барабан не у меня."
+          says:
+            prize: "not-here"
+        - id: "olu"
+          label: "Олу"
+          picture: "boy"
+          text: "Барабан у Леа."
+          says:
+            prize: "in"
+            at: "lea"
+        - id: "ren"
+          label: "Рен"
+          picture: "boy"
+          text: "Барабан не у Леа."
+          says:
+            prize: "not-in"
+            at: "lea"
+        - id: "nia"
+          label: "Ния"
+          picture: "girl"
+          text: "Барабан у Рена."
+          says:
+            prize: "in"
+            at: "ren"
+      prize:
+        picture: "drum"
+      rule:
+        is: "one-false"
+        text: "У кого-то из них барабан. Ровно один из них лжёт."
+    table: true
+    words:
+      none: "Ни у кого"
+    box:
+      - "lea"
+      - "nia"
+      - "olu"
+      - "ren"
+      - "none"
+    goal:
+      where: "prize"
+items:
+  - answer_slots:
+      - options:
+          - "Леа"
+          - "Ния"
+          - "Олу"
+          - "Рен"
+          - "Ни у кого"
+        check:
+          trap_values:
+            - text: "Если верить Олу, лгут трое."
+            - text: "Тогда лгут двое, а не один."
+            - text: "Тогда лгут и Олу, и Ния — посчитай ещё раз."
+            - text: "У кого-то из них барабан точно есть."
+    simpler_case: "Из Сэма, Тии и Уго лжёт ровно один. Сэм говорит, что барабан у него. Тия говорит, что барабан у Сэма. Уго говорит, что барабан у Тии. У кого барабан?"
+leading_question: "Если барабан у Олу, кто лжёт?"
+leak_phrases:
+  - "барабан у Рена"
+  - "лжёт только Олу"
+solution:
+  - text: "Лжёт ровно один. Попробуй каждого. Барабан у Леа: лгут Леа, Рен и Ния. У Олу: лгут Олу и Ния. У Нии: лгут Олу и Ния. У Рена: лжёт только Олу. Значит, барабан у Рена."
