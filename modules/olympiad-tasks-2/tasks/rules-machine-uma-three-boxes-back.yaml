@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-uma-three-boxes-back
+statement:
+  - text: Uma forgot which number she fed into her machine. Which number was it?
+  - picture: pictures/rules-machine-uma-three-boxes-back.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that takes away 6 (−6); then a box that doubles; then a box that adds 14 (+14); 50 comes out."
+    width: 476
+    height: 98
+unknown: The number Uma fed into her machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "24"
+          trap_values:
+            - value: "14"
+              trap: undid-from-the-start
+              text: Start undoing at the right-hand end.
+            - value: "78"
+              trap: wrong-operation
+              text: Going back, a double turns into a halve.
+            - value: "18"
+              trap: stopped-early
+              text: One box is still left to undo.
+            - value: "42"
+              trap: skipped-a-step
+              text: The middle box doubled; halve it back.
+    simpler_case: A box doubles a number, and 36 comes out. Which number went in?
+leading_question: Which number went into the last box?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - twenty-four
+solution:
+  - text: "Go back from 50, the last box first. 50 take away 14 is 36. Half of 36 is 18. 18 and 6 more is 24. Check: 24 take away 6 is 18, double 18 is 36, and 36 and 14 is 50."
+  - picture: pictures/rules-machine-uma-three-boxes-back-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 24 goes in; first a box that takes away 6 (−6), and the tile after it shows 18; then a box that doubles, and the tile after it shows 36; then a box that adds 14 (+14); 50 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 562
+    height: 206
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 4

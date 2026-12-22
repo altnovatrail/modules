@@ -1,0 +1,71 @@
+# A task of On your own of the lesson balance, written by hand on the widget kind balance, the twin
+# of the topic's task balance-lorry-buses-cars: the widget draws the balances and, under them, the
+# balance of the "?", and the child may swap on it by touch, or draw with the pen, for their own
+# work before tapping an answer beside the sheet, once a touch on a task of a choice reaches the
+# widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: balance-balance-lorry-buses-cars
+statement:
+  - text: Oskar plays with his toy cars. How many cars weigh as much as the lorry?
+unknown: How many cars weigh as much as the lorry.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      lorry: {picture: lorry, name: lorry}
+      bus: {picture: bus, name: bus}
+      tractor: {picture: tractor, name: tractor}
+      car: {picture: car, name: car}
+    balances:
+      - {left: [{thing: lorry}], right: [{thing: bus, count: 2}], tilt: level}
+      - {left: [{thing: bus}], right: [{thing: tractor}, {thing: car, count: 2}], tilt: level}
+      - {left: [{thing: tractor}], right: [{thing: car, count: 3}], tilt: level}
+    moves: [swap]
+    fixed: true
+    goal: {count: car, as: [{thing: lorry}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "5", "6", "10", "12"]
+        check:
+          kind: choice
+          key: "10"
+          option_keys:
+            - {option: "4", key: [4]}
+            - {option: "5", key: [5]}
+            - {option: "6", key: [6]}
+            - {option: "10", key: [10]}
+            - {option: "12", key: [12]}
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: That is one bus. The lorry is two.
+            - value: "6"
+              trap: missed-case
+              text: Count the cars beside the tractor too.
+            - value: "4"
+              trap: missed-case
+              text: Swap the tractor for cars too.
+            - value: "12"
+              trap: wrong-operation
+              text: Add the cars beside the tractor, then double.
+    simpler_case: A bus weighs as much as a tractor and 1 car. The tractor weighs as much as 2 cars. How many cars weigh as much as the bus?
+leading_question: How many cars weigh as much as one bus?
+techniques:
+  - swap
+  - count-in-steps
+class: follow-the-balances
+leak_phrases:
+  - "10 cars"
+  - ten cars
+solution:
+  - text: "Balance 3: the tractor weighs as much as 3 cars. Balance 2: a bus is the tractor and 2 cars, so 3 + 2 = 5 cars. Balance 1: the lorry is 2 buses, so 5 + 5 = 10 cars."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 4

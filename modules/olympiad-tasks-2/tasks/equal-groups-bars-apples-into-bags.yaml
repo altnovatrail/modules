@@ -1,0 +1,74 @@
+# A task of On your own of the lesson equal-groups, written by hand on the widget kind bars, the
+# twin of the topic's task equal-groups-apples-into-bags: the widget draws the four baskets of
+# apples and pears, one a line, in place of the topic's picture. The child draws on the sheet for
+# their own work, nothing of it is checked, and the answer is an option tapped beside the sheet. The
+# scene plays no move and writes no key: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: equal-groups-bars-apples-into-bags
+statement:
+  - text: Mila puts only the apples from these baskets into bags. A bag holds 5 apples. How many bags can she fill?
+givens:
+  - A bag holds 5 apples
+  - Only the apples go into bags
+unknown: How many bags of apples Mila can fill.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        apple: {picture: apple}
+        pear: {picture: pear}
+      groups:
+        - {id: a, holder: basket, items: {apple: 7, pear: 3}, line: 10}
+        - {id: b, holder: basket, items: {apple: 7, pear: 3}, line: 10}
+        - {id: c, holder: basket, items: {apple: 7, pear: 3}, line: 10}
+        - {id: d, holder: basket, items: {apple: 7, pear: 3}, line: 10}
+      rows: aligned
+    goal: {groups: {size: 5, round: down, of: apple}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "5", "6", "7", "28"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "28", key: 28}
+          trap_values:
+            - value: "4"
+              trap: groups-for-things
+              text: That is the baskets, not the bags.
+            - value: "6"
+              trap: rest-left-out
+              text: The last bag would not be full.
+            - value: "7"
+              trap: number-from-text
+              text: That is one basket of apples.
+            - value: "28"
+              trap: stopped-early
+              text: That is all the apples. Now fill bags.
+    simpler_case: Mila has 12 apples and bags of 5. How many bags can she fill?
+leading_question: How many apples are there in the four baskets?
+techniques:
+  - count-in-steps
+  - mark-off
+class: count-equal-groups
+leak_phrases:
+  - "5 bags"
+  - five bags
+  - "5 full bags"
+  - five full bags
+solution:
+  - text: "Each basket has 7 apples. 7 and 7 make 14, and 14 and 14 make 28 apples. Ring 5 at a time: 5, 10, 15, 20, 25. That is 5 full bags, and 3 apples are left. Mila can fill 5 bags."
+skills:
+  primary:
+    - equal-groups
+band: grade-2
+difficulty: 5

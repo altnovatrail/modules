@@ -1,0 +1,82 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards, the
+# twin of the topic's task attributes-circles-numbers-has-two: the widget draws two circles with
+# the numbers in their parts, and the child draws with the pen for their own count, which nothing
+# checks, and taps a number beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-numbers-has-two
+statement:
+  - text: Rafi sorted some numbers into two circles. How many of the numbers have a 2?
+unknown: "How many numbers are in the circle \"has a 2\"."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - {id: lt30, label: less than 30, values: [{id: "yes", label: less than 30}, {id: "no", label: "30 or more"}]}
+      - {id: has2, label: has a 2, values: [{id: "yes", label: has a 2}, {id: "no", label: no 2}]}
+    groups:
+      - id: numbers
+        cards:
+          - {id: n15, number: 15, signs: {lt30: "yes", has2: "no"}}
+          - {id: n8, number: 8, signs: {lt30: "yes", has2: "no"}}
+          - {id: n19, number: 19, signs: {lt30: "yes", has2: "no"}}
+          - {id: n12, number: 12, signs: {lt30: "yes", has2: "yes"}}
+          - {id: n26, number: 26, signs: {lt30: "yes", has2: "yes"}}
+          - {id: n2, number: 2, signs: {lt30: "yes", has2: "yes"}}
+          - {id: n42, number: 42, signs: {lt30: "no", has2: "yes"}}
+          - {id: n72, number: 72, signs: {lt30: "no", has2: "yes"}}
+          - {id: n52, number: 52, signs: {lt30: "no", has2: "yes"}}
+          - {id: n92, number: 92, signs: {lt30: "no", has2: "yes"}}
+          - {id: n47, number: 47, signs: {lt30: "no", has2: "no"}}
+          - {id: n63, number: 63, signs: {lt30: "no", has2: "no"}}
+    circles:
+      sets:
+        - {label: less than 30, of: {sign: lt30, is: "yes"}}
+        - {label: has a 2, of: {sign: has2, is: "yes"}}
+      outside: {}
+      cards: numbers
+    goal: {regions: [in-2, in-1-2]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "4", "6", "7", "12"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "4"
+              trap: kind-too-narrow
+              text: The middle is in that circle too.
+            - value: "3"
+              trap: answered-other-question
+              text: Those are only the middle numbers.
+            - value: "6"
+              trap: answered-other-question
+              text: Those are less than thirty.
+            - value: "12"
+              trap: counted-the-picture-not-the-question
+              text: Count only the numbers in one circle.
+    simpler_case: One circle holds 22 and 32 in its own part and 12 in the middle. How many numbers are in that circle?
+leading_question: "Which parts of the picture are inside the circle \"has a 2\"?"
+techniques:
+  - count-in-order
+  - point
+class: find-by-signs
+leak_phrases:
+  - "7 numbers"
+  - seven numbers
+solution:
+  - text: "The circle \"has a 2\" has two parts. Its own part holds 42, 72, 52 and 92. The middle holds 12, 26 and 2. 4 + 3 = 7 numbers have a 2."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 2

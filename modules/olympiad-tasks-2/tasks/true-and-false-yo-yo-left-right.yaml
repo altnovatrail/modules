@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-yo-yo-left-right
+statement:
+  - text: Which box hides the yo-yo?
+  - picture: pictures/true-and-false-yo-yo-left-right.png
+    alt: "4 boxes in a row, left to right: box A; box B; box C; box D. One box hides the yo-yo. Exactly one sign is false. The sign on box A says: \"The yo-yo is somewhere to the right.\" The sign on box B says: \"The yo-yo is not in box A.\" The sign on box C says: \"The yo-yo is in box B.\" The sign on box D says: \"The yo-yo is somewhere to the left.\" Left and right are as the picture shows them; \"to the left\" and \"left of me\" mean the next one in the same row, and \"somewhere to the left\" any one before it in the row."
+    width: 640
+    height: 244
+unknown: Which box hides the yo-yo.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: one-clue-only
+              text: Check every sign with the yo-yo in A.
+            - value: B
+              trap: ignored-condition
+              text: Exactly one sign must be false.
+            - value: D
+              trap: rule-unchecked
+              text: Then two signs are false; count them.
+            - value: None of them
+              trap: ignored-condition
+              text: One box does hide the yo-yo.
+    simpler_case: "Three boxes in a row: 1, 2, 3. Sign 1 says the yo-yo is somewhere to the right. Sign 2 says it is in box 2. Sign 3 says it is in box 1. Exactly one sign is false. Where is the yo-yo?"
+leading_question: With the yo-yo in box B, how many signs are false?
+techniques:
+  - try
+  - make-a-table
+leak_phrases:
+  - the yo-yo is in box C
+  - in box C
+solution:
+  - text: "Try each box and count the false signs. Yo-yo in A: signs A, B and C are false, three. In B: every sign is true. In D: signs C and D are false, two. In C: only sign C is false. The yo-yo is in box C."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 4

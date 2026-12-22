@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-gem-boxes-to-the-right
+statement:
+  - text: Which box holds the gem?
+  - picture: pictures/true-and-false-gem-boxes-to-the-right.png
+    alt: "4 boxes in a row, left to right: box 1; box 2; box 3; box 4. One box hides the gem. Every sign is false. The sign on box 1 says: \"The gem is here.\" The sign on box 2 says: \"The gem is somewhere to the right.\" The sign on box 3 says: \"The gem is in box 4.\" The sign on box 4 says: \"The gem is in box 1.\" Left and right are as the picture shows them; \"to the left\" and \"left of me\" mean the next one in the same row, and \"somewhere to the left\" any one before it in the row."
+    width: 640
+    height: 244
+unknown: Which box holds the gem.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "3"
+          - "4"
+          - None of them
+          - "2"
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: trusted-a-liar
+              text: "The last sign is false: not box one."
+            - value: "3"
+              trap: trusted-a-liar
+              text: "The second sign is false: not further right."
+            - value: "4"
+              trap: trusted-a-liar
+              text: "The third sign is false: not box four."
+            - value: None of them
+              trap: ignored-condition
+              text: One box does hide the gem.
+    simpler_case: "Three bags stand in a row: white, black, brown. One holds a button. The white bag's note says it is somewhere to the right. The black bag's note says it is here. Every note is false. Where is the button?"
+leading_question: The sign on box 2 is false. Which boxes does it cross out?
+techniques:
+  - mark-off
+  - try
+leak_phrases:
+  - in box 2
+  - box 2 holds the gem
+solution:
+  - text: "Every sign is false. The signs on boxes 1 and 4: the gem is not in box 1. The sign on box 3: not in box 4. The sign on box 2 says somewhere to the right, so the gem is not in box 3 or 4. Only box 2 is left. Check: with the gem in box 2, all four signs are false."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 2

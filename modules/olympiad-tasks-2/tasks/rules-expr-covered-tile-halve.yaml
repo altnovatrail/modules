@@ -1,0 +1,63 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr, the twin of
+# the topic's task rules-machine-covered-tile-halve: the widget draws the machine with the covered
+# tile asked, and the row of the answer's options, and the child may fill the empty tiles from the
+# row for their own work before tapping the answer beside the sheet, once a touch on a task of a
+# choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked. It writes no key of its scene: modules' gate proves the scene by the kind solver and
+# maps the proof to the option whose option key it is.
+id: rules-expr-covered-tile-halve
+statement:
+  - text: "Yara runs a number through her machine. One tile is covered. Which number is under it?"
+unknown: The number in the covered tile.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["-18", "+25", halve], tiles: [43, null, "?", 25]}
+    box: [25, 50, 60, 68, 86]
+    goal: {tile: tile-3}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["25", "50", "60", "68", "86"]
+        check:
+          kind: choice
+          key: "50"
+          option_keys:
+            - {option: "25", key: 25}
+            - {option: "50", key: 50}
+            - {option: "60", key: 60}
+            - {option: "68", key: 68}
+            - {option: "86", key: 86}
+          trap_values:
+            - value: "60"
+              trap: missed-carry
+              text: Take away across the ten carefully.
+            - value: "25"
+              trap: stopped-early
+              text: Go on through the second box too.
+            - value: "86"
+              trap: wrong-operation
+              text: The first box takes away, not adds.
+            - value: "68"
+              trap: skipped-a-step
+              text: Go through the first box as well.
+    simpler_case: A box halves a number, and 15 comes out. Which number went in?
+leading_question: Which number comes out of the first box?
+techniques:
+  - point
+  - try
+class: follow-the-rule
+leak_phrases:
+  - "fifty"
+  - "holds 50"
+  - "50 is under"
+solution:
+  - text: "43 take away 18 is 25. 25 and 25 more is 50. Check from the end: half of 50 is 25. The covered tile holds 50."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 3

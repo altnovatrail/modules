@@ -1,0 +1,71 @@
+# A task of On your own of the lesson compare-groups, written by hand on the widget kind bars, the
+# twin of the topic's task compare-groups-stones-for-a-path: the widget draws the rows of Ama's and
+# Femi's stones in bands of ten, in place of the topic's picture. The child draws on the sheet for
+# their own work, nothing of it is checked, and the answer is an option tapped beside the sheet.
+# The scene tells the gift to the solver and plays no move. It writes no key of its scene: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: compare-groups-bars-stones-for-a-path
+statement:
+  - text: Ama and Femi have these stones. Then Ama gives Femi 6 of hers. Femi wants 22 stones for a garden path. How many more stones does he need now?
+givens:
+  - Ama gives Femi 6 stones
+  - Femi wants 22 stones for a path
+unknown: How many more stones Femi needs after the gift to have 22.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        stone: {picture: rock}
+      groups:
+        - {id: ama, label: Ama, items: {stone: 16}}
+        - {id: femi, label: Femi, items: {stone: 7}}
+      rows: bands
+    goal: {to-reach: {in: femi, target: 22, after: [{move: {from: ama, to: femi, count: 6}}]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["6", "9", "13", "15", "21"]
+        check:
+          kind: choice
+          key: "9"
+          option_keys:
+            - {option: "6", key: 6}
+            - {option: "9", key: 9}
+            - {option: "13", key: 13}
+            - {option: "15", key: 15}
+            - {option: "21", key: 21}
+          trap_values:
+            - value: "15"
+              trap: ignored-condition
+              text: Femi gets Ama's stones too.
+            - value: "13"
+              trap: answered-other-question
+              text: That is Femi's stones after the gift.
+            - value: "21"
+              trap: reversed-relation
+              text: The stones go from Ama to Femi.
+            - value: "6"
+              trap: number-from-text
+              text: Those are the stones Ama gives.
+    simpler_case: Femi has 3 stones and gets 2 more. How many more make 10?
+leading_question: How many stones does Femi have after the gift?
+techniques:
+  - act-it-out
+  - count-in-order
+class: compare-by-pairs
+leak_phrases:
+  - "9 more"
+  - nine more
+  - needs 9
+  - "9 stones"
+solution:
+  - text: "Femi has 7 stones and gets 6 more: 7 + 6 = 13. Count on from 13 to 22: that is 9. Femi needs 9 more stones."
+skills:
+  primary:
+    - compare-groups
+band: grade-2
+difficulty: 3

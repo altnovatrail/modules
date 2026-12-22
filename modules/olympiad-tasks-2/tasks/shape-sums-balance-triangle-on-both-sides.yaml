@@ -1,0 +1,67 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-triangle-on-both-sides: the widget draws its two rows and the "?",
+# with the row of options, and the child may write numbers into the shapes for their own work before
+# tapping an answer beside the sheet, once a touch on a task of a choice reaches the widget, spec's
+# Д360 — until then the touch is the pen's; nothing of it is checked. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option key
+# it is.
+id: shape-sums-balance-triangle-on-both-sides
+statement:
+  - text: Each kind of shape stands for its own number. Both sides of each row are equal. What number is the triangle?
+unknown: The number the triangle stands for.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      triangle: {shape: triangle, color: red}
+      circle: {shape: circle, color: blue}
+    balances:
+      - {left: [{thing: triangle}, {number: 25}], right: [{thing: circle}, {thing: triangle}], tilt: level}
+      - {left: [{thing: circle}, {thing: triangle}], right: [{number: 61}], tilt: level}
+    box: [25, 36, 46, 61, 86]
+    goal: {weight: [{thing: triangle}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["25", "36", "46", "61", "86"]
+        check:
+          kind: choice
+          key: "36"
+          option_keys:
+            - {option: "25", key: 25}
+            - {option: "36", key: 36}
+            - {option: "46", key: 46}
+            - {option: "61", key: 61}
+            - {option: "86", key: 86}
+          trap_values:
+            - value: "25"
+              trap: answered-other-question
+              text: That is the circle. Now find the triangle.
+            - value: "86"
+              trap: wrong-operation
+              text: The triangle is part of the total.
+            - value: "61"
+              trap: number-from-text
+              text: That is the circle and triangle together.
+            - value: "46"
+              trap: missed-carry
+              text: Add the ones again to check.
+    simpler_case: A triangle and 2 make a circle and a triangle. A circle and a triangle make 7. What is the triangle?
+leading_question: What is left in the top row if you take the triangle off both sides?
+techniques:
+  - swap
+  - chain
+class: shapes-stand-for-numbers
+leak_phrases:
+  - triangle is 36
+  - thirty-six
+solution:
+  - text: "In the top row, take the triangle off both sides: the circle is 25. In the next row, 25 and the triangle make 61. 25 and 36 make 61, so the triangle is 36."
+skills:
+  primary:
+    - shape-sums
+band: grade-2
+difficulty: 3

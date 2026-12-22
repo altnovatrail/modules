@@ -1,0 +1,75 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-road-three-vehicles: the widget lays the
+# bus, the lorry and the tractor as one group in every order, with the rule that the tractor is not
+# first, and the tree's root grown with its first column. It has no option and no move, so a touch
+# on the sheet goes to the pen. The child may draw the branches on for their own work; nothing of it
+# is checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: enumeration-tree-road-vehicles
+statement:
+  - text: A bus, a lorry and a tractor drive along a narrow road. They go one behind the other. The tractor does not go first. In how many different orders can they go?
+givens:
+  - A bus, a lorry and a tractor drive in a line.
+  - One goes behind the other.
+  - The tractor does not go first.
+unknown: In how many orders the three vehicles can drive with the tractor not first.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      bus: {picture: bus}
+      lorry: {picture: lorry}
+      tractor: {picture: tractor}
+    from: [bus, lorry, tractor]
+    pick: 3
+    ways: lists
+    rules:
+      - {who: tractor, is: not-at, place: left-end}
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "6", "9"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "9", key: 9}
+          trap_values:
+            - value: "3"
+              trap: number-from-text
+              text: That is how many vehicles there are.
+            - value: "6"
+              trap: ignored-condition
+              text: The tractor may not go first.
+            - value: "2"
+              trap: answered-other-question
+              text: That is the orders with the bus first.
+            - value: "9"
+              trap: ignored-condition
+              text: Each vehicle drives in one place only.
+    simpler_case: A bus, a lorry and a tractor drive one behind the other. The bus goes first. In how many orders can they go?
+leading_question: How many orders have the bus at the front?
+techniques:
+  - list-in-order
+  - act-it-out
+class: count-the-ways
+leak_phrases:
+  - "4 orders"
+  - four orders
+  - "2 + 2"
+solution:
+  - text: "With the bus first: bus, lorry, tractor or bus, tractor, lorry. With the lorry first: lorry, bus, tractor or lorry, tractor, bus. The tractor never goes first. 2 + 2 = 4 orders."
+skills:
+  primary:
+    - enumeration
+band: grade-2
+difficulty: 2

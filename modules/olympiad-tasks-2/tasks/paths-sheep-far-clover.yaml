@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-sheep-far-clover
+statement:
+  - text: The sheep walks up, down, left or right. It cannot climb onto a rock. Which plant can it get to?
+  - picture: pictures/paths-sheep-far-clover.png
+    alt: "A grid of 5 rows and 5 columns. Row 1 from the left: empty, empty, empty, empty, four-leaf clover. Row 2 from the left: empty, rock, rock, rock, rock. Row 3 from the left: empty, rock, tulip, rose, empty. Row 4 from the left: empty, rock, rock, rock, empty. Row 5 from the left: sheep, rock, sunflower, empty, cactus."
+    width: 351
+    height: 351
+unknown: The plant the sheep can reach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunflower
+          - Tulip
+          - Four-leaf clover
+          - Cactus
+          - Rose
+        check:
+          kind: choice
+          key: Four-leaf clover
+          trap_values:
+            - value: Sunflower
+              trap: judged-by-look
+              text: It is close, but rocks block the way.
+            - value: Tulip
+              trap: ignored-condition
+              text: Rocks shut in the tulip and the rose.
+            - value: Cactus
+              trap: ignored-condition
+              text: Find a way with no rock on it.
+            - value: Rose
+              trap: judged-by-look
+              text: Trace a way there, square by square.
+    simpler_case: A fence goes all round a bush, and the way to a daisy is open. Which plant can a goat get to?
+leading_question: Which squares can the sheep step onto from where it stands?
+techniques:
+  - work-backwards
+  - draw
+leak_phrases:
+  - gets to the clover
+  - reach the clover
+  - only the clover
+solution:
+  - text: Rocks shut in the sunflower, the tulip, the rose and the cactus. The only open way goes up the left side and along the top row. It ends at the clover.
+  - picture: pictures/paths-sheep-far-clover-solution.png
+    alt: "A grid of 5 rows and 5 columns. Row 1 from the left: empty, empty, empty, empty, four-leaf clover. Row 2 from the left: empty, rock, rock, rock, rock. Row 3 from the left: empty, rock, tulip, rose, empty. Row 4 from the left: empty, rock, rock, rock, empty. Row 5 from the left: sheep, rock, sunflower, empty, cactus. A red line with an arrow goes from row 5, column 1 through row 4, column 1, then row 3, column 1, then row 2, column 1, then row 1, column 1, then row 1, column 2, then row 1, column 3, then row 1, column 4 to row 1, column 5."
+    width: 351
+    height: 351
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 2

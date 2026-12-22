@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-max-barriers-round
+statement:
+  - text: A barrier means a street is closed. Max walks along the open streets from A to B. How many sides of blocks long is the shortest walk?
+  - picture: pictures/paths-max-barriers-round.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (2, 1) and B at (5, 1). The streets between (3, 1) and (4, 1); and between (3, 2) and (4, 2); and between (3, 3) and (4, 3) are closed, with a barrier."
+    width: 320
+    height: 256
+unknown: The fewest sides of blocks from A to B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - side
+            - sides
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: The barriers close those streets.
+            - value: "6"
+              trap: stopped-early
+              text: Count the way back up to B too.
+            - value: "10"
+              trap: off-by-one
+              text: Count the sides, not the crossings.
+            - value: "11"
+              trap: first-found-not-best
+              text: Look for a way with fewer sides.
+    simpler_case: A and B are 2 sides apart in a row, and nothing is closed. How long is the shortest walk?
+leading_question: Where can Max cross from the left part of the town to the right part?
+techniques:
+  - draw
+  - count-in-order
+leak_phrases:
+  - "9 sides"
+  - nine sides
+  - walks 9
+solution:
+  - text: "The only open street across is in the bottom row. Max goes right 1, down 3, right 1, up 3 and right 1. 1 + 3 + 1 + 3 + 1 = 9 sides."
+  - picture: pictures/paths-max-barriers-round-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (2, 1) and B at (5, 1). The streets between (3, 1) and (4, 1); and between (3, 2) and (4, 2); and between (3, 3) and (4, 3) are closed, with a barrier. A route is drawn along the streets through (2, 1), (3, 1), (3, 2), (3, 3), (3, 4), (4, 4), (4, 3), (4, 2), (4, 1), (5, 1)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 3

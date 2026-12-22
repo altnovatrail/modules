@@ -125,6 +125,15 @@ function groupItems(task: SourceTask): Record<string, unknown>[] {
   return list(record(task.scene).groups).flatMap((g) => list(record(g).items).map(record));
 }
 
+/**
+ * The marks an item of a group draws: its things one by one, or, in packs of ten, each full pack as
+ * one mark and the loose ones beside it — what a child counts by eye, which is what the limit holds.
+ */
+function marks(item: Record<string, unknown>): number {
+  const n = typeof item.count === "number" ? item.count : 1;
+  return item.packs === true ? Math.floor(n / 10) + (n % 10) : n;
+}
+
 function numberOption(option: unknown): number | undefined {
   const { number } = record(option);
   return typeof number === "number" ? number : undefined;
@@ -279,8 +288,8 @@ export const MEASURES: Record<string, Measure> = {
     },
   },
   "of-a-kind": {
-    what: "the things of one kind in a group",
-    of: (task) => most(groupItems(task).map((i) => (typeof i.count === "number" ? i.count : 1))),
+    what: "the things of one kind a group draws",
+    of: (task) => most(groupItems(task).map(marks)),
   },
   "kind-in-all": {
     what: "the things of one kind in all the groups together",

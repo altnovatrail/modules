@@ -95,6 +95,13 @@ test("a dictionary and a topic's texts are read by their schema", (t) => {
   assert.throws(() => readTopic(source, "balance", "ru"), SourceError);
   writeFileSync(join(source, "topics", "balance.ru.json"), '{"terms": [], "tasks": {}}');
   assert.deepEqual(readTopic(source, "balance", "ru"), { terms: [], tasks: {} });
+  const none = { terms: [], tasks: { w: { ...pearApple(), leak_phrases: [] } } };
+  writeFileSync(join(source, "topics", "balance.ru.json"), JSON.stringify(none));
+  assert.deepEqual(
+    readTopic(source, "balance", "ru"),
+    none,
+    "no leak phrases, for a task with none",
+  );
   assert.deepEqual(emptyDictionary("xx").limits, { ratio: 1.6, slack: 3 });
 });
 

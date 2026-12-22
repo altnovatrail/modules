@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-farm-leila-feeds
+statement:
+  - text: "Hiro, Leila, Siti and Bram help on a farm. Each feeds one animal: a goat, a cow, a pig or a horse. Bram feeds the cow. Leila and Siti wave to the child who feeds the pig. Siti does not feed the goat. Which animal does Leila feed?"
+givens:
+  - Each feeds one animal
+  - Bram feeds the cow
+  - Leila and Siti wave to the child who feeds the pig
+  - Siti does not feed the goat
+unknown: Which animal Leila feeds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Goat
+          - Pig
+          - It cannot be told
+          - Horse
+          - Cow
+        check:
+          kind: choice
+          key: Goat
+          trap_values:
+            - value: Pig
+              trap: ignored-condition
+              text: The pig's feeder is not Leila.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Siti's animal first.
+            - value: Horse
+              trap: answered-other-question
+              text: The horse is Siti's.
+            - value: Cow
+              trap: answered-other-question
+              text: Bram feeds the cow.
+    simpler_case: Eva and Ben feed a duck and a sheep, one each. Ben does not feed the duck. Which animal does Ben feed?
+leading_question: Which animal is left for Siti?
+techniques:
+  - make-a-table
+  - mark-off
+  - chain
+leak_phrases:
+  - Leila feeds the goat
+  - the goat is Leila's
+  - Leila's animal is the goat
+solution:
+  - text: Bram feeds the cow. Leila and Siti wave to the child who feeds the pig, so neither of them feeds the pig. Siti feeds no cow, no pig and no goat, so Siti feeds the horse. Leila feeds no cow, no pig and no horse, so Leila feeds the goat. Hiro feeds the pig.
+  - picture: pictures/who-has-what-farm-leila-feeds-solution.png
+    alt: "A table of 4 rows and 4 columns. The rows are named on the left, from the top: Hiro, Leila, Siti, Bram. Above the columns, from the left: a goat, a cow, a pig, a horse. Hiro's row, from the left: a cross, a cross, a tick, a cross. Leila's row, from the left: a tick, a cross, a cross, a cross. Siti's row, from the left: a cross, a cross, a cross, a tick. Bram's row, from the left: a cross, a tick, a cross, a cross."
+    width: 373
+    height: 367
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 2

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-omar-two-barriers
+statement:
+  - text: Omar walks from A to B along the streets. Every side of a block he walks goes up or to the right. He never passes a barrier. How many different routes can he take?
+  - picture: pictures/paths-omar-two-barriers.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 3) and B at (4, 1). The streets between (2, 1) and (3, 1); and between (3, 2) and (3, 3) are closed, with a barrier."
+    width: 256
+    height: 192
+unknown: The number of routes from A to B, up or right, past no barrier.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - route
+            - routes
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: Routes can turn in the middle too.
+            - value: "4"
+              trap: missed-case
+              text: List the routes by their first turn.
+            - value: "7"
+              trap: ignored-condition
+              text: Check both barriers, not just one.
+            - value: "10"
+              trap: ignored-condition
+              text: No route may pass a barrier.
+    simpler_case: A town of 1 block by 2, with nothing closed. How many routes go up or right from corner to corner?
+leading_question: How many routes lead to each crossing of the bottom street?
+techniques:
+  - list-in-order
+  - draw
+leak_phrases:
+  - "5 routes"
+  - five routes
+  - gives 5
+solution:
+  - text: "Write at each crossing how many routes lead there: add the number from below and from the left, but nothing across a barrier. The bottom street and the left side get 1 each. The middle street gets 1, 2, 2, 3: the barrier lets nothing up into its third crossing. The top street gets 1, 3, 2, 5: the barrier lets nothing in from the left. B gets 5 routes."
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 5

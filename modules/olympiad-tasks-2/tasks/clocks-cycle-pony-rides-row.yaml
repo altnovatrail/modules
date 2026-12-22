@@ -1,0 +1,67 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-pony-rides-row: the widget draws the four clocks of the row, the last with
+# a "?" in the place of its hands, and none of them turns. The child may draw on the sheet for their
+# own work; nothing of it is checked, and the answer is an option tapped beside the sheet. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: clocks-cycle-pony-rides-row
+statement:
+  - text: The clocks show when the pony rides in the park start. The minutes between rides stay the same. When does the next ride start?
+unknown: The time when the next ride starts.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: a, time: "2:20"}
+        - {id: b, time: "2:35"}
+        - {id: c, time: "2:50"}
+        - {id: d, time: "?"}
+      rows: [[a, b, c, d]]
+    goal: {next: {row: 1}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2:05", "2:65", "3:00", "3:05", "4:05"]
+        check:
+          kind: choice
+          key: "3:05"
+          option_keys:
+            - {option: "2:05", key: [2, 5]}
+            - {option: "2:65", key: [2, 65]}
+            - {option: "3:00", key: [3, 0]}
+            - {option: "3:05", key: [3, 5]}
+            - {option: "4:05", key: [4, 5]}
+          trap_values:
+            - value: "2:05"
+              trap: past-sixty
+              text: After fifty-five minutes, a new hour starts.
+            - value: "2:65"
+              trap: past-sixty
+              text: An hour stops at sixty minutes.
+            - value: "3:00"
+              trap: off-by-one
+              text: Count the hops after the last clock.
+            - value: "4:05"
+              trap: misread-hands
+              text: The short hand has not reached three.
+    simpler_case: "Rides start at 2:00, 2:15 and 2:30. When does the next ride start?"
+leading_question: How many minutes are there from one clock to the next?
+techniques:
+  - count-in-steps
+class: count-on-the-clock
+leak_phrases:
+  - five past 3
+  - five past three
+  - "at 3:05"
+solution:
+  - text: "Each clock is 15 minutes after the one before: 2:20, 2:35, 2:50. From 2:50 to 3:00 is 10 minutes, and 5 more is 3:05."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 2

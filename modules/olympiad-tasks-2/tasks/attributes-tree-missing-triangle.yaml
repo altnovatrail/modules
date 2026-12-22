@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-tree-missing-triangle
+statement:
+  - text: Sami sorted his shapes with this tree. He forgot what one box asks. Which question goes in the box with the question mark?
+  - picture: pictures/attributes-tree-missing-triangle.png
+    alt: "A tree diagram growing down from \"Yellow?\" at the top; lines join each node to the nodes below it. Below \"Yellow?\": \"A\" on the branch \"yes\", ? on the branch \"no\". Below \"A\": yellow star, yellow circle. Below ?: \"B\" on the branch \"yes\", \"C\" on the branch \"no\". Below \"B\": red triangle, blue triangle, green triangle. Below \"C\": blue heart, green star, red circle."
+    width: 476
+    height: 358
+unknown: The question missing from the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Red?
+          - A triangle?
+          - Blue?
+          - A star?
+          - A heart?
+        check:
+          kind: choice
+          key: A triangle?
+          trap_values:
+            - value: Red?
+              trap: half-checked
+              text: Check every shape under box B.
+            - value: Blue?
+              trap: half-checked
+              text: Check the shapes under box C too.
+            - value: A star?
+              trap: reversed-relation
+              text: That sends a box C shape down yes.
+            - value: A heart?
+              trap: reversed-relation
+              text: That sends a box C shape down yes.
+    simpler_case: "On another tree, a green leaf and a green cup go to \"yes\". A white leaf and a white cup go to \"no\". Which question fits: \"Green?\" or \"A leaf?\""
+leading_question: What do all the shapes under box B share?
+techniques:
+  - try
+  - point
+leak_phrases:
+  - A triangle?
+  - every shape of box B is a triangle
+solution:
+  - text: "Box B holds a red, a blue and a green triangle. Box C holds a heart, a star and a circle. Every shape of box B is a triangle, and none of box C is. So the question is \"A triangle?\"."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 4

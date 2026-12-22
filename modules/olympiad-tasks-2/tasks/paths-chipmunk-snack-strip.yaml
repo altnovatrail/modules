@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-chipmunk-snack-strip
+statement:
+  - text: The chipmunk does the arrows in order, from left to right. Each arrow moves it one square that way. Which snack is it on at the end?
+  - picture: pictures/paths-chipmunk-snack-strip.png
+    alt: "A board of 5 rows and 6 columns. The chipmunk stands at row 3, column 2. A chestnut at row 5, column 5; a mushroom at row 5, column 4; a handful of blueberries at row 4, column 5; a pair of cherries at row 1, column 5; a strawberry at row 3, column 3. The program, read from the left: arrow up, arrow right, arrow right, arrow down, arrow down, arrow down, arrow right."
+    width: 582
+    height: 304
+unknown: The snack where the chipmunk stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mushroom
+          - Chestnut
+          - Handful of blueberries
+          - Pair of cherries
+          - Strawberry
+        check:
+          kind: choice
+          key: Chestnut
+          trap_values:
+            - value: Mushroom
+              trap: stopped-early
+              text: There is one more arrow to do.
+            - value: Handful of blueberries
+              trap: skipped-a-step
+              text: Do each down arrow, one by one.
+            - value: Pair of cherries
+              trap: reversed-relation
+              text: Check which way each arrow points.
+            - value: Strawberry
+              trap: judged-by-look
+              text: Follow the arrows, not the nearest snack.
+    simpler_case: The chipmunk goes right, then down. It starts just left of the strawberry. Where is it now?
+leading_question: Where is the chipmunk after the three down arrows?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - on the chestnut
+  - it is the chestnut
+  - chestnut at the end
+solution:
+  - text: "Move a finger one square for each arrow. Up, then right twice. Down three times: the bottom row, on the mushroom. The last arrow, right, brings the chipmunk to the chestnut."
+  - picture: pictures/paths-chipmunk-snack-strip-solution.png
+    alt: "A board of 5 rows and 6 columns. The chipmunk stands at row 3, column 2. A chestnut at row 5, column 5; a mushroom at row 5, column 4; a handful of blueberries at row 4, column 5; a pair of cherries at row 1, column 5; a strawberry at row 3, column 3. A red line with an arrow goes from the chipmunk through row 2, column 2, then row 2, column 3, then row 2, column 4, then row 3, column 4, then row 4, column 4, then row 5, column 4 to row 5, column 5. The program, read from the left: arrow up, arrow right, arrow right, arrow down, arrow down, arrow down, arrow right."
+    width: 582
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 1

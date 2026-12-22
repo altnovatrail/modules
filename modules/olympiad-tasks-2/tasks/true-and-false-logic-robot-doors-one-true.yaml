@@ -1,0 +1,79 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic,
+# the twin of the topic's task true-and-false-robot-doors-one-true: the widget draws the rule, the
+# signs, the four doors and the table of the four cases, and the row of the task's options. The
+# child may put ticks and crosses in the table with the pen for their own work; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: true-and-false-logic-robot-doors-one-true
+statement:
+  - text: "Which door is the robot behind?"
+givens:
+  - "One door hides the robot"
+  - "Exactly one sign is true"
+  - "Sign 1 says that the robot is not behind door 4"
+  - "Sign 2 says that the robot is behind door 1"
+  - "Sign 3 says that the robot is not here"
+  - "Sign 4 says that the robot is here"
+unknown: "Which door the robot is behind."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: doors
+      tellers:
+        - {id: d1, label: "1", text: "The robot is not behind door 4.", says: {prize: not-in, at: d4}}
+        - {id: d2, label: "2", text: "The robot is behind door 1.", says: {prize: in, at: d1}}
+        - {id: d3, label: "3", text: "The robot is not here.", says: {prize: not-here}}
+        - {id: d4, label: "4", text: "The robot is here.", says: {prize: here}}
+      prize: {picture: robot}
+      rule: {is: one-true, text: "One door hides the robot. Exactly one sign is true."}
+    table: true
+    words: {none: "None of them"}
+    box: [d1, d2, d3, d4, none]
+    goal: {where: prize}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "None of them"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "1", key: [box-d1]}
+            - {option: "2", key: [box-d2]}
+            - {option: "3", key: [box-d3]}
+            - {option: "4", key: [box-d4]}
+            - {option: "None of them", key: [box-none]}
+          trap_values:
+            - value: "1"
+              trap: trusted-a-liar
+              text: "The second sign cannot be the true one."
+            - value: "2"
+              trap: rule-unchecked
+              text: "Then two signs are true; count them."
+            - value: "4"
+              trap: rule-unchecked
+              text: "Then the last two signs are both true."
+            - value: "None of them"
+              trap: ignored-condition
+              text: "One door does hide the robot."
+    simpler_case: A pencil is in a red, a blue or a green drawer. The red drawer's sign says it is here. The blue one says it is in the red drawer. The green one says it is not here. Exactly one sign is true. Where is the pencil?
+leading_question: "With the robot behind door 4, which signs are true?"
+techniques:
+  - try
+  - make-a-table
+class: find-who-tells-the-truth
+leak_phrases:
+  - "behind door 3"
+  - "robot is behind door 3"
+solution:
+  - text: "Try each door and count the true signs. Robot behind door 1: the signs on doors 1, 2 and 3 are true. Behind door 2: the signs on doors 1 and 3. Behind door 4: the signs on doors 3 and 4. Behind door 3: only the sign on door 1 is true. So the robot is behind door 3."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 2

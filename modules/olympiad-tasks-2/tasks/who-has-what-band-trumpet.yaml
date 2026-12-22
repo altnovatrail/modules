@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-band-trumpet
+statement:
+  - text: Ema, Jun and Rio each bring one of these to the band. Jun brings the guitar. Ema does not bring the drum. Who brings the trumpet?
+  - picture: pictures/who-has-what-band-trumpet.png
+    alt: "A table of 3 rows and 3 columns, every place empty. The rows are named on the left, from the top: Ema, Jun, Rio. Above the columns, from the left: a drum, a guitar, a trumpet."
+    width: 280
+    height: 299
+givens:
+  - Jun brings the guitar
+  - Ema does not bring the drum
+unknown: Who brings the trumpet.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Rio
+          - Ema
+          - Jun
+          - It cannot be told
+          - Nobody
+        check:
+          kind: choice
+          key: Ema
+          trap_values:
+            - value: Rio
+              trap: ignored-condition
+              text: Ema does not bring the drum.
+            - value: Jun
+              trap: answered-other-question
+              text: Jun brings the guitar, not the trumpet.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use both clues together.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child brings one of them.
+    simpler_case: Ana and Ben bring a drum and a trumpet, one each. Ben does not bring the drum. Who brings the trumpet?
+leading_question: Which two things are left for Ema once Jun has the guitar?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Ema brings the trumpet
+  - Ema has the trumpet
+solution:
+  - text: Jun has the guitar, so Ema has the drum or the trumpet. Ema does not bring the drum, so Ema brings the trumpet. Rio brings the drum.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 1

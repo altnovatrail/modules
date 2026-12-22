@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-tree-number-73
+statement:
+  - text: Uma sends the number 73 down the tree. Which box does it reach?
+  - picture: pictures/attributes-tree-number-73.png
+    alt: "A tree diagram growing down from \"Has a 7?\" at the top; lines join each node to the nodes below it. Below \"Has a 7?\": \"Less than 50?\" on the branch \"yes\", \"More than 60?\" on the branch \"no\". Below \"Less than 50?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"More than 60?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\"."
+    width: 337
+    height: 250
+givens:
+  - The number is 73.
+unknown: The box the number 73 reaches.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: Is it less than fifty? Look again.
+            - value: C
+              trap: reversed-relation
+              text: "It has a seven: take yes."
+            - value: D
+              trap: reversed-relation
+              text: "It has a seven: take yes."
+            - value: None of them
+              trap: missed-case
+              text: Every number reaches one of the boxes.
+    simpler_case: Send 17 down the same tree. Which box does it reach?
+leading_question: Which line does 73 take from the top box?
+techniques:
+  - point
+leak_phrases:
+  - box B
+  - reaches B
+solution:
+  - text: "Top box: does 73 have a 7? Yes, so go down the yes line. Next box: is 73 less than 50? No, so go down the no line. 73 reaches box B."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 2

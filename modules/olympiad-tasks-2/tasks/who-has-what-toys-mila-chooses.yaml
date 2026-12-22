@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-toys-mila-chooses
+statement:
+  - text: Ella, Joss, Mila and Kwame each choose one toy. The toys are a rocket, a robot, a teddy bear and a yo-yo. Joss chooses the rocket. Mila does not choose the robot. The yo-yo belongs to Mila's best friend. Which toy does Mila choose?
+givens:
+  - Each chooses one toy
+  - Joss chooses the rocket
+  - Mila does not choose the robot
+  - The yo-yo belongs to Mila's best friend
+unknown: Which toy Mila chooses.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Robot
+          - Rocket
+          - Teddy bear
+          - It cannot be told
+          - Yo-yo
+        check:
+          kind: choice
+          key: Teddy bear
+          trap_values:
+            - value: Robot
+              trap: reversed-relation
+              text: Mila does not choose the robot.
+            - value: Rocket
+              trap: answered-other-question
+              text: The rocket is Joss's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join Joss's clue to Mila's.
+            - value: Yo-yo
+              trap: ignored-condition
+              text: The yo-yo is her friend's.
+    simpler_case: Eva and Ben choose a car and a ball, one each. The car belongs to Eva's best friend. Which toy does Eva choose?
+leading_question: Which toys can Mila not have?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Mila chooses the teddy
+  - the teddy is Mila's
+  - Mila chooses the teddy bear
+solution:
+  - text: "Joss has the rocket, so Mila does not. Mila does not choose the robot. The yo-yo belongs to Mila's best friend, so it is not Mila's. Only the teddy bear is left: Mila chooses the teddy bear."
+  - picture: pictures/who-has-what-toys-mila-chooses-solution.png
+    alt: "A table of 4 rows and 4 columns. The rows are named on the left, from the top: Ella, Joss, Mila, Kwame. Above the columns, from the left: a rocket, a robot, a teddy bear, a yo-yo. Ella's row, from the left: a cross, empty, a cross, empty. Joss's row, from the left: a tick, a cross, a cross, a cross. Mila's row, from the left: a cross, a cross, a tick, a cross. Kwame's row, from the left: a cross, empty, a cross, empty."
+    width: 373
+    height: 367
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 2

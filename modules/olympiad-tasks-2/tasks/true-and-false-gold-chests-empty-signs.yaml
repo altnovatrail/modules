@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-gold-chests-empty-signs
+statement:
+  - text: Which chests hold gold?
+  - picture: pictures/true-and-false-gold-chests-empty-signs.png
+    alt: "3 chests in a row, left to right: chest 1; chest 2; chest 3. A chest with gold has a true sign; an empty one has a false sign. The sign on chest 1 says: \"Chest 3 is empty.\" The sign on chest 2 says: \"Every chest next to this one is empty.\" The sign on chest 3 says: \"Chest 2 is empty.\""
+    width: 564
+    height: 226
+unknown: Which chests hold gold.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "3"
+          - "2"
+          - "1 and 2"
+          - "1 and 3"
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: trusted-a-liar
+              text: Gold in chest one? Check the last sign.
+            - value: "2"
+              trap: trusted-a-liar
+              text: Then chest one is empty; check its sign.
+            - value: "1 and 2"
+              trap: answered-other-question
+              text: Those are the empty chests.
+            - value: "1 and 3"
+              trap: one-clue-only
+              text: The first sign says chest three is empty.
+    simpler_case: Two boxes, red and blue. A box with a nut has a true note. An empty one has a false note. The red one says the blue one is empty. The blue one says no box holds a nut. Which box holds a nut?
+leading_question: Can chest 2 hold gold?
+techniques:
+  - try
+  - sure-first
+leak_phrases:
+  - only chest 3
+  - chest 3 holds gold
+  - "1 and 2 are empty"
+solution:
+  - text: "Suppose chest 2 holds gold. Then its sign is true, so chests 1 and 3 are empty. Then the sign on chest 1 is true, but chest 1 is empty. That cannot be. So chest 2 is empty, and the sign on chest 3 is true: chest 3 holds gold. Then the sign on chest 1 is false, so chest 1 is empty. Only chest 3 holds gold."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 3

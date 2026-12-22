@@ -1,0 +1,64 @@
+# A task of On your own of the lesson missing-digits, written by hand on the widget kind sums, the
+# twin of the topic's task missing-digits-take-away-tens-hidden: the widget draws the column ?8 − 25
+# = 43 with the tens digit of its top number under the "?", a place for a ten lent over the tens,
+# and the box of digits, and the child may fill the column for their own work before tapping a
+# number beside the sheet, once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: missing-digits-sums-take-away-tens-hidden
+statement:
+  - text: Ben writes a take-away in columns. One digit is hidden. Which digit goes in place of the question mark?
+unknown: The hidden tens digit of the top number.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "-", operands: [["?", 8], [2, 5]], result: [4, 3]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {value: cell-1-2}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "6", "8", "68"]
+        check:
+          kind: choice
+          key: "6"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "8", key: 8}
+            - {option: "68", key: 68}
+          trap_values:
+            - value: "2"
+              trap: wrong-operation
+              text: Undo a take-away by adding back.
+            - value: "4"
+              trap: number-from-text
+              text: That digit is already in the answer.
+            - value: "8"
+              trap: number-from-text
+              text: That digit is already on the top row.
+            - value: "68"
+              trap: answered-other-question
+              text: Only one digit is asked for.
+    simpler_case: "In ?9 − 15 = 24, which digit is hidden?"
+leading_question: Which digit take away 2 leaves 4?
+techniques:
+  - ones-first
+  - work-backwards
+class: find-the-hidden-digits
+leak_phrases:
+  - the hidden digit is 6
+  - "68 − 25"
+  - "68 - 25"
+solution:
+  - text: "The ones: 8 − 5 = 3, which is right, and no ten is taken. The tens: ? − 2 = 4, so ? = 4 + 2 = 6. Check: 68 − 25 = 43. The hidden digit is 6."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 1

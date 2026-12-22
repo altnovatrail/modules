@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-piglet-long-way-round
+statement:
+  - text: Walls with gaps make a maze. The piglet can pass a wall only through a gap. Which food is the one it can reach?
+  - picture: pictures/paths-piglet-long-way-round.png
+    alt: "A grid of 6 rows and 6 columns. Row 1 from the left: empty, empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty, pear. Row 3 from the left: apple, empty, empty, empty, potato, empty. Row 4 from the left: empty, empty, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, ear of corn, empty. Row 6 from the left: pig, carrot, empty, empty, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 5, column 1 and row 6, column 1; between row 4, column 1 and row 5, column 1; between row 4, column 1 and row 4, column 2; between row 3, column 2 and row 4, column 2; between row 2, column 2 and row 3, column 2; between row 2, column 2 and row 2, column 3; between row 2, column 3 and row 2, column 4; between row 2, column 4 and row 3, column 4; between row 3, column 4 and row 4, column 4; between row 4, column 4 and row 4, column 5; between row 3, column 5 and row 4, column 5; between row 3, column 2 and row 3, column 3; between row 4, column 2 and row 4, column 3; between row 2, column 1 and row 3, column 1; between row 1, column 1 and row 2, column 1; between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 1, column 4 and row 1, column 5; between row 1, column 5 and row 1, column 6; between row 1, column 6 and row 2, column 6; between row 2, column 6 and row 3, column 6; between row 3, column 6 and row 4, column 6; between row 1, column 5 and row 2, column 5; between row 6, column 2 and row 6, column 3; between row 6, column 3 and row 6, column 4; between row 6, column 4 and row 6, column 5; between row 6, column 5 and row 6, column 6; between row 5, column 6 and row 6, column 6; between row 5, column 5 and row 5, column 6; between row 5, column 4 and row 5, column 5; between row 5, column 3 and row 5, column 4; between row 5, column 2 and row 5, column 3."
+    width: 415
+    height: 415
+unknown: The food the piglet can reach.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Potato
+          - Carrot
+          - Apple
+          - Ear of corn
+          - Pear
+        check:
+          kind: choice
+          key: Potato
+          trap_values:
+            - value: Carrot
+              trap: judged-by-look
+              text: It is right next door, but walled off.
+            - value: Apple
+              trap: judged-by-look
+              text: Look for a gap into its room.
+            - value: Ear of corn
+              trap: ignored-condition
+              text: That way goes through a wall.
+            - value: Pear
+              trap: ignored-condition
+              text: Follow only the gaps, room by room.
+    simpler_case: A mouse's room has one gap, into a room with cheese. A nut lies in a room with no gap. Which food can the mouse reach?
+leading_question: Which rooms open off the piglet's room?
+techniques:
+  - work-backwards
+  - draw
+leak_phrases:
+  - reach the potato
+  - gets to the potato
+  - only the potato
+solution:
+  - text: Start at the piglet and follow the gaps. Up 2, right 1, up 2, right 2, down 2, right 1, up 1. That way ends at the potato. The carrot and the apple are near, but walls shut them off.
+  - picture: pictures/paths-piglet-long-way-round-solution.png
+    alt: "A grid of 6 rows and 6 columns. Row 1 from the left: empty, empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty, pear. Row 3 from the left: apple, empty, empty, empty, potato, empty. Row 4 from the left: empty, empty, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, ear of corn, empty. Row 6 from the left: pig, carrot, empty, empty, empty, empty. Every cell is a room with walls on all its sides. Openings in the walls: between row 5, column 1 and row 6, column 1; between row 4, column 1 and row 5, column 1; between row 4, column 1 and row 4, column 2; between row 3, column 2 and row 4, column 2; between row 2, column 2 and row 3, column 2; between row 2, column 2 and row 2, column 3; between row 2, column 3 and row 2, column 4; between row 2, column 4 and row 3, column 4; between row 3, column 4 and row 4, column 4; between row 4, column 4 and row 4, column 5; between row 3, column 5 and row 4, column 5; between row 3, column 2 and row 3, column 3; between row 4, column 2 and row 4, column 3; between row 2, column 1 and row 3, column 1; between row 1, column 1 and row 2, column 1; between row 1, column 1 and row 1, column 2; between row 1, column 2 and row 1, column 3; between row 1, column 3 and row 1, column 4; between row 1, column 4 and row 1, column 5; between row 1, column 5 and row 1, column 6; between row 1, column 6 and row 2, column 6; between row 2, column 6 and row 3, column 6; between row 3, column 6 and row 4, column 6; between row 1, column 5 and row 2, column 5; between row 6, column 2 and row 6, column 3; between row 6, column 3 and row 6, column 4; between row 6, column 4 and row 6, column 5; between row 6, column 5 and row 6, column 6; between row 5, column 6 and row 6, column 6; between row 5, column 5 and row 5, column 6; between row 5, column 4 and row 5, column 5; between row 5, column 3 and row 5, column 4; between row 5, column 2 and row 5, column 3. A red line with an arrow goes from row 6, column 1 through row 5, column 1, then row 4, column 1, then row 4, column 2, then row 3, column 2, then row 2, column 2, then row 2, column 3, then row 2, column 4, then row 3, column 4, then row 4, column 4, then row 4, column 5 to row 3, column 5."
+    width: 415
+    height: 415
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 3

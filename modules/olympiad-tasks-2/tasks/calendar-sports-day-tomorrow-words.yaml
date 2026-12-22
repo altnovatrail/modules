@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-sports-day-tomorrow-words
+statement:
+  - text: Tomorrow will be Tuesday the 9th. Kit's sports day is 17 days after today. On which day of the week is sports day?
+givens:
+  - Tomorrow will be Tuesday the 9th
+  - Sports day is 17 days after today
+unknown: The day of the week of sports day.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Monday
+          - Wednesday
+          - Thursday
+          - Tuesday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Friday
+              trap: wrong-start
+              text: Count from today, the day before tomorrow.
+            - value: Monday
+              trap: stopped-early
+              text: Two weeks is not all. Count the rest.
+            - value: Wednesday
+              trap: off-by-one
+              text: Today is not one of the days counted.
+            - value: Tuesday
+              trap: wrong-start
+              text: That is tomorrow. Find today first.
+    simpler_case: Today is Monday. Which day of the week is 2 days after today?
+leading_question: If tomorrow is Tuesday, which day is today?
+techniques:
+  - look-for-pattern
+  - count-in-order
+leak_phrases:
+  - on Thursday
+  - is on Thursday
+solution:
+  - text: "Tomorrow is Tuesday, so today is Monday. 17 days are 2 whole weeks and 3 days. After 2 weeks it is Monday again. 3 more days: Tuesday, Wednesday, Thursday. Sports day is on Thursday."
+  - picture: pictures/calendar-sports-day-tomorrow-words-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 8, Monday. Sheet 2: 9, Tuesday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 3

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.tasks.json:
+# edit the source and build again, never this file.
+id: layers-wall-posters-fourth
+statement:
+  - text: Pedro glued six posters on a wall, one at a time. Which poster did he glue on fourth?
+  - picture: pictures/layers-wall-posters-fourth.png
+    alt: "6 sheets of paper lie on a table, put down one after another; each covers what lies under it. A green rectangle at the top left. An orange rectangle at the bottom left. A yellow rectangle in the middle. A purple rectangle at the bottom right. A blue rectangle at the top right. A red square on the right. The green rectangle lies under the yellow rectangle. The orange rectangle lies on the yellow rectangle and the purple rectangle. The yellow rectangle lies on the green rectangle and lies under the orange rectangle, the purple rectangle and the blue rectangle. The purple rectangle lies on the yellow rectangle and the red square and lies under the orange rectangle. The blue rectangle lies on the yellow rectangle and lies under the red square. The red square lies on the blue rectangle and lies under the purple rectangle."
+    width: 489
+    height: 329
+unknown: Which poster was glued on fourth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - yellow
+          - blue
+          - red
+          - purple
+          - orange
+        check:
+          kind: choice
+          key: red
+          trap_values:
+            - value: yellow
+              trap: off-by-one
+              text: Count up from the bottom once more.
+            - value: blue
+              trap: wrong-end
+              text: Count from the bottom, not the top.
+            - value: purple
+              trap: missed-case
+              text: A small poster lies under it. Look.
+            - value: orange
+              trap: reversed-relation
+              text: That poster lies on top of all.
+    simpler_case: "Three posters: pink lies on white, and white lies on grey. Which was glued on third?"
+leading_question: Which poster lies on the blue one?
+techniques:
+  - chain
+  - point
+leak_phrases:
+  - red was fourth
+  - red is fourth
+  - the fourth is red
+  - the small red poster
+solution:
+  - text: "Green lies on no poster: first. Yellow lies on green: second. Blue lies on yellow: third. The small red poster lies on blue: fourth. Purple lies on red, and orange lies on purple. The fourth is red."
+  - picture: pictures/layers-wall-posters-fourth-solution.png
+    alt: "6 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet 1: a green rectangle at the top left. Sheet 2: a yellow rectangle in the middle. Sheet 3: a blue rectangle at the top right. Sheet 4: a red square on the right. Sheet 5: a purple rectangle at the bottom right. Sheet 6: an orange rectangle at the bottom left. Sheet 1 lies under sheet 2. Sheet 2 lies on sheet 1 and lies under sheet 3, sheet 5 and sheet 6. Sheet 3 lies on sheet 2 and lies under sheet 4. Sheet 4 lies on sheet 3 and lies under sheet 5. Sheet 5 lies on sheet 2 and sheet 4 and lies under sheet 6. Sheet 6 lies on sheet 2 and sheet 5."
+    width: 489
+    height: 329
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 3

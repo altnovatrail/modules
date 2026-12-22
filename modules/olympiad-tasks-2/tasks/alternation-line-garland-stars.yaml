@@ -1,0 +1,72 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind line, the
+# twin of the topic's task alternation-garland-hearts-stars: the widget draws the round garland
+# with its empty places, and the child draws with the pen for their own count, which nothing
+# checks, and taps a number beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: alternation-line-garland-stars
+statement:
+  - text: Mei makes a round garland. Hearts and stars take turns all the way round. Some places are still empty. How many stars will the full garland have?
+unknown: How many stars the full garland has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 16
+      first: 1
+      closed: true
+      things:
+        heart: {shape: heart, color: red}
+        star: {shape: star, color: yellow}
+      holds: [
+          heart, star, heart, null, null, star, heart, star,
+          null, null, heart, star, null, null, heart, star,
+        ]
+    operations: {}
+    goal:
+      pattern: {count: star, turns: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "5", "7", "8", "16"]
+        check:
+          kind: choice
+          key: "8"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "8", key: 8}
+            - {option: "16", key: 16}
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: Count the stars already there too.
+            - value: "5"
+              trap: counted-the-picture-not-the-question
+              text: Fill the empty places first.
+            - value: "7"
+              trap: off-by-one
+              text: Count the stars round once more.
+            - value: "16"
+              trap: answered-other-question
+              text: That counts the hearts too.
+    simpler_case: A round garland has 6 places, a heart and a star in turn. How many stars does it have?
+leading_question: What goes in an empty place that comes just after a heart?
+techniques:
+  - pair-up
+  - point
+class: every-other-one
+leak_phrases:
+  - "8 stars"
+  - eight stars
+  - "8 pairs"
+solution:
+  - text: "Go round and fill each empty place: after a heart comes a star, after a star a heart. The full garland has 16 places. Put them in pairs, a heart and a star: 8 pairs, so 8 stars."
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 1

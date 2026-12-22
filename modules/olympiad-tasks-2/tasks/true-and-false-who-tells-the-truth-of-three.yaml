@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-who-tells-the-truth-of-three
+statement:
+  - text: Who tells the truth?
+  - picture: pictures/true-and-false-who-tells-the-truth-of-three.png
+    alt: "3 people in a row, left to right: Ash, a boy; Bea, a girl; Cai, a boy. Exactly one of them tells the truth. Ash says: \"Bea is lying.\" Bea says: \"Cai is lying.\" Cai says: \"Ash tells the truth.\""
+    width: 564
+    height: 208
+unknown: Which child tells the truth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ash
+          - Cai
+          - Bea
+          - none
+          - Ash and Cai
+        check:
+          kind: choice
+          key: Bea
+          trap_values:
+            - value: Ash
+              trap: rule-unchecked
+              text: Then Cai's words are true as well.
+            - value: Cai
+              trap: rule-unchecked
+              text: Then Ash's words are true as well.
+            - value: none
+              trap: ignored-condition
+              text: Exactly one of them tells the truth.
+            - value: Ash and Cai
+              trap: ignored-condition
+              text: Only one of them tells the truth here.
+    simpler_case: Exactly one of Sam, Tia and Ugo tells the truth. Sam says that Ugo lies. Tia says that Sam tells the truth. Ugo says that Sam lies. Who tells the truth?
+leading_question: If Cai tells the truth, what about Ash?
+techniques:
+  - try
+  - make-a-table
+leak_phrases:
+  - Bea tells the truth
+  - only Bea
+solution:
+  - text: "Exactly one tells the truth. Try Ash: then Cai is right too, so two. Try Cai: then Ash is right too. Try Bea: Cai lies, so Ash lies, and Ash is wrong about Bea. Only Bea tells the truth."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 2

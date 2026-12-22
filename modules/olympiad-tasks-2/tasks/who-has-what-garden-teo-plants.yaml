@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-garden-teo-plants
+statement:
+  - text: Amir, Ivy, Teo and Zara each plant one of these in the garden. Ivy plants the pepper. Amir plants the carrot. Teo does not plant the tomato. What does Teo plant?
+  - picture: pictures/who-has-what-garden-teo-plants.png
+    alt: "A table of 4 rows and 4 columns, every place empty. The rows are named on the left, from the top: Amir, Ivy, Teo, Zara. Above the columns, from the left: a carrot, a tomato, a pepper, a potato."
+    width: 361
+    height: 367
+givens:
+  - Ivy plants the pepper
+  - Amir plants the carrot
+  - Teo does not plant the tomato
+unknown: What Teo plants.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Carrot
+          - Tomato
+          - Potato
+          - It cannot be told
+          - Pepper
+        check:
+          kind: choice
+          key: Potato
+          trap_values:
+            - value: Carrot
+              trap: answered-other-question
+              text: The carrot is Amir's.
+            - value: Tomato
+              trap: reversed-relation
+              text: Teo does not plant the tomato.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use all three clues together.
+            - value: Pepper
+              trap: answered-other-question
+              text: The pepper is Ivy's.
+    simpler_case: Lena and Tom plant a bean and an onion, one each. Tom does not plant the onion. What does Lena plant?
+leading_question: Which two things are left for Teo and Zara?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Teo plants the potato
+  - the potato is Teo's
+  - Teo plants a potato
+solution:
+  - text: Ivy has the pepper and Amir the carrot, so Teo has the tomato or the potato. Teo does not plant the tomato, so Teo plants the potato. Zara plants the tomato.
+  - picture: pictures/who-has-what-garden-teo-plants-solution.png
+    alt: "A table of 4 rows and 4 columns. The rows are named on the left, from the top: Amir, Ivy, Teo, Zara. Above the columns, from the left: a carrot, a tomato, a pepper, a potato. Amir's row, from the left: a tick, a cross, a cross, a cross. Ivy's row, from the left: a cross, a cross, a tick, a cross. Teo's row, from the left: a cross, a cross, a cross, a tick. Zara's row, from the left: a cross, a tick, a cross, a cross."
+    width: 361
+    height: 367
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 1

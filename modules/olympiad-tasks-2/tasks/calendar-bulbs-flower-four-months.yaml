@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-bulbs-flower-four-months
+statement:
+  - text: Ada plants bulbs on the day of the first sheet. They flower on the same date 4 months later. In which month do they flower?
+  - picture: pictures/calendar-bulbs-flower-four-months.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: February, 10. Sheet 2: ?, 10."
+    width: 322
+    height: 210
+givens:
+  - The bulbs flower 4 months later
+  - They flower on the same date
+unknown: The month the bulbs flower.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - February
+          - June
+          - May
+          - July
+          - October
+        check:
+          kind: choice
+          key: June
+          trap_values:
+            - value: February
+              trap: wrong-start
+              text: That is the month on the sheet.
+            - value: May
+              trap: off-by-one
+              text: Start counting with the month after February.
+            - value: July
+              trap: off-by-one
+              text: Count just four months, one at a time.
+            - value: October
+              trap: reversed-relation
+              text: Later means count on, not back.
+    simpler_case: Ada plants bulbs in February. Which month is 1 month later?
+leading_question: Which month comes one month after February?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - in June
+  - flower in June
+solution:
+  - text: "The sheet shows February. Count on 4 months: March, April, May, June. The bulbs flower in June."
+  - picture: pictures/calendar-bulbs-flower-four-months-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: February, 10. Sheet 2: June, 10."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 1

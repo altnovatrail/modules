@@ -1,0 +1,441 @@
+# The lesson of the topic ages of grade 2, written by hand in the form of grade 1's: the Riddle on
+# Nora and her brother Max, who is sure he will catch up, the Key on the gap between Mia and Tom, now
+# and in 4 years, the Fork on the sum of Rosa's and Ned's ages, all of the widget kind bars in bands
+# of ten, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on Nora
+# and Max again. A person is a row of birthday candles, one for each year lived, and a year puts a
+# candle into every row. The child crosses out by taps the candles of the older one that have the
+# younger one's right under them, lets the years pass by the widget's own buttons, taps a number, and
+# tries the answers of the Fork in the tutor's panel; the program judges each step by its expected
+# marks, by the widget's state or by the picks, at once and with no AI; the pen is the child's own and
+# nothing reads it. The matched candles are crossed out rather than the ones left over ringed, for a
+# mark stays for its stage: a ring would be wrong once the years have brought a candle under it, and
+# the crosses only grow. The Key has a scene with no year to pass for its first step and one with the
+# years for the others, in rows of the same room, so no candle moves between them. The numbers, and
+# on the Fork the buttons of the years, are hidden where a step does not take them. The scenes of
+# bars are those of the lesson of ages of grade 2 among the vectors of the kind in the release of
+# widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: ages
+title: How old
+skills: [ages]
+class: keep-the-age-gap
+technique: make-a-table
+for_adult:
+  idea: "A year passes for everybody at once. So the gap between two people’s ages never changes, while the sum of their ages grows by 2 every year: one year for each of them."
+  drawing:
+    text: "Draw a table: a column for each person, a row for now and a row for the year the task asks about. Each new year changes every number in the row."
+  ask:
+    - Who else gets older in that time?
+    - How many candles would be on each cake?
+    - Does it ask about now, later or before?
+  mistakes:
+    - mistake: Adds the years to the gap
+      say: “Did the other one get older too?”
+    - mistake: Adds the years to a sum only once
+      say: “How many people had a birthday?”
+    - mistake: Takes away for “in some years”
+      say: “Will they be older or younger?”
+    - mistake: Answers with an age now
+      say: “Which row of the table is that?”
+    - mistake: Counts the starting number
+      say: “How many jumps did you make?”
+  avoid:
+    - tell the rule before the child sees it
+    - fill in the table for the child
+    - say “times two”
+  game: "Two piles of buttons are the ages of two people. Say “Happy birthday, everybody!”, and each pile gets a button. How many more has the bigger pile? And after three birthdays?"
+  praise: The thought, not the answer — “You remembered that a year passes for both of them.”
+segments:
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: nora, label: Nora, items: {candle: 13}}
+                - {id: max, label: Max, items: {candle: 8}}
+              rows: bands
+              options:
+                - {id: "5", label: "5"}
+                - {id: "13", label: "13"}
+                - {id: "18", label: "18"}
+                - {id: "21", label: "21"}
+            goal: {age: {who: nora, in: 5}}
+          key: 18
+        now:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: mia, label: Mia, items: {candle: 11}, room: 16}
+                - {id: tom, label: Tom, items: {candle: 5}, room: 10}
+              rows: bands
+              options:
+                - {id: "2", label: "2"}
+                - {id: "6", label: "6"}
+                - {id: "10", label: "10"}
+                - {id: "15", label: "15"}
+            goal: {age-gap: {a: mia, b: tom, in: 4}}
+          key: 6
+        years:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: mia, label: Mia, items: {candle: 11}, room: 16}
+                - {id: tom, label: Tom, items: {candle: 5}, room: 10}
+              rows: bands
+              options:
+                - {id: "2", label: "2"}
+                - {id: "6", label: "6"}
+                - {id: "10", label: "10"}
+                - {id: "15", label: "15"}
+            operations:
+              year: {most: 5}
+            goal: {age-gap: {a: mia, b: tom, in: 4}}
+          key: 6
+        fork:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: rosa, label: Rosa, items: {candle: 7}}
+                - {id: ned, label: Ned, items: {candle: 4}}
+              rows: bands
+            operations:
+              year: {most: 3}
+            goal: {sum-of-ages: {of: [rosa, ned], in: 3}}
+          key: 17
+        until:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: rosa, label: Rosa, items: {candle: 7}}
+                - {id: ned, label: Ned, items: {candle: 4}}
+              rows: bands
+              options:
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "8", label: "8"}
+                - {id: "12", label: "12"}
+            goal: {years-until: {sum: [rosa, ned], is: 19}}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nora is 13 and her brother Max is 8. Max says, “When I am 13, we will be the same age!” How old will Nora be then?
+            instruction: Tap the number you think is right.
+            lines: [A candle for each year. Is Max right? Just guess — there is no score.]
+            leading_question: While Max gets older, what happens to Nora?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [nora]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Mia is 11 and Tom is 5. How many years older than Tom will Mia be in 4 years?
+            instruction: Cross out Mia’s candles that have Tom’s right under them.
+            lines: [A candle for each year. How much older is Mia now? Match Mia’s candles with Tom’s.]
+            leading_question: Start with the first candle in each row.
+            praise: "6 candles are left: Mia is 6 years older now."
+            view: {scene: now, moves: [], hidden: [option-2, option-6, option-10, option-15]}
+            hint: {handle: highlight, arguments: {parts: [mia-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [mia-1, mia-2, mia-3, mia-4, mia-5, mia-6, mia-7, mia-8, mia-9, mia-10, mia-11, tom-1, tom-2, tom-3, tom-4, tom-5]
+              places:
+                - {place: mia-1, mark: cross_out}
+                - {place: mia-2, mark: cross_out}
+                - {place: mia-3, mark: cross_out}
+                - {place: mia-4, mark: cross_out}
+                - {place: mia-5, mark: cross_out}
+              wrong:
+                - {place: mia-6, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: mia-7, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: mia-8, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: mia-9, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: mia-10, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: mia-11, mark: cross_out, text: Tom has no candle under that one. Only Mia has that year.}
+                - {place: tom-1, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-2, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-3, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-4, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-5, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: mia-1, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-2, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-3, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-4, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-5, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+              otherwise: Cross out Mia’s candles that have Tom’s right under them.
+          - stage: key
+            role: try
+            statement:
+              - text: Mia is 11 and Tom is 5. How many years older than Tom will Mia be in 4 years?
+            instruction: Tap “+1” once for each year, until it is in 4 years.
+            lines: ["Now let 4 years pass. Watch both rows: who gets a new candle?"]
+            leading_question: One tap is one birthday for each of them.
+            praise: "4 new candles for Mia, and 4 for Tom."
+            view: {scene: years, moves: [], hidden: [option-2, option-6, option-10, option-15]}
+            hint: {handle: highlight, arguments: {parts: [year]}}
+            state:
+              state: {years: 4, chosen: null}
+              wrong:
+                - state: {years: 0, chosen: null}
+                  text: "Tap “+1” under the rows: a year passes for both."
+                - state: {years: 1, chosen: null}
+                  text: Not 4 years yet. Tap “+1” again.
+                - state: {years: 2, chosen: null}
+                  text: Not 4 years yet. Tap “+1” again.
+                - state: {years: 3, chosen: null}
+                  text: Not 4 years yet. Tap “+1” again.
+                - state: {years: 5, chosen: null}
+                  text: That is 5 years. Tap “−1” to take one back.
+              otherwise: "That is years ago. The question asks about later: tap “+1”."
+          - stage: key
+            role: try
+            statement:
+              - text: Mia is 11 and Tom is 5. How many years older than Tom will Mia be in 4 years?
+            instruction: Cross out Mia’s candles that have Tom’s right under them now.
+            lines: [Tom has new candles. Match them with Mia’s too.]
+            leading_question: Tom’s new candles are on yellow. Look right above them.
+            praise: Each of Tom’s years has its match again. Look at the candles left.
+            view: {scene: years, moves: [{year: {count: 4}}], hidden: [option-2, option-6, option-10, option-15]}
+            hint: {handle: highlight, arguments: {parts: [mia-6]}}
+            marks:
+              tap: cross_out
+              tap_on: [mia-6, mia-7, mia-8, mia-9, mia-10, mia-11, mia-12, mia-13, mia-14, mia-15, tom-1, tom-2, tom-3, tom-4, tom-5, tom-6, tom-7, tom-8, tom-9]
+              places:
+                - {place: mia-1, mark: cross_out}
+                - {place: mia-2, mark: cross_out}
+                - {place: mia-3, mark: cross_out}
+                - {place: mia-4, mark: cross_out}
+                - {place: mia-5, mark: cross_out}
+                - {place: mia-6, mark: cross_out}
+                - {place: mia-7, mark: cross_out}
+                - {place: mia-8, mark: cross_out}
+                - {place: mia-9, mark: cross_out}
+              wrong:
+                - {place: mia-10, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: mia-11, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: mia-12, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: mia-13, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: mia-14, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: mia-15, mark: cross_out, text: "Tom has no candle under that one, even now."}
+                - {place: tom-1, mark: cross_out, text: "That candle has its match already. Look above Tom’s new ones, on yellow."}
+                - {place: tom-2, mark: cross_out, text: "That candle has its match already. Look above Tom’s new ones, on yellow."}
+                - {place: tom-3, mark: cross_out, text: "That candle has its match already. Look above Tom’s new ones, on yellow."}
+                - {place: tom-4, mark: cross_out, text: "That candle has its match already. Look above Tom’s new ones, on yellow."}
+                - {place: tom-5, mark: cross_out, text: "That candle has its match already. Look above Tom’s new ones, on yellow."}
+                - {place: tom-6, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-7, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-8, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: tom-9, mark: cross_out, text: "Those are Tom’s candles. Cross out Mia’s, the ones just above them."}
+                - {place: mia-6, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-7, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-8, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+                - {place: mia-9, mark: none, text: "Not all yet: a candle with Tom’s right under it still has no cross."}
+              otherwise: Cross out Mia’s candles that have Tom’s right under them now.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Mia is 11 and Tom is 5. How many years older than Tom will Mia be in 4 years?
+            instruction: Tap how many years older Mia will be.
+            lines: [Count Mia’s candles with no cross. How many were there before?]
+            leading_question: Start here. Count Mia’s candles with no cross, to the last one.
+            praise: "6 both times: 11 and 5 now, 15 and 9 then. Both got 4 years older."
+            view: {scene: years, moves: [{year: {count: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [mia-10]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-2, option-6, option-10, option-15]
+              places:
+                - {place: mia-1, mark: cross_out}
+                - {place: mia-2, mark: cross_out}
+                - {place: mia-3, mark: cross_out}
+                - {place: mia-4, mark: cross_out}
+                - {place: mia-5, mark: cross_out}
+                - {place: mia-6, mark: cross_out}
+                - {place: mia-7, mark: cross_out}
+                - {place: mia-8, mark: cross_out}
+                - {place: mia-9, mark: cross_out}
+                - {place: option-6, mark: loop}
+              wrong:
+                - {place: option-10, mark: loop, trap: true, text: "10 gives the 4 years to Mia alone. Tom gets them too."}
+                - {place: option-2, mark: loop, trap: true, text: "2 gives the 4 years to Tom alone. Mia gets them too."}
+                - {place: option-15, mark: loop, text: "15 is how old Mia will be. How many years older is she?"}
+              otherwise: Count Mia’s candles with no cross.
+          - stage: fork
+            statement:
+              - text: Rosa is 7 and Ned is 4. What will their ages add up to in 3 years?
+            instruction: Try each answer in the tutor’s panel.
+            lines: ["Now a sum, not a gap. 7 and 4 make 11 now. Try each way."]
+            leading_question: "3 years pass. Who gets new candles?"
+            view: {scene: fork, moves: [], hidden: [year]}
+            hint: {handle: highlight, arguments: {parts: [ned]}}
+            fork:
+              options:
+                - text: "11, and 3 more: 14"
+                  move: {year: {count: 3}}
+                  trap: true
+                  feedback: "Look at the rows: 3 new candles for Rosa and 3 for Ned. That is 6 new ones."
+                - text: "11, the same as now"
+                  move: {year: {count: 3}}
+                  feedback: "The gap stays the same, but the sum grows: both rows have new candles."
+                - text: "11, and 3 more for each: 17"
+                  move: {year: {count: 3}}
+                  right: true
+                  feedback: "Rosa will be 10 and Ned 7: 17 candles in all."
+          - stage: fork
+            statement:
+              - text: Rosa is 7 and Ned is 4. In how many years will their ages add up to 19?
+            instruction: Tap how many years.
+            lines: ["It is now again: 11 together. How much does one year add?"]
+            leading_question: "Count on from 11 to 19: 13, 15, …"
+            praise: "4 years: 13, 15, 17, 19. Each year adds 2, one for each of them."
+            view: {scene: until, moves: []}
+            hint: {handle: highlight, arguments: {parts: [rosa]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-4, option-5, option-8, option-12]
+              places:
+                - {place: option-4, mark: loop}
+              wrong:
+                - {place: option-8, mark: loop, trap: true, text: "The sum must grow by 8. But each year adds 2, not 1."}
+                - {place: option-5, mark: loop, text: "Count the jumps, not the start: 11 is now."}
+                - {place: option-12, mark: loop, text: "Use both ages, not just Rosa’s."}
+              otherwise: Count on from 11 in twos.
+  - task: ages-bars-tortoise-tup-six-years
+  - task: ages-bars-ama-ravi-gap-back-then
+  - task: ages-bars-three-children-sum-back
+  - task: ages-bars-rafe-eli-sum-years-ago
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: ages, label: How old}, {id: compare-groups, label: "More, fewer, make it equal"}, {id: clocks, label: Clock times}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Nia has 12 stamps and Ola has 7. How many more stamps has Nia?, signs: {class: compare-groups}}
+                  - {id: th1, text: Hugo is 14 and his sister Vera is 6. How many years older than Vera will he be in 2 years?, signs: {class: ages}}
+                  - {id: th2, text: It is 3 o’clock now. What time will it be in 4 hours?, signs: {class: clocks}}
+            choose: {}
+            goal: {signs: {sign: class, is: ages}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for two people who both get older.
+            praise: Yes! Two people, and the years pass for both.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one compares two groups — it is More, fewer, make it equal."}
+                - {state: {chosen: [th2]}, text: That one asks what a clock shows — it is Clock times.}
+              otherwise: "Look again: where do two people get older?"
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            bars:
+              things:
+                candle: {picture: candle}
+              groups:
+                - {id: nora, label: Nora, items: {candle: 13}, room: 20}
+                - {id: max, label: Max, items: {candle: 8}, room: 15}
+              rows: bands
+              options:
+                - {id: "5", label: "5"}
+                - {id: "13", label: "13"}
+                - {id: "18", label: "18"}
+                - {id: "21", label: "21"}
+            operations:
+              year: {most: 7}
+            goal: {age: {who: nora, in: 5}}
+          key: 18
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Max is 8 and Nora is 13. When Max is 13, how old will Nora be?
+            instruction: Tap “+1” until Max is 13.
+            lines: [Max and Nora from the riddle! Let the years pass until Max is 13.]
+            leading_question: Max has 8 candles. Count on to 13.
+            praise: Max is 13. And Nora? She got older too.
+            view: {scene: box, moves: [], hidden: [option-5, option-13, option-18, option-21]}
+            hint: {handle: highlight, arguments: {parts: [year]}}
+            state:
+              state: {years: 5, chosen: null}
+              wrong:
+                - state: {years: 0, chosen: null}
+                  text: "Tap “+1” under the rows: a year passes for both."
+                - state: {years: 1, chosen: null}
+                  text: Max is not 13 yet. Tap “+1” again.
+                - state: {years: 2, chosen: null}
+                  text: Max is not 13 yet. Tap “+1” again.
+                - state: {years: 3, chosen: null}
+                  text: Max is not 13 yet. Tap “+1” again.
+                - state: {years: 4, chosen: null}
+                  text: Max is not 13 yet. Tap “+1” again.
+                - state: {years: 6, chosen: null}
+                  text: Max is past 13. Tap “−1” to go back.
+                - state: {years: 7, chosen: null}
+                  text: Max is past 13. Tap “−1” to go back.
+              otherwise: "That is years ago. Max gets older: tap “+1”."
+          - stage: box
+            statement:
+              - text: Max is 8 and Nora is 13. When Max is 13, how old will Nora be?
+            instruction: Tap how old Nora will be.
+            lines: [Max is 13 now. So how old is Nora?]
+            leading_question: Nora’s full line is 10 candles. How many more has she under the dashed line?
+            praise: "18! Nora got 5 years older too."
+            view: {scene: box, moves: [{year: {count: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [nora-11]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-5, option-13, option-18, option-21]
+              places:
+                - {place: option-18, mark: loop}
+              wrong:
+                - {place: option-13, mark: loop, trap: true, text: Nora is 13 now. Those 5 years pass for her too.}
+                - {place: option-21, mark: loop, text: "21 is 13 and 8 together. Count Nora’s candles."}
+                - {place: option-5, mark: loop, text: "5 is how many years go by. How old is Nora then?"}
+              otherwise: Count all of Nora’s candles.
+          - stage: box
+            lines: [Why 18? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{year: {count: 5}}]}
+            fork:
+              options:
+                - text: "13: Max caught up with her"
+                  feedback: "Max can’t catch up: each year Nora has a birthday too."
+                - text: "18: both got 5 years older, so she is still 5 years older"
+                  right: true
+                  feedback: That’s it — a year passes for everybody, so the gap never changes.
+                - text: "21: 13 and 8 together"
+                  feedback: That is their sum now. The question asks about Nora alone.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — a year passes for everybody, so the gap never changes.

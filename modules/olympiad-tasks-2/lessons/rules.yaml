@@ -1,0 +1,317 @@
+# The lesson of the topic rules of grade 2, written by hand in the form of grade 1's: the Riddle on
+# Tom's machine "−4, then double" that gave 80, the Key on the machine "+18, then double" that gave
+# 60 and the Fork on the machine "double, then +12" that gave 52, all of the widget kind expr, the
+# four tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# machine again. The child taps the box the number met last and the number that went in, rung by the
+# program, fills the machine's tile and turned boxes by the widget's own taps, and tries numbers in
+# the tutor's panel; the program judges each step by its expected marks, by the widget's state or by
+# the picks, at once and with no AI; the pen is the child's own and nothing reads it. The Key lays
+# one scene for its four steps: the first three hide the turned boxes and the operations, the first
+# the numbers too, and the Box's first step hides its numbers, as a step shows no part that only a
+# later step takes; a part hidden keeps its room, so nothing moves. The Key's second step has a goal
+# of its own, the middle tile, and its fourth the turned machine. The scenes of expr are those of the
+# lesson of rules of grade 2 among the vectors of the kind in the release of widgets the module pins,
+# and modules' gate proves the key of each scene by its kind solver.
+id: rules
+title: Follow the rule
+skills: [rules]
+class: follow-the-rule
+technique: work-backwards
+for_adult:
+  idea: "To find what went into a machine, walk it backwards: start from what came out and undo the boxes, the last box first. Add turns into take away, double into halve. The order matters once a box doubles or halves."
+  drawing:
+    text: Write the machine again backwards — 60 → halve → 30 → −18 → 12 —, each box turned into the one that undoes it.
+  ask:
+    - Which box did the number meet last?
+    - What undoes double?
+    - "Check it: run your number forwards."
+  mistakes:
+    - mistake: Undoes from the first box
+      say: “Which box came last?”
+    - mistake: Does a box again on the way back, where it must do the opposite
+      say: “What undoes this box?”
+    - mistake: Stops after one box
+      say: “Is there another box to go back through?”
+    - mistake: Leaves out a box in the middle
+      say: “Did you undo every box?”
+    - mistake: Loses a ten when a sum goes past one
+      say: “Count on in tens, then in ones.”
+  avoid:
+    - run the machine for the child
+    - say the opposite of each box before the child tries
+    - say the answer
+  game: Be a machine for each other — “I double, then add 5.” The child says a number, you say what comes out. Then swap — you say what came out, and the child finds what went in.
+  praise: The way, not the answer — “You undid the last box first.”
+segments:
+  - interactive:
+      kind: expr
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            chain: {ops: ["-4", double], tiles: ["?", null, 80]}
+            box: [40, 42, 44, 84]
+            goal: {tile: tile-1}
+          key: 44
+        key:
+          scene:
+            chain: {ops: ["+18", double], tiles: ["?", null, 60]}
+            turned: [null, null]
+            box: [12, 21, 30, 42, "-18", halve, double]
+            goal: {tile: tile-1}
+          key: 12
+        fork:
+          scene:
+            chain: {ops: [double, "+12"], tiles: ["?", null, 52]}
+            suppose: true
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: A number went into Tom’s machine. The first box takes away 4, the second doubles it, and 80 came out. What number went in?
+            instruction: Tap your guess among the options.
+            lines: ["This is Tom’s number machine! Its boxes add, take away, double or halve. 80 came out — which number went in? Just guess — there is no score for this one."]
+            leading_question: "Try a number: what would the boxes do to it?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [op-1, op-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: A number went into Tom’s machine. The first box adds 18, the second doubles it, and 60 came out. What number went in?
+            instruction: Tap the box the number met last.
+            lines: ["Let’s find what went in. Going back, where do we start? Follow the arrows and tap the box the number met last."]
+            leading_question: Put your finger on 60. Which box is just before it?
+            praise: Yes — double was the last box. Going back, we start there.
+            view: {scene: key, moves: [], hidden: [turn-op-1, turn-op-2, box-take-18, box-halve, box-double, box-12, box-21, box-30, box-42]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2, tile-3]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "+18 came first. Follow the arrows to the end."}
+                - {place: tile-3, mark: loop, text: "That is what came out. Which box made it?"}
+              otherwise: Follow the arrows to the end. Which box is last?
+          - stage: key
+            role: try
+            statement:
+              - text: A number went into Tom’s machine. The first box adds 18, the second doubles it, and 60 came out. What number went in?
+            instruction: Tap the middle tile, then the number that went into double.
+            lines: ["Going back through double: which number doubled to make 60? Tap the middle tile, then a number among the options."]
+            leading_question: What is the opposite of double?
+            praise: "30! Double 30 is 60 — it fits."
+            view: {scene: key, moves: [], hidden: [turn-op-1, turn-op-2, box-take-18, box-halve, box-double]}
+            hint: {handle: highlight, arguments: {parts: [op-2]}}
+            state:
+              state: {filled: {tile-2: 30}, chosen: null}
+              goal: {tile: tile-2}
+              key: 30
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: Tap the empty middle tile, then a number among the options.
+                - state: {filled: {tile-2: 42}, chosen: null}
+                  text: "42 is 60 take away 18. The last box comes first: undo double."
+                - state: {filled: {tile-2: 12}, chosen: null}
+                  text: That is both boxes at once. Go back through double alone.
+                - state: {filled: {tile-2: 21}, chosen: null}
+                  text: Double 21 is 42, not 60. Which number doubles to 60?
+              otherwise: "Only the middle tile for now: which number went into double? To take a card off, tap its tile, then the same card."
+          - stage: key
+            role: conclude
+            statement:
+              - text: A number went into Tom’s machine. The first box adds 18, the second doubles it, and 60 came out. What number went in?
+            instruction: Tap the number that went in.
+            lines: [Now go back through the first box too. Which number went in? Tap it among the options.]
+            leading_question: Now go back through +18. What is its opposite?
+            praise: "12! 12 and 18 is 30, and double 30 is 60."
+            view:
+              scene: key
+              moves: [{fill: {at: tile-2, card: 30}}]
+              hidden: [turn-op-1, turn-op-2, box-take-18, box-halve, box-double]
+            hint: {handle: highlight, arguments: {parts: [op-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-12, box-21, box-30, box-42]
+              places:
+                - {place: op-2, mark: loop}
+                - {place: box-12, mark: loop}
+              wrong:
+                - {place: box-21, mark: loop, trap: true, text: "That takes 18 off first, then halves. The other way round: halve first."}
+                - {place: box-30, mark: loop, text: "That is the middle tile. One more box to go back."}
+                - {place: box-42, mark: loop, text: "That takes 18 off 60 and skips double. Start at 30 in the middle tile."}
+              otherwise: Go back through +18. What went in?
+          - stage: key
+            role: record
+            statement:
+              - text: A number went into Tom’s machine. The first box adds 18, the second doubles it, and 60 came out. What number went in?
+            instruction: Tap each turned box, then the card that undoes the box above it.
+            lines: ["Now like in your notebook: write Tom’s machine backwards. Under each box goes the box that undoes it."]
+            leading_question: Say the box above aloud, then its opposite.
+            praise: "60 → halve → 30 → −18 → 12. The machine, backwards!"
+            view:
+              scene: key
+              moves: [{fill: {at: tile-2, card: 30}}]
+            hint: {handle: highlight, arguments: {parts: [turn-op-2]}}
+            state:
+              state: {filled: {tile-2: 30, turn-op-1: "-18", turn-op-2: halve}, chosen: null}
+              goal: {turned: true}
+              key: 2
+              wrong:
+                - state: {filled: {tile-2: 30}, chosen: null}
+                  text: Tap an empty turned box, then a card among the options.
+                - state: {filled: {tile-2: 30, turn-op-1: "-18", turn-op-2: double}, chosen: null}
+                  text: "Going back, do the opposite: double turns into halve."
+                - state: {filled: {tile-2: 30, turn-op-1: halve, turn-op-2: "-18"}, chosen: null}
+                  text: Each turned box undoes the box above it. What undoes +18?
+                - state: {filled: {tile-2: 30, turn-op-2: halve}, chosen: null}
+                  text: One box is still empty.
+                - state: {filled: {tile-2: 30, turn-op-1: "-18"}, chosen: null}
+                  text: One box is still empty.
+              otherwise: Under each box, put the one that undoes it. To take a card off, tap its box, then the same card.
+          - stage: fork
+            statement:
+              - text: "A number went into the machine: double, then +12, and 52 came out. Which number went in?"
+            instruction: Which number went in? Tap one in the tutor’s panel — the machine runs it.
+            lines: ["Let’s try numbers in! Choose one, and Tom’s machine runs it through."]
+            leading_question: Which number would come out as 52? Try one.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tile-1]}}
+            fork:
+              options:
+                - text: "14"
+                  move: {suppose: {number: 14}}
+                  feedback: "14 comes out as 40, not 52."
+                - text: "20"
+                  move: {suppose: {number: 20}}
+                  right: true
+                  feedback: "20, then 40, then 52. It fits!"
+                - text: "40"
+                  move: {suppose: {number: 40}}
+                  feedback: "40 comes out as 92, not 52."
+          - stage: fork
+            statement:
+              - text: "A number went into the machine: double, then +12, and 52 came out. Which number went in?"
+            instruction: Going back, which box do you undo first? Tap it.
+            lines: ["20 fits! Now walk back from 52. Which box do you undo first? Tap it."]
+            leading_question: Start at 52 and walk back.
+            praise: "+12 first: 52 take away 12 is 40, and half of 40 is 20. The last box comes first."
+            view: {scene: fork, moves: [{suppose: {number: 20}}]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "Double was first in the machine. Going back, which comes first?"}
+              otherwise: Start at 52 and walk back.
+  - task: rules-expr-ducks-fly-off-pond
+  - task: rules-expr-covered-tile-halve
+  - task: rules-expr-uma-three-boxes-back
+  - task: rules-expr-shells-found-halved-gift
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: patterns, label: What comes far along the row}, {id: rules, label: Follow the rule}, {id: shape-sums, label: Shapes stand for numbers}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Red, red, blue, red, red, blue, … Which colour is bead 20?", signs: {class: patterns}}
+                  - {id: th1, text: "A robot doubles every number it gets, then adds 3. It gave back 23. Which number did it get?", signs: {class: rules}}
+                  - {id: th2, text: "Two circles make 36. Which number is a circle?", signs: {class: shape-sums}}
+            choose: {}
+            goal: {signs: {sign: class, is: rules}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for something that changes a number — and a question of what went in or came out.
+            praise: Yes! A robot that doubles and adds 3 is a machine, and it asks what went in.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one finds bead 20 in a row — it is What comes far along the row."}
+                - {state: {chosen: [th2]}, text: "That one finds what a shape stands for — it is Shapes stand for numbers."}
+              otherwise: "Look again: which one changes a number?"
+  - interactive:
+      kind: expr
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            chain: {ops: ["-4", double], tiles: ["?", null, 80]}
+            box: [40, 42, 44, 84]
+            goal: {tile: tile-1}
+          key: 44
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: A number went into Tom’s machine. The first box takes away 4, the second doubles it, and 80 came out. What number went in?
+            instruction: Tap the box the number met last.
+            lines: ["The riddle’s machine again! Going back, where do we start? Tap that box."]
+            leading_question: Which box is just before 80?
+            praise: Yes — double was the last box.
+            view: {scene: box, moves: [], hidden: [box-40, box-42, box-44, box-84]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2, tile-3]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "Which box did the number meet last? Follow the arrows."}
+                - {place: tile-3, mark: loop, text: "80 came out. Which box made it?"}
+              otherwise: Which box is just before 80?
+          - stage: box
+            statement:
+              - text: A number went into Tom’s machine. The first box takes away 4, the second doubles it, and 80 came out. What number went in?
+            instruction: Tap the number that went in.
+            lines: [Now walk back through both boxes. Which number went in? Tap it.]
+            leading_question: Go back through every box, not only the last.
+            praise: "44! 44 take away 4 is 40, and double 40 is 80."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [op-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-40, box-42, box-44, box-84]
+              places:
+                - {place: op-2, mark: loop}
+                - {place: box-44, mark: loop}
+              wrong:
+                - {place: box-42, mark: loop, trap: true, text: "That undoes −4 first. Undo double first: halve 80, then add 4."}
+                - {place: box-40, mark: loop, text: "That is the middle tile. One more box to go back."}
+                - {place: box-84, mark: loop, text: "+4 undoes −4, yes. And what undoes double?"}
+              otherwise: Go back through every box, not only the last.
+          - stage: box
+            lines: [Why 44? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "I went back from the end: halve 80, then add 4."
+                  right: true
+                  feedback: That’s it — from the end, the opposite of each box.
+                - text: I undid −4 first, then halved.
+                  feedback: The number met double last. Undo double first.
+                - text: I guessed.
+                  feedback: "A guess is a start! Check it: run 44 through the machine."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — from the end, the opposite of each box.

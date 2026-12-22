@@ -1,0 +1,62 @@
+# A task of On your own of the lesson digits, written by hand on the widget kind sums, the twin of
+# the topic's task digits-column-sum-boxes: the widget draws the column 43 + 25 with both cells of
+# the answer empty and the box of digits, and the child may fill the column for their own work
+# before tapping a number beside the sheet, once a touch on a task of a choice reaches the widget,
+# spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: digits-sums-sum-boxes
+statement:
+  - text: Sam adds two numbers in a column. What number goes in the empty boxes?
+unknown: The sum of 43 and 25.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[4, 3], [2, 5]], result: [null, null]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {number: result}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["18", "43", "68", "69", "86"]
+        check:
+          kind: choice
+          key: "68"
+          option_keys:
+            - {option: "18", key: 18}
+            - {option: "43", key: 43}
+            - {option: "68", key: 68}
+            - {option: "69", key: 69}
+            - {option: "86", key: 86}
+          trap_values:
+            - value: "18"
+              trap: wrong-operation
+              text: This is a plus sign, so add.
+            - value: "86"
+              trap: swapped-digits
+              text: Write the ones on the right.
+            - value: "43"
+              trap: number-from-text
+              text: That is the top number.
+            - value: "69"
+              trap: off-by-one
+              text: "Add the ones again: three and five."
+    simpler_case: Add 21 and 14 in a column. What is the sum?
+leading_question: What do the ones, 3 and 5, add up to?
+techniques:
+  - ones-first
+  - split-tens-ones
+class: count-tens-and-ones
+leak_phrases:
+  - "68"
+  - sixty-eight
+solution:
+  - text: "Add the ones first: 3 + 5 = 8. Then the tens: 4 + 2 = 6. So 43 + 25 = 68."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 1

@@ -1,0 +1,70 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-bike-ride-hour-on: the widget draws the clock at 9:40, when the ride
+# starts, which turns by its buttons, five minutes a hop. The child may draw on the sheet for their
+# own work, and turn the clock once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked, and the answer is an option tapped
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver
+# and maps the proof to the option whose option key it is.
+id: clocks-cycle-bike-ride-hour-on
+statement:
+  - text: Jamal starts a long bike ride at the time on the clock. He rides for 1 hour 20 minutes. At what time does he stop?
+givens:
+  - He rides for 1 hour 20 minutes
+unknown: The time when Jamal stops.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "9:40"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A], minutes: 5}
+    goal: {later: {from: A, minutes: [60, 20]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["8:20", "10:00", "10:60", "11:00", "12:00"]
+        check:
+          kind: choice
+          key: "11:00"
+          option_keys:
+            - {option: "8:20", key: [8, 20]}
+            - {option: "10:00", key: [10, 0]}
+            - {option: "10:60", key: [10, 60]}
+            - {option: "11:00", key: [11, 0]}
+            - {option: "12:00", key: [12, 0]}
+          trap_values:
+            - value: "10:00"
+              trap: missed-case
+              text: The ride has a whole hour too.
+            - value: "10:60"
+              trap: past-sixty
+              text: An hour stops at sixty minutes.
+            - value: "12:00"
+              trap: misread-hands
+              text: The short hand has not reached ten.
+            - value: "8:20"
+              trap: reversed-relation
+              text: "He stops after he starts: count on."
+    simpler_case: "Jamal starts at 9:40 and rides for 1 hour. When does he stop?"
+leading_question: What time is it 1 hour after the clock's time?
+techniques:
+  - count-in-steps
+  - draw
+class: count-on-the-clock
+leak_phrases:
+  - "11 o'clock"
+  - eleven o'clock
+  - "at 11:00"
+solution:
+  - text: "The clock shows 9:40. 1 hour on is 10:40. 20 minutes more is 11:00."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 2

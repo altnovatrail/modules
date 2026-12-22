@@ -1,0 +1,376 @@
+# The lesson of the topic balance of grade 2, written by hand in the form of grade 1's: the Riddle on
+# a melon, a pear and apples, the Key on a watermelon, a pineapple and oranges and the Fork on a
+# coconut and kiwis, all on the level balances of the widget kind balance, the four tasks of On your
+# own, Recognize over cards of the kind cards, then the Box on the Riddle's balances again. The child
+# taps the fruit on both balances and the numbers, rung by the program, swaps a fruit on the balance
+# of the "?" by the widget's own two taps, and tries what to take off in the tutor's panel; the
+# program judges each step by its expected marks, by the widget's state or by the picks, at once and
+# with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for its four
+# steps, its "?" hidden with its room kept until the second, and its scene keeps the two balances as
+# laid, so the rings of the first step stay on their fruit; its second step has a goal of its own,
+# one watermelon swapped and one still there. The Fork's second step lays the balance as at first, as
+# the right pick would show the answer on it. The scenes of balance are those of the lesson of
+# balance of grade 2 among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves the key of each scene by its kind solver. A state lists the things of a pan in
+# the order of their names, as the widget reports them: it takes the order of the scene's things,
+# whose names the module's package sorts.
+id: balance
+title: Follow the balances
+skills: [balance]
+class: follow-the-balances
+technique: swap
+for_adult:
+  idea: A level balance says “weighs as much as”. Put in a thing’s place what balances it on another balance, and the balance stays level. Swap until one kind of thing is left, then count. Taking the same thing off both pans keeps it level too.
+  drawing:
+    text: "Write each balance with “=”, and swap step by step: watermelon = pineapple + 3 = 6 + 3 = 9 oranges."
+  ask:
+    - What does this balance say, as a sentence?
+    - Which balance weighs this thing alone?
+    - What is left on the pan after the swap?
+  mistakes:
+    - mistake: Forgets the things beside the one swapped
+      say: “What else is on that pan?”
+    - mistake: Stops after the first swap
+      say: “Is there still a thing that is not an orange?”
+    - mistake: Counts for one when the question asks for two
+      say: “How many watermelons does the question ask about?”
+    - mistake: Takes things off one pan only
+      say: “Is the balance still level?”
+    - mistake: Swaps a thing but counts it as well
+      say: "“It is gone from the pan: what came in its place?”"
+  avoid:
+    - say how many it comes to
+    - swap for the child
+    - talk of grams
+  game: Make a balance of a coat hanger and two bags. A big spoon balances 3 small ones — how many small spoons balance 2 big ones? Check with real spoons.
+  praise: The way, not the answer — “You swapped it all the way.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              melon: {picture: melon, name: melon}
+              pear: {picture: pear, name: pear}
+              apple: {picture: apple, name: apple}
+            balances:
+              - {left: [{thing: melon}], right: [{thing: pear}, {thing: apple, count: 3}], tilt: level}
+              - {left: [{thing: pear}], right: [{thing: apple, count: 4}], tilt: level}
+            box: [3, 4, 7, 11]
+            goal: {count: apple, as: [{thing: melon}]}
+          key: 7
+        key:
+          scene:
+            things:
+              watermelon: {picture: watermelon, name: watermelon}
+              pineapple: {picture: pineapple, name: pineapple}
+              orange: {picture: orange, name: orange}
+            balances:
+              - {left: [{thing: watermelon}], right: [{thing: pineapple}, {thing: orange, count: 3}], tilt: level}
+              - {left: [{thing: pineapple}], right: [{thing: orange, count: 6}], tilt: level}
+            moves: [swap]
+            fixed: true
+            box: [3, 6, 9, 18]
+            goal: {count: orange, as: [{thing: watermelon, count: 2}]}
+          key: [18]
+        fork:
+          scene:
+            things:
+              coconut: {picture: coconut, name: coconut}
+              kiwi: {picture: kiwi, name: kiwi}
+            balances:
+              - {left: [{thing: coconut}, {thing: kiwi, count: 6}], right: [{thing: kiwi, count: 11}], tilt: level}
+            moves: ["off"]
+            suppose: true
+            box: [5, 6, 11, 17]
+            goal: {count: kiwi, as: [{thing: coconut}]}
+          key: [5]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Tom helps at the fruit stall. The old balance has no weights. How many apples weigh as much as the melon?
+            instruction: "Tap the number you think is right."
+            lines: ["The balance has no weights — only fruit against fruit. How many apples weigh as much as the melon? Just guess — there is no score for this one."]
+            leading_question: "Which fruit is on both balances?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: How many oranges weigh as much as 2 watermelons?
+            instruction: "Tap the fruit that links the balances — on each of them."
+            lines: ["Both balances are level: each says “weighs as much as”. One fruit links them — not the oranges, we count those. Tap it on each balance."]
+            leading_question: "Balance 2 weighs one fruit alone. Where else is it?"
+            praise: "Yes — the pineapple links them: balance 2 says what it weighs."
+            view: {scene: key, moves: [], hidden: [asked, number-3, number-6, number-9, number-18]}
+            hint: {handle: highlight, arguments: {parts: [b2]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left-watermelon, b1-right-pineapple, b1-right-orange-1, b1-right-orange-2, b1-right-orange-3, b2-left-pineapple, b2-right-orange-1, b2-right-orange-2, b2-right-orange-3, b2-right-orange-4, b2-right-orange-5, b2-right-orange-6]
+              places:
+                - {place: b1-right-pineapple, mark: loop}
+                - {place: b2-left-pineapple, mark: loop}
+              wrong:
+                - {place: b1-left-watermelon, mark: loop, text: "The watermelon is on balance 1 only. Which fruit do you see on both balances?"}
+                - {place: b1-right-orange-1, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b1-right-orange-2, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b1-right-orange-3, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-1, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-2, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-3, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-4, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-5, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-right-orange-6, mark: loop, text: "We count the oranges. Which other fruit is on both balances?"}
+                - {place: b2-left-pineapple, mark: none, text: "The pineapple is on balance 2 too. Tap it there as well."}
+                - {place: b1-right-pineapple, mark: none, text: "The pineapple is on balance 1 too. Tap it there as well."}
+              otherwise: "Which fruit links the balances? Tap it on each."
+          - stage: key
+            role: try
+            statement:
+              - text: How many oranges weigh as much as 2 watermelons?
+            instruction: "Swap one watermelon on «?». Tap it, then the same fruit where a balance weighs it alone."
+            lines: ["The «?» balance holds the 2 watermelons. Tap a watermelon on its right pan, then the watermelon on balance 1: it swaps for what balances it. Then swap the pineapple the same way."]
+            leading_question: "What does balance 1 put in a watermelon’s place?"
+            praise: "Yes: one watermelon became the pineapple’s oranges and 3 more."
+            view: {scene: key, moves: [], hidden: [number-3, number-6, number-9, number-18]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            state:
+              state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 9}, {thing: watermelon, count: 1}]}
+              goal: {count: orange, as: [{thing: watermelon, count: 2}], beside: [{thing: watermelon}]}
+              key: [9]
+              wrong:
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: watermelon, count: 2}]}
+                  text: "Tap a watermelon on the right pan of «?», then the watermelon on balance 1."
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 3}, {thing: pineapple, count: 1}, {thing: watermelon, count: 1}]}
+                  text: "The pineapple is still there. Balance 2 says what it weighs: swap it too."
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 6}, {thing: pineapple, count: 2}]}
+                  text: "You swapped both watermelons. Take the moves back with Undo, and swap one all the way."
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 12}, {thing: pineapple, count: 1}]}
+                  text: "You swapped both watermelons. Take the moves back with Undo, and swap one all the way."
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 18}]}
+                  text: "You swapped both watermelons. Take the moves back with Undo, and swap one all the way."
+              otherwise: "Swap one watermelon until only oranges are beside the other."
+          - stage: key
+            role: conclude
+            statement:
+              - text: How many oranges weigh as much as 2 watermelons?
+            instruction: "Tap how many oranges weigh as much as one watermelon."
+            lines: ["Look at the right pan of «?»: one watermelon has turned into oranges. How many?"]
+            leading_question: "Balance 1: a pineapple and 3 oranges. And the pineapple is …?"
+            praise: "9! The pineapple is 6 oranges, and 3 more beside it."
+            view: {scene: key, moves: [{swap: watermelon, balance: "?", by: 1}, {swap: pineapple, balance: "?", by: 2}]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-3, number-6, number-9, number-18]
+              places:
+                - {place: b1-right-pineapple, mark: loop}
+                - {place: b2-left-pineapple, mark: loop}
+                - {place: number-9, mark: loop}
+              wrong:
+                - {place: number-6, mark: loop, trap: true, text: "6 oranges are the pineapple alone. The 3 oranges beside it count too."}
+                - {place: number-3, mark: loop, text: "3 are only the oranges beside the pineapple. Add the pineapple’s 6."}
+                - {place: number-18, mark: loop, text: "18 is for two watermelons. How many for one?"}
+              otherwise: "Count the oranges one watermelon turned into."
+          - stage: key
+            role: record
+            statement:
+              - text: How many oranges weigh as much as 2 watermelons?
+            instruction: "Swap the second watermelon too, until only oranges are on the right pan."
+            lines: ["The question asks about 2 watermelons. Swap the second one the same way."]
+            leading_question: "Swap it as you did the first: the watermelon, then the pineapple."
+            praise: "2 watermelons weigh as much as 18 oranges: 9 and 9 more."
+            view: {scene: key, moves: [{swap: watermelon, balance: "?", by: 1}, {swap: pineapple, balance: "?", by: 2}]}
+            hint: {handle: highlight, arguments: {parts: [asked-right-watermelon]}}
+            state:
+              state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 18}]}
+              wrong:
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 9}, {thing: watermelon, count: 1}]}
+                  text: "The second watermelon is still on the pan. Swap it as you did the first."
+                - state: {balances: [{left: [{thing: watermelon, count: 1}], right: [{thing: orange, count: 3}, {thing: pineapple, count: 1}]}, {left: [{thing: pineapple, count: 1}], right: [{thing: orange, count: 6}]}], asked: [{thing: orange, count: 12}, {thing: pineapple, count: 1}]}
+                  text: "One pineapple is left. Balance 2 says what it weighs."
+              otherwise: "Swap until only oranges are on the right pan of «?»."
+          - stage: fork
+            statement:
+              - text: How many kiwis weigh as much as the coconut?
+            instruction: "What do you take off? Try each in the tutor’s panel."
+            lines: ["Six kiwis sit beside the coconut. Try each way: the balance shows if it stays level."]
+            leading_question: "Does a balance stay level when one pan alone changes?"
+            view: {scene: fork, moves: [], hidden: [number-5, number-6, number-11, number-17]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            fork:
+              options:
+                - text: "6 kiwis off the left pan"
+                  move: {suppose: {take: kiwi, from: left, balance: 1, count: 6}}
+                  feedback: "The balance tips: only the left pan lost kiwis."
+                - text: "6 kiwis off each pan"
+                  move: {"off": kiwi, balance: 1, count: 6}
+                  right: true
+                  feedback: "The balance stays level: the same came off both pans."
+                - text: "6 more kiwis on the right pan"
+                  move: {suppose: {put: kiwi, "on": right, balance: 1, count: 6}}
+                  feedback: "The balance tips: kiwis went on one pan only."
+          - stage: fork
+            statement:
+              - text: How many kiwis weigh as much as the coconut?
+            instruction: "Tap how many kiwis weigh as much as the coconut."
+            lines: ["Six came off each pan. How many kiwis weigh as much as the coconut?"]
+            leading_question: "Take 6 off the right pan’s 11 too: what is left?"
+            praise: "5 kiwis: the 6 beside the coconut went, and 6 of the 11 went with them."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-5, number-6, number-11, number-17]
+              places:
+                - {place: number-5, mark: loop}
+              wrong:
+                - {place: number-11, mark: loop, trap: true, text: "11 is all the kiwis on the right. Six of them balance the six beside the coconut."}
+                - {place: number-17, mark: loop, text: "You added 6 to 11. Take the same off both pans instead."}
+                - {place: number-6, mark: loop, text: "6 came off each pan. How many kiwis are left on the right?"}
+              otherwise: "Take the same off both pans: what is left against the coconut alone?"
+  - task: balance-balance-trophies-medals
+  - task: balance-balance-magnet-bell-die-key
+  - task: balance-balance-lorry-buses-cars
+  - task: balance-balance-clock-lantern-dice
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: balance, label: Follow the balances}, {id: shape-sums, label: Shapes stand for numbers}, {id: legs-and-ears, label: "Heads, legs and wheels"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: A pie weighs as much as 3 buns. How many buns weigh as much as 2 pies?, signs: {class: balance}}
+                  - {id: th1, text: Two hearts make 14. Which number is a heart?, signs: {class: shape-sums}}
+                  - {id: th2, text: How many wheels do 6 bikes have?, signs: {class: legs-and-ears}}
+            choose: {}
+            goal: {signs: {sign: class, is: balance}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for things that weigh the same, and “how many …?”."
+            praise: "Yes! One thing weighs as much as some others, and “how many weigh as much as …?”."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one finds what a shape stands for — it is Shapes stand for numbers.}
+                - {state: {chosen: [th2]}, text: "That one counts wheels in equal groups — it is Heads, legs and wheels."}
+              otherwise: "Look again: which one tells what weighs as much as what?"
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              melon: {picture: melon, name: melon}
+              pear: {picture: pear, name: pear}
+              apple: {picture: apple, name: apple}
+            balances:
+              - {left: [{thing: melon}], right: [{thing: pear}, {thing: apple, count: 3}], tilt: level}
+              - {left: [{thing: pear}], right: [{thing: apple, count: 4}], tilt: level}
+            moves: [swap]
+            fixed: true
+            box: [3, 4, 7, 11]
+            goal: {count: apple, as: [{thing: melon}]}
+          key: [7]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: How many apples weigh as much as the melon?
+            instruction: "Tap the fruit that links the balances — on each of them."
+            lines: ["The riddle’s balances again! Tap the fruit that links them first."]
+            leading_question: "Balance 2 weighs one fruit alone. Where else is it?"
+            praise: "Yes — the pear links them."
+            view: {scene: box, moves: [], hidden: [asked, number-3, number-4, number-7, number-11]}
+            hint: {handle: highlight, arguments: {parts: [b2]}}
+            marks:
+              tap: loop
+              tap_on: [b1-left-melon, b1-right-pear, b1-right-apple-1, b1-right-apple-2, b1-right-apple-3, b2-left-pear, b2-right-apple-1, b2-right-apple-2, b2-right-apple-3, b2-right-apple-4]
+              places:
+                - {place: b1-right-pear, mark: loop}
+                - {place: b2-left-pear, mark: loop}
+              wrong:
+                - {place: b1-left-melon, mark: loop, text: "The melon is on balance 1 only. Which fruit do you see on both balances?"}
+                - {place: b1-right-apple-1, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b1-right-apple-2, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b1-right-apple-3, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b2-right-apple-1, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b2-right-apple-2, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b2-right-apple-3, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b2-right-apple-4, mark: loop, text: "We count the apples. Which other fruit is on both balances?"}
+                - {place: b2-left-pear, mark: none, text: "The pear is on balance 2 too. Tap it there as well."}
+                - {place: b1-right-pear, mark: none, text: "The pear is on balance 1 too. Tap it there as well."}
+              otherwise: "Which fruit links the balances? Tap it on each."
+          - stage: box
+            statement:
+              - text: How many apples weigh as much as the melon?
+            instruction: "Swap the melon on «?» until only apples are left."
+            lines: ["Now swap: the melon on «?», then the pear."]
+            leading_question: "What does balance 1 put in the melon’s place?"
+            praise: "Only apples are left on the right pan."
+            view: {scene: box, moves: [], hidden: [number-3, number-4, number-7, number-11]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            state:
+              state: {balances: [{left: [{thing: melon, count: 1}], right: [{thing: apple, count: 3}, {thing: pear, count: 1}]}, {left: [{thing: pear, count: 1}], right: [{thing: apple, count: 4}]}], asked: [{thing: apple, count: 7}]}
+              wrong:
+                - state: {balances: [{left: [{thing: melon, count: 1}], right: [{thing: apple, count: 3}, {thing: pear, count: 1}]}, {left: [{thing: pear, count: 1}], right: [{thing: apple, count: 4}]}], asked: [{thing: melon, count: 1}]}
+                  text: "Tap the melon on the right pan of «?», then the melon on balance 1."
+                - state: {balances: [{left: [{thing: melon, count: 1}], right: [{thing: apple, count: 3}, {thing: pear, count: 1}]}, {left: [{thing: pear, count: 1}], right: [{thing: apple, count: 4}]}], asked: [{thing: apple, count: 3}, {thing: pear, count: 1}]}
+                  text: "The pear is still there. Balance 2 says what it weighs: swap it too."
+              otherwise: "Swap until only apples are on the right pan of «?»."
+          - stage: box
+            statement:
+              - text: How many apples weigh as much as the melon?
+            instruction: "Tap how many apples weigh as much as the melon."
+            lines: ["Count the apples on the right pan of «?»."]
+            leading_question: "How many apples are on the right pan of «?» now?"
+            praise: "7! The pear is 4 apples, and 3 more beside it."
+            view: {scene: box, moves: [{swap: melon, balance: "?", by: 1}, {swap: pear, balance: "?", by: 2}]}
+            hint: {handle: highlight, arguments: {parts: [asked-right]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-3, number-4, number-7, number-11]
+              places:
+                - {place: b1-right-pear, mark: loop}
+                - {place: b2-left-pear, mark: loop}
+                - {place: number-7, mark: loop}
+              wrong:
+                - {place: number-4, mark: loop, trap: true, text: "4 apples are the pear alone. The 3 apples beside it count too."}
+                - {place: number-3, mark: loop, text: "3 are only the apples beside the pear. Add the pear’s 4."}
+                - {place: number-11, mark: loop, text: "That counts the pear’s apples twice. Count them once."}
+              otherwise: "Count the apples on the right pan of «?»."
+          - stage: box
+            lines: ["Why 7? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{swap: melon, balance: "?", by: 1}, {swap: pear, balance: "?", by: 2}]}
+            fork:
+              options:
+                - text: "7: the pear is 4 apples, and 3 more beside it"
+                  right: true
+                  feedback: That’s it — swap the pear, and keep the apples beside it.
+                - text: "4: balance 2 says 4 apples"
+                  feedback: Balance 2 is the pear alone. What else is on the pan with it?
+                - text: "3: balance 1 has 3 apples"
+                  feedback: Those 3 lie beside the pear. And the pear is how many apples?
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — swap the pear, and keep the apples beside it.

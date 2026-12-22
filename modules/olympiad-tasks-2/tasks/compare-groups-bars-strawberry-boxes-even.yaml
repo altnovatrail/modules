@@ -1,0 +1,69 @@
+# A task of On your own of the lesson compare-groups, written by hand on the widget kind bars, the
+# twin of the topic's task compare-groups-strawberry-boxes-even: the widget draws the three
+# children's boxes of ten and their loose strawberries under them, in place of the topic's picture.
+# Its rows play no move, as the kind opens no box of ten. The child draws on the sheet for their
+# own work, nothing of it is checked, and the answer is an option tapped beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: compare-groups-bars-strawberry-boxes-even
+statement:
+  - text: Each box holds 10 strawberries. Ida, Omid and Yuna want the same number of strawberries each. They pass strawberries from one child to another. What is the fewest strawberries they must pass?
+unknown: The fewest strawberries to pass so that the three children have the same.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        strawberry: {picture: strawberry, packs: true}
+      groups:
+        - {id: ida, label: Ida, items: {strawberry: 45}}
+        - {id: omid, label: Omid, items: {strawberry: 25}}
+        - {id: yuna, label: Yuna, items: {strawberry: 29}}
+      rows: bands
+    goal: {even-out: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["10", "12", "20", "33", "99"]
+        check:
+          kind: choice
+          key: "12"
+          option_keys:
+            - {option: "10", key: 10}
+            - {option: "12", key: 12}
+            - {option: "20", key: 20}
+            - {option: "33", key: 33}
+            - {option: "99", key: 99}
+          trap_values:
+            - value: "10"
+              trap: missed-case
+              text: Make all three the same, Yuna too.
+            - value: "20"
+              trap: whole-difference
+              text: Then Omid would have the most.
+            - value: "33"
+              trap: answered-other-question
+              text: That is what each child ends with.
+            - value: "99"
+              trap: wrong-operation
+              text: That is all the strawberries together.
+    simpler_case: Ida has 7 strawberries, Omid 3 and Yuna 5. How many must be passed so each has 5?
+leading_question: How many strawberries will each child have at the end?
+techniques:
+  - try
+  - act-it-out
+class: compare-by-pairs
+leak_phrases:
+  - "12 strawberries"
+  - twelve strawberries
+  - pass 12
+solution:
+  - text: "There are 45 + 25 + 29 = 99 strawberries. 33 + 33 + 33 = 99, so each child must have 33. Only Ida has more: 45 − 33 = 12. Omid needs 8 and Yuna needs 4, and 8 + 4 = 12. They pass 12 strawberries."
+skills:
+  primary:
+    - compare-groups
+band: grade-2
+difficulty: 5

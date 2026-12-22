@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-fill-boxes-six-six
+statement:
+  - text: Fill each box with a digit so that the sum is right. No number starts with 0. In how many ways can you fill the boxes?
+  - picture: pictures/missing-digits-fill-boxes-six-six.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: an empty box, 6. The 2nd number: an empty box, 6. The sum: 7, an empty box."
+    width: 162
+    height: 192
+unknown: How many ways the boxes can be filled.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "3"
+              trap: missed-case
+              text: Swapped boxes make a new way.
+            - value: "4"
+              trap: missed-case
+              text: Both boxes may hold the same digit.
+            - value: "6"
+              trap: missed-carry
+              text: Did the ones carry a ten over?
+            - value: "7"
+              trap: leading-zero
+              text: A number never starts with zero.
+    simpler_case: "In _ + _ = 16, how many ways can the two boxes be filled?"
+leading_question: What must the two tens boxes add up to?
+techniques:
+  - ones-first
+  - list-in-order
+leak_phrases:
+  - "5 ways"
+  - five ways
+solution:
+  - text: "The ones: 6 + 6 = 12, so the answer ends in 2 and one ten is carried. The tens: the two boxes and 1 make 7, so the boxes add up to 6, and neither is 0. List them: 1 and 5, 2 and 4, 3 and 3, 4 and 2, 5 and 1. That is 5 ways."
+  - picture: pictures/missing-digits-fill-boxes-six-six-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 1, 6. The 2nd number: 5, 6. The sum: 7, 2. Small carried digits stand above the columns: 1 above the tens."
+    width: 162
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 5

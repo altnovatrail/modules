@@ -1,0 +1,71 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-yo-yo-paid-with-two-twenties: the widget lays the yo-yo
+# and its tag, a hand of two coins of 20, a till of five kinds and a tray of six, and plays take
+# with the goal of the change, so the tutor's showings work, with no option and no choose: the child
+# may lay the change in the tray for their own work once a touch on a task of a choice reaches the
+# widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked, and the answer
+# is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: coins-tree-yo-yo
+statement:
+  - text: "Elif pays for the yo-yo with both coins in her hand. How much does she get back?"
+unknown: How much money comes back to Elif.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: elif, look: hand, coins: [20, 20]}
+      goods:
+        - {id: yo-yo, picture: yo-yo, price: 33}
+      strip: [20, 10, 5, 2, 1]
+      tray: 6
+    moves: [take]
+    goal: {coins: {ask: change, good: yo-yo, paid: elif}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["7", "8", "13", "33", "73"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "7", key: 7}
+            - {option: "8", key: 8}
+            - {option: "13", key: 13}
+            - {option: "33", key: 33}
+            - {option: "73", key: 73}
+          trap_values:
+            - value: "13"
+              trap: smaller-from-larger
+              text: "Count up from the price to the coins."
+            - value: "73"
+              trap: wrong-operation
+              text: "Money comes back, so take away."
+            - value: "8"
+              trap: off-by-one
+              text: "Count up from the price, not with it."
+            - value: "33"
+              trap: number-from-text
+              text: "That is the price of the yo-yo."
+    simpler_case: "A yo-yo costs 8. Elif pays 10. How much does she get back?"
+leading_question: "How much money does Elif give?"
+techniques:
+  - work-backwards
+  - count-in-order
+class: pay-with-coins
+leak_phrases:
+  - "7 back"
+  - "seven back"
+  - "change is 7"
+  - "gets 7"
+solution:
+  - text: "Elif pays 20 and 20, so 40. Count up from 33 to 40: 34, 35, 36, 37, 38, 39, 40 is 7 steps. She gets 7 back."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 2

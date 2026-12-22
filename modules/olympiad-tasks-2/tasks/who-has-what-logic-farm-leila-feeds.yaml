@@ -1,0 +1,76 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-farm-leila-feeds: the widget draws the table of the four
+# children and the animals they feed and the row of the task's options. The child may put ticks and
+# crosses in the table with the pen for their own work; nothing of it is checked, and the answer is
+# an option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: who-has-what-logic-farm-leila-feeds
+statement:
+  - text: "Hiro, Leila, Siti and Bram help on a farm. Each feeds one animal: a goat, a cow, a pig or a horse. Bram feeds the cow. Leila and Siti wave to the child who feeds the pig. Siti does not feed the goat. Which animal does Leila feed?"
+givens:
+  - Each feeds one animal
+  - Bram feeds the cow
+  - Leila and Siti wave to the child who feeds the pig
+  - Siti does not feed the goat
+unknown: Which animal Leila feeds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: hiro, name: Hiro}, {id: leila, name: Leila}, {id: siti, name: Siti}, {id: bram, name: Bram}]
+    what: [{id: goat, picture: goat}, {id: cow, picture: cow}, {id: pig, picture: pig}, {id: horse, picture: horse}]
+    clues:
+      - {id: bram-cow, who: bram, has: cow}
+      - {id: leila-no-pig, who: leila, not: pig}
+      - {id: siti-no-pig, who: siti, not: pig}
+      - {id: siti-no-goat, who: siti, not: goat}
+    table: true
+    words: {untold: It cannot be told}
+    box: [cow, goat, horse, pig, untold]
+    goal: {match: {what: leila}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Cow, Goat, Horse, Pig, It cannot be told]
+        check:
+          kind: choice
+          key: Goat
+          option_keys:
+            - {option: Cow, key: [box-cow]}
+            - {option: Goat, key: [box-goat]}
+            - {option: Horse, key: [box-horse]}
+            - {option: Pig, key: [box-pig]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Cow
+              trap: answered-other-question
+              text: Bram feeds the cow.
+            - value: Horse
+              trap: answered-other-question
+              text: The horse is Siti's.
+            - value: Pig
+              trap: ignored-condition
+              text: The pig's feeder is not Leila.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Siti's animal first.
+    simpler_case: Eva and Ben feed a duck and a sheep, one each. Ben does not feed the duck. Which animal does Ben feed?
+leading_question: Which animal is left for Siti?
+techniques:
+  - make-a-table
+  - mark-off
+  - chain
+class: match-by-clues
+leak_phrases:
+  - Leila feeds the goat
+  - the goat is Leila's
+  - Leila's animal is the goat
+solution:
+  - text: Bram feeds the cow. Leila and Siti wave to the child who feeds the pig, so neither of them feeds the pig. Siti feeds no cow, no pig and no goat, so Siti feeds the horse. Leila feeds no cow, no pig and no horse, so Leila feeds the goat. Hiro feeds the pig.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 2

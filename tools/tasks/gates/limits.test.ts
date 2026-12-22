@@ -202,6 +202,19 @@ test("the measures of groups, balances, pieces and options", () => {
   };
   assert.equal(of("colours", { scene: groups }), 2);
   assert.equal(of("of-a-kind", { scene: groups }), 5);
+  const packed = {
+    kind: "groups",
+    groups: [
+      { items: [{ thing: "food.biscuit", count: 47, packs: true }] },
+      { items: [{ thing: "food.biscuit", count: 12 }] },
+    ],
+  };
+  assert.equal(
+    of("of-a-kind", { scene: packed }),
+    12,
+    "47 in packs draws 4 packs and 7 loose, fewer than 12 loose",
+  );
+  assert.equal(of("kind-in-all", { scene: packed }), 59, "packs still count every thing in all");
   assert.equal(of("kind-in-all", { scene: groups }), 9);
   const named = {
     kind: "groups",

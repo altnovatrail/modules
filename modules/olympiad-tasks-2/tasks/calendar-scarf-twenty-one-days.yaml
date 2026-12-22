@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-scarf-twenty-one-days
+statement:
+  - text: Today is the 2nd. Lia starts to knit a scarf today. She finishes it 21 days after today. On which date does she finish?
+givens:
+  - Today is the 2nd
+  - Lia finishes 21 days after today
+unknown: The date Lia finishes the scarf.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "23"
+          trap_values:
+            - value: "16"
+              trap: stopped-early
+              text: That is two weeks. Go one more.
+            - value: "5"
+              trap: wrong-operation
+              text: A week is seven days, not one.
+            - value: "21"
+              trap: number-from-text
+              text: That is how many days. Find the date.
+            - value: "22"
+              trap: off-by-one
+              text: Today is not one of the days counted.
+    simpler_case: Today is the 2nd. What is the date 7 days after today?
+leading_question: What is the date 7 days after the 2nd?
+techniques:
+  - count-in-steps
+  - look-for-pattern
+leak_phrases:
+  - the 23rd
+  - on the 23rd
+  - twenty-third
+solution:
+  - text: "21 days are 3 whole weeks. Each week adds 7 to the date: 2, 9, 16, 23. Lia finishes the scarf on the 23rd."
+  - picture: pictures/calendar-scarf-twenty-one-days-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 2. Sheet 2: 23."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 2

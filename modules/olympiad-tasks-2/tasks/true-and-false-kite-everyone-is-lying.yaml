@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-kite-everyone-is-lying
+statement:
+  - text: Who has the kite?
+  - picture: pictures/true-and-false-kite-everyone-is-lying.png
+    alt: "4 people in a row, left to right: Jin, a boy; Mia, a girl; Ned, a boy; Una, a girl. One of them has the kite. Every one of them is lying. Jin says: \"Ned has the kite.\" Mia says: \"I do not have the kite.\" Ned says: \"Una has the kite.\" Una says: \"Jin has the kite.\""
+    width: 640
+    height: 226
+unknown: Which child has the kite.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Jin
+          - Ned
+          - Una
+          - Mia
+          - None of them
+        check:
+          kind: choice
+          key: Mia
+          trap_values:
+            - value: Jin
+              trap: trusted-a-liar
+              text: Una is lying, so not Jin.
+            - value: Ned
+              trap: trusted-a-liar
+              text: Jin is lying about Ned.
+            - value: Una
+              trap: trusted-a-liar
+              text: Ned is lying about Una.
+            - value: None of them
+              trap: ignored-condition
+              text: One of them does have the kite.
+    simpler_case: Sam and Tia are both lying. Sam says that Tia has the kite. Who has it?
+leading_question: Mia's words are false. What is true instead?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Mia has the kite
+  - Mia has it
+solution:
+  - text: "Every one of them is lying. Mia says she does not have the kite. That is false, so Mia has it. Check: then Jin, Ned and Una are all wrong too."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 1

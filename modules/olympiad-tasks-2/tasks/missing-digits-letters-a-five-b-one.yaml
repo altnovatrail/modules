@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-letters-a-five-b-one
+statement:
+  - text: Each letter stands for a digit. The same letter is the same digit. A and B are different digits. Which digit is B?
+  - picture: pictures/missing-digits-letters-a-five-b-one.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: the letter A, 5. The 2nd number: the letter A. The sum: the letter B, 1."
+    width: 162
+    height: 192
+unknown: The digit B stands for.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "6"
+              trap: missed-carry
+              text: Did the ones carry a ten over?
+            - value: "1"
+              trap: number-from-text
+              text: That digit is already in the answer.
+            - value: "5"
+              trap: number-from-text
+              text: That digit is already on the top row.
+            - value: "71"
+              trap: answered-other-question
+              text: Only the digit of B is asked for.
+    simpler_case: "In C1 + C = 3D, C is 3. Which digit is D?"
+leading_question: Which digit added to 5 makes a number that ends in 1?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - B is 7
+  - "65 + 6 = 71"
+  - B stands for 7
+solution:
+  - text: "The ones: 5 + A ends in 1, so 5 + A = 11 and A is 6. One ten is carried. The tens: A + 1 = 6 + 1 = 7, so B is 7. Check: 65 + 6 = 71."
+  - picture: pictures/missing-digits-letters-a-five-b-one-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 6, 5. The 2nd number: 6. The sum: 7, 1. Small carried digits stand above the columns: 1 above the tens."
+    width: 162
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 3

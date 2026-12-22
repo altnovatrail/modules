@@ -1,0 +1,78 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-bike-ride-nine-days-before: the widget draws the wheel of the days
+# with the sheet today by Thursday and the peg on it, which hops a day on or back by its buttons.
+# The child may draw on the sheet for their own work, and hop the peg once a touch on a task of a
+# choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: calendar-cycle-bike-ride-nine-days-before
+statement:
+  - text: Today is Thursday the 20th. Nadia learnt to ride her bike 9 days before today. On which day of the week did she learn?
+givens:
+  - Today is Thursday the 20th
+  - Nadia learnt 9 days before today
+unknown: The day of the week Nadia learnt to ride.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      today: thu
+      sheets: [{at: thu, tag: today}]
+    operations:
+      hop: {}
+    goal: {before: {days: 9}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Monday, Tuesday, Wednesday, Thursday, Saturday]
+        check:
+          kind: choice
+          key: Tuesday
+          option_keys:
+            - {option: Monday, key: [mon]}
+            - {option: Tuesday, key: [tue]}
+            - {option: Wednesday, key: [wed]}
+            - {option: Thursday, key: [thu]}
+            - {option: Saturday, key: [sat]}
+          trap_values:
+            - value: Monday
+              trap: wrong-operation
+              text: A week is seven days, not one.
+            - value: Wednesday
+              trap: off-by-one
+              text: Today is not one of the days counted.
+            - value: Thursday
+              trap: stopped-early
+              text: One week is not all. Count the rest.
+            - value: Saturday
+              trap: reversed-relation
+              text: Before today means count back, not on.
+    simpler_case: Today is Thursday. Which day of the week was 3 days before today?
+leading_question: Which day of the week was 7 days before a Thursday?
+techniques:
+  - look-for-pattern
+  - count-in-order
+class: count-on-the-calendar
+leak_phrases:
+  - on Tuesday
+  - learnt on Tuesday
+  - ride on Tuesday
+solution:
+  - text: "9 days are 1 week and 2 days. 7 days before Thursday is Thursday again. 2 more days back: Wednesday, Tuesday. Nadia learnt to ride on Tuesday."
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 2

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-watering-every-other-plant
+statement:
+  - text: Juno waters a row of plants. She starts with plant 1. Then she always skips one plant, as the arrow shows. She goes on to the end of the row. How many plants get water, plant 1 too?
+  - picture: pictures/alternation-watering-every-other-plant.png
+    alt: "11 things in a row, from left to right: a seedling (1), a seedling (2), a seedling (3), a seedling (4), a seedling (5), a seedling (6), a seedling (7), a seedling (8), a seedling (9), a seedling (10), a seedling (11). An arrow goes from the 1st to the 3rd."
+    width: 656
+    height: 181
+unknown: How many plants of the row get water.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - plant
+            - plants
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: Keep going to the end of the row.
+            - value: "5"
+              trap: answered-other-question
+              text: Those are the plants she skips.
+            - value: "7"
+              trap: off-by-one
+              text: Count the watered plants once more.
+            - value: "11"
+              trap: counted-the-picture-not-the-question
+              text: Not every plant gets water.
+    simpler_case: A row has 5 plants. Juno waters plant 1, then skips one plant each time. How many plants get water?
+leading_question: After plant 3, which plant does Juno water next?
+techniques:
+  - count-in-steps
+  - point
+leak_phrases:
+  - "6 plants"
+  - six plants
+solution:
+  - text: "Count in twos from plant 1: Juno waters plants 1, 3, 5, 7, 9 and 11. Plant 11 is the last one, and it gets water too. That is 6 plants."
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 1

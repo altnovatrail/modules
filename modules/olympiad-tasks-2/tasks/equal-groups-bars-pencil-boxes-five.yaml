@@ -1,0 +1,68 @@
+# A task of On your own of the lesson equal-groups, written by hand on the widget kind bars, the
+# twin of the topic's task equal-groups-pencil-boxes-five: the widget draws the one box of pencils
+# and rulers and writes under it, in words, how many boxes it stands for, in place of the topic's
+# picture. The child draws on the sheet for their own work, nothing of it is checked, and the answer
+# is an option tapped beside the sheet. The scene plays no move and writes no key: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: equal-groups-bars-pencil-boxes-five
+statement:
+  - text: Each of Kenji's 5 boxes looks just like this one. How many pencils are there in all the boxes?
+givens:
+  - Kenji has 5 boxes like this one
+unknown: How many pencils are in Kenji's 5 boxes.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        pencil: {picture: pencil}
+        ruler: {picture: ruler}
+      groups:
+        - {id: box, holder: box, items: {pencil: 6, ruler: 2}, copies: 5}
+      rows: aligned
+    goal: {total: {of: pencil}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5", "6", "11", "24", "30"]
+        check:
+          kind: choice
+          key: "30"
+          option_keys:
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "11", key: 11}
+            - {option: "24", key: 24}
+            - {option: "30", key: 30}
+          trap_values:
+            - value: "5"
+              trap: groups-for-things
+              text: That is the boxes, not the pencils.
+            - value: "6"
+              trap: groups-for-things
+              text: That is one box. Count all of them.
+            - value: "11"
+              trap: wrong-operation
+              text: Add six once for each box.
+            - value: "24"
+              trap: off-by-one
+              text: Count the sixes again, one for each box.
+    simpler_case: Kenji has 2 boxes with 6 pencils in each. How many pencils is that?
+leading_question: How many pencils are in one box, and how many boxes are there?
+techniques:
+  - count-in-steps
+  - draw
+class: count-equal-groups
+leak_phrases:
+  - "30 pencils"
+  - thirty pencils
+solution:
+  - text: "One box holds 6 pencils. The rulers are not pencils. Count on in sixes, once for each of the 5 boxes: 6, 12, 18, 24, 30. There are 30 pencils."
+skills:
+  primary:
+    - equal-groups
+band: grade-2
+difficulty: 4

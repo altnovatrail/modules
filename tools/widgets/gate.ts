@@ -257,6 +257,23 @@ function readYaml<T>(path: string): T {
   }
 }
 
+/**
+ * A part as its reader meets it: the package writes the canonical text of its JSON, the members of
+ * each object by the UTF-16 code units of their names, and a kind may order what a state lists by
+ * a scene's members, as `balance` a pan's things. In the order of the YAML a state would be proved
+ * that the widget never reports.
+ */
+export function packaged<T>(value: T): T {
+  if (Array.isArray(value)) return value.map(packaged) as T;
+  if (value === null || typeof value !== "object") return value;
+  const members = value as Readonly<Record<string, unknown>>;
+  return Object.fromEntries(
+    Object.keys(members)
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
+      .map((name) => [name, packaged(members[name])]),
+  ) as T;
+}
+
 const yamlFiles = (folder: string) =>
   existsSync(folder)
     ? readdirSync(folder)
@@ -731,6 +748,23 @@ function writtenReaches(kind: string, loaded: LoadedKind, scene: Proven, state: 
   );
 }
 
+/**
+ * A state with each of its lists of objects, as a pan's things, in one order whatever its own. A
+ * list of numbers or of names keeps its order, which may be what the learner made: the lengths
+ * written on the sides, a queue.
+ */
+const inOneOrder = (state: Json): Json => {
+  if (state === null || typeof state !== "object") return state;
+  if (!Array.isArray(state))
+    return Object.fromEntries(Object.entries(state).map(([name, v]) => [name, inOneOrder(v)]));
+  const items = (state as readonly Json[]).map(inOneOrder);
+  if (!items.every((v) => v !== null && typeof v === "object" && !Array.isArray(v))) return items;
+  return items
+    .map((v) => [canonical(v) ?? "", v] as const)
+    .sort(([a], [b]) => (a < b ? -1 : 1))
+    .map(([, v]) => v);
+};
+
 function checkState(
   expected: NonNullable<Step["state"]>,
   where: string,
@@ -760,6 +794,14 @@ function checkState(
     judged = own;
   }
   const graph = stateGraph(loaded.kind, json, SEED);
+  // The state of the graph that lists the same objects in another order, told in a finding.
+  const reported = (state: Json) => {
+    if (!graph.ok) return undefined;
+    const lists = canonical(inOneOrder(state));
+    if (lists === undefined) return undefined;
+    const node = graph.graph.nodes.find((n) => canonical(inOneOrder(n.state)) === lists);
+    return node && `: the widget reports ${JSON.stringify(node.state)}`;
+  };
   if (!graph.ok) {
     out.push({
       rule: "widget.state",
@@ -779,8 +821,23 @@ function checkState(
     out.push({
       rule: "widget.state",
       where,
-      message: `the scene ${sceneName} never reaches the state ${JSON.stringify(expected.state)}`,
+      message: `the scene ${sceneName} never reaches the state ${JSON.stringify(expected.state)}${reported(expected.state) ?? ""}`,
     });
+  }
+  if (graph.ok) {
+    // A wrong state the search lacks may be one the learner writes, so only one that lists a
+    // reached state's objects in another order is refused: app compares lists in order, and its
+    // words would never come.
+    for (const { state } of expected.wrong ?? []) {
+      if (graph.graph.at(state) !== undefined) continue;
+      const other = reported(state);
+      if (other !== undefined && !writtenReaches(segment.kind, loaded, judged, state))
+        out.push({
+          rule: "widget.state",
+          where,
+          message: `the scene ${sceneName} never reaches the wrong state ${JSON.stringify(state)}${other}`,
+        });
+    }
   }
   if (!judged.hasGoal || !loaded.kind.meets(judged.scene, expected.state)) {
     out.push({
@@ -849,8 +906,10 @@ export async function checkModule(
   const walkthroughScenes = new Map<string, Set<string>>();
 
   for (const file of yamlFiles(join(folder, "lessons"))) {
-    const lesson = readYaml<{ segments?: readonly { interactive?: Interactive }[] }>(
-      join(folder, "lessons", file),
+    const lesson = packaged(
+      readYaml<{ segments?: readonly { interactive?: Interactive }[] }>(
+        join(folder, "lessons", file),
+      ),
     );
     for (const [place, segment] of (lesson.segments ?? []).entries()) {
       const interactive = segment.interactive;
@@ -923,7 +982,7 @@ export async function checkModule(
   }
 
   for (const file of yamlFiles(join(folder, "tasks"))) {
-    const task = readYaml<TaskFile>(join(folder, "tasks", file));
+    const task = packaged(readYaml<TaskFile>(join(folder, "tasks", file)));
     if (task.widget === undefined) continue;
     const where = `tasks/${file}`;
     const loaded = await widgets.kind(task.widget.kind);

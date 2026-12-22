@@ -1,0 +1,62 @@
+# A task of On your own of the lesson digits, written by hand on the widget kind sums, the twin of
+# the topic's task digits-take-away-hidden-tens: the widget draws the column 91 − 56 with the tens
+# digit of the answer under the "?", the place of the ten taken from the tens, and the box of
+# digits, and the child may fill the column for their own work before tapping a number beside the
+# sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch
+# is the pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: digits-sums-hidden-tens
+statement:
+  - text: One digit of this take-away is hidden. Which digit is under the question mark?
+unknown: "The tens digit of 91 − 56."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "-", operands: [[9, 1], [5, 6]], result: ["?", 5]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {value: cell-3-2}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "5", "9"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "9", key: 9}
+          trap_values:
+            - value: "4"
+              trap: missed-carry
+              text: A ten was taken from the tens.
+            - value: "5"
+              trap: number-from-text
+              text: That digit is already in the ones.
+            - value: "9"
+              trap: number-from-text
+              text: Take away the tens, do not copy.
+            - value: "2"
+              trap: off-by-one
+              text: Check the tens after one ten moved.
+    simpler_case: Take 23 from 68 in a column. What is the tens digit of the answer?
+leading_question: How many tens are left after one ten goes to the ones?
+techniques:
+  - ones-first
+class: count-tens-and-ones
+leak_phrases:
+  - the digit is 3
+  - "35"
+  - thirty-five
+solution:
+  - text: "The ones first: 1 take away 6 cannot be done, so take 1 ten from the 9 tens. 11 − 6 = 5. The tens: 8 − 5 = 3. So 91 − 56 = 35, and the hidden digit is 3."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 3

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-ages-second-youngest
+statement:
+  - text: Five friends line up by age, the oldest first. Mei is older than Bo. Ken is younger than Bo. Lin is older than Mei. Ugo is younger than Ken. Who is the second youngest?
+givens:
+  - Mei is older than Bo
+  - Ken is younger than Bo
+  - Lin is older than Mei
+  - Ugo is younger than Ken
+unknown: Who is the second youngest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mei
+          - Ugo
+          - Ken
+          - Bo
+          - Lin
+        check:
+          kind: choice
+          key: Ken
+          trap_values:
+            - value: Mei
+              trap: wrong-end
+              text: Count from the youngest end.
+            - value: Ugo
+              trap: off-by-one
+              text: Ugo is the very youngest.
+            - value: Bo
+              trap: one-clue-only
+              text: Join all four clues into one line.
+            - value: Lin
+              trap: reversed-relation
+              text: Older ones stand at the front.
+    simpler_case: Ann is older than Max. Max is older than Cy. Who is the second youngest?
+leading_question: Who is the youngest of all?
+techniques:
+  - chain
+  - count-in-order
+leak_phrases:
+  - Ken is the second youngest
+  - Ken is second youngest
+solution:
+  - text: "Join the clues into one chain, oldest first: Lin, Mei, Bo, Ken, Ugo. Ugo is the youngest. The one just older than Ugo is Ken, the second youngest."
+  - picture: pictures/ordering-ages-second-youngest-solution.png
+    alt: "5 things in a row, from left to right: a girl (Lin), a girl (Mei), a boy (Bo), a boy (Ken), a boy (Ugo)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-2
+difficulty: 3

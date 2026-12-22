@@ -1,0 +1,65 @@
+# A task of On your own of the lesson digits, written by hand on the widget kind sums, the twin of
+# the topic's task digits-paper-boats-carry: the widget draws the column the story tells, 46 + 37
+# with both cells of the answer empty, a carry place over the tens, and the box of digits, and the
+# child may fill the column for their own work before tapping a number beside the sheet, once a
+# touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's;
+# nothing of it is checked. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: digits-sums-paper-boats
+statement:
+  - text: Omar folds 46 paper boats. His sister Lila folds 37. How many boats do they fold together?
+givens:
+  - Omar folds 46 boats.
+  - Lila folds 37 boats.
+unknown: How many boats Omar and Lila fold together.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[4, 6], [3, 7]], result: [null, null]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {number: result}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["9", "46", "73", "82", "83"]
+        check:
+          kind: choice
+          key: "83"
+          option_keys:
+            - {option: "9", key: 9}
+            - {option: "46", key: 46}
+            - {option: "73", key: 73}
+            - {option: "82", key: 82}
+            - {option: "83", key: 83}
+          trap_values:
+            - value: "73"
+              trap: missed-carry
+              text: The ones make a ten to carry over.
+            - value: "9"
+              trap: wrong-operation
+              text: Together means add, not take away.
+            - value: "46"
+              trap: number-from-text
+              text: Those are only Omar's boats.
+            - value: "82"
+              trap: off-by-one
+              text: Check the ones once more, carefully.
+    simpler_case: Omar folds 21 boats and Lila folds 16. How many boats is that?
+leading_question: Do the ones, 6 and 7, make ten or more?
+techniques:
+  - ones-first
+  - split-tens-ones
+class: count-tens-and-ones
+leak_phrases:
+  - "83 boats"
+  - eighty-three
+solution:
+  - text: "Add in columns, the ones first: 6 + 7 = 13. Write 3 and carry 1 ten. The tens: 4 + 3 + 1 = 8. So 46 + 37 = 83 boats."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 2

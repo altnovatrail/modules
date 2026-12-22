@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-creatures-horns-green
+statement:
+  - text: Bao, Iris and Femi each drew one of these creatures. Iris's creature has horns. Femi's creature is not green. Who drew creature B?
+  - picture: pictures/who-has-what-creatures-horns-green.png
+    alt: "3 cards of creatures in a row. Every creature is round; each has 2 eyes, a smile, 2 legs, no pattern, no hat and no tail. From left to right: A: a green creature with 1 horn; B: a green creature with no horns; C: a purple creature with 2 horns."
+    width: 302
+    height: 149
+givens:
+  - Iris's creature has horns
+  - Femi's creature is not green
+unknown: Who drew creature B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Iris
+          - Bao
+          - It cannot be told
+          - Femi
+          - Nobody
+        check:
+          kind: choice
+          key: Bao
+          trap_values:
+            - value: Iris
+              trap: ignored-condition
+              text: B has no horns, but Iris's has.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Find Femi's creature first.
+            - value: Femi
+              trap: reversed-relation
+              text: Femi's creature is not green.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each child drew one creature.
+    simpler_case: Tom and Eva drew a green creature and a blue one, one each. Tom's creature is not green. Who drew the green one?
+leading_question: Which creature is not green?
+techniques:
+  - mark-off
+  - chain
+leak_phrases:
+  - Bao drew B
+  - Bao drew creature B
+  - B is Bao's
+solution:
+  - text: Femi's creature is not green, so Femi drew C. Iris's creature has horns, so it is A or C. C is Femi's, so Iris drew A. Bao drew B.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 2

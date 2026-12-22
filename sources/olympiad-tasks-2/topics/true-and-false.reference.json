@@ -1,0 +1,589 @@
+[
+  {
+    "id": "true-and-false-gift-doors-all-false",
+    "topic": "true-and-false",
+    "difficulty": 1,
+    "statement": "Which door is the gift behind?",
+    "scene": {
+      "kind": "signs",
+      "look": "doors",
+      "rule": "all-false",
+      "prize": "toy.gift",
+      "items": [
+        {
+          "label": "A",
+          "says": {
+            "prize": "here"
+          }
+        },
+        {
+          "label": "B",
+          "says": {
+            "prize": "in",
+            "at": "D"
+          }
+        },
+        {
+          "label": "C",
+          "says": {
+            "prize": "not-in",
+            "at": "B"
+          }
+        },
+        {
+          "label": "D",
+          "says": {
+            "prize": "in",
+            "at": "C"
+          }
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "where"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "None of them"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "trusted-a-liar",
+        "text": "Sign A is false, like every sign."
+      },
+      null,
+      {
+        "trap": "trusted-a-liar",
+        "text": "Sign D is false, so look again."
+      },
+      {
+        "trap": "trusted-a-liar",
+        "text": "Sign B is false too."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "One door does hide the gift."
+      }
+    ],
+    "solution": "Every sign is false. Sign C says the gift is not behind door B. That is false, so the gift is behind door B. Check: with the gift there, signs A, B and D are false too.",
+    "unknown": "Which door the gift is behind.",
+    "leading_question": "Sign C is false. What does it really tell you?",
+    "simpler_case": "Two doors, a red one and a blue one. The sign on the red door says the gift is not here. Every sign is false. Where is the gift?",
+    "techniques": [
+      "mark-off",
+      "try"
+    ],
+    "leak_phrases": [
+      "the gift is behind door B",
+      "behind B"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "34b7c7f9adfaae04e8005ea8320623a744f3f67774c6751f8ec07bbbb348a1ac",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "93415ea02da0580a05616aeb33783420f466c4893f5fe78670cb2ef8f2b4de2b",
+        "note": "chose B, the key is B: Every sign is false, so \"not behind door B\" is false and the gift is behind door B; the other three false signs agree.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "93415ea02da0580a05616aeb33783420f466c4893f5fe78670cb2ef8f2b4de2b",
+        "note": "original; tone: ok; Prize behind signed doors is a well-known logic genre; no single source recognised. Simpler case: \"not here\" is false, so the red door; no door of the picture is named by a colour; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "true-and-false-medal-chests-one-true",
+    "topic": "true-and-false",
+    "difficulty": 2,
+    "statement": "Which chest holds the medal?",
+    "scene": {
+      "kind": "signs",
+      "look": "chests",
+      "rule": "one-true",
+      "prize": "toy.medal",
+      "items": [
+        {
+          "label": "A",
+          "says": {
+            "prize": "in",
+            "at": "C"
+          }
+        },
+        {
+          "label": "B",
+          "says": {
+            "prize": "not-here"
+          }
+        },
+        {
+          "label": "C",
+          "says": {
+            "prize": "not-in",
+            "at": "A"
+          }
+        },
+        {
+          "label": "D",
+          "says": {
+            "prize": "not-in",
+            "at": "B"
+          }
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "where"
+    },
+    "options": [
+      {
+        "text": "C"
+      },
+      {
+        "text": "A"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "None of them"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "trusted-a-liar",
+        "text": "Then every sign is true; check them."
+      },
+      {
+        "trap": "rule-unchecked",
+        "text": "Then two signs are true; count them."
+      },
+      {
+        "trap": "rule-unchecked",
+        "text": "Count the true signs with the medal there."
+      },
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "One chest does hold the medal."
+      }
+    ],
+    "solution": "Try each chest and count the true signs. Medal in A: signs B and D are true, two. In C: all four signs are true. In D: signs B, C and D are true, three. In B: only sign C is true. So the medal is in chest B.",
+    "unknown": "Which chest holds the medal.",
+    "leading_question": "With the medal in chest A, how many signs are true?",
+    "simpler_case": "Three chests: 1, 2, 3. Sign 1 says the medal is in chest 1. Sign 2 says it is not in chest 2. Sign 3 says it is in chest 1. Exactly one sign is true. Where is the medal?",
+    "techniques": [
+      "try",
+      "make-a-table"
+    ],
+    "leak_phrases": [
+      "the medal is in chest B",
+      "chest B holds the medal"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "34b7c7f9adfaae04e8005ea8320623a744f3f67774c6751f8ec07bbbb348a1ac",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "c87af22fc7e103680b24089e72ee3278995742605abb55abf94bf1a147893846",
+        "note": "chose D, the key is D: In chest B only the sign \"not in chest A\" is true. In A two signs would be true, in C all four, in D three.; reading: ok; one remark: the letters of the options are not the letters in the picture, so a child must pick by the name, not by the place"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "c87af22fc7e103680b24089e72ee3278995742605abb55abf94bf1a147893846",
+        "note": "original; tone: ok; The genre of inscribed chests with one true sign is well known; these four signs are not recognised as a known set. Simpler case, tried in each chest: 1 gives 3 true signs, 2 gives 0, 3 gives 1, so chest 3; sound, and it gives no task away. But it is the same puzzle, sign for sign, as the simpler case of true-and-false-rocket-doors-two-fit (here; not here; in 1; exactly one true; answer 3), with a medal for the rocket: change one of the two."
+      }
+    }
+  },
+  {
+    "id": "true-and-false-ola-ben-kim-row",
+    "topic": "true-and-false",
+    "difficulty": 3,
+    "statement": "Three friends stand in a row: Ola, then Ben, then Kim. Each of them always tells the truth or always lies. Ola says that Kim lies. Ben says that both his neighbours lie. Kim says that Ben tells the truth. Who lies?",
+    "scene": {
+      "kind": "signs",
+      "look": "people",
+      "rule": "knights-liars",
+      "items": [
+        {
+          "label": "Ola",
+          "says": {
+            "is": "liar",
+            "of": "Kim"
+          }
+        },
+        {
+          "label": "Ben",
+          "says": {
+            "neighbours": "liars"
+          }
+        },
+        {
+          "label": "Kim",
+          "says": {
+            "is": "knight",
+            "of": "Ben"
+          }
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "which",
+      "are": "liars"
+    },
+    "facts": [
+      "Ben stands between Ola and Kim.",
+      "Ola says Kim lies.",
+      "Ben says both his neighbours lie.",
+      "Kim says Ben tells the truth."
+    ],
+    "options": [
+      {
+        "text": "Ola"
+      },
+      {
+        "text": "Ola and Kim"
+      },
+      {
+        "text": "Ben"
+      },
+      {
+        "text": "none"
+      },
+      {
+        "text": "Ben and Kim"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "That names who tells the truth."
+      },
+      {
+        "trap": "trusted-a-liar",
+        "text": "Check whether Ben can tell the truth."
+      },
+      {
+        "trap": "one-clue-only",
+        "text": "Now check what Kim says about Ben."
+      },
+      {
+        "trap": "trusted-a-liar",
+        "text": "Not all three can tell the truth."
+      },
+      null
+    ],
+    "solution": "Suppose Ben tells the truth. Then Ola and Kim both lie. But Kim says Ben tells the truth, and that would be true. That cannot be, so Ben lies. Kim says Ben tells the truth, so Kim lies too. Ola says Kim lies, which is true, so Ola tells the truth. Ben and Kim lie.",
+    "unknown": "Which of the three children lie.",
+    "leading_question": "Can Ben tell the truth?",
+    "simpler_case": "Eva says that Tom lies. Tom says that Eva lies. Tom tells the truth. Who lies?",
+    "techniques": [
+      "try",
+      "sure-first"
+    ],
+    "leak_phrases": [
+      "Ben and Kim lie",
+      "Ola tells the truth"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "34b7c7f9adfaae04e8005ea8320623a744f3f67774c6751f8ec07bbbb348a1ac",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "88cb993201bf281d6c0a801299652229a227a7d0c48520ddb95d6e78d3d8195e",
+        "note": "chose E, the key is E: If Ben told the truth, Kim would lie, but Kim says Ben tells the truth, so she would not. So Ben lies, Kim lies too, and Ola tells the truth.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "88cb993201bf281d6c0a801299652229a227a7d0c48520ddb95d6e78d3d8195e",
+        "note": "original; tone: ok; Truth-tellers and liars, a common type. The simpler case gives Eva; near the same text as true-and-false-four-children-count-liars; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "true-and-false-yo-yo-left-right",
+    "topic": "true-and-false",
+    "difficulty": 4,
+    "statement": "Which box hides the yo-yo?",
+    "scene": {
+      "kind": "signs",
+      "look": "boxes",
+      "rule": "one-false",
+      "prize": "toy.yo-yo",
+      "items": [
+        {
+          "label": "A",
+          "says": {
+            "prize": "right"
+          }
+        },
+        {
+          "label": "B",
+          "says": {
+            "prize": "not-in",
+            "at": "A"
+          }
+        },
+        {
+          "label": "C",
+          "says": {
+            "prize": "in",
+            "at": "B"
+          }
+        },
+        {
+          "label": "D",
+          "says": {
+            "prize": "left"
+          }
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "where"
+    },
+    "options": [
+      {
+        "text": "A"
+      },
+      {
+        "text": "B"
+      },
+      {
+        "text": "C"
+      },
+      {
+        "text": "D"
+      },
+      {
+        "text": "None of them"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "one-clue-only",
+        "text": "Check every sign with the yo-yo in A."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Exactly one sign must be false."
+      },
+      null,
+      {
+        "trap": "rule-unchecked",
+        "text": "Then two signs are false; count them."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "One box does hide the yo-yo."
+      }
+    ],
+    "solution": "Try each box and count the false signs. Yo-yo in A: signs A, B and C are false, three. In B: every sign is true. In D: signs C and D are false, two. In C: only sign C is false. The yo-yo is in box C.",
+    "unknown": "Which box hides the yo-yo.",
+    "leading_question": "With the yo-yo in box B, how many signs are false?",
+    "simpler_case": "Three boxes in a row: 1, 2, 3. Sign 1 says the yo-yo is somewhere to the right. Sign 2 says it is in box 2. Sign 3 says it is in box 1. Exactly one sign is false. Where is the yo-yo?",
+    "techniques": [
+      "try",
+      "make-a-table"
+    ],
+    "leak_phrases": [
+      "the yo-yo is in box C",
+      "in box C"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "34b7c7f9adfaae04e8005ea8320623a744f3f67774c6751f8ec07bbbb348a1ac",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "21ba5b5b12d268317e8f47cb7db43598e6f80917f128cf37ca462e7a6ad12ccf",
+        "note": "chose C, the key is C: In box B no sign would be false, in A or D more than one would be. In box C only the sign \"in box B\" is false.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "21ba5b5b12d268317e8f47cb7db43598e6f80917f128cf37ca462e7a6ad12ccf",
+        "note": "original; tone: ok; Same genre; the idea's example 4 has other signs and the rule one-true. Simpler case, tried in each box: 1 gives 2 false signs, 2 gives 1, 3 gives 2, so box 2; numbers where the picture has letters; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "true-and-false-four-children-count-liars",
+    "topic": "true-and-false",
+    "difficulty": 5,
+    "statement": "How many of the four children are liars?",
+    "scene": {
+      "kind": "signs",
+      "look": "people",
+      "rule": "knights-liars",
+      "items": [
+        {
+          "label": "Zak",
+          "thing": "person.boy",
+          "says": {
+            "liars": 3
+          }
+        },
+        {
+          "label": "Ivy",
+          "thing": "person.girl",
+          "says": {
+            "is": "liar",
+            "of": "Mae"
+          }
+        },
+        {
+          "label": "Rio",
+          "thing": "person.boy",
+          "says": {
+            "is": "knight",
+            "of": "Mae"
+          }
+        },
+        {
+          "label": "Mae",
+          "thing": "person.girl",
+          "says": {
+            "is": "liar",
+            "of": "Zak"
+          }
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "how-many",
+      "are": "liars"
+    },
+    "options": [
+      {
+        "number": 2
+      },
+      {
+        "number": 0
+      },
+      {
+        "number": 1
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 4
+      }
+    ],
+    "key": 0,
+    "units": [
+      "liar",
+      "liars"
+    ],
+    "traps": [
+      null,
+      {
+        "trap": "trusted-a-liar",
+        "text": "Ivy and Rio cannot both be right."
+      },
+      {
+        "trap": "one-clue-only",
+        "text": "Check what Mae and Zak say too."
+      },
+      {
+        "trap": "trusted-a-liar",
+        "text": "Zak's words may be a lie."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Somebody here does tell the truth."
+      }
+    ],
+    "solution": "Ivy and Rio say opposite things about Mae, so one of them lies. Suppose Mae lies. Then Zak tells the truth, so 3 are liars. Ivy is right about Mae, so only Rio and Mae lie: 2, not 3. That cannot be. So Mae tells the truth: Zak lies, Rio is right and Ivy lies. Zak and Ivy are the liars: 2.",
+    "unknown": "How many of the four children are liars.",
+    "leading_question": "Ivy and Rio say opposite things about Mae. What does that tell you?",
+    "simpler_case": "Ben says, \"Sofi is a liar.\" Sofi says, \"Tom is a knight.\" Tom is a knight. How many liars are there?",
+    "techniques": [
+      "sure-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "2 liars",
+      "two liars",
+      "Zak and Ivy are the liars"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "34b7c7f9adfaae04e8005ea8320623a744f3f67774c6751f8ec07bbbb348a1ac",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "862b93b7e8686694202312b673522a60ce5af60e73e3addd50bbb3cb1ded2ca9",
+        "note": "chose A, the key is A: If Zak told the truth, Mae would be a liar and Ivy a knight, so there could not be 3 liars. So Zak lies, Mae and Rio tell the truth and Ivy lies: 2 liars.; reading: ok; the rule is written in the picture, not in the statement."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "862b93b7e8686694202312b673522a60ce5af60e73e3addd50bbb3cb1ded2ca9",
+        "note": "original; tone: ok; Knights and liars, counting the liars, a common type. The simpler case gives 1 (Ben); simpler ok."
+      }
+    }
+  }
+]

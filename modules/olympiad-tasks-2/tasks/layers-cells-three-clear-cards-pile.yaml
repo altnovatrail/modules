@@ -1,0 +1,73 @@
+# A task of On your own of the lesson layers, written by hand on the widget kind cells, the twin of a
+# task of the topic with its words and its cards: the widget draws the three clear cards and the five
+# pictures of the options, each with its letter. The child may lay the cards on each other by taps
+# for their own work; nothing of it is checked. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: layers-cells-three-clear-cards-pile
+statement:
+  - text: Priya lays clear card 2 on clear card 1. Then she lays clear card 3 on top. Which picture shows what she sees?
+unknown: What is seen through the three cards laid together.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet: {rows: 3, cols: 3, marks: {A1: {color: yellow}, B2: {color: yellow}, C3: {color: yellow}}}
+    view: flat
+    operations:
+      overlay:
+        cards:
+          - {marks: {A1: {color: green}, A3: {color: green}, B2: {color: green}}}
+          - {marks: {A3: {color: red}, B2: {color: red}, C1: {color: red}}}
+    options:
+      - {id: a, sheet: {rows: 3, cols: 3, marks: {A1: {color: yellow}, A3: {color: green}, B2: {color: yellow}, C1: {color: red}, C3: {color: yellow}}}}
+      - {id: b, sheet: {rows: 3, cols: 3, marks: {A1: {color: green}, A3: {color: red}, B2: {color: green}, C1: {color: red}, C3: {color: yellow}}}}
+      - {id: c, sheet: {rows: 3, cols: 3, marks: {A1: {color: green}, A3: {color: red}, B2: {color: red}, C1: {color: red}}}}
+      - {id: d, sheet: {rows: 3, cols: 3, marks: {A1: {color: green}, A3: {color: red}, B2: {color: red}, C1: {color: red}, C3: {color: yellow}}}}
+      - {id: e, sheet: {rows: 3, cols: 3, marks: {A1: {color: yellow}, A3: {color: red}, B2: {color: red}, C1: {color: red}, C3: {color: yellow}}}}
+    goal: {overlay_seen: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: D
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: reversed-relation
+              text: Card three is on top, not card one.
+            - value: B
+              trap: half-checked
+              text: Check the middle square again.
+            - value: C
+              trap: missed-case
+              text: Look at the bottom right corner.
+            - value: E
+              trap: one-clue-only
+              text: Card two lies on card one. Look again.
+    simpler_case: Three clear sheets lie in a pile. The bottom one has a grey square. The middle one has a black square right over it. The top one is empty there. Which colour shows?
+leading_question: In the middle square, which card is the highest one with a colour there?
+techniques:
+  - draw
+  - point
+class: see-what-lies-on-top
+leak_phrases:
+  - picture D
+  - Priya sees D
+  - she sees D
+  - red in the middle
+solution:
+  - text: "Go square by square. In the middle all three cards have a colour, and card 3 is on top: red. At the top left, green lies on yellow: green. At the top right, red lies on green: red. The bottom left is red and the bottom right is yellow. That is D."
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 3

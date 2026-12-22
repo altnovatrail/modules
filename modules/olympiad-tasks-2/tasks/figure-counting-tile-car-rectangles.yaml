@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-tile-car-rectangles
+statement:
+  - text: Sami laid square tiles in the shape of a little car. A square is a rectangle too. How many rectangles can you find?
+  - picture: pictures/figure-counting-tile-car-rectangles.png
+    alt: "A grid of 2 rows and 4 columns, 2 of its places left out of the board (row 1, column 1; row 1, column 4). Row 1 from the left: no cell, red, red, no cell. Row 2 from the left: red, red, red, red. Coloured cells: 6 red."
+    width: 287
+    height: 159
+unknown: How many rectangles the shape holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - rectangle
+            - rectangles
+          trap_values:
+            - value: "6"
+              trap: only-small
+              text: Rectangles of several tiles count too.
+            - value: "9"
+              trap: kind-too-narrow
+              text: Squares are rectangles too.
+            - value: "13"
+              trap: missed-case
+              text: Rectangles can take both rows.
+            - value: "18"
+              trap: wrong-shape
+              text: A rectangle needs every tile there.
+    simpler_case: Two tiles lie on top of two tiles, a square. A square is a rectangle too. How many rectangles can you find?
+leading_question: How many rectangles fit in the bottom row alone?
+techniques:
+  - list-in-order
+  - count-in-order
+leak_phrases:
+  - "16 rectangles"
+  - sixteen rectangles
+  - sixteen
+solution:
+  - text: "Bottom row of 4 tiles: 4 + 3 + 2 + 1 = 10. Top row of 2 tiles: 2 + 1 = 3. Both rows, under the top tiles: 2 tall ones and 1 square of four tiles, 3. 10 + 3 + 3 = 16 rectangles."
+skills:
+  primary:
+    - figure-counting
+band: grade-2
+difficulty: 5

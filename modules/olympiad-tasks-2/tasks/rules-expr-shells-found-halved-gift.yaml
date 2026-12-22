@@ -1,0 +1,67 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr, the twin of
+# the topic's task rules-shells-found-halved-gift: the widget draws the machine the story tells, a
+# box for each thing that happens to the shells, and the row of the answer's options, and the child
+# may fill the empty tiles from the row for their own work before tapping the answer beside the
+# sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch
+# is the pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: rules-expr-shells-found-halved-gift
+statement:
+  - text: "Ezra has some shells. He finds 5 more on the beach. Then he gives half of his shells to his friend. Then Gran gives him 16 more. Now he has 36 shells. How many shells did Ezra have at first?"
+givens:
+  - "He finds 5 more"
+  - "He gives half to his friend"
+  - "Gran gives him 16"
+  - "Now he has 36 shells"
+unknown: How many shells Ezra had at first.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["+5", halve, "+16"], tiles: ["?", null, null, 36]}
+    box: [5, 15, 35, 40, 46]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5", "15", "35", "40", "46"]
+        check:
+          kind: choice
+          key: "35"
+          option_keys:
+            - {option: "5", key: 5}
+            - {option: "15", key: 15}
+            - {option: "35", key: 35}
+            - {option: "40", key: 40}
+            - {option: "46", key: 46}
+          trap_values:
+            - value: "46"
+              trap: undid-from-the-start
+              text: Start undoing with what happened last.
+            - value: "5"
+              trap: wrong-operation
+              text: Giving half away means doubling back.
+            - value: "40"
+              trap: stopped-early
+              text: Undo the shells he found as well.
+            - value: "15"
+              trap: skipped-a-step
+              text: Undo giving half to his friend too.
+    simpler_case: Ezra gives half of his shells to his friend and has 20 left. How many did he have?
+leading_question: How many shells did Ezra have before Gran's gift?
+techniques:
+  - work-backwards
+  - try
+class: follow-the-rule
+leak_phrases:
+  - "35 shells"
+  - "thirty-five"
+solution:
+  - text: "Go back from the end. Before Gran's gift he had 36 take away 16, which is 20. Before he gave half away he had double 20, which is 40. Before he found 5 he had 40 take away 5, which is 35. Ezra had 35 shells."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 5

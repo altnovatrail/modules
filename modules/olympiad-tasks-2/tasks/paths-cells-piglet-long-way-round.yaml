@@ -1,0 +1,75 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-piglet-long-way-round: the widget draws the maze, its walls and
+# doors, the food and the piglet, a step that leaves its trail; the child walks the piglet by taps
+# or draws with the pen, which nothing checks, and taps a food of the options. It writes no key of
+# its scene: modules' gate proves the thing the piglet reaches by the kind solver and maps the proof
+# to the option whose option key it is.
+id: paths-cells-piglet-long-way-round
+statement:
+  - text: Walls with gaps make a maze. The piglet can pass a wall only through a gap. Which food is the one it can reach?
+unknown: The food the piglet can reach.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 6
+      cols: 6
+      doors: [[E1, F1], [D1, E1], [D1, D2], [C2, D2], [B2, C2], [B2, B3], [B3, B4], [B4, C4], [C4, D4], [D4, D5], [C5, D5], [C2, C3], [D2, D3], [B1, C1], [A1, B1], [A1, A2], [A2, A3], [A3, A4], [A4, A5], [A5, A6], [A6, B6], [B6, C6], [C6, D6], [A5, B5], [F2, F3], [F3, F4], [F4, F5], [F5, F6], [E6, F6], [E5, E6], [E4, E5], [E3, E4], [E2, E3]]
+      things:
+        pear: {picture: pear}
+        apple: {picture: apple}
+        potato: {picture: potato}
+        corn: {picture: corn}
+        carrot: {picture: carrot}
+      holds: {B6: pear, C1: apple, C5: potato, E5: corn, F2: carrot}
+    view: flat
+    operations:
+      step: {cell: F1, figure: {picture: pig}, trail: true}
+    goal:
+      step_reach_thing: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Apple, Carrot, Ear of corn, Pear, Potato]
+        check:
+          kind: choice
+          key: Potato
+          option_keys:
+            - {option: Apple, key: [thing-apple]}
+            - {option: Carrot, key: [thing-carrot]}
+            - {option: Ear of corn, key: [thing-corn]}
+            - {option: Pear, key: [thing-pear]}
+            - {option: Potato, key: [thing-potato]}
+          trap_values:
+            - value: Carrot
+              trap: judged-by-look
+              text: It is right next door, but walled off.
+            - value: Apple
+              trap: judged-by-look
+              text: Look for a gap into its room.
+            - value: Ear of corn
+              trap: ignored-condition
+              text: That way goes through a wall.
+            - value: Pear
+              trap: ignored-condition
+              text: Follow only the gaps, room by room.
+    simpler_case: A mouse's room has one gap, into a room with cheese. A nut lies in a room with no gap. Which food can the mouse reach?
+leading_question: Which rooms open off the piglet's room?
+techniques:
+  - work-backwards
+  - draw
+class: follow-the-way
+leak_phrases:
+  - reach the potato
+  - gets to the potato
+  - only the potato
+solution:
+  - text: Start at the piglet and follow the gaps. Up 2, right 1, up 2, right 2, down 2, right 1, up 1. That way ends at the potato. The carrot and the apple are near, but walls shut them off.
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 3

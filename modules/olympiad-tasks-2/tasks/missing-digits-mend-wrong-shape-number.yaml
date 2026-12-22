@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-mend-wrong-shape-number
+statement:
+  - text: Arjun wrote a number in this code. He drew one shape wrong, so one code is not in the key. What number did he mean?
+  - picture: pictures/missing-digits-mend-wrong-shape-number.png
+    alt: "A code table of 5 entries, each a value and its code: 2 is red circle, green triangle; 5 is green triangle, green triangle; 7 is blue square, pink heart; 9 is pink heart, blue square; 4 is yellow star, red circle. A message of 2 codes, with gaps between them: pink heart, blue square; green triangle, yellow star."
+    width: 600
+    height: 140
+unknown: The number Arjun meant.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "59"
+          - "97"
+          - "94"
+          - "95"
+          - "9"
+        check:
+          kind: choice
+          key: "95"
+          trap_values:
+            - value: "59"
+              trap: wrong-order
+              text: Read the note from the left.
+            - value: "97"
+              trap: wrong-part
+              text: Is the heart first or second?
+            - value: "94"
+              trap: wrong-part
+              text: Change only one shape of the code.
+            - value: "9"
+              trap: answered-other-question
+              text: The note holds two digits.
+    simpler_case: Another note shows a circle, then a star. Which code of the key is one shape away from it?
+leading_question: Which code of the key starts with a triangle?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - he meant 95
+  - ninety-five
+solution:
+  - text: "The first code is a heart, then a square: 9. The second code is a triangle, then a star: no line of the key. Keep the triangle and change the star: triangle, triangle is 5. Keep the star: no code ends with a star. So he meant 95."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 4

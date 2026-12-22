@@ -1,0 +1,76 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-frog-hop-then-frame: the widget draws the board of letters, the
+# frog, a step that leaves no trail, as the ways of so large a board are too many for the solver,
+# and the frog's strip with the frame's runs under it; the child walks the frog by taps or draws
+# with the pen, which nothing checks, and taps a letter of the options. It writes no key of its
+# scene: modules' gate proves the thing the strip ends on by the kind solver and maps the proof to
+# the option whose option key it is.
+id: paths-cells-frog-hop-then-frame
+statement:
+  - text: The frog does the arrows from left to right. A frame repeats its arrows, as many times in all as its number. On which letter does the frog stop?
+unknown: The letter where the frog stops.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 7
+      cols: 7
+      things:
+        a: {letter: A}
+        b: {letter: B}
+        c: {letter: C}
+        d: {letter: D}
+        e: {letter: E}
+      holds: {E5: a, F7: b, G7: c, D3: d, E7: e}
+    view: flat
+    operations:
+      step: {cell: C1, figure: {picture: frog}}
+      strip: {from: C1, arrows: [up, {repeat: 3, arrows: [right, down, right]}, down], shown: true, runs: true}
+    goal:
+      strip_end: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: B
+          option_keys:
+            - {option: A, key: [thing-a]}
+            - {option: B, key: [thing-b]}
+            - {option: C, key: [thing-c]}
+            - {option: D, key: [thing-d]}
+            - {option: E, key: [thing-e]}
+          trap_values:
+            - value: A
+              trap: frame-once
+              text: Run the frame as often as its number.
+            - value: C
+              trap: skipped-a-step
+              text: Start with the first arrow, before the frame.
+            - value: D
+              trap: frame-once
+              text: The frame runs more than once.
+            - value: E
+              trap: stopped-early
+              text: Do the arrow after the frame too.
+    simpler_case: A frame with 2 on it holds right, down. Where is the frog after it?
+leading_question: Where is the frog after the frame has run once?
+techniques:
+  - mark-off
+  - point
+class: follow-the-way
+leak_phrases:
+  - stops on B
+  - letter B
+  - on B
+solution:
+  - text: "Up 1. The frame runs right, down, right three times: each time the frog goes 2 right and 1 down. Then down 1 more. Tick each run of the frame: the frog stops on B."
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 3

@@ -1,0 +1,78 @@
+# A task of On your own of the lesson attributes, written by hand on the widget kind cards, the
+# twin of the topic's task attributes-picnic-spots-or-horns: the widget draws the eight creatures,
+# and the child draws with the pen for their own count, which nothing checks, and taps a number
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: attributes-cards-picnic-spots-or-horns
+statement:
+  - text: Eight creatures came to a picnic. How many of them have spots, horns or both?
+unknown: How many creatures have spots or horns or both.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    signs:
+      - id: colour
+        label: colour
+        values: [{id: green, label: green}, {id: blue, label: blue}, {id: pink, label: pink}, {id: yellow, label: yellow}, {id: orange, label: orange}, {id: purple, label: purple}, {id: red, label: red}]
+      - {id: pattern, label: pattern, values: [{id: plain, label: plain}, {id: stripes, label: stripes}, {id: spots, label: spots}]}
+      - {id: eyes, label: eyes, values: [{id: "2", label: two eyes}]}
+      - {id: horns, label: horns, values: [{id: "no", label: no horns}, {id: "yes", label: horns}]}
+      - {id: legs, label: legs, values: [{id: "2", label: two legs}]}
+    groups:
+      - id: cards
+        cards:
+          - {id: A, signs: {colour: green, pattern: spots, eyes: "2", horns: "no", legs: "2"}}
+          - {id: B, signs: {colour: blue, pattern: plain, eyes: "2", horns: "yes", legs: "2"}}
+          - {id: C, signs: {colour: pink, pattern: spots, eyes: "2", horns: "yes", legs: "2"}}
+          - {id: D, signs: {colour: yellow, pattern: stripes, eyes: "2", horns: "no", legs: "2"}}
+          - {id: E, signs: {colour: orange, pattern: plain, eyes: "2", horns: "no", legs: "2"}}
+          - {id: F, signs: {colour: purple, pattern: spots, eyes: "2", horns: "yes", legs: "2"}}
+          - {id: G, signs: {colour: red, pattern: plain, eyes: "2", horns: "yes", legs: "2"}}
+          - {id: H, signs: {colour: blue, pattern: plain, eyes: "2", horns: "no", legs: "2"}}
+    goal: {count: {any: [{sign: pattern, is: spots}, {sign: horns, is: "yes"}]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "5", "7", "8"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "8", key: 8}
+          trap_values:
+            - value: "7"
+              trap: double-count
+              text: Count a creature with both only once.
+            - value: "3"
+              trap: one-clue-only
+              text: Count the ones with horns too.
+            - value: "2"
+              trap: answered-other-question
+              text: Those have both. Count either sign.
+            - value: "8"
+              trap: counted-the-picture-not-the-question
+              text: Some creatures have neither sign.
+    simpler_case: "3 teddies have a bow and 2 have a hat. One of these teddies has both. How many teddies have a bow, a hat or both?"
+leading_question: Which creatures have spots? Which others have horns?
+techniques:
+  - point
+  - count-in-order
+class: find-by-signs
+leak_phrases:
+  - "5 creatures"
+  - five creatures
+  - A, B, C, F and G
+solution:
+  - text: "Spots: A, C and F. Horns: B, C, F and G. C and F are in both lists, so count them once. A, B, C, F and G: 5 creatures."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 2

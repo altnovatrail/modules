@@ -1,0 +1,68 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind line, the
+# twin of the topic's task alternation-hopscotch-from-tile-two: the widget draws the nine tiles,
+# Ola on tile 2 and her first hop, and the child draws with the pen for their own count, which
+# nothing checks, and taps a number beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: alternation-line-hopscotch
+statement:
+  - text: Ola hops along a row of tiles. She starts on tile 2. Each hop goes over one tile, as the dashed line shows. She hops on to the end. How many tiles does she never stand on?
+unknown: How many tiles Ola never stands on.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 9
+      first: 1
+      shown: []
+      things:
+        tile: {shape: square, color: white}
+      holds: [tile, tile, tile, tile, tile, tile, tile, tile, tile]
+    operations:
+      jump: {from: 2, step: 2}
+    goal:
+      counters: {min: missed}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "5", "6", "9"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "9", key: 9}
+          trap_values:
+            - value: "2"
+              trap: number-from-text
+              text: That is the tile she starts on.
+            - value: "4"
+              trap: answered-other-question
+              text: Those are the tiles she stands on.
+            - value: "6"
+              trap: off-by-one
+              text: Count the tiles she skips once more.
+            - value: "9"
+              trap: counted-the-picture-not-the-question
+              text: She stands on some of the tiles.
+    simpler_case: A row has 7 tiles. Ola starts on tile 2 and hops over one tile each time. How many tiles does she never stand on?
+leading_question: Does Ola ever stand on tile 1?
+techniques:
+  - count-in-steps
+  - point
+class: every-other-one
+leak_phrases:
+  - "5 tiles"
+  - five tiles
+solution:
+  - text: "Ola stands on tiles 2, 4, 6 and 8. She never stands on tile 1, behind her, nor on tiles 3, 5, 7 and 9. That is 5 tiles."
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 2

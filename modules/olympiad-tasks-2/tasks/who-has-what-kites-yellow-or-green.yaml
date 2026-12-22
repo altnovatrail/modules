@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-kites-yellow-or-green
+statement:
+  - text: "Abi, Cal, Dev and Fay each fly one kite: red, blue, green or yellow. Fay's kite is red. Cal's kite is green or yellow. Dev's kite is not blue and not yellow. What colour is Cal's kite?"
+givens:
+  - Each child flies one kite
+  - Fay's kite is red
+  - Cal's kite is green or yellow
+  - Dev's kite is not blue and not yellow
+unknown: The colour of Cal's kite.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - red
+          - blue
+          - green
+          - yellow
+          - It cannot be told
+        check:
+          kind: choice
+          key: yellow
+          trap_values:
+            - value: red
+              trap: answered-other-question
+              text: Fay's kite is red.
+            - value: blue
+              trap: ignored-condition
+              text: Cal's kite is green or yellow.
+            - value: green
+              trap: half-checked
+              text: Green is Dev's. Look at Dev's clue.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Join Dev's clue to Cal's.
+    simpler_case: Eva's hat is white or black. The only white hat is Ben's. What colour is Eva's hat?
+leading_question: Which colour is left for Dev?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Cal's kite is yellow
+  - Cal flies the yellow kite
+  - Cal has yellow
+  - Dev has green
+solution:
+  - text: Fay has red. Dev's kite is not blue and not yellow, and red is Fay's, so Dev has green. Cal's kite is green or yellow, and green is Dev's, so Cal's kite is yellow. Abi has blue.
+  - picture: pictures/who-has-what-kites-yellow-or-green-solution.png
+    alt: "A table of 4 rows and 4 columns, every place empty. The rows are named on the left, from the top: Abi, Cal, Dev, Fay. Above the columns, from the left: red, blue, green, yellow."
+    width: 348
+    height: 367
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 4

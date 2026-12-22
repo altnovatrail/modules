@@ -7,12 +7,7 @@ import { canonicalKey } from "@altnovatrail/widgets/cores/key";
 
 /** A JSON value as YAML gives it. */
 export type Json =
-  | null
-  | boolean
-  | number
-  | string
-  | readonly Json[]
-  | { readonly [k: string]: Json };
+  null | boolean | number | string | readonly Json[] | { readonly [k: string]: Json };
 
 /** An answer slot as the format writes it, with only what the mapping reads. */
 export interface Slot {

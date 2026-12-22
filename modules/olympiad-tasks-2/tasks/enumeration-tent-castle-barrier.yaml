@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-tent-castle-barrier
+statement:
+  - text: Tess walks along the streets from the tent to the castle. She never goes past the barrier. Each walk she takes is a shortest one. How many different shortest walks are there?
+  - picture: pictures/enumeration-tent-castle-barrier.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a tent labelled A at (1, 3) and a castle labelled B at (4, 1). The street between (2, 2) and (3, 2) is closed, with a barrier."
+    width: 256
+    height: 192
+unknown: How many shortest walks lead from the tent to the castle without passing the barrier.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "10"
+              trap: ignored-condition
+              text: No walk may pass the barrier.
+            - value: "4"
+              trap: answered-other-question
+              text: Count the walks that start going up too.
+            - value: "5"
+              trap: missed-case
+              text: List the walks in order; one is missing.
+            - value: "7"
+              trap: double-count
+              text: Check that no walk is counted twice.
+    simpler_case: With no barrier, how many shortest walks go from one corner of a square block to the opposite corner?
+leading_question: How many shortest walks reach the crossing just below the castle?
+techniques:
+  - count-in-order
+  - list-in-order
+leak_phrases:
+  - "6 walks"
+  - six walks
+  - "6 shortest walks"
+solution:
+  - text: Write 1 at each crossing along the bottom and up the left side. At every other crossing, add the number from the left and the number from below; nothing comes past the barrier. Row by row the numbers are 1, 2, 1, 2 and then 1, 3, 4, 6. At the castle the number is 6.
+skills:
+  primary:
+    - enumeration
+band: grade-2
+difficulty: 3

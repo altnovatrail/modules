@@ -1,0 +1,63 @@
+# A task of On your own of the lesson missing-digits, written by hand on the widget kind sums, the
+# twin of the topic's task missing-digits-letters-a-five-b-one: the widget draws the column A5 + A =
+# B1 with its letters, a carry place over the tens, and the box of digits, and the child may fill
+# the column for their own work before tapping a number beside the sheet, once a touch on a task of
+# a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: missing-digits-sums-letters-a-five-b-one
+statement:
+  - text: Each letter stands for a digit. The same letter is the same digit. A and B are different digits. Which digit is B?
+unknown: The digit B stands for.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[A, 5], [A]], result: [B, 1]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {letter: B}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "5", "6", "7", "71"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "71", key: 71}
+          trap_values:
+            - value: "6"
+              trap: missed-carry
+              text: Did the ones carry a ten over?
+            - value: "1"
+              trap: number-from-text
+              text: That digit is already in the answer.
+            - value: "5"
+              trap: number-from-text
+              text: That digit is already on the top row.
+            - value: "71"
+              trap: answered-other-question
+              text: Only the digit of B is asked for.
+    simpler_case: In C1 + C = 3D, C is 3. Which digit is D?
+leading_question: Which digit added to 5 makes a number that ends in 1?
+techniques:
+  - ones-first
+  - try
+class: find-the-hidden-digits
+leak_phrases:
+  - B is 7
+  - "65 + 6 = 71"
+  - B stands for 7
+solution:
+  - text: "The ones: 5 + A ends in 1, so 5 + A = 11 and A is 6. One ten is carried. The tens: A + 1 = 6 + 1 = 7, so B is 7. Check: 65 + 6 = 71."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 3

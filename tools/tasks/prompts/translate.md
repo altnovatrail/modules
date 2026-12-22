@@ -1,18 +1,20 @@
 # Translating a topic into Russian
 
-You translate one topic of `olympiad-tasks-1` into Russian: its lesson and every task of it that
-the module carries. Nobody reads your translation after you: the gate of translations is its only
-reader, so a translation the gate passes goes to children as it is. The children are six or seven
-and learn to read; their grown-ups read the lesson's notes for adults. Write as a good Russian
-teacher of the first grade speaks.
+You translate one topic of a grade of the course Olympiad Maths into Russian: its lesson, where it
+has one, and every task of it that the module carries. Your brief names the module, `<module>`
+below — `olympiad-tasks-1` for grade 1, `olympiad-tasks-2` for grade 2. Nobody reads your
+translation after you: the gate of translations is its only reader, so a translation the gate passes
+goes to children as it is. The children are in the grade of the module, six to eight, and still
+learn to read; their grown-ups read the lesson's notes for adults. Write as a good Russian teacher of
+that grade speaks.
 
 ## Your files, and only they
-Your brief names the topic, `<topic>` below. You write these files of `sources/olympiad-tasks-1/`,
+Your brief names the topic, `<topic>` below. You write these files of `sources/<module>/`,
 and nothing else — other topics are translated beside you, at the same time:
 
 - `topics/<topic>.ru.json` — the texts of the topic's tasks the converter writes, by task ID, and
   the terms only your topic needs (`terms`);
-- `translations/ru/lessons/<topic>.yaml` — the lesson;
+- `translations/ru/lessons/<topic>.yaml` — the lesson, where the topic has one;
 - `translations/ru/tasks/<id>.yaml` — each task of the topic written by hand, on a widget.
 
 Never edit the base: `topics/<topic>.reference.json`, `topics/<topic>.tasks.json`, `review/` and
@@ -21,16 +23,16 @@ shared dictionary, `translations/ru.yaml`, or a file of another topic. A word yo
 the dictionary lacks goes into your topic's `terms`.
 
 ## The recipe
-1. `just tasks translate olympiad-tasks-1 ru --topic <topic> --skeleton` writes your files with
+1. `just tasks translate <module> ru --topic <topic> --skeleton` writes your files with
    the English texts at their places, where they are not there yet.
-2. Read this file whole, the dictionary `sources/olympiad-tasks-1/translations/ru.yaml`, the
-   topic's idea `sources/olympiad-tasks-1/topics/<topic>.md`, and the lesson
-   `modules/olympiad-tasks-1/lessons/<topic>.yaml` with its scenes, so that you know what each
+2. Read this file whole, the dictionary `sources/<module>/translations/ru.yaml`, the
+   topic's idea `sources/<module>/topics/<topic>.md`, and the lesson, where
+   there is one, `modules/<module>/lessons/<topic>.yaml` with its scenes, so that you know what each
    text is about before you translate it.
 3. Replace each English text by its Russian, in place. Keep every key, every array's length and
    order, and every value that is no text. Leave a scene's strings as they are but its words (see
    Scenes).
-4. `just tasks translate olympiad-tasks-1 ru --topic <topic>` is the gate. Fix each finding in your
+4. `just tasks translate <module> ru --topic <topic>` is the gate. Fix each finding in your
    files and run it again until it says `the translation passes`. A finding is never fixed by
    changing a base file or the dictionary.
 
@@ -68,7 +70,7 @@ the dictionary lacks goes into your topic's `terms`.
 - Relatives and historical names are translated as words: Gran «бабушка», Dad «папа».
 
 ## Terms
-- The dictionary's `terms` are the words of grade 1 every topic says alike: a text whose base says
+- The dictionary's `terms` are the words of the grade every topic says alike: a text whose base says
   «gear» says «шестерёнка» in a form of it, a text whose base says «clockwise» says «по часовой
   стрелке». The gate holds each.
 - A word your topic says again and again that the dictionary lacks — «gap», «tile», «pattern» —
@@ -106,11 +108,13 @@ the dictionary lacks goes into your topic's `terms`.
 - A picture's `alt` is the Russian of the base's alt, and empty only where the base's is.
 - **Scenes.** A scene is given whole, as its base, and you translate only the strings whose
   member is one of `label`, `name`, `text`, `short`, `words`, `same`, `untold`, `none`, `front`,
-  `back`, `top`, `title`, and every string of a map under `words`, as `{arrow: Front}` — never
-  one under `clues`, whose strings name things by their IDs, `{name: max}`. Every other string of
-  a scene — an `id`, a colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in
-  `{same: {a: guests}}` — is what the widget reads, and stays the base's; the gate refuses a change
-  of it, and plays the lesson in Russian so that its key and its steps hold.
+  `back`, `top`, `title`, `tag`, `unit` — «см» for `cm` —, and every string of a map under
+  `words`, as `{arrow: Front}` — never one under `clues`, whose strings name things by their
+  IDs, `{name: max}`. The letters of a word written on a card, `letter` under `node_marks`, spell a
+  Russian word of letters a mirror leaves as they are. Every other string of a scene — an `id`, a
+  colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}`
+  — is what the widget reads, and stays the base's; the gate refuses a change of it, and plays the
+  lesson in Russian so that its key and its steps hold.
 - The options of a task on a widget keep their order and their letters.
 
 ## Ciphers

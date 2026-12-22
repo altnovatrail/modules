@@ -1,0 +1,483 @@
+# The lesson of the topic who-has-what of grade 2, written by hand in the form of grade 1's: the
+# Riddle on a table of four children and their toys, the Key on a table of four children and what
+# they bring to camp, the Fork on a table of four children and their pets, of the widget kind logic,
+# the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's table again. The Key opens with a step of words: the child marks with the pen the word of
+# the statement that hides a "no", and the word keeps its ground on the steps after it. Then the
+# child taps the cells of the table, a tick and then a cross, and the name in the row of options,
+# and tries a reading of a clue in the tutor's panel, which the widget lays in the table. The
+# program judges each step by its expected marks or by the picks, at once and with no AI; on every
+# step but the first of the Key the pen is the child's own and nothing reads it. The Key lays one
+# scene for its five steps, so the ticks and crosses stay where they were put; a step takes a tap on
+# every cell still open, not only on those it expects, so it does not tell where the marks go. The
+# hidden "no" is a clue "not" of the scene: the kind knows no lending, only the statement hides it.
+# The scenes are those of the lesson among the vectors of the kinds logic and cards in the release
+# of widgets the module pins, and modules' gate proves each key by the kind solver.
+id: who-has-what
+title: Who has what
+skills: [who-has-what]
+class: match-by-clues
+technique: chain
+for_adult:
+  idea: "Each child has one thing, and the clues say who has what. Some clues hide a “no”: whoever is shown a thing, or helps with it, does not have it. One tick closes a row and a column. Then another row has one cell left, and that is the next link of the chain."
+  drawing:
+    text: Names down the side, things along the top. First put in only what the clues say. Then go link by link, with an arrow from each tick to the next.
+  ask:
+    - What does this clue say, and what does it not say?
+    - Whose thing is it, if it is shown to Oz?
+    - In which row is one cell left?
+  mistakes:
+    - mistake: Skips the clue with no “no” in it
+      say: “Who has the thing, and who only sees it?”
+    - mistake: Reads “or” as a choice to make now
+      say: “Which things can we cross out for sure?”
+    - mistake: Puts a tick and leaves the crosses out
+      say: “What does this tick close?”
+    - mistake: Guesses where two cells are empty
+      say: “Is there a row with just one?”
+    - mistake: Names another child’s thing
+      say: “What does the question ask?”
+  avoid:
+    - fill the table for the child
+    - say the answer
+    - point at the clue that hides a “no”
+  game: Hide three things from the kitchen, one with each of three people. Say clues in turn, one of them with a hidden “no” — “I showed Dad the spoon.” Who has what? Then the child makes up the clues.
+  praise: The way, not the answer — “You looked for the row with one cell left. That is how a chain goes.”
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            who: [{id: ellie, name: Ellie}, {id: pablo, name: Pablo}, {id: jonah, name: Jonah}, {id: sofia, name: Sofia}]
+            what: [{id: boat, picture: boat}, {id: bus, picture: bus}, {id: car, picture: car}, {id: tractor, picture: tractor}]
+            clues:
+              - {id: ellie-tractor, who: ellie, not: tractor}
+              - {id: pablo-tractor, who: pablo, not: tractor}
+              - {id: pablo-two, who: pablo, one-of: [boat, car]}
+              - {id: sofia-car, who: sofia, has: car}
+            table: true
+            box: [ellie, pablo, jonah, sofia]
+            goal: {match: {whose: bus}}
+          key: [box-ellie]
+        key:
+          scene:
+            who: [{id: olga, name: Olga}, {id: dan, name: Dan}, {id: chloe, name: Chloe}, {id: finn, name: Finn}]
+            what: [{id: lantern, picture: lantern}, {id: book, picture: book}, {id: drum, picture: drum}, {id: kite, picture: kite}]
+            clues:
+              - {id: olga-lantern, who: olga, not: lantern}
+              - {id: dan-two, who: dan, one-of: [drum, book]}
+              - {id: finn-drum, who: finn, has: drum}
+            table: true
+            box: [olga, dan, chloe, finn]
+            goal: {match: {whose: kite}}
+          key: [box-olga]
+        fork:
+          scene:
+            who: [{id: mateo, name: Mateo}, {id: felipe, name: Felipe}, {id: amara, name: Amara}, {id: ilse, name: Ilse}]
+            what: [{id: cat, picture: cat}, {id: dog, picture: dog}, {id: fish, picture: fish}, {id: parrot, picture: parrot}]
+            clues:
+              - {id: felipe-cat, who: felipe, has: cat}
+              - {id: amara-no-fish, who: amara, not: fish}
+              - {id: mateo-no-fish, who: mateo, not: fish}
+              - {id: mateo-no-dog, who: mateo, not: dog}
+            table: true
+            box: [cat, dog, fish, parrot]
+            operations: {suppose: {}}
+        fork_answer:
+          scene:
+            who: [{id: mateo, name: Mateo}, {id: felipe, name: Felipe}, {id: amara, name: Amara}, {id: ilse, name: Ilse}]
+            what: [{id: cat, picture: cat}, {id: dog, picture: dog}, {id: fish, picture: fish}, {id: parrot, picture: parrot}]
+            clues:
+              - {id: felipe-cat, who: felipe, has: cat}
+              - {id: amara-no-fish, who: amara, not: fish}
+              - {id: mateo-no-fish, who: mateo, not: fish}
+              - {id: mateo-no-dog, who: mateo, not: dog}
+            table: true
+            box: [cat, dog, fish, parrot]
+            goal: {match: {what: amara}}
+          key: [box-dog]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Ellie, Pablo, Jonah and Sofia each pick one toy. The toys are a boat, a bus, a car and a tractor. The child with the tractor shows it to Ellie and Pablo. Pablo picks the boat or the car. Sofia picks the car. Who picks the bus?
+            instruction: Tap the name among the options you think is right.
+            lines: ["Four toys, and one clue hides something! Who picks the bus? Just try — there is no score for this one."]
+            leading_question: Here is the bus. Whose toy can it not be?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:bus"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Olga, Dan, Chloe and Finn each bring one thing to camp. The things are a lantern, a book, a drum and a kite. The child with the lantern "
+              - {word: lends, text: lends}
+              - text: " it to Olga. Dan brings the drum "
+              - {word: or, text: or}
+              - text: " the book. Finn "
+              - {word: brings, text: brings}
+              - text: " the drum. Who brings the kite?"
+            instruction: Mark with your pen the word that hides a “no”.
+            lines: [No clue here says “no”. But one word hides it! Three words have dots under them. Which one is it?]
+            leading_question: "Read each clue and ask: whose thing is it?"
+            praise: Yes! The lantern is only lent to Olga. So Olga does not bring it.
+            view: {scene: key, moves: [], hidden: [box]}
+            marks:
+              places:
+                - {place: lends, mark: mark}
+              wrong:
+                - {place: or, mark: mark, text: "“Or” leaves two things open. Rub that mark out. Which word says a thing is someone else’s?"}
+                - {place: brings, mark: mark, text: "That word says “yes”: Finn brings the drum. Rub that mark out. Which word hides a “no”?"}
+              otherwise: Which word says that a thing is someone else’s?
+          - stage: key
+            role: try
+            statement:
+              - text: "Olga, Dan, Chloe and Finn each bring one thing to camp. The things are a lantern, a book, a drum and a kite. The child with the lantern "
+              - {word: lends, text: lends}
+              - text: " it to Olga. Dan brings the drum "
+              - {word: or, text: or}
+              - text: " the book. Finn "
+              - {word: brings, text: brings}
+              - text: " the drum. Who brings the kite?"
+            instruction: "Put in only what the clues say: one tap for ✓, two for ✗."
+            lines: ["Now the table. ✓ means “brings”, and ✗ means “does not bring”. What do the three clues say?"]
+            leading_question: Here is Olga’s row. What does the hidden “no” cross out?
+            praise: Three clues, four marks! “Or” crossed out two things for Dan.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:olga"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:olga:lantern", "cell:olga:book", "cell:olga:drum", "cell:olga:kite", "cell:dan:lantern", "cell:dan:book", "cell:dan:drum", "cell:dan:kite", "cell:chloe:lantern", "cell:chloe:book", "cell:chloe:drum", "cell:chloe:kite", "cell:finn:lantern", "cell:finn:book", "cell:finn:drum", "cell:finn:kite"]
+              places:
+                - {place: lends, mark: mark}
+                - {place: "cell:olga:lantern", mark: cross}
+                - {place: "cell:dan:lantern", mark: cross}
+                - {place: "cell:dan:kite", mark: cross}
+                - {place: "cell:finn:drum", mark: tick}
+              wrong:
+                - {place: "cell:olga:lantern", mark: tick, trap: true, text: "The lantern is lent to Olga. Then whose lantern is it: hers or not?"}
+                - {place: "cell:dan:drum", mark: tick, text: "“Or” leaves both things open. Which things does it close?"}
+                - {place: "cell:dan:book", mark: tick, text: "“Or” leaves both things open. Which things does it close?"}
+                - {place: "cell:dan:drum", mark: cross, text: "First only what the clues say: four marks. What follows from them comes next."}
+                - {place: "cell:dan:book", mark: cross, text: Dan brings the drum or the book. Cross out the other two things.}
+                - {place: "cell:dan:lantern", mark: tick, text: "Dan brings the drum or the book, and nothing else."}
+                - {place: "cell:dan:kite", mark: tick, text: "Dan brings the drum or the book, and nothing else."}
+                - {place: "cell:finn:drum", mark: cross, text: Finn does bring the drum. Which mark means “brings”?}
+                - {place: "cell:olga:lantern", mark: none, trap: true, text: "One clue is not in the table yet: the one that hides a “no”."}
+                - {place: "cell:dan:lantern", mark: none, text: The drum or the book. So what does Dan surely not bring?}
+                - {place: "cell:dan:kite", mark: none, text: The drum or the book. So what does Dan surely not bring?}
+                - {place: "cell:finn:drum", mark: none, text: One clue says for sure what Finn brings. Where is its tick?}
+              otherwise: "First only what the clues say: four marks. What follows from them comes next."
+          - stage: key
+            role: try
+            statement:
+              - text: "Olga, Dan, Chloe and Finn each bring one thing to camp. The things are a lantern, a book, a drum and a kite. The child with the lantern "
+              - {word: lends, text: lends}
+              - text: " it to Olga. Dan brings the drum "
+              - {word: or, text: or}
+              - text: " the book. Finn "
+              - {word: brings, text: brings}
+              - text: " the drum. Who brings the kite?"
+            instruction: "Cross out what Finn’s tick closes: two taps for ✗."
+            lines: [Finn brings the drum. What does this tick close in the row and in the column?]
+            leading_question: Here is the drum’s column. Can the drum be anyone else’s?
+            praise: Finn’s row and the drum’s column are closed. Now look at Dan!
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["col:drum"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:olga:book", "cell:olga:drum", "cell:olga:kite", "cell:dan:book", "cell:dan:drum", "cell:chloe:lantern", "cell:chloe:book", "cell:chloe:drum", "cell:chloe:kite", "cell:finn:lantern", "cell:finn:book", "cell:finn:kite"]
+              places:
+                - {place: lends, mark: mark}
+                - {place: "cell:olga:lantern", mark: cross}
+                - {place: "cell:dan:lantern", mark: cross}
+                - {place: "cell:dan:kite", mark: cross}
+                - {place: "cell:finn:drum", mark: tick}
+                - {place: "cell:finn:lantern", mark: cross}
+                - {place: "cell:finn:book", mark: cross}
+                - {place: "cell:finn:kite", mark: cross}
+                - {place: "cell:olga:drum", mark: cross}
+                - {place: "cell:dan:drum", mark: cross}
+                - {place: "cell:chloe:drum", mark: cross}
+              wrong:
+                - {place: "cell:dan:drum", mark: tick, trap: true, text: Look along the drum’s column. Who has it already?}
+                - {place: "cell:olga:drum", mark: tick, text: "There is one drum, and Finn brings it."}
+                - {place: "cell:chloe:drum", mark: tick, text: "There is one drum, and Finn brings it."}
+                - {place: "cell:finn:lantern", mark: tick, text: "Finn brings one thing, and it has its tick."}
+                - {place: "cell:finn:book", mark: tick, text: "Finn brings one thing, and it has its tick."}
+                - {place: "cell:finn:kite", mark: tick, text: "Finn brings one thing, and it has its tick."}
+                - {place: "cell:dan:book", mark: tick, text: That comes next. First close Finn’s row and the drum’s column.}
+                - {place: "cell:dan:book", mark: cross, text: Dan can still have the book. Cross out only what Finn’s tick closes.}
+                - {place: "cell:olga:drum", mark: none, text: The drum is Finn’s. Can anyone else bring it?}
+                - {place: "cell:dan:drum", mark: none, text: The drum is Finn’s. Can anyone else bring it?}
+                - {place: "cell:chloe:drum", mark: none, text: The drum is Finn’s. Can anyone else bring it?}
+                - {place: "cell:finn:lantern", mark: none, text: Finn has one thing already. What about the rest of the row?}
+                - {place: "cell:finn:book", mark: none, text: Finn has one thing already. What about the rest of the row?}
+                - {place: "cell:finn:kite", mark: none, text: Finn has one thing already. What about the rest of the row?}
+              otherwise: "Cross out only what Finn’s tick closes: one row and one column."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Olga, Dan, Chloe and Finn each bring one thing to camp. The things are a lantern, a book, a drum and a kite. The child with the lantern "
+              - {word: lends, text: lends}
+              - text: " it to Olga. Dan brings the drum "
+              - {word: or, text: or}
+              - text: " the book. Finn "
+              - {word: brings, text: brings}
+              - text: " the drum. Who brings the kite?"
+            instruction: "Go link by link until no cell is empty: ✓ and ✗."
+            lines: ["Look: one row has just one empty cell! Put a tick there. Then see what it closes and what opens next."]
+            leading_question: Here is Dan’s row. Which thing is left?
+            praise: No cell is empty! Each tick opened the next one.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:dan"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:olga:book", "cell:olga:kite", "cell:dan:book", "cell:chloe:lantern", "cell:chloe:book", "cell:chloe:kite"]
+              places:
+                - {place: lends, mark: mark}
+                - {place: "cell:olga:lantern", mark: cross}
+                - {place: "cell:dan:lantern", mark: cross}
+                - {place: "cell:dan:kite", mark: cross}
+                - {place: "cell:finn:drum", mark: tick}
+                - {place: "cell:finn:lantern", mark: cross}
+                - {place: "cell:finn:book", mark: cross}
+                - {place: "cell:finn:kite", mark: cross}
+                - {place: "cell:olga:drum", mark: cross}
+                - {place: "cell:dan:drum", mark: cross}
+                - {place: "cell:chloe:drum", mark: cross}
+                - {place: "cell:dan:book", mark: tick}
+                - {place: "cell:olga:kite", mark: tick}
+                - {place: "cell:chloe:lantern", mark: tick}
+                - {place: "cell:olga:book", mark: cross}
+                - {place: "cell:chloe:book", mark: cross}
+                - {place: "cell:chloe:kite", mark: cross}
+              wrong:
+                - {place: "cell:olga:book", mark: tick, text: Look at Dan’s row first. What is left there?}
+                - {place: "cell:chloe:book", mark: tick, text: Look at Dan’s row first. What is left there?}
+                - {place: "cell:dan:book", mark: cross, text: Then nothing is left for Dan. Can that be?}
+                - {place: "cell:dan:book", mark: none, text: Start with Dan. One cell of that row is empty.}
+                - {place: "cell:olga:book", mark: none, text: The book is Dan’s. Can anyone else bring it?}
+                - {place: "cell:chloe:book", mark: none, text: The book is Dan’s. Can anyone else bring it?}
+                - {place: "cell:chloe:kite", mark: tick, trap: true, text: Look at Olga’s row first. What is left there?}
+                - {place: "cell:olga:kite", mark: cross, text: Then nothing is left for Olga. Can that be?}
+                - {place: "cell:olga:kite", mark: none, text: Now Olga’s row. What is left there?}
+                - {place: "cell:chloe:kite", mark: none, text: The kite is Olga’s. Can Chloe bring it too?}
+                - {place: "cell:chloe:lantern", mark: cross, text: Then nothing is left for Chloe. Can that be?}
+                - {place: "cell:chloe:lantern", mark: none, text: One cell is still empty. What does Chloe bring?}
+              otherwise: Where one cell is left in a row, put a tick. Then cross out its column.
+          - stage: key
+            role: record
+            statement:
+              - text: "Olga, Dan, Chloe and Finn each bring one thing to camp. The things are a lantern, a book, a drum and a kite. The child with the lantern "
+              - {word: lends, text: lends}
+              - text: " it to Olga. Dan brings the drum "
+              - {word: or, text: or}
+              - text: " the book. Finn "
+              - {word: brings, text: brings}
+              - text: " the drum. Who brings the kite?"
+            instruction: Tap the name among the options.
+            lines: ["The table is full. Read the answer: who brings the kite?"]
+            leading_question: Here is the kite’s column. In whose row is the tick?
+            praise: "Olga! Finn’s drum, Dan’s book, Olga’s kite: one chain."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:kite"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-olga, box-dan, box-chloe, box-finn]
+              places:
+                - {place: lends, mark: mark}
+                - {place: "cell:olga:lantern", mark: cross}
+                - {place: "cell:dan:lantern", mark: cross}
+                - {place: "cell:dan:kite", mark: cross}
+                - {place: "cell:finn:drum", mark: tick}
+                - {place: "cell:finn:lantern", mark: cross}
+                - {place: "cell:finn:book", mark: cross}
+                - {place: "cell:finn:kite", mark: cross}
+                - {place: "cell:olga:drum", mark: cross}
+                - {place: "cell:dan:drum", mark: cross}
+                - {place: "cell:chloe:drum", mark: cross}
+                - {place: "cell:dan:book", mark: tick}
+                - {place: "cell:olga:kite", mark: tick}
+                - {place: "cell:chloe:lantern", mark: tick}
+                - {place: "cell:olga:book", mark: cross}
+                - {place: "cell:chloe:book", mark: cross}
+                - {place: "cell:chloe:kite", mark: cross}
+                - {place: box-olga, mark: loop}
+              wrong:
+                - {place: box-finn, mark: loop, trap: true, text: Finn brings the drum. Who has a tick under the kite?}
+                - {place: box-dan, mark: loop, text: Dan brings the book. Who has a tick under the kite?}
+                - {place: box-chloe, mark: loop, text: Chloe brings the lantern. Who has a tick under the kite?}
+              otherwise: Find the tick under the kite.
+          - stage: fork
+            statement:
+              - text: Mateo, Felipe, Amara and Ilse each have one pet. The pets are a cat, a dog, a fish and a parrot. Felipe has the cat. Amara visits the child with the fish. Mateo has no fish and no dog. Which pet does Amara have?
+            instruction: What does the clue about the fish tell you? Tap your choice, and the table shows you.
+            lines: [Now pets! Read the clue about the fish. What does it tell you? Try one — the table will show you.]
+            leading_question: Here is the fish. Amara goes to see it. Can it live with Amara?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["col:fish"]}}
+            fork:
+              options:
+                - text: It says that Amara has the fish.
+                  move: {suppose: {pairs: {amara: fish}}}
+                  trap: true
+                  feedback: "Then Amara visits herself. No: the fish lives with someone else."
+                - text: It tells nothing about pets. Then the dog can be Ilse’s.
+                  move: {suppose: {pairs: {ilse: dog}}}
+                  trap: true
+                  feedback: The cat is Felipe’s, the parrot Mateo’s. Only the fish is left, and Amara only visits it!
+                - text: "It hides a “no”: the fish is not Amara’s."
+                  move: {suppose: {pairs: {amara: dog}}}
+                  right: true
+                  feedback: Yes! Now every pet finds its child, and no clue breaks.
+          - stage: fork
+            statement:
+              - text: Mateo, Felipe, Amara and Ilse each have one pet. The pets are a cat, a dog, a fish and a parrot. Felipe has the cat. Amara visits the child with the fish. Mateo has no fish and no dog. Which pet does Amara have?
+            instruction: Tap Amara’s pet among the options.
+            lines: [The fish is not Amara’s. So which pet is? Go through the table with your pen.]
+            leading_question: Here is Mateo’s row. Which pet is left for him?
+            praise: The dog! The hidden “no” left Amara just one pet. Visits, shows, lends — the thing is someone else’s.
+            view: {scene: fork_answer, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:mateo"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-cat, box-dog, box-fish, box-parrot]
+              places:
+                - {place: box-dog, mark: loop}
+              wrong:
+                - {place: box-fish, mark: loop, trap: true, text: Amara visits the fish. It lives with someone else.}
+                - {place: box-parrot, mark: loop, text: "Look at Mateo: no fish, no dog, and the cat is Felipe’s."}
+                - {place: box-cat, mark: loop, text: The cat is Felipe’s. Which pet is Amara’s?}
+              otherwise: Cross out the pets of the others. Which one is left?
+  - task: who-has-what-logic-farm-leila-feeds
+  - task: who-has-what-logic-dress-up-lucia
+  - task: who-has-what-logic-baking-pie
+  - task: who-has-what-logic-houses-felix-left-end
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: who-has-what, label: Who has what}, {id: ordering, label: From both ends}, {id: attributes, label: "Two signs, two circles"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Fatima, Oz and Anouk each draw one thing: a star, a moon or a sun. The child with the star shows it to Oz. Fatima draws the moon. Who draws the star?", signs: {class: who-has-what}}
+                  - {id: th1, text: "15 children stand in a line. Zeynep is 4th from the front. Which place is she from the back?", signs: {class: ordering}}
+                  - {id: th2, text: "Each of 12 children can swim, ride a bike or do both. 7 can swim, and 8 can ride a bike. How many can do both?", signs: {class: attributes}}
+            choose: {}
+            goal: {signs: {sign: class, is: who-has-what}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for names and things, one for each child. Look for clues that say yes or no.
+            praise: Yes! Children and things, one thing each — and “shows it” hides a “no”.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one asks for a place from the other end — it is From both ends.}
+                - {state: {chosen: [th2]}, text: "That one counts children with two signs at once — it is Two signs, two circles."}
+              otherwise: "Look again: which one has names and things, one for each child?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            who: [{id: ellie, name: Ellie}, {id: pablo, name: Pablo}, {id: jonah, name: Jonah}, {id: sofia, name: Sofia}]
+            what: [{id: boat, picture: boat}, {id: bus, picture: bus}, {id: car, picture: car}, {id: tractor, picture: tractor}]
+            clues:
+              - {id: ellie-tractor, who: ellie, not: tractor}
+              - {id: pablo-tractor, who: pablo, not: tractor}
+              - {id: pablo-two, who: pablo, one-of: [boat, car]}
+              - {id: sofia-car, who: sofia, has: car}
+            table: true
+            box: [ellie, pablo, jonah, sofia]
+            goal: {match: {whose: bus}}
+          key: [box-ellie]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Ellie, Pablo, Jonah and Sofia each pick one toy. The toys are a boat, a bus, a car and a tractor. The child with the tractor shows it to Ellie and Pablo. Pablo picks the boat or the car. Sofia picks the car. Who picks the bus?
+            instruction: "Put in only what the clues say: one tap for ✓, two for ✗."
+            lines: [The toys again! Put in what the clues say. Remember the “no” that hides.]
+            leading_question: Here is the tractor. To whom is it only shown?
+            praise: Every clue is in the table, and the hidden “no” too!
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["col:tractor"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:ellie:boat", "cell:ellie:bus", "cell:ellie:car", "cell:ellie:tractor", "cell:pablo:boat", "cell:pablo:bus", "cell:pablo:car", "cell:pablo:tractor", "cell:jonah:boat", "cell:jonah:bus", "cell:jonah:car", "cell:jonah:tractor", "cell:sofia:boat", "cell:sofia:bus", "cell:sofia:car", "cell:sofia:tractor"]
+              places:
+                - {place: "cell:ellie:tractor", mark: cross}
+                - {place: "cell:pablo:tractor", mark: cross}
+                - {place: "cell:pablo:bus", mark: cross}
+                - {place: "cell:sofia:car", mark: tick}
+              wrong:
+                - {place: "cell:ellie:tractor", mark: tick, trap: true, text: The tractor is only shown to Ellie and Pablo. Can it be theirs?}
+                - {place: "cell:pablo:tractor", mark: tick, trap: true, text: The tractor is only shown to Ellie and Pablo. Can it be theirs?}
+                - {place: "cell:pablo:boat", mark: tick, text: "“Or” leaves both toys open. Which toys does it close?"}
+                - {place: "cell:pablo:car", mark: tick, text: "“Or” leaves both toys open. Which toys does it close?"}
+                - {place: "cell:pablo:car", mark: cross, text: "First only what the clues say: four marks. What follows from them comes next."}
+                - {place: "cell:pablo:boat", mark: cross, text: Pablo picks the boat or the car. Cross out the other two toys.}
+                - {place: "cell:pablo:bus", mark: tick, text: "Pablo picks the boat or the car, and nothing else."}
+                - {place: "cell:sofia:car", mark: cross, text: Sofia does pick the car. Which mark means “picks”?}
+                - {place: "cell:ellie:tractor", mark: none, trap: true, text: One clue hides a “no” for two children. Which toy is it about?}
+                - {place: "cell:pablo:tractor", mark: none, trap: true, text: One clue hides a “no” for two children. Which toy is it about?}
+                - {place: "cell:pablo:bus", mark: none, text: The boat or the car. So what does Pablo surely not pick?}
+                - {place: "cell:sofia:car", mark: none, text: One clue says for sure what Sofia picks. Where is its tick?}
+              otherwise: "First only what the clues say: four marks. What follows from them comes next."
+          - stage: box
+            statement:
+              - text: Ellie, Pablo, Jonah and Sofia each pick one toy. The toys are a boat, a bus, a car and a tractor. The child with the tractor shows it to Ellie and Pablo. Pablo picks the boat or the car. Sofia picks the car. Who picks the bus?
+            instruction: Fill in the rest with your pen. Then tap the name.
+            lines: [Now go link by link with your pen. Who picks the bus?]
+            leading_question: The car is Sofia’s. Which toy is left in Pablo’s row?
+            praise: Ellie! The car and the boat are taken, and the tractor is only shown to Ellie.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:pablo"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-ellie, box-pablo, box-jonah, box-sofia]
+              places:
+                - {place: "cell:ellie:tractor", mark: cross}
+                - {place: "cell:pablo:tractor", mark: cross}
+                - {place: "cell:pablo:bus", mark: cross}
+                - {place: "cell:sofia:car", mark: tick}
+                - {place: box-ellie, mark: loop}
+              wrong:
+                - {place: box-jonah, mark: loop, trap: true, text: "If Jonah picks the bus, who picks the tractor? Look at every row."}
+                - {place: box-pablo, mark: loop, text: Pablo picks the boat or the car. Who is left for the bus?}
+                - {place: box-sofia, mark: loop, text: Sofia picks the car. Who is left for the bus?}
+              otherwise: Start from Sofia’s tick and go link by link.
+          - stage: box
+            lines: [Why Ellie? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: The tractor is shown to Ellie, so that toy is hers
+                  feedback: To show is not to give. The tractor is someone else’s.
+                - text: "Sofia has the car, so Pablo has the boat, and the tractor is only shown to Ellie: the bus is left"
+                  right: true
+                  feedback: That’s it — each link opens the next one.
+                - text: The other children don’t want the bus
+                  feedback: No clue says what they want. Which tick led you to Ellie?
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — each link opens the next one.

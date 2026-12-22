@@ -1,0 +1,360 @@
+# The lesson of the topic figure-counting of grade 2, written by hand in the form of grade 1's: the
+# Riddle on Eva's window of four panes, the Key on her strip of four squares, the Fork on rubber
+# bands stretched on pegs, all of the widget kind dots, the four tasks of On your own, Recognize over
+# cards of the kind cards, then the Box on the Riddle's window again. A square is a rectangle too,
+# and the rectangles are listed by the line they start at. The child shades squares and keeps each
+# rectangle on a copy by the widget's own taps, taps the numbers of the row of options and the bands,
+# rung by the program, and chooses how many bands are rectangles in the tutor's panel; the program
+# judges each step by the widget's state, by its expected marks or by the picks, at once and with no
+# AI; the pen is the child's own and nothing reads it. A step that keeps only the rectangles of some
+# lines has a goal of its own, the count of those whose first square is named: the squares are
+# numbered from the left and down each column, so the first square tells the line. The Key lays one
+# scene for its four steps, which plays no choice, so a tap on the options leaves the copies a step
+# compares; each step's view keeps again the copies of the steps before it. The scenes of dots are
+# those of the second lesson of figure counting among the vectors of the kind in the release of
+# widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: figure-counting
+title: Shapes to count
+skills: [figure-counting]
+class: count-the-figures
+technique: list-in-order
+for_adult:
+  idea: A square is a rectangle too, and long rectangles hide among the small ones. List them by the line they start at — the left side, then the next line — so none is missed and none counted twice.
+  drawing:
+    text: "Number the squares; write each rectangle as its squares, line by line — 1, 12, 123, 1234; 2, 23, 234; 3, 34; 4 — and add 4 + 3 + 2 + 1."
+  ask:
+    - Which rectangles start at this line?
+    - Is a square a rectangle too?
+    - How far can it reach from here?
+    - Are all four corners square?
+  mistakes:
+    - mistake: Counts only the small squares
+      say: “Do the long ones count too?”
+    - mistake: Leaves out the squares when asked for rectangles
+      say: “Is a square a rectangle too?”
+    - mistake: Misses the long one that reaches the end
+      say: “How far can it go from this line?”
+    - mistake: Counts one twice
+      say: “Which line does it start at?”
+    - mistake: Counts a leaning shape, or leaves out a turned one
+      say: “Are all its corners square?”
+  avoid:
+    - point at the rectangles for the child
+    - say the count
+    - skip the order of the lines
+  game: "Fold a strip of paper into four squares, open it, and list the rectangles together from each fold: 4, then 3, then 2, then 1."
+  praise: The way, not the answer — “You listed them line by line.”
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            points: {A: [0, 0], M: [4, 0], B: [8, 0], "N": [0, 4], O: [4, 4], P: [8, 4], D: [0, 8], Q: [4, 8], C: [8, 8]}
+            lines: [[A, M, B], ["N", O, P], [D, Q, C], [A, "N", D], [M, O, Q], [B, P, C]]
+            box: [4, 6, 8, 9]
+            operations: {choose: {}}
+            goal: {count: {of: rectangle}}
+          key: 9
+        key:
+          scene:
+            points: {A: [0, 0], B: [3, 0], C: [6, 0], D: [9, 0], E: [12, 0], F: [0, 3], G: [3, 3], H: [6, 3], I: [9, 3], J: [12, 3]}
+            lines: [[A, B, C, D, E], [F, G, H, I, J], [A, F], [B, G], [C, H], [D, I], [E, J]]
+            box: [4, 6, 7, 10]
+            operations: {pick: {}, keep: {}}
+            goal: {count: {of: rectangle}}
+          key: 10
+        fork:
+          scene:
+            lattice: {across: 10, down: 5, look: pegs}
+            bands:
+              - {id: a, color: red, corners: [[0, 0], [3, 0], [3, 1], [0, 1]]}
+              - {id: b, color: blue, corners: [[4, 2], [6, 2], [6, 4], [4, 4]]}
+              - {id: c, color: green, corners: [[8, 0], [9, 1], [8, 2], [7, 1]]}
+              - {id: d, color: orange, corners: [[0, 3], [2, 3], [3, 4], [1, 4]]}
+            operations: {check: {}}
+            goal: {count: {of: rectangle, in: bands}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Eva drew a square window with four square panes. A square is a rectangle too. How many rectangles can you see?
+            instruction: Tap your guess in the row of options.
+            lines: ["Eva is making a doll’s house. Here is its window: four panes. How many rectangles hide in it? Just guess — there is no score for this one."]
+            leading_question: Each pane is a square. Is a square a rectangle too? Are there bigger ones?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [piece-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Eva drew a long strip with three lines across it. It has four squares. A square is a rectangle too. How many rectangles can you see?
+            instruction: Keep each rectangle that starts at the left side. Shade its squares, then tap the empty copy.
+            lines: ["Eva’s strip hides long rectangles. Call its squares 1, 2, 3 and 4, from the left. Let’s list them in order, line by line. First, every rectangle that starts at the left side."]
+            leading_question: Every rectangle from this side holds square 1. How far can it reach?
+            praise: "Four from the left side: one square, two, three, and the whole strip."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["seg:A-F"]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4]]}
+              goal: {count: {of: rectangle, first: [1]}}
+              key: 4
+              wrong:
+                - state: {picked: [], kept: []}
+                  text: "Start at the left side: shade square 1, the first one, then tap the empty copy."
+                - state: {picked: [], kept: [[1]]}
+                  text: "Square 1 is one rectangle. Are there longer ones that start at the left side too?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3]]}
+                  text: "Is the whole strip a rectangle too? It starts at the left side."
+                - state: {picked: [], kept: [[1, 2], [1, 2, 3], [1, 2, 3, 4]]}
+                  text: "Square 1 alone is a rectangle too. A square is one!"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2]]}
+                  text: "Square 2 starts at the second line. Tap its copy to let it go: it comes next."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [1, 3]]}
+                  text: "Squares 1 and 3 do not touch. Is that one rectangle?"
+              otherwise: "Every rectangle from the left side holds square 1: one square, two, three, four."
+          - stage: key
+            role: try
+            statement:
+              - text: Eva drew a long strip with three lines across it. It has four squares. A square is a rectangle too. How many rectangles can you see?
+            instruction: Now keep each rectangle that starts at the second line.
+            lines: ["Four from the left side! Now move one line to the right. Which rectangles start there?"]
+            leading_question: Start at this line. One square, two, three — how far can you go?
+            praise: "Three from the second line: 2, then 2 and 3, then 2, 3 and 4."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["seg:B-G"]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4]]}
+              goal: {count: {of: rectangle, first: [1, 2]}}
+              key: 7
+              wrong:
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4]]}
+                  text: "Shade square 2, then tap the empty copy. Then go on to the right."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3]]}
+                  text: "Can a rectangle from the second line reach the right end?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2, 3], [2, 3, 4]]}
+                  text: "Square 2 alone is a rectangle too. Keep it as well."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3, 4]]}
+                  text: "One square, two, three: is the one of two squares there?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [3]]}
+                  text: "Square 3 starts at the third line. Let it go for now: tap its copy."
+              otherwise: "From the second line: one square, two squares, three squares."
+          - stage: key
+            role: conclude
+            statement:
+              - text: Eva drew a long strip with three lines across it. It has four squares. A square is a rectangle too. How many rectangles can you see?
+            instruction: Tap how many rectangles there are in all.
+            lines: ["4 from the left side, 3 from the second line. And from the third line, and the fourth? How many in all? Tap it among the options."]
+            leading_question: "From each line one fewer: 4, then 3, then…?"
+            praise: "Ten: 4 + 3 + 2 + 1, one line after another."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 3}, {keep: {}}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: [copies]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-6, box-7, box-10]
+              places:
+                - {place: box-10, mark: loop}
+              wrong:
+                - {place: box-6, mark: loop, trap: true, text: Those are only the long ones. The squares are rectangles too!}
+                - {place: box-4, mark: loop, text: Those are the four squares. Do the long ones count too?}
+                - {place: box-7, mark: loop, text: Those are your copies so far. Do rectangles start at the third line too?}
+              otherwise: "From each line: 4, 3, 2, 1."
+          - stage: key
+            role: record
+            statement:
+              - text: Eva drew a long strip with three lines across it. It has four squares. A square is a rectangle too. How many rectangles can you see?
+            instruction: "Keep the rest in order: from the third line, then the fourth."
+            lines: ["In your notebook every rectangle gets a drawing of its own. The third line and the fourth are still to do. Which rectangles have no copy yet?"]
+            leading_question: Which rectangles start at this line? And at the next one?
+            praise: "Ten copies: 4 from the left side, 3 from the second line, then 2 and 1."
+            view: {scene: key, moves: [{pick: 1}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 3}, {keep: {}}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["seg:C-H"]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [3], [3, 4], [4]]}
+              wrong:
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4]]}
+                  text: "Shade square 3, then tap the empty copy. Then squares 3 and 4."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [3], [3, 4]]}
+                  text: "Square 4 alone is a rectangle too. Does it have a copy?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [3, 4], [4]]}
+                  text: "Square 3 alone is a rectangle too. Keep it as well."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [3], [4]]}
+                  text: "Two squares from the third line: is that copy there?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [2], [2, 3], [2, 3, 4], [2, 4], [3], [3, 4], [4]]}
+                  text: "Squares 2 and 4 do not touch. Tap that copy to let it go."
+              otherwise: "List them line by line: 4 from the left side, then 3, 2, 1."
+          - stage: fork
+            statement:
+              - text: Eva put four rubber bands on the pegs. A square is a rectangle too. How many bands are rectangles?
+            instruction: How many are rectangles? Tap one in the tutor’s panel — the lesson checks those bands.
+            lines: ["Rubber bands on a peg board! Choose how many rectangles you see, and those bands get checked: each side counted peg to peg, a small square in each square corner."]
+            leading_question: Look at the blue one’s corners. Are they square?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [band-b]}}
+            fork:
+              options:
+                - text: "1 — only the red one"
+                  move: {check: [b, c]}
+                  trap: true
+                  feedback: The blue and the green have four square corners too. A square is a rectangle!
+                - text: "2 — the red and the blue"
+                  move: {check: [c]}
+                  feedback: The green one stands on its corner, but its four corners are square. It counts too.
+                - text: "3 — the red, the blue and the green"
+                  move: {check: [a, b, c]}
+                  right: true
+                  feedback: "The red, the blue and the green: four square corners each."
+                - text: "4 — all four"
+                  move: {check: [d]}
+                  feedback: "The orange one leans: its corners are not square."
+          - stage: fork
+            statement:
+              - text: Eva put four rubber bands on the pegs. A square is a rectangle too. How many bands are rectangles?
+            instruction: Tap the rectangle that is not a square.
+            lines: ["The red, the blue and the green are rectangles. Two of them are squares. Tap the one that is no square."]
+            leading_question: The blue one’s sides are all 2. Count the sides of each band, peg to peg.
+            praise: "The red one! Four square corners, but its sides are 3 and 1: a long rectangle."
+            view: {scene: fork, moves: [{check: [a, b, c]}]}
+            hint: {handle: highlight, arguments: {parts: [band-b]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [band-a, band-b, band-c, band-d]
+              places:
+                - {place: band-a, mark: loop}
+              wrong:
+                - {place: band-b, mark: loop, text: "The blue one has four equal sides: it is a square."}
+                - {place: band-c, mark: loop, text: The green one is a square standing on its corner.}
+                - {place: band-d, mark: loop, text: "The orange one has no square corners: it is no rectangle at all."}
+              otherwise: Count each side peg to peg.
+  - task: figure-counting-dots-flag-of-stripes
+  - task: figure-counting-dots-lines-from-one-corner
+  - task: figure-counting-dots-tiles-in-an-l
+  - task: figure-counting-dots-dot-paper-step-shape
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: posts-and-gaps, label: "Posts, gaps and cuts"}, {id: figure-counting, label: Shapes to count}, {id: patterns, label: What comes far along the row}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Twelve posts stand in a row. How many gaps are there between them?, signs: {class: posts-and-gaps}}
+                  - {id: th1, text: A long shape has three lines across it. How many rectangles can you see?, signs: {class: figure-counting}}
+                  - {id: th2, text: "Red, blue, red, blue, … What colour is bead 20?", signs: {class: patterns}}
+            choose: {}
+            goal: {signs: {sign: class, is: figure-counting}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: Look for a drawing of straight lines, and a question about shapes in it. Which one has both?
+            praise: Yes! A drawing of straight lines, and the question asks how many rectangles hide in it.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one counts the gaps between posts — it is Posts, gaps and cuts."}
+                - {state: {chosen: [th2]}, text: That one finds bead 20 in a row — it is What comes far along the row.}
+              otherwise: "Look again: which one asks how many shapes hide in a drawing of lines?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            points: {A: [0, 0], M: [4, 0], B: [8, 0], "N": [0, 4], O: [4, 4], P: [8, 4], D: [0, 8], Q: [4, 8], C: [8, 8]}
+            lines: [[A, M, B], ["N", O, P], [D, Q, C], [A, "N", D], [M, O, Q], [B, P, C]]
+            box: [4, 6, 8, 9]
+            operations: {pick: {}, keep: {}}
+            goal: {count: {of: rectangle}}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Eva drew a square window with four square panes. A square is a rectangle too. How many rectangles can you see?
+            instruction: Keep each rectangle that starts at the left side. Shade its panes, then tap the empty copy.
+            lines: ["Eva’s window from the riddle! List it in order: first every rectangle that starts at the left side."]
+            leading_question: "Start at this side: one pane, two panes, the whole window. Which ones can you find?"
+            praise: "Six from the left side: 2 panes, the left column, 2 rows and the whole."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["seg:A-N", "seg:N-D"]}}
+            state:
+              state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2], [2, 4]]}
+              goal: {count: {of: rectangle, first: [1, 2]}}
+              key: 6
+              wrong:
+                - state: {picked: [], kept: []}
+                  text: "Shade a pane at the left side, then tap the empty copy."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 3], [2], [2, 4]]}
+                  text: "Is the whole window a rectangle too? It starts at the left side."
+                - state: {picked: [], kept: [[1, 2], [1, 2, 3, 4], [1, 3], [2], [2, 4]]}
+                  text: "A pane is a square, and a square is a rectangle too."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2, 4]]}
+                  text: "A pane is a square, and a square is a rectangle too."
+                - state: {picked: [], kept: [[1, 2], [1, 2, 3, 4], [1, 3], [2, 4]]}
+                  text: "A pane is a square, and a square is a rectangle too."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [2], [2, 4]]}
+                  text: "A row of two panes starts at the left side too. Is each row kept?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2]]}
+                  text: "A row of two panes starts at the left side too. Is each row kept?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [2]]}
+                  text: "A row of two panes starts at the left side too. Is each row kept?"
+                - state: {picked: [], kept: [[1], [1, 2, 3, 4], [1, 3], [2], [2, 4]]}
+                  text: "The left column of two panes is a rectangle too."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2], [2, 4], [3]]}
+                  text: "That pane starts at the middle line. Tap its copy to let it go."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2], [2, 4], [4]]}
+                  text: "That pane starts at the middle line. Tap its copy to let it go."
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [1, 4], [2], [2, 4]]}
+                  text: "Those two panes only touch at a corner. Is that one rectangle?"
+                - state: {picked: [], kept: [[1], [1, 2], [1, 2, 3, 4], [1, 3], [2], [2, 3], [2, 4]]}
+                  text: "Those two panes only touch at a corner. Is that one rectangle?"
+              otherwise: "From the left side: each pane, the left column, each row and the whole."
+          - stage: box
+            statement:
+              - text: Eva drew a square window with four square panes. A square is a rectangle too. How many rectangles can you see?
+            instruction: Tap how many rectangles there are in all.
+            lines: ["Six from the left side. And from the middle line? How many in all? Tap it among the options."]
+            leading_question: Six from the left side. Which ones start at the middle line?
+            praise: "Nine: 6 from the left side and 3 from the middle line."
+            view: {scene: box, moves: [{pick: 1}, {keep: {}}, {pick: 1}, {pick: 3}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 4}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["seg:M-O", "seg:O-Q"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-6, box-8, box-9]
+              places:
+                - {place: box-9, mark: loop}
+              wrong:
+                - {place: box-4, mark: loop, trap: true, text: Those are the small panes. Do the bigger ones count too?}
+                - {place: box-6, mark: loop, text: Those are your copies from the left side. Do rectangles start at the middle line too?}
+                - {place: box-8, mark: loop, text: "Count again: 6 from the left side, then the middle line."}
+              otherwise: Six from the left side, then the middle line.
+          - stage: box
+            lines: ["Why 9? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{pick: 1}, {keep: {}}, {pick: 1}, {pick: 3}, {keep: {}}, {pick: 2}, {keep: {}}, {pick: 2}, {pick: 4}, {keep: {}}, {pick: 1}, {pick: 2}, {keep: {}}, {pick: 1}, {pick: 2}, {pick: 3}, {pick: 4}, {keep: {}}]}
+            fork:
+              options:
+                - text: "6 from the left side and 3 from the middle line: 9."
+                  right: true
+                  feedback: That’s it — listed line by line, none missed and none twice.
+                - text: I counted the panes.
+                  feedback: Those are only the small ones. The bigger ones count too.
+                - text: I guessed.
+                  feedback: "A guess is a start! Check it: list from each line in order."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — listed line by line, none missed and none twice.

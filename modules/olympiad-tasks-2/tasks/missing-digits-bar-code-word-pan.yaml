@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-bar-code-word-pan
+statement:
+  - text: Felix writes a word in a code of short and tall bars. Read his note with the key. Which word is it?
+  - picture: pictures/missing-digits-bar-code-word-pan.png
+    alt: "A code table of 6 entries, each a value and its code: P is short bar, tall bar; F is tall bar, short bar; A is tall bar, tall bar; N is short bar, short bar; E is short bar, tall bar, short bar; I is tall bar, short bar, tall bar. A message of 3 codes, with gaps between them: short bar, tall bar; tall bar, tall bar; short bar, short bar."
+    width: 441
+    height: 178
+unknown: The word the note says.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - NAP
+          - FAN
+          - PAN
+          - PEN
+          - PIN
+        check:
+          kind: choice
+          key: PAN
+          trap_values:
+            - value: NAP
+              trap: wrong-order
+              text: Read the note from the left.
+            - value: FAN
+              trap: wrong-part
+              text: Is the short bar first or second?
+            - value: PEN
+              trap: wrong-part
+              text: Count the bars of the middle code.
+            - value: PIN
+              trap: wrong-part
+              text: Count the bars of the middle code.
+    simpler_case: "Another note has two codes: tall, short, then short, tall, short. Which two letters are they?"
+leading_question: Which line of the key is short, then tall?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the note says PAN
+  - says pan
+solution:
+  - text: "The first code is short, then tall: that is P, not F. The second is tall, tall: A. The third is short, short: N. The note says PAN."
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 2

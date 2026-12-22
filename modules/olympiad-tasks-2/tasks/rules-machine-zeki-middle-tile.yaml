@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-zeki-middle-tile
+statement:
+  - text: Zeki wants to fill in the middle tile of his machine. Which number goes there?
+  - picture: pictures/rules-machine-zeki-middle-tile.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 37 goes in; first a box that adds 19 (+19), and the tile after it shows a question mark; then a box that adds 26 (+26); 82 comes out."
+    width: 440
+    height: 98
+unknown: The number between the two boxes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "56"
+          trap_values:
+            - value: "46"
+              trap: missed-carry
+              text: Count on across the ten carefully.
+            - value: "82"
+              trap: number-from-text
+              text: That number comes out at the end.
+            - value: "18"
+              trap: wrong-operation
+              text: The first box adds; it does not take.
+            - value: "57"
+              trap: off-by-one
+              text: Check the adding in the first box.
+    simpler_case: "37 goes into a box that adds 10. What comes out of it?"
+leading_question: What is 37 and 20 more, and then one less?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - fifty-six
+solution:
+  - text: "37 goes into the first box: 37 and 19 more is 56. Check with the second box: 56 and 26 more is 82. The middle tile holds 56."
+  - picture: pictures/rules-machine-zeki-middle-tile-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 37 goes in; first a box that adds 19 (+19), and the tile after it shows 56; then a box that adds 26 (+26); 82 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 2

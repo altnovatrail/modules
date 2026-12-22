@@ -1,0 +1,45 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-pia-abacus-reads
+statement:
+  - text: Pia puts some beads on her abacus. Which number has she made?
+  - picture: pictures/digits-pia-abacus-reads.png
+    alt: "An abacus of 2 rods, left to right worth 10 and 1, each value written under its rod; a rod holds up to 9 beads. The rod worth 10 has 2 beads and the rod worth 1 has 8 beads. A sign after them reads \"= ?\", the number the beads show."
+    width: 236
+    height: 217
+unknown: The number the abacus shows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          trap_values:
+            - value: "82"
+              trap: swapped-digits
+              text: The tens rod gives the first digit.
+            - value: "10"
+              trap: counted-items-not-values
+              text: A tens bead is worth ten, not one.
+            - value: "8"
+              trap: number-from-text
+              text: Read the tens rod as well.
+            - value: "29"
+              trap: off-by-one
+              text: Count the ones beads again, slowly.
+    simpler_case: The tens rod has 1 bead and the ones rod has 4. Which number is it?
+leading_question: How many tens does the tens rod show?
+techniques:
+  - split-tens-ones
+leak_phrases:
+  - "28"
+  - twenty-eight
+solution:
+  - text: "The tens rod has 2 beads: 2 tens. The ones rod has 8 beads: 8 ones. 2 tens and 8 ones make 28."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 1

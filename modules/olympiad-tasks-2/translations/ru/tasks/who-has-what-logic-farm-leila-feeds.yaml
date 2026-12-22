@@ -1,0 +1,77 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/who-has-what-logic-farm-leila-feeds.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Хиро, Лейла, Сити и Брам помогают на ферме. Каждый кормит одно животное: козу, корову, свинью или лошадь. Брам кормит корову. Лейла и Сити машут ребёнку, который кормит свинью. Сити не кормит козу. Какое животное кормит Лейла?"
+givens:
+  - "Каждый кормит одно животное"
+  - "Брам кормит корову"
+  - "Лейла и Сити машут ребёнку, который кормит свинью"
+  - "Сити не кормит козу"
+unknown: "Какое животное кормит Лейла."
+widget:
+  scene:
+    who:
+      - id: "hiro"
+        name: "Хиро"
+      - id: "leila"
+        name: "Лейла"
+      - id: "siti"
+        name: "Сити"
+      - id: "bram"
+        name: "Брам"
+    what:
+      - id: "goat"
+        picture: "goat"
+      - id: "cow"
+        picture: "cow"
+      - id: "pig"
+        picture: "pig"
+      - id: "horse"
+        picture: "horse"
+    clues:
+      - id: "bram-cow"
+        who: "bram"
+        has: "cow"
+      - id: "leila-no-pig"
+        who: "leila"
+        not: "pig"
+      - id: "siti-no-pig"
+        who: "siti"
+        not: "pig"
+      - id: "siti-no-goat"
+        who: "siti"
+        not: "goat"
+    table: true
+    words:
+      untold: "Нельзя сказать"
+    box:
+      - "cow"
+      - "goat"
+      - "horse"
+      - "pig"
+      - "untold"
+    goal:
+      match:
+        what: "leila"
+items:
+  - answer_slots:
+      - options:
+          - "Корова"
+          - "Коза"
+          - "Лошадь"
+          - "Свинья"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Брам кормит корову."
+            - text: "Лошадь у Сити."
+            - text: "Свинью кормит не Лейла."
+            - text: "Сначала найди животное Сити."
+    simpler_case: "Ева и Бен кормят утку и овцу, каждый кого-то одного. Бен не кормит утку. Какое животное кормит Бен?"
+leading_question: "Какое животное остаётся для Сити?"
+leak_phrases:
+  - "Лейла кормит козу"
+  - "козу кормит Лейла"
+  - "у Лейлы коза"
+solution:
+  - text: "Брам кормит корову. Лейла и Сити машут тому, кто кормит свинью, значит, ни одна из них не кормит свинью. Сити не кормит ни корову, ни свинью, ни козу, значит, Сити кормит лошадь. Лейла не кормит ни корову, ни свинью, ни лошадь, значит, Лейла кормит козу. Хиро кормит свинью."

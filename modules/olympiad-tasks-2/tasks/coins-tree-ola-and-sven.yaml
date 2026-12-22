@@ -1,0 +1,68 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-few-big-coins-or-many-fives-told: the widget lays the
+# two purses of the statement, each under its name, with the goal of the difference and no tray,
+# option or move, so the pen alone works on the sheet, and the answer is an option tapped beside it.
+# It writes no key of its scene: modules' gate proves the scene by the kind solver and maps the
+# proof to the option whose option key it is.
+id: coins-tree-ola-and-sven
+statement:
+  - text: "Ola's purse holds three coins of 20. Sven's purse holds nine coins of 5 and a coin of 2. How much more money does Ola have than Sven?"
+givens:
+  - "Ola: three coins of 20"
+  - "Sven: nine coins of 5"
+  - "Sven: a coin of 2"
+unknown: How much more money Ola has than Sven.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: ola, look: purse, label: Ola, coins: [20, 20, 20]}
+        - {id: sven, look: purse, label: Sven, coins: [5, 5, 5, 5, 5, 5, 5, 5, 5, 2]}
+    goal: {coins: {ask: difference, a: ola, b: sven}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["7", "10", "13", "15", "27"]
+        check:
+          kind: choice
+          key: "13"
+          option_keys:
+            - {option: "7", key: 7}
+            - {option: "10", key: 10}
+            - {option: "13", key: 13}
+            - {option: "15", key: 15}
+            - {option: "27", key: 27}
+          trap_values:
+            - value: "7"
+              trap: counted-items-not-values
+              text: "That counts coins. Compare the money."
+            - value: "27"
+              trap: smaller-from-larger
+              text: "Count up from the smaller money."
+            - value: "15"
+              trap: missed-case
+              text: "Sven has a coin of two too."
+            - value: "10"
+              trap: missed-case
+              text: "Add the step up to fifty too."
+    simpler_case: "Ola has two coins of 20. Sven has five coins of 5. How much more has Ola?"
+leading_question: "How much are Sven's nine coins of 5 worth?"
+techniques:
+  - count-in-steps
+  - work-backwards
+class: pay-with-coins
+leak_phrases:
+  - "13 more"
+  - "thirteen more"
+  - "difference is 13"
+solution:
+  - text: "Ola has 20, 40, 60. Sven counts in fives: 5, 10, … 45, and 2 more makes 47. Count up from 47 to 60: 3 to reach 50, then 10 more. Ola has 13 more."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 4

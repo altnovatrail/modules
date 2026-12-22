@@ -1,0 +1,77 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task pieces-desk-two-of-six: the widget draws the desk to cover and the
+# six pieces, each in a slot of its own, and the child may lay two of them by taps. The child
+# draws with the pen for their own work, which nothing checks, and taps an answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: pieces-cells-desk-two-of-six
+statement:
+  - text: Tomas builds the desk from two of these six pieces. A piece may be turned round. No gap is left, and no pieces overlap. Which two does he use?
+unknown: Which two pieces make the desk.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 4
+      holes: [C1, C3]
+    view: flat
+    operations:
+      polyomino:
+        set:
+          - {id: a, cells: [A1, B1, C1, D1, D2]}
+          - {id: b, cells: [A1, A2, A3, B2, C2]}
+          - {id: c, cells: [A1, A3, B1, B2, B3]}
+          - {id: d, cells: [A1, A2, A3, B3, B4]}
+          - {id: e, cells: [A1, A2, A3, B1, B2, B3]}
+          - {id: f, cells: [A1, A2, A3, B2]}
+        flip: false
+        pieces: 2
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A and B, A and C, B and C, C and E, E and F]
+        check:
+          kind: choice
+          key: A and C
+          option_keys:
+            - {option: A and B, key: [figure-a, figure-b]}
+            - {option: A and C, key: [figure-a, figure-c]}
+            - {option: B and C, key: [figure-b, figure-c]}
+            - {option: C and E, key: [figure-c, figure-e]}
+            - {option: E and F, key: [figure-e, figure-f]}
+          trap_values:
+            - value: A and B
+              trap: half-checked
+              text: "Lay them on the desk: a gap stays."
+            - value: B and C
+              trap: half-checked
+              text: "Lay them on the desk: a gap stays."
+            - value: C and E
+              trap: off-by-one
+              text: Count the squares of both pieces together.
+            - value: E and F
+              trap: half-checked
+              text: "Lay them on the desk: a gap stays."
+    simpler_case: "A desk of 2 rows of 3 squares. Which two make it: two corners of 3, or a corner of 3 and a line of 3?"
+leading_question: How many squares does the desk have, and which pairs of pieces have that many?
+techniques:
+  - count-in-order
+  - try
+class: which-piece-fits
+leak_phrases:
+  - A and C
+  - pieces A and C
+  - C and A
+solution:
+  - text: "The desk has 4 + 4 + 2 = 10 squares. A, B, C and D have 5 squares each, E has 6 and F has 4. Turn C half round: its two ends make the legs. What is left is A, lying on its side. The answer is A and C."
+skills:
+  primary:
+    - pieces
+band: grade-2
+difficulty: 4

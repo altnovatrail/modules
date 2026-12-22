@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-four-purses-big-and-small-coins
+statement:
+  - text: Here are four purses. Which purse holds the most money?
+  - picture: pictures/coins-four-purses-big-and-small-coins.png
+    alt: "A, in a purse: 6 yellow coins of 5 and 10 yellow coins of 2. B, in a purse: 4 yellow coins of 10, 2 yellow coins of 5 and 1 yellow coin of 1. C, in a purse: 1 yellow coin of 50. D, in a purse: 2 yellow coins of 20, 1 yellow coin of 10 and 1 yellow coin of 2."
+    width: 554
+    height: 666
+unknown: Which purse holds the most money.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - They all hold the same
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: counted-items-not-values
+              text: More coins are not always more money.
+            - value: B
+              trap: missed-case
+              text: Add every coin of purse D.
+            - value: C
+              trap: judged-by-look
+              text: The biggest coin is not everything.
+            - value: They all hold the same
+              trap: missed-case
+              text: "Add up each purse: they differ."
+    simpler_case: Sofi has a coin of 50. Leo has three coins of 20. Who has more money?
+leading_question: How much money is in purse A?
+techniques:
+  - count-in-steps
+  - count-in-order
+leak_phrases:
+  - D holds the most
+  - D holds 52
+solution:
+  - text: "A: six coins of 5 make 30, and ten coins of 2 make 20, so 50. B: 10, 20, 30, 40, 45, 50, 51. C: 50. D: 20, 40, 50, 52. D holds the most, 52."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 3

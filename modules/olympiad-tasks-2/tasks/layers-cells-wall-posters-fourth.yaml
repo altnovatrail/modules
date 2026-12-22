@@ -1,0 +1,75 @@
+# A task of On your own of the lesson layers, written by hand on the widget kind cells, the twin of a
+# task of the topic with its words and its pile: the widget draws the posters, each over a box of
+# cells, and a row under them for the order. The child may lift the top poster into the row by taps,
+# again and again, for their own work; nothing of it is checked. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option key
+# it is.
+id: layers-cells-wall-posters-fourth
+statement:
+  - text: Pedro glued six posters on a wall, one at a time. Which poster did he glue on fourth?
+unknown: Which poster was glued on fourth.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet: {rows: 8, cols: 12}
+    view: flat
+    operations:
+      pile:
+        leaves:
+          - {id: green, shape: rectangle, color: green, from: A1, to: D5}
+          - {id: yellow, shape: rectangle, color: yellow, from: B4, to: E8}
+          - {id: blue, shape: rectangle, color: blue, from: A7, to: D11}
+          - {id: red, shape: rectangle, color: red, from: C9, to: E12}
+          - {id: purple, shape: rectangle, color: purple, from: E6, to: G10}
+          - {id: orange, shape: rectangle, color: orange, from: E2, to: H7}
+        "on": [[yellow, green], [blue, yellow], [red, blue], [purple, yellow], [purple, red], [orange, yellow], [orange, purple]]
+        lift: true
+        row: true
+    goal: {pile_at: {place: 4}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [yellow, blue, red, purple, orange]
+        check:
+          kind: choice
+          key: red
+          option_keys:
+            - {option: yellow, key: [leaf-yellow]}
+            - {option: blue, key: [leaf-blue]}
+            - {option: red, key: [leaf-red]}
+            - {option: purple, key: [leaf-purple]}
+            - {option: orange, key: [leaf-orange]}
+          trap_values:
+            - value: yellow
+              trap: off-by-one
+              text: Count up from the bottom once more.
+            - value: blue
+              trap: wrong-end
+              text: Count from the bottom, not the top.
+            - value: purple
+              trap: missed-case
+              text: A small poster lies under it. Look.
+            - value: orange
+              trap: reversed-relation
+              text: That poster lies on top of all.
+    simpler_case: "Three posters: pink lies on white, and white lies on grey. Which was glued on third?"
+leading_question: Which poster lies on the blue one?
+techniques:
+  - chain
+  - point
+class: see-what-lies-on-top
+leak_phrases:
+  - red was fourth
+  - red is fourth
+  - the fourth is red
+  - the small red poster
+solution:
+  - text: "Green lies on no poster: first. Yellow lies on green: second. Blue lies on yellow: third. The small red poster lies on blue: fourth. Purple lies on red, and orange lies on purple. The fourth is red."
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 3

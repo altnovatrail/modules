@@ -1,0 +1,362 @@
+# The lesson of the topic layers of grade 2, written by hand in the form of grade 1's: the Riddle on
+# two clear cards laid on each other, the Key on a pile of five sheets, the Fork on a pile where two
+# sheets never touch, all on the flat panel of the widget kind cells, the four tasks of On your own,
+# Recognize over cards of the kind cards, then the Box on the Riddle's cards again. The child taps a
+# sheet, a square or a picture, rung by the program, lifts the sheets off the pile by the widget's
+# own taps, each into its place of the row under the table, and lifts each of two sheets in the
+# tutor's panel; the program judges each step by its expected marks, by the widget's state or by the
+# picks, at once and with no AI; the pen is the child's own and nothing reads it. The Key lays one
+# scene for its four steps, so the ring of its first step follows its sheet into the row. Its second
+# step has a goal of its own, the third place filled: the scene's, the second place, is met only
+# once the answer is lifted. The scenes of cells are those of the lesson on layers of grade 2 among
+# the vectors of the kind, and modules' gate proves each key by the kind solver.
+id: layers
+title: See what lies on top
+skills: [layers]
+class: see-what-lies-on-top
+technique: work-backwards
+for_adult:
+  idea: The sheet on top went down last. Take it away in your mind, ask again which is on top now, and count the places from the bottom; if two sheets never touch and no other sheet tells their order, it cannot be told which came first. On clear cards the top card’s colour shows, and where it is clear, the card under it.
+  drawing:
+    text: Point at each place where two sheets meet and say which lies on which; write the colours in a line from the bottom up, and read the place asked from the left.
+  ask:
+    - Which sheet has nothing on it?
+    - "Take it away: which is on top now?"
+    - Which end do we count from?
+    - Do these two touch?
+  mistakes:
+    - mistake: Counts the places from the top
+      say: “Which sheet went down first? Start there.”
+    - mistake: Names the bottom sheet for the top
+      say: “Whose edge lies across whose?”
+    - mistake: Picks one of two sheets whose order nothing tells
+      say: “Could the other one have come first too?”
+    - mistake: Takes half a square for a whole one
+      say: “What shows in the other half?”
+  avoid:
+    - lift the sheets for the child
+    - number the sheets in the picture
+    - say “it cannot be told” before the child has tried both orders
+  game: Drop four coloured papers on the table one by one while the child looks away. The child names the order from the bottom, then lifts them to check. Then swap.
+  praise: The way, not the answer — “You started from the top and worked down.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet: {rows: 3, cols: 3, marks: {A1: {color: red}, B2: {color: red}, C1: {color: red}}}
+            view: flat
+            operations:
+              overlay:
+                cards:
+                  - {marks: {B2: {color: blue}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue}}
+            options:
+              - {id: a, sheet: {rows: 3, cols: 3, marks: {A1: {color: blue}, B2: {color: blue}, C1: {color: red}, C3: {color: blue}}}}
+              - {id: b, sheet: {rows: 3, cols: 3, marks: {B2: {color: red}, C1: {color: red}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue, "A1:right": red, "A1:bottom": red}}}
+              - {id: c, sheet: {rows: 3, cols: 3, marks: {B2: {color: blue}, C1: {color: red}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue, "A1:right": red, "A1:bottom": red}}}
+              - {id: d, sheet: {rows: 3, cols: 3, marks: {B2: {color: blue}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue}}}
+            goal: {overlay_seen: {}}
+          key: [option-c]
+        key:
+          scene:
+            sheet: {rows: 7, cols: 12}
+            view: flat
+            operations:
+              pile:
+                leaves:
+                  - {id: yellow, shape: rectangle, color: yellow, from: A1, to: C6}
+                  - {id: green, shape: triangle, color: green, from: B3, to: G8}
+                  - {id: blue, shape: circle, color: blue, from: D7, to: G10}
+                  - {id: orange, shape: rectangle, color: orange, from: A9, to: D12}
+                  - {id: purple, shape: diamond, color: purple, from: C10, to: G12}
+                "on": [[green, yellow], [blue, green], [orange, blue], [purple, orange], [purple, blue]]
+                lift: true
+                row: true
+            goal: {pile_at: {place: 2}}
+          key: [leaf-green]
+        fork:
+          scene:
+            sheet: {rows: 7, cols: 12}
+            view: flat
+            operations:
+              pile:
+                leaves:
+                  - {id: blue, shape: rectangle, color: blue, from: B1, to: D4}
+                  - {id: yellow, shape: rectangle, color: yellow, from: A9, to: D12}
+                  - {id: red, shape: rectangle, color: red, from: C4, to: E9}
+                  - {id: green, shape: circle, color: green, from: D5, to: G8}
+                  - {id: purple, shape: diamond, color: purple, from: E7, to: G9}
+                "on": [[red, blue], [red, yellow], [green, red], [purple, green], [purple, red]]
+                lift: true
+                row: true
+                untold: true
+            goal: {pile_at: {place: 1}}
+          key: untold
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Ada lays clear card 2 on card 1, edges matching. Which picture shows what she sees?
+            instruction: Tap the picture you think is right.
+            lines: ["Clear cards! Where two colours meet, which one do you see? Just guess — there is no score."]
+            leading_question: Look at the top left square of both cards. What colour lies on top there?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Ada put five sheets of paper on the table, one at a time. Which sheet did she put down second?
+            instruction: Tap the sheet that nothing lies on.
+            lines: ["Look where two sheets meet: the one whose edge you see lies on top. Which sheet has nothing on it?"]
+            leading_question: Does any sheet’s edge cross orange? Find the sheet with no edge across it.
+            praise: Purple! Nothing lies on it, so Ada put it down last.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [leaf-orange]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [leaf-yellow, leaf-green, leaf-blue, leaf-orange, leaf-purple]
+              places:
+                - {place: leaf-purple, mark: loop}
+              wrong:
+                - {place: leaf-yellow, mark: loop, trap: true, text: "Green’s point lies on yellow. Yellow is at the bottom, not the top."}
+                - {place: leaf-green, mark: loop, text: Blue lies on green. Look for a sheet with no edge across it.}
+                - {place: leaf-blue, mark: loop, text: Orange and purple lie on blue.}
+                - {place: leaf-orange, mark: loop, text: Purple’s point lies on orange. Look again.}
+              otherwise: Which sheet has nothing on it?
+          - stage: key
+            role: try
+            statement:
+              - text: Ada put five sheets of paper on the table, one at a time. Which sheet did she put down second?
+            instruction: Lift the sheet on top, then the next one on top, until two sheets are left.
+            lines: ["The sheet on top went down last. Lift it: the row shows its place. Then ask again: which is on top now?"]
+            leading_question: Nothing lies on purple. Lift it, then ask again which is on top.
+            praise: "Two sheets are left. Purple, orange and blue went down after them: places 5, 4 and 3."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [leaf-purple]}}
+            state:
+              state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue]}
+              goal: {pile_at: {place: 3}}
+              key: [leaf-blue]
+              wrong:
+                - state: {marks: {}, pile: null, pile_lifted: []}
+                  text: "Tap purple to lift it: nothing lies on it."
+                - state: {marks: {}, pile: null, pile_lifted: [purple]}
+                  text: Four sheets are still on the table. Which one is on top now? Lift it.
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange]}
+                  text: "Lift one more: two sheets should be left."
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue, green]}
+                  text: Only yellow is left. Tap green in the row to lay it back.
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue, green, yellow]}
+                  text: Two sheets should be left. Lay yellow back, then green.
+              otherwise: Lift the sheet on top until two are left.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Ada put five sheets of paper on the table, one at a time. Which sheet did she put down second?
+            instruction: Tap the sheet Ada put down second.
+            lines: [Two sheets are left on the table. Which one went down second?]
+            leading_question: Yellow lies on no sheet. Which sheet lies on yellow?
+            praise: "Green! Two sheets are left, and green lies on yellow: it went down second."
+            view: {scene: key, moves: [{pile: {lift: purple}}, {pile: {lift: orange}}, {pile: {lift: blue}}]}
+            hint: {handle: highlight, arguments: {parts: [leaf-yellow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [leaf-yellow, leaf-green, leaf-blue, leaf-orange]
+              places:
+                - {place: leaf-purple, mark: loop}
+                - {place: leaf-green, mark: loop}
+              wrong:
+                - {place: leaf-orange, mark: loop, trap: true, text: "Orange is second from the top. Count from the bottom: the first sheet down is first."}
+                - {place: leaf-blue, mark: loop, text: "Blue lies on green, so it went down after green."}
+                - {place: leaf-yellow, mark: loop, text: "Yellow lies on no sheet: it went down first. Which came next?"}
+              otherwise: Which sheet lies on yellow?
+          - stage: key
+            role: record
+            statement:
+              - text: Ada put five sheets of paper on the table, one at a time. Which sheet did she put down second?
+            instruction: Lift the last two sheets to finish the row.
+            lines: ["Now finish the row, as you would write it in your notebook: from the bottom up."]
+            leading_question: Green is on top now. Lift it, then yellow.
+            praise: "The row reads from the bottom up: yellow, green, blue, orange, purple."
+            view: {scene: key, moves: [{pile: {lift: purple}}, {pile: {lift: orange}}, {pile: {lift: blue}}]}
+            hint: {handle: highlight, arguments: {parts: [leaf-green]}}
+            state:
+              state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue, green, yellow]}
+              wrong:
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue]}
+                  text: "Lift green, then yellow: the row fills up to place 1."
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange, blue, green]}
+                  text: "Yellow is still on the table. Lift it too: it goes to place 1."
+                - state: {marks: {}, pile: null, pile_lifted: []}
+                  text: Lift the sheet on top again, until all five are in the row.
+                - state: {marks: {}, pile: null, pile_lifted: [purple]}
+                  text: Lift the sheet on top again, until all five are in the row.
+                - state: {marks: {}, pile: null, pile_lifted: [purple, orange]}
+                  text: Lift the sheet on top again, until all five are in the row.
+              otherwise: Lift the sheets left on the table, top first.
+          - stage: fork
+            statement:
+              - text: Ada put five sheets on the table, one at a time. Which sheet did she put down first?
+            instruction: Which shall Ada lift? Try each in the tutor’s panel.
+            lines: ["Purple, green and red are lifted already. Nothing lies on blue or on yellow now. Which shall Ada lift? Try each."]
+            leading_question: Do blue and yellow touch anywhere?
+            praise: Both lift, so two orders fit. Now answer the question.
+            view: {scene: fork, moves: [{pile: {lift: purple}}, {pile: {lift: green}}, {pile: {lift: red}}], hidden: [pile-untold]}
+            hint: {handle: highlight, arguments: {parts: [leaf-blue, leaf-yellow]}}
+            fork:
+              pick: all
+              options:
+                - text: Lift yellow
+                  move: {pile: {lift: yellow}}
+                  right: true
+                  feedback: "Yellow lifts: nothing lay on it. Then blue went down first."
+                - text: Lift blue
+                  move: {pile: {lift: blue}}
+                  right: true
+                  feedback: Blue lifts too! Then yellow went down first.
+          - stage: fork
+            statement:
+              - text: Ada put five sheets on the table, one at a time. Which sheet did she put down first?
+            instruction: Tap the sheet Ada put down first — or “It cannot be told”.
+            lines: ["Yellow lifted, and so did blue. Which went down first?"]
+            leading_question: Do blue and yellow touch anywhere?
+            praise: "Yes! Blue and yellow never touch, and no other sheet tells their order: either may have gone down first."
+            view: {scene: fork, moves: [{pile: {lift: purple}}, {pile: {lift: green}}, {pile: {lift: red}}]}
+            hint: {handle: highlight, arguments: {parts: [leaf-blue, leaf-yellow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [leaf-blue, leaf-yellow, pile-untold]
+              places:
+                - {place: pile-untold, mark: loop}
+              wrong:
+                - {place: leaf-blue, mark: loop, trap: true, text: "Blue may be first — but blue lifted too, and then yellow was first."}
+                - {place: leaf-yellow, mark: loop, trap: true, text: "Yellow may be first — but yellow lifted too, and then blue was first."}
+              otherwise: Two orders fit. Can you tell which sheet was first?
+  - task: layers-cells-felt-board-third
+  - task: layers-cells-wall-posters-fourth
+  - task: layers-cells-three-clear-cards-pile
+  - task: layers-cells-clear-cards-blue-half
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: layers, label: See what lies on top}, {id: ordering, label: "Places, order and swaps"}, {id: mirror-and-turn, label: "Mirrors, folds and turns"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which mat did Leo lay down first?, signs: {class: layers}}
+                  - {id: th1, text: Who stands third in the queue?, signs: {class: ordering}}
+                  - {id: th2, text: Which picture shows the card in a mirror?, signs: {class: mirror-and-turn}}
+            choose: {}
+            goal: {signs: {sign: class, is: layers}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for things lying on each other.
+            praise: "Yes! Mats lie on each other, put down one at a time."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one asks where people stand in a line — it is Places, order and swaps."}
+                - {state: {chosen: [th2]}, text: "That one holds a card to a mirror — it is Mirrors, folds and turns."}
+              otherwise: "Look again: in which one do things lie on each other?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet: {rows: 3, cols: 3, marks: {A1: {color: red}, B2: {color: red}, C1: {color: red}}}
+            view: flat
+            operations:
+              overlay:
+                cards:
+                  - {marks: {B2: {color: blue}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue}}
+            options:
+              - {id: a, sheet: {rows: 3, cols: 3, marks: {A1: {color: blue}, B2: {color: blue}, C1: {color: red}, C3: {color: blue}}}}
+              - {id: b, sheet: {rows: 3, cols: 3, marks: {B2: {color: red}, C1: {color: red}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue, "A1:right": red, "A1:bottom": red}}}
+              - {id: c, sheet: {rows: 3, cols: 3, marks: {B2: {color: blue}, C1: {color: red}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue, "A1:right": red, "A1:bottom": red}}}
+              - {id: d, sheet: {rows: 3, cols: 3, marks: {B2: {color: blue}, C3: {color: blue}}, quarter_colors: {"A1:top": blue, "A1:left": blue}}}
+            goal: {overlay_seen: {}}
+          key: [option-c]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Ada lays clear card 2 on card 1, edges matching. Which picture shows what she sees?
+            instruction: On card 1, tap each square that card 2 colours too.
+            lines: ["Ada’s cards again! Where do they meet? Work from the top: card 2 lies on card 1."]
+            leading_question: Where do both cards have colour?
+            praise: "The top left and the middle: there both cards have colour."
+            view: {scene: box, moves: [], hidden: [option-a, option-b, option-c, option-d]}
+            hint: {handle: highlight, arguments: {parts: [card-2]}}
+            marks:
+              tap: loop
+              tap_on: [A1, A2, A3, B1, B2, B3, C1, C2, C3]
+              places:
+                - {place: A1, mark: loop}
+                - {place: B2, mark: loop}
+              wrong:
+                - {place: C1, mark: loop, text: "Card 2 is clear there: nothing meets at the bottom left."}
+                - {place: C3, mark: loop, text: Only card 2 colours that square. Look at card 1 too.}
+                - {place: A2, mark: loop, text: Card 1 has no colour there.}
+                - {place: A3, mark: loop, text: Card 1 has no colour there.}
+                - {place: B1, mark: loop, text: Card 1 has no colour there.}
+                - {place: B3, mark: loop, text: Card 1 has no colour there.}
+                - {place: C2, mark: loop, text: Card 1 has no colour there.}
+                - {place: A1, mark: none, text: "Look at the top left square: card 2 colours half of it."}
+                - {place: B2, mark: none, text: Card 2 colours the middle square too.}
+              otherwise: On card 1, ring each square that card 2 colours too.
+          - stage: box
+            statement:
+              - text: Ada lays clear card 2 on card 1, edges matching. Which picture shows what she sees?
+            instruction: Tap the picture that shows the two cards together.
+            lines: ["Where they meet, the top card shows. Which picture is right?"]
+            leading_question: What shows in the half of the top left square that card 2 leaves clear?
+            praise: "C! Blue on top where the cards meet, and red in the half that blue leaves clear."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: A1, mark: loop}
+                - {place: B2, mark: loop}
+                - {place: option-c, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, trap: true, text: Blue covers only half the top left square. What shows in the other half?}
+                - {place: option-b, mark: loop, trap: true, text: "Card 2 lies on top: in the middle, its blue shows."}
+                - {place: option-d, mark: loop, text: "Card 1 is there too: its red shows where card 2 is clear."}
+              otherwise: Which picture shows both cards together?
+          - stage: box
+            lines: [Why C? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "The top card shows; where it is clear, I look under it"
+                  right: true
+                  feedback: "That’s it — start from the top, and look under it where it is clear."
+                - text: "Card 1 went down first, so its colour shows"
+                  feedback: Card 1 is at the bottom. Which card lies on top where they meet?
+                - text: C looks the most colourful
+                  feedback: Colour does not choose the picture. Look square by square.
+                - text: I tell my grown-up
+                  right: true
+                  feedback: "That’s it — start from the top, and look under it where it is clear."

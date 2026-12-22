@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-painting-then-tidy
+statement:
+  - text: The clock shows when Kemi starts painting. She paints for 35 minutes. Then she tidies up for 15 minutes. When is she done?
+  - picture: pictures/clocks-painting-then-tidy.png
+    alt: "A clock with the numbers 1 to 12, showing 11:40: the minute hand points at 8, the hour hand is between 11 and 12."
+    width: 196
+    height: 202
+givens:
+  - She paints for 35 minutes
+  - She tidies up for 15 minutes
+unknown: The time when Kemi is done.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "11:90"
+          - "12:30"
+          - "11:30"
+          - "12:15"
+          - "1:30"
+        check:
+          kind: choice
+          key: "12:30"
+          trap_values:
+            - value: "11:90"
+              trap: past-sixty
+              text: An hour stops at sixty minutes.
+            - value: "11:30"
+              trap: past-sixty
+              text: "The long hand passed twelve: a new hour."
+            - value: "12:15"
+              trap: stopped-early
+              text: She tidies up after painting too.
+            - value: "1:30"
+              trap: misread-hands
+              text: Which hour has the short hand passed?
+    simpler_case: "Kemi starts painting at 11:40 and paints for 20 minutes. When does she stop?"
+leading_question: What time is it when Kemi stops painting?
+techniques:
+  - count-in-steps
+  - draw
+leak_phrases:
+  - half past 12
+  - half past twelve
+solution:
+  - text: "The clock shows 11:40. She paints for 35 minutes: 20 minutes to 12:00, and 15 more is 12:15. She tidies up for 15 minutes: 12:15 and 15 minutes is 12:30. She is done at 12:30."
+  - picture: pictures/clocks-painting-then-tidy-solution.png
+    alt: "3 clocks in a row, each with the numbers 1 to 12. Clock A: 11:40: the minute hand points at 8, the hour hand is between 11 and 12. Clock B: 12:15: the minute hand points at 3, the hour hand is between 12 and 1. Clock C: 12:30: the minute hand points at 6, the hour hand is halfway between 12 and 1."
+    width: 556
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 2

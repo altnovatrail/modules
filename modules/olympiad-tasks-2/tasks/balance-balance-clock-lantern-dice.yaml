@@ -1,0 +1,75 @@
+# A task of On your own of the lesson balance, written by hand on the widget kind balance, the twin
+# of the topic's task balance-clock-lantern-dice: the widget draws the balances, the things and the
+# options to choose among, and the child may tap one, or draw with the pen, for their own work
+# before tapping an answer beside the sheet, once a touch on a task of a choice reaches the widget,
+# spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: balance-balance-clock-lantern-dice
+statement:
+  - text: Kim weighs things from her shelf. All the dice are alike. Which thing is the heaviest?
+unknown: Which thing is the heaviest.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      alarm-clock: {picture: alarm-clock, name: Alarm clock}
+      die: {picture: die, name: Die}
+      lantern: {picture: lantern, name: Lantern}
+    balances:
+      - {left: [{thing: alarm-clock}], right: [{thing: die, count: 3}], tilt: level}
+      - {left: [{thing: lantern}], right: [{thing: die, count: 2}], tilt: left}
+    options: [alarm-clock, die, same, lantern, untold]
+    words: {same: They weigh the same, untold: It cannot be told}
+    goal: {which: heaviest}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Alarm clock
+          - Die
+          - They weigh the same
+          - Lantern
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          option_keys:
+            - {option: Alarm clock, key: [option-alarm-clock]}
+            - {option: Die, key: [option-die]}
+            - {option: They weigh the same, key: [option-same]}
+            - {option: Lantern, key: [option-lantern]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Alarm clock
+              trap: guessed-undecided
+              text: The lantern may be heavier than the clock.
+            - value: Die
+              trap: reversed-relation
+              text: The dice are on the higher pan.
+            - value: They weigh the same
+              trap: guessed-undecided
+              text: They may, but the balances do not say.
+            - value: Lantern
+              trap: guessed-undecided
+              text: The lantern may be lighter than the clock.
+    simpler_case: A mug weighs as much as 3 nuts. A bowl weighs as much as 5 nuts. Which is heavier?
+leading_question: Is the lantern heavier than 3 dice? Does any balance say?
+techniques:
+  - point
+  - act-it-out
+class: follow-the-balances
+leak_phrases:
+  - clock or the lantern
+  - lantern or the clock
+  - could be either
+solution:
+  - text: "Balance 1: the clock weighs as much as 3 dice. Balance 2: the lantern is heavier than 2 dice. No balance says if it is heavier than 3 dice. So the clock or the lantern may be the heaviest: it cannot be told."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 4

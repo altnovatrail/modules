@@ -1,0 +1,393 @@
+# The lesson of the topic alternation of grade 2, written by hand in the form of grade 1's: the
+# Riddle, the Key and the Fork on the widget kind line — a rope of balls that goes on past the
+# picture, a path of tiles laid ten a line, a long row of lamps with its middle lines left out —,
+# the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's rope again. The child loops the first pair and puts a bar after each pair of the top
+# line, the rest of the path hidden, then taps the tile of the whole path left without a pair, and
+# a number among the options; the program judges each step by its expected marks, at once and with
+# no AI; the pen is the child's own and nothing reads it. The scenes of line are those of the
+# lesson among the vectors of the kind in the release of widgets the module pins, and modules'
+# gate proves each key by the kind solver.
+id: alternation
+title: Even and odd, taking turns
+skills: [alternation]
+class: every-other-one
+technique: pair-up
+for_adult:
+  idea: When two kinds take turns, put the places in pairs, one of each kind; count the pairs, then look whether one is left over. The first kind stands on the odd places, the second on the even ones.
+  drawing:
+    text: Write letters, five pairs a line, and at the end of each line how many pairs so far — RY RY RY RY RY · 5, RY RY RY RY RY · 10, RY · 11, R; loop the one left without a pair, 11 and 1 more.
+  ask:
+    - Who makes a pair with whom?
+    - How many pairs are there in a line of ten?
+    - Is the last one left without a pair?
+  mistakes:
+    - mistake: Forgets the last one, which has no pair
+      say: “The pairs are over. Is the row over?”
+    - mistake: Answers about the other kind
+      say: “Which colour does the task ask about?”
+    - mistake: Mixes up odd and even places
+      say: “Which colour is on place 1? And on place 2?”
+    - mistake: Adds one too many round a ring
+      say: “Who stands next to the last one?”
+  avoid:
+    - tell it as dividing, “half of 23”
+    - put the bars in for the child
+    - say the answer
+  game: Lay spoon, fork, spoon, fork in a row, so that it starts and ends with a spoon. Which are there more of? Check by pairs. Then close the row into a ring — and now?
+  praise: The way, not the answer — “You counted the pairs and did not forget the last one.”
+segments:
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            line:
+              places: 6
+              first: 1
+              things:
+                green: {bead: green}
+                white: {bead: white}
+                n12: {card: 12}
+                n13: {card: 13}
+                n14: {card: 14}
+                n27: {card: 27}
+              holds: [green, white, green, white, green, white]
+              box: [n12, n13, n14, n27]
+            operations:
+              choose: {}
+            goal:
+              pattern: {count: green, length: 27, turns: true}
+          key: 14
+        key:
+          scene:
+            line:
+              places: 23
+              first: 1
+              things:
+                red: {shape: square, color: red}
+                yellow: {shape: square, color: yellow}
+                n11: {card: 11}
+                n12: {card: 12}
+                n13: {card: 13}
+                n23: {card: 23}
+              holds: [
+                  red, yellow, red, yellow, red, yellow, red, yellow, red, yellow,
+                  red, yellow, red, yellow, red, yellow, red, yellow, red, yellow,
+                  red, yellow, red,
+                ]
+              box: [n11, n12, n13, n23]
+              lines:
+                each: 10
+            operations: {}
+            goal:
+              pattern: {count: red, turns: true}
+          key: 12
+        fork:
+          scene:
+            line:
+              places: 49
+              first: 1
+              things:
+                blue: {bead: blue}
+                white: {bead: white}
+                n20: {card: 20}
+                n24: {card: 24}
+                n25: {card: 25}
+                n49: {card: 49}
+              holds: [
+                  blue, white, blue, white, blue, white, blue, white, blue, white,
+                  blue, white, blue, white, blue, white, blue, white, blue, white,
+                  blue, white, blue, white, blue, white, blue, white, blue, white,
+                  blue, white, blue, white, blue, white, blue, white, blue, white,
+                  null, null, null, null, null, null, null, null, null,
+                ]
+              box: [n20, n24, n25, n49]
+              lines:
+                each: 10
+                omit: {from: 11, to: 40}
+            operations:
+              suppose: {}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Lina hangs balls on a straight rope: green, white, green, white, and so on. The first ball is green, and so is the last. There are 13 white balls. How many are green?"
+            instruction: Tap the number of green balls, as you think.
+            lines: ["The rope goes on far past the picture. How many balls are green? Just try — there is no score for this one."]
+            leading_question: "Say it aloud: green, white, green, white. Which colour starts the rope, and which ends it?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1", "2"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Lina lays a path of 23 tiles. Red and yellow tiles take turns. The first tile is red. How many tiles are red?
+            instruction: Tap the two tiles of the first pair.
+            lines: ["The path is laid ten tiles a line, and here is its top line. A pair is one red tile and one yellow. Tap the first pair, and it gets a loop."]
+            leading_question: This tile is red. Which tile next to it makes a pair with it?
+            praise: "Yes: one red, one yellow. That is a pair."
+            view: {scene: key, moves: [], hidden: ["11", box]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+              places:
+                - {place: "1", mark: loop}
+                - {place: "2", mark: loop}
+              wrong:
+                - {place: "1", mark: none, text: "Start at the first tile: it opens the first pair."}
+                - {place: "2", mark: none, text: "A pair has one red tile and one yellow. Which tile stands next to the first?"}
+                - {place: "3", mark: loop, text: "Tile 3 is red again: it opens the next pair."}
+              otherwise: "Just two tiles make a pair: one red, one yellow."
+          - stage: key
+            role: try
+            statement:
+              - text: Lina lays a path of 23 tiles. Red and yellow tiles take turns. The first tile is red. How many tiles are red?
+            instruction: Tap the gap after each pair in the top line.
+            lines: ["A bar after each pair keeps the pairs apart. Go along the top line to its end: the other lines go the same way."]
+            leading_question: The first pair ends here. Where does the next pair end?
+            praise: Five pairs, and the line of ten is full.
+            view: {scene: key, moves: [], hidden: ["11", box]}
+            hint: {handle: highlight, arguments: {parts: ["2-3"]}}
+            marks:
+              tap: bar
+              tap_on: ["1-2", "2-3", "3-4", "4-5", "5-6", "6-7", "7-8", "8-9", "9-10"]
+              places:
+                - {place: "1", mark: loop}
+                - {place: "2", mark: loop}
+                - {place: "2-3", mark: bar}
+                - {place: "4-5", mark: bar}
+                - {place: "6-7", mark: bar}
+                - {place: "8-9", mark: bar}
+              wrong:
+                - {place: "1-2", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is red, then yellow."}
+                - {place: "3-4", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is red, then yellow."}
+                - {place: "5-6", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is red, then yellow."}
+                - {place: "7-8", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is red, then yellow."}
+                - {place: "9-10", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is red, then yellow."}
+              otherwise: Not every pair has its bar yet. Go on to the end of the top line.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Lina lays a path of 23 tiles. Red and yellow tiles take turns. The first tile is red. How many tiles are red?
+            instruction: Tap the tile that is left without a pair.
+            lines: ["Here is the whole path. A line of ten is five whole pairs, so no need to check every line. Which tile has no pair?"]
+            leading_question: Look at the last line. Say its pairs from the left.
+            praise: "Tile 23! And it is red: each new pair starts with red."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-21-23]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [
+                  "3", "4", "5", "6", "7", "8", "9", "10",
+                  "11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
+                  "21", "22", "23",
+                ]
+              places:
+                - {place: "1", mark: loop}
+                - {place: "2", mark: loop}
+                - {place: "2-3", mark: bar}
+                - {place: "4-5", mark: bar}
+                - {place: "6-7", mark: bar}
+                - {place: "8-9", mark: bar}
+                - {place: "23", mark: loop}
+              wrong:
+                - {place: "22", mark: loop, trap: true, text: "22 is even: this tile closes its pair, 21 and 22."}
+                - {place: "21", mark: loop, text: "Tile 21 opens a pair, and tile 22 closes it."}
+                - {place: "20", mark: loop, trap: true, text: "20 is even: this line ends with a whole pair."}
+              otherwise: This tile has its pair. Look at the end of the last line.
+          - stage: key
+            role: record
+            statement:
+              - text: Lina lays a path of 23 tiles. Red and yellow tiles take turns. The first tile is red. How many tiles are red?
+            instruction: Tap how many tiles are red.
+            lines: ["Each pair has one red tile. Count the pairs by lines, then think of tile 23."]
+            leading_question: Five pairs here, and five in the next line. How many in the last one?
+            praise: "12! Eleven pairs give 11 red tiles, and tile 23 is one more."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-1-10]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-n11, box-n12, box-n13, box-n23]
+              places:
+                - {place: "1", mark: loop}
+                - {place: "2", mark: loop}
+                - {place: "2-3", mark: bar}
+                - {place: "4-5", mark: bar}
+                - {place: "6-7", mark: bar}
+                - {place: "8-9", mark: bar}
+                - {place: "23", mark: loop}
+                - {place: box-n12, mark: loop}
+              wrong:
+                - {place: box-n11, mark: loop, trap: true, text: "11 is the pairs. And the tile left without a pair is red too."}
+                - {place: box-n13, mark: loop, text: "One too many. Count the pairs by lines: 5, 10 …"}
+                - {place: box-n23, mark: loop, text: "23 is every tile, yellow ones too."}
+              otherwise: Each pair has one red tile. Count the pairs, then the tile left over.
+          - stage: fork
+            statement:
+              - text: Lina hangs 49 lamps in a long row. Blue and white lamps take turns. The first lamp is blue. How many lamps are blue?
+            instruction: How do you count the blue lamps? Tap your choice, and the row shows you.
+            lines: ["Ten lamps a line again, and the middle lines are left out. How do you count the blue ones? Try one way."]
+            leading_question: Five pairs fill a line of ten. What is left at the end of the last line?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-1-10]}}
+            fork:
+              options:
+                - text: Count the pairs. There are as many blue lamps as pairs.
+                  move: {suppose: {at: 48}}
+                  trap: true
+                  feedback: The pairs end at place 48. And place 49? One more lamp hangs there.
+                - text: Count the pairs, then look at the last lamp.
+                  move: {suppose: {at: 49}}
+                  right: true
+                  feedback: Every lamp before place 49 has its pair. The last one starts a new pair, alone.
+                - text: "Blue lamps hang on the even places: 2, 4, 6 …"
+                  move: {suppose: {at: 2}}
+                  trap: true
+                  feedback: "Look at place 2: the lamp is white. Blue lamps hang on 1, 3, 5: the odd places."
+          - stage: fork
+            statement:
+              - text: Lina hangs 49 lamps in a long row. Blue and white lamps take turns. The first lamp is blue. How many lamps are blue?
+            instruction: Tap how many lamps are blue.
+            lines: ["Now count. Four full lines, then the last line up to place 49."]
+            leading_question: Five pairs fill a line of ten. What is left at the end of the last line?
+            praise: "25! 24 pairs give 24 blue lamps, and lamp 49 is one more."
+            view: {scene: fork, moves: [{suppose: {at: 49}}]}
+            hint: {handle: highlight, arguments: {parts: [line-1-10]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-n20, box-n24, box-n25, box-n49]
+              places:
+                - {place: box-n25, mark: loop}
+              wrong:
+                - {place: box-n24, mark: loop, trap: true, text: "24 is the pairs. Lamp 49 has no pair, and it is blue."}
+                - {place: box-n20, mark: loop, text: "20 is the pairs of four full lines. Count the last line too."}
+                - {place: box-n49, mark: loop, text: "49 is every lamp, white ones too."}
+              otherwise: "Five pairs a full line: 5, 10, 15, 20. Then the last line."
+  - task: alternation-line-sheep-goats
+  - task: alternation-line-garland-stars
+  - task: alternation-line-hopscotch
+  - task: alternation-line-scarf-77
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: alternation, label: "Even and odd, taking turns"}, {id: patterns, label: What comes far along the row}, {id: posts-and-gaps, label: "Posts, gaps and cuts"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "41 beads go red, blue, red, blue. How many are red?", signs: {class: alternation}}
+                  - {id: th1, text: "Red, blue, blue, and again. What colour is bead 20?", signs: {class: patterns}}
+                  - {id: th2, text: "16 trees stand in a row. How many gaps are there?", signs: {class: posts-and-gaps}}
+            choose: {}
+            goal: {signs: {sign: class, is: alternation}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: Look for two things that take turns, and a question of how many.
+            praise: "Yes! Two colours by turns, and how many of one of them."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "There the part has three beads, and the question is about one place. It is What comes far along the row."}
+                - {state: {chosen: [th2]}, text: "That one counts the gaps between trees — it is Posts, gaps and cuts."}
+              otherwise: "Look again: which one has two things that take turns?"
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            line:
+              places: 6
+              first: 1
+              things:
+                green: {bead: green}
+                white: {bead: white}
+                n12: {card: 12}
+                n13: {card: 13}
+                n14: {card: 14}
+                n27: {card: 27}
+              holds: [green, white, green, white, green, white]
+              box: [n12, n13, n14, n27]
+            operations: {}
+            goal:
+              pattern: {count: green, length: 27, turns: true}
+          key: 14
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Lina hangs balls on a straight rope: green, white, green, white, and so on. The first ball is green, and so is the last. There are 13 white balls. How many are green?"
+            instruction: Tap the gap after each pair of balls.
+            lines: ["Lina’s rope again! A green ball and a white one make a pair. Put a bar after each pair."]
+            leading_question: The first pair ends here. Where does the next one end?
+            praise: "Yes: green and white, green and white … pair after pair."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["2-3"]}}
+            marks:
+              tap: bar
+              tap_on: ["1-2", "2-3", "3-4", "4-5", "5-6"]
+              places:
+                - {place: "2-3", mark: bar}
+                - {place: "4-5", mark: bar}
+              wrong:
+                - {place: "1-2", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is green, then white."}
+                - {place: "3-4", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is green, then white."}
+                - {place: "5-6", mark: bar, trap: true, text: "This bar cuts a pair in two. A pair is green, then white."}
+              otherwise: Not every pair has its bar yet. Look along the balls again.
+          - stage: box
+            statement:
+              - text: "Lina hangs balls on a straight rope: green, white, green, white, and so on. The first ball is green, and so is the last. There are 13 white balls. How many are green?"
+            instruction: Tap how many balls are green.
+            lines: ["Each white ball ends a pair. There are 13 of them. Now remember the end of the rope."]
+            leading_question: Each white ball has its green one. Is the last green ball in a pair?
+            praise: "14! 13 pairs, and the last green ball has no white one after it."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1", "2"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-n12, box-n13, box-n14, box-n27]
+              places:
+                - {place: "2-3", mark: bar}
+                - {place: "4-5", mark: bar}
+                - {place: box-n14, mark: loop}
+              wrong:
+                - {place: box-n13, mark: loop, trap: true, text: "13 pairs hold 13 green balls. And the last ball on the rope?"}
+                - {place: box-n12, mark: loop, text: Each white ball has a green one before it. Can green be fewer?}
+                - {place: box-n27, mark: loop, text: "27 is every ball, white ones too."}
+              otherwise: Give each white ball its green one. What is left over?
+          - stage: box
+            lines: ["Why 14? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "They take turns, so there are as many green as white."
+                  trap: true
+                  feedback: "Round a ring, yes! On this rope the last green ball has no white one after it."
+                - text: "13 pairs, and one green ball is left at the end."
+                  right: true
+                  feedback: "That’s it — count the pairs, then look at what is left over."
+                - text: Green balls hang on the even places.
+                  trap: true
+                  feedback: "Look at the numbers: green hangs on 1, 3, 5. Those are odd."
+                - text: I told my grown-up
+                  right: true
+                  feedback: "That’s it — count the pairs, then look at what is left over."

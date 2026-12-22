@@ -1,0 +1,76 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-dress-up-lucia: the widget draws the table of the four
+# children and what they wear and the row of the task's options. The child may put ticks and crosses
+# in the table with the pen for their own work; nothing of it is checked, and the answer is an
+# option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by
+# the kind solver and maps the proof to the option whose option key it is.
+id: who-has-what-logic-dress-up-lucia
+statement:
+  - text: "Pete, Gaby, Lucia and Malik dress up for a play. Each wears one: a hat, a cap, a crown or a scarf. Pete wears the cap. Gaby helps the child with the scarf to tie it. Gaby and Lucia wear no crown. What does Lucia wear?"
+givens:
+  - Each wears one thing
+  - Pete wears the cap
+  - Gaby helps the child with the scarf to tie it
+  - Gaby and Lucia wear no crown
+unknown: What Lucia wears.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: pete, name: Pete}, {id: gaby, name: Gaby}, {id: lucia, name: Lucia}, {id: malik, name: Malik}]
+    what: [{id: hat, picture: hat}, {id: cap, picture: cap}, {id: crown, picture: crown}, {id: scarf, picture: scarf}]
+    clues:
+      - {id: pete-cap, who: pete, has: cap}
+      - {id: gaby-no-scarf, who: gaby, not: scarf}
+      - {id: gaby-no-crown, who: gaby, not: crown}
+      - {id: lucia-crown, who: lucia, not: crown}
+    table: true
+    words: {untold: It cannot be told}
+    box: [cap, crown, hat, scarf, untold]
+    goal: {match: {what: lucia}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Cap, Crown, Hat, Scarf, It cannot be told]
+        check:
+          kind: choice
+          key: Scarf
+          option_keys:
+            - {option: Cap, key: [box-cap]}
+            - {option: Crown, key: [box-crown]}
+            - {option: Hat, key: [box-hat]}
+            - {option: Scarf, key: [box-scarf]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Cap
+              trap: answered-other-question
+              text: The cap is Pete's.
+            - value: Crown
+              trap: reversed-relation
+              text: Lucia wears no crown.
+            - value: Hat
+              trap: answered-other-question
+              text: The hat is Gaby's.
+            - value: It cannot be told
+              trap: ignored-condition
+              text: The scarf Gaby ties is not Gaby's.
+    simpler_case: Mia and Tom wear a mask and a cloak, one each. Mia helps the child with the cloak to tie it. What does Mia wear?
+leading_question: Which thing is left for Gaby?
+techniques:
+  - make-a-table
+  - chain
+class: match-by-clues
+leak_phrases:
+  - Lucia wears the scarf
+  - Lucia has the scarf
+  - Gaby wears the hat
+  - Malik wears the crown
+solution:
+  - text: Pete has the cap. Gaby helps the child with the scarf, so Gaby has no scarf. Gaby has no crown either, so Gaby wears the hat. Lucia has no crown, and the cap and the hat are taken, so Lucia wears the scarf. Malik wears the crown.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 3

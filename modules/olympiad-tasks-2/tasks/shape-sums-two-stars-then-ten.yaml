@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/shape-sums.tasks.json:
+# edit the source and build again, never this file.
+id: shape-sums-two-stars-then-ten
+statement:
+  - text: Every star stands for the same number. What number does the last row make?
+  - picture: pictures/shape-sums-two-stars-then-ten.png
+    alt: "Row 1: a yellow star plus a yellow star equals 34. Row 2: a yellow star plus 10 equals a question mark."
+    width: 301
+    height: 158
+unknown: The total of a star and 10.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          trap_values:
+            - value: "17"
+              trap: stopped-early
+              text: That is the star. Add ten more.
+            - value: "44"
+              trap: wrong-operation
+              text: Use one star, not the top total.
+            - value: "34"
+              trap: number-from-text
+              text: That is two stars, not the last row.
+            - value: "26"
+              trap: off-by-one
+              text: "Check: add your star to itself."
+    simpler_case: Two stars make 8. What do a star and 10 make?
+leading_question: Which number added to itself makes 34?
+techniques:
+  - split-tens-ones
+  - chain
+leak_phrases:
+  - twenty-seven
+solution:
+  - text: "Two stars make 34, so share 34 into two equal parts: 30 into two is 15, 4 into two is 2. A star is 17. The last row is 17 and 10, which makes 27."
+  - picture: pictures/shape-sums-two-stars-then-ten-solution.png
+    alt: "Row 1: a yellow star marked 17 plus a yellow star marked 17 equals 34. Row 2: a yellow star marked 17 plus 10 equals 27."
+    width: 301
+    height: 158
+skills:
+  primary:
+    - shape-sums
+band: grade-2
+difficulty: 2

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/balance.tasks.json:
+# edit the source and build again, never this file.
+id: balance-potato-carrot-garlic
+statement:
+  - text: Bram weighs three vegetables. Which one is the heaviest?
+  - picture: pictures/balance-potato-carrot-garlic.png
+    alt: "2 balances. Balance 1: on the left pan 1 carrot, on the right pan 1 garlic; the left pan is lower. Balance 2: on the left pan 1 carrot, on the right pan 1 potato; the right pan is lower."
+    width: 431
+    height: 230
+unknown: Which vegetable is the heaviest.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Potato
+          - Carrot
+          - Garlic
+          - They weigh the same
+          - It cannot be told
+        check:
+          kind: choice
+          key: Potato
+          trap_values:
+            - value: Carrot
+              trap: one-clue-only
+              text: Look at the second balance too.
+            - value: Garlic
+              trap: reversed-relation
+              text: The heaviest one sits on a lower pan.
+            - value: They weigh the same
+              trap: misread-balance
+              text: Both balances tip to one side.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: "Join the balances: the carrot is on both."
+    simpler_case: A melon is heavier than a lemon. Which of the two is lighter?
+leading_question: Which is heavier, the carrot or the potato?
+techniques:
+  - point
+  - chain
+leak_phrases:
+  - potato is the heaviest
+  - potato is heaviest
+solution:
+  - text: "Balance 1: the carrot is heavier than the garlic. Balance 2: the potato is heavier than the carrot. So the potato is the heaviest."
+skills:
+  primary:
+    - balance
+band: grade-2
+difficulty: 1

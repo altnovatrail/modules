@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-big-wheel-queue-open
+statement:
+  - text: Five children queue for the big wheel. Una is first. Cal stands right behind Zoe. Pat is not next to Cal. Kim is ahead of Pat. Who is last in the queue?
+givens:
+  - Una is first
+  - Cal stands right behind Zoe
+  - Pat is not next to Cal
+  - Kim is ahead of Pat
+unknown: Who stands last in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - It cannot be told
+          - Pat
+          - Cal
+          - Kim
+          - Una
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Pat
+              trap: guessed-undecided
+              text: Could Cal be last as well?
+            - value: Cal
+              trap: guessed-undecided
+              text: Could Pat be last as well?
+            - value: Kim
+              trap: ignored-condition
+              text: Kim is ahead of Pat.
+            - value: Una
+              trap: wrong-end
+              text: Una is at the front.
+    simpler_case: Ann, Bo and Cy queue. Ann is first. Bo is ahead of Cy. Who is last?
+leading_question: Can you find two queues that fit every clue?
+techniques:
+  - try
+  - draw
+leak_phrases:
+  - cannot be told
+  - cannot tell
+solution:
+  - text: "Una is first. Zoe and Cal stand together, Cal right behind. Pat is not next to Cal, and Kim is ahead of Pat. Two queues fit every clue: Una, Zoe, Cal, Kim, Pat and Una, Kim, Pat, Zoe, Cal. Pat is last in one and Cal in the other, so the clues do not decide."
+  - picture: pictures/ordering-big-wheel-queue-open-solution.png
+    alt: "5 things in a row, from left to right: a girl (Una), a girl (Zoe), a boy (Cal), a girl (Kim), a boy (Pat)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-2
+difficulty: 5

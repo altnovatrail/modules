@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/attributes.reference.json:
+# edit the source and build again, never this file.
+id: attributes-painting-singing-numbers
+statement:
+  - text: The circles show which children of a class like painting and which like singing. Each number counts the children in its part. How many children like singing?
+  - picture: pictures/attributes-painting-singing-numbers.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"painting\" and an orange circle \"singing\", overlapping. In \"painting\" but outside \"singing\": the number 7. In both \"painting\" and \"singing\": the number 4. In \"singing\" but outside \"painting\": the number 5. Outside every circle, in the box: the number 3."
+    width: 371
+    height: 254
+unknown: How many children like singing.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "5"
+              trap: kind-too-narrow
+              text: The middle is in the singing circle too.
+            - value: "4"
+              trap: answered-other-question
+              text: Those like both. Add the singers' own part.
+            - value: "13"
+              trap: double-count
+              text: Count the middle only once.
+            - value: "19"
+              trap: counted-the-picture-not-the-question
+              text: Add only the parts in the singing circle.
+    simpler_case: "2 children like only singing, and 3 like singing and painting. How many like singing?"
+leading_question: Which parts of the picture are inside the singing circle?
+techniques:
+  - count-in-order
+  - point
+leak_phrases:
+  - "9 children"
+  - nine children
+solution:
+  - text: "The singing circle has two parts. Its own part holds 5 children. The middle, in both circles, holds 4 children who like painting and singing. 5 + 4 = 9 children like singing."
+skills:
+  primary:
+    - attributes
+band: grade-2
+difficulty: 1

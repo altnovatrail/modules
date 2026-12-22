@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.reference.json:
+# edit the source and build again, never this file.
+id: digits-cards-four-zero-seven
+statement:
+  - text: Kofi lays two of these cards side by side to make a two-digit number. How many different numbers can he make?
+  - picture: pictures/digits-cards-four-zero-seven.png
+    alt: A row of 3 cards, left to right worth 4, 0 and 7. Every card lies face up.
+    width: 234
+    height: 142
+unknown: How many different two-digit numbers the cards make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - number
+            - numbers
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: A card with zero can stand second.
+            - value: "3"
+              trap: number-from-text
+              text: That counts the cards, not the numbers.
+            - value: "6"
+              trap: leading-zero
+              text: A number never starts with zero.
+            - value: "9"
+              trap: ignored-condition
+              text: Each card once, and zero never first.
+    simpler_case: Kofi has the cards 2 and 5. How many two-digit numbers can he make?
+leading_question: Which cards can go first, and what can follow each of them?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - "4 numbers"
+  - four numbers
+  - four different numbers
+solution:
+  - text: "List by the tens card. With 4 first: 40 and 47. With 7 first: 70 and 74. The 0 card cannot go first. So Kofi can make 4 numbers."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 3

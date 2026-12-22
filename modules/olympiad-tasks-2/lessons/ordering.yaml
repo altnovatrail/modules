@@ -1,0 +1,428 @@
+# The lesson of the topic ordering of grade 2, written by hand in the form of grade 1's: the Riddle,
+# the Key and the Fork on the widget kind line — a long queue with no number under a child, its
+# front and its back named by words, which a phone lays ten children a line —, the four tasks of On
+# your own, Recognize over cards of the kind cards, then the Box on the Riddle's queue again. The
+# child taps the children a clue counts to, rings those between two of them or from one to the
+# back, and taps a number among the options; the program rings them and judges each step by its
+# expected marks, at once and with no AI; the pen is the child's own and nothing reads it. The
+# scenes are those of the lesson among the vectors of the kinds line and cards in the release of
+# widgets the module pins, and modules' gate proves each key by the kind solver; the Fork's scene
+# has no goal, since a line that lets a run be supposed takes none.
+id: ordering
+title: From both ends
+skills: [ordering]
+class: put-in-order
+technique: draw
+for_adult:
+  idea: In a long line, count each child from the end the clue names, from the front or from the back. The ones between two are the whole line less both counts; where the two counts cross, find both places from the front first. A child counted from both ends is counted once.
+  drawing:
+    text: "Draw the line as a strip of boxes, and write “front” and “back” at its ends. Mark the box counted from each end, and count the boxes between them: 15 − 3 − 5 = 7."
+  ask:
+    - Which end does this clue count from?
+    - Is the child in the count too?
+    - Who is between — are these two?
+  mistakes:
+    - mistake: Counts from the wrong end
+      say: “Which end does the clue name?”
+    - mistake: Counts one of the two as between
+      say: “Is Lou between Ari and Lou?”
+    - mistake: Counts the child twice for how long the line is
+      say: “Did you count her from both ends?”
+    - mistake: Adds to find a place from the other end
+      say: “Did the line get longer?”
+    - mistake: Drops a swap or a “joins”
+      say: “Read that clue again.”
+  avoid:
+    - count the boxes for the child
+    - say the answer
+    - skip the drawing when the line is long
+  game: Line up ten toys. Which is 3rd from the left, and 3rd from the right? How many stand between them? Then swap two toys and ask again.
+  praise: The way, not the answer — “You counted Lou from the back — the right end.”
+segments:
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            line:
+              places: 19
+              numbers: none
+              end_words: true
+              things:
+                tent: {picture: tent}
+                girl: {picture: girl}
+                boy: {picture: boy}
+                six: {card: 6}
+                twelve: {card: 12}
+                thirteen: {card: 13}
+                twentyfour: {card: 24}
+              holds: [
+                  tent,
+                  girl, boy, girl, boy, girl, boy, girl, boy, girl,
+                  boy, girl, boy, girl, boy, girl, boy, girl, boy,
+                ]
+              box: [six, twelve, thirteen, twentyfour]
+            operations: {choose: {}}
+            goal: {counted: {at: 6, from: back}}
+          key: 13
+        key:
+          scene:
+            line:
+              places: 16
+              numbers: none
+              end_words: true
+              things:
+                boat: {picture: boat}
+                girl: {picture: girl}
+                boy: {picture: boy}
+                six: {card: 6}
+                seven: {card: 7}
+                eight: {card: 8}
+                nine: {card: 9}
+                eleven: {card: 11}
+              holds: [
+                  boat,
+                  boy, girl, boy, girl, boy, girl, boy, girl, boy,
+                  boy, girl, boy, girl, boy, girl,
+                ]
+              box: [six, seven, eight, nine, eleven]
+            operations: {choose: {}}
+            goal: {between: {places: [3, 11]}}
+          key: 7
+        fork:
+          scene:
+            line:
+              places: 21
+              numbers: none
+              end_words: true
+              things:
+                bus: {picture: bus}
+                girl: {picture: girl}
+                boy: {picture: boy}
+                ema: {picture: girl, name: Ema}
+                bo: {picture: boy, name: Bo}
+                nine: {card: 9}
+                ten: {card: 10}
+                eleven: {card: 11}
+                fifteen: {card: 15}
+              holds: [
+                  bus,
+                  girl, boy, girl, boy, ema, boy, girl, boy, girl, boy,
+                  girl, boy, girl, boy, bo, girl, boy, girl, boy, girl,
+                ]
+              box: [nine, ten, eleven, fifteen]
+            operations: {suppose: {}}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Sami’s class queues for the puppet show: 18 children. Kai is 6th from the front. Counting from the back, which place is Kai in?"
+            instruction: Tap the number among the options you think is right.
+            lines: ["A long line! Which place is Kai in from the back? Just try — there is no score for this one."]
+            leading_question: "A line has two ends: the tent at the front, the last child at the back. Which end does the question count from?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["18"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Sami’s class lines up for the boat: 15 children. Ari is 3rd from the front. Lou is 5th from the back. How many children stand between Ari and Lou?"
+            instruction: "Tap Ari: 3rd from the front."
+            lines: ["The boat is at the front. Count the children from it, and tap Ari."]
+            leading_question: This is the first child after the boat. Who is third?
+            praise: "Yes: one, two, three from the boat — that is Ari."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+              places:
+                - {place: "3", mark: loop}
+              wrong:
+                - {place: "13", mark: loop, trap: true, text: "That is 3rd from the back. Ari is counted from the boat."}
+                - {place: "2", mark: loop, text: "The boat is not a place. Count the children from it: one, two, three."}
+              otherwise: "Count the children from the boat: one, two, three."
+          - stage: key
+            role: try
+            statement:
+              - text: "Sami’s class lines up for the boat: 15 children. Ari is 3rd from the front. Lou is 5th from the back. How many children stand between Ari and Lou?"
+            instruction: "Tap Lou: 5th from the back."
+            lines: ["Lou is counted from the other end — the back of the line."]
+            leading_question: This is the last child, the 1st from the back. Who is the 5th?
+            praise: "Yes: count back from the last child to five — that is Lou."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["15"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: ["1", "2", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15"]
+              places:
+                - {place: "3", mark: loop}
+                - {place: "11", mark: loop}
+              wrong:
+                - {place: "5", mark: loop, trap: true, text: "That is 5th from the front. Lou is counted from the back of the line."}
+                - {place: "12", mark: loop, text: "One too few: count again from the last child, and stop at five."}
+                - {place: "10", mark: loop, text: "One too many: the last child is the first from the back."}
+              otherwise: Start at the very last child and count back to five.
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Sami’s class lines up for the boat: 15 children. Ari is 3rd from the front. Lou is 5th from the back. How many children stand between Ari and Lou?"
+            instruction: Tap every child between Ari and Lou.
+            lines: ["Who stands between them? Tap each one — the ring joins them."]
+            leading_question: Start just behind Ari. Where do you stop?
+            praise: "Yes: the ring holds everyone between Ari and Lou."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["3"]}}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: ["1", "2", "4", "5", "6", "7", "8", "9", "10", "12", "13", "14", "15"]
+              places:
+                - {place: "3", mark: loop}
+                - {place: "4", mark: loop}
+                - {place: "5", mark: loop}
+                - {place: "6", mark: loop}
+                - {place: "7", mark: loop}
+                - {place: "8", mark: loop}
+                - {place: "9", mark: loop}
+                - {place: "10", mark: loop}
+                - {place: "11", mark: loop}
+              wrong:
+                - {place: "1", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "2", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "12", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "13", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "14", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "15", mark: loop, text: "Between means behind Ari and in front of Lou — only those."}
+                - {place: "10", mark: none, text: "The child just in front of Lou is between too."}
+                - {place: "4", mark: none, text: "The child just behind Ari is between too."}
+              otherwise: Tap each child from just behind Ari to just in front of Lou.
+          - stage: key
+            role: record
+            statement:
+              - text: "Sami’s class lines up for the boat: 15 children. Ari is 3rd from the front. Lou is 5th from the back. How many children stand between Ari and Lou?"
+            instruction: "Tap the number among the options: how many are between?"
+            lines: ["How many children are in your ring? Tap the number."]
+            leading_question: Count the ring from here, one child at a time. How many?
+            praise: "7! The line less both counts: 15 − 3 − 5 = 7."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["4"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-six, box-seven, box-eight, box-nine, box-eleven]
+              places:
+                - {place: "3", mark: loop}
+                - {place: "4", mark: loop}
+                - {place: "5", mark: loop}
+                - {place: "6", mark: loop}
+                - {place: "7", mark: loop}
+                - {place: "8", mark: loop}
+                - {place: "9", mark: loop}
+                - {place: "10", mark: loop}
+                - {place: "11", mark: loop}
+                - {place: box-seven, mark: loop}
+              wrong:
+                - {place: box-eight, mark: loop, trap: true, text: "That counts Ari or Lou too. Neither is between: count only the ring."}
+                - {place: box-nine, mark: loop, text: "That counts Ari and Lou both. Count only the ring."}
+                - {place: box-six, mark: loop, text: "One is missing. Count the ring again, one child at a time."}
+                - {place: box-eleven, mark: loop, trap: true, text: "That is Lou’s place from the front. How many are between?"}
+              otherwise: Count the children in your ring.
+          - stage: fork
+            statement:
+              - text: "20 children wait for the bus. Ema is 5th from the front. Bo is 6th from the back. How many children stand between Ema and Bo?"
+            instruction: How do you count the ones between? Tap your choice, and the line shows you.
+            lines: ["Twenty is a long line. How do you count the ones between? Try one way — the line will show you."]
+            leading_question: "Who is between: Ema? Bo? Or only the ones in the middle?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["15"]}}
+            fork:
+              options:
+                - text: "Bo is 15th from the front: 15 − 5 = 10."
+                  move: {suppose: {run: [6, 15]}}
+                  trap: true
+                  feedback: The ring holds Bo too — and Bo is not between.
+                - text: "Take both counts off the line: 20 − 5 − 6."
+                  move: {suppose: {run: [6, 14]}}
+                  right: true
+                  feedback: Ema’s count and Bo’s count come off. The ring holds only those between.
+                - text: Count from Ema to Bo, both of them in.
+                  move: {suppose: {run: [5, 15]}}
+                  trap: true
+                  feedback: The ring holds Ema and Bo. Neither of them is between.
+          - stage: fork
+            statement:
+              - text: "20 children wait for the bus. Ema is 5th from the front. Bo is 6th from the back. How many children stand between Ema and Bo?"
+            instruction: "Tap the number among the options: how many are between Ema and Bo?"
+            lines: ["The ring holds only the ones between. How many are they? Tap the number."]
+            leading_question: Count the children in the ring from here. How many?
+            praise: "9: 20 − 5 − 6 = 9 children between Ema and Bo."
+            view: {scene: fork, moves: [{suppose: {run: [6, 14]}}]}
+            hint: {handle: highlight, arguments: {parts: ["6"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-nine, box-ten, box-eleven, box-fifteen]
+              places:
+                - {place: box-nine, mark: loop}
+              wrong:
+                - {place: box-ten, mark: loop, text: "One of the two is in your count. Neither Ema nor Bo is between."}
+                - {place: box-eleven, mark: loop, text: "Ema and Bo are not between."}
+                - {place: box-fifteen, mark: loop, text: "That is Bo’s place from the front."}
+              otherwise: Count the children in the ring.
+  - task: ordering-line-hall-from-front
+  - task: ordering-line-train-queue-length
+  - task: ordering-line-cake-turtle-joins
+  - task: ordering-line-park-walk-between
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: ordering, label: From both ends}, {id: posts-and-gaps, label: "Posts, gaps and cuts"}, {id: who-has-what, label: Who has what}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "12 children stand in a line. Leo is 3rd from the back. Which place is he from the front?", signs: {class: ordering}}
+                  - {id: th1, text: Ten posts stand in a row. How many gaps are there?, signs: {class: posts-and-gaps}}
+                  - {id: th2, text: "Ola, Kai and Ben have a cat, a dog and a fish. Who has the fish?", signs: {class: who-has-what}}
+            choose: {}
+            goal: {signs: {sign: class, is: ordering}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a long line, and a place counted from one of its ends.
+            praise: "Yes! A long line, and a place counted from the other end."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one counts the gaps between posts — it is Posts, gaps and cuts."}
+                - {state: {chosen: [th2]}, text: "That one matches children to pets — it is Who has what."}
+              otherwise: "Look again: which one counts a place from an end?"
+  - interactive:
+      kind: line
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            line:
+              places: 19
+              numbers: none
+              end_words: true
+              things:
+                tent: {picture: tent}
+                girl: {picture: girl}
+                boy: {picture: boy}
+                six: {card: 6}
+                twelve: {card: 12}
+                thirteen: {card: 13}
+                twentyfour: {card: 24}
+              holds: [
+                  tent,
+                  girl, boy, girl, boy, girl, boy, girl, boy, girl,
+                  boy, girl, boy, girl, boy, girl, boy, girl, boy,
+                ]
+              box: [six, twelve, thirteen, twentyfour]
+            operations: {choose: {}}
+            goal: {counted: {at: 6, from: back}}
+          key: 13
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Sami’s class queues for the puppet show: 18 children. Kai is 6th from the front. Counting from the back, which place is Kai in?"
+            instruction: Tap Kai and every child behind him.
+            lines: ["Kai’s line again! Find Kai, then tap him and everyone behind him."]
+            leading_question: "Count from the tent: this is the first child. Where is Kai?"
+            praise: "Yes: Kai and every child behind him."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18"]
+              places:
+                - {place: "6", mark: loop}
+                - {place: "7", mark: loop}
+                - {place: "8", mark: loop}
+                - {place: "9", mark: loop}
+                - {place: "10", mark: loop}
+                - {place: "11", mark: loop}
+                - {place: "12", mark: loop}
+                - {place: "13", mark: loop}
+                - {place: "14", mark: loop}
+                - {place: "15", mark: loop}
+                - {place: "16", mark: loop}
+                - {place: "17", mark: loop}
+                - {place: "18", mark: loop}
+              wrong:
+                - {place: "1", mark: loop, text: "Those stand in front of Kai. Tap Kai and those behind him."}
+                - {place: "2", mark: loop, text: "Those stand in front of Kai. Tap Kai and those behind him."}
+                - {place: "3", mark: loop, text: "Those stand in front of Kai. Tap Kai and those behind him."}
+                - {place: "4", mark: loop, text: "Those stand in front of Kai. Tap Kai and those behind him."}
+                - {place: "5", mark: loop, text: "Those stand in front of Kai. Tap Kai and those behind him."}
+                - {place: "6", mark: none, trap: true, text: "Kai is in his own count from the back. Tap him too."}
+                - {place: "18", mark: none, text: "Every child behind Kai, to the very last one."}
+              otherwise: Find Kai from the tent, then tap him and every child behind him.
+          - stage: box
+            statement:
+              - text: "Sami’s class queues for the puppet show: 18 children. Kai is 6th from the front. Counting from the back, which place is Kai in?"
+            instruction: "Tap the number among the options: Kai’s place from the back."
+            lines: ["Now Kai’s place from the back — tap it among the options."]
+            leading_question: Count your ring, Kai too. How many children are in it?
+            praise: "13! Kai and the 12 behind him."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["6"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-six, box-twelve, box-thirteen, box-twentyfour]
+              places:
+                - {place: "6", mark: loop}
+                - {place: "7", mark: loop}
+                - {place: "8", mark: loop}
+                - {place: "9", mark: loop}
+                - {place: "10", mark: loop}
+                - {place: "11", mark: loop}
+                - {place: "12", mark: loop}
+                - {place: "13", mark: loop}
+                - {place: "14", mark: loop}
+                - {place: "15", mark: loop}
+                - {place: "16", mark: loop}
+                - {place: "17", mark: loop}
+                - {place: "18", mark: loop}
+                - {place: box-thirteen, mark: loop}
+              wrong:
+                - {place: box-twelve, mark: loop, trap: true, text: "Kai counts too: he is in your ring."}
+                - {place: box-twentyfour, mark: loop, trap: true, text: "That adds 18 and 6. Kai’s place is inside the line: count your ring."}
+                - {place: box-six, mark: loop, text: "6 is Kai’s place from the front."}
+              otherwise: Count your ring.
+          - stage: box
+            lines: [Why 13? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "13: Kai and the 12 behind him."
+                  right: true
+                  feedback: "That’s it — count Kai once, at his own place."
+                - text: "12: 18 take away 6."
+                  trap: true
+                  feedback: "18 − 6 counts only those behind Kai. Kai counts too."
+                - text: "24: 18 and 6 together."
+                  trap: true
+                  feedback: Adding makes the line longer than it is. Count Kai and those behind him.
+                - text: I told my grown-up
+                  right: true
+                  feedback: "That’s it — count Kai once, at his own place."

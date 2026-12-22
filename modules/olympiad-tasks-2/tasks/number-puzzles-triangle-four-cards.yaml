@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-triangle-four-cards
+statement:
+  - text: Put each card in one empty circle, each card once. Each side of the triangle adds up to 60. Which card goes in the top circle?
+  - picture: pictures/number-puzzles-triangle-four-cards.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: ?, 28, 12, empty. The bottom side, from the bottom-right corner: empty, empty, 30, empty. The left side, from the bottom-left corner: empty, 6, 15, ?. Below are number cards: 2, 7, 18 and 21."
+    width: 312
+    height: 352
+givens:
+  - Each card is used once
+  - Each side adds up to 60
+unknown: The card in the top circle.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "18"
+          trap_values:
+            - value: "2"
+              trap: wrong-part
+              text: That card sits in another corner.
+            - value: "21"
+              trap: half-checked
+              text: Check the right side with that card too.
+            - value: "20"
+              trap: stopped-early
+              text: That is two corners of a side together.
+            - value: "7"
+              trap: wrong-part
+              text: That card belongs on the bottom side.
+    simpler_case: A side of three circles adds up to 20 and holds 5 in the middle. Which two cards of 6, 9 and 3 fit its corners?
+leading_question: What do the two corners of the right side make together?
+techniques:
+  - try
+  - work-backwards
+leak_phrases:
+  - eighteen
+solution:
+  - text: "The right side has 28 and 12, which make 40, so its two corners make 20. The left side has 6 and 15, which make 21, so its two corners make 39. The top corner is on both sides. Try 18: the right side needs 2 and the left side needs 21. The bottom side is 2, 7, 30 and 21, which make 60. The top card is 18."
+  - picture: pictures/number-puzzles-triangle-four-cards-solution.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: 18, 28, 12, 2. The bottom side, from the bottom-right corner: 2, 7, 30, 21. The left side, from the bottom-left corner: 21, 6, 15, 18."
+    width: 312
+    height: 280
+skills:
+  primary:
+    - number-puzzles
+band: grade-2
+difficulty: 5

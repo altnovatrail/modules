@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-hamster-yesterday-sheet
+statement:
+  - text: The sheet is from yesterday. Ana's hamster came to live with her 19 days before today. On which day of the week did it come?
+  - picture: pictures/calendar-hamster-yesterday-sheet.png
+    alt: "A torn-off calendar sheet: 24, Monday."
+    width: 164
+    height: 210
+givens:
+  - The sheet is from yesterday
+  - The hamster came 19 days before today
+unknown: The day of the week the hamster came.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Wednesday
+          - Tuesday
+          - Sunday
+          - Monday
+          - Thursday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Wednesday
+              trap: wrong-start
+              text: Today is the day after the sheet.
+            - value: Tuesday
+              trap: stopped-early
+              text: Two weeks is not all. Count the rest.
+            - value: Sunday
+              trap: reversed-relation
+              text: Before today means count back, not on.
+            - value: Monday
+              trap: wrong-start
+              text: That is the day on the sheet.
+    simpler_case: Today is Tuesday. Which day of the week was 3 days before today?
+leading_question: If yesterday was Monday, which day is today?
+techniques:
+  - look-for-pattern
+  - draw
+leak_phrases:
+  - on Thursday
+  - came on Thursday
+solution:
+  - text: "Yesterday was Monday, so today is Tuesday. 19 days are 2 whole weeks and 5 days. 2 weeks before Tuesday is Tuesday again. 5 more days back: Monday, Sunday, Saturday, Friday, Thursday. The hamster came on Thursday."
+  - picture: pictures/calendar-hamster-yesterday-sheet-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: 24, Monday. Sheet 2: 25, Tuesday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 4

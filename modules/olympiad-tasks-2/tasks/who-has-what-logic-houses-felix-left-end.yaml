@@ -1,0 +1,73 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-houses-felix-left-end: the widget draws the row of the four
+# houses and the row of the task's options. The child may write the names on the houses with the pen
+# for their own work; nothing of it is checked, and the answer is an option tapped beside the sheet.
+# It writes no key of its scene: modules' gate proves the scene by the kind solver and maps the
+# proof to the option whose option key it is.
+id: who-has-what-logic-houses-felix-left-end
+statement:
+  - text: Kim, Rita, Felix and Zola live in four houses in a row. Kim lives in the second house from the left. Rita does not live next to Kim. Zola lives next to Rita. Who lives at the left end?
+givens:
+  - Four houses in a row
+  - Kim lives in the second house from the left
+  - Rita does not live next to Kim
+  - Zola lives next to Rita
+unknown: Who lives at the left end.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: kim, name: Kim}, {id: rita, name: Rita}, {id: felix, name: Felix}, {id: zola, name: Zola}]
+    what: {row: {picture: house, count: 4}}
+    clues:
+      - {id: kim-second, who: kim, at: ["2"]}
+      - {id: rita-not-kim, who: rita, not-next-to: kim}
+      - {id: zola-next-rita, who: zola, next-to: rita}
+    words: {untold: It cannot be told}
+    box: [felix, kim, rita, zola, untold]
+    goal: {match: {at: "1"}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Felix, Kim, Rita, Zola, It cannot be told]
+        check:
+          kind: choice
+          key: Felix
+          option_keys:
+            - {option: Felix, key: [box-felix]}
+            - {option: Kim, key: [box-kim]}
+            - {option: Rita, key: [box-rita]}
+            - {option: Zola, key: [box-zola]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Kim
+              trap: answered-other-question
+              text: Kim lives in the second house.
+            - value: Rita
+              trap: wrong-end
+              text: Look at the left end, not the right.
+            - value: Zola
+              trap: reversed-relation
+              text: Zola lives next to Rita.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Zola lives next to Rita. Use it.
+    simpler_case: Leo, Mia and Sam live in three houses in a row. Leo lives in the first house from the left. Mia does not live next to Leo. Who lives in the middle?
+leading_question: Which houses are next to Kim's?
+techniques:
+  - draw
+  - mark-off
+class: match-by-clues
+leak_phrases:
+  - Felix lives at the left end
+  - Felix is at the left end
+  - Felix lives in the first house
+solution:
+  - text: "Kim is in the second house. Rita is not next to Kim, so Rita is not in the first or the third house: Rita is in the fourth. Zola lives next to Rita, so Zola is in the third. Felix lives at the left end."
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 3

@@ -1,0 +1,416 @@
+# The lesson of the topic equal-groups of grade 2, written by hand in the form of grade 1's: the
+# Riddle on Tom's 21 peaches, the Key on the 22 eggs of Gran's hens, the Fork on 24 cherries shared
+# among 3 plates, all of the widget kind bars in lines of a box's worth, the four tasks of On your
+# own, Recognize over cards of the kind cards, then the Box on the Riddle's peaches again. The child
+# taps the eggs of one box, the numbers and the peach left over, ringed by the program, packs boxes
+# by the widget's own button, and tries in the tutor's panel how to share; the program judges each
+# step by the widget's state, by its expected marks or by the picks, at once and with no AI; the pen
+# is the child's own and nothing reads it. A box is drawn round its line in place, so no egg leaves
+# the ring an earlier step put on it. The Key lays a scene whose boxes must be full for its first
+# three steps and one that lets the last be short for its fourth. A step that waits for the full
+# boxes has a goal of its own, the boxes that can be filled, as the scene's asks for a box for every
+# thing. The numbers and the box button are hidden until the step that takes them. The scenes of
+# bars are those of the lesson of equal groups of grade 2 among the vectors of the kind in the
+# release of widgets the module pins, and modules' gate proves the key of each scene by its kind
+# solver.
+id: equal-groups
+title: Count equal groups
+skills: [equal-groups]
+class: count-equal-groups
+technique: count-in-steps
+for_adult:
+  idea: "Equal groups are the same number again and again: count on by the size of a group, a finger for each group. Keep two numbers apart — how many groups, and how many in each. To share fairly, give one to each in turn until none is left. When everything must go in boxes, the things left over need one more."
+  drawing:
+    text: "Draw a box for each group with its number in it, and count in steps under the boxes: 6, 12, 18 — and 4 more, so 4 boxes."
+  ask:
+    - How many groups? How many in each?
+    - What is left over? Does it need a box?
+    - Does everyone have the same?
+  mistakes:
+    - mistake: Adds the number of groups and the size of a group
+      say: “3 plates of 4 — is that 3 and 4?”
+    - mistake: Gives the groups for the things
+      say: “Is the question about plates or cherries?”
+    - mistake: Counts full boxes only
+      say: “Where do the eggs left go?”
+    - mistake: Stops at the total
+      say: “Now share them out.”
+    - mistake: Counts one box too many
+      say: “Count the boxes again, one by one.”
+  avoid:
+    - say “times” or “divided”
+    - drill the times tables as facts
+    - pack for the child
+  game: "Take an egg box and a bag of pasta. The child puts 6 pasta tubes in a box, then 6 in the next, until the bag is empty. How many boxes? Is the last one full?"
+  praise: The way, not the answer — “You kept the groups and the things apart.”
+segments:
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            bars:
+              things:
+                peach: {picture: peach}
+              groups:
+                - {id: peaches, holder: basket, items: {peach: 21}, line: 5}
+              rows: aligned
+              options:
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "16", label: "16"}
+                - {id: "26", label: "26"}
+            goal: {groups: {size: 5, round: up}}
+          key: 5
+        key:
+          scene:
+            bars:
+              things:
+                egg: {picture: egg}
+              groups:
+                - {id: eggs, holder: basket, items: {egg: 22}, line: 6}
+              rows: aligned
+              options:
+                - {id: "3", label: "3"}
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "22", label: "22"}
+            operations:
+              pack: {thing: egg, size: 6}
+            goal: {groups: {size: 6, round: up}}
+          key: 4
+        notebook:
+          scene:
+            bars:
+              things:
+                egg: {picture: egg}
+              groups:
+                - {id: eggs, holder: basket, items: {egg: 22}, line: 6}
+              rows: aligned
+              options:
+                - {id: "3", label: "3"}
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "22", label: "22"}
+            operations:
+              pack: {thing: egg, size: 6, rest: true}
+            goal: {groups: {size: 6, round: up}}
+          key: 4
+        fork:
+          scene:
+            bars:
+              things:
+                cherry: {picture: cherry}
+              groups:
+                - {id: basket, holder: basket, items: {cherry: 24}, line: 10}
+                - {id: a, holder: plate, items: {}, room: 8}
+                - {id: b, holder: plate, items: {}, room: 8}
+                - {id: c, holder: plate, items: {}, room: 8}
+              rows: aligned
+              options:
+                - {id: "3", label: "3"}
+                - {id: "8", label: "8"}
+                - {id: "24", label: "24"}
+                - {id: "27", label: "27"}
+            operations:
+              deal: {to: [a, b, c]}
+            goal: {in-each: {into: 3}}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Tom picks 21 peaches on Gran’s farm. A box holds 5 peaches. How many boxes does Tom need for all the peaches?
+            instruction: Tap the number you think is right.
+            lines: [Every peach must go in a box. How many boxes? Just guess — there is no score for this one.]
+            leading_question: How many peaches go in one box?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [peaches]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Gran’s hens lay 22 eggs. A box holds 6 eggs. How many boxes does Gran need for all the eggs?
+            instruction: "Ring the eggs of one box: tap 6 eggs, from the first."
+            lines: ["A box holds 6 eggs. Show one box’s worth first: tap the eggs, from the first. Rings side by side join."]
+            leading_question: A box holds 6. Count six eggs from the first.
+            praise: Yes — 6 eggs fill one box.
+            view: {scene: key, moves: [], hidden: [option-3, option-4, option-5, option-22, pack]}
+            hint: {handle: highlight, arguments: {parts: [eggs-1]}}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: [eggs-1, eggs-2, eggs-3, eggs-4, eggs-5, eggs-6, eggs-7, eggs-8, eggs-9, eggs-10, eggs-11, eggs-12, eggs-13, eggs-14, eggs-15, eggs-16, eggs-17, eggs-18, eggs-19, eggs-20, eggs-21, eggs-22]
+              places:
+                - {place: eggs-1, mark: loop}
+                - {place: eggs-2, mark: loop}
+                - {place: eggs-3, mark: loop}
+                - {place: eggs-4, mark: loop}
+                - {place: eggs-5, mark: loop}
+                - {place: eggs-6, mark: loop}
+              wrong:
+                - {place: eggs-7, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-8, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-9, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-10, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-11, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-12, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-13, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-14, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-15, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-16, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-17, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-18, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-19, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-20, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-21, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-22, mark: loop, text: "That egg is past one box: a box holds 6. Stop at 6."}
+                - {place: eggs-1, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+                - {place: eggs-2, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+                - {place: eggs-3, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+                - {place: eggs-4, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+                - {place: eggs-5, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+                - {place: eggs-6, mark: none, text: "A box holds 6 eggs. Ring 6, from the first."}
+              otherwise: Ring the 6 eggs of the first box.
+          - stage: key
+            role: try
+            statement:
+              - text: Gran’s hens lay 22 eggs. A box holds 6 eggs. How many boxes does Gran need for all the eggs?
+            instruction: "Pack the eggs: tap the box button once for each full box."
+            lines: ["Each tap packs the next 6 eggs. Count in steps as the boxes fill: 6, 12, …"]
+            leading_question: Each tap packs one box. Are 6 eggs still left?
+            praise: "3 full boxes: 6, 12, 18. And 4 eggs are left."
+            view: {scene: key, moves: [], hidden: [option-3, option-4, option-5, option-22]}
+            hint: {handle: highlight, arguments: {parts: [pack]}}
+            state:
+              state: {packed: 3}
+              goal: {groups: {size: 6, round: down}}
+              key: 3
+              wrong:
+                - state: {packed: 0}
+                  text: "Tap the box button: each tap packs the next 6 eggs."
+                - state: {packed: 1}
+                  text: Eggs enough for a full box are still left. Pack on.
+                - state: {packed: 2}
+                  text: Eggs enough for a full box are still left. Pack on.
+              otherwise: Tap the box button while a full box can be made.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Gran’s hens lay 22 eggs. A box holds 6 eggs. How many boxes does Gran need for all the eggs?
+            instruction: Tap how many boxes Gran needs for all the eggs.
+            lines: ["Some eggs have no box yet. The question says: all the eggs."]
+            leading_question: "3 boxes are full. Where do the eggs left go?"
+            praise: "4! 3 full boxes, and one more for the 4 eggs left."
+            view: {scene: key, moves: [{pack: {count: 3}}]}
+            hint: {handle: highlight, arguments: {parts: [eggs-22]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-4, option-5, option-22]
+              places:
+                - {place: eggs-1, mark: loop}
+                - {place: eggs-2, mark: loop}
+                - {place: eggs-3, mark: loop}
+                - {place: eggs-4, mark: loop}
+                - {place: eggs-5, mark: loop}
+                - {place: eggs-6, mark: loop}
+                - {place: option-4, mark: loop}
+              wrong:
+                - {place: option-3, mark: loop, trap: true, text: "3 boxes are full — and the 4 eggs left need a box too."}
+                - {place: option-22, mark: loop, text: "22 is the eggs. How many boxes?"}
+                - {place: option-5, mark: loop, text: "Count again: 3 full boxes, and one for the eggs left."}
+              otherwise: Count the full boxes, then look at the eggs left.
+          - stage: key
+            role: record
+            statement:
+              - text: Gran’s hens lay 22 eggs. A box holds 6 eggs. How many boxes does Gran need for all the eggs?
+            instruction: "Pack the eggs left too: the last box need not be full."
+            lines: [Every egg needs a box. Pack the ones left.]
+            leading_question: The last box need not be full. Pack the eggs left too.
+            praise: "Every egg is in a box: 6, 12, 18, and 4 more."
+            view: {scene: notebook, moves: [{pack: {count: 3}}]}
+            hint: {handle: highlight, arguments: {parts: [pack]}}
+            state:
+              state: {packed: 4}
+              wrong:
+                - state: {packed: 3}
+                  text: "4 eggs still have no box. Tap the box button once more."
+              otherwise: "Pack every egg: the last box need not be full."
+          - stage: fork
+            statement:
+              - text: Tom shares 24 cherries equally among 3 plates. How many cherries go on each plate?
+            instruction: How do you share? Try each in the tutor’s panel.
+            lines: ["Share fairly: every plate the same, and no cherry left over. Try each way."]
+            leading_question: A fair share gives every cherry out. Which way empties the basket?
+            view: {scene: fork, moves: [], hidden: [option-3, option-8, option-24, option-27, deal]}
+            hint: {handle: highlight, arguments: {parts: [basket]}}
+            fork:
+              options:
+                - text: Put 3 on each plate
+                  move: {deal: {count: 3}}
+                  feedback: Each plate has 3 — and 15 cherries are still in the basket. A fair share gives them all out.
+                - text: One on each plate, round after round, until the basket is empty
+                  move: {deal: {count: 8}}
+                  right: true
+                  feedback: The basket is empty, and every plate has the same.
+                - text: Put 4 on each plate
+                  move: {deal: {count: 4}}
+                  feedback: Each plate has 4 — and 12 are still in the basket. Go on, round after round.
+          - stage: fork
+            statement:
+              - text: Tom shares 24 cherries equally among 3 plates. How many cherries go on each plate?
+            instruction: Tap how many cherries go on each plate.
+            lines: [The basket is full again. How many cherries does each plate get?]
+            leading_question: One on each plate is a round. How many rounds empty the basket?
+            praise: "8 cherries: one each, round after round — 8 rounds empty the basket."
+            view: {scene: fork, moves: [], hidden: [deal]}
+            hint: {handle: highlight, arguments: {parts: [basket]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-8, option-24, option-27]
+              places:
+                - {place: option-8, mark: loop}
+              wrong:
+                - {place: option-27, mark: loop, trap: true, text: "You added the plates to the cherries. Share them out instead."}
+                - {place: option-3, mark: loop, text: "3 is the plates. How many cherries go on each plate?"}
+                - {place: option-24, mark: loop, text: "24 is all the cherries. How many on one plate?"}
+              otherwise: "Share them round after round: how many does each plate get?"
+  - task: equal-groups-bars-pears-three-friends
+  - task: equal-groups-bars-pencil-boxes-five
+  - task: equal-groups-bars-apples-into-bags
+  - task: equal-groups-bars-lake-boats
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: equal-groups, label: "Equal groups, doubles and halves"}, {id: compare-groups, label: "More, fewer, make it equal"}, {id: legs-and-ears, label: "Heads, legs and wheels"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Ann has 14 shells, and Ben has 6. How many must Ann give Ben to make them equal?", signs: {class: compare-groups}}
+                  - {id: th1, text: Mia puts 30 buttons into bags of 5. How many bags does she fill?, signs: {class: equal-groups}}
+                  - {id: th2, text: "3 hens and 2 goats are in the yard. How many legs are there?", signs: {class: legs-and-ears}}
+            choose: {}
+            goal: {signs: {sign: class, is: equal-groups}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for groups of the same size.
+            praise: Yes! Groups of the same size, and “how many bags?”.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one makes two groups the same — it is More, fewer, make it equal."}
+                - {state: {chosen: [th2]}, text: "That one counts the legs of two kinds of animal — it is Heads, legs and wheels."}
+              otherwise: "Look again: where are all the groups of the same size?"
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            bars:
+              things:
+                peach: {picture: peach}
+              groups:
+                - {id: peaches, holder: basket, items: {peach: 21}, line: 5}
+              rows: aligned
+              options:
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "16", label: "16"}
+                - {id: "26", label: "26"}
+            operations:
+              pack: {thing: peach, size: 5}
+            goal: {groups: {size: 5, round: up}}
+          key: 5
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: How many boxes does Tom need for all the peaches?
+            instruction: "Pack the peaches: tap the box button once for each full box."
+            lines: ["The riddle’s peaches again! Pack them, 5 to a box."]
+            leading_question: Each tap packs 5 peaches. Pack while a full box can be made.
+            praise: "4 full boxes: 5, 10, 15, 20. And one peach is left."
+            view: {scene: box, moves: [], hidden: [option-4, option-5, option-16, option-26]}
+            hint: {handle: highlight, arguments: {parts: [pack]}}
+            state:
+              state: {packed: 4}
+              goal: {groups: {size: 5, round: down}}
+              key: 4
+              wrong:
+                - state: {packed: 0}
+                  text: "Tap the box button: each tap packs 5 peaches."
+                - state: {packed: 1}
+                  text: Peaches enough for a full box are still left. Pack on.
+                - state: {packed: 2}
+                  text: Peaches enough for a full box are still left. Pack on.
+                - state: {packed: 3}
+                  text: Peaches enough for a full box are still left. Pack on.
+              otherwise: Tap the box button while a full box can be made.
+          - stage: box
+            statement:
+              - text: How many boxes does Tom need for all the peaches?
+            instruction: Tap the peach that has no box yet.
+            lines: [Which peach is left?]
+            leading_question: Look for the peach with no box round it.
+            praise: Yes — that peach has no box yet.
+            view: {scene: box, moves: [{pack: {count: 4}}], hidden: [option-4, option-5, option-16, option-26]}
+            hint: {handle: highlight, arguments: {parts: [peaches]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [peaches-1, peaches-2, peaches-3, peaches-4, peaches-5, peaches-6, peaches-7, peaches-8, peaches-9, peaches-10, peaches-11, peaches-12, peaches-13, peaches-14, peaches-15, peaches-16, peaches-17, peaches-18, peaches-19, peaches-20, peaches-21]
+              places:
+                - {place: peaches-21, mark: loop}
+              otherwise: That peach is in a box. Which one has no box yet?
+          - stage: box
+            statement:
+              - text: How many boxes does Tom need for all the peaches?
+            instruction: Tap how many boxes Tom needs for all the peaches.
+            lines: [Count the boxes — and think of the last peach.]
+            leading_question: "4 boxes are full. Does the last peach need a box?"
+            praise: "5! 4 full boxes, and one more for the last peach."
+            view: {scene: box, moves: [{pack: {count: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [peaches-21]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-4, option-5, option-16, option-26]
+              places:
+                - {place: peaches-21, mark: loop}
+                - {place: option-5, mark: loop}
+              wrong:
+                - {place: option-4, mark: loop, trap: true, text: "4 boxes are full — and the last peach needs a box too."}
+                - {place: option-16, mark: loop, text: "That takes 5 from 21. Pack them five by five instead."}
+                - {place: option-26, mark: loop, text: "You added 5 to 21. Pack them five by five instead."}
+              otherwise: Count the boxes, the last one too.
+          - stage: box
+            lines: [Why 5? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{pack: {count: 4}}]}
+            fork:
+              options:
+                - text: "5: 4 full boxes, and one more for the last peach"
+                  right: true
+                  feedback: That’s it — the peach left over needs a box too.
+                - text: "4: there are 4 full boxes"
+                  feedback: "4 boxes are full. Where does the last peach go?"
+                - text: "21: there are 21 peaches"
+                  feedback: "21 is the peaches. The question asks about boxes."
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — the peach left over needs a box too.

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-vegetable-tray-spin
+statement:
+  - text: Ayo spins the round tray of vegetables, then stops it. The ring on the right shows the tray after the spin. Which vegetable is at the question mark?
+  - picture: pictures/round-vegetable-tray-spin.png
+    alt: "A round plate cut into 7 equal parts, the first at the top. Clockwise from the top: a tomato; a carrot; a potato; a cucumber; a broccoli; a pepper; a mushroom. On the right, the same plate after it turned: the 2nd part clockwise from the top holds a question mark and the 5th part holds a tomato; the other parts are drawn empty."
+    width: 490
+    height: 218
+unknown: Which vegetable is at the question mark after the spin.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Pepper
+          - Carrot
+          - Broccoli
+          - Cucumber
+          - Tomato
+        check:
+          kind: choice
+          key: Broccoli
+          trap_values:
+            - value: Pepper
+              trap: wrong-way-turn
+              text: Which way round did the tomato go?
+            - value: Carrot
+              trap: stopped-early
+              text: The carrot was there before the spin.
+            - value: Cucumber
+              trap: wrong-way-turn
+              text: Count the tomato's steps once more.
+            - value: Tomato
+              trap: answered-other-question
+              text: Look where the tomato stands now.
+    simpler_case: Another tray holds a car, a ball, a doll and a drum, clockwise from the top. It turns two places clockwise. Which toy is at the top now?
+leading_question: How many places did the tomato move, and which way?
+techniques:
+  - act-it-out
+  - point
+leak_phrases:
+  - the broccoli is at the question mark
+  - the broccoli moves there
+solution:
+  - text: "The tomato moved 3 places anticlockwise, from the top to the bottom left. Every vegetable moves the same way, 3 places. So the question mark holds the vegetable that was 3 places clockwise from it on the first tray: the broccoli."
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 3

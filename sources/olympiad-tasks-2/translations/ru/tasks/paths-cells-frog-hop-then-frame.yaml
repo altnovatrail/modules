@@ -1,0 +1,67 @@
+statement:
+  - text: "Лягушка делает стрелки слева направо. Рамка повторяет свои стрелки столько раз, сколько показывает её число. На какой букве лягушка остановится?"
+unknown: "Буква, на которой лягушка останавливается."
+widget:
+  scene:
+    sheet:
+      rows: 7
+      cols: 7
+      things:
+        a:
+          letter: "A"
+        b:
+          letter: "B"
+        c:
+          letter: "C"
+        d:
+          letter: "D"
+        e:
+          letter: "E"
+      holds:
+        E5: "a"
+        F7: "b"
+        G7: "c"
+        D3: "d"
+        E7: "e"
+    view: "flat"
+    operations:
+      step:
+        cell: "C1"
+        figure:
+          picture: "frog"
+      strip:
+        from: "C1"
+        arrows:
+          - "up"
+          - repeat: 3
+            arrows:
+              - "right"
+              - "down"
+              - "right"
+          - "down"
+        shown: true
+        runs: true
+    goal:
+      strip_end: {}
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+        check:
+          trap_values:
+            - text: "Сделай рамку столько раз, сколько её число."
+            - text: "Начни с первой стрелки, до рамки."
+            - text: "Рамка делается не один раз."
+            - text: "Сделай и стрелку после рамки."
+    simpler_case: "В рамке с числом 2 стрелки вправо, вниз. Где лягушка после неё?"
+leading_question: "Где лягушка после одного круга рамки?"
+leak_phrases:
+  - "останавливается на B"
+  - "буква B"
+  - "на B"
+solution:
+  - text: "Вверх 1. Рамка три раза делает вправо, вниз, вправо: каждый раз лягушка идёт на 2 вправо и на 1 вниз. Потом ещё вниз 1. Отмечай каждый круг рамки: лягушка останавливается на B."

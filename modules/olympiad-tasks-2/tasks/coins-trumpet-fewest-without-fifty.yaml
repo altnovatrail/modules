@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-trumpet-fewest-without-fifty
+statement:
+  - text: Ezra has lots of coins of each number shown, and no others. He pays for the trumpet exactly, with as few coins as he can. How many coins does he use?
+  - picture: pictures/coins-trumpet-fewest-without-fifty.png
+    alt: "Goods on a shelf, each with a price tag: a trumpet: price 80. Money: 1 yellow coin of 50, 1 yellow coin of 20 and 1 yellow coin of 2."
+    width: 182
+    height: 216
+unknown: The fewest coins of 50, 20 and 2 that pay 80 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: "Add them up: they must make the price."
+            - value: "3"
+              trap: ignored-condition
+              text: There is no coin of ten.
+            - value: "7"
+              trap: first-found-not-best
+              text: Try paying without the coin of fifty.
+            - value: "40"
+              trap: first-found-not-best
+              text: Bigger coins need fewer of them.
+    simpler_case: There are coins of 50 and 20 only. How few of them pay 40 exactly?
+leading_question: If Ezra starts with the coin of 50, how much is left to pay?
+techniques:
+  - try
+  - count-in-steps
+leak_phrases:
+  - "4 coins"
+  - four coins
+solution:
+  - text: "With the coin of 50, then a coin of 20, 10 is left, and 10 takes five coins of 2: that is 7 coins. Without the 50, four coins of 20 make 20, 40, 60, 80: that is 4 coins. No three coins make 80: 50 and 20 leave 10, and there is no coin of 10. So 4 is the fewest."
+  - picture: pictures/coins-trumpet-fewest-without-fifty-solution.png
+    alt: "Goods on a shelf, each with a price tag: a trumpet: price 80. Money: 4 yellow coins of 20."
+    width: 234
+    height: 216
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 5

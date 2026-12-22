@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/round.tasks.json:
+# edit the source and build again, never this file.
+id: round-puppet-show-cushions
+statement:
+  - text: Friends sit on six cushions in a ring for a puppet show. Hoa, Kian, Ezra and Nadia take the empty cushions. Hoa sits next to Lupe. Kian sits opposite Tariq. Ezra does not sit next to Tariq. Who sits on the cushion with the question mark?
+  - picture: pictures/round-puppet-show-cushions.png
+    alt: "A ring of 6 places, the first at the top. Clockwise from the top: Lupe, a girl; an empty place; Tariq, a boy; a question mark; an empty place; an empty place."
+    width: 280
+    height: 280
+unknown: Who sits on the cushion with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Nadia
+          - Ezra
+          - Kian
+          - Hoa
+          - It cannot be told
+        check:
+          kind: choice
+          key: Nadia
+          trap_values:
+            - value: Ezra
+              trap: one-clue-only
+              text: Read the clue about Ezra again.
+            - value: Kian
+              trap: opposite-for-next
+              text: Opposite is straight across, not beside.
+            - value: Hoa
+              trap: opposite-for-next
+              text: Next to means right beside Lupe.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use every clue; together they decide.
+    simpler_case: Kian sits opposite Tariq. Which cushion is his?
+leading_question: Which cushion is opposite Tariq's?
+techniques:
+  - try
+  - draw
+leak_phrases:
+  - Nadia sits at the question mark
+  - Nadia is on that cushion
+solution:
+  - text: Kian sits opposite Tariq, on the cushion three on from him. Hoa sits next to Lupe, on her one free side. Two cushions are left, one beside Tariq. Ezra is not next to Tariq, so he takes the other. Nadia sits at the question mark.
+skills:
+  primary:
+    - round
+band: grade-2
+difficulty: 4

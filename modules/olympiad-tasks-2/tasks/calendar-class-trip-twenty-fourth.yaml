@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-class-trip-twenty-fourth
+statement:
+  - text: The 1st of this month is a Sunday, and the month has 30 days. Eli's class goes on a trip on the 24th. On which day of the week is the trip?
+givens:
+  - The 1st is a Sunday
+  - The month has 30 days
+  - The trip is on the 24th
+unknown: The day of the week of the trip.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Monday
+          - Sunday
+          - Friday
+          - Wednesday
+          - Tuesday
+        check:
+          kind: choice
+          key: Tuesday
+          trap_values:
+            - value: Monday
+              trap: off-by-one
+              text: The first is the start, not a step.
+            - value: Sunday
+              trap: stopped-early
+              text: Three weeks is not all. Count the rest.
+            - value: Friday
+              trap: wrong-operation
+              text: A week is seven days, not one.
+            - value: Wednesday
+              trap: off-by-one
+              text: That is one day too far.
+    simpler_case: The 1st of a month is a Sunday. On which day of the week is the 4th?
+leading_question: Which dates of this month are Sundays?
+techniques:
+  - count-in-steps
+  - look-for-pattern
+leak_phrases:
+  - on Tuesday
+  - is on Tuesday
+solution:
+  - text: "The 1st is a Sunday. The 8th, 15th and 22nd are Sundays too, 7 apart. From the 22nd, count 2 more days: Monday the 23rd, Tuesday the 24th. The trip is on Tuesday."
+  - picture: pictures/calendar-class-trip-twenty-fourth-solution.png
+    alt: "A calendar page: 30 days in 6 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Sunday, and the dates follow in order, a row for each week, up to the 30th. The 1st is coloured yellow. The 8th is coloured yellow. The 15th is coloured yellow. The 22nd is coloured yellow. The 24th is coloured red."
+    width: 472
+    height: 388
+skills:
+  primary:
+    - calendar
+band: grade-2
+difficulty: 3

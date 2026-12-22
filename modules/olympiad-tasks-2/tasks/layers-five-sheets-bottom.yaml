@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.reference.json:
+# edit the source and build again, never this file.
+id: layers-five-sheets-bottom
+statement:
+  - text: Elif put five sheets of paper on the table, one at a time. Which sheet did she put down first?
+  - picture: pictures/layers-five-sheets-bottom.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. A pink rectangle at the top left. A green diamond at the bottom. A blue circle at the top. An orange rectangle on the right. A brown rectangle at the bottom right. The pink rectangle lies under the green diamond and the blue circle. The green diamond lies on the pink rectangle and the orange rectangle. The blue circle lies on the pink rectangle and lies under the orange rectangle. The orange rectangle lies on the blue circle and lies under the green diamond and the brown rectangle. The brown rectangle lies on the orange rectangle."
+    width: 409
+    height: 309
+unknown: Which sheet was put down first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - pink
+          - blue
+          - orange
+          - green
+          - brown
+        check:
+          kind: choice
+          key: pink
+          trap_values:
+            - value: blue
+              trap: stopped-early
+              text: Blue lies on another sheet. Look there.
+            - value: orange
+              trap: stopped-early
+              text: Orange lies on the blue sheet.
+            - value: green
+              trap: one-clue-only
+              text: Green lies on two sheets. Look again.
+            - value: brown
+              trap: reversed-relation
+              text: That sheet lies on top of the pile.
+    simpler_case: A red sheet lies on a yellow one. Which was put down first?
+leading_question: Which sheet lies on no other sheet?
+techniques:
+  - point
+  - work-backwards
+leak_phrases:
+  - pink was first
+  - pink came first
+  - pink was put down first
+solution:
+  - text: The first sheet lies on no other sheet. Blue lies on pink. Orange lies on blue. Green lies on pink and on orange. Brown lies on orange. Only pink lies on no sheet, so pink was put down first.
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 1

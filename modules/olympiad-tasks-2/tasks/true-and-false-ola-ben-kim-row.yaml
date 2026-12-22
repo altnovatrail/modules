@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-ola-ben-kim-row
+statement:
+  - text: "Three friends stand in a row: Ola, then Ben, then Kim. Each of them always tells the truth or always lies. Ola says that Kim lies. Ben says that both his neighbours lie. Kim says that Ben tells the truth. Who lies?"
+givens:
+  - Ben stands between Ola and Kim.
+  - Ola says Kim lies.
+  - Ben says both his neighbours lie.
+  - Kim says Ben tells the truth.
+unknown: Which of the three children lie.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ola
+          - Ola and Kim
+          - Ben
+          - none
+          - Ben and Kim
+        check:
+          kind: choice
+          key: Ben and Kim
+          trap_values:
+            - value: Ola
+              trap: answered-other-question
+              text: That names who tells the truth.
+            - value: Ola and Kim
+              trap: trusted-a-liar
+              text: Check whether Ben can tell the truth.
+            - value: Ben
+              trap: one-clue-only
+              text: Now check what Kim says about Ben.
+            - value: none
+              trap: trusted-a-liar
+              text: Not all three can tell the truth.
+    simpler_case: Eva says that Tom lies. Tom says that Eva lies. Tom tells the truth. Who lies?
+leading_question: Can Ben tell the truth?
+techniques:
+  - try
+  - sure-first
+leak_phrases:
+  - Ben and Kim lie
+  - Ola tells the truth
+solution:
+  - text: Suppose Ben tells the truth. Then Ola and Kim both lie. But Kim says Ben tells the truth, and that would be true. That cannot be, so Ben lies. Kim says Ben tells the truth, so Kim lies too. Ola says Kim lies, which is true, so Ola tells the truth. Ben and Kim lie.
+  - picture: pictures/true-and-false-ola-ben-kim-row-solution.png
+    alt: "3 people in a row, left to right: Ola, a child; Ben, a child; Kim, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Ola says: \"Kim is a liar.\" Ben says: \"All my neighbours are liars.\" Kim says: \"Ben is a knight.\""
+    width: 564
+    height: 246
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 3

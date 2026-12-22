@@ -1,0 +1,125 @@
+statement:
+  - text: "Джун кладёт прозрачную карточку 2 на прозрачную карточку 1. На карточке 2 одна клетка закрашена только наполовину. На какой картинке две карточки вместе?"
+unknown: "Что видно сквозь две сложенные карточки."
+widget:
+  scene:
+    sheet:
+      rows: 3
+      cols: 4
+      marks:
+        A2:
+          color: "yellow"
+        B4:
+          color: "yellow"
+        C1:
+          color: "yellow"
+    view: "flat"
+    operations:
+      overlay:
+        cards:
+          - marks:
+              B1:
+                color: "blue"
+              C1:
+                color: "blue"
+            quarter_colors:
+              A2:top: "blue"
+              A2:left: "blue"
+    options:
+      - id: "a"
+        sheet:
+          rows: 3
+          cols: 4
+          marks:
+            A2:
+              color: "blue"
+            B1:
+              color: "blue"
+            B4:
+              color: "yellow"
+            C1:
+              color: "blue"
+      - id: "b"
+        sheet:
+          rows: 3
+          cols: 4
+          marks:
+            B1:
+              color: "blue"
+            B4:
+              color: "yellow"
+            C1:
+              color: "blue"
+          quarter_colors:
+            A2:top: "blue"
+            A2:left: "blue"
+            A2:right: "yellow"
+            A2:bottom: "yellow"
+      - id: "c"
+        sheet:
+          rows: 3
+          cols: 4
+          marks:
+            A2:
+              color: "yellow"
+            B1:
+              color: "blue"
+            B4:
+              color: "yellow"
+            C1:
+              color: "yellow"
+      - id: "d"
+        sheet:
+          rows: 3
+          cols: 4
+          marks:
+            B1:
+              color: "blue"
+            B4:
+              color: "yellow"
+            C1:
+              color: "yellow"
+          quarter_colors:
+            A2:top: "blue"
+            A2:left: "blue"
+            A2:right: "yellow"
+            A2:bottom: "yellow"
+      - id: "e"
+        sheet:
+          rows: 3
+          cols: 4
+          marks:
+            B1:
+              color: "blue"
+            C1:
+              color: "blue"
+          quarter_colors:
+            A2:top: "blue"
+            A2:left: "blue"
+            A2:right: "yellow"
+            A2:bottom: "yellow"
+    goal:
+      overlay_seen: {}
+items:
+  - answer_slots:
+      - options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          trap_values:
+            - text: "Синий закрывает только половину этой клетки."
+            - text: "Карточка два сверху. Виден её синий."
+            - text: "Проверь и левую нижнюю клетку."
+            - text: "Посмотри ещё раз на средний ряд."
+    simpler_case: "На карточке 1 целая красная клетка. На карточке 2 сверху на том же месте зелёная половинка. Что ты там видишь?"
+leading_question: "Какую половину клетки в верхнем ряду закрывает синий и что лежит под другой половиной?"
+leak_phrases:
+  - "картинка B"
+  - "Джун видит B"
+  - "он видит B"
+  - "синяя половинка и жёлтая половинка"
+solution:
+  - text: "Иди по клеткам. В верхнем ряду карточка 2 закрашивает синим только левую верхнюю половинку, поэтому в другой половинке виден жёлтый цвет карточки 1. Внизу слева синий лежит на жёлтом: синий. В среднем ряду слева синий, а справа жёлтый. Это B."

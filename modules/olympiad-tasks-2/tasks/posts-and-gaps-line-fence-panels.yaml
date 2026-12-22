@@ -1,0 +1,70 @@
+# A task of On your own of the lesson posts-and-gaps, written by hand on the widget kind line, the
+# twin of the topic's task posts-and-gaps-painting-fence-panels: the widget draws the fence, a
+# number under each post and none for the panels. The child draws on the sheet for their own work,
+# nothing of it is checked, and the answer is an option tapped beside the sheet. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: posts-and-gaps-line-fence-panels
+statement:
+  - text: Ben paints this fence. A panel is the part between two posts. Each panel takes him 5 minutes. How many minutes does he paint in all?
+givens:
+  - A panel is the part between two posts
+  - Each panel takes 5 minutes
+unknown: How many minutes Ben paints.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 8
+      first: 1
+      posts: [1, 2, 3, 4, 5, 6, 7, 8]
+      each: {gap: 5, unit: min}
+      shown: []
+    operations: {}
+    goal: {counters: {max: total}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["7", "13", "30", "35", "40"]
+        check:
+          kind: choice
+          key: "35"
+          option_keys:
+            - {option: "7", key: 7}
+            - {option: "13", key: 13}
+            - {option: "30", key: 30}
+            - {option: "35", key: 35}
+            - {option: "40", key: 40}
+          trap_values:
+            - value: "40"
+              trap: points-for-gaps
+              text: That counts the posts. Count the panels.
+            - value: "7"
+              trap: stopped-early
+              text: That is the panels. Now the minutes.
+            - value: "13"
+              trap: wrong-operation
+              text: Add five minutes for each panel.
+            - value: "30"
+              trap: off-by-one
+              text: Count every panel, the last one too.
+    simpler_case: A fence has 3 posts. Each panel takes 5 minutes to paint. How long does Ben paint?
+leading_question: How many panels are there between the posts?
+techniques:
+  - point
+  - count-in-steps
+class: count-the-gaps
+leak_phrases:
+  - "35 minutes"
+  - thirty-five minutes
+  - thirty five minutes
+solution:
+  - text: "There are 8 posts, so there are 7 panels between them. Each panel takes 5 minutes: 5, 10, 15, 20, 25, 30, 35. Ben paints for 35 minutes."
+skills:
+  primary:
+    - posts-and-gaps
+band: grade-2
+difficulty: 2

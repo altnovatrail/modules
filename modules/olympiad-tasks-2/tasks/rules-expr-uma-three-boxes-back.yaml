@@ -1,0 +1,63 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr, the twin of
+# the topic's task rules-machine-uma-three-boxes-back: the widget draws the machine of three boxes
+# with the tile in asked, and the row of the answer's options, and the child may fill the empty
+# tiles from the row for their own work before tapping the answer beside the sheet, once a touch on
+# a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing
+# of it is checked. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: rules-expr-uma-three-boxes-back
+statement:
+  - text: "Uma forgot which number she fed into her machine. Which number was it?"
+unknown: The number Uma fed into her machine.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["-6", double, "+14"], tiles: ["?", null, null, 50]}
+    box: [14, 18, 24, 42, 78]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["14", "18", "24", "42", "78"]
+        check:
+          kind: choice
+          key: "24"
+          option_keys:
+            - {option: "14", key: 14}
+            - {option: "18", key: 18}
+            - {option: "24", key: 24}
+            - {option: "42", key: 42}
+            - {option: "78", key: 78}
+          trap_values:
+            - value: "14"
+              trap: undid-from-the-start
+              text: Start undoing at the right-hand end.
+            - value: "78"
+              trap: wrong-operation
+              text: Going back, a double turns into a halve.
+            - value: "18"
+              trap: stopped-early
+              text: One box is still left to undo.
+            - value: "42"
+              trap: skipped-a-step
+              text: The middle box doubled; halve it back.
+    simpler_case: A box doubles a number, and 36 comes out. Which number went in?
+leading_question: Which number went into the last box?
+techniques:
+  - work-backwards
+  - try
+class: follow-the-rule
+leak_phrases:
+  - "twenty-four"
+  - "24 went in"
+  - "was 24"
+solution:
+  - text: "Go back from 50, the last box first. 50 take away 14 is 36. Half of 36 is 18. 18 and 6 more is 24. Check: 24 take away 6 is 18, double 18 is 36, and 36 and 14 is 50."
+skills:
+  primary:
+    - rules
+band: grade-2
+difficulty: 4

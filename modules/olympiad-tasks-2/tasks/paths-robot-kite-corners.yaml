@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-robot-kite-corners
+statement:
+  - text: A board has 4 rows of 4 squares. The robot starts in the bottom left corner. The kite is in the top right corner. Rocks fill the other two corners. Which program takes the robot to the kite and steps on no rock?
+  - picture: pictures/paths-robot-kite-corners-options.png
+    alt: "(A) The robot runs the program. The program, read from the left: arrow up, arrow up, arrow up, arrow right, arrow right, arrow right. (B) The robot runs the program. The program, read from the left: arrow right, arrow right, arrow right, arrow up, arrow up, arrow up. (C) The robot runs the program. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow right. (D) The robot runs the program. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow right, arrow up. (E) The robot runs the program. The program, read from the left: arrow up, arrow right, arrow right, arrow right, arrow up."
+    width: 640
+    height: 307
+givens:
+  - "4 rows of 4 squares"
+  - robot in the bottom left corner
+  - kite in the top right corner
+  - rocks in the other two corners
+unknown: The program that takes the robot to the kite safely.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Check each corner it passes on the way.
+            - value: B
+              trap: ignored-condition
+              text: A rock lies in one corner it passes.
+            - value: C
+              trap: stopped-early
+              text: Does it really reach the top row?
+            - value: E
+              trap: skipped-a-step
+              text: Count the up arrows it needs.
+    simpler_case: On a board of 2 rows of 2 squares, a rock is in the top left corner. Does up, right take the robot from the bottom left to the top right?
+leading_question: Which squares must the robot keep away from?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - program D
+  - D works
+  - D is safe
+solution:
+  - text: Draw the board. A program that goes straight up first hits the rock in the top left corner. One that goes straight right first hits the rock in the bottom right corner. D goes up 2, right 3, up 1 and passes no corner. It ends on the kite.
+  - picture: pictures/paths-robot-kite-corners-solution.png
+    alt: "A board of 4 rows and 4 columns. The robot stands at row 4, column 1. The target, a kite, is at row 1, column 4. Obstacles: rocks at row 1, column 1; row 4, column 4. A red line with an arrow goes from the robot through row 3, column 1, then row 2, column 1, then row 2, column 2, then row 2, column 3, then row 2, column 4 to row 1, column 4. The program, read from the left: arrow up, arrow up, arrow right, arrow right, arrow right, arrow up."
+    width: 570
+    height: 248
+skills:
+  primary:
+    - paths
+band: grade-2
+difficulty: 2

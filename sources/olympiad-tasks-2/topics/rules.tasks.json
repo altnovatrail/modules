@@ -1,0 +1,1864 @@
+[
+  {
+    "id": "rules-machine-ola-drops-in",
+    "topic": "rules",
+    "difficulty": 1,
+    "statement": "Ola drops 25 into the machine. Which number comes out at the end?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+40",
+            "-2"
+          ],
+          "values": [
+            null,
+            null,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "output"
+    },
+    "givens": {
+      "input": 25
+    },
+    "facts": [
+      "25 goes into the machine"
+    ],
+    "options": [
+      {
+        "number": 63
+      },
+      {
+        "number": 65
+      },
+      {
+        "number": 67
+      },
+      {
+        "number": 62
+      },
+      {
+        "number": 64
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "There is one more box after that."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The last box takes away, not adds."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Check how many the last box takes away."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count back from the middle number again."
+      }
+    ],
+    "solution": "25 goes into the first box: 25 and 40 more is 65. 65 goes into the second box: 65 take away 2 is 63. The machine gives 63.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+40",
+            "-2"
+          ],
+          "values": [
+            25,
+            65,
+            63
+          ]
+        }
+      ]
+    },
+    "unknown": "The number that comes out of Ola's machine.",
+    "leading_question": "What is 25 and 40 more?",
+    "simpler_case": "25 goes into a box that adds 40. What comes out?",
+    "techniques": [
+      "point"
+    ],
+    "leak_phrases": [
+      "sixty-three"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "b70adb6cffb4ecb442e0ef4de40d3672b629bf6acbf72cdbec1b279cfae0c77c",
+        "note": "chose A, the key is A: 25 + 40 = 65, then 65 − 2 = 63.; reading: ok (the 'in' box in the picture is empty; the 25 comes only from the words, which a child can follow)"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "b70adb6cffb4ecb442e0ef4de40d3672b629bf6acbf72cdbec1b279cfae0c77c",
+        "note": "original; tone: ok; Plain two-box output machine with its own numbers and order of boxes; trap words kind."
+      }
+    }
+  },
+  {
+    "id": "rules-moon-card-one-step",
+    "topic": "rules",
+    "difficulty": 1,
+    "statement": "Hana uses the card once on her row. How many things are in the row after that?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            "nature.moon"
+          ],
+          "to": [
+            "nature.moon",
+            "nature.star",
+            "nature.star"
+          ]
+        }
+      ],
+      "mode": "all",
+      "kept": true,
+      "word": [
+        "nature.moon",
+        "nature.star",
+        "nature.moon",
+        "nature.moon"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "length-after",
+      "steps": 1
+    },
+    "options": [
+      {
+        "number": 4
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 9
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "number-from-text",
+        "text": "That is the row before the card works."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Count the moons in the row too."
+      },
+      {
+        "trap": "changed-one-only",
+        "text": "Every moon changes, not just the first."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count the star that stays in the row."
+      }
+    ],
+    "solution": "The card turns each moon into a moon and two stars. The row has 3 moons and 1 star. Each moon becomes 3 things: 3, 6, 9. The star stays: 9 and 1 is 10.",
+    "unknown": "How many things the row holds after one step.",
+    "leading_question": "How many things does one moon become?",
+    "simpler_case": "The row is one moon and one star. How many things are in it after one step?",
+    "techniques": [
+      "draw",
+      "point"
+    ],
+    "leak_phrases": [
+      "ten things"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "d3ee5adaa010cf65a7b5abf87abd38e7af2ad980b7412af71d2d2cda8adcd3de",
+        "note": "chose D, the key is D: The card turns each moon into a moon and two stars. 3 moons make 9 things, plus the star, 10.; reading: ok; some children may need help with 'at once'."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "d3ee5adaa010cf65a7b5abf87abd38e7af2ad980b7412af71d2d2cda8adcd3de",
+        "note": "original; tone: ok; The topic's own card-of-rules type; near grade 1's star-to-heart card in form only: rule, row and question differ. Each wrong option matches its trap and words."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-worn-last-box",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "The writing on the last box of Rafi's machine has worn off. What does that box do?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+30",
+            "?"
+          ],
+          "values": [
+            24,
+            null,
+            62
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "op"
+    },
+    "options": [
+      {
+        "text": "+38"
+      },
+      {
+        "text": "+8"
+      },
+      {
+        "text": "-8"
+      },
+      {
+        "text": "+30"
+      },
+      {
+        "text": "+9"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "The first box changes the number first."
+      },
+      null,
+      {
+        "trap": "wrong-operation",
+        "text": "The number grows, so the box adds."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is what the first box does."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count on from the middle number again."
+      }
+    ],
+    "solution": "24 and 30 more is 54. The last box takes 54 to 62. From 54 to 62 is 8 more. The box adds 8: +8.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+30",
+            "+8"
+          ],
+          "values": [
+            24,
+            54,
+            62
+          ]
+        }
+      ]
+    },
+    "unknown": "What the last box of the machine does.",
+    "leading_question": "Which number comes out of the first box?",
+    "simpler_case": "A box takes 54 to 60. What does it do?",
+    "techniques": [
+      "point",
+      "try"
+    ],
+    "leak_phrases": [
+      "adds 8",
+      "add 8",
+      "adds eight"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "e2c469fbf24901f32ca2777393b82435290bddf3d10bfa709ee1eeb07086f6e9",
+        "note": "chose B, the key is B: 24 + 30 = 54, and going from 54 to 62 needs +8.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "e2c469fbf24901f32ca2777393b82435290bddf3d10bfa709ee1eeb07086f6e9",
+        "note": "original; tone: ok; Framing echoes grade 1's lost sticker, but words, numbers and key differ."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-zeki-middle-tile",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "Zeki wants to fill in the middle tile of his machine. Which number goes there?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+19",
+            "+26"
+          ],
+          "values": [
+            37,
+            "?",
+            82
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "value"
+    },
+    "options": [
+      {
+        "number": 46
+      },
+      {
+        "number": 82
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 57
+      },
+      {
+        "number": 56
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "missed-carry",
+        "text": "Count on across the ten carefully."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That number comes out at the end."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The first box adds; it does not take."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Check the adding in the first box."
+      },
+      null
+    ],
+    "solution": "37 goes into the first box: 37 and 19 more is 56. Check with the second box: 56 and 26 more is 82. The middle tile holds 56.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+19",
+            "+26"
+          ],
+          "values": [
+            37,
+            56,
+            82
+          ]
+        }
+      ]
+    },
+    "unknown": "The number between the two boxes.",
+    "leading_question": "What is 37 and 20 more, and then one less?",
+    "simpler_case": "37 goes into a box that adds 10. What comes out of it?",
+    "techniques": [
+      "point",
+      "try"
+    ],
+    "leak_phrases": [
+      "fifty-six"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "db15744596133cef8a1a1a32631fdf045a6a0c654e1689e37c3f5e3dfeceacb0",
+        "note": "chose E, the key is E: The middle tile is a number tile between two adding boxes. 37 + 19 = 56, and the check works: 56 + 26 = 82.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "db15744596133cef8a1a1a32631fdf045a6a0c654e1689e37c3f5e3dfeceacb0",
+        "note": "original; tone: ok; A middle value between two boxes adding across a ten; matches no other task closely."
+      }
+    }
+  },
+  {
+    "id": "rules-ducks-fly-off-pond",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "Some ducks swim on a pond. Then 26 ducks fly away. Now 39 ducks are on the pond. How many ducks were on the pond at first?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-26"
+          ],
+          "values": [
+            "?",
+            39
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "26 ducks fly away",
+      "39 ducks are on the pond now"
+    ],
+    "options": [
+      {
+        "number": 13
+      },
+      {
+        "number": 55
+      },
+      {
+        "number": 65
+      },
+      {
+        "number": 64
+      },
+      {
+        "number": 39
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "wrong-operation",
+        "text": "Bring back the ducks that flew away."
+      },
+      {
+        "trap": "missed-carry",
+        "text": "Adding the ducks crosses a ten."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count on once more to check."
+      },
+      {
+        "trap": "number-from-text",
+        "text": "That is how many are left now."
+      }
+    ],
+    "solution": "Go back: bring the 26 ducks back to the pond. 39 and 20 is 59, and 6 more is 65. There were 65 ducks.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-26"
+          ],
+          "values": [
+            65,
+            39
+          ]
+        }
+      ]
+    },
+    "unknown": "How many ducks were on the pond at first.",
+    "leading_question": "If the ducks that flew away came back, how many would there be?",
+    "simpler_case": "Some ducks swim on a pond. 6 fly away and 9 are left. How many were there?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "65 ducks",
+      "sixty-five ducks"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "ed4857476fd595fc39d55d737096b44b1d73dcc8c76d977f565a25c43cc0ae77",
+        "note": "chose C, the key is C: 26 ducks flew away and 39 are left, so at first there were 39 + 26 = 65 ducks.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "ed4857476fd595fc39d55d737096b44b1d73dcc8c76d977f565a25c43cc0ae77",
+        "note": "original; tone: ok; A common start-unknown take-away story, not one known problem; differs from the reference sticker task in steps, numbers and story."
+      }
+    }
+  },
+  {
+    "id": "rules-puppy-round-garden",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "Fumi's puppy sits at the house. It runs along the arrows, one place a move. Where is the puppy after 8 moves?",
+    "scene": {
+      "kind": "states",
+      "states": [
+        "place.house",
+        "nature.tree",
+        "thing.bucket",
+        "nature.sunflower",
+        "place.tent",
+        "nature.rock"
+      ],
+      "arrows": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "to": 0
+        }
+      ],
+      "start": 0
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "after",
+      "steps": 8
+    },
+    "options": [
+      {
+        "thing": "thing.bucket"
+      },
+      {
+        "thing": "place.tent"
+      },
+      {
+        "thing": "nature.tree"
+      },
+      {
+        "thing": "place.house"
+      },
+      {
+        "thing": "nature.sunflower"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "reversed-relation",
+        "text": "Go along the arrows, not against them."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "The house itself is not a move."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Some moves are left after the round."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the moves again, one by one."
+      }
+    ],
+    "solution": "After 6 moves the puppy is back at the house. 2 moves are left: the tree, then the bucket. After 8 moves it is at the bucket.",
+    "unknown": "Where the puppy is after 8 moves.",
+    "leading_question": "After how many moves is the puppy back at the house?",
+    "simpler_case": "A hen runs round a ring: a well, a gate, a bush, then the well again. It starts at the well. Where is it after 4 moves?",
+    "techniques": [
+      "look-for-pattern",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "at the bucket"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "bb90e8355c545084a9184f6ba04c44554927a6d9c11227746f166f79e534c359",
+        "note": "chose A, the key is A: 6 moves bring the puppy back to the house, 2 more lead to the tree and the bucket.; reading: The statement is ok; the caption under the picture ('A walk follows the arrows and writes the picture of each state it passes') is hard for a child, though not needed."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "bb90e8355c545084a9184f6ba04c44554927a6d9c11227746f166f79e534c359",
+        "note": "original; tone: ok; Many moves round a drawn ring, a common type. The simpler case gives the gate; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "rules-button-jar-out-and-back",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "A jar holds 52 buttons. Kit takes 27 buttons out. Then she puts 15 back in. How many buttons are in the jar now?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-27",
+            "+15"
+          ],
+          "values": [
+            52,
+            null,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "output"
+    },
+    "facts": [
+      "The jar holds 52 buttons",
+      "Kit takes 27 out",
+      "She puts 15 back"
+    ],
+    "options": [
+      {
+        "number": 50
+      },
+      {
+        "number": 25
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 30
+      },
+      {
+        "number": 40
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "smaller-from-larger",
+        "text": "Take away across the ten carefully."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "She puts some buttons back too."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Putting buttons back adds to the jar."
+      },
+      {
+        "trap": "missed-carry",
+        "text": "The ones make a new ten here."
+      },
+      null
+    ],
+    "solution": "52 take away 20 is 32, and take away 7 more is 25. Then 25 and 15 more is 40. The jar holds 40 buttons.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-27",
+            "+15"
+          ],
+          "values": [
+            52,
+            25,
+            40
+          ]
+        }
+      ]
+    },
+    "unknown": "How many buttons are in the jar at the end.",
+    "leading_question": "How many buttons are left after Kit takes 27 out?",
+    "simpler_case": "A jar holds 12 buttons. Kit takes 7 out and puts 5 back. How many are in it?",
+    "techniques": [
+      "point",
+      "draw"
+    ],
+    "leak_phrases": [
+      "40 buttons",
+      "forty buttons"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "1b82f0330002a5866ea809699e7bd577bc9002f3a949c493dbe004a5faed70f2",
+        "note": "chose E, the key is E: 52 − 27 = 25 buttons are left, and 25 + 15 = 40.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "1b82f0330002a5866ea809699e7bd577bc9002f3a949c493dbe004a5faed70f2",
+        "note": "original; tone: ok; Output chain told in words; differs from the reference sticker task."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-double-then-mystery",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "One box of Elif's machine is a mystery. What does the box with the question mark do?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "double",
+            "?"
+          ],
+          "values": [
+            16,
+            null,
+            50
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "op"
+    },
+    "options": [
+      {
+        "text": "+34"
+      },
+      {
+        "text": "-18"
+      },
+      {
+        "text": "+22"
+      },
+      {
+        "text": "+18"
+      },
+      {
+        "text": "+17"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "The first box doubles the number first."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "From the middle to the end, it grows."
+      },
+      {
+        "trap": "smaller-from-larger",
+        "text": "Count up; do not take digits apart."
+      },
+      null,
+      {
+        "trap": "off-by-one",
+        "text": "Count on once more, carefully."
+      }
+    ],
+    "solution": "Double 16 is 32. The second box takes 32 to 50. From 32 to 50: 8 more is 40, then 10 more is 50. That is 18 more. The box adds 18: +18.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "double",
+            "+18"
+          ],
+          "values": [
+            16,
+            32,
+            50
+          ]
+        }
+      ]
+    },
+    "unknown": "What the second box of the machine does.",
+    "leading_question": "What is double 16?",
+    "simpler_case": "A box takes 32 to 40. What does it do?",
+    "techniques": [
+      "point",
+      "try"
+    ],
+    "leak_phrases": [
+      "adds 18",
+      "add 18",
+      "adds eighteen"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "65a48ef93448c67b5eee5d607565cf6c122c3e694939eba552bf793f6986390a",
+        "note": "chose D, the key is D: 16 doubled is 32, and 32 + 18 = 50, so the mystery box does +18.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "65a48ef93448c67b5eee5d607565cf6c122c3e694939eba552bf793f6986390a",
+        "note": "original; tone: ok; An op question after a double; nothing like it among references or grade 1."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-covered-tile-halve",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Yara runs a number through her machine. One tile is covered. Which number is under it?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-18",
+            "+25",
+            "halve"
+          ],
+          "values": [
+            43,
+            null,
+            "?",
+            25
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "value"
+    },
+    "options": [
+      {
+        "number": 60
+      },
+      {
+        "number": 50
+      },
+      {
+        "number": 25
+      },
+      {
+        "number": 86
+      },
+      {
+        "number": 49
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "missed-carry",
+        "text": "Take away across the ten carefully."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Go on through the second box too."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The first box takes away, not adds."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Check the adding in the second box."
+      }
+    ],
+    "solution": "43 take away 18 is 25. 25 and 25 more is 50. Check from the end: half of 50 is 25. The covered tile holds 50.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-18",
+            "+25",
+            "halve"
+          ],
+          "values": [
+            43,
+            25,
+            50,
+            25
+          ]
+        }
+      ]
+    },
+    "unknown": "The number in the covered tile.",
+    "leading_question": "Which number comes out of the first box?",
+    "simpler_case": "A box halves a number, and 15 comes out. Which number went in?",
+    "techniques": [
+      "point",
+      "try"
+    ],
+    "leak_phrases": [
+      "fifty"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "1780da522b73579488edeb0dc085f3f9819be45902c148d90d3d9e8ebe2488d7",
+        "note": "chose B, the key is B: 43 - 18 = 25, then 25 + 25 = 50, and half of 50 is 25, which matches the number that comes out. Going back from the end, double 25 is also 50.; reading: ok; 'halve' may need a word of help. 'Tile' is not explained, but the only box with a question mark is the dashed one between the steps, so it is clear which number is asked. The number 25 comes up three times (after -18, in +25 and at the end), which does not change the answer."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "1780da522b73579488edeb0dc085f3f9819be45902c148d90d3d9e8ebe2488d7",
+        "note": "original; tone: ok; A number machine with a hidden middle number is a common textbook type; no particular problem recognised. The nearest in the topic is rules-machine-zeki-middle-tile (37, +19, ?, +26, 82): the same question, but this one has three boxes, a halve, two hidden tiles and its own numbers, and can be found from either end. No reference or example of the idea asks for a middle tile."
+      }
+    }
+  },
+  {
+    "id": "rules-ladybird-six-plants",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Six plants stand in a ring: rose, tulip, sunflower, cactus, seedling, fir tree. A ladybird starts on the rose. Each move takes it to the next plant in that order. Where is it after 16 moves?",
+    "scene": {
+      "kind": "states",
+      "states": [
+        "nature.rose",
+        "nature.tulip",
+        "nature.sunflower",
+        "nature.cactus",
+        "nature.seedling",
+        "nature.fir"
+      ],
+      "arrows": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "to": 0
+        }
+      ],
+      "start": 0
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "after",
+      "steps": 16
+    },
+    "facts": [
+      "Six plants in a ring",
+      "It starts on the rose",
+      "It makes 16 moves"
+    ],
+    "options": [
+      {
+        "thing": "nature.fir"
+      },
+      {
+        "thing": "nature.rose"
+      },
+      {
+        "thing": "nature.seedling"
+      },
+      {
+        "thing": "nature.sunflower"
+      },
+      {
+        "thing": "nature.cactus"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "off-by-one",
+        "text": "Count the last moves again, one by one."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Some moves are left after the rounds."
+      },
+      null,
+      {
+        "trap": "reversed-relation",
+        "text": "Go on to the next plant, not back."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "The rose itself is not a move."
+      }
+    ],
+    "solution": "Every 6 moves the ladybird is back on the rose. 6 and 6 is 12, so after 12 moves it is on the rose. 4 moves are left: tulip, sunflower, cactus, seedling. After 16 moves it is on the seedling.",
+    "unknown": "Where the ladybird is after 16 moves.",
+    "leading_question": "Where is the ladybird after 12 moves?",
+    "simpler_case": "Four cups stand in a ring: red, blue, white, black. A bee starts on the red one and flies to the next cup each move. Where is it after 5 moves?",
+    "techniques": [
+      "look-for-pattern",
+      "draw"
+    ],
+    "leak_phrases": [
+      "on the seedling",
+      "at the seedling"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "8e1f5f8fa48d1c7c661648f09b6f6a4a91b7f4d59f966edb1973f596cf15fbff",
+        "note": "chose C, the key is C: 6 moves make a full ring, so 12 moves end on the rose, and 4 more lead to tulip, sunflower, cactus, seedling.; reading: ok; no picture, a child may draw the ring; 'seedling' may need help."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "8e1f5f8fa48d1c7c661648f09b6f6a4a91b7f4d59f966edb1973f596cf15fbff",
+        "note": "original; tone: ok; Many moves round a ring of six, a common type. The simpler case gives the blue cup; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "rules-seedling-card-three-steps",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Nuri uses the card on the row 3 times. How many things are in the row at the end?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            "nature.seedling"
+          ],
+          "to": [
+            "nature.seedling",
+            "nature.seedling"
+          ]
+        }
+      ],
+      "mode": "all",
+      "kept": true,
+      "word": [
+        "nature.seedling",
+        "nature.rock",
+        "nature.seedling"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "length-after",
+      "steps": 3
+    },
+    "options": [
+      {
+        "number": 16
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 17
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "Count the rock in the row too."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Use the card one more time."
+      },
+      {
+        "trap": "changed-one-only",
+        "text": "Every seedling changes, not just the first."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the row again, thing by thing."
+      },
+      null
+    ],
+    "solution": "Each seedling becomes two seedlings. The seedlings go 2, then 4, then 8, then 16. The rock stays. 16 and 1 is 17.",
+    "unknown": "How many things are in the row after three steps.",
+    "leading_question": "How many seedlings are there after the first step?",
+    "simpler_case": "The row is one seedling and one rock. How many things are in it after 2 steps?",
+    "techniques": [
+      "draw",
+      "look-for-pattern"
+    ],
+    "leak_phrases": [
+      "17 things",
+      "seventeen"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "578a63b5ec3138d5f443c19a8c67335d00879a4cc9ccb2736cacd341acd3b8b2",
+        "note": "chose E, the key is E: Each seedling turns into two, so the 2 seedlings become 4, then 8, then 16. The rock stays, so the row has 16 + 1 = 17 things.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "578a63b5ec3138d5f443c19a8c67335d00879a4cc9ccb2736cacd341acd3b8b2",
+        "note": "original; tone: ok; A doubling card run three times with a rock that stays; a common idea, not one problem."
+      }
+    }
+  },
+  {
+    "id": "rules-lio-rule-twice",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Lio's rule is: add 17, then take away 9. He starts with 27 and uses the rule. Then he uses the rule again on his answer. What number does he get?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+17",
+            "-9"
+          ],
+          "values": [
+            27,
+            null,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "output",
+      "times": 2
+    },
+    "facts": [
+      "The rule: add 17, then take away 9",
+      "He starts with 27",
+      "He uses the rule twice"
+    ],
+    "options": [
+      {
+        "number": 43
+      },
+      {
+        "number": 35
+      },
+      {
+        "number": 52
+      },
+      {
+        "number": 79
+      },
+      {
+        "number": 42
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Use the rule a second time."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Each time, take away at the end too."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The last step takes away, not adds."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Take away carefully at the very end."
+      }
+    ],
+    "solution": "First time: 27 and 17 is 44, take away 9 is 35. Second time: 35 and 17 is 52, take away 9 is 43. Lio gets 43.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+17",
+            "-9"
+          ],
+          "values": [
+            27,
+            44,
+            35
+          ],
+          "label": "A"
+        },
+        {
+          "ops": [
+            "+17",
+            "-9"
+          ],
+          "values": [
+            35,
+            52,
+            43
+          ],
+          "label": "B"
+        }
+      ]
+    },
+    "unknown": "The number Lio gets after using the rule twice.",
+    "leading_question": "What number does Lio get after using the rule once?",
+    "simpler_case": "Lio's rule is: add 10. He starts with 27 and uses it twice. What does he get?",
+    "techniques": [
+      "draw",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "forty-three"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "bdadaf97ee5196fd2c9af5a075a1d10f2c8b92f16804cd5528231af68abe9a90",
+        "note": "chose A, the key is A: First use: 27 + 17 = 44, then 44 - 9 = 35. Second use on 35: 35 + 17 = 52, then 52 - 9 = 43.; reading: ok; 'rule' and 'uses the rule again on his answer' may need a word of help."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "bdadaf97ee5196fd2c9af5a075a1d10f2c8b92f16804cd5528231af68abe9a90",
+        "note": "original; tone: ok; A two-box rule run twice from 27, told in words; no other task runs a machine twice or uses these numbers."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-uma-three-boxes-back",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "Uma forgot which number she fed into her machine. Which number was it?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-6",
+            "double",
+            "+14"
+          ],
+          "values": [
+            "?",
+            null,
+            null,
+            50
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "input"
+    },
+    "options": [
+      {
+        "number": 14
+      },
+      {
+        "number": 78
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 24
+      },
+      {
+        "number": 42
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "undid-from-the-start",
+        "text": "Start undoing at the right-hand end."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Going back, a double turns into a halve."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "One box is still left to undo."
+      },
+      null,
+      {
+        "trap": "skipped-a-step",
+        "text": "The middle box doubled; halve it back."
+      }
+    ],
+    "solution": "Go back from 50, the last box first. 50 take away 14 is 36. Half of 36 is 18. 18 and 6 more is 24. Check: 24 take away 6 is 18, double 18 is 36, and 36 and 14 is 50.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "-6",
+            "double",
+            "+14"
+          ],
+          "values": [
+            24,
+            18,
+            36,
+            50
+          ]
+        }
+      ]
+    },
+    "unknown": "The number Uma fed into her machine.",
+    "leading_question": "Which number went into the last box?",
+    "simpler_case": "A box doubles a number, and 36 comes out. Which number went in?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "twenty-four"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "d5b2ab8b8d146b11158262dda7d0cb807b6482cada3af70f58a67d3065ac2874",
+        "note": "chose D, the key is D: Working back from 50: 50 - 14 = 36, half of 36 is 18, and 18 + 6 = 24.; reading: ok. 'Fed into her machine' is an idiom, but the picture shows what it means."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "d5b2ab8b8d146b11158262dda7d0cb807b6482cada3af70f58a67d3065ac2874",
+        "note": "original; tone: ok; Echoes example 4 in a 6 and a double, but a third box, new order and numbers."
+      }
+    }
+  },
+  {
+    "id": "rules-toy-train-started-where",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "Ana's toy train runs along the arrows, one toy a move. It made 10 moves and stopped at the toy with two rings. At which toy did it start?",
+    "scene": {
+      "kind": "states",
+      "states": [
+        "toy.teddy",
+        "toy.balloon",
+        "toy.drum",
+        "toy.doll",
+        "toy.robot",
+        "toy.kite"
+      ],
+      "arrows": [
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 5,
+          "to": 0
+        }
+      ],
+      "ends": [
+        1
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "before",
+      "steps": 10
+    },
+    "options": [
+      {
+        "thing": "toy.robot"
+      },
+      {
+        "thing": "toy.doll"
+      },
+      {
+        "thing": "toy.kite"
+      },
+      {
+        "thing": "toy.balloon"
+      },
+      {
+        "thing": "toy.drum"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "off-by-one",
+        "text": "Count the moves back once more."
+      },
+      null,
+      {
+        "trap": "reversed-relation",
+        "text": "To find the start, walk against the arrows."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Moves are left after the whole round."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Check the last moves back, one by one."
+      }
+    ],
+    "solution": "Every 6 moves the train comes back to the same toy. 10 is 6 and 4. Go back 4 toys against the arrows from the balloon: teddy, kite, robot, doll. The train started at the doll.",
+    "unknown": "The toy where the train started.",
+    "leading_question": "Where was the train 6 moves before it stopped?",
+    "simpler_case": "A toy mouse runs round a ring: a cup, a spoon, a plate, then the cup again. It made 4 moves and stopped at the plate. Where did it start?",
+    "techniques": [
+      "look-for-pattern",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "at the doll",
+      "the doll"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "5691f24df8bcb507ed86f88c6af7ffce6b745336bb0a1874849aae904fb978a7",
+        "note": "chose B, the key is B: 6 moves are a full ring, so go 4 back from the balloon: teddy, kite, robot, nesting doll.; reading: ok; 'nesting doll' may need help, the picture shows it."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-22",
+        "digest": "5691f24df8bcb507ed86f88c6af7ffce6b745336bb0a1874849aae904fb978a7",
+        "note": "original; tone: ok; Finding the start of a walk round a ring, a common type. The simpler case gives the spoon; simpler ok."
+      }
+    }
+  },
+  {
+    "id": "rules-sky-cards-rain-drops",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "Mo's weather cards change his row of sky pictures. How many drops are in the row after 2 steps?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            "nature.cloud"
+          ],
+          "to": [
+            "nature.cloud",
+            "nature.drop",
+            "nature.drop"
+          ]
+        },
+        {
+          "from": [
+            "nature.sun"
+          ],
+          "to": [
+            "nature.sun",
+            "nature.cloud"
+          ]
+        }
+      ],
+      "mode": "all",
+      "kept": true,
+      "word": [
+        "nature.sun",
+        "nature.drop",
+        "nature.cloud"
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "count-after",
+      "steps": 2,
+      "of": "nature.drop"
+    },
+    "options": [
+      {
+        "number": 3
+      },
+      {
+        "number": 11
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 8
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Use the cards one more time."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Count only the drops in the row."
+      },
+      null,
+      {
+        "trap": "skipped-a-step",
+        "text": "The drops from the first step stay."
+      },
+      {
+        "trap": "off-by-one",
+        "text": "Count the drops again, one by one."
+      }
+    ],
+    "solution": "Step 1: the sun gives a sun and a cloud, the drop stays, and the cloud gives a cloud and 2 drops. Now there are 3 drops and 2 clouds. Step 2: the 3 drops stay. Each cloud gives 2 drops, so there are 4 more. 3 and 4 is 7 drops.",
+    "unknown": "How many drops the row has after two steps.",
+    "leading_question": "How many clouds are in the row after the first step?",
+    "simpler_case": "The row is one cloud and one drop. How many drops are there after 1 step?",
+    "techniques": [
+      "draw",
+      "point"
+    ],
+    "leak_phrases": [
+      "7 drops",
+      "seven drops"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "cca711496c1fab9ec6e46ff070e465157a6dbe264a77c4c19506a72faf0d9d80",
+        "note": "chose C, the key is C: After step 1 the row holds 3 drops; after step 2 the 3 drops stay and the 2 clouds give 4 more: 7.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "cca711496c1fab9ec6e46ff070e465157a6dbe264a77c4c19506a72faf0d9d80",
+        "note": "original; tone: ok; Two chained cards of its own things, start row and count; the type, not a copy."
+      }
+    }
+  },
+  {
+    "id": "rules-shells-found-halved-gift",
+    "topic": "rules",
+    "difficulty": 5,
+    "statement": "Ezra has some shells. He finds 5 more on the beach. Then he gives half of his shells to his friend. Then Gran gives him 16 more. Now he has 36 shells. How many shells did Ezra have at first?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+5",
+            "halve",
+            "+16"
+          ],
+          "values": [
+            "?",
+            null,
+            null,
+            36
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "He finds 5 more",
+      "He gives half to his friend",
+      "Gran gives him 16",
+      "Now he has 36 shells"
+    ],
+    "options": [
+      {
+        "number": 46
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 40
+      },
+      {
+        "number": 15
+      },
+      {
+        "number": 35
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "undid-from-the-start",
+        "text": "Start undoing with what happened last."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Giving half away means doubling back."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Undo the shells he found as well."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Undo giving half to his friend too."
+      },
+      null
+    ],
+    "solution": "Go back from the end. Before Gran's gift he had 36 take away 16, which is 20. Before he gave half away he had double 20, which is 40. Before he found 5 he had 40 take away 5, which is 35. Ezra had 35 shells.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+5",
+            "halve",
+            "+16"
+          ],
+          "values": [
+            35,
+            40,
+            20,
+            36
+          ]
+        }
+      ]
+    },
+    "unknown": "How many shells Ezra had at first.",
+    "leading_question": "How many shells did Ezra have before Gran's gift?",
+    "simpler_case": "Ezra gives half of his shells to his friend and has 20 left. How many did he have?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "35 shells",
+      "thirty-five shells",
+      "thirty-five"
+    ],
+    "made": {
+      "agent": "claude-opus-5-5",
+      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "idea": "f4914c59a15bf83a44c4849caf0e6738e3b47ed04f400cf74d73302465d0fb0f",
+      "date": "2026-12-21"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "efd3e4b1c700de55a272c2d8444f45461b43086d7d424106c259f43ddf9fb8b9",
+        "note": "chose E, the key is E: Work backwards: 36 - 16 = 20, double is 40, 40 - 5 = 35.; reading: ok; long, four steps, plain words."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-5",
+        "date": "2026-12-21",
+        "digest": "efd3e4b1c700de55a272c2d8444f45461b43086d7d424106c259f43ddf9fb8b9",
+        "note": "original; tone: ok; A common work-backwards story, not one known problem; the frame is close to the stickers reference but the halving box, three steps and numbers keep it apart. Giving half to a friend is kind sharing."
+      }
+    }
+  }
+]

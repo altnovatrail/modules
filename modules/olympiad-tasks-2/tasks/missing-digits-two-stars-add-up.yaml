@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-two-stars-add-up
+statement:
+  - text: Two digits of this sum are hidden under stars. The two stars may hide different digits. What do the two hidden digits add up to?
+  - picture: pictures/missing-digits-two-stars-add-up.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 2, a star. The 2nd number: a star, 7. The sum: 6, 1."
+    width: 162
+    height: 192
+unknown: What the two hidden digits add up to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "8"
+              trap: missed-carry
+              text: Did the ones carry a ten over?
+            - value: "4"
+              trap: answered-other-question
+              text: Add both hidden digits together.
+            - value: "24"
+              trap: answered-other-question
+              text: Add the two hidden digits, not a number.
+            - value: "3"
+              trap: answered-other-question
+              text: Add both hidden digits together.
+    simpler_case: "In 1* + *3 = 48, what do the two stars add up to?"
+leading_question: Which digit added to 7 makes a number that ends in 1?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - add up to 7
+  - "24 + 37"
+  - "4 + 3 = 7"
+solution:
+  - text: "The ones: ? + 7 ends in 1, so it is 11, and the star is 4. One ten is carried. The tens: 2 + ? + 1 = 6, so the star is 3. Check: 24 + 37 = 61. The stars add up to 4 + 3 = 7."
+  - picture: pictures/missing-digits-two-stars-add-up-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 2, 4. The 2nd number: 3, 7. The sum: 6, 1. Small carried digits stand above the columns: 1 above the tens."
+    width: 162
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-2
+difficulty: 3

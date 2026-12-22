@@ -1,0 +1,76 @@
+statement:
+  - text: "Звери стоят в очереди за тортом. Черепаха встаёт в конец очереди. Потом лебедь и черепаха меняются местами. Кто теперь второй в очереди?"
+givens:
+  - "Черепаха встаёт в конец"
+  - "Лебедь и черепаха меняются местами"
+unknown: "Кто стоит вторым после перемен."
+widget:
+  scene:
+    line:
+      places: 7
+      things:
+        cake:
+          picture: "cake"
+        duck:
+          picture: "duck"
+          name: "Утка"
+        swan:
+          picture: "swan"
+          name: "Лебедь"
+        frog:
+          picture: "frog"
+          name: "Лягушка"
+        hedgehog:
+          picture: "hedgehog"
+          name: "Ёжик"
+        penguin:
+          picture: "penguin"
+          name: "Пингвин"
+        turtle:
+          picture: "turtle"
+          name: "Черепаха"
+      holds:
+        - "cake"
+        - "duck"
+        - "swan"
+        - "frog"
+        - "hedgehog"
+        - "penguin"
+        - null
+      box:
+        - "duck"
+        - "hedgehog"
+        - "penguin"
+        - "swan"
+        - "turtle"
+      story:
+        - joins: "turtle"
+        - swaps:
+            - "swan"
+            - "turtle"
+    operations:
+      choose: {}
+    goal:
+      order:
+        who: 2
+items:
+  - answer_slots:
+      - options:
+          - "Утка"
+          - "Ёжик"
+          - "Пингвин"
+          - "Лебедь"
+          - "Черепаха"
+        check:
+          trap_values:
+            - text: "Лебедь и черепаха меняются местами."
+            - text: "Торт — не место."
+            - text: "Считай от торта."
+            - text: "Сначала черепаха встаёт в очередь."
+    simpler_case: "В очереди утка, лебедь, лягушка. Лягушка и утка меняются местами. Кто теперь первый?"
+leading_question: "Где стоит черепаха до обмена?"
+leak_phrases:
+  - "черепаха вторая"
+  - "черепаха 2-я"
+solution:
+  - text: "Черепаха встаёт в конец: утка, лебедь, лягушка, ёжик, пингвин, черепаха. Потом лебедь и черепаха меняются: утка, черепаха, лягушка, ёжик, пингвин, лебедь. Черепаха вторая."

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-gift-doors-all-false
+statement:
+  - text: Which door is the gift behind?
+  - picture: pictures/true-and-false-gift-doors-all-false.png
+    alt: "4 doors in a row, left to right: door A; door B; door C; door D. One door hides the gift. Every sign is false. The sign on door A says: \"The gift is here.\" The sign on door B says: \"The gift is behind door D.\" The sign on door C says: \"The gift is not behind door B.\" The sign on door D says: \"The gift is behind door C.\""
+    width: 640
+    height: 226
+unknown: Which door the gift is behind.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - None of them
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: trusted-a-liar
+              text: Sign A is false, like every sign.
+            - value: C
+              trap: trusted-a-liar
+              text: Sign D is false, so look again.
+            - value: D
+              trap: trusted-a-liar
+              text: Sign B is false too.
+            - value: None of them
+              trap: ignored-condition
+              text: One door does hide the gift.
+    simpler_case: Two doors, a red one and a blue one. The sign on the red door says the gift is not here. Every sign is false. Where is the gift?
+leading_question: Sign C is false. What does it really tell you?
+techniques:
+  - mark-off
+  - try
+leak_phrases:
+  - the gift is behind door B
+  - behind B
+solution:
+  - text: "Every sign is false. Sign C says the gift is not behind door B. That is false, so the gift is behind door B. Check: with the gift there, signs A, B and D are false too."
+skills:
+  primary:
+    - true-and-false
+band: grade-2
+difficulty: 1

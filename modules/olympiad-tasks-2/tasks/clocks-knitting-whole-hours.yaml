@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-knitting-whole-hours
+statement:
+  - text: Clock A shows when Hiro's grandma starts knitting. Clock B shows when she stops. For how many hours does she knit?
+  - picture: pictures/clocks-knitting-whole-hours.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock A: 7:55: the minute hand points at 11, the hour hand is between 7 and 8. Clock B: 11:55: the minute hand points at 11, the hour hand is between 11 and 12."
+    width: 376
+    height: 236
+unknown: How many hours grandma knits.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "3"
+              trap: misread-hands
+              text: Clock A's short hand is before eight.
+            - value: "5"
+              trap: off-by-one
+              text: Count the hops, not the hours you pass.
+            - value: "11"
+              trap: answered-other-question
+              text: The question asks how long, not when.
+            - value: "8"
+              trap: reversed-relation
+              text: Count on from clock A to clock B.
+    simpler_case: "Clock A shows 7:55 and clock B shows 9:55. For how many hours does she knit?"
+leading_question: Do the long hands of the two clocks point at the same number?
+techniques:
+  - point
+  - count-in-order
+leak_phrases:
+  - "4 hours"
+  - four hours
+solution:
+  - text: "Clock A shows 7:55 and clock B shows 11:55. The minutes are the same. Count the hours: 8:55, 9:55, 10:55, 11:55. That is 4 hours."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 3

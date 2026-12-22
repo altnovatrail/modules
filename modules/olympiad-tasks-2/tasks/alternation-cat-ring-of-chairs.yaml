@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/alternation.reference.json:
+# edit the source and build again, never this file.
+id: alternation-cat-ring-of-chairs
+statement:
+  - text: Six chairs stand in a ring, numbered 1 to 6 in order. A cat sits on chair 1. Its first jump takes it to chair 3. Every jump goes over one chair, the same way round. On which chair is the cat after 32 jumps?
+givens:
+  - "6 chairs stand in a ring, numbered 1 to 6."
+  - The cat starts on chair 1.
+  - Its first jump takes it to chair 3.
+  - Each jump goes over one chair, the same way round.
+  - There are 32 jumps.
+unknown: On which chair the cat is after 32 jumps.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "6"
+              trap: odd-for-even
+              text: The cat only reaches odd numbers.
+            - value: "1"
+              trap: stopped-early
+              text: Some jumps are left after the whole rounds.
+            - value: "3"
+              trap: off-by-one
+              text: Count the jumps after the last round again.
+            - value: "65"
+              trap: ring-as-line
+              text: After chair six comes chair one again.
+    simpler_case: On which chair is the cat after 4 jumps?
+leading_question: After how many jumps is the cat back on chair 1?
+techniques:
+  - count-in-steps
+  - draw
+leak_phrases:
+  - chair 5
+  - chair five
+  - "30 jumps"
+solution:
+  - text: "The cat goes 1, 3, 5 and back to 1: 3 jumps make a whole round. Count in threes: 3, 6, 9 and on to 30. After 30 jumps the cat is back on chair 1. 2 more jumps: 3, then 5. The cat is on chair 5."
+  - picture: pictures/alternation-cat-ring-of-chairs-solution.png
+    alt: "A ring of 6 places, the first at the top, numbered 1 to 6 clockwise. Every place is empty. The start, ringed in red, is place 1. A jump of 2 places clockwise is drawn from the start: to place 3."
+    width: 262
+    height: 321
+skills:
+  primary:
+    - alternation
+band: grade-2
+difficulty: 5

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-take-away-hidden-tens
+statement:
+  - text: One digit of this take-away is hidden. Which digit is under the question mark?
+  - picture: pictures/digits-take-away-hidden-tens.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: 9, 1. The number taken away: 5, 6. The difference: a question mark, 5."
+    width: 162
+    height: 192
+unknown: "The tens digit of 91 − 56."
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          trap_values:
+            - value: "4"
+              trap: missed-carry
+              text: A ten was taken from the tens.
+            - value: "5"
+              trap: number-from-text
+              text: That digit is already in the ones.
+            - value: "9"
+              trap: number-from-text
+              text: Take away the tens, do not copy.
+            - value: "2"
+              trap: off-by-one
+              text: Check the tens after one ten moved.
+    simpler_case: Take 23 from 68 in a column. What is the tens digit of the answer?
+leading_question: How many tens are left after one ten goes to the ones?
+techniques:
+  - ones-first
+leak_phrases:
+  - the digit is 3
+  - "35"
+  - thirty-five
+solution:
+  - text: "The ones first: 1 take away 6 cannot be done, so take 1 ten from the 9 tens. 11 − 6 = 5. The tens: 8 − 5 = 3. So 91 − 56 = 35, and the hidden digit is 3."
+  - picture: pictures/digits-take-away-hidden-tens-solution.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: 9, 1. The number taken away: 5, 6. The difference: 3, 5."
+    width: 162
+    height: 192
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 3

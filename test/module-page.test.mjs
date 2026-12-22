@@ -2,11 +2,12 @@
 // tagline, a description and example tasks. The format checks that each example is a task of the module, no
 // template and with no age categories of its own; this test holds what the format leaves to the
 // author. A module of several bands names one example of each band, in the order of its bands, and
-// a module of one band one or two. Each grade of the course Olympiad Maths, a stub with no page of its own yet,
-// has a tagline, which the grade's tile shows, none the same as another grade's, and an icon whose
-// glyph and colour are its own, neither the course's nor another grade's. A tagline and a
-// description hold no digit: the leak check searches them for the key of every task and only warns
-// of a number. It runs the real module-kit, so it runs in the job Modules.
+// a module of one band one or two; a written grade of the course Olympiad Maths names six of its
+// own, outside this test. Each grade, written or still a stub, has a tagline, which the grade's
+// tile shows, none the same as another grade's, and an icon whose glyph and colour are its own,
+// neither the course's nor another grade's. A tagline and a description hold no digit: the leak
+// check searches them for the key of every task and only warns of a number. It runs the real
+// module-kit, so it runs in the job Modules.
 
 import assert from "node:assert/strict";
 import { join } from "node:path";

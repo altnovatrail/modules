@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/topics/layers.tasks.json:
+# edit the source and build again, never this file.
+id: layers-postcards-fourth
+statement:
+  - text: Mei laid five postcards on her bed, one at a time. Which postcard did she put down fourth?
+  - picture: pictures/layers-postcards-fourth.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: an orange rectangle at the top left. Sheet B: an orange rectangle at the bottom right. Sheet C: a green rectangle in the middle. Sheet D: a green rectangle on the right. Sheet E: a purple rectangle at the top. Sheet A lies on sheet C and lies under sheet E. Sheet B lies on sheet C and sheet D. Sheet C lies under sheet A, sheet B, sheet D and sheet E. Sheet D lies on sheet C and sheet E and lies under sheet B. Sheet E lies on sheet A and sheet C and lies under sheet D."
+    width: 489
+    height: 349
+unknown: Which postcard was put down fourth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: wrong-end
+              text: Count from the bottom, not the top.
+            - value: B
+              trap: off-by-one
+              text: That one came after. Count again.
+            - value: C
+              trap: reversed-relation
+              text: Postcard C lies under all the others.
+            - value: E
+              trap: off-by-one
+              text: Count up from the bottom once more.
+    simpler_case: A pencil lies on a map, and the map lies on a book. Which was put down second?
+leading_question: Which postcard lies on no other, and which lies on it?
+techniques:
+  - chain
+  - point
+leak_phrases:
+  - D was fourth
+  - D is fourth
+  - the fourth is D
+  - postcard D
+solution:
+  - text: "C lies on no postcard: first. A lies on C: second. E lies on A: third. D lies on E: fourth. B lies on D: fifth. From the bottom up: C, A, E, D, B. The fourth is D."
+  - picture: pictures/layers-postcards-fourth-solution.png
+    alt: "5 sheets of paper lie on a table, put down one after another; each covers what lies under it. Sheet A: an orange rectangle at the top left. Sheet B: an orange rectangle at the bottom right. Sheet C: a green rectangle in the middle. Sheet D: a green rectangle on the right. Sheet E: a purple rectangle at the top. Sheet A lies on sheet C and lies under sheet E. Sheet B lies on sheet C and sheet D. Sheet C lies under sheet A, sheet B, sheet D and sheet E. Sheet D lies on sheet C and sheet E and lies under sheet B. Sheet E lies on sheet A and sheet C and lies under sheet D."
+    width: 489
+    height: 349
+skills:
+  primary:
+    - layers
+band: grade-2
+difficulty: 3
