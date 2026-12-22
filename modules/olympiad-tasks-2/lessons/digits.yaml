@@ -1,0 +1,316 @@
+# The lesson of the topic digits of grade 2, written by hand in the form of grade 1's: the Riddle on
+# a sum in a column with the tens digit of its answer under the "?", the Key on another such sum,
+# the Fork on three numbers whose ones send two tens over, all on the column of the widget kind
+# sums, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's column again. The child taps a column and the digits of the box, rung by the program,
+# fills the column by the widget's own taps — a place, then a digit —, and tries a digit for the "?"
+# in the tutor's panel; the program judges each step by its expected marks, by the widget's state or
+# by the picks, at once and with no AI; the pen is the child's own and nothing reads it. The Key
+# lays one scene for its four steps, so the ring of its first step stays where it was put; its scene
+# takes no choice of a digit, so a tap on a digit with no place chosen plays nothing there and the
+# states its steps expect hold none. Its second step has a goal of its own, the ones column filled:
+# its cell of the answer and the ten it sends over the tens. The scenes of sums are those of the
+# lesson of digits among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves the key of each scene by its kind solver.
+id: digits
+title: Tens and ones
+skills: [digits]
+class: count-tens-and-ones
+technique: ones-first
+for_adult:
+  idea: "A digit is worth more on the left: in 49 the 4 is four tens. In a column, add the ones first. When they make ten or more, the ten goes small over the tens, and the tens add it too."
+  drawing:
+    text: "Write the column with the ones under the ones: 9 + 4 = 13, write 3 and a small 1 over the tens; then 1 + 4 + 2 = 7, so 49 + 24 = 73."
+  ask:
+    - Which column do you add first?
+    - Do the ones make ten or more?
+    - Where does the ten go?
+  mistakes:
+    - mistake: "Leaves out the ten carried: 49 + 24 = 63"
+      say: “Did the ones make a new ten?”
+    - mistake: Writes 13 in the ones square
+      say: "“A square holds one digit: which part is the ten?”"
+    - mistake: Adds the tens first
+      say: “What could the ones send to the tens?”
+    - mistake: Reads 52 as 25 on an abacus
+      say: “Which rod is the tens?”
+    - mistake: Starts a number with 0
+      say: “Can a number start with 0?”
+  avoid:
+    - write the carry for the child
+    - say whether the ones make a ten before the child adds them
+    - say the answer
+  game: Write two numbers of two digits, one under the other. The child adds the ones first and writes the ten carried small; then swap, and the child makes up a sum for you.
+  praise: The way, not the answer — “You added the ones first and carried the ten.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            column: {sign: "+", operands: [[6, 7], [1, 9]], result: ["?", 6]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {value: cell-3-2}
+          key: 8
+        key:
+          scene:
+            column: {sign: "+", operands: [[4, 9], [2, 4]], result: ["?", null]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            choose: false
+            goal: {value: cell-3-2}
+          key: 7
+        fork:
+          scene:
+            column: {sign: "+", operands: [[1, 7], [3, 9], [1, 6]], result: ["?", 2]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {value: cell-4-2}
+          key: 7
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Ravi adds 67 and 19 in a column. One digit of the answer is hidden. Which digit is under the question mark?
+            instruction: Tap the digit in the box you think is under the question mark.
+            lines: [Ravi adds in columns in his notebook — and one digit of the answer is hidden! Which one? Just guess — there is no score for this one.]
+            leading_question: "Add the ones first: 7 and 9. Do they make ten or more?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [column-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Ravi adds 49 and 24 in a column. Which digit goes in place of the question mark?
+            instruction: Tap the column you add first.
+            lines: [In a column we add digit to digit. Where do we start? Tap that column.]
+            leading_question: The question mark is in the tens. What do we add before the tens?
+            praise: "Yes — the ones first: 9 and 4. What they make decides the tens."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [cell-3-2]}}
+            marks:
+              tap: loop
+              tap_on: [column-2, column-1]
+              places:
+                - {place: column-1, mark: loop}
+              wrong:
+                - {place: column-2, mark: loop, text: "The tens wait: what the ones make may add to them. Start on the right."}
+              otherwise: Which column is on the right?
+          - stage: key
+            role: try
+            statement:
+              - text: Ravi adds 49 and 24 in a column. Which digit goes in place of the question mark?
+            instruction: Tap a square, then a digit. Write the ones of 9 + 4, and the ten small over the tens.
+            lines: ["9 and 4 make 13: one ten and 3 ones. The 3 stays in the ones. Where does the ten go?"]
+            leading_question: "13 is one ten and 3. Which part fits in the ones square?"
+            praise: "That is the ones written down: 3, and 1 ten carried over the tens."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-3-1]}}
+            state:
+              state: {filled: {carry-2: 1, cell-3-1: 3}, chosen: null}
+              goal: {fill: column-1}
+              key: [1, 3]
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: Tap the empty square in the ones, then the digit 3.
+                - state: {filled: {cell-3-1: 3}, chosen: null}
+                  text: "The 3 is in. 13 has a ten too: write 1 small over the tens."
+                - state: {filled: {carry-2: 3, cell-3-1: 1}, chosen: null}
+                  text: "The ones square takes the ones: 3. The ten goes up, over the tens."
+                - state: {filled: {carry-2: 1}, chosen: null}
+                  text: The ten is over the tens. Now the 3 ones go in the ones square.
+                - state: {filled: {carry-2: 1, cell-3-1: 2}, chosen: null}
+                  text: "Count on from 9, four steps: 10, 11, 12, 13."
+                - state: {filled: {carry-2: 1, cell-3-2: 7, cell-3-1: 3}, chosen: null}
+                  text: "That is the whole answer! But first the ones alone: the tens come next."
+              otherwise: Add 9 and 4 again. The ones go in their square, the ten over the tens.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Ravi adds 49 and 24 in a column. Which digit goes in place of the question mark?
+            instruction: Tap the digit that goes in place of the question mark.
+            lines: ["Now the tens: 4 and 2 — and the small 1 over them. Which digit is under the question mark?"]
+            leading_question: How many numbers are in the tens column now? Add them all.
+            praise: "Yes: 7! 4 and 2 make 6, and the ten carried makes 7."
+            view: {scene: key, moves: [{fill: {at: cell-3-1, number: 3}}, {fill: {at: carry-2, number: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [column-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: column-1, mark: loop}
+                - {place: box-7, mark: loop}
+              wrong:
+                - {place: box-6, mark: loop, trap: true, text: "4 and 2 make 6 — but what about the small 1 over the tens? Add it too."}
+                - {place: box-3, mark: loop, text: "3 is the ones digit. Which digit goes in the tens?"}
+                - {place: box-1, mark: loop, text: "1 is the ten carried. Add it to 4 and 2."}
+                - {place: box-8, mark: loop, text: "4 and 2 and 1: count again, slowly."}
+                - {place: box-5, mark: loop, text: "4 and 1 make 5. Add the 2 of 24 too."}
+              otherwise: "Add down the tens column: the small 1, 4 and 2."
+          - stage: key
+            role: record
+            statement:
+              - text: Ravi adds 49 and 24 in a column. Which digit goes in place of the question mark?
+            instruction: "Write the tens: tap the question mark, then the digit."
+            lines: ["Write the answer whole, as in your notebook: the tens under the tens."]
+            leading_question: The small 1 is part of the tens. Add it again.
+            praise: "49 and 24 make 73. Ones first, then the tens with the ten carried."
+            view: {scene: key, moves: [{fill: {at: cell-3-1, number: 3}}, {fill: {at: carry-2, number: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [carry-2]}}
+            state:
+              state: {filled: {carry-2: 1, cell-3-2: 7, cell-3-1: 3}, chosen: null}
+              goal: {fill: true}
+              key: [1, 7, 3]
+              wrong:
+                - state: {filled: {carry-2: 1, cell-3-1: 3}, chosen: null}
+                  text: Tap the question mark, then the digit 7.
+                - state: {filled: {carry-2: 1, cell-3-2: 6, cell-3-1: 3}, chosen: null}
+                  text: "Add the small 1 over the tens too: 4, 2 and 1."
+                - state: {filled: {carry-2: 1, cell-3-2: 8, cell-3-1: 3}, chosen: null}
+                  text: "4, 2 and 1: count once more."
+              otherwise: "Add the tens column again: the small 1, 4 and 2."
+          - stage: fork
+            statement:
+              - text: "Ravi adds three numbers in a column: 17, 39 and 16. Which digit is under the question mark?"
+            instruction: "Try a digit in the tutor’s panel: it goes in, and the column shows what follows."
+            lines: ["Pick a digit for the question mark. It goes in, what the ones give is carried — and you see where it breaks."]
+            leading_question: "Add the ones: 7, 9 and 6. How many tens is that?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [column-1]}}
+            fork:
+              options:
+                - text: "5"
+                  move: {suppose: {at: cell-4-2, number: 5}}
+                  trap: true
+                  feedback: "With 5, the carry is left out. 7, 9 and 6 make 22: carry 2. Then 1, 3, 1 and 2 make 7, not 5."
+                - text: "6"
+                  move: {suppose: {at: cell-4-2, number: 6}}
+                  trap: true
+                  feedback: With 6, only one ten is carried. But 22 ones are two tens. The tens make 7, not 6.
+                - text: "7"
+                  move: {suppose: {at: cell-4-2, number: 7}}
+                  right: true
+                  feedback: "With 7: 22 ones — write 2, carry 2. 1, 3, 1 and 2 make 7. It adds up!"
+          - stage: fork
+            statement:
+              - text: "Ravi adds three numbers in a column: 17, 39 and 16. Which digit is under the question mark?"
+            instruction: Tap the digit that goes small over the tens.
+            lines: ["7 fits. But could we know it without trying? How many tens do the ones carry?"]
+            leading_question: "7, 9 and 6 make 22. How many whole tens is 22?"
+            praise: Yes — 22 ones are 2 tens and 2 ones. Carry 2, and the tens make 7.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [column-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: box-2, mark: loop}
+              wrong:
+                - {place: box-1, mark: loop, trap: true, text: "22 ones are two tens and 2 ones. How many tens go over?"}
+                - {place: box-0, mark: loop, text: "7, 9 and 6 make more than ten. Something goes over."}
+              otherwise: "Add the ones: 7, 9 and 6. How many whole tens is that?"
+  - task: digits-sums-sum-boxes
+  - task: digits-sums-ones-after-carry
+  - task: digits-sums-paper-boats
+  - task: digits-sums-hidden-tens
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: digits, label: Tens and ones}, {id: number-puzzles, label: Number figures}, {id: rules, label: Follow the rule}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Add 27 and 45 in a column. Which digit is in the tens of the answer?, signs: {class: digits}}
+                  - {id: th1, text: Two bricks side by side add up to the brick on top. The bottom bricks are 12 and 15. What is the top?, signs: {class: number-puzzles}}
+                  - {id: th2, text: The machine adds 10 to each number. 34 goes in. What comes out?, signs: {class: rules}}
+            choose: {}
+            goal: {signs: {sign: class, is: digits}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for numbers added in a column.
+            praise: "Yes! Two numbers in a column, and a digit of the answer to find."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one adds bricks in a wall — it is Number figures.}
+                - {state: {chosen: [th2]}, text: That one puts a number through a rule — it is Follow the rule.}
+              otherwise: "Look again: which one adds numbers in a column?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            column: {sign: "+", operands: [[6, 7], [1, 9]], result: ["?", 6]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {value: cell-3-2}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Ravi adds 67 and 19 in a column. One digit of the answer is hidden. Which digit is under the question mark?
+            instruction: Tap the column you add first.
+            lines: ["The riddle’s column again! First: which column do you add first?"]
+            leading_question: The question mark is in the tens. What do we add before the tens?
+            praise: "Yes — the ones first: 7 and 9."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [cell-3-2]}}
+            marks:
+              tap: loop
+              tap_on: [column-2, column-1]
+              places:
+                - {place: column-1, mark: loop}
+              wrong:
+                - {place: column-2, mark: loop, text: "Start on the right: the ones may send a ten to the tens."}
+              otherwise: Which column is on the right?
+          - stage: box
+            statement:
+              - text: Ravi adds 67 and 19 in a column. One digit of the answer is hidden. Which digit is under the question mark?
+            instruction: Tap the digit that is under the question mark.
+            lines: ["Now add the ones in your head, carry the ten, and tap the tens digit."]
+            leading_question: "7 and 9 make 16. What goes small over the tens?"
+            praise: "8! 7 and 9 make 16: write 6, carry 1. 6, 1 and 1 make 8."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [carry-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: column-1, mark: loop}
+                - {place: box-8, mark: loop}
+              wrong:
+                - {place: box-7, mark: loop, trap: true, text: "6 and 1 make 7 — and the ten from 7 and 9? Add it to the tens."}
+                - {place: box-6, mark: loop, text: "6 is the ones digit, already there. Which digit goes in the tens?"}
+                - {place: box-1, mark: loop, text: "1 is the ten carried. Add it to 6 and 1."}
+                - {place: box-9, mark: loop, text: "6, 1 and 1: count again, slowly."}
+              otherwise: "Add the tens: 6, 1 and the 1 carried."
+          - stage: box
+            lines: [Why 8? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: I add the ones first and carry the ten
+                  right: true
+                  feedback: "That’s it — the ones first, and the ten carried goes with the tens."
+                - text: I add the tens first
+                  feedback: Then the ten from the ones comes too late. Start with the ones.
+                - text: I guess
+                  feedback: "A guess is a good start! Then check it: add the ones first."
+                - text: I tell my grown-up
+                  right: true
+                  feedback: "That’s it — the ones first, and the ten carried goes with the tens."

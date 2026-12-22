@@ -1,0 +1,62 @@
+# A task of On your own of the lesson digits, written by hand on the widget kind sums, the twin of
+# the topic's task digits-hidden-ones-after-carry: the widget draws the column 37 + 25 with the ones
+# digit of the answer under the "?", a carry place over the tens, and the box of digits, and the
+# child may fill the column for their own work before tapping a number beside the sheet, once a
+# touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's;
+# nothing of it is checked. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: digits-sums-ones-after-carry
+statement:
+  - text: One digit of this sum is hidden. Which digit is under the question mark?
+unknown: "The ones digit of 37 + 25."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[3, 7], [2, 5]], result: [6, "?"]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {value: cell-3-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "5", "7", "12"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "12"
+              trap: missed-carry
+              text: Only the ones stay here; the ten moves.
+            - value: "7"
+              trap: number-from-text
+              text: That digit is in the top number.
+            - value: "5"
+              trap: number-from-text
+              text: Add the ones of both numbers.
+            - value: "3"
+              trap: off-by-one
+              text: Count on from seven once more.
+    simpler_case: "One digit of 24 + 13 is hidden in the ones. Which digit is it?"
+leading_question: What do 7 and 5 make?
+techniques:
+  - ones-first
+class: count-tens-and-ones
+leak_phrases:
+  - the digit is 2
+  - "62"
+  - sixty-two
+solution:
+  - text: "The ones first: 7 + 5 = 12. Write 2 in the ones and carry 1 ten. The tens: 3 + 2 + 1 = 6. The sum is 62, so the hidden digit is 2."
+skills:
+  primary:
+    - digits
+band: grade-2
+difficulty: 2
