@@ -10,6 +10,7 @@ import {
   GateError,
   installedWidgets,
   main,
+  packaged,
   readRelease,
   readShown,
   readSums,
@@ -255,10 +256,10 @@ test("a scene the kind does not read, a wrong key, a key missing and a key with 
     ),
   ]);
   assert.deepEqual(rules(await checkModule(folder, widgets, sums)), [
+    "lessons/signs.yaml segment 1 scene bad: widget.scene",
+    "lessons/signs.yaml segment 1 scene none: widget.key",
     "lessons/signs.yaml segment 1 scene signs: widget.key",
     "lessons/signs.yaml segment 1 scene wrong: widget.key",
-    "lessons/signs.yaml segment 1 scene none: widget.key",
-    "lessons/signs.yaml segment 1 scene bad: widget.scene",
   ]);
 });
 
@@ -706,6 +707,70 @@ test("a state that is none, one never reached, one that meets no goal, and a ste
     "lessons/signs.yaml segment 1 step 5 state.key: widget.key",
     "lessons/signs.yaml segment 1 step 6 state.goal: widget.scene",
   ]);
+});
+
+test("a part is read as its package writes it, the members of each object by the UTF-16 code units of their names", () => {
+  assert.equal(
+    JSON.stringify(
+      packaged({ b: [{ d: 1, c: null }, "z", "a"], "\uff5e": 1, "\u{1f600}": 2, a: "" }),
+    ),
+    '{"a":"","b":[{"c":null,"d":1},"z","a"],"\u{1f600}":2,"\uff5e":1}',
+  );
+});
+
+test("a state lists a pan's things as the widget reports them for the packaged scene, not in the YAML's order", async (t) => {
+  // The names stand here in the opposite of the order the package gives them.
+  const swapped = {
+    things: { melon: { picture: "melon" }, apple: { picture: "apple" } },
+    balances: [
+      { left: [{ thing: "melon" }], right: [{ thing: "apple", count: 3 }], tilt: "level" },
+    ],
+    moves: ["swap"],
+    goal: { count: "apple", as: [{ thing: "melon", count: 2 }] },
+  };
+  const beside = {
+    count: "apple",
+    as: [{ thing: "melon", count: 2 }],
+    beside: [{ thing: "melon" }],
+  };
+  const [melon, apples] = [
+    { thing: "melon", count: 1 },
+    { thing: "apple", count: 3 },
+  ];
+  const of = (...asked: object[]) => ({ balances: [{ left: [melon], right: [apples] }], asked });
+  const [reported, written] = [of(apples, melon), of(melon, apples)];
+  const both = of({ thing: "apple", count: 6 });
+  const wrong = (state: object) => ({ wrong: [{ state, text: "Swap the other one too." }] });
+  const { folder } = moduleOf(t, [
+    lessonOn(
+      "scales",
+      "balance",
+      { kind: "balance", scene_schema: 1, scenes: { key: { scene: swapped, key: [6] } } },
+      [
+        stateStep("key", reported, { goal: beside, key: [3] }),
+        stateStep("key", both, wrong(reported)),
+        stateStep("key", written, { goal: beside, key: [3] }),
+        stateStep("key", both, wrong(written)),
+        // A state's schema may let a member the kind does not write through, which no state equals.
+        stateStep("key", { ...both, note: 1.5 }, wrong({ ...written, note: 1.5 })),
+      ],
+    ),
+  ]);
+  const found = await checkModule(folder, widgets, sums);
+  assert.deepEqual(rules(found), [
+    "lessons/scales.yaml segment 1 step 3: widget.state",
+    "lessons/scales.yaml segment 1 step 3: widget.state",
+    "lessons/scales.yaml segment 1 step 4: widget.state",
+    "lessons/scales.yaml segment 1 step 5: widget.state",
+    "lessons/scales.yaml segment 1 step 5: widget.state",
+  ]);
+  assert.match(found[0]!.message, /never reaches the state/);
+  assert.match(found[1]!.message, /meets no goal/);
+  assert.match(found[2]!.message, /never reaches the wrong state/);
+  for (const at of [0, 2]) {
+    const told = found[at]!.message.split(": the widget reports ")[1]!;
+    assert.deepEqual(JSON.parse(told), reported);
+  }
 });
 
 test("a state of what a learner writes, which no search reaches, is held to the goal that names it alone", async (t) => {
