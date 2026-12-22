@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/clocks-cycle-woods-walk-how-long.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Часы A показывают, когда семья Киана начинает прогулку по лесу. Часы B — когда они приходят домой. Сколько длится прогулка?"
+unknown: "Сколько длится прогулка."
+widget:
+  scene:
+    dial:
+      face: "numbers"
+      clocks:
+        - id: "A"
+          time: "8:35"
+          label: "A"
+        - id: "B"
+          time: "10:20"
+          label: "B"
+      rows:
+        - - "A"
+          - "B"
+    operations:
+      hop:
+        clocks:
+          - "A"
+        minutes: 5
+    goal:
+      how-long:
+        from: "A"
+        to: "B"
+items:
+  - answer_slots:
+      - options:
+          - "45 минут"
+          - "1 час 25 минут"
+          - "1 час 45 минут"
+          - "2 часа"
+          - "10:20"
+        check:
+          trap_values:
+            - text: "Считай от времени начала, а не от ровного часа."
+            - text: "Посчитай и целый час посередине."
+            - text: "Посчитай и минуты после десяти часов."
+            - text: "Спрашивают, сколько длится, а не когда."
+    simpler_case: "Прогулка начинается в 9:00 и заканчивается в 10:20. Сколько она длится?"
+leading_question: "Сколько минут от часов A до следующего ровного часа?"
+leak_phrases:
+  - "1 час 45 минут"
+  - "один час 45 минут"
+  - "105 минут"
+solution:
+  - text: "От 8:35 до 9:00 — 25 минут. От 9:00 до 10:00 — 1 час. От 10:00 до 10:20 — 20 минут. 25 и 20 — это 45 минут. Прогулка длится 1 час 45 минут."

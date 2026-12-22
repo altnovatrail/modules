@@ -1,0 +1,70 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-kite-went-up: the widget draws the clock at 6:05, when the kite lands,
+# which turns by its buttons, five minutes a hop. The child may draw on the sheet for their own
+# work, and turn the clock once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked, and the answer is an option tapped
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver
+# and maps the proof to the option whose option key it is.
+id: clocks-cycle-kite-went-up
+statement:
+  - text: Ezra's kite lands at the time on the clock. It was up in the sky for 35 minutes. When did it go up?
+givens:
+  - The kite was up for 35 minutes
+unknown: The time when the kite went up.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "6:05"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A], minutes: 5}
+    goal: {earlier: {from: A, minutes: [35]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5:30", "5:35", "6:30", "6:40", "12:55"]
+        check:
+          kind: choice
+          key: "5:30"
+          option_keys:
+            - {option: "5:30", key: [5, 30]}
+            - {option: "5:35", key: [5, 35]}
+            - {option: "6:30", key: [6, 30]}
+            - {option: "6:40", key: [6, 40]}
+            - {option: "12:55", key: [12, 55]}
+          trap_values:
+            - value: "6:30"
+              trap: past-sixty
+              text: Going back past o'clock, the hour drops too.
+            - value: "6:40"
+              trap: reversed-relation
+              text: It went up before it landed.
+            - value: "5:35"
+              trap: off-by-one
+              text: Do not count the five you start on.
+            - value: "12:55"
+              trap: misread-hands
+              text: The short hand tells the hour.
+    simpler_case: "A kite lands at 6:40 after 20 minutes in the sky. When did it go up?"
+leading_question: What time was it 5 minutes before the clock's time?
+techniques:
+  - work-backwards
+  - count-in-steps
+class: count-on-the-clock
+leak_phrases:
+  - half past 5
+  - half past five
+  - "at 5:30"
+solution:
+  - text: "The clock shows 6:05. Go back 5 minutes to 6:00. 30 more minutes back is 5:30. The kite went up at 5:30."
+skills:
+  primary:
+    - clocks
+band: grade-2
+difficulty: 2

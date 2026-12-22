@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/clocks-cycle-pony-rides-row.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Часы показывают, когда начинаются катания на пони в парке. Между катаниями всегда проходит одно и то же число минут. Когда начнётся следующее катание?"
+unknown: "Время, когда начнётся следующее катание."
+widget:
+  scene:
+    dial:
+      face: "numbers"
+      clocks:
+        - id: "a"
+          time: "2:20"
+        - id: "b"
+          time: "2:35"
+        - id: "c"
+          time: "2:50"
+        - id: "d"
+          time: "?"
+      rows:
+        - - "a"
+          - "b"
+          - "c"
+          - "d"
+    goal:
+      next:
+        row: 1
+items:
+  - answer_slots:
+      - options:
+          - "2:05"
+          - "2:65"
+          - "3:00"
+          - "3:05"
+          - "4:05"
+        check:
+          trap_values:
+            - text: "После пятидесяти пяти минут начинается новый час."
+            - text: "В часе только шестьдесят минут."
+            - text: "Считай прыжки после последних часов."
+            - text: "Короткая стрелка ещё не дошла до трёх."
+    simpler_case: "Катания начинаются в 2:00, 2:15 и 2:30. Когда начнётся следующее?"
+leading_question: "Сколько минут от одних часов до следующих?"
+leak_phrases:
+  - "пять минут четвёртого"
+  - "три часа пять минут"
+  - "в 3:05"
+solution:
+  - text: "Каждые часы показывают на 15 минут позже предыдущих: 2:20, 2:35, 2:50. От 2:50 до 3:00 — 10 минут, и ещё 5 — это 3:05."
