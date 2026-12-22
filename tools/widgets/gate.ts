@@ -269,7 +269,7 @@ export function packaged<T>(value: T): T {
   const members = value as Readonly<Record<string, unknown>>;
   return Object.fromEntries(
     Object.keys(members)
-      .sort()
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
       .map((name) => [name, packaged(members[name])]),
   ) as T;
 }
