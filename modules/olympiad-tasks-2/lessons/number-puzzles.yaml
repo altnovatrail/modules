@@ -1,0 +1,341 @@
+# The lesson of the topic number-puzzles of grade 2, written by hand in the form of grade 1's: the
+# Riddle on a table of numbers whose rows and columns add up to the totals at their ends, the Key on
+# another such table, the Fork on a table of two rows, all on the grid of the widget kind sums, the
+# four tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# table again. The child taps the total at a line's end, which rings the whole line, and the cards
+# of the row of options, rung by the program, fills a box by the widget's own taps — a box, then a
+# card, and the same two taps again to empty it —, and tries a number for the "?" in the tutor's
+# panel; the program judges each step by its expected marks, by the widget's state or by the picks,
+# at once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for
+# its four steps, so the rings of its steps stay where they were put; its scene takes no choice of a
+# card, so a tap on a card with no box chosen plays nothing there and the state its second step
+# expects holds none. That step has a goal of its own, row 2 filled, since the corners of the table
+# take many fillings and no line decides them. The scenes of sums are those of the lesson of number
+# figures of grade 2 among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves the key of each scene by its kind solver.
+id: number-puzzles
+title: Number figures
+skills: [number-puzzles]
+class: fill-the-figure
+technique: point
+for_adult:
+  idea: "In a table with totals, each row and each column adds up to the number at its end. Don’t fill boxes at random: point along each line and find one with only one empty box. Fill it, and it may open the next line."
+  drawing:
+    text: "Copy the table. Row 2 is 16, empty, 38: 16 + 38 = 54, 79 − 54 = 25. Then column 2: 24 + 25 = 49, 88 − 49 = 39."
+  ask:
+    - Which line has only one empty box?
+    - What does this line add up to?
+    - Which line does the number you found open?
+  mistakes:
+    - mistake: "Takes one number from the total and stops: 88 − 24 = 64"
+      say: “Is that the whole line?”
+    - mistake: Reads the line next to the question mark
+      say: “Which line goes through the question mark?”
+    - mistake: "Loses a ten: 49 + 39 = 78"
+      say: “Do the ones make a new ten?”
+    - mistake: Adds the whole bottom row of a wall for the top
+      say: “What is just under the top?”
+    - mistake: Counts the darts, not their points
+      say: “What does each dart score?”
+  avoid:
+    - fill a box for the child
+    - say which line to start from
+    - say the answer
+  game: Draw a table of 2 by 2 boxes with a total at the end of each row and column. Write two numbers; the child finds the other two. Then swap.
+  praise: The way, not the answer — “You found the line with one empty box first.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            magic:
+              shape: grid
+              slots: [[null, 26, null], [19, null, "?"], [null, 31, null]]
+              sums: {row-1: 78, row-2: 71, row-3: 69, column-1: 54, column-2: 75, column-3: 89}
+            box: [18, 34, 52]
+            goal: {value: slot-6}
+          key: 34
+        key:
+          scene:
+            magic:
+              shape: grid
+              slots: [[null, 24, null], [16, null, 38], [null, "?", null]]
+              sums: {row-1: 67, row-2: 79, row-3: 76, column-1: 50, column-2: 88, column-3: 84}
+            box: [25, 35, 39, 41, 49, 54, 63, 64]
+            choose: false
+            goal: {value: slot-8}
+          key: 39
+        fork:
+          scene:
+            magic:
+              shape: grid
+              slots: [[34, "?", null], [null, 45, 16]]
+              sums: {row-1: 97, row-2: 84, column-1: 57, column-2: 81, column-3: 43}
+            box: [17, 23, 27, 36, 40, 46]
+            goal: {value: slot-2}
+          key: 36
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Leo fills a table of numbers. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Among the options, tap the card you think goes in the box with the question mark.
+            lines: ["Leo fills tables of numbers — every line has its total at the end. Which card goes in place of the question mark? Just guess — there is no score for this one."]
+            leading_question: Which line has only one empty box?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-6]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Leo fills another table. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Find the line with only one empty box. Tap the total at its end.
+            lines: ["So many empty boxes! Don’t start just anywhere. Which line has only one empty box?"]
+            leading_question: "Point along row 1: two empty boxes. Which line has only one?"
+            praise: Yes — row 2 has only one empty box. Start there.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1]}}
+            marks:
+              tap: loop
+              tap_on: [line-row-1, line-row-2, line-row-3, line-column-1, line-column-2, line-column-3]
+              places:
+                - {place: line-row-2, mark: loop}
+              wrong:
+                - {place: line-column-2, mark: loop, text: "Column 2 has two empty boxes: the middle one and the question mark."}
+                - {place: line-row-3, mark: loop, text: Row 3 has three empty boxes.}
+                - {place: line-row-1, mark: loop, text: That line has two empty boxes. Which line has only one?}
+                - {place: line-column-1, mark: loop, text: That line has two empty boxes. Which line has only one?}
+                - {place: line-column-3, mark: loop, text: That line has two empty boxes. Which line has only one?}
+              otherwise: Point along each line and count its empty boxes.
+          - stage: key
+            role: record
+            statement:
+              - text: Leo fills another table. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Tap the empty box of row 2, then the card that goes there.
+            lines: ["Row 2 has 16, one empty box and 38, and adds up to 79. What fills the empty box?"]
+            leading_question: "16 and 38 make 54. How much more makes 79?"
+            praise: "25! 16, 25 and 38 make 79."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-5]}}
+            state:
+              state: {filled: {slot-5: 25}, chosen: null}
+              goal: {fill: line-row-2}
+              key: [25]
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: Tap the empty box in row 2, then a card.
+                - state: {filled: {slot-5: 54}, chosen: null}
+                  text: "54 is 16 and 38 together. The whole row makes 79."
+                - state: {filled: {slot-5: 63}, chosen: null}
+                  text: "79 take away 16 is 63. Take away 38 too."
+                - state: {filled: {slot-5: 41}, chosen: null}
+                  text: "79 take away 38 is 41. Take away 16 too."
+                - state: {filled: {slot-5: 35}, chosen: null}
+                  text: "Check: 16, 35 and 38 make 89, not 79."
+                - state: {filled: {slot-5: 25, slot-8: 39}, chosen: null}
+                  text: "That fills the question mark too! First row 2 alone: to empty the other box, tap it, then tap the same number again."
+              otherwise: "Fill only row 2: 16 and 38 make 54, so count up to 79. To empty a box, tap it, then tap the same number again."
+          - stage: key
+            role: notice
+            statement:
+              - text: Leo fills another table. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Which line through the question mark has one empty box now? Tap its total.
+            lines: ["The middle box is filled. Look at the question mark again. Which of its lines has one empty box now?"]
+            leading_question: The question mark is in row 3 and in column 2. Which has fewer empty boxes?
+            praise: Yes — in column 2 only the question mark is empty now.
+            view: {scene: key, moves: [{fill: {at: slot-5, number: 25}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [slot-8]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [line-row-1, line-row-3, line-column-1, line-column-2, line-column-3]
+              places:
+                - {place: line-row-2, mark: loop}
+                - {place: line-column-2, mark: loop}
+              wrong:
+                - {place: line-row-3, mark: loop, text: "Row 3 goes through the question mark, but it still has three empty boxes."}
+                - {place: line-row-1, mark: loop, text: Row 1 does not go through the question mark.}
+                - {place: line-column-1, mark: loop, text: That column does not go through the question mark.}
+                - {place: line-column-3, mark: loop, text: That column does not go through the question mark.}
+              otherwise: Point along the lines through the question mark and count their empty boxes.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Leo fills another table. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Tap the card that goes in the box with the question mark.
+            lines: ["Column 2 has 24, 25 and the question mark, and adds up to 88. Which card goes there?"]
+            leading_question: "24 and 25 make 49. How much more makes 88?"
+            praise: "39! 24 and 25 make 49, and 49 and 39 make 88."
+            view: {scene: key, moves: [{fill: {at: slot-5, number: 25}}]}
+            hint: {handle: highlight, arguments: {parts: [slot-8]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-25, box-35, box-39, box-41, box-49, box-54, box-63, box-64]
+              places:
+                - {place: line-row-2, mark: loop}
+                - {place: line-column-2, mark: loop}
+                - {place: box-39, mark: loop}
+              wrong:
+                - {place: box-64, mark: loop, trap: true, text: "88 take away 24 is 64. But the 25 in the middle box is in the column too."}
+                - {place: box-49, mark: loop, text: "24 and 25 make 49. How much more makes 88?"}
+                - {place: box-25, mark: loop, text: "25 is in the middle box. The question mark is under it."}
+                - {place: box-35, mark: loop, text: "Check: 24, 25 and 35 make 84, not 88."}
+                - {place: box-41, mark: loop, text: "That number was for row 2. Now column 2: 24, 25 and the question mark make 88."}
+                - {place: box-54, mark: loop, text: "That number was for row 2. Now column 2: 24, 25 and the question mark make 88."}
+                - {place: box-63, mark: loop, text: "That number was for row 2. Now column 2: 24, 25 and the question mark make 88."}
+              otherwise: "Count up from 49 to 88, ten at a time."
+          - stage: fork
+            statement:
+              - text: Leo’s next table has two rows. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: "Try a number in the tutor’s panel: it goes in, and the table shows what follows."
+            lines: ["Pick a number for the question mark. It goes in, what the rows then need is filled — and you see where it breaks."]
+            leading_question: Which line through the question mark has only one empty box?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [slot-2]}}
+            fork:
+              options:
+                - text: "23"
+                  move: {suppose: {at: slot-2, number: 23}}
+                  trap: true
+                  feedback: "23 is for the empty box of column 1, beside it. Here, column 2 makes 23 and 45: 68, not 81."
+                - text: "36"
+                  move: {suppose: {at: slot-2, number: 36}}
+                  right: true
+                  feedback: "With 36, column 2 makes 81. Row 1 then needs 27, and column 3 makes 43. It all adds up!"
+                - text: "46"
+                  move: {suppose: {at: slot-2, number: 46}}
+                  trap: true
+                  feedback: "With 46, column 2 makes 91, not 81. That is a ten too many: count up from 45 to 81."
+          - stage: fork
+            statement:
+              - text: Leo’s next table has two rows. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Tap the total of the line through the question mark that has one empty box.
+            lines: ["36 fits. But could you see it without trying? Which line through the question mark has only one empty box?"]
+            leading_question: The question mark is in row 1 and in column 2. Which has fewer empty boxes?
+            praise: Yes — column 2 has only 45 and the question mark. 45 and 36 make 81.
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [slot-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [line-row-1, line-row-2, line-column-1, line-column-2, line-column-3]
+              places:
+                - {place: line-column-2, mark: loop}
+              wrong:
+                - {place: line-column-1, mark: loop, trap: true, text: This column has one empty box too — but the question mark is not in it.}
+                - {place: line-column-3, mark: loop, trap: true, text: This column has one empty box too — but the question mark is not in it.}
+                - {place: line-row-2, mark: loop, trap: true, text: This row has one empty box too — but the question mark is not in it.}
+                - {place: line-row-1, mark: loop, text: "Row 1 goes through the question mark, but it has two empty boxes."}
+              otherwise: Point along the lines through the question mark and count their empty boxes.
+  - task: number-puzzles-sums-table-two-by-two
+  - task: number-puzzles-sums-wall-down-from-top
+  - task: number-puzzles-sums-jamal-four-rows
+  - task: number-puzzles-sums-table-three-by-three
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: number-puzzles, label: Number figures}, {id: digits, label: Tens and ones}, {id: shape-sums, label: Shapes stand for numbers}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Add 38 and 45 in a column. Which digit is in the tens of the answer?, signs: {class: digits}}
+                  - {id: th1, text: Each side of the square adds up to 40. Which number goes in the empty circle?, signs: {class: number-puzzles}}
+                  - {id: th2, text: Circle and circle make 30. Circle and square make 41. What is the square?, signs: {class: shape-sums}}
+            choose: {}
+            goal: {signs: {sign: class, is: number-puzzles}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: "Look for numbers in a figure, each line with its sum."
+            praise: "Yes! Numbers in a figure, each line with its sum, and an empty place to fill."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one adds in a column — it is Tens and ones.}
+                - {state: {chosen: [th2]}, text: That one finds a shape’s number — it is Shapes stand for numbers.}
+              otherwise: "Look again: which one has numbers in a figure that must add up?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            magic:
+              shape: grid
+              slots: [[null, 26, null], [19, null, "?"], [null, 31, null]]
+              sums: {row-1: 78, row-2: 71, row-3: 69, column-1: 54, column-2: 75, column-3: 89}
+            box: [18, 34, 52]
+            goal: {value: slot-6}
+          key: 34
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Leo fills a table of numbers. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Find the line with only one empty box. Tap the total at its end.
+            lines: ["The riddle’s table again! First: which line do you start from?"]
+            leading_question: "Point along row 1: two empty boxes. Which line has only one?"
+            praise: Yes — in column 2 only the middle box is empty.
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1]}}
+            marks:
+              tap: loop
+              tap_on: [line-row-1, line-row-2, line-row-3, line-column-1, line-column-2, line-column-3]
+              places:
+                - {place: line-column-2, mark: loop}
+              wrong:
+                - {place: line-row-2, mark: loop, text: "Row 2 goes through the question mark, but it has two empty boxes."}
+                - {place: line-column-3, mark: loop, text: Column 3 has three empty boxes.}
+                - {place: line-row-1, mark: loop, text: That line has two empty boxes. Which line has only one?}
+                - {place: line-row-3, mark: loop, text: That line has two empty boxes. Which line has only one?}
+                - {place: line-column-1, mark: loop, text: That line has two empty boxes. Which line has only one?}
+              otherwise: Point along each line and count its empty boxes.
+          - stage: box
+            statement:
+              - text: Leo fills a table of numbers. Each row and each column adds up to the number at its end. Which number goes in the box with the question mark?
+            instruction: Tap the card that goes in the box with the question mark.
+            lines: ["Fill the middle box in your head from column 2. Then row 2 has one empty box: which card goes there?"]
+            leading_question: "26 and 31 make 57. How much more makes 75?"
+            praise: "34! The middle box is 18. Then 19, 18 and 34 make 71."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-18, box-34, box-52]
+              places:
+                - {place: line-column-2, mark: loop}
+                - {place: box-34, mark: loop}
+              wrong:
+                - {place: box-52, mark: loop, trap: true, text: "71 take away 19 is 52. But the middle box takes a number too: find it first, from column 2."}
+                - {place: box-18, mark: loop, text: "18 goes in the middle box. Which number goes beside it?"}
+              otherwise: "First the middle box, from column 2. Then row 2: which number is missing?"
+          - stage: box
+            lines: [Why 34? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: I start from the line with one empty box
+                  right: true
+                  feedback: "That’s it — the line with one empty box first, then the line it opens."
+                - text: I take one number away from the total
+                  feedback: "That leaves out the middle box. Fill it first, from its column."
+                - text: I guess
+                  feedback: "A guess is a good start! Then check it: add the row."
+                - text: I told my grown-up
+                  right: true
+                  feedback: "That’s it — the line with one empty box first, then the line it opens."
