@@ -1,6 +1,6 @@
 ---
 id: patterns
-title: What comes in place 27
+title: What comes far along the row
 prerequisites: []
 kinds: [necklace, line, tiles, choices]
 picture: 90

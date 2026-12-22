@@ -60,7 +60,7 @@ The tiers come from the prerequisites, as the format computes them; within a tie
 in the order their pools are written.
 
 - **Foundations**, needing no other topic: balance, Balances and swaps; digits, Tens, ones and
-  digits; patterns, What comes in place 27; attributes, Sorting by signs; lengths, Lengths, rulers and
+  digits; patterns, What comes far along the row; attributes, Sorting by signs; lengths, Lengths, rulers and
   perimeter; figure-counting, Shapes to count; pieces, Pieces that fit; layers, What lies on top;
   mirror-and-turn, Mirrors, folds and turns; views, Cube buildings and views; paths, Mazes, routes and
   arrows.
