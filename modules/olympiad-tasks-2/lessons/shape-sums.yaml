@@ -1,0 +1,342 @@
+# The lesson of the topic shape-sums of grade 2, written by hand in the form of grade 1's: the Riddle
+# on rows of a yellow star and a pink heart, the Key on a blue circle and a green square and the Fork
+# on a red triangle and a blue circle, each with a row that takes a shape away, all of the widget kind
+# balance in its mode of rows of shapes beside the row of number options, the four tasks of On your
+# own, Recognize over cards of the kind cards, then the Box on the Riddle's rows again. The child taps
+# the row to start from and the numbers of the options, rung by the program, writes a shape's number
+# into every copy of it by the widget's own taps, a second tap on the number taking it back, and
+# tries numbers in a shape in the tutor's panel, where the row a number breaks is ringed; the program
+# judges each step by its expected marks, by the widget's state or by the picks, at once and with no
+# AI; the pen is the child's own and nothing reads it. The Key lays one scene for its four steps, so
+# the rings of its first steps stay where they were put; its goal asks the shapes' numbers written,
+# so a tap on the options with no shape chosen plays nothing there. The Fork's second step lays the
+# rows as at first, as the right pick would show the answer in them. The scenes of balance are those
+# of the lesson of shape sums of grade 2 among the vectors of the kind in the release of widgets the
+# module pins, and modules' gate proves the key of each scene by its kind solver.
+id: shape-sums
+title: A row is a level balance
+skills: [shape-sums]
+class: shapes-stand-for-numbers
+technique: swap
+for_adult:
+  idea: Each row is a level balance — both sides of “=” weigh the same. Start from the row with one kind of shape, write its number into every copy, then read the next row. In a row with a minus, add back what was taken away.
+  drawing:
+    text: "Write the rows again with each shape’s number in it, in the order you find them: 15 + 15 = 30, then 23 − 15 = 8."
+  ask:
+    - Which row can you start from?
+    - If two make 30, what is one?
+    - What was there before 15 was taken away?
+  mistakes:
+    - mistake: Gives the total
+      say: “That is what they make together. What is one?”
+    - mistake: Stops at the first shape found
+      say: “Which shape does the question ask?”
+    - mistake: Takes away where the row means add back
+      say: “Is the square more or less than the circle?”
+    - mistake: Adds the totals of two rows
+      say: “Which shape’s number goes into this row?”
+  avoid:
+    - tell the number of a shape
+    - do the sharing for the child
+    - hurry past the row to start from
+  game: "Hide the same number of buttons in two cups and say how many in all: the child finds how many are in one. Then take some out of a cup and say how many are left: how many were there?"
+  praise: The way, not the answer — “You started from the row you could work out.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              heart: {shape: heart, color: pink}
+            balances:
+              - {left: [{thing: star, count: 2}], right: [{number: 40}], tilt: level}
+              - {left: [{thing: star}, {thing: heart, minus: true}], right: [{number: 6}], tilt: level}
+            box: [6, 14, 20, 26, 40]
+            goal: {weight: [{thing: heart}]}
+          key: 14
+        key:
+          scene:
+            things:
+              circle: {shape: circle, color: blue}
+              square: {shape: square, color: green}
+            balances:
+              - {left: [{thing: circle, count: 2}], right: [{number: 30}], tilt: level}
+              - {left: [{thing: square}, {thing: circle, minus: true}], right: [{number: 8}], tilt: level}
+            box: [7, 8, 15, 16, 23, 30]
+            goal: {values: [{thing: square}]}
+          key: 1
+        fork:
+          scene:
+            things:
+              triangle: {shape: triangle, color: red}
+              circle: {shape: circle, color: blue}
+            balances:
+              - {left: [{thing: triangle, count: 2}], right: [{number: 32}], tilt: level}
+              - {left: [{thing: circle}, {thing: triangle, minus: true}], right: [{number: 5}], tilt: level}
+            box: [5, 11, 16, 21]
+            suppose: number
+            goal: {weight: [{thing: circle}]}
+          key: 21
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the number among the options you think the heart is.
+            lines: ["Mia has magic shapes. Each hides a number, and every row is a level balance. Which number is the heart? Just try — there is no score for this one."]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: The same shape always stands for the same number. Which number is the square?
+            instruction: Tap the row to start from.
+            lines: ["Each row is a level balance. Start from the row with just one kind of shape."]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            praise: "Yes: row 1 has circles only. Two circles make 30."
+            view: {scene: key, moves: [], hidden: [number-7, number-8, number-15, number-16, number-23, number-30]}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2, row-3]
+              places:
+                - {place: row-1, mark: loop}
+              wrong:
+                - {place: row-2, mark: loop, text: "Row 2 has a square and a circle: two numbers you don’t know yet. Which row has just one kind?"}
+                - {place: row-3, mark: loop, text: Row 3 is the question. Which row can you start from?}
+              otherwise: Find the row with just one kind of shape.
+          - stage: key
+            role: try
+            statement:
+              - text: The same shape always stands for the same number. Which number is the square?
+            instruction: Tap a circle, then its number among the options.
+            lines: ["Two circles make 30. Which number is one circle? Tap a circle, then the number."]
+            leading_question: "Share 30 into two equal parts: 20 into two, and 10 into two."
+            praise: "Yes: 15 and 15 make 30. Every circle is 15 now."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-1-right-1]}}
+            state:
+              state: {chosen: null, values: {circle: 15}, taken: {}}
+              wrong:
+                - state: {chosen: null, values: {}, taken: {}}
+                  text: Tap a circle, then its number among the options.
+                - state: {chosen: null, values: {circle: 30}, taken: {}}
+                  text: "30 is what two circles make together. Share 30 into two equal parts."
+                - state: {chosen: null, values: {circle: 16}, taken: {}}
+                  text: "Check: 16 and 16 make 32, not 30."
+                - state: {chosen: null, values: {circle: 15, square: 7}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 15, square: 8}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 15, square: 15}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 15, square: 16}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 15, square: 23}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+                - state: {chosen: null, values: {circle: 15, square: 30}, taken: {}}
+                  text: "The circles are right. The square waits: tap it, then its number again, to take it back."
+              otherwise: "Two circles make 30: which number is one circle? Write it into the circles."
+          - stage: key
+            role: conclude
+            statement:
+              - text: The same shape always stands for the same number. Which number is the square?
+            instruction: Tap the square’s number among the options.
+            lines: ["Every circle is 15 now. Read row 2: the square take away 15 leaves 8."]
+            leading_question: Which number take away 15 leaves 8? Count on 8 from 15.
+            praise: "23! 23 take away 15 leaves 8 — row 2 stays level."
+            view: {scene: key, moves: [{swap: {shape: circle, number: 15}}]}
+            hint: {handle: highlight, arguments: {parts: [row-2-right-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-7, number-8, number-15, number-16, number-23, number-30]
+              places:
+                - {place: row-1, mark: loop}
+                - {place: number-23, mark: loop}
+              wrong:
+                - {place: number-15, mark: loop, trap: true, text: "15 is the circle. The question asks the square."}
+                - {place: number-7, mark: loop, text: "7 is 15 take away 8. The square is 8 more than the circle."}
+                - {place: number-8, mark: loop, text: "8 is what is left in row 2. What was there before the 15 went?"}
+                - {place: number-30, mark: loop, text: "30 is row 1’s total. Read row 2 with 15 in the circle."}
+                - {place: number-16, mark: loop, text: "Read row 2 with the circle’s 15: the square take away 15 leaves 8."}
+              otherwise: Read row 2 with 15 in the circle.
+          - stage: key
+            role: record
+            statement:
+              - text: The same shape always stands for the same number. Which number is the square?
+            instruction: Tap the square, then its number. Fill the rows as in your notebook.
+            lines: ["Write the square’s number in, as in your notebook."]
+            leading_question: Which number is ringed for the square?
+            praise: "15 + 15 = 30 and 23 − 15 = 8: every row stays level. The square is 23."
+            view: {scene: key, moves: [{swap: {shape: circle, number: 15}}]}
+            hint: {handle: highlight, arguments: {parts: [row-2-left-1]}}
+            state:
+              state: {chosen: null, values: {circle: 15, square: 23}, taken: {}}
+              wrong:
+                - state: {chosen: null, values: {circle: 15}, taken: {}}
+                  text: The square still has no number. Tap the square, then its number.
+                - state: {chosen: null, values: {circle: 15, square: 15}, taken: {}}
+                  text: "15 is the circle’s number. The square is 8 more."
+                - state: {chosen: null, values: {circle: 15, square: 7}, taken: {}}
+                  text: "Check row 2: you cannot take 15 away from 7."
+                - state: {chosen: null, values: {circle: 15, square: 8}, taken: {}}
+                  text: "8 is what is left in row 2. Which number take away 15 leaves 8?"
+              otherwise: "Read each row with your numbers in it: does every row stay level?"
+          - stage: fork
+            statement:
+              - text: Which number is the circle?
+            instruction: Try each number in the tutor’s panel.
+            lines: ["Two triangles make 32: a triangle is 16. Which number can the circle be?"]
+            leading_question: Put the number in the circle. Does row 2 still leave 5?
+            view: {scene: fork, moves: [], hidden: [number-5, number-11, number-16, number-21]}
+            hint: {handle: highlight, arguments: {parts: [row-2-eq]}}
+            fork:
+              options:
+                - text: "11: 16 take away 5"
+                  move: {suppose: {shape: circle, number: 11}}
+                  feedback: "Row 2 doesn’t fit: you cannot take 16 away from 11."
+                - text: "21: 16 and 5 more"
+                  move: {suppose: {shape: circle, number: 21}}
+                  right: true
+                  feedback: "Every row fits: 21 take away 16 leaves 5."
+                - text: "5: the number in row 2"
+                  move: {suppose: {shape: circle, number: 5}}
+                  feedback: "Row 2 doesn’t fit: 5 is what is left, not the circle."
+          - stage: fork
+            statement:
+              - text: Which number is the circle?
+            instruction: Tap the circle’s number among the options.
+            lines: ["You saw which number fits. Which number is the circle?"]
+            leading_question: "Row 2: the circle take away 16 leaves 5."
+            praise: "21! 21 take away 16 leaves 5 — row 2 stays level."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-5, number-11, number-16, number-21]
+              places:
+                - {place: number-21, mark: loop}
+              wrong:
+                - {place: number-11, mark: loop, trap: true, text: "11 is 16 take away 5. The circle is 5 more than the triangle."}
+                - {place: number-16, mark: loop, text: "16 is the triangle. The question asks the circle."}
+                - {place: number-5, mark: loop, text: "5 is what is left in row 2. What was there before the 16 went?"}
+              otherwise: The circle take away 16 leaves 5. Which number is the circle?
+  - task: shape-sums-balance-seventy-take-away-square
+  - task: shape-sums-balance-circle-less-a-square
+  - task: shape-sums-balance-triangle-on-both-sides
+  - task: shape-sums-balance-two-stars-make-a-row
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: shape-sums, label: Shapes stand for numbers}, {id: balance, label: Balances and swaps}, {id: legs-and-ears, label: "Heads, legs and wheels"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Two stars make 60. A star and a heart make 41. The heart is …?, signs: {class: shape-sums}}
+                  - {id: th1, text: A melon balances 4 apples. How many apples balance 3 melons?, signs: {class: balance}}
+                  - {id: th2, text: How many wheels do 7 bikes have?, signs: {class: legs-and-ears}}
+            choose: {}
+            goal: {signs: {sign: class, is: shape-sums}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for shapes that stand for numbers.
+            praise: "Yes! Shapes that stand for numbers, and “which number is …?”."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: That one swaps things on level balances — it is Balances and swaps.}
+                - {state: {chosen: [th2]}, text: "That one counts wheels in equal groups — it is Heads, legs and wheels."}
+              otherwise: "Look again: which one has shapes that stand for numbers?"
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              heart: {shape: heart, color: pink}
+            balances:
+              - {left: [{thing: star, count: 2}], right: [{number: 40}], tilt: level}
+              - {left: [{thing: star}, {thing: heart, minus: true}], right: [{number: 6}], tilt: level}
+            box: [6, 14, 20, 26, 40]
+            goal: {weight: [{thing: heart}]}
+          key: 14
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the row to start from.
+            lines: [The riddle’s rows again! Which row do you start from?]
+            leading_question: Row 3 is the question. Which other row has just one kind of shape?
+            praise: "Yes: row 1 has stars only. Two stars make 40."
+            view: {scene: box, moves: [], hidden: [number-6, number-14, number-20, number-26, number-40]}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2, row-3]
+              places:
+                - {place: row-1, mark: loop}
+              wrong:
+                - {place: row-2, mark: loop, text: "Row 2 has a star and a heart: two numbers you don’t know yet. Which row has just one kind?"}
+                - {place: row-3, mark: loop, text: Row 3 is the question. Which row can you start from?}
+              otherwise: Find the row with just one kind of shape.
+          - stage: box
+            statement:
+              - text: The same shape always stands for the same number. Which number is the heart?
+            instruction: Tap the heart’s number among the options.
+            lines: ["Row 1 tells the star. Then read row 2: the star take away the heart leaves 6."]
+            leading_question: Row 1 gives the star. What goes from it to leave 6?
+            praise: "14! The star is 20, and 20 take away 14 leaves 6."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-2-right-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-6, number-14, number-20, number-26, number-40]
+              places:
+                - {place: row-1, mark: loop}
+                - {place: number-14, mark: loop}
+              wrong:
+                - {place: number-20, mark: loop, trap: true, text: "20 is the star. The question asks the heart."}
+                - {place: number-26, mark: loop, text: "26 is 20 and 6 more. Row 2 takes the heart away from 20."}
+                - {place: number-6, mark: loop, text: "6 is what is left in row 2. What goes from 20 to leave 6?"}
+                - {place: number-40, mark: loop, text: "40 is what two stars make. Which number is one star?"}
+              otherwise: Row 1 tells the star. Then read row 2.
+          - stage: box
+            lines: [Why 14? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: Row 1 gives the star, 20. Then 20 take away the heart leaves 6, so the heart is 14
+                  right: true
+                  feedback: That’s it — a number found in one row goes into the next.
+                - text: The star is 20
+                  feedback: "20 is the star. The question asks the heart."
+                - text: "20 and 6 make 26"
+                  feedback: That adds 6, but row 2 takes the heart away from 20.
+                - text: I told my grown-up
+                  right: true
+                  feedback: That’s it — a number found in one row goes into the next.

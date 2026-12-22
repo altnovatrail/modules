@@ -1,0 +1,65 @@
+statement:
+  - text: "Лио придумал головоломку с фигурами. Одна и та же фигура всегда означает одно и то же число. Какое число означает звезда?"
+unknown: "Число, которое означает звезда."
+widget:
+  scene:
+    things:
+      circle:
+        shape: "circle"
+        color: "blue"
+      triangle:
+        shape: "triangle"
+        color: "red"
+      star:
+        shape: "star"
+        color: "yellow"
+    balances:
+      - left:
+          - thing: "circle"
+          - thing: "triangle"
+        right:
+          - number: 50
+        tilt: "level"
+      - left:
+          - thing: "star"
+            count: 2
+        right:
+          - thing: "circle"
+          - thing: "triangle"
+        tilt: "level"
+      - left:
+          - thing: "triangle"
+            count: 3
+        right:
+          - number: 36
+        tilt: "level"
+    box:
+      - 12
+      - 19
+      - 25
+      - 38
+      - 50
+    goal:
+      weight:
+        - thing: "star"
+items:
+  - answer_slots:
+      - options:
+          - "12"
+          - "19"
+          - "25"
+          - "38"
+          - "50"
+        check:
+          trap_values:
+            - text: "Это две звезды вместе."
+            - text: "Это треугольник. Посмотри на звёзды."
+            - text: "Это круг, а не звезда."
+            - text: "Две звезды дают весь верхний ряд."
+    simpler_case: "Круг и треугольник дают 10, а две звезды дают круг и треугольник. Какое число означает звезда?"
+leading_question: "Сколько дают вместе круг и треугольник?"
+leak_phrases:
+  - "звезда — это 25"
+  - "двадцать пять"
+solution:
+  - text: "Две звезды дают круг и треугольник, а верхний ряд говорит, что они дают 50. Значит, две звезды дают 50, а одна звезда — это 25. Проверка: треугольник — это 12, круг — 38, а 38 и 12 дают 50."
