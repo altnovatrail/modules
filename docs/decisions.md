@@ -1363,6 +1363,8 @@
 
 - **Follow the rule.** The covered tile's options hold 68, the first box skipped, rather than the pool's 49, one short of the key: with 49 the answer stood third in three tasks of the four. Its simpler case halves to 15 rather than to the pool's 25, the machine's own last box, which gave the answer away. The Key's machine has numbers of its own rather than the topic's example, whose answer a task of the pool would leak. A story of On your own is drawn as its machine, the pool's hidden scene, since the kind has no sheet without a chain.
 
+- **More, fewer, make it equal.** The numbers under the rows stay hidden until the step that takes them, rather than answered in words when a child chooses one early. On your own gives a box of lemons rather than three children's boxes of balloons, whose balloons are more than the kind lays, and the birds and the strawberries play no move: a full tree and a box to open are past the kind too. The Russian title is shorter than the topic's was, to stand beside the stages on a phone.
+
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.
 
 **R59. Grade 2's lessons of the tier of hard problems, from `coins` to `round`, are written as those of its foundations, and each gets a bullet here by the same measure.**
