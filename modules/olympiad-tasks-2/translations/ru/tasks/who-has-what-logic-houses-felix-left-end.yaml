@@ -1,0 +1,69 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/who-has-what-logic-houses-felix-left-end.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Ким, Рита, Феликс и Золя живут в четырёх домах в ряд. Ким живёт во втором доме слева. Рита живёт не рядом с Ким. Золя живёт рядом с Ритой. Кто живёт с левого края?"
+givens:
+  - "Четыре дома в ряд"
+  - "Ким живёт во втором доме слева"
+  - "Рита живёт не рядом с Ким"
+  - "Золя живёт рядом с Ритой"
+unknown: "Кто живёт с левого края."
+widget:
+  scene:
+    who:
+      - id: "kim"
+        name: "Ким"
+      - id: "rita"
+        name: "Рита"
+      - id: "felix"
+        name: "Феликс"
+      - id: "zola"
+        name: "Золя"
+    what:
+      row:
+        picture: "house"
+        count: 4
+    clues:
+      - id: "kim-second"
+        who: "kim"
+        at:
+          - "2"
+      - id: "rita-not-kim"
+        who: "rita"
+        not-next-to: "kim"
+      - id: "zola-next-rita"
+        who: "zola"
+        next-to: "rita"
+    words:
+      untold: "Нельзя сказать"
+    box:
+      - "felix"
+      - "kim"
+      - "rita"
+      - "zola"
+      - "untold"
+    goal:
+      match:
+        at: "1"
+items:
+  - answer_slots:
+      - options:
+          - "Феликс"
+          - "Ким"
+          - "Рита"
+          - "Золя"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Ким живёт во втором доме."
+            - text: "Смотри на левый край, а не на правый."
+            - text: "Золя живёт рядом с Ритой."
+            - text: "Золя живёт рядом с Ритой. Возьми и это."
+    simpler_case: "Ким, Рита и Феликс живут в трёх домах в ряд. Ким живёт в середине. Рита живёт с правого края. Кто живёт с левого края?"
+leading_question: "Какие дома рядом с домом Ким?"
+leak_phrases:
+  - "Феликс живёт с левого края"
+  - "Феликс с левого края"
+  - "Феликс живёт в первом доме"
+solution:
+  - text: "Ким во втором доме. Рита не рядом с Ким, значит, Рита не в первом и не в третьем доме: Рита в четвёртом. Золя живёт рядом с Ритой, значит, Золя в третьем. Феликс живёт с левого края."

@@ -1,0 +1,75 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-baking-pie: the widget draws the table of the four children
+# and what they bake and the row of the task's options. The child may put ticks and crosses in the
+# table with the pen for their own work; nothing of it is checked, and the answer is an option
+# tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: who-has-what-logic-baking-pie
+statement:
+  - text: "Hamid, Liv, Rafi and Suri each bake one thing: cupcakes, a pie, biscuits or doughnuts. Suri bakes the pie or the biscuits. Liv bakes the biscuits or the doughnuts. Hamid bakes the doughnuts. Who bakes the pie?"
+givens:
+  - Each bakes one thing
+  - Suri bakes the pie or the biscuits
+  - Liv bakes the biscuits or the doughnuts
+  - Hamid bakes the doughnuts
+unknown: Who bakes the pie.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: hamid, name: Hamid}, {id: liv, name: Liv}, {id: rafi, name: Rafi}, {id: suri, name: Suri}]
+    what: [{id: cupcake, picture: cupcake}, {id: pie, picture: pie}, {id: biscuit, picture: biscuit}, {id: doughnut, picture: doughnut}]
+    clues:
+      - {id: suri-two, who: suri, one-of: [pie, biscuit]}
+      - {id: liv-two, who: liv, one-of: [biscuit, doughnut]}
+      - {id: hamid, who: hamid, has: doughnut}
+    table: true
+    words: {untold: It cannot be told}
+    box: [hamid, liv, rafi, suri, untold]
+    goal: {match: {whose: pie}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Hamid, Liv, Rafi, Suri, It cannot be told]
+        check:
+          kind: choice
+          key: Suri
+          option_keys:
+            - {option: Hamid, key: [box-hamid]}
+            - {option: Liv, key: [box-liv]}
+            - {option: Rafi, key: [box-rafi]}
+            - {option: Suri, key: [box-suri]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Hamid
+              trap: answered-other-question
+              text: Hamid bakes the doughnuts.
+            - value: Liv
+              trap: ignored-condition
+              text: Liv bakes the biscuits or the doughnuts.
+            - value: Rafi
+              trap: one-clue-only
+              text: Join Liv's clue to Suri's.
+            - value: It cannot be told
+              trap: half-checked
+              text: Hamid's clue closes one of Liv's two.
+    simpler_case: Suri and Liv bake a pie and biscuits. Liv bakes no pie. Who bakes the biscuits?
+leading_question: What does Liv bake, once the doughnuts are Hamid's?
+techniques:
+  - make-a-table
+  - chain
+  - try
+class: match-by-clues
+leak_phrases:
+  - the pie is Suri's
+  - Suri bakes the pie, not the biscuits
+  - Suri does
+solution:
+  - text: Hamid bakes the doughnuts. Liv bakes the biscuits or the doughnuts, and the doughnuts are Hamid's, so Liv bakes the biscuits. Suri bakes the pie or the biscuits, and the biscuits are Liv's, so Suri bakes the pie. Rafi bakes the cupcakes.
+skills:
+  primary:
+    - who-has-what
+band: grade-2
+difficulty: 4

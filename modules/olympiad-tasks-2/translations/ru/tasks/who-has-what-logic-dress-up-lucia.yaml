@@ -1,0 +1,78 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/who-has-what-logic-dress-up-lucia.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Пит, Габи, Лючия и Малик наряжаются для спектакля. Каждый надевает одно: шляпу, кепку, корону или шарф. Пит надевает кепку. Габи помогает ребёнку с шарфом завязать его. Габи и Лючия не надевают корону. Что надевает Лючия?"
+givens:
+  - "Каждый надевает одну вещь"
+  - "Пит надевает кепку"
+  - "Габи помогает ребёнку с шарфом завязать его"
+  - "Габи и Лючия не надевают корону"
+unknown: "Что надевает Лючия."
+widget:
+  scene:
+    who:
+      - id: "pete"
+        name: "Пит"
+      - id: "gaby"
+        name: "Габи"
+      - id: "lucia"
+        name: "Лючия"
+      - id: "malik"
+        name: "Малик"
+    what:
+      - id: "hat"
+        picture: "hat"
+      - id: "cap"
+        picture: "cap"
+      - id: "crown"
+        picture: "crown"
+      - id: "scarf"
+        picture: "scarf"
+    clues:
+      - id: "pete-cap"
+        who: "pete"
+        has: "cap"
+      - id: "gaby-no-scarf"
+        who: "gaby"
+        not: "scarf"
+      - id: "gaby-no-crown"
+        who: "gaby"
+        not: "crown"
+      - id: "lucia-crown"
+        who: "lucia"
+        not: "crown"
+    table: true
+    words:
+      untold: "Нельзя сказать"
+    box:
+      - "cap"
+      - "crown"
+      - "hat"
+      - "scarf"
+      - "untold"
+    goal:
+      match:
+        what: "lucia"
+items:
+  - answer_slots:
+      - options:
+          - "Кепка"
+          - "Корона"
+          - "Шляпа"
+          - "Шарф"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Кепка у Пита."
+            - text: "Лючия не надевает корону."
+            - text: "Шляпа у Габи."
+            - text: "Шарф, который завязывает Габи, — не её."
+    simpler_case: "Габи и Лючия надевают шляпу и шарф. Габи помогает ребёнку с шарфом завязать его. Что надевает Габи?"
+leading_question: "Какая вещь остаётся для Габи?"
+leak_phrases:
+  - "Лючия надевает шарф"
+  - "у Лючии шарф"
+  - "Габи надевает шляпу"
+  - "Малик надевает корону"
+solution:
+  - text: "Кепка у Пита. Габи помогает ребёнку с шарфом, значит, у Габи нет шарфа. Короны у Габи тоже нет, значит, Габи надевает шляпу. У Лючии нет короны, а кепка и шляпа заняты, значит, Лючия надевает шарф. Малик надевает корону."
