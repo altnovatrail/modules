@@ -1360,6 +1360,8 @@
 
 **R58. Grade 2's lessons of the tier of rules, from `compare-groups` to `posts-and-gaps`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty lessons would pass what an entry may hold.
 
+- **Follow the rule.** The covered tile's options hold 68, the first box skipped, rather than the pool's 49, one short of the key: with 49 the answer stood third in three tasks of the four. Its simpler case halves to 15 rather than to the pool's 25, the machine's own last box, which gave the answer away. The Key's machine has numbers of its own rather than the topic's example, whose answer a task of the pool would leak. A story of On your own is drawn as its machine, the pool's hidden scene, since the kind has no sheet without a chain.
+
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.
 
 **R59. Grade 2's lessons of the tier of hard problems, from `coins` to `round`, are written as those of its foundations, and each gets a bullet here by the same measure.**
