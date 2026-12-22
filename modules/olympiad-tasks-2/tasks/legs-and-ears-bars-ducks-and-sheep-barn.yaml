@@ -1,0 +1,75 @@
+# A task of On your own of the lesson legs-and-ears, written by hand on the widget kind bars, the
+# twin of the topic's task legs-and-ears-ducks-and-sheep-barn: the widget draws the six heads of the
+# barn over a fence, 2 legs under each, and a bar with a cell for each of the 20 legs, everybody's 2
+# filled. The scene lets a head take 2 legs more. The child draws on the sheet for their own work,
+# nothing of it is checked, and the answer is an option tapped beside the sheet. The scene writes no
+# key: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: legs-and-ears-bars-ducks-and-sheep-barn
+statement:
+  - text: Ducks and sheep sleep in the barn. Bo counts 6 animals. Under the gate, he sees 20 legs. A duck has 2 legs, and a sheep has 4. How many sheep are there?
+givens:
+  - Ducks and sheep sleep in the barn
+  - Bo counts 6 animals
+  - Bo sees 20 legs
+  - A duck has 2 legs
+  - A sheep has 4 legs
+unknown: How many sheep sleep in the barn.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        duck: {picture: duck, parts: 2, part: leg}
+        sheep: {picture: sheep, parts: 4, part: leg}
+      groups:
+        - {id: fence, holder: fence, items: {}, heads: {count: 6, kinds: [duck, sheep]}}
+      whole: 20
+      fill: true
+    operations: {grow: {}}
+    goal: {heads: {in: fence}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "6", "8", "10"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "8", key: 8}
+            - {option: "10", key: 10}
+          trap_values:
+            - value: "2"
+              trap: reversed-relation
+              text: That is the ducks. Now the sheep.
+            - value: "6"
+              trap: answered-other-question
+              text: That is all the animals together.
+            - value: "8"
+              trap: stopped-early
+              text: That is legs left over. Now the sheep.
+            - value: "10"
+              trap: wrong-operation
+              text: Not every animal has two legs.
+    simpler_case: "Ducks and sheep sleep in a barn: 2 animals with 6 legs. How many sheep are there?"
+leading_question: If every animal had 2 legs, how many legs would there be?
+techniques:
+  - draw
+  - try
+class: count-the-legs
+leak_phrases:
+  - "4 sheep"
+  - four sheep
+solution:
+  - text: "Give each of the 6 animals 2 legs: 12 legs. 8 legs are left over. Give them out 2 at a time: 4 animals get 2 more. So there are 4 sheep."
+skills:
+  primary:
+    - legs-and-ears
+band: grade-2
+difficulty: 4

@@ -1,0 +1,75 @@
+# A task of On your own of the lesson legs-and-ears, written by hand on the widget kind bars, the
+# twin of the topic's task legs-and-ears-hens-and-rabbits-garden: the widget draws the five heads of
+# the garden over a fence, 2 legs under each, and a bar with a cell for each of the 14 legs,
+# everybody's 2 filled. The scene lets a head take 2 legs more. The child draws on the sheet for
+# their own work, nothing of it is checked, and the answer is an option tapped beside the sheet. The
+# scene writes no key: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: legs-and-ears-bars-hens-and-rabbits-garden
+statement:
+  - text: Hens and rabbits live in a garden. Kemi counts 5 heads and 14 legs. A hen has 2 legs, and a rabbit has 4. How many hens are there?
+givens:
+  - There are hens and rabbits
+  - Kemi counts 5 heads
+  - Kemi counts 14 legs
+  - A hen has 2 legs
+  - A rabbit has 4 legs
+unknown: How many hens are in the garden.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        hen: {picture: hen, parts: 2, part: leg}
+        rabbit: {picture: rabbit, parts: 4, part: leg}
+      groups:
+        - {id: fence, holder: fence, items: {}, heads: {count: 5, kinds: [hen, rabbit]}}
+      whole: 14
+      fill: true
+    operations: {grow: {}}
+    goal: {heads: {in: fence, of: hen}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "7", "14"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "7", key: 7}
+            - {option: "14", key: 14}
+          trap_values:
+            - value: "2"
+              trap: reversed-relation
+              text: That is the rabbits. Now the hens.
+            - value: "4"
+              trap: stopped-early
+              text: That is legs left over. Now the animals.
+            - value: "7"
+              trap: wrong-operation
+              text: Not every animal has two legs.
+            - value: "14"
+              trap: number-from-text
+              text: That is the legs. Count the hens.
+    simpler_case: One hen and one rabbit live in a garden. How many heads and how many legs are there?
+leading_question: If every animal had 2 legs, how many legs would there be?
+techniques:
+  - draw
+  - try
+class: count-the-legs
+leak_phrases:
+  - "3 hens"
+  - three hens
+solution:
+  - text: "Give each of the 5 heads 2 legs: 10 legs. 4 legs are left over. Give them out 2 at a time: 2 animals get 2 more, so 2 are rabbits. The other 3 are hens."
+skills:
+  primary:
+    - legs-and-ears
+band: grade-2
+difficulty: 4
