@@ -1,0 +1,73 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-camp-cards-each-way: the widget lays the
+# five friends as name tags, a card from one to another in its order, and the tree's root grown with
+# its first column. It has no option and no move, so a touch on the sheet goes to the pen. The child
+# may draw the branches on for their own work; nothing of it is checked, and the answer is an option
+# tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-camp-cards
+statement:
+  - text: Ada, Ben, Cleo, Dev and Eli go to a camp. Each friend sends one card to each of the others. How many cards are sent in all?
+givens:
+  - There are five friends.
+  - Each friend sends a card to each of the others.
+unknown: How many cards the five friends send in all.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      ada: {name: Ada}
+      ben: {name: Ben}
+      cleo: {name: Cleo}
+      dev: {name: Dev}
+      eli: {name: Eli}
+    from: [ada, ben, cleo, dev, eli]
+    pick: 2
+    ways: lists
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "5", "10", "20", "25"]
+        check:
+          kind: choice
+          key: "20"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "10", key: 10}
+            - {option: "20", key: 20}
+            - {option: "25", key: 25}
+          trap_values:
+            - value: "10"
+              trap: missed-case
+              text: Ada to Ben and Ben to Ada differ.
+            - value: "25"
+              trap: ignored-condition
+              text: Nobody sends a card to themselves.
+            - value: "4"
+              trap: answered-other-question
+              text: That is the cards of one friend.
+            - value: "5"
+              trap: number-from-text
+              text: That is how many friends there are.
+    simpler_case: Three friends each send one card to each of the others. How many cards are sent?
+leading_question: How many cards does Ada send?
+techniques:
+  - list-in-order
+  - draw
+class: count-the-ways
+leak_phrases:
+  - "20 cards"
+  - twenty cards
+  - "4 + 4 + 4 + 4 + 4"
+solution:
+  - text: "Each friend sends a card to the 4 others: 4 cards each. Five friends send 4 + 4 + 4 + 4 + 4 = 20 cards. A card from Ada to Ben and one from Ben to Ada are two cards."
+skills:
+  primary:
+    - enumeration
+band: grade-2
+difficulty: 2
