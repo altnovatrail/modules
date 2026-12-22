@@ -23,8 +23,10 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
 ## What it holds
 - The module is `modules/olympiad-tasks-2/`: the manifest, the skill graph, the trap catalog, the
   technique catalog and the solving steps, written by hand; `tasks/` and `media/pictures/`, which
-  `just tasks build olympiad-tasks-2` writes from the tasks the author found good. Grade 2 has no
-  lessons, class catalog, memo or reading list yet: its skills are learnt by their tasks.
+  `just tasks build olympiad-tasks-2` writes from the tasks the author found good; the memo, and the
+  lessons with their classes, `classes.yaml`, and their tasks on a widget, `tasks/<topic>-<kind>-*.yaml`,
+  each the twin of a task of the pool, written by hand. Their Russian is `translations/ru/` beside this
+  file, which the build copies into the module. Grade 2 has no reading list.
 - A skill for each topic, by the topic's ID. A topic that carries a topic of grade 1 on keeps its ID:
   the two modules' skills are apart, and a learner's progress in one never moves to the other. Its idea
   is `topics/<topic>.md`: the header — title, prerequisites, kinds of picture, share of pictures,
