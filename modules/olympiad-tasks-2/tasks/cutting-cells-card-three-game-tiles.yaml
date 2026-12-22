@@ -1,0 +1,75 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task cutting-card-three-game-tiles: the widget draws the card, three of
+# its squares gone, and the five cuts under it, and the child may cut the sheet by taps on its
+# sides. The child draws with the pen for their own work, which nothing checks, and taps an answer
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: cutting-cells-card-three-game-tiles
+statement:
+  - text: Kian cuts this card along the lines into three tiles for a game. The tiles must be alike in shape and size. A tile may be turned round. Which cut is right?
+unknown: Which cut gives three tiles of one shape and size.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 5
+      holes: [A4, A5, C1]
+    view: flat
+    operations:
+      cut: {sketch: true}
+    options:
+      - {id: a, operations: {cut: {sides: ["v3:B", "v3:C", "h1:1", "h1:2", "h1:3"]}}}
+      - {id: b, operations: {cut: {sides: ["v1:B", "v2:C", "v4:B", "h1:2", "h1:3", "h2:3", "h2:4"]}}}
+      - {id: c, operations: {cut: {sides: ["v2:A", "v2:B", "h2:2", "h2:3", "h2:4", "h2:5"]}}}
+      - {id: d, operations: {cut: {sides: ["v1:B", "v2:C", "v3:B", "h1:2", "h1:3", "h2:3"]}}}
+      - {id: e, operations: {cut: {sides: ["v1:B", "v3:B", "v3:C", "h1:2", "h1:3"]}}}
+    options_tap: false
+    goal:
+      parts_alike: {parts: 3, flip: false}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: B
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: wrong-shape
+              text: Count the squares of each tile.
+            - value: C
+              trap: half-checked
+              text: Same size, but three different shapes.
+            - value: D
+              trap: judged-by-look
+              text: They look even. Count each tile.
+            - value: E
+              trap: half-checked
+              text: Two match, but look at the third.
+    simpler_case: A strip of 6 squares is cut into three equal tiles. How many squares does each tile have?
+leading_question: How many squares must each of the three tiles have?
+techniques:
+  - try
+  - act-it-out
+class: cut-into-parts
+leak_phrases:
+  - B is right
+  - cut B
+  - picture B
+solution:
+  - text: The card has 12 squares, so each tile needs 4. In B every tile is a row of 3 with one square under its end. The last tile is the same shape, turned round. A and D have tiles of different sizes. C and E have tiles of 4 squares, but not of one shape.
+skills:
+  primary:
+    - cutting
+band: grade-2
+difficulty: 3

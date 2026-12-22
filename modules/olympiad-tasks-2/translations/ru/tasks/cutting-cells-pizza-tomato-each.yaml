@@ -1,0 +1,109 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-2/translations/ru/tasks/cutting-cells-pizza-tomato-each.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Айви делит эту пиццу с тремя друзьями. Каждая часть должна быть одной формы и размера, с одним помидором. Часть можно повернуть. Какой разрез верный?"
+unknown: "Какой разрез даёт четыре части одной формы и размера, на каждой по одному помидору."
+widget:
+  scene:
+    sheet:
+      rows: 3
+      cols: 4
+      things:
+        tomato:
+          picture: "tomato"
+      holds:
+        A1: "tomato"
+        B4: "tomato"
+        C1: "tomato"
+        C4: "tomato"
+    view: "flat"
+    operations:
+      cut:
+        sketch: true
+    options:
+      - id: "a"
+        operations:
+          cut:
+            sides:
+              - "v1:B"
+              - "v2:A"
+              - "v2:B"
+              - "v2:C"
+              - "v3:B"
+              - "h1:2"
+              - "h1:3"
+              - "h2:1"
+              - "h2:4"
+      - id: "b"
+        operations:
+          cut:
+            sides:
+              - "v1:A"
+              - "v1:B"
+              - "v1:C"
+              - "v2:A"
+              - "v2:B"
+              - "v2:C"
+              - "v3:A"
+              - "v3:B"
+              - "v3:C"
+      - id: "c"
+        operations:
+          cut:
+            sides:
+              - "v1:C"
+              - "v2:B"
+              - "v3:A"
+              - "h1:1"
+              - "h1:2"
+              - "h1:3"
+              - "h2:2"
+              - "h2:3"
+              - "h2:4"
+      - id: "d"
+        operations:
+          cut:
+            sides:
+              - "v1:B"
+              - "v2:A"
+              - "v2:B"
+              - "v2:C"
+              - "h1:2"
+              - "h2:1"
+              - "h2:3"
+              - "h2:4"
+      - id: "e"
+        operations:
+          cut:
+            sides:
+              - "v2:A"
+              - "v2:B"
+              - "v2:C"
+    options_tap: false
+    goal:
+      parts_alike:
+        parts: 4
+        flip: false
+        things: true
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+        check:
+          trap_values:
+            - text: "Форма одна, но проверь помидоры."
+            - text: "По помидору на каждой, но две разные формы."
+            - text: "Посчитай клетки в каждой части."
+            - text: "Здесь две части. Нужно четыре."
+    simpler_case: "На пицце 2 на 2 клетки помидоры лежат в двух соседних углах. Разрежь её на две равные части, по одному помидору в каждой."
+leading_question: "Сколько клеток должно быть в каждой из четырёх частей?"
+leak_phrases:
+  - "A верный"
+  - "разрез A"
+  - "картинка A"
+solution:
+  - text: "В пицце 12 клеток, значит, в каждой части нужно 3. В A каждая часть — уголок из 3 клеток, только повёрнутый, и на каждой один помидор. В B части одной формы, но на некоторых по два помидора. В C есть и прямые части, и уголки. В D части разного размера, а в E всего две части."

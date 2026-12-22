@@ -1,0 +1,67 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task cutting-letter-i-four-parts: the widget draws the big letter I, and
+# the child may cut the sheet by taps on its sides. The child draws with the pen for their own
+# work, which nothing checks, and taps an answer beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: cutting-cells-letter-i-four-parts
+statement:
+  - text: This piece of squared paper looks like a big letter I. Four children cut it along the lines into four parts. The parts are alike in shape and size. How many squares does each part have?
+unknown: How many squares each of the four parts has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 6
+      cols: 6
+      holes: [C1, C6, D1, D6]
+    view: flat
+    operations:
+      cut: {sketch: true}
+    goal:
+      parts_alike_cells: {parts: 4, flip: false}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "8", "9", "16", "32"]
+        check:
+          kind: choice
+          key: "8"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "8", key: 8}
+            - {option: "9", key: 9}
+            - {option: "16", key: 16}
+            - {option: "32", key: 32}
+          trap_values:
+            - value: "4"
+              trap: answered-other-question
+              text: That counts the children. Count squares.
+            - value: "9"
+              trap: off-by-one
+              text: Count the squares row by row.
+            - value: "16"
+              trap: wrong-operation
+              text: That is two parts. Halve once more.
+            - value: "32"
+              trap: answered-other-question
+              text: That is the whole shape. Share it out.
+    simpler_case: A square of 4 by 4 is cut into four equal parts. How many squares does each part have?
+leading_question: How many squares does the whole letter have?
+techniques:
+  - count-in-order
+  - halve-twice
+class: cut-into-parts
+leak_phrases:
+  - "8 squares"
+  - eight squares
+solution:
+  - text: "Count the squares row by row: 6, 6, 4, 4, 6, 6 make 32. Half of 32 is 16, and half of 16 is 8. Each part has 8 squares, as a cut down the middle and across the middle shows."
+skills:
+  primary:
+    - cutting
+band: grade-2
+difficulty: 4

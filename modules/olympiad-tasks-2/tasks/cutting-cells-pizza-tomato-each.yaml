@@ -1,0 +1,77 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task cutting-pizza-tomato-each: the widget draws the pizza with its
+# tomatoes and the five cuts under it, and the child may cut the sheet by taps on its sides. The
+# child draws with the pen for their own work, which nothing checks, and taps an answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: cutting-cells-pizza-tomato-each
+statement:
+  - text: Ivy shares this pizza with three friends. Each part must be the same shape and size, with one tomato on it. A part may be turned round. Which cut is right?
+unknown: Which cut gives four parts of one shape and size, each with one tomato.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 4
+      things:
+        tomato: {picture: tomato}
+      holds: {A1: tomato, B4: tomato, C1: tomato, C4: tomato}
+    view: flat
+    operations:
+      cut: {sketch: true}
+    options:
+      - {id: a, operations: {cut: {sides: ["v1:B", "v2:A", "v2:B", "v2:C", "v3:B", "h1:2", "h1:3", "h2:1", "h2:4"]}}}
+      - {id: b, operations: {cut: {sides: ["v1:A", "v1:B", "v1:C", "v2:A", "v2:B", "v2:C", "v3:A", "v3:B", "v3:C"]}}}
+      - {id: c, operations: {cut: {sides: ["v1:C", "v2:B", "v3:A", "h1:1", "h1:2", "h1:3", "h2:2", "h2:3", "h2:4"]}}}
+      - {id: d, operations: {cut: {sides: ["v1:B", "v2:A", "v2:B", "v2:C", "h1:2", "h2:1", "h2:3", "h2:4"]}}}
+      - {id: e, operations: {cut: {sides: ["v2:A", "v2:B", "v2:C"]}}}
+    options_tap: false
+    goal:
+      parts_alike: {parts: 4, flip: false, things: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: A
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: B
+              trap: ignored-condition
+              text: One shape, but check the tomatoes.
+            - value: C
+              trap: half-checked
+              text: A tomato each, but two shapes.
+            - value: D
+              trap: wrong-shape
+              text: Count the squares of each part.
+            - value: E
+              trap: stopped-early
+              text: Two parts. Four are needed.
+    simpler_case: A pizza of 2 by 2 squares has a tomato in two corners side by side. Cut it into two equal parts, one tomato each.
+leading_question: How many squares must each of the four parts have?
+techniques:
+  - try
+  - act-it-out
+class: cut-into-parts
+leak_phrases:
+  - A is right
+  - cut A
+  - picture A
+solution:
+  - text: The pizza has 12 squares, so each part needs 3. In A every part is a corner of 3 squares, only turned, and each has one tomato. B has one shape but two tomatoes on some parts. C mixes straight parts and corners. D has parts of different sizes, and E has two parts.
+skills:
+  primary:
+    - cutting
+band: grade-2
+difficulty: 4
