@@ -1,0 +1,360 @@
+# The lesson of the topic views of grade 2, written by hand to grade 1's lesson of the same topic:
+# the Riddle over a building of two rows seen from the side, the Key over a plan given in numbers,
+# the Fork over Ben's building of three rows and his picture, of the widget kind solids, the four
+# tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# building again. The child taps a stack, a square of the plan or a picture of the row of options, a
+# single choice each, and paints a view on the squares of a grid by the widget's own taps; the
+# program judges each step by its expected marks, or by the widget's state, at once and with no AI;
+# the pen is the child's own and nothing reads it. The Key's first three steps stand on one scene,
+# which keeps room for the grid from the right, and its fourth on a scene of its own that gives the
+# view from the left and lays that grid there, so the plan stays where it was. No step before the
+# third shows the row of options, and no step shows the picture the fourth one paints: the third
+# hides it alone, the fourth the whole row, answered by then. The scenes of solids are those of the
+# lesson among the vectors of the kind in the release of widgets the module pins, and modules' gate
+# proves the key of each scene by its kind solver.
+id: views
+title: Seen from every side
+skills: [views]
+class: see-from-each-side
+technique: draw
+for_adult:
+  idea: "Put your eye where the person sits. Each column of a view is as tall as the tallest stack in its line — never the stacks added. From behind, or from the opposite side, left and right swap. On a plan, each number is the stack on that square."
+  drawing:
+    text: Copy the plan. For the view from the left, take each row, the back row first, and draw a column as tall as its largest number. From the right, the same columns in the other order.
+  ask:
+    - Where does she sit?
+    - Which row is on her left hand?
+    - Which stack is the tallest in this row?
+    - Is the order the same from the other side?
+  mistakes:
+    - mistake: Adds the stacks of a row
+      say: “Can you see the low stack behind the tall one?”
+    - mistake: Keeps left and right from behind
+      say: "“Turn round: is your left still on the same side?”"
+    - mistake: Starts with the wrong row from a side
+      say: “Which row is on her left hand?”
+    - mistake: Takes the nearest stack
+      say: “Is a taller one further along?”
+    - mistake: Gives the view from another side
+      say: “Where does she sit?”
+    - mistake: Draws a column one square short
+      say: “Count that stack again.”
+  avoid:
+    - draw the view for the child
+    - turn the real building round before the child has guessed
+    - say the answer
+  game: Build stacks of real cubes on a square of 3 by 3 and write the plan. Sit on two sides of the table and each draw what you see; then swap seats and check.
+  praise: The way, not the answer — “You put your eye where she sits.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            building: {rows: [[0, 3, 1], [2, 1, 0]]}
+            box:
+              - {id: a, shows: [4, 3]}
+              - {id: b, shows: [3, 2]}
+              - {id: c, shows: [2, 3]}
+            words: {arrow: Front}
+            goal: {view: left}
+          key: [box-b]
+        key:
+          scene:
+            building: {rows: [[1, 0, 4], [3, 0, 2], [2, 5, 0]]}
+            plan: given
+            views:
+              - {id: left, from: left, paint: true}
+            box:
+              - {id: a, shows: [4, 3, 5]}
+              - {id: b, shows: [3, 5, 4]}
+              - {id: c, shows: [4, 5, 3]}
+              - {id: d, shows: [6, 5, 6]}
+              - {id: e, shows: [5, 3, 4]}
+            words: {arrow: Front, left: From the left, right: From the right}
+            room: [right]
+            goal: {view: left}
+          key: [box-a]
+        opposite:
+          scene:
+            building: {rows: [[1, 0, 4], [3, 0, 2], [2, 5, 0]]}
+            plan: given
+            views:
+              - {id: left, from: left, shows: [4, 3, 5]}
+              - {id: right, from: right, paint: true}
+            box:
+              - {id: a, shows: [4, 3, 5]}
+              - {id: b, shows: [3, 5, 4]}
+              - {id: c, shows: [4, 5, 3]}
+              - {id: d, shows: [6, 5, 6]}
+              - {id: e, shows: [5, 3, 4]}
+            words: {arrow: Front, left: From the left, right: From the right}
+            goal: {view: right}
+          key: [box-e]
+        fork:
+          scene:
+            building: {rows: [[0, 5, 1], [2, 0, 0], [3, 0, 2]]}
+            views:
+              - {id: ben, shows: [2, 5, 3], label: Ben's picture}
+            words: {arrow: Front}
+            look: ben
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nora built two rows of stacks. Zoe sits at the left side of the table. Which picture does Zoe draw?
+            instruction: Tap the picture you think Zoe draws.
+            lines: ["Zoe sits at the left side and draws what she sees. Which picture? Just try — there is no score for this one."]
+            leading_question: Which row is on Zoe’s left hand?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Nora drew a plan of her building. Each number tells how many cubes stand on that square. Bo sits at the left side. What does Bo see?
+            instruction: Tap the stack that makes Bo’s first column.
+            lines: ["Bo sits at the left side of the plan. His first column is the row on his left hand. Which stack makes it? Tap it, and I’ll ring it."]
+            leading_question: Bo’s left hand points to this row. Which of its stacks is the tallest?
+            praise: Yes! The back row is on Bo’s left hand. Its tallest stack, 4, makes his first column, over the 1 nearer to him.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [plan-back-1, plan-back-2, plan-back-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [plan-back-1, plan-back-3, plan-middle-1, plan-middle-3, plan-front-1, plan-front-2]
+              places:
+                - {place: plan-back-3, mark: loop}
+              wrong:
+                - {place: plan-back-1, mark: loop, text: "That stack is nearest to Bo, but a taller one stands further along its row."}
+                - {place: plan-front-2, mark: loop, text: "That is the tallest of all, but it is in the front row: Bo’s last column."}
+                - {place: plan-front-1, mark: loop, text: "That one is in the front row: Bo’s last column."}
+                - {place: plan-middle-1, mark: loop, text: "That one is in the middle row: it makes Bo’s middle column."}
+                - {place: plan-middle-3, mark: loop, text: That one is in the middle row. Bo’s first column is the back row.}
+              otherwise: Which row is on Bo’s left hand?
+          - stage: key
+            role: try
+            statement:
+              - text: Nora drew a plan of her building. Each number tells how many cubes stand on that square. Bo sits at the left side. What does Bo see?
+            instruction: Tap the squares of the grid to draw what Bo sees. Tap again to empty one.
+            lines: ["Now draw Bo’s picture: one column for each row of the plan, the back row first, as tall as its tallest stack."]
+            leading_question: This row makes Bo’s middle column. Which stack in it is the tallest?
+            praise: "Columns of 4, 3 and 5: each row of the plan shows as its tallest stack, the back row first."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [plan-middle-1, plan-middle-2, plan-middle-3]}}
+            state:
+              state: {painted: {left: ["1-1", "1-2", "1-3", "1-4", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "3-4", "3-5"]}, chosen: null, eye: null}
+              wrong:
+                - state: {painted: {left: []}, chosen: null, eye: null}
+                  text: Tap the squares of the grid to draw what Bo sees from the left.
+                - state: {painted: {left: ["1-1", "1-2", "1-3", "1-4", "1-5", "2-1", "2-2", "2-3", "2-4", "2-5", "3-1", "3-2", "3-3", "3-4", "3-5"]}, chosen: null, eye: null}
+                  trap: true
+                  text: Did each row’s stacks get added? A column shows only its tallest stack.
+                - state: {painted: {left: ["1-1", "1-2", "1-3", "1-4", "1-5", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "3-4"]}, chosen: null, eye: null}
+                  text: "That starts with the front row. The back row is on Bo’s left: it comes first."
+                - state: {painted: {left: ["1-1", "1-2", "1-3", "2-1", "2-2", "2-3", "2-4", "2-5", "3-1", "3-2", "3-3", "3-4"]}, chosen: null, eye: null}
+                  text: That is the building from the front. Bo sits at the left side.
+                - state: {painted: {left: ["1-1", "2-1", "2-2", "2-3", "3-1", "3-2"]}, chosen: null, eye: null}
+                  text: Those are the stacks nearest to Bo. A taller stack further along shows over them.
+                - state: {painted: {left: ["1-1", "1-2", "1-3", "1-4", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "3-4"]}, chosen: null, eye: null}
+                  text: Count the tallest stack of the front row again.
+              otherwise: Each column is one row of the plan, the back row first, as tall as its tallest stack.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Nora drew a plan of her building. Each number tells how many cubes stand on that square. Bo sits at the left side. What does Bo see?
+            instruction: Tap the picture Lia sees from behind.
+            lines: ["Lia sits behind, at the back row of the plan. Which of the pictures does Lia see? Tap it."]
+            leading_question: Walk round to the back with your finger. Which side of the plan is on Lia’s left now?
+            praise: "C! From behind, the plan’s right side comes first: its tallest stack is 4. Then 5, then 3."
+            view:
+              scene: key
+              moves: [{paint: view-left-1-1}, {paint: view-left-1-2}, {paint: view-left-1-3}, {paint: view-left-1-4}, {paint: view-left-2-1}, {paint: view-left-2-2}, {paint: view-left-2-3}, {paint: view-left-3-1}, {paint: view-left-3-2}, {paint: view-left-3-3}, {paint: view-left-3-4}, {paint: view-left-3-5}]
+              hidden: [box-e]
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-a, box-b, box-c, box-d]
+              places:
+                - {place: plan-back-3, mark: loop}
+                - {place: box-c, mark: loop}
+              wrong:
+                - {place: box-b, mark: loop, trap: true, text: "That is the building from the front. Lia sits behind: left and right swap places."}
+                - {place: box-a, mark: loop, text: "That is Bo’s picture from the left. Lia sits behind."}
+                - {place: box-d, mark: loop, text: Those columns are the stacks of each place added. A column shows only its tallest stack.}
+              otherwise: Which side of the plan is on Lia’s left?
+          - stage: key
+            role: record
+            statement:
+              - text: Nora drew a plan of her building. Each number tells how many cubes stand on that square. Bo sits at the left side. What does Bo see?
+            instruction: Tap the squares of the new grid to draw what Kim sees from the right.
+            lines: ["Kim sits at the right side, opposite Bo. Draw what Kim sees, as you would in your notebook."]
+            leading_question: Kim sits opposite Bo. Which of Bo’s columns comes first for Kim?
+            praise: "Columns of 5, 3 and 4: Bo’s picture turned round. From the other side, left and right swap."
+            view: {scene: opposite, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [view-left]}}
+            state:
+              state: {painted: {right: ["1-1", "1-2", "1-3", "1-4", "1-5", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "3-4"]}, chosen: null, eye: null}
+              wrong:
+                - state: {painted: {right: []}, chosen: null, eye: null}
+                  text: Tap the squares of the new grid to draw what Kim sees.
+                - state: {painted: {right: ["1-1", "1-2", "1-3", "1-4", "2-1", "2-2", "2-3", "3-1", "3-2", "3-3", "3-4", "3-5"]}, chosen: null, eye: null}
+                  trap: true
+                  text: "That is Bo’s picture. Kim sits opposite Bo: what is on Bo’s left is on Kim’s right."
+                - state: {painted: {right: ["1-1", "1-2", "1-3", "1-4", "2-1", "2-2", "2-3", "2-4", "2-5", "3-1", "3-2", "3-3"]}, chosen: null, eye: null}
+                  text: That is Lia’s picture from behind. Kim sits at the right side.
+                - state: {painted: {right: ["1-1", "1-2", "1-3", "1-4", "1-5", "2-1", "2-2", "2-3", "2-4", "2-5", "3-1", "3-2", "3-3", "3-4", "3-5"]}, chosen: null, eye: null}
+                  text: A column shows only its tallest stack, not the stacks added.
+              otherwise: Kim’s first column is the front row. Turn Bo’s picture round.
+          - stage: fork
+            statement:
+              - text: Ben drew Nora’s new building from one side. Where did Ben sit?
+            instruction: Where shall we look from? Tap your choice in the tutor’s panel.
+            lines: ["Let’s look from each side and lay what we see beside Ben’s picture. Where shall I sit?"]
+            leading_question: Look at Ben’s tallest column. Where is it from each side?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [view-ben]}}
+            fork:
+              options:
+                - text: In front
+                  move: {look: front}
+                  trap: true
+                  feedback: "From the front: 3, 5 and 2. Ben drew 2, 5 and 3 — the same columns, turned round. Where do they turn round?"
+                - text: At the left side
+                  move: {look: left}
+                  feedback: From the left the first column is 5, the tall stack at the back. Ben drew 2 first.
+                - text: Behind
+                  move: {look: back}
+                  right: true
+                  feedback: "From behind: 2, 5 and 3 — Ben’s picture!"
+          - stage: fork
+            statement:
+              - text: Ben drew Nora’s new building from one side. Where did Ben sit?
+            instruction: Tap the stack that makes Ben’s left column.
+            lines: [Ben sat behind. Which stack makes the left column of his picture? Tap it.]
+            leading_question: "Ben sits behind. Walk round with your finger: which end is on his left?"
+            praise: "Yes! From behind, this end is on Ben’s left, and the stack of 2 is the tallest there. The 1 at the back is nearer to Ben, but lower."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-2, back-3, front-1, front-3]
+              places:
+                - {place: front-3, mark: loop}
+              wrong:
+                - {place: back-3, mark: loop, text: "It is nearest to Ben, but is it the tallest on that side?"}
+                - {place: front-1, mark: loop, text: Ben sits behind. His left is your right.}
+                - {place: back-2, mark: loop, text: "That one makes Ben’s middle column, the tallest."}
+              otherwise: Which end is on Ben’s left?
+  - task: views-solids-eyes-level-three-rows
+  - task: views-solids-cat-on-the-shelf-looks-down
+  - task: views-solids-bisi-draws-from-the-left
+  - task: views-solids-friend-sits-opposite
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: views, label: Seen from every side}, {id: mirror-and-turn, label: "Mirrors, folds and turns"}, {id: layers, label: See what lies on top}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Mia sits at the left side of a building of cubes. Which picture shows what Mia sees?, signs: {class: views}}
+                  - {id: th1, text: Which picture shows the flag in the mirror?, signs: {class: mirror-and-turn}}
+                  - {id: th2, text: Four sheets lie on top of each other. Which sheet is at the very bottom?, signs: {class: layers}}
+            choose: {}
+            goal: {signs: {sign: class, is: views}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a building, and someone looking at it from one side.
+            praise: Yes! A building of cubes, and someone looking at it from one side.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one turns a flat flag in a mirror — it is Mirrors, folds and turns."}
+                - {state: {chosen: [th2]}, text: That one asks which sheet lies under the others — it is See what lies on top.}
+              otherwise: "Look again: which one has a building, and someone looking at it?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            building: {rows: [[0, 3, 1], [2, 1, 0]]}
+            box:
+              - {id: a, shows: [4, 3]}
+              - {id: b, shows: [3, 2]}
+              - {id: c, shows: [2, 3]}
+            words: {arrow: Front}
+            goal: {view: left}
+          key: [box-b]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Nora built two rows of stacks. Zoe sits at the left side of the table. Which picture does Zoe draw?
+            instruction: Tap the stack that makes Zoe’s first column.
+            lines: ["Zoe again! First: which stack makes her first column? Tap it."]
+            leading_question: Zoe sits at the left. Which row is on her left hand?
+            praise: Yes! The back row is on Zoe’s left hand, and its stack of 3 is the tallest there.
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [arrow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [back-2, back-3, front-1, front-2]
+              places:
+                - {place: back-2, mark: loop}
+              wrong:
+                - {place: back-3, mark: loop, text: "It is in the back row, but is it the tallest there?"}
+                - {place: front-1, mark: loop, text: "That one is in the front row: Zoe’s second column."}
+                - {place: front-2, mark: loop, text: That one is in the front row. Which row is on Zoe’s left hand?}
+              otherwise: Which row is on Zoe’s left hand?
+          - stage: box
+            statement:
+              - text: Nora built two rows of stacks. Zoe sits at the left side of the table. Which picture does Zoe draw?
+            instruction: Tap the picture Zoe draws.
+            lines: [Now which picture does Zoe draw? Tap it.]
+            leading_question: Zoe’s first column is the stack in the ring. Which picture starts with a column that tall?
+            praise: "B! 3 and 2: the tallest stack of each row, the back row first."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [back-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-a, box-b, box-c]
+              places:
+                - {place: back-2, mark: loop}
+                - {place: box-b, mark: loop}
+              wrong:
+                - {place: box-a, mark: loop, trap: true, text: Those are the stacks of each row added. A column shows only its tallest stack.}
+                - {place: box-c, mark: loop, text: That is the building from the right side. Zoe sits at the left.}
+              otherwise: Which picture starts with the stack in the ring?
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: A column is as tall as its tallest stack
+                  right: true
+                  feedback: That’s it — put your eye where Zoe sits, and keep only the tallest stack of each row.
+                - text: I add the stacks of each row
+                  feedback: Adding makes a column too tall. Can Zoe see the low stack behind the tall one?
+                - text: I guess
+                  feedback: "A guess is a start. Check it: find the tallest stack of each row."
+                - text: I tell my grown-up
+                  right: true
+                  feedback: That’s it — put your eye where Zoe sits, and keep only the tallest stack of each row.

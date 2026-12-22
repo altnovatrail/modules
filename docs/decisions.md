@@ -1340,6 +1340,7 @@
 - **The memo and the books.** `memo.yaml` is the grade's own, for tasks of several steps; there is no reading list, which is grade 1's alone.
 - **The Russian** of a lesson, its tasks and its class is written in the source, `sources/olympiad-tasks-2/translations/ru/`, by the grade's dictionary, with no word that tells the child's gender, and the build copies it into the module.
 - **The files of the kinds** are every kind's from one build of `widgets` until its release, and the gate plays that build's solvers; the pin of `widgets` rises with that release, and the module's version, which the grade's tasks have raised already, comes out once, with the tasks and the lessons together.
+- **Seen from every side.** The Key's fourth step hides the whole row of pictures, answered at the third, rather than only the picture of its answer: with the row a phone's sheet cuts the panel. The Fork's scene has no goal, since a goal of a side asks for a row of options and here the tutor's options are the answer. Its step of the stack does not offer the middle row's stack, of which a phone shows a strip too thin to tap. On your own gives a grid to paint in the place of grade 1's view with a question mark, which would name the side twice.
 
 — *Rejected:*
 - grade 1's lessons again with larger numbers — a child who has had them would learn nothing new, and the pool's tasks ask for grade 2's step;
