@@ -1,0 +1,75 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-kite-paid-with-three-coins: the widget lays the kite and
+# its tag, a hand of 20, 20 and 10, a till of five kinds and a tray of six, and plays take with the
+# goal of the change, so the tutor's showings work, with no option and no choose: the child may lay
+# the change in the tray for their own work once a touch on a task of a choice reaches the widget,
+# spec's Д360 — until then the touch is the pen's; nothing of it is checked, and the answer is an
+# option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by
+# the kind solver and maps the proof to the option whose option key it is.
+id: coins-tree-kite
+statement:
+  - text: "Kai has two coins of 20 and a coin of 10. He gives all of them for a kite that costs 28. How much money does he get back?"
+givens:
+  - "Kai has two coins of 20 and a coin of 10"
+  - "The kite costs 28"
+  - "He gives all his coins"
+unknown: How much money comes back to Kai.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: kai, look: hand, coins: [20, 20, 10]}
+      goods:
+        - {id: kite, picture: kite, price: 28}
+      strip: [20, 10, 5, 2, 1]
+      tray: 6
+    moves: [take]
+    goal: {coins: {ask: change, good: kite, paid: kai}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "12", "22", "38", "78"]
+        check:
+          kind: choice
+          key: "22"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "12", key: 12}
+            - {option: "22", key: 22}
+            - {option: "38", key: 38}
+            - {option: "78", key: 78}
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: "Kai gives both coins of twenty."
+            - value: "12"
+              trap: missed-case
+              text: "Kai gives the coin of ten too."
+            - value: "38"
+              trap: smaller-from-larger
+              text: "Count up from the price to fifty."
+            - value: "78"
+              trap: wrong-operation
+              text: "Money comes back, so take away."
+    simpler_case: "A kite costs 28. Kai gives 30. How much does he get back?"
+leading_question: "How much money does Kai give?"
+techniques:
+  - work-backwards
+  - count-in-order
+class: pay-with-coins
+leak_phrases:
+  - "22 back"
+  - "change is 22"
+  - "twenty-two"
+  - "twenty two"
+solution:
+  - text: "Kai gives 20, 40, 50. Count up from 28 to 50: 2 to reach 30, then 20 more to reach 50. Kai gets 22 back."
+skills:
+  primary:
+    - coins
+band: grade-2
+difficulty: 3

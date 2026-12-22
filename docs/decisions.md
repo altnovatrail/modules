@@ -1370,4 +1370,6 @@
 
 **R59. Grade 2's lessons of the tier of hard problems, from `coins` to `round`, are written as those of its foundations, and each gets a bullet here by the same measure.**
 
+- **Paying with coins.** The till of a step has only the coins that make its change in one way, rather than all five kinds: a step judges one state whole, and would refuse a child who gives the same change in other coins. The darts and the hidden coin are left to the class’s signals, since each would teach another count. On your own leaves out a change that is a coin’s own number, which the lesson says on every step; in two of its tasks a smaller wrong number stands for the pool’s slip of one, so that the right answer keeps no one place.
+
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.

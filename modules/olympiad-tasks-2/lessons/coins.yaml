@@ -1,0 +1,375 @@
+# The lesson of the topic coins of grade 2, written by hand in the form of grade 1's: the Riddle on a
+# toy car of 16 paid with two coins of 20, the Key on a drum of 36 and the Fork on a boat of 18, each
+# paid with a coin of 50, all of the widget kind tree in its mode of coins, the four tasks of On your
+# own, Recognize over cards of the kind cards, then the Box on the Riddle's car again. The change is
+# counted up from the price: the child taps the number the count starts from, rung by the program,
+# lays coins of the till in the tray by the widget's own taps, the count from the price under each,
+# and taps how much they are together; the program judges each step by its expected marks, by the
+# widget's state or by the picks, at once and with no AI; the pen is the child's own and nothing
+# reads it. The till of the Key and the Fork has only 20, 10 and 2, and the Box's 20, 5 and 2, so
+# that the tray of five slots makes each change in one way and the one state a step expects is the
+# only right one. The Key lays one scene for its four steps: the options are hidden until the step
+# that taps them, and its second step, the way to the next ten, has a goal of its own, as the scene's
+# goal is the whole change. The Riddle's guess is the number the widget chooses. The scenes of tree
+# are those of the lesson of coins of grade 2 among the vectors of the kind in the release of widgets
+# the module pins, and modules' gate proves the key of each scene that has a goal by its kind solver.
+id: coins
+title: Paying with coins
+skills: [coins]
+class: pay-with-coins
+technique: work-backwards
+for_adult:
+  idea: Change is easier to count up than to take away — from the price to the next ten, then on to the money paid. The coins laid down on the way are the change.
+  drawing:
+    text: "Draw the way with arrows and add its steps: 36 → 40 → 50, so 4 + 10 = 14."
+  ask:
+    - Which number do we count from?
+    - Which ten comes next?
+    - "Check it: do the price and the change make the money paid?"
+  mistakes:
+    - mistake: Takes the smaller digit from the larger and says 26 for 14
+      say: “Add 36 and 26. Is it 50?”
+    - mistake: Adds the price and the coin
+      say: “Can you get back more than you paid?”
+    - mistake: Stops at the next ten
+      say: “How much more to 50?”
+    - mistake: Names how many coins, not how much money
+      say: “What number is on each coin?”
+    - mistake: Counts the price itself
+      say: “36 is the start. The first step is 37.”
+  avoid:
+    - take away in a column for the child
+    - name the next ten
+    - say the answer
+  game: "A shop at home with paper coins of 2, 10, 20 and 50 and price tags with even numbers up to 50. The child keeps the shop: you pay with a coin of 50, and the child lays out the change, counting aloud from the price. Then swap round."
+  praise: The way, not the answer — “You went to the next ten first.”
+segments:
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            coins:
+              holders:
+                - {id: ravi, look: hand, coins: [20, 20]}
+              goods:
+                - {id: car, picture: car, price: 16}
+            options:
+              - {id: "4", label: "4"}
+              - {id: "24", label: "24"}
+              - {id: "36", label: "36"}
+              - {id: "56", label: "56"}
+            moves: [choose]
+        key:
+          scene:
+            coins:
+              holders:
+                - {id: ravi, look: hand, coins: [50]}
+              goods:
+                - {id: drum, picture: drum, price: 36}
+              strip: [20, 10, 2]
+              tray: 5
+            options:
+              - {id: "3", label: "3"}
+              - {id: "14", label: "14"}
+              - {id: "26", label: "26"}
+              - {id: "50", label: "50"}
+              - {id: "86", label: "86"}
+            moves: [take]
+            goal: {coins: {ask: change, good: drum, paid: ravi}}
+          key: 14
+        fork:
+          scene:
+            coins:
+              holders:
+                - {id: ravi, look: hand, coins: [50]}
+              goods:
+                - {id: boat, picture: boat, price: 18}
+              strip: [20, 10, 2]
+              tray: 5
+            options:
+              - {id: "30", label: "30"}
+              - {id: "32", label: "32"}
+              - {id: "48", label: "48"}
+              - {id: "68", label: "68"}
+            moves: [take]
+            goal: {coins: {ask: change, good: boat, paid: ravi}}
+          key: 32
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A toy car costs 16. Ravi pays with two coins of 20. How much does he get back?"
+            instruction: "What do you think? Tap a number."
+            lines: ["Ravi gives more than the car costs, so money comes back. How much? Just guess — there is no score for this one."]
+            leading_question: "Look at the price tag. And how much does Ravi give?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tag-car]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "A drum costs 36. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "Where does the count start? Tap that number."
+            lines: ["Change goes from the price up to the money paid. So we count up. Where do we start? Tap that number."]
+            leading_question: "Ravi pays 50, and the count stops there. What does the drum cost?"
+            praise: "Yes, 36! We count up from the price."
+            view: {scene: key, moves: [], hidden: [option-3, option-14, option-26, option-50, option-86]}
+            hint: {handle: highlight, arguments: {parts: [ravi.1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [tag-drum, ravi.1, strip-20, strip-10, strip-2]
+              places:
+                - {place: tag-drum, mark: loop}
+              wrong:
+                - {place: ravi.1, mark: loop, text: "50 is where the count stops. Where does it start?"}
+                - {place: strip-20, mark: loop, text: "That coin waits in the till. First find the number we count up from."}
+                - {place: strip-10, mark: loop, text: "That coin waits in the till. First find the number we count up from."}
+                - {place: strip-2, mark: loop, text: "That coin waits in the till. First find the number we count up from."}
+              otherwise: "Look for the price of the drum."
+          - stage: key
+            role: try
+            statement:
+              - text: "A drum costs 36. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "Take coins from the till up to the next ten."
+            lines: ["Which ten comes next after 36? Tap coins in the till to get there. The tray counts with you."]
+            leading_question: "How much is missing from 36 to the next ten? Count on your fingers."
+            praise: "36, 38, 40 — the next ten!"
+            view: {scene: key, moves: [], hidden: [option-3, option-14, option-26, option-50, option-86]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            state:
+              state: {taken: {strip: [2, 2]}}
+              goal: {coins: {ask: fewest, price: 4}}
+              key: 2
+              wrong:
+                - state: {taken: {}}
+                  text: "Tap a coin in the till: it goes to the tray. The count goes up from 36."
+                - state: {taken: {strip: [2]}}
+                  text: "38 so far. The next ten is a little further."
+                - state: {taken: {strip: [10]}}
+                  text: "46 jumps over 40. Tap Undo, and go to the next ten first."
+                - state: {taken: {strip: [20]}}
+                  text: "56 is past 50 already. Tap Undo, and go to the next ten first."
+                - state: {taken: {strip: [2, 2, 2]}}
+                  text: "42 is past 40. Tap Undo: the last coin goes back."
+                - state: {taken: {strip: [10, 2, 2]}}
+                  text: "You are at 50 already! For now, stop at 40: tap Start again."
+                - state: {taken: {ravi: [50]}}
+                  text: "That is Ravi’s coin: it pays the shop. Tap Undo, then take coins from the till."
+              otherwise: "The last number under the coins must be 40. Undo takes a coin back."
+          - stage: key
+            role: record
+            statement:
+              - text: "A drum costs 36. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "Now go on to the money Ravi paid."
+            lines: ["The count is at 40. Which coin takes it on to the money Ravi paid?"]
+            leading_question: "Ravi paid 50. How much is it from 40 to 50?"
+            praise: "36 → 40 → 50. The change lies in the tray!"
+            view: {scene: key, moves: [{take: strip-2}, {take: strip-2}], hidden: [option-3, option-14, option-26, option-50, option-86]}
+            hint: {handle: highlight, arguments: {parts: [ravi.1]}}
+            state:
+              state: {taken: {strip: [10, 2, 2]}}
+              wrong:
+                - state: {taken: {strip: [2, 2]}}
+                  text: "40 so far. Tap a coin in the till and go on to 50."
+                - state: {taken: {strip: [20, 2, 2]}}
+                  text: "40 and 20 make 60. Ravi paid 50, not more. Tap Undo."
+                - state: {taken: {strip: [2, 2, 2]}}
+                  text: "42 so far. Is there one coin that takes 40 to 50? Tap Undo."
+                - state: {taken: {ravi: [50], strip: [2, 2]}}
+                  text: "That is Ravi’s coin: it pays the shop. Tap Undo, then take coins from the till."
+              otherwise: "The last number under the coins must be 50. Undo takes a coin back."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A drum costs 36. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "How much does Ravi get back? Tap the number."
+            lines: ["The change lies in the tray. How much is it together?"]
+            leading_question: "Add the coins in the tray, the biggest first."
+            praise: "14! 36 and 4 is 40, and 10 more is 50."
+            view: {scene: key, moves: [{take: strip-2}, {take: strip-2}, {take: strip-10}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-14, option-26, option-50, option-86]
+              places:
+                - {place: tag-drum, mark: loop}
+                - {place: option-14, mark: loop}
+              wrong:
+                - {place: option-3, mark: loop, text: "That counts the coins. Add the numbers on them."}
+                - {place: option-26, mark: loop, trap: true, text: "Check it: 36 and 26 make 62, not 50. Add the coins in the tray."}
+                - {place: option-50, mark: loop, text: "The count stops at 50. The change is the coins in the tray."}
+                - {place: option-86, mark: loop, text: "That is 36 and 50 together. Ravi gave 50, so less comes back."}
+              otherwise: "Add the coins in the tray."
+          - stage: fork
+            statement:
+              - text: "A boat costs 18. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "How do we find the change? Choose in the tutor’s panel."
+            lines: ["Here are three ways to find the change. Which one works? Choose, and we will see."]
+            leading_question: "Check a number: 18 and the change must make 50 together."
+            view: {scene: fork, moves: [], hidden: [option-30, option-32, option-48, option-68]}
+            hint: {handle: highlight, arguments: {parts: [ravi.1]}}
+            fork:
+              options:
+                - text: "5 take away 1 is 4, and 8 stays: 48"
+                  trap: true
+                  feedback: "Check it: 18 and 48 make 66, not 50. Taking the smaller digit away does not work here."
+                - text: "Count up from 18, to the next ten first"
+                  move: {take: strip-2}
+                  right: true
+                  feedback: "18 and 2 is 20. A good first step!"
+                - text: "Put 50 and 18 together: 68"
+                  feedback: "Ravi gave 50. The shop does not give back more than that."
+          - stage: fork
+            statement:
+              - text: "A boat costs 18. Ravi pays with a coin of 50. How much does he get back?"
+            instruction: "How much does Ravi get back? Tap the number."
+            lines: ["The count is at 20. Go on to 50 in your head. How much is the change?"]
+            leading_question: "How much is it from 20 to 50? The 2 in the tray counts too."
+            praise: "32! 2 to reach 20, then 30 more to reach 50."
+            view: {scene: fork, moves: [{take: strip-2}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-30, option-32, option-48, option-68]
+              places:
+                - {place: option-32, mark: loop}
+              wrong:
+                - {place: option-30, mark: loop, text: "That is from 20 to 50. Add the 2 in the tray too."}
+                - {place: option-48, mark: loop, trap: true, text: "Check it: 18 and 48 make 66, not 50. Go on from 20."}
+                - {place: option-68, mark: loop, text: "That is 18 and 50 together. Money comes back, so it is less than 50."}
+              otherwise: "Go on from 20 to 50. Then add the 2."
+  - task: coins-tree-yo-yo
+  - task: coins-tree-two-purses
+  - task: coins-tree-kite
+  - task: coins-tree-ola-and-sven
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: equal-groups, label: "Equal groups, doubles and halves"}, {id: coins, label: Paying with coins}, {id: compare-groups, label: "More, fewer, make it equal"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Five baskets hold 4 apples each. How many apples are there?", signs: {class: equal-groups}}
+                  - {id: th1, text: "Zoe buys a cap for 29. She pays with a coin of 50. How much does she get back?", signs: {class: coins}}
+                  - {id: th2, text: "Ben has 18 shells. Ana has 6 more. How many does Ana have?", signs: {class: compare-groups}}
+            choose: {}
+            goal: {signs: {sign: class, is: coins}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for coins with numbers, and a question about money.
+            praise: Yes! Coins, a price, and money that comes back.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one has groups of the same size — it is Equal groups, doubles and halves."}
+                - {state: {chosen: [th2]}, text: "That one says how many more Ana has — it is More, fewer, make it equal."}
+              otherwise: "Look again: in which one does money come back?"
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            coins:
+              holders:
+                - {id: ravi, look: hand, coins: [20, 20]}
+              goods:
+                - {id: car, picture: car, price: 16}
+              strip: [20, 5, 2]
+              tray: 5
+            options:
+              - {id: "4", label: "4"}
+              - {id: "24", label: "24"}
+              - {id: "36", label: "36"}
+              - {id: "56", label: "56"}
+            moves: [take]
+            goal: {coins: {ask: change, good: car, paid: ravi}}
+          key: 24
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A toy car costs 16. Ravi pays with two coins of 20. How much does he get back?"
+            instruction: "Put the change in the tray: count up to 40."
+            lines: ["The car from the riddle! Now count up from 16 with coins from the till."]
+            leading_question: "First go to the next ten. Then go on to 40."
+            praise: "16 → 20 → 40. That is the change!"
+            view: {scene: box, moves: [], hidden: [option-4, option-24, option-36, option-56]}
+            hint: {handle: highlight, arguments: {parts: [tag-car]}}
+            state:
+              state: {taken: {strip: [20, 2, 2]}}
+              wrong:
+                - state: {taken: {}}
+                  text: "Tap a coin in the till: it goes to the tray. The count goes up from 16."
+                - state: {taken: {strip: [2]}}
+                  text: "18 so far. Go on to the next ten."
+                - state: {taken: {strip: [2, 2]}}
+                  text: "20, the next ten! Now go on to 40."
+                - state: {taken: {strip: [5]}}
+                  text: "21 jumps over 20. Tap Undo, and go to the next ten first."
+                - state: {taken: {strip: [20]}}
+                  text: "36 so far. How much more to reach 40?"
+                - state: {taken: {strip: [20, 2]}}
+                  text: "38 so far. One small step more to reach 40."
+                - state: {taken: {strip: [20, 20]}}
+                  text: "56 is past 40. Tap Undo: the last coin goes back."
+                - state: {taken: {ravi: [20]}}
+                  text: "That is Ravi’s coin: it pays the shop. Tap Undo, then take coins from the till."
+                - state: {taken: {ravi: [20], strip: [2, 2]}}
+                  text: "The count is right, but one coin is Ravi’s: it pays the shop. Tap Start again, then take coins from the till."
+                - state: {taken: {ravi: [20, 20]}}
+                  text: "Those are Ravi’s coins: they pay the shop. Tap Start again, then take coins from the till."
+              otherwise: "The last number under the coins must be 40. Undo takes a coin back."
+          - stage: box
+            statement:
+              - text: "A toy car costs 16. Ravi pays with two coins of 20. How much does he get back?"
+            instruction: "How much does Ravi get back? Tap the number."
+            lines: ["The change lies in the tray. How much is it together?"]
+            leading_question: "Add the coins in the tray, the biggest first."
+            praise: "24! 16 and 4 is 20, and 20 more is 40."
+            view: {scene: box, moves: [{take: strip-2}, {take: strip-2}, {take: strip-20}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-4, option-24, option-36, option-56]
+              places:
+                - {place: option-24, mark: loop}
+              wrong:
+                - {place: option-4, mark: loop, text: "That is change from one coin of 20. Ravi gave two."}
+                - {place: option-36, mark: loop, trap: true, text: "Check it: 16 and 36 make 52, not 40. Add the coins in the tray."}
+                - {place: option-56, mark: loop, text: "That is 16 and 40 together. Ravi gave 40, so less comes back."}
+              otherwise: "Add the coins in the tray."
+          - stage: box
+            lines: ["Why 24? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{take: strip-2}, {take: strip-2}, {take: strip-20}]}
+            fork:
+              options:
+                - text: "I counted up from 16: to 20, then to 40."
+                  right: true
+                  feedback: "That’s it — up from the price, to the next ten first."
+                - text: "I took the smaller digit from the bigger one."
+                  trap: true
+                  feedback: "That way gives 36. Check it: 16 and 36 make 52, not 40."
+                - text: "I added 16 and 40."
+                  feedback: "That makes 56. But Ravi gave only 40."
+                - text: "I told my grown-up"
+                  right: true
+                  feedback: "That’s it — up from the price, to the next ten first."
