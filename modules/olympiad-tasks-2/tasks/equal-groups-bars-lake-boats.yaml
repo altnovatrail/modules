@@ -1,0 +1,72 @@
+# A task of On your own of the lesson equal-groups, written by hand on the widget kind bars, the
+# twin of the topic's task equal-groups-lake-boats: the widget draws the children of the two
+# classes, girls and boys in each, a class a row in lines of ten, where the topic's task is told in
+# words alone. The child draws on the sheet for their own work, nothing of it is checked, and the
+# answer is an option tapped beside the sheet. The scene plays no move and writes no key: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: equal-groups-bars-lake-boats
+statement:
+  - text: Two classes go out on the lake. One class has 14 children, and the other has 13. A boat takes 5 children. How many boats do they need for all the children?
+givens:
+  - One class has 14 children
+  - The other class has 13 children
+  - A boat takes 5 children
+unknown: How many boats the two classes need.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        girl: {picture: girl}
+        boy: {picture: boy}
+      groups:
+        - {id: a, label: A, items: {girl: 7, boy: 7}, line: 10}
+        - {id: b, label: B, items: {girl: 6, boy: 7}, line: 10}
+      rows: aligned
+    goal: {groups: {size: 5, round: up}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5", "6", "7", "14", "27"]
+        check:
+          kind: choice
+          key: "6"
+          option_keys:
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "14", key: 14}
+            - {option: "27", key: 27}
+          trap_values:
+            - value: "5"
+              trap: rest-left-out
+              text: The last children need a boat too.
+            - value: "7"
+              trap: off-by-one
+              text: "Count again: is one more boat needed?"
+            - value: "14"
+              trap: number-from-text
+              text: That is one class. Count the boats.
+            - value: "27"
+              trap: stopped-early
+              text: That is all the children. Now make boats.
+    simpler_case: "8 children go out, and a boat takes 5. How many boats do they need?"
+leading_question: How many children are there in all?
+techniques:
+  - draw
+  - mark-off
+  - count-in-steps
+class: count-equal-groups
+leak_phrases:
+  - "6 boats"
+  - six boats
+solution:
+  - text: "14 and 13 make 27 children. Ring 5 at a time: 5, 10, 15, 20, 25. That is 5 full boats, and 2 children are left. They need one more boat, so 6 boats."
+skills:
+  primary:
+    - equal-groups
+band: grade-2
+difficulty: 4
