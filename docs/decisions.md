@@ -4,94 +4,29 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry that still says `modules` stands on a tag names the tag of its day, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R61.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence, since the numbers go without gaps, and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R61.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
 ## The tag of `spec`
 
-**R01. `modules` stands on `spec` v0.2.9: the submodule `spec/` is at this tag, the links to `spec` that are pinned to a tag name it — in CLAUDE.md, at the start of RUN.md and in the status of [architecture.md](architecture.md), while README.md links to `spec` without a tag —, and what came from the template is as in the template v0.2.9. Since then the documents are checked by `just -f spec/justfile docs-check-repo`.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.1.0 v0.2.9`, read 2026-10-20):
-  - the key for eval — the eval sets of the modules in CI of `modules` are run with a separate key of the platform at the AI provider — only for eval, not with the key of the service account of `api` and not with the author's own key. The platform pays. A job with this key, like any job with a secret, does its work only on a push to `main` and on a pull request from a branch of the repository itself. On a pull request from a fork it is not skipped but fails and names the reason, and the merge waits until a maintainer has read the change and moved it to a branch of the repository; `pull_request_target` is used nowhere. A pull request of Dependabot also comes from a branch of the repository, but it gets no secrets of Actions. Where the key lies and how eval runs on a pull request of Dependabot is Т-28. Its recommendation: the Secret Manager of `infra` through Workload Identity Federation, eval on a pull request of Dependabot — after the change is moved to a branch, and while there is no code of `infra` (П-11), eval runs from the devcontainer, with the key in an environment variable, not in CI. `spec`'s card of `modules` names this key too;
-  - the samples page — for the first measurement it is without hosting: its build is downloaded from a release of `canvas` and opened on the device, and the tasks and media files are put into it at the build, from a release of `modules` through the CLI of `module-kit`. While it works, the page does not go to the network. CI of `canvas` takes the CLI of `module-kit` and a release of `modules` at an exact tag — the link of a CI tool between repositories —, and the releases of `modules` got one more consumer. Children's samples are made with the same page, but without a pull request: they do not get into the repository. The argument against hosting proceeds from the volunteer opening the pull request themselves, on GitHub. Whether the CLI needs a command of its own for open views is decided by the detailing of `module-kit`;
-  - randomness — the generator of randomness and the derivation of seeds come from `spec`, the same for `module-kit`, the widgets, `engine` and `sim`. The numbers of a templated task are substituted from a seed, so for a module's tasks too they are derived by the generator of `spec`, and `spec` chooses the algorithm (Т-18). So a task that comes over from standalone as a template gets its numbers from this generator;
-  - the cards of `spec` — a component's card is edited for an item of the detailing beyond it by the repository's own "outcome of the detailing", as a row «в реестр spec» of its table 3, once the decision is made, not in advance. For `modules` such an item is the port of standalone's tasks;
-  - the "package manifest" in `spec`'s card of `modules` is not the module manifest `manifest` of `spec`'s glossary. This part of the package will get a term of its own, without the word "manifest", with the package's schema (Т-15).
-- **What the tag brings to every repository:**
-  - the CI checks are the same for all repositories: each has its own and the shared ones from `.github` — the secret scan, DCO, CodeQL, Scorecard and the documents check. All of them but Scorecard hold the merge into `main`, the quality gate of SonarCloud and the rule for the findings of CodeQL too. Merges are made only by a merge commit: the DCO check looks at each commit of a pull request except merge commits, and exactly those land on `main`. The shared checks are connected by a task of `spec`: the CI files — calls of the shared workflows, `dependabot.yml`, `.sonarcloud.properties` with the exclusion `spec/**` — are written here by its session, and it also sets the ruleset of the branch `main`. Until then only the automatic analysis of SonarCloud works for `modules`;
-  - the findings of SonarCloud, CodeQL and Scorecard on the previous task are closed before a new one, by a rule of RUN.md. A finding that a change cannot close stays open, and its reason is recorded: one common to all repositories — in `spec`'s log, an own one — in this log;
-  - the documents are checked by `docs-check` of the `spec` that the submodule stands on: the links, the own sections and the log, the tables «В» and «Д», and the citations of `spec` — by the submodule at its tag. An example of a citation is written in inline code so that the check does not take it for a citation;
-  - a release of `spec` comes out by itself, after a green CI on `main`: the next patch of the line, immutable, with a GitHub attestation. A repository still moves to a new tag in a task of its own;
-  - the shared rules — a development or CI tool that ships nowhere and puts none of its own code into what ships may also carry another OSI-approved license or free terms for open source, but only as a named exception: in the license check or in the decision that brings it in;
-  - devcontainer — the base image `devcontainers/base` 3.0.10 by digest; Claude Code is installed without the packages' scripts, its `install.cjs` is run by name, and `claude --version` stops the build on a stub; `git.alwaysSignOff` — a commit from Source Control is signed off by DCO;
-  - the decisions on the corridor of success, the account with the owner profile and the children's profiles, the graph's types and the reason codes are about other components. They change no documents of `modules`.
-- **What changed here:**
-  - `spec/` is at v0.2.9, commit 5eafb1a. The tag in CLAUDE.md, at the start of RUN.md and in the status of [architecture.md](architecture.md) is v0.2.9. That the repository was created from the template v0.1.0 the opening of the log still says: this is history;
-  - the template: the examples of citations of the old template are in inline code, in CLAUDE.md, in RUN.md and at the opening of the log. Before the change `docs-check-repo` gave five errors on them — one per line with such examples. RUN.md and CLAUDE.md name `docs-check-repo`, and RUN.md has a new rule: the findings on the previous task are closed before a new one. These places are as in the template v0.2.9;
-  - `.devcontainer/` is the one that the recipe of `spec` v0.2.9 (`editDevcontainer`) builds for `modules` of the kind `docs`. The name of the container and of the network and `postStartCommand` are its own, as at v0.1.0. The move brings in no differences from the template;
-  - what the tag decided for `modules` is named in the tasks of RUN.md that it touches and in [architecture.md](architecture.md). The component's role in CLAUDE.md is not touched: it is a summary, and the details are in [architecture.md](architecture.md);
-  - **README.md** links to `spec` without a tag — `https://github.com/altnovatrail/spec`, "checked out here as a git submodule" — and has no "Status" or "License" section, as the README.md of every repository: a status and a tag in README went stale with every task and every move to a tag, and the license is named by `LICENSE`, `NOTICE` and the badge.
+**R01. `modules` takes `spec` as the git submodule `spec/` at an exact tag. A move goes to the latest release of `spec`, immutable and accepted by `gh release verify`, at once and not through the tags between; it is a task of its own, its commit says why, and it is no entry of this log. The lines of CLAUDE.md and of the opening of RUN.md that name the tag change with it, and README.md links to `spec` without a tag. The documents are checked by `just -f spec/justfile docs-check-repo` of the submodule.**
+- **What a move does.** It reads what the tags between decided for `modules` — the diff of the submodule, the component's card, the rows of `spec`'s debt that name `modules` —, carries it into the documents in words, takes the template's files and the devcontainer as the tag has them, and removes the rows of table 3 that the tag answers.
 
-— *Why now:* a task of `spec` connects the shared checks from `.github` here, and among them the required "Documents / docs-check-repo". The shared `documents.yml` builds the `toolchain` stage from the `.devcontainer/Dockerfile` of whoever called it and runs `just -f spec/justfile docs-check-repo` in it ([`documents.yml`](https://github.com/altnovatrail/.github/blob/ff2a359/.github/workflows/documents.yml), release v0.1.0 of `.github`, commit ff2a359, read 2026-10-20). And this recipe is in `spec` only since v0.2.3: at v0.1.0 the required check would be red and would hold any merge. v0.2.9 is the latest release of `spec` on 2026-10-20 and immutable (`gh release view -R altnovatrail/spec`); `gh release verify v0.2.9 -R altnovatrail/spec` confirmed it by its attestation, and the tag is on commit 5eafb1a. `spec`'s plan also says to take the latest release at the time of the task.
+— *Why:*
+- the tasks here rest on `spec`'s decisions, format and contracts, and a repository behind them decides anew what `spec` has decided; a citation of `spec` is checked against the submodule, so one that the tag does not hold turns the documents check red;
+- "Documents / docs-check-repo", a required check of `main`, runs the recipe of the submodule's `spec`;
+- the tag in force lives where it is set, in the submodule, and the moves are `git log -p -- spec`.
 
 — *Rejected:*
-- staying at v0.1.0 until the first module: the documents check would hold any merge, the first tasks would read `spec` without its decisions on the key for eval and on the samples page, and a link to a section of `spec` that is not at the tag, or a gap in the log, would pass unnoticed;
-- v0.2.3–v0.2.8: they have `docs-check-repo`, but `spec`'s plan says to take the latest release. The rule of RUN.md on the findings of the previous task is not there until v0.2.7, `spec`'s decision behind it — until v0.2.8, and the task of `spec` that waits for this move is only in v0.2.9. Both `module-kit` and `tutor` already stand on v0.2.9 (the submodule `spec` on `main` of each, the GitHub API, 2026-10-20);
-- moving without the devcontainer or carrying over its changes selectively: the container of `modules` is the container of `spec`, as CLAUDE.md says, and a difference would have to be recorded as a decision, and there is no reason for one;
-- examples of citations in guillemets, as before: `docs-check-repo` checks a number in guillemets against the log, and `spec` rejected not checking them.
+- an entry for each move — a chronicle, and a second copy of what git, the release and `spec`'s documents hold;
+- a tag below the latest that already has the answer a task waits for — the next answer asks for a second move;
+- waiting with the move for `spec`'s next release — the tasks until then would go on an old `spec`;
+- the tag in README.md — it ages with every move.
 
-— *Consequence:* RUN.md; CLAUDE.md; README.md; `.devcontainer/`; [architecture.md](architecture.md).
+— *Consequence:* `spec/`; CLAUDE.md; RUN.md, its opening.
 
-**R02. `modules` stands on `spec` v0.6.3 — a tag of the line 0.6, the move to which [`spec`'s cross-repository plan](../spec/COORDINATION.md) sets as the first task of the turn of `modules`. The tag brings the module format 0.2 — the module's folder, its parts, the package and the index — and three modules of the first slice instead of two. The tasks of epic E1 are narrowed to what the format left to `modules`.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.2.9 v0.6.3`, read 2026-11-02, with what `spec`'s plan gives `modules`):
-  - **three modules**: olympiad maths 1–6, school maths for grade 3 on a workbook and short essays in English for any age. There are still two subjects — maths and writing —, and Spanish A1 stays a module for later;
-  - **the format** — JSON Schema 2020-12, and the author writes a module in YAML 1.2.2 with restrictions: the names of fields and of enumeration values are in snake_case, and IDs in kebab-case. The format text, the schemas, the examples and the test vectors lie in `spec/format/`, in English. The format has its own version, MAJOR.MINOR. While it is v0, the platform reads only the current version, since v0.6.0 this is 0.2, and all the official modules move to a new one in one pull request of `modules`. The modules are written in 0.2 from the first batch, and the manifest sets the digit height only if 24 px does not suit it;
-  - **the module's folder**, by the [format text](../spec/format/README.md): `manifest.yaml`, `skill-graph.yaml`, `traps.yaml`, `techniques.yaml`, `solving-steps.yaml`, `tasks/<id>.yaml`, `lessons/<id>.yaml`, `media/`, `eval/`, a required `LICENSE` and an optional `NOTICE`. A module ID is `<publisher>/<name>` in kebab-case, `novatrail/olympiad-tasks-1`. A local ID is kebab-case, no longer than 64 characters, and the carrying over of standalone's IDs is `.` and `_` into `-`, with a check for collisions. The versions of the module and of the format are strings in quotes, and a module has one explanation language. The README and LICENSE of the repository stay at its root. Where the folders themselves lie and what they are called the format left to `modules`;
-  - **the module's parts:**
-    - the skill graph: a tier is computed by the graph, the author gives the tiers their names, and a grade is the label `audience.grades`;
-    - the anchor skills of the shared taxonomy, `core.<name>`: olympiad maths rests on the anchor skills that school maths for grade 3 teaches, not on its skills;
-    - the tasks and the difficulty bands `bands`: olympiad maths has the three bands of standalone, and standalone's pictures are files of `media/` with a description. A picture has an opaque light background;
-    - the slot check of each answer slot is `number`, `fraction`, `choice`, `predicate` or `rubric`;
-    - the trap and technique catalogs, the solving steps, the tasks' solutions, the rung templates and the leak phrases;
-    - the lessons: the order is set by the skill graph, and for olympiad maths the source of the explanations and worked examples is the topic pages of the site of standalone;
-    - the pages of a workbook — by the guideline of the [format text](../spec/format/README.md) on them. The rule of a page will come with a version 0.y that the modules' requests will bring, and until then a page is checked only by the author's eye;
-  - **randomness, templates and solvers**: the generator and the places of randomness are from `spec`, and a task template is parameters, derived numbers and a constraint on a subset of Starlark. The key of a template that has no formula is computed by a solver. The first batch does not need them: it is without templates. The rest of the port needs them;
-  - **the package**: the server part is the module's canonical view, the device part is `LICENSE`, `NOTICE` and the media files, and the package inventory names both parts by their digests. The package digest is the digest of the inventory: this is the "package manifest" of the card at v0.2.9, now with the term of its own that the tag before promised. The MIT notices stand only in `NOTICE`, and git does not convert the line endings of `LICENSE` and `NOTICE` (`.gitattributes`). The eval set does not go into the package: the eval runner takes the samples from the module's folder in CI of `modules`. How the packages lie in a release `modules` decides;
-  - **the index**: `module-index.json` in each release of `modules`, one for all the modules and cumulative. It names each published version by its package digest, with the tag of the release `vX.Y.Z`, the anchor skills `teaches` and the withdrawal mark `withdrawn`. `modules` decides where the withdrawals lie — as a file that is in the release's `paths` — and whether a release builds all the modules or only the changed ones. The first release builds the first index. The previous index is received and checked by a step of the shared `release.yml` of `.github`, and the recipe `release-files` of `modules` receives a file already checked. How the file reaches the recipe is decided by a task of `.github`, and the second release needs this;
-  - **the signature**: CI of `modules` takes the CLI of `module-kit` as a release binary at an exact tag and checks it with the recipe `release-verify` before its first run, rather than installing it with `go install`. The files of a release of `modules` are signed by the shared `release.yml` of `.github` no lower than v0.1.7, and before the first release `modules` has immutable releases and the ruleset of the tags `v*` by the release template of `.github`: without this the signature check will not accept the files;
-  - **the cross-repository plan**: the goal is the first application, the first build of `app` with `api`, on which the author solves tasks locally in a browser. Its module is olympiad maths: the first batch is 20–30 tasks of standalone in three bands, without templates and solvers, in lessons, with the pictures as files of `media/`, and the manifest names `adult` in the audience too. The make-up of the batch and the bindings of its tasks are decided by `modules`. Small sets of school maths and of essays are written by `modules` to check the format. There is no gate of `sim` in CI of `modules` until the first tag of `sim`. The plan's steps for `modules` are this move, epic E1, the content epic and the rest of the port;
-  - **`spec`'s card of `modules`** now names CI of `canvas` among those who take a release of `modules`, and the question this repository asked about it is closed;
-  - **what `modules` must know about its neighbours**, though this changes no tasks:
-    - CI of `canvas` takes the tasks and the media from the packages of a release of `modules`, and until the first content — from a release of `tutor`;
-    - `api` does not give a withdrawn version to new attempts, and CI of `canvas` does not build the samples page from it;
-    - the learner model marks its state with the release of `modules`;
-    - the reading thresholds are repeated on the volunteers' samples, and the eval sets of the slice are made of them too;
-    - what lies in a sample from the samples page is П-18, and what a module may ask a learner under 18 to write about is П-20;
-  - **the shared rules**, which CLAUDE.md imports: code comes with its tests, and with Codecov the merge waits for `codecov/patch`; an archive that the Dockerfile downloads is checked against its sha256 sum, and an apt package is taken from a snapshot of the Ubuntu archive; a file of a NovaTrail release enters code or CI only through `release-verify`; the normative texts for authors are in English; a tool's free terms are within two new bounds. One round of review already applies here, since commit 53edac5;
-  - **the template:** the status badges at the start of the README, the rule of RUN.md on the language, with the normative texts for authors in English, and the container in CLAUDE.md — "Node.js, Go and just";
-  - **devcontainer:** in the `toolchain` stage — Go 1.27.3 and `GOTOOLCHAIN=local`, each archive has a sha256 sum, and the comment about installing Claude Code is fixed. The Dockerfile installs no apt packages;
-  - the vocabulary: where the context does not show whose solution it is, one writes "the task's solution" or "the learner's solution". The texts of `modules` speak of the tasks' solutions and call them so;
-  - the other decisions of the tag are about other components and about `spec` itself. They change no documents of `modules`.
-- **What changed here:**
-  - `spec/` is at v0.6.3, commit 8460f11. The tag in CLAUDE.md, at the start of RUN.md and in the status of [architecture.md](architecture.md) is v0.6.3. That the repository was at v0.1.0 and v0.2.9 the opening of the log still says: this is history;
-  - the template: a three-way merge of the template v0.2.9 → v0.6.3 with CLAUDE.md, README.md, RUN.md, AGENTS.md and this file. Both templates were built by `new-repo-draft` of their tag for `modules` of the kind `docs` in the session's folder. AGENTS.md and the rules of RUN.md on the checks and on the report already matched the new template (commit 53edac5). The README's badges went after the heading, and the opening of the log stayed its own;
-  - `.devcontainer/` is the one that the recipe of `spec` v0.6.3 builds for `modules` of the kind `docs`. Only the Dockerfile changed, and the move brings in no differences from the template;
-  - what the tag decided for `modules` is named in its documents:
-    - CLAUDE.md — the three modules, the module's folder by the format and `spec/format/`, the CLI of `module-kit` with a checked signature, `sim` from its first tag and the cumulative index;
-    - README.md — the three modules;
-    - RUN.md — the task of the move, the tasks of epic E1 narrowed to what the format left to `modules`, and its tables of questions and of debt;
-    - [architecture.md](architecture.md) — its purpose and boundaries by the new card, and what is still to decide.
-
-— *Why now:* v0.6.3 is the latest release on 2026-11-02 and immutable (`gh release view -R altnovatrail/spec`); `gh release verify v0.6.3 -R altnovatrail/spec` confirmed it by its attestation, and the tag is on commit 8460f11. The cross-repository plan requires the move: the move to a tag of the line 0.6 is the first task of the turn of `modules`, and epic E1 waits for it. At v0.2.9 the tasks of epic E1 would decide what the format has already decided, would plan the whole port instead of the first batch, and would all be for Spanish A1.
-
-— *Rejected:*
-- staying at v0.2.9 until epic E1 begins — the argument above;
-- v0.6.0–v0.6.2 — the line is the same, but the move takes the latest release. How a release of `modules` gets the previous index is only in v0.6.3, and without it a second move would be needed before the second release;
-- dropping the task on the layout of the repository since the format set the module's folder: the format left to `modules` where the folders lie, how the packages lie in a release, where the withdrawals lie, whether to build all the modules and which tag CI of `canvas` takes;
-- items still to decide and tasks of their own for school maths and essays: the card added no such items, and their content is small sets to check the format in the content epic. The layout of the repository and the path of a volunteer's sample concern all three modules;
-- carrying over the changes of the devcontainer selectively: the container of `modules` is the container of `spec`, and a difference would have to be recorded as a decision, and there is no reason for one.
-
-— *Consequence:* RUN.md; CLAUDE.md; README.md; `.devcontainer/Dockerfile`; [architecture.md](architecture.md).
+**R02. The move to `spec` v0.6.3 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
 ## The layout of the repository and the releases
 
@@ -99,26 +34,26 @@
 - **The repository's tree:**
   - the module's folder is `modules/<name>/`, and `<name>` is the second half of its ID: the module `novatrail/olympiad-tasks-1` lies in `modules/olympiad-tasks-1/`. Inside is the module layout by the [format text](../spec/format/README.md), which left to `modules` where the folder lies and what it is called;
   - in `modules/` — only the modules' folders: neither other files nor files and folders starting with `.`. Each module in `modules/` on `main` comes out in a release — as its package, and the eval set does not go into the package. A module's draft lives in a branch;
-  - the names: `olympiad-tasks-<N>` — grade N of the course Olympiad Maths. The IDs of these modules are `novatrail/olympiad-tasks-1` to `-6`: kebab-case starting with a letter, as the form `module_id` requires. The name names the subject and the audience, not the explanation language: the explanation languages of the slice are О-2, and it is open. A module in another explanation language is another module, by the format, and its name will get a suffix with a BCP 47 tag, for example `olympiad-tasks-1-fr`;
-  - `check-board` — the module `novatrail/check-board` of the check board of `tutor`. Its name names the board whose tasks it holds, not a subject and an audience: the rule of the names is for the modules of the slice, and this module stands beside them, not among them. It is in Russian and has no twin in another explanation language, so its name has no suffix of a language. CI and the release take the folder as they take every folder of `modules/`;
+  - the names: `olympiad-tasks-<N>` — grade N of the course Olympiad Maths. The IDs of these modules are `novatrail/olympiad-tasks-1` to `-6`: kebab-case starting with a letter, as the form `module_id` requires. The name names the subject and the audience, not a language: a module speaks another language by a translation in its own folder, as the format lays it out, and keeps its name and ID in every language;
+  - `check-board` — the module `novatrail/check-board` of the check board of `tutor`. Its name names the board whose tasks it holds, not a subject and an audience: the rule of the names is for the modules of the slice, and this module stands beside them, not among them. CI and the release take the folder as they take every folder of `modules/`;
   - at the root — the list of withdrawals `withdrawals.yaml`, from the first withdrawal on (below), the README and the `LICENSE` of the repository. The folder of each module has its own `LICENSE` too;
   - `.gitattributes` is `modules/** -text`: git converts the line endings of no file of the modules, neither at a commit nor at a checkout ([gitattributes of git 2.56.1](https://github.com/git/git/blob/v2.56.1/Documentation/gitattributes.adoc)). The package carries `LICENSE`, `NOTICE` and the media files byte for byte, and a conversion to CR LF would change the package digest. `spec` protects `format/` the same way — `format/** -text`.
 - **CI:**
   - every pull request and push to `main` checks all the modules, not only the changed ones. The CLI of `module-kit` checks each folder `modules/*/`. CI checks the tree — in `modules/` only the modules' folders, and the ID of each is `novatrail/<folder>` — and builds the package of each module. So a new tag of `spec` or of `module-kit` re-checks all the modules without a special rule;
-  - **the CLI is pinned in one place** — in the `toolchain` stage of `.devcontainer/Dockerfile`: the release binary of `module-kit` at an exact tag and sha256 sum. The same binary is taken both by CI and by the recipe `release-files` on a release (below), so CI checks the modules with the same version of the CLI that the release will build them with. The binary's signature is checked by the recipe `release-verify` in CI of each pull request and push to `main`, before CI checks the modules with it. The first run of the binary is `module-kit --version` at the build of the image, and before it the signature is held by a chain: `SHA256SUMS`, checked by `release-verify` before the sums are written into `ARG`, and the sum, which the build checks before the run. From then on the sum holds the binary. How the CLI stands in the `toolchain` stage and how CI calls it, as a difference of the container from the container of `spec`, is a decision of its own;
+  - **the CLI is pinned in one place** — in the stage `toolchain-core` of `.devcontainer/Dockerfile`: the release binary of `module-kit` at an exact tag and sha256 sum. The same binary is taken both by CI and by the recipe `release-files` on a release (below), so CI checks the modules with the same version of the CLI that the release will build them with. The binary's signature is checked by the recipe `release-verify` in CI of each pull request and push to `main`, before CI checks the modules with it. The first run of the binary is `module-kit --version` at the build of the image, and before it the signature is held by a chain: `SHA256SUMS`, checked by `release-verify` before the sums are written into `ARG`, and the sum, which the build checks before the run. From then on the sum holds the binary. How the CLI stands in that stage and how CI calls it, as a difference of the container from the container of `spec`, is a decision of its own;
   - **the comparison with what is published.** CI takes the `module-index.json` of the newest release of `modules` and checks its signature with the recipe `release-verify`. For each module:
     - if its version is already in the index, the digest of the package that CI built matches the digest of the entry. Otherwise the content was edited without raising the version, and the release would refuse by the format's rule `module-index.one-package` already after the merge;
     - if the version is new, it is above each published version of the module, withdrawn ones too: a version is published once, and one line of versions lives in a module's folder. The CLI of `module-kit`, by its command `diff`, compares the new version by the rules of semver with each published version of the module, withdrawn ones too, and across a format transition too. CI downloads the package of each from the release that its entry names and checks it by the chain of digests from the checked index;
     - across a format transition — and while the format is v0, this happens after each of its transitions — `diff` reads the package of a version written in another format version by the places that the format keeps in all versions: in the inventory, in the names of the package's files and in the canonical view — the languages, the bands, the skills and `retired_skills`, the keys of the tasks, lessons, traps and techniques. The rules about skills, `retired_skills` and IDs go across a transition too, and the version part, while the format is v0, is major. Which rules compare with each published version and which with the newest, the format says;
     - before the first release there is no index, and all the versions are new;
   - **the form of the call** of the CLI's commands `index` and `diff` is the one that `module-kit`'s `docs/architecture.md` gives: the recipes of `modules` follow it and check the call with their tests;
-  - **the gate of `sim`** runs in CI, in the job "Gate", on every pull request and push to `main`. CI runs `sim` when what the simulator reads from the package has changed — whether it has changed is decided by `sim` itself with its command "has it changed", for a new module too, — on the pull request's package that CI built, with invariants and absolute thresholds, without bands. A pull request that changes the tag of `sim` runs the simulator on all the modules. `sim` reads the server part by the types of the canonical view, without `module-kit`. The releases up to v0.2.8 came out without the gate, which the first tags of `sim`, up to v0.1.8, did not pass;
+  - **the gate of `sim`** runs in CI, in the job "Gate", on every pull request and push to `main`. CI runs `sim` when what the simulator reads from the package has changed — whether it has changed is decided by `sim` itself with its command "has it changed", for a new module too, — on the pull request's package that CI built, with invariants and absolute thresholds, without bands. A pull request that changes the tag of `sim` runs the simulator on all the modules. `sim` reads the server part by the types of the canonical view, without `module-kit`.
   - **a format transition goes without `sim`.** If the previous version of a module is written in another format version, the simulator is not run in this pull request: `sim` at its former tag will not read the package of the new format version. In a format transition `modules` changes nothing of what the simulator reads from the package — neither the graph nor the tasks' bindings — except the writing itself in the new format version, and the review of `modules` holds this, not CI. All of that is changed by a separate pull request once `sim` has moved to the new format version, with the simulator;
   - what to run is decided inside the job, not by a filter `paths` on the workflow: the checks of a workflow that a filter skipped hang "Pending", and a required one holds the merge ([GitHub Docs, the filter `paths`](https://github.com/github/docs/blob/e0b0c90/data/reusables/actions/workflows/triggering-a-workflow-paths2.md));
   - which modules the eval runner of `tutor` runs, from stage 2, is decided with the samples of the eval set: the eval set does not go into the package, and the comparison of packages does not see its changes.
 - **The release:**
   - `release.yml` is by the release template of `.github`, with the input `previous-file: module-index.json` from the first release. The shared `release.yml` has this input since v0.1.14 ([the architecture of `.github` v0.1.15](https://github.com/altnovatrail/.github/blob/v0.1.15/docs/architecture.md));
-  - the recipe `release-files VERSION PREVIOUS` runs in the container of the `toolchain` stage, on the commit's tree without git, without submodules and without the network. The CLI of `module-kit` in it is the same binary from the `toolchain` stage as CI's (above);
+  - the recipe `release-files VERSION PREVIOUS` runs in the container of the stage `toolchain-core`, on the commit's tree without git, without submodules and without the network. The CLI of `module-kit` in it is the same binary from that stage as CI's (above);
   - the recipe builds the packages of all the modules and the index: from the previous index, checked by the shared release, its own packages, the tag VERSION and `withdrawals.yaml`. For the first release the shared release gives an empty string instead of a path, and the recipe tells the build that there is no previous index. One may build all the modules or only the changed ones, but the recipe cannot even learn which have changed: there is no git in its tree. And building all of them on a release catches once more an edit without raising the version, with the refusal `module-index.one-package`;
   - into `dist/` the recipe puts:
     - `module-index.json`;
@@ -137,7 +72,7 @@
 
 — *Why:*
 - **`modules/<name>/`**: the root holds the service files, and the rule "a folder in `modules/` is a module" is checked without exceptions. The format's index vectors lay out a release's modules the same way — `modules/<name>/`. There is no publisher in the path: only the official modules lie here, and third-party ones will come with the registry service (О-9).
-- **The names**: an ID is forever, since the full IDs of skills and tasks — `novatrail/olympiad-tasks-1/skill/…` — are kept by the learner model and the progress. A language in the name would decide О-2 before it is itself decided.
+- **The names**: an ID is forever, since the full IDs of skills and tasks — `novatrail/olympiad-tasks-1/skill/…` — are kept by the learner model and the progress. A language in the name would be wrong of a module that speaks two.
 - **The archive by digest**: the name is derived from the index's entry — each has a digest, no replacement of `/` is needed, and two names will not collide. The build of the image of `api` needs only the packages of the window, and it wants to take them by the entry, without going through the release's files ([row В6 of the questions of `api` at d409351](https://github.com/altnovatrail/api/blob/d409351/RUN.md)). The release files are a flat list with safe names, and the media paths have `/`: a package as loose files would not fit into a release without a renaming of its own, and a release has no more than 1000 files (sources 2.1).
 - **Only the new versions**: an entry names one release, and no entry would name the copies of a package in later releases.
 - **The comparison with what is published**: CI catches before the merge exactly what the release would later refuse on, and takes the previous versions where the consumers take them — from immutable releases. One line of versions and a comparison on every pull request would give the same by induction as a comparison with each published version, but only while each published version has itself passed the comparison, and `module-kit` compares with each. Across a format transition `diff` compares too: the rule "no entry has gone" holds only the skills, and the IDs of tasks, lessons, traps and techniques have no table of their own.
@@ -150,7 +85,7 @@
 — *Rejected:*
 - the modules' folders at the root, `<name>/`: the root would mix the modules with the service folders, and the rule "a folder is a module" would need exceptions;
 - `modules/novatrail/<name>/`: an extra level for the sake of publishers that will not be here (О-9);
-- names with the explanation language, `olympiad-tasks-1-en`: they would decide О-2 before it is itself decided;
+- names with a language, `olympiad-tasks-1-en`: a module has its translations in it, under one ID;
 - an archive by ID and version, `novatrail+olympiad-tasks-1+1.2.0.tar.gz`: the name is held by a replacement rule, not by the content;
 - the packages of all the current versions in each release: copies that no entry names;
 - a package as loose files in a release — the argument above;
@@ -238,6 +173,7 @@
 - looking for a name on a sample with AI or an agent, and checking the sample only at the review of the pull request — the arguments above;
 - a check of a sample's validity of its own in CI of `modules`, and a command of the runner of `tutor`: the rules of validity would be written a second time. The rules of the eval set `modules` does not write itself either: "MUST NOT write a check of its own" ([contracts text](../spec/contracts/README.md));
 - the layout by task, `eval/<task id>/<id>.json`: the path would repeat the task's field and could diverge from it; by origin, `eval/synthetic/` and beside it: the path would repeat «кто писал» ("who wrote") and would divide people's samples into groups that are easier to match against one another;
+- saying in the documents and in the volunteer's form that GitHub Support may refuse to remove a person's name from what remains of a merged pull request, as its documentation lets it: the author keeps the texts as they are, and what keeps a name out is the check before the push;
 - letting in files starting with `.`: an unchecked sample in git; banning only a `.json` with a name starting with `.` in its path: a second rule on top of the layout, and a `.png` or a `.txt` under `eval/.drafts/` would pass;
 - the eval runner on all modules on every pull request and on a push to `main`: paid runs that change nothing.
 
@@ -249,40 +185,9 @@
 
 — *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
-## The tag `spec` v0.6.5
+## The move to `spec` v0.6.5
 
-**R06. `modules` stands on `spec` v0.6.5, the latest release of `spec`. The tag brings the first batch showing the solution to a learner of the category `adult` from the start of the attempt and a hint on request, and the graph the chain rule. The fix of a withdrawn version and version comparison it decides otherwise than the layout of the releases had, and the layout follows it. The rows «В реестр spec» of table 3 of RUN.md the session of `spec` finds itself.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.6.3 v0.6.5`, read 2026-11-02, with what `spec`'s cross-repository plan gives `modules`):
-  - **the release and CI** — the answers of `spec` to the questions of `api` on the layout of the release ([row В6 of the questions of `api` at d409351](https://github.com/altnovatrail/api/blob/d409351/RUN.md)):
-    - the name of a package's file in the release is derived from the index entry — without going through the release's files and without the REST API —, and the name itself is decided by `modules`. The recommendation of `spec` is an archive named by the hexadecimal part of `package_digest`, and `spec`'s card of `modules` repeats it. The name of the layout of the releases, `sha256-<hex>.tar.gz`, is the same hexadecimal part with the algorithm's name in front, and it stays: `modules` decides the name. To the question whether to write the layout down in the card or leave it a detail of `modules`, `spec` answered with a rule in the card and the name at `modules`. Whoever builds the address by the card's recommendation, not by the name of `modules`, would not find the archive, so the name and the two points of the card it decides went «в реестр spec»;
-    - a withdrawn newest version is fixed by a version above it by semver, not necessarily of the same major: an edit of the key is a major one. A ready fix comes out in the same release as the withdrawal, and the withdrawal does not wait for the fix. The layout of the releases said otherwise and follows the tag;
-    - a new version of a module is compared with each published version below it by semver, the withdrawn ones too, and a withdrawal does not free the skills' IDs. `modules` decides where CI takes the earlier versions from. The layout of the releases compared only with the newest and follows the tag;
-    - the card names two more points to decide when detailed — the name of a package's file and where CI takes a module's earlier versions from. Both are part of the layout of the modules in [architecture.md](architecture.md), and the layout of the releases decides them;
-  - **the first batch** — what the tag gives it:
-    - the solution is shown by a button — to a learner of the category `adult` from the start of the attempt, to a child from the fourth wrong answer — and showing closes the attempt with the outcome "solution shown". The key and the task's solution go to the device only when the attempt is closed by a correct answer or by showing. The request "Hint" before the first wrong answer gives "givens and unknown" and the task's technique, after it the words of the current rung once more, and "explain differently" gives the same rung in other words. A rung speaks of the first "not yet" answer slot in order ([format text](../spec/format/README.md)). The first application is tested by an adult, so they can open the solution of any task of the batch at once. A task with an item with a verdict requires a solution anyway;
-    - a skill graph is a chain when the module has at least two skills and each stands in a tier of its own. An extra link does not break the chain, and an anchor skill gives no tier. The app derives the label "sequential" from `skill_tiers` ([format text](../spec/format/README.md)). Whether the batch is sequential depends on its graph, which the first batch decides;
-    - "Step done" in format v0 does not read the work, and the exit condition of the last solving step leads nowhere, and the examples give it `none` ([format text](../spec/format/README.md)). The batch takes the solving steps from the format example, so this changes nothing for it;
-    - a later minor version of the format is to include an optional open field of a solving step, `description` — how to go by the step. This is a request of `app`, and while there is no field, `app` shows the step's name at the step;
-  - **the inbox of `spec`.** The rows «В реестр spec» of table 3 of this RUN.md the session of `spec` finds itself, by the recipe `just inbox`: the rows on `main` have arrived, and the rows of open pull requests are "on the way". The author no longer carries them. The recipe recognizes the mark regardless of case and only at the start of the question. So say both RULES.md and rule 2 of the template's RUN.md;
-  - **devcontainer** — the comments of the `toolchain` stage in the Dockerfile are true in a copy of any kind: Go is for the repository's code in Go, and in a copy without such code it is not used. So the comments about the Go module of `spec` and CodeQL are corrected;
-  - the other decisions of the tag — the carrying over of progress and an attempt without evidence, the API contracts on protobuf, and `app` giving the pictures to the canvas element by the function `media` from the device part — are about `api`, `learner-model` and `app`: the module gives them `retired_skills`, as before. They do not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.6.5, commit 1a99391. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.6.5. Which tags the repository stood on before is `git log -p -- spec`;
-  - the template: a three-way merge of the template v0.6.3 → v0.6.5 with CLAUDE.md, README.md, RUN.md, AGENTS.md and this file. Both templates were built by `new-repo-draft` of their own tag for `modules` of the kind `docs` in the session's folder. The tag and rule 2 of RUN.md changed, and the opening of the log is its own;
-  - `.devcontainer/` — the one that the recipe of `spec` v0.6.5 builds for `modules` of the kind `docs`. Only the comments of the Dockerfile changed, and the image from it is the same as at v0.6.3;
-  - the layout of the releases — the fix of a withdrawn version and the comparison with each published version;
-  - [architecture.md](architecture.md) — the purpose and boundaries, what is to decide and the layout of the modules in it, the checks of CI and the release;
-  - RUN.md — what the tag gave the first batch, and the tables of questions and of debt.
-
-— *Why now:* the first batch needs the solution shown at the learner's request, since the first application is tested by an adult. v0.6.5 is the latest release as of 2026-11-02 and immutable (`gh release view -R altnovatrail/spec`); `gh release verify v0.6.5 -R altnovatrail/spec` confirmed it by its attestation, and the tag is on commit 1a99391.
-
-— *Rejected:*
-- staying at v0.6.3 until the first batch: the batch would go without the solution shown on request, and it would rest on a layout of the releases that diverges from the tag;
-- v0.6.4: the comparison with each version and the name of a package's file are already in it, but the solution shown on request is not;
-- keeping the layout of the releases as it was, with the comparison only with the newest: a withdrawn version would be fixed only within its major, and a version below the newest would go uncompared;
-- carrying over the changes of the devcontainer selectively: the container of `modules` is the container of `spec`, and a difference would have to be recorded as a decision, and there is no reason for one.
-
-— *Consequence:* RUN.md; CLAUDE.md; README.md; `.devcontainer/Dockerfile`; [architecture.md](architecture.md).
+**R06. The move to `spec` v0.6.5 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
 ## The first batch
 
@@ -290,69 +195,28 @@
 
 — *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
-## The outcome of the detailing
+## What is to decide
 
-**R08. The detailing of `modules` is finished: every item of what is to decide when detailed, in [architecture.md](architecture.md), is decided — the layout of the modules, the volunteers' samples, MathTrail's olympiad maths and the layout of the samples in `eval/`. That part names only what is deliberately deferred and keeps each decided item under its number, with its gist and where its decision is described; the rest of the document is how it is built, and its table of what to build.**
+**R08. What is still to decide in the component is a part of its own of [architecture.md](architecture.md), which names only what is deliberately deferred and keeps each decided item under its number, with its gist and where its decision is described; the rest of the document is how it is built, and its table of what to build. Every item is decided.**
 - **What is to decide.** The items stand under their numbers: the archives of `docs/plan/` cite them. What was known and what was chosen from is the entry that decided each — what it rejected and why —, and the facts in it that no run checks are records of [sources.md](sources.md). A new item is the next free subsection; once decided, it names where its decision is described, and the decision moves to how it is built.
 - **What to build** is the table of what is still to build: the part, where it is described, the epic and what it waits for; what is built is the rest of how it is built, and a done epic leaves the table.
 - **The card.** The purpose and boundaries and how it is built, in [architecture.md](architecture.md), repeat or unfold what `spec`'s card of `modules` says, the authors' samples in the eval set included; a change of them that changes the card goes to `spec` as a row «В реестр spec».
-- **The epics** after it are the first content, the rest of the port and the eval sets, in this order: [plan/E2.md](plan/E2.md), [plan/E3.md](plan/E3.md), [plan/E4.md](plan/E4.md).
 
 — *Why:*
 - The goal of the detailing is a part of what is to decide that is empty or names what is deferred; the items' numbers are needed by the archives.
 - What was known and the options, kept word for word in the architecture, were a second copy of what each entry says it rejected and why, which every change drags after it; the facts in them that no run checks have their records in [sources.md](sources.md).
 - A done row in the table of what to build is a chronicle: what is built is the rest of how it is built, and how it came about the archives of `docs/plan/`.
-- The first content is everything the first application waits for; the rest of the port goes after the first batch, and the eval sets wait for the eval protocol, the volunteer's form and stage 2.
 
 — *Rejected:*
-- a move to `spec` v0.6.6 before the outcome: the outcome is made at the tag the repository stands on, and what v0.6.6 corrected needs no second row «в реестр spec»;
 - what was known and the options of each item, word for word, in how it is built: a second copy of the entries;
 - deleting the decided items: the links of the archives would break;
-- one epic for the first content and the port: the first application waits for the first batch, not for the rest of the port;
-- the table of what to build as a table of every epic with its done rows: a second copy of how it is built and of the archives;
-- the eval sets inside the first content: neither the protocol, nor the form, nor the runner was there.
+- the table of what to build as a table of every epic with its done rows: a second copy of how it is built and of the archives.
 
 — *Consequence:* [architecture.md](architecture.md) — what is to decide, how it is built and what to build.
 
-## The tag `spec` v0.9.3
+## The move to `spec` v0.9.3
 
-**R09. `modules` stands on `spec` v0.9.3, the latest release of `spec`. It records the answers to all the rows «в реестр spec» of this repository, and the rows left table 3 of RUN.md. The tag brings format 0.3 with the rules of version comparison, the eval protocol and the form of withdrawals `$defs/withdrawals`, and the layout of the releases and the samples in the eval set follow it. The layout of `eval/` that the protocol left to `modules` is flat.** The move is a task of its own, separate from other work, done before the first batch.
-- **What the tag decided for `modules`** (`git -C spec diff v0.6.5 v0.9.3`, read 2026-11-06, with what `spec`'s cross-repository plan gives `modules`):
-  - **the answers to the rows of table 3 of RUN.md:**
-    - the list of `paths` of the kind `modules` is held by the release template of `.github`, and the release of [architecture.md](architecture.md) and the layout of the releases refer to it. The template on `main` of `.github` does not carry it yet ([`docs/architecture.md` of `.github` at af40f94](https://github.com/altnovatrail/.github/blob/af40f94/docs/architecture.md));
-    - `build` writes the package as files, and the archive is put by the recipe of `modules`; the form of withdrawals is `$defs/withdrawals` of the index's schema; a new version is compared with each published version, and across a format transition by the places that the format keeps in all versions. An earlier answer — "a comparison with the newest is enough, and across a transition only the raise of the version and the review" — `spec` cancelled;
-    - what the gate of `sim` includes `sim` decides, until then the graph, and a format transition goes without the simulator. The checks of CI in [architecture.md](architecture.md) already hold this;
-    - the volunteer's form is П-12, П-16 and П-18 and an epic of `spec`'s plan; the eval-set organizer is a term of `spec`'s glossary;
-    - the eval protocol: the closed schema of a sample, PNG of crops without ancillary chunks, a check without a key by the recipe of `spec` `sample-check`, the eval set is each `.json` under `eval/`, and the layout is the repository's own. An edit of `eval/` does not change the module's version ([format text](../spec/format/README.md)). The samples in the eval set follow it, with the layout of `eval/`. The rules of the eval set that `sample-check` does not check went «в реестр spec»;
-    - the order of admitting a new model: the runner's rule of the samples in the eval set already holds it;
-    - `spec` names 705 tasks of standalone at commit 89986bc and 33 templates with solvers, the tasks' solvers out of the module, and the bindings of the answers as the port of standalone decides them;
-    - the module of olympiad maths no longer waits for О-10, which keeps for the lawyer attribution for an idea or a kind of task, and wording that a model wrote. The sources of the ideas can be named voluntarily only outside the module: `NOTICE` holds only what the licenses require ([format text](../spec/format/README.md); sources 7.5 spec);
-    - `spec`'s card of `modules` names the archive `sha256-<hex>.tar.gz`, where CI takes the earlier versions from, the port, the first batch and the authors' samples in the eval set, and has nothing more to decide when detailed;
-    - the explanations of the module of olympiad maths are in English, by О-2;
-    - `spec`'s card of `engine` holds a lesson per skill and band, and the proposal of `modules` to `engine`: a lesson's band is the band of its tasks, and the order of lessons of different bands is not held;
-  - **format 0.3**: one dialect of go.starlark.net for all the format's Starlark, the rules of version comparison, the places of the package that every version keeps, and the index rule `module-index.version-above` ([format text](../spec/format/README.md)). The first batch is written in 0.3. It has neither templates nor predicates, so the move does not change its list. While the format is v0, a module's move to a new format version is the major part of its version;
-  - **`module-kit`** — the releases of line 0.2, from `v0.2.0`, carry format 0.3 in code and the commands `check`, `build`, `index` and `diff`, and from `v0.2.1` also `open`. The form of the call of each command is held by the architecture of `module-kit`, and the recipes of `modules` follow it and check the call with their tests ([the architecture of `module-kit` v0.2.3](https://github.com/altnovatrail/module-kit/blob/v0.2.3/docs/architecture.md)). The first content has nothing more to wait for;
-  - **devcontainer** — the base image `devcontainers/base` 3.0.12 by digest and buf 1.75.0 in the `toolchain` stage: buf formats and checks the protobuf contracts of `spec`. `modules` has no contracts of its own, but the recipe `sample-check` needs buf of the `toolchain` stage: it checks a sample file against the image that buf builds from the submodule's `contracts/`, without the network and without a key ([contracts text](../spec/contracts/README.md)). The container in CLAUDE.md is "Node.js, Go, buf and just";
-  - the other decisions of the tag — own key, deployment configuration, observation, rubric, accessibility, translations, interface languages, admission table, the contract `app` ↔ `api` and reason codes — are about other components. They do not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.9.3, commit 0b614d6. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.9.3. Which tags the repository stood on before is `git log -p -- spec`;
-  - the template: a three-way merge of the template v0.6.5 → v0.9.3 with CLAUDE.md, README.md, RUN.md, AGENTS.md and this file. Both templates were built by `new-repo-draft` of their tag for `modules` of the kind `docs` in the session's folder. What changed is the tag, the container in CLAUDE.md and the Dockerfile, and the opening of the log is its own;
-  - `.devcontainer/Dockerfile` — the one that the recipe of `spec` v0.9.3 builds for `modules` of the kind `docs`, and the move introduces no differences from the template. The image was built after Rebuild Container 2026-11-06: `buf --version` — `1.75.0`, `go version` — `go1.27.3`, `claude --version` — a version number;
-  - the layout of the releases and the samples in the eval set, with the layout of `eval/`;
-  - [architecture.md](architecture.md) — the status, the purpose and boundaries, what is to decide with the layout of `eval/` as a new item, and how it is built and its sources;
-  - README.md — the status: the detailing is finished, format 0.3;
-  - RUN.md — the epics for later: the first content waits for nothing, and the eval sets have the eval protocol; table 3 holds only the new row on the rules of the eval set; the immutable releases and the ruleset of the tags `v*` were set on 2026-11-06, as rule 4 of RUN.md allows after a warning.
-
-— *Why now:* the first batch waits for nothing more: the CLI of `module-kit` of line 0.2 is out, and it reads format 0.3 and only it. At v0.6.5 the first batch would be written in 0.2, and this CLI would reject it, and CI would compare versions without the format's rules. v0.9.3 is the latest release as of 2026-11-06 and immutable (`gh release view -R altnovatrail/spec`); `gh release verify v0.9.3 -R altnovatrail/spec` confirmed it by its attestation, and the tag is at commit 0b614d6.
-
-— *Rejected:*
-- v0.6.6, which the plan named before: it answered only some of the rows, and it has neither format 0.3 nor the eval protocol, and before the first batch a second move would be needed;
-- v0.9.0–v0.9.2: the line is the same, but the move takes the latest release;
-- a task of the move in table 1 under a new number: there was no current epic, and the tasks of an epic are written when the author chooses it. This entry records the move;
-- leaving the layout of `eval/` open until the eval sets: the synthetic samples and the authors' samples may come even before the volunteer's form;
-- carrying over the changes of the devcontainer selectively: the container of `modules` is the container of `spec`, and a difference would have to be recorded as a decision, and there is no reason for one.
-
-— *Consequence:* RUN.md and `run/`; CLAUDE.md; README.md; `.devcontainer/Dockerfile`; [architecture.md](architecture.md).
+**R09. The move to `spec` v0.9.3 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
 ## The container and CI
 
@@ -415,7 +279,7 @@
   - `_unpack` — on archives that the tests build with `tar`: a regular package, names with `./`, a symbolic and a hard link, paths outside the folder, a missing file, a file twice, an empty archive, not an archive, the folder already exists;
   - `_modules-check` — on releases that the tests build with the real `module-kit` — `build` and `index --first`: the same version with the same digest, the same version with another — `module-version.above`, a new version, no package of a version from the index — code 2, a module that the index does not name, `--first`, none or both of `module-index.json` and `first`. The form of the call and the greatest code — `diff` with codes 2 and 1 for different modules — are held by the stub.
 
-  The tests do not touch the signature and the network: `release-verify` is held by the tests of `spec`, and `git ls-remote`, `_fetch` and `_published` run in CI for real. By hand on 2026-11-06: `_published` without a release writes `first`, `_fetch` gives code 0 on the `SHA256SUMS` of `module-kit` v0.2.3 and 1 on a file that is not in the release. Until the first release CI takes the path without a release, and the path with an index for the first time on the first pull request after the first release.
+  The tests do not touch the signature and the network: `release-verify` is held by the tests of `spec`, and `git ls-remote`, `_fetch` and `_published` run in CI for real.
 
 — *Why:*
 - **The greatest tag from `git ls-remote`**: the tags `v*` are set only by a release, and the ruleset `v-tags` holds them. This is how `release-verify` reads the releases of `.github` too: through git, without the REST API and without a token. The count is by numbers, not by text: `v0.10.0` is newer than `v0.9.9`.
@@ -434,7 +298,7 @@
 - failing on a tag without an index, as on any failure: the tag cannot be deleted, and CI would stand until a manual intervention in `.github` or the settings;
 - taking the newest tag without asking for the index and failing without it — the argument above.
 
-— *Consequence:* `justfile`; `test/published.test.mjs`; `.github/workflows/ci.yml` — the comment of the job "Modules"; CLAUDE.md; [architecture.md](architecture.md) — the checks of CI, what to build and the sources.
+— *Consequence:* `justfile`; `test/published.test.mjs`; `.github/workflows/ci.yml` — the comment of the job "Modules"; CLAUDE.md; [architecture.md](architecture.md) — the checks of CI.
 
 ## The port of standalone's tasks
 
@@ -452,18 +316,17 @@
 
 ## No module of school maths for grade 3
 
-**R15. `modules` holds no module of school maths for grade 3: `novatrail/grade-3-math`, a module on a workbook, has left `modules/` whole, with its eval set. The first slice is the course Olympiad Maths, grades 1–6, with the module of the check board beside it. Its published versions stay in the releases that carry them, and none is withdrawn.**
-- **What left with it:** its folder, `modules/grade-3-math/`, and the copies of it that two tests made: the test of `just synthetic` with the generator of the stage and the tests of `just eval-match` with it now draw their samples of `check-board`, `chain-1` and `equation-1` on a sheet, with the tag of the release that first carried that module.
-- **What stays:** the archives of its versions in the releases, which are immutable. A release builds the package of every module in `modules/` alone, so the next index no longer names it, and `api` deletes the learners' data of it after the deployment that takes that index.
+**R15. `modules` holds no module of school maths for grade 3: there is no `novatrail/grade-3-math`, a module on a workbook. The first slice is the course Olympiad Maths, grades 1–6, with the module of the check board beside it. Its published versions stay in the releases that carry them, and none is withdrawn.**
+- **What stays:** the archives of its versions in the releases, which are immutable. A release builds the package of every module in `modules/` alone, so the index does not name it.
 
-— *Why:* the platform no longer shows the module on Home and drops the page of a workbook and the old task screen: every task of a module is solved on the sheet of a task from paper. A module whose every task is a workbook page has no canvas left in the platform to be solved on.
+— *Why:* the platform has no page of a workbook: every task of a module is solved on the sheet of a task from paper. A module whose every task is a workbook page has no canvas in the platform to be solved on.
 
 — *Rejected:*
-- keeping the module: CI would check, build and gate content that no learner can open;
+- the module kept in `modules/`: CI would check, build and gate content that no learner can open;
 - writing it anew on a sheet: another module, with its pages, lessons and worked examples written again, which the first slice does not need — maths has olympiad maths;
 - withdrawing its published versions: a withdrawal names a wrong key, a leak of an answer or unsuitable content, and these versions have none of them; a version not shown needs no mark.
 
-— *Consequence:* `modules/grade-3-math/`; `test/synthetic.test.mjs` and `test/eval-match.test.mjs`; [architecture.md](architecture.md) — the purpose and boundaries and the repository's tree; CLAUDE.md; README.md.
+— *Consequence:* `modules/`; [architecture.md](architecture.md) — the purpose and boundaries and the repository's tree; CLAUDE.md; README.md.
 
 ## Short essays
 
@@ -471,9 +334,9 @@
 
 — *Consequence:* nothing in the repository; the published versions of `novatrail/english-essays` keep what it made, in the releases.
 
-## The first release
+## The release
 
-**R17. The releases of `modules` go in a line of their own, `RELEASE_LINE` of `.github/workflows/release.yml`, and the first was `v0.1.0` of the line `0.1`. The own `release.yml` calls the shared `release.yml` of `.github` by the SHA of the release it names, with `previous-file: module-index.json`, and makes a dry run of the release on every pull request from a branch of the repository, publishing nothing. The recipe `release-files VERSION PREVIOUS` builds all the modules, builds the index with the command `module-kit index` and puts an archive only for a package whose entry names this release; the archive is the same byte for byte on any runner.** What the release carries and what its files are called is the layout of the releases; this entry is how it is built.
+**R17. The releases of `modules` go in a line of their own, `RELEASE_LINE` of `.github/workflows/release.yml`. The own `release.yml` calls the shared `release.yml` of `.github` by the SHA of the release it names, with `previous-file: module-index.json`, and makes a dry run of the release on every pull request from a branch of the repository, publishing nothing. The recipe `release-files VERSION PREVIOUS` builds all the modules, builds the index with the command `module-kit index` and puts an archive only for a package whose entry names this release; the archive is the same byte for byte on any runner.** What the release carries and what its files are called is the layout of the releases; this entry is how it is built.
 - **The line and the number** — `RELEASE_LINE` in the `env` of `release.yml`, as in the template of `.github` and in `canvas` ([`docs/architecture.md` of `.github` at af40f94](https://github.com/altnovatrail/.github/blob/af40f94/docs/architecture.md); [`release.yml` of `canvas` at 134ece3](https://github.com/altnovatrail/canvas/blob/134ece3/.github/workflows/release.yml)). The number is the tag of the repository itself, not a version of a module or of the format.
 - **`release.yml`** — by the template of `.github`. The list `paths` is the release's of [architecture.md](architecture.md): the template has no kind `modules` ([`docs/architecture.md` of `.github` at af40f94](https://github.com/altnovatrail/.github/blob/af40f94/docs/architecture.md)). The shared release builds the files in the stage `toolchain-core` of `.devcontainer/Dockerfile`, which holds `module-kit`, from the Dockerfile and with no cache ([`release.yml` of `.github` v0.1.31](https://github.com/altnovatrail/.github/blob/v0.1.31/.github/workflows/release.yml)); it signs them eight at a time and checks the release's files by one `gh release verify` ([`release.yml` of `.github` v0.1.30](https://github.com/altnovatrail/.github/blob/v0.1.30/.github/workflows/release.yml)).
 - **The dry run on a pull request** — the trigger `pull_request` and `publish: ${{ github.event_name != 'pull_request' }}`, as in `canvas`. The shared release builds the files from `git archive` in that stage, signs and checks them, but does not publish them. The run after CI on `main` goes only if CI is green. A pull request from a fork skips the dry run: it is not given `id-token`, and without it there is no signature. The dry run is not in the ruleset of `main`.
@@ -483,7 +346,7 @@
   - `build` of each module, then `index` in the form of the call that `module-kit` documents, in a temporary folder;
   - the archive — for a package whose entry names `VERSION`, after checking `package_digest` against the sha256 of the bytes of `inventory.json` and the make-up of the package: three files and the folder `device/`, nothing more;
   - the root `LICENSE`; `dist/` is put in place whole, and a refusal does not leave it behind. `dist/` is in `.gitignore`.
-- **The archive** — GNU tar `--format=gnu --sort=name --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --mtime=@0`, the entries `inventory.json`, `server.json`, `device.json` and `device/`, without `./`, then `gzip -n -9`, as `tutor` builds its archive ([the recipe `release-files` of `tutor` at 49aa449](https://github.com/altnovatrail/tutor/blob/49aa449/justfile)). The files of the first release matched those of the local dry run by sha256, and `release-verify` accepted all five of them.
+- **The archive** — GNU tar `--format=gnu --sort=name --owner=0 --group=0 --numeric-owner --mode=u=rwX,go=rX --mtime=@0`, the entries `inventory.json`, `server.json`, `device.json` and `device/`, without `./`, then `gzip -n -9`, as `tutor` builds its archive ([the recipe `release-files` of `tutor` at 49aa449](https://github.com/altnovatrail/tutor/blob/49aa449/justfile)).
 - **An unchanged module** does not change its entry and gets no archive. If since the previous release only `justfile` or `release.yml` changed, the release carries the same index and `LICENSE`: the price the layout of the releases accepts.
 
 — *Why:*
@@ -499,63 +362,15 @@
 - only a local dry run — the argument above;
 - an archive of each package in each release: copies that no entry names.
 
-— *Consequence:* `.github/workflows/release.yml`; `justfile` — `release-files`; `test/release-files.test.mjs`; `.gitignore`; [architecture.md](architecture.md) — the repository's tree, the release and what to build; README.md and CLAUDE.md.
+— *Consequence:* `.github/workflows/release.yml`; `justfile` — `release-files`; `test/release-files.test.mjs`; `.gitignore`; [architecture.md](architecture.md) — the repository's tree and the release; CLAUDE.md.
 
-## The tag `spec` v0.9.5
+## The move to `spec` v0.9.5
 
-**R18. `modules` stands on `spec` v0.9.5, the latest release of `spec`. That release records the answers to three rows «в реестр spec» of this repository, and the rows left table 3 of RUN.md. The tag decides the gate of `sim` in CI of `modules`: everything that the simulator reads from the package, without bands; the layout of the releases took it. The tag changes neither the format, nor the template, nor the container.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.9.3 v0.9.5`, read 2026-11-07, with what `spec`'s cross-repository plan gives `modules`):
-  - **the answers to the rows of table 3 of RUN.md:**
-    - the recipe `sample-check` will have a mode for a module's eval set — the module's ID and the files of its `eval/`, the purpose `PURPOSE_EVAL_SET`, markup, the source `modules` with this ID and different sample IDs. An epic of `spec` writes it, and CI of `modules` calls it on the `eval/` of each module from the tag where the mode comes out, before the first sample in `eval/`. This is the epic of the eval sets and the samples in the eval set of [architecture.md](architecture.md);
-    - the explanations of all three modules of the slice are in English, and О-2 stays about the decimal comma and about the modules after the slice;
-    - the format has no place for a reminder not to write names but the text of the statement, and who shows it is the platform's to decide. The platform puts no reminder before Check of an essay, and the statements of `english-essays` hold none;
-  - **the gate of `sim`**: `sim` is run when what the simulator reads from the package has changed — this is decided by the command of `sim` "has it changed" —, on the pull request's package, with invariants and absolute thresholds, without bands. A pull request that changes the tag of `sim` runs all the modules, and a format transition goes without the simulator. Until the first tag of `sim` there is no gate, and `sim` waits, for its first tag, for published packages of `modules` — they exist since `v0.1.0`;
-  - **synthetic samples in the eval set**: a file that the samples page of `canvas` did not write writes `canvas_version` `0.0.0` and `text_set_version` `none`, and `sample-check` requires this of a synthetic sample. There are no samples in the modules' `eval/` yet; this rule is for the epic of the eval sets;
-  - **the release of `modules` in the gate file of `sim`**: the gate file names the release of `modules` by its tag and the digest of its `module-index.json`, and the packages by their digests. For the releases of `modules` this is one more reader, in the purpose and boundaries of [architecture.md](architecture.md);
-  - the other decisions of the tag — the engine's inputs and the first versions of the libraries — are about other components. They do not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.9.5, commit 86f442a. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.9.5. Which tags the repository stood on before is `git log -p -- spec`;
-  - the template: `repo-template`, `tools/new-repo`, `.devcontainer`, `justfile`, RULES.md and `format/` did not change from v0.9.3 to v0.9.5 (`git -C spec diff --stat`), so the move requires neither a merge of the template nor a rebuild of the container;
-  - the layout of the releases — the gate of `sim`;
-  - [architecture.md](architecture.md) — the status, the purpose and boundaries, what is to decide, the checks of CI, the opening of how the release was decided, the samples in the eval set and what to build;
-  - RUN.md — the epics for later: the eval sets have the mode of `sample-check` and the rule of synthetic samples; table 3 — the three rows are closed, and one new row «в реестр spec» asks what the review of a format transition holds; table 4 — the gate of `sim` by the tag, and a new row: until the eval-set mode of `sample-check` there are no samples in `eval/`.
+**R18. The move to `spec` v0.9.5 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
-— *Why now:* v0.9.5 is the latest release as of 2026-11-07, immutable (`gh release view -R altnovatrail/spec`), and `gh release verify v0.9.5 -R altnovatrail/spec` accepted it. Without the move `modules` would write the gate of `sim` by the question's old text, and three rows would hang open, though the answer to them already exists.
+## The move to `spec` v0.9.8
 
-— *Rejected:*
-- v0.9.4: it answers the eval-set mode of `sample-check`, but neither the language nor the reminder, nor the gate of `sim`, and the move takes the latest release;
-- a task of the move in table 1 under a new number: there was no current epic. This entry records the move.
-
-— *Consequence:* RUN.md and `run/`; CLAUDE.md; README.md; [architecture.md](architecture.md).
-
-## The tag `spec` v0.9.8
-
-**R19. `modules` stands on `spec` v0.9.8, the latest release of `spec`. That release records the answers to all the rows «в реестр spec» of this repository, and no questions are left in table 3 of RUN.md. The rule of the order of lessons and the format example took up what `english-essays` had already done, the review of a format transition keeps unchanged everything that the simulator reads, and the layout of the releases took it. The tag changes neither the template nor the container.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.9.5 v0.9.8`, read 2026-11-08, with what `spec`'s cross-repository plan gives `modules`):
-  - **the answers to the rows of table 3 of RUN.md:**
-    - an epic of `spec` gives the rule of a workbook page and a worked example with the canvas `workbook` — the lines of the example with boxes, and the demo fills the boxes step by step — in one format version. Until it, `grade-3-math` goes without worked examples;
-    - the format's order of lessons: a lesson that names a skill and its prerequisite goes after the lessons of what the prerequisite waits for, but not after the lesson of the prerequisite itself, and a lesson that must go after the lesson of a skill names only the skills that wait for it. The example `essays-for-adults.yaml` is now `skills: [endings]`, like the lesson `writing-about-a-day`;
-    - the same epic of `spec` gives a lesson's explanation an optional part, "a list of steps", by a minor change — the texts in order, the app draws the numbers, and the search for numbers does not see them. Until it, the steps of a method are paragraphs without numbers;
-    - one text for all ages works when the sentences are simple, and where the topic is different, `age_categories` is enough; the module does not yet ask for texts of its own by style (О-23);
-    - in a format transition nothing of what the simulator reads from the package is changed, but how it is written down, and the review of `modules` holds this; that is changed by a separate pull request after the transition, with the simulator;
-  - **lessons in the engine**: the proposal of `modules` on the band of a lesson is accepted — the band of a lesson is the set of the bands of its tasks, a lesson without tasks suits any band, and a lesson of another band does not hold the order. Lessons whose skills are not all `verdict` go by the graph, and where the graph gives no order, by the lesson's ID. This is how the lessons of `english-essays` go — the set of short essays of [architecture.md](architecture.md);
-  - **the report of the eval runner** is checked by the recipe of `spec` `report-check`, which an epic of `spec` writes, and CI of `modules` calls it on the reports that it reads, from the same release. This is the epic of the eval sets;
-  - **images in production**: the platform's rule in RULES.md — an image that runs in production is a static Go binary on distroless, and NovaTrail publishes no images. `modules` has neither a service nor an image, so the rule does not touch it;
-  - the other decisions of the tag, the edits of the contract `cause.proto` and of the glossary are about other components. They do not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.9.8, commit b1fbc61. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.9.8. Which tags the repository stood on before is `git log -p -- spec`;
-  - the template: `repo-template`, `tools/new-repo`, `.devcontainer`, `justfile` and `tools/toolchain` did not change from v0.9.5 to v0.9.8 (`git -C spec diff --stat`), so the move needs neither a merge of the template nor a rebuild of the container. RULES.md got one item — above —, and the text of the format one phrase on the order of lessons, without a new format version, and this edit does not touch the modules;
-  - the layout of the releases — the review of a format transition;
-  - [architecture.md](architecture.md) — the status, what is to decide, the checks of CI, the samples in the eval set, the first batch, what to build and the set of short essays;
-  - RUN.md — table 2: the epic of the eval sets has `report-check`; table 3 — all its rows are closed, and there are no questions in it; table 4 — the gate of `sim` has the review of a transition.
-
-— *Why now:* v0.9.8 is the latest release as of 2026-11-08, immutable (`gh release view -R altnovatrail/spec`), and `gh release verify v0.9.8 -R altnovatrail/spec` accepted it. Without the move the rows of table 3 would hang open, though the answer to them already exists, and the layout of the releases would name only the graph in a format transition.
-
-— *Rejected:*
-- v0.9.6 or v0.9.7: the move takes the latest release;
-- a task of the move in table 1 under a new number: there was no current epic. This entry records the move.
-
-— *Consequence:* RUN.md and `run/`; CLAUDE.md; README.md; [architecture.md](architecture.md).
+**R19. The move to `spec` v0.9.8 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
 ## The rest of the port
 
@@ -571,44 +386,13 @@
 
 — *Consequence:* nothing in the repository; the published versions of `novatrail/olympiad-math` keep what it made, in the releases.
 
-## The tag `spec` v0.9.9
+## The move to `spec` v0.9.9
 
-**R23. `modules` stands on `spec` v0.9.9, the latest release of `spec`. That release records the answers to all the questions «в реестр spec» of epic E3, and no questions are left in table 3 of RUN.md. The trap catalog of the ported olympiad maths is now the format example word for word, without exceptions. The tag changes neither the template, the container, the format nor `module-kit`.** The move went on the epic's branch `e3`, before the epic's release.
-- **What the tag decided for `modules`** (`git -C spec diff v0.9.8 v0.9.9`, read 2026-11-08):
-  - **the questions of table 3 of RUN.md** — each answered:
-    - the scope of the port: 753 tasks of standalone — the first batch at 89986bc, the other 726 at 42b4408, — and 39 templates;
-    - the advice of `wrong-parity` and `time-unit-mixup` of the example `number-puzzles` — now in the words that the module already wrote, by an editorial change of the example without a new format version. Of a number in a text of the whole module `module-kit` will warn, without refusing; v0.2.3, on which CI stood, did not do this yet, and the modules of `modules` have no such numbers;
-    - `part-whole-swap` has in `skills` `fractions-parts`, `percent-basic` and `ratio-sharing`, `percent-wrong-base` only `percent-basic`, and their descriptions are by the tasks of standalone at 42b4408;
-  - **Т-38 spec** — a new open question of `spec`: how the inbox triage sees the rows «в реестр spec» from an epic's branch. Until it is answered, they are recorded on the author's word. This does not change the documents of `modules`;
-  - **the documents check** takes the name of a NovaTrail repository after a number or a section as a suffix of the citation wherever a word boundary follows it. `docs-check-repo` at v0.9.9 accepts the documents of `modules` without edits;
-  - the rest — the incoming rows of other repositories, the tables of the RUN.md of `spec` and COORDINATION.md — does not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.9.9, commit fa5da0b. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md) is v0.9.9;
-  - the ported module's `traps.yaml` — the entries `part-whole-swap` and `percent-wrong-base` from the example of v0.9.9, and the header: the catalog is the example word for word. The module stays 0.1.1: no release has put it out yet, and `module-kit diff` still names the change minor;
-  - the template: `repo-template`, `tools/new-repo`, `.devcontainer`, `justfile` and `tools/toolchain` did not change from v0.9.8 to v0.9.9 (`git -C spec diff --stat`), nor did RULES.md, so the move needs neither a merge of the template nor a rebuild of the container;
-  - RUN.md — table 3: its questions are closed, and none is left.
-- **The trap `twelve-hours-off`.** The kind `time` does not read the slip of the 12-hour dial and leaves it to a trap of the module, and `time-unit-mixup` is "Mixed up hours and minutes, or counted 100 minutes in an hour", with the advice to count the minutes by the dial, not the hours after noon. So the catalog has an entry of its own for the slip, by the name that the format's vector `vectors/verdicts/time/hours-and-minutes.yaml` gives it: `twelve-hours-off`, `skills: [time-clocks]`, right after `time-unit-mixup`, with no numbers in its texts, as a text of the whole module has none — "Wrote an afternoon or evening time as a clock face shows it, counting the hours again from noon" and "After noon the hours of the day go on counting, so add the hours from midnight to noon to the hour on the clock face". The format example carries the same entry in the same place, so the catalog stays the example word for word. The run's module `_port-survey` and the module of `test/port.test.mjs` take the catalog of the ported module, not of the example: the converter writes the trap IDs of this catalog.
+**R23. The move to `spec` v0.9.9 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
-— *Why now:* before the epic's release, so the second release carries the trap catalog that `spec` accepted. v0.9.9 is the latest release as of 2026-11-08, immutable, and `gh release verify v0.9.9 -R altnovatrail/spec` accepted it.
+## The move to `spec` v0.9.10
 
-— *Rejected:* the move after the release — the release would carry the `skills` of traps that `spec` had already corrected, and the package of the ported olympiad maths 0.1.1 would not match the format example; a task of its own for the move — the move went inside the epic, and this entry records it; `time-unit-mixup` for the slip of the 12-hour dial — the learner would get advice not about their slip.
-
-— *Consequence:* the words of `wrong-parity` and `time-unit-mixup` are no longer the catalog's departures from the example. RUN.md; CLAUDE.md; README.md; [architecture.md](architecture.md); the ported module's `traps.yaml`; `justfile` — `_port-survey`; `test/port.test.mjs`.
-
-## The tag `spec` v0.9.10
-
-**R24. `modules` stands on `spec` v0.9.10, the latest release of `spec`. The tag changes only the eval protocol — the runner's report and the reading observation, — and `modules` has neither reports nor samples yet. It changes neither the template, the container, RULES.md, the format nor `module-kit`, and there are no edits here besides the tag.** The move went before the guard of the eval set was written.
-- **What the tag decided** (`git -C spec diff v0.9.9 v0.9.10`, read 2026-11-08):
-  - **the runner's report:** the cause `UNCHECKED_CAUSE_CHECK` — the slot check gave no verdict on a valid observation: the predicate failed, returned not a `bool`, or reached the limit of steps or of time. The measure "Unchecked" puts it on the task, not on the model. An observation with a value not in UTF-8 is not an observation. The modules of `modules` have no predicates, and CI reads the runner's reports only with the runner;
-  - **what `spec` planned:** the recipe `report-check <report>… [--samples <sample>…]` and the mode `sample-check --eval-set <module ID> <file>…`, which the eval sets of this repository wait for, and gopls from the lock file in the template of the kind `go`. None of this was out yet: the tag only plans them;
-  - the rest — the incoming rows of other repositories, the tables of the RUN.md of `spec` and COORDINATION.md — does not change the documents of `modules`.
-- **What changed here:** `spec/` — at v0.9.10, commit c953d22; the tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md). `repo-template`, `tools/new-repo`, `.devcontainer`, `justfile`, `tools/toolchain`, RULES.md and `format/` did not change from v0.9.9 to v0.9.10 (`git -C spec diff --stat`), so the move needs neither a merge of the template nor a rebuild of the container. The questions on format 0.4 remain in table 3 of RUN.md: the tag does not answer them.
-
-— *Why now:* the guard of `eval/` and the requests on the eval sets are written on the latest `spec`. v0.9.10 is the latest release as of 2026-11-08, immutable, and `gh release verify v0.9.10 -R altnovatrail/spec` accepted it.
-
-— *Rejected:* waiting for the release of `spec` with the eval-set mode — the move to it is work of its own anyway, and until then the epic would go on an old `spec`; a task of its own for the move — this entry records it.
-
-— *Consequence:* CLAUDE.md; README.md; RUN.md; [architecture.md](architecture.md).
+**R24. The move to `spec` v0.9.10 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
 ## The guard of the eval set
 
@@ -647,83 +431,44 @@
 
 — *Consequence:* `justfile` — `eval-check`, `eval-match`, `_match-synthetic`, `_match-people`, `_pinned-module-kit`, `_generator`; `.github/workflows/ci.yml`; `test/eval-check.test.mjs`, `test/eval-match.test.mjs`, `test/synthetic.test.mjs`, `test/helpers.mjs`; `.claude/rules/eval.md`; CLAUDE.md; [architecture.md](architecture.md) — the checks of CI and the samples in the eval set.
 
-## The requests to E5
+## The viewing of a sample and the synthetic ones
 
-**R26. The eval-set organizer and the module's author view a sample before the push with the samples page of `canvas`, by the mode "open a file": the same build without the network shows the strokes of the final geometry, the crops and the texts of the markup, changing nothing, saving nothing and calling no AI. The synthetic samples for the module's tasks the generator of `canvas` draws on the module package that `module-kit build` built at the commit where the samples land, with the source `modules`. `modules` asked `spec` for both by rows «в реестр spec», and `spec` took both as asked. No person's sample is added to `eval/` before such a viewing. The author's declaration on the page need not be asked for: `canvas` has taken it.**
-- **What was read** (2026-11-08: `canvas` — `main` 316349d, `spec` — v0.9.10 and `main` 219c3cf):
-  - neither `canvas` nor `spec` had a viewing of a sample file, and `spec` did not plan one. The protocol requires the organizer to look for a name in the markup too — the texts of the parts are published with the sample, "so the organizer looks for a name in them as on the sheet";
-  - the generator of synthetic samples of `canvas` — `src/eval/synthetic.ts`, the recipe `just synthetic` — drew 16 samples from the seeds 101–116 for the tasks of the file of open views of `tutor` v0.1.10, sheets and workbook pages, without essays. An eval-set sample of a module is a task of its own module with the source `modules` and the module ID, and the tag, the version and the package digest that it names "say only what it was made on, and are not compared": only the digest of the task's open view is checked;
-  - the author's declaration for the purpose «eval-набор» ("eval set") and the words «передать файл организатору eval-набора» ("pass the file to the eval-set organizer") `canvas` took as work of its own, by its move to `spec` v0.9.8;
-  - where the runner's report may lie, the protocol says: the run and the published report follow the provider's terms, and the open log of CI publishes what it prints.
-- **Viewing — the samples page of `canvas`.** `canvas` already reads this file and draws these strokes and crops, the page works without the network and does not call AI, and there is one implementation for everyone who adds samples. Until it opens a file, there is nothing to view a person's sample with, and such samples are not added to `eval/`. *Rejected:* a recipe of `spec` that writes a page from the file — `spec` holds contracts and checks, not an interface, and would draw the strokes a second time; a recipe of `modules`' own — a second reader and drawer of the protocol in a repository that has no code of the platform.
+**R26. The eval-set organizer and the module's author view a sample before the push with the samples page of `canvas`, by the mode "open a file": the same build without the network shows the strokes of the final geometry, the crops and the texts of the markup, changing nothing, saving nothing and calling no AI. The synthetic samples for the module's tasks the generator of `canvas` draws on the module package that `module-kit build` built at the commit where the samples land, with the source `modules`. No person's sample is added to `eval/` before such a viewing.**
+- **Viewing — the samples page of `canvas`.** The protocol requires the organizer to look for a name in the markup too — the texts of the parts are published with the sample, "so the organizer looks for a name in them as on the sheet". `canvas` already reads this file and draws these strokes and crops, the page works without the network and does not call AI, and there is one implementation for everyone who adds samples. *Rejected:* a recipe of `spec` that writes a page from the file — `spec` holds contracts and checks, not an interface, and would draw the strokes a second time; a recipe of `modules`' own — a second reader and drawer of the protocol in a repository that has no code of the platform.
 - **Synthetic samples — the generator of `canvas` on the commit's package:**
-  - the tasks and their open views — from the module package, as `module-kit build` writes it, at the commit where the samples land. The package is given to the generator by the call: this is a link of `canvas` with the module package already at stage 1;
-  - the sample writes the source `modules` — the module ID, the version and the digest of this package and the tag of the newest release of `modules`, since the commit's package has none and the tag is not compared, — `PURPOSE_EVAL_SET`, Apache-2.0, the ID from the seed and the markup;
+  - the tasks and their open views — from the module package, as `module-kit build` writes it, at the commit where the samples land. The package is given to the generator by the call;
+  - the sample writes the source `modules` — the module ID, the version and the digest of this package and the tag of the newest release of `modules`, since the commit's package has none and the tag is not compared: the tag, the version and the package digest that a sample names "say only what it was made on, and are not compared", and only the digest of the task's open view is checked —, `PURPOSE_EVAL_SET`, Apache-2.0, the ID from the seed and the markup;
   - the tasks and the seeds are named by the call. The ID is derived from the seed, and two samples of a set do not share an ID, so the call takes seeds that are not yet in the module's eval set, and the files land as `eval/<id>.json`;
   - the kinds of tasks — those that the generator draws, on a sheet.
 
   Why the commit and not a release: the runner of stage 2 runs a module whose package has changed, and a pull request that changes a task's open view remakes or removes its samples in the same pull request. With synthetic samples on the commit's package it remakes them, and the task is checked on synthetic samples at the same time as it changes. *Rejected:* the release's package — a pull request would remove the synthetic samples of exactly the task that it changes, until the next release; the generator as a library that a script of `modules` calls — a second wrapper of the code that draws from a seed, which stays with `canvas`; eval sets without synthetic samples — only people's samples.
-- **What CI prints from the runner's report**, and for which providers, is decided together with the runner: the providers' terms are not retold here, and they are read from the primary source then.
+- **What CI prints from the runner's report**, and for which providers, is decided together with the runner: the run and the published report follow the provider's terms, and the open log of CI publishes what it prints. The terms are not retold here, and they are read from the primary source then.
 
-— *Consequence:* [architecture.md](architecture.md) — the links of `canvas` and the samples in the eval set; RUN.md and `run/` — what the eval sets wait for.
+— *Consequence:* [architecture.md](architecture.md) — the links of `canvas` and the samples in the eval set; `justfile` — `synthetic`.
 
-## The tag `spec` v0.9.16
+## The move to `spec` v0.9.16
 
-**R27. `modules` stands on `spec` v0.9.16, the latest release of `spec`. With it `modules` takes the tools of the eval protocol: the recipe `report-check`, which came out in v0.9.12, and the eval-set mode `sample-check --eval-set`, which came out in v0.9.13. That release records the answers to all the questions «в реестр spec» of this repository, and table 3 of RUN.md is empty. The guard of `eval/` stays until a CI step with the mode takes its place. Format 0.4, with which `spec` answered, comes with a tag of the line 0.10.**
-- **What the tag decided for `modules`** (`git -C spec diff v0.9.10 v0.9.16`, read 2026-11-08, with the tables of the RUN.md of `spec`):
-  - **the eval-set mode:** `just -f spec/justfile sample-check --eval-set <module ID> <file>…` holds the files of `eval/` together — the purpose `PURPOSE_EVAL_SET`, the markup, the source `modules` with this ID and distinct IDs — without a package and without a key, on every pull request, and from a fork too. The debt of an eval set held by hands closes with the CI step that takes the guard's place;
-  - **`report-check`:** `just -f spec/justfile report-check <report>… [--samples <sample>…]`. The runner's reports CI reads with the runner;
-  - **the questions of table 3 of RUN.md** — where the answer to each lay:
-    - the four on the content of the port — format 0.4: a flag on a choice by hand only for options that are words; the check kind `time` — decided otherwise than `modules` recommended, which asked for time as a choice by the flag; placeholders in the path of a template's picture; the closed field `leading_question`. The format has no rules yet: `modules` takes them by the move to a tag of the line 0.10;
-    - the two on the eval sets — by the rows' recommendations: the synthetic samples — the generator of `canvas` on the commit's package, with the tag of the newest release of `modules` at the source; viewing — the samples page of `canvas`, by the mode "open a file". `canvas` does both by work of its own;
-  - **the format** — clarifications of 0.3 with vectors: the digest of the open view in the vectors, MP3 shorter than four bytes, long chains of non-starter Unicode characters, the frozen global values of a solver. The format version is the same. `just test` and `just modules-check` at v0.9.16 are green, but `modules-check` calls `module-kit` v0.2.3, pinned in the Dockerfile, and it does not hold these clarifications yet. Whether they touch the modules — for example, a solver that changes a global list — the move to a `module-kit` that implements them will tell;
-  - the rest — the inboxes of other repositories, the plans of `spec`, the tables of its RUN.md and COORDINATION.md — does not change the documents of `modules`.
-- **What changed here:**
-  - `spec/` — at v0.9.16, commit c495b88. The tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md);
-  - the template: `repo-template` of the kind `go` got gopls in the `devcontainer` stage and the settings of VS Code, and `tools/new-repo` their build. `modules` was then of the kind `docs`: the templates `new-repo-draft modules docs 3.10` of the tags v0.9.10 and v0.9.16 differ only by the tag, so the move requires neither a merge nor a rebuild of the container; `.devcontainer`, `tools/toolchain` and RULES.md did not change (`git -C spec diff --stat`). `modules` is of the kind `go` since its move to `spec` v0.18.3, since `tools/port` is Go: its devcontainer takes the Go extension, gopls from the lock file `.devcontainer/gopls/` and the plugin `gopls-lsp`, as the recipe of the template builds them;
-  - the guard's message and the comments on it — "while CI does not check the eval sets with `sample-check --eval-set`", and not "while `sample-check` has no mode": the mode exists. `justfile`, `test/eval-check.test.mjs`, `.github/workflows/ci.yml`, CLAUDE.md, README.md;
-  - RUN.md — table 3: its questions are closed, and it has none; table 2: the epic of the eval sets waits only for `canvas`, and the epic «Формат 0.4» is new, before the epic of the runner; table 4: the debt of an eval set held by hands names the mode;
-  - [architecture.md](architecture.md) — the status, the purpose and boundaries, what to decide, the samples in the eval set, the port of standalone and what to build.
+**R27. The move to `spec` v0.9.16 holds no decision of its own in force; what it brought is its commit and `spec`'s release.**
 
-— *Why now:* v0.9.16 is the latest release as of 2026-11-08, immutable, and `gh release verify v0.9.16 -R altnovatrail/spec` accepted it.
+## A move to a new version of the format
+
+**R28. A move to a new version of the module format is one pull request: the tag of `spec` that brings the version, the releases of `module-kit` and `canvas` that read it, and every module and the course, by `module_format_version`. The releases of `modules` go over to the next line with it, `RELEASE_LINE` of `release.yml`. While the format is v0 the move is a major part of the version of every module, and of the course: from 0.y.z the next major is 0.(y+1).0, from X.Y.Z with X from 1 on (X+1).0.0, as `module-kit diff` finds it against the newest release. The versions rise once, at the release.**
+- **What a move changes in a module** is how it is written in the new version, and what the version itself takes away; nothing that the simulator reads changes with it. What the new version lets a module hold comes by tasks of its own, in the same release or a later one.
+- **The course** has no parts of a version in the format, and takes the major as its modules do: a reader of the former version does not read its new one.
+- **`sim`** reads one version of the format too, but the gate passes over a move, so `SIM_TAG` may follow with the release of `sim` that reads the version.
+- **The entries of the former versions** stay in the index where they were published.
+
+— *Why:*
+- **Together:** `module-kit` reads one version of the format and refuses a module of another, and the tests of the recipes run on the examples and vectors of `spec/format/`: with the tag, the binary or the modules left behind, `just test` or `modules-check` is red.
+- **The next line:** the newest index carries packages that a reader of the former version does not read, and in 0.y an incompatible change is carried by the minor number.
 
 — *Rejected:*
-- v0.9.13–v0.9.15: the mode came out in v0.9.13, and `report-check` in v0.9.12, but the answers to the questions are recorded only in v0.9.16 (`git -C spec show <tag>:justfile`, 2026-11-08);
-- a CI step with the mode in this same move, instead of the guard: the move is the move, and the step is work of its own, with its own tests and review. There are no samples for the mode to check anyway until `canvas` has made the generator and the viewing, and the guard costs nothing until then;
-- a task of its own for the move: there is no current epic, and this entry records the move.
+- the tag of `spec` without the modules' format, or the modules without the tag — neither passes CI;
+- the former line with a patch release — a reader of the former version, which takes the newest of a line, would read none of the newest packages;
+- the course at a patch — a move of the format is no fix, and its readers change with it;
+- the content that the new version allows as a condition of the move — it is tasks with reviews of their own, and the move does not wait for them.
 
-— *Consequence:* the CI step is set up at once and calls the mode only for the modules that have samples in `eval/` — a call without a file stops `sample-check` with status 2, — and the samples wait for `canvas`. The epic «Формат 0.4» waits for a tag of `spec` of the line 0.10 and a `module-kit` with it. RUN.md; CLAUDE.md; README.md; [architecture.md](architecture.md); `justfile`; `.devcontainer/`.
-
-## The tag `spec` v0.12.0 and format 0.4
-
-**R28. `modules` stands on `spec` v0.12.0, the latest release of `spec`, and CI on `module-kit` v0.3.0, the first release with format 0.4. All three modules move to format 0.4 with versions 0.2.0, and only by the module manifest: they need no other edit to pass 0.4. The releases of `modules` move to the line 0.2, and the merge puts out v0.2.0 — the first release with packages of 0.4. What 0.4 gives the content — the word flag, the kind `time`, the pictures of instances, leading questions, lists of steps and examples on the workbook — stays for the epic «Формат 0.4».** The move went without an epic and a task.
-- **Why together.** `module-kit` v0.3.0 reads format 0.4 and only it, and refuses a module of 0.3 ([the decision log of `module-kit` v0.3.0](https://github.com/altnovatrail/module-kit/blob/v0.3.0/docs/decisions.md)). Since `spec` v0.10.0 the format's examples and vectors in `spec/format/` are 0.4, and the recipes' tests stand on them: at v0.12.0 with `module-kit` v0.2.3, 26 tests of 95 fail. So the tag of `spec`, the CI binary and the modules' format move in one pull request, as `spec` asks: `modules` after the release of `module-kit` with 0.4. The question to `spec` on the order of the two moves closes with it.
-- **What the tag decided for `modules`** (`git -C spec diff v0.9.16 v0.12.0`, read 2026-11-09):
-  - **format 0.4**, since `spec` v0.10.0 — the answers to this repository's requests: `notation: word`, the kind `time`, placeholders in the path of a template's picture, `leading_question`, the description of a step, the part `numbered_list` and a lesson's example on the workbook. The modules do not take them yet: this is the epic «Формат 0.4»;
-  - **the eval keys in CI:** the environment `eval` with a branch rule, the job eval with `id-token: write` and a check of the fork and the author as the first step. This is the runner of `tutor`, stage 2;
-  - privacy and consent, the format of the deployment configuration and the edit of admission — about other components and about the volunteer's form, which the epic of the runner waits for. They do not change the documents of `modules`.
-- **`module-kit` v0.3.0** — immutable, signed by the shared `release.yml` of `.github`, the linux sums in the `ARG` of `.devcontainer/Dockerfile`, and the forms of the call of `check`, `build`, `index` and `diff` the same as at v0.2.3 ([the release v0.3.0 of `module-kit`](https://github.com/altnovatrail/module-kit/releases/tag/v0.3.0)), so the recipes need no edit.
-- **The versions of the modules** — 0.2.0 for each: `module-kit diff` called the format transition major — "the module moves from version 0.3 of the format to 0.4", — and the next versions after the published one — "0.2.0 (major), 1.0.0 (major)". The modules stay in 0.y, like the format v0.
-- **The release line 0.2** — `RELEASE_LINE` in `.github/workflows/release.yml`. The newest index now carries packages of 0.4, which a reader of format 0.3 will not read, and in 0.y an incompatible change is carried by the minor number, as with the line 0.3 of `module-kit`. The entries of the versions 0.1.x stay in the index where they were published. A trial build `just release-files v0.2.0` over the index of `v0.1.4`, accepted by `release-verify`, gave three archives 0.2.0, and the former entries stayed in their places.
-- **The automatic releases v0.1.2–v0.1.4.** A merge that changes the release's paths — `justfile` among them — puts out a release after CI on `main`. So v0.1.2–v0.1.4 came out, with the guard of the eval set, the move to `spec` v0.9.16 and the step of the eval-set mode, without new versions of the modules: each entry of the index stayed in its own release. Those merges did not name their releases, and this move names them.
-- **What changed here:**
-  - `spec/` — at v0.12.0, commit 5b4640a; the tag in CLAUDE.md, README.md, the opening of RUN.md and the status of [architecture.md](architecture.md). The template: for the kind `docs`, `repo-template`, `tools/new-repo`, `.devcontainer`, `tools/toolchain` and RULES.md did not change from v0.9.16 to v0.12.0 (`git -C spec diff --stat`); only the comment of the gopls step of the kind `go` changed;
-  - `.devcontainer/Dockerfile` — `MODULE_KIT_VERSION` v0.3.0 and both sums; one has to rebuild the container (Rebuild Container), and CI builds the stage itself;
-  - `modules/*/manifest.yaml` — `module_format_version: "0.4"` and `version: "0.2.0"`; the comments of four lessons of `grade-3-math` about the example on the workbook — in the past tense;
-  - `tools/port/standalone.go` — the comment: format 0.4; `test/port.test.mjs` — expects "format 0.4"; the header of the `justfile` — the forms of the call by v0.3.0;
-  - RUN.md — tables 2 and 3; [architecture.md](architecture.md) — the status, the purpose and boundaries, what to decide, the release, what to build, the set of grade 3 and the sources.
-- **Checked:** `just module-kit-verify`; `just test` — 95 of 95, `just ci-test`, `just modules-check` — three modules 0.2.0 in format 0.4, `just eval-check` and `just -f spec/justfile docs-check-repo` — with the binary v0.3.0 by the sum from the Dockerfile on `PATH`, while the container is not rebuilt.
-
-— *Why now:* `module-kit` v0.3.0 is out, and v0.12.0 is the latest release of `spec` as of 2026-11-09, immutable, and `gh release verify v0.12.0 -R altnovatrail/spec` accepted it.
-
-— *Rejected:*
-- the tag of `spec` without the modules' format — `module-kit` v0.3.0 does not read modules of 0.3, and v0.2.x does not read the format examples of the tag;
-- all the content of 0.4 in this move — 44 words, 30 times, six templates, 311 questions, 41 lessons — is an epic with its own tasks and the author's proofreading;
-- the line 0.1, the release v0.1.5 — the newest index would change the packages' format in a patch;
-- versions 1.0.0 — the modules stay in 0.y while the format is v0;
-- a task of its own for the move — this entry records it.
-
-— *Consequence:* the merge puts out `modules` v0.2.0; `canvas`, `api` and `sim` take the packages of 0.4 by their own moves to a tag of `modules` of the line 0.2. RUN.md; CLAUDE.md; README.md; [architecture.md](architecture.md); `.devcontainer/Dockerfile`; `modules/*/manifest.yaml`; `.github/workflows/release.yml`.
+— *Consequence:* the `spec` submodule; `MODULE_KIT_VERSION` and `CANVAS_VERSION` with their sums in `.devcontainer/Dockerfile`; `modules/*/manifest.yaml`; `courses/*.yaml`; `.github/workflows/release.yml`; [architecture.md](architecture.md).
 
 ## The generator of synthetic samples
 

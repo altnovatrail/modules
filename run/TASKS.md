@@ -7,13 +7,6 @@ Open tasks outside the current epic, each as its body, in Russian.
 
 ## Tasks outside an epic
 
-#### T117. Выпуск модуля 1 класса
-
-- **Цель:** `olympiad-tasks-1` 2.0.0 в выпуске `modules` с закреплённой версией `picture-kit`.
-- **Сделать:** `module-kit diff` против 1.0.0; `picture-kit` — выпущенная версия в lock; PR, мерж по слову автора, выпуск; `api` — новый выпуск в `modules.json`.
-- **Как проверить:** CI PR зелёный; `release-verify` выпуска.
-- **Разделы:** T116.
-
 #### T91. Журнал без переходов на тег (R160 spec)
 
 - **Цель:** журнал `docs/decisions.md` держит решения в силе, а не хронику переходов на теги `spec`: ни одна запись не говорит «`modules` stands on `spec` v…» и «`.devcontainer/` — заготовка v…», и ни одна не ссылается на поправку `spec`, которую тег свернул в её запись.
