@@ -17,7 +17,6 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
-import { pathToFileURL } from "node:url";
 import { canonicalKey } from "@altnovatrail/widgets/cores/key";
 import type { Json, Kind, SceneError } from "@altnovatrail/widgets/cores/kind";
 import { proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search";
@@ -39,7 +38,7 @@ export interface Finding {
 type AnyKind = Kind<any, Json, Json>;
 
 /**
- * A kind of the pinned package: its rules and solver, its schema and, where it has them, its parts —
+ * A kind of the pinned package: its rules and solver, its schema and its parts —
  * those a step lays at the state its view reaches, with the parts named hidden, where a part the
  * kind cannot hide stays. A kind whose parts follow the scene alone ignores the state.
  */
@@ -47,9 +46,12 @@ export interface LoadedKind {
   readonly kind: AnyKind;
   readonly validState: ValidateFunction;
   readonly validMove: ValidateFunction;
-  readonly parts: // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
-    | ((scene: any, hidden?: readonly string[], state?: Json) => readonly { readonly id: string }[])
-    | undefined;
+  readonly parts: (
+    // biome-ignore lint/suspicious/noExplicitAny: the scene as the kind reads it
+    scene: any,
+    hidden?: readonly string[],
+    state?: Json,
+  ) => readonly { readonly id: string }[];
 }
 
 /** The pinned package of widgets: its version and its kinds by name. */
@@ -62,9 +64,26 @@ const require = createRequire(import.meta.url);
 const KIND_NAME = /^[a-z][a-z0-9_]{0,63}$/;
 
 /**
- * The package of widgets that package.json pins, as npm ci laid it. A kind's parts are no export
- * of the package: they are read from its file, of this one version, where the kind has one.
+ * A kind's parts by the package's entry point `kinds/<kind>/parts`. A package that lacks it fails
+ * the gate: with no parts, a lesson's marks, hints and hidden parts would go unchecked and no
+ * finding would say so.
  */
+export async function partsOfKind(
+  version: string,
+  name: string,
+  load: (entry: string) => Promise<unknown>,
+): Promise<LoadedKind["parts"]> {
+  const at = `widgets ${version}: kinds/${name}/parts`;
+  const { parts } = (await load(`@altnovatrail/widgets/kinds/${name}/parts`).catch(
+    (error: unknown) => {
+      throw new GateError(`${at} does not load: ${(error as Error).message}`);
+    },
+  )) as { parts?: LoadedKind["parts"] };
+  if (typeof parts !== "function") throw new GateError(`${at} exports no function parts`);
+  return parts;
+}
+
+/** The package of widgets that package.json pins, as npm ci laid it. */
 export function installedWidgets(): Widgets {
   const manifest = require.resolve("@altnovatrail/widgets/package.json");
   const root = dirname(manifest);
@@ -84,10 +103,7 @@ export function installedWidgets(): Widgets {
     const ajv = new Ajv2020({ strict: false, allErrors: true });
     ajv.addSchema(schema);
     const ref = (def: string) => ajv.compile({ $ref: `${schema.$id}#/$defs/${def}` });
-    const partsFile = join(root, "lib", "kinds", name, "parts.js");
-    const parts = existsSync(partsFile)
-      ? ((await import(pathToFileURL(partsFile).href)) as { parts?: LoadedKind["parts"] }).parts
-      : undefined;
+    const parts = await partsOfKind(version, name, (entry) => import(entry));
     return { kind, validState: ref("state"), validMove: ref("move"), parts };
   };
   return {
@@ -459,22 +475,7 @@ function checkStep(
     }
   }
   const hidden = step.view.hidden ?? [];
-  if (hidden.length > 0 && loaded.parts === undefined) {
-    out.push({
-      rule: "widget.hidden",
-      where,
-      message: `view.hidden names parts of the kind ${segment.kind}, which hides none`,
-    });
-  }
-  if (
-    position !== undefined &&
-    (named.length > 0 || (hidden.length > 0 && loaded.parts !== undefined))
-  ) {
-    if (loaded.parts === undefined) {
-      throw new GateError(
-        `widgets: the kind ${segment.kind} has no parts the gate can read, which ${where} names`,
-      );
-    }
+  if (position !== undefined && (named.length > 0 || hidden.length > 0)) {
     const partsOf = loaded.parts;
     const all = new Set(partsOf(scene.scene, [], position).map((part) => part.id));
     for (const id of hidden) {
@@ -558,7 +559,7 @@ function checkHideLater(
       });
   }
   const scene = proven.get(step.view.scene);
-  if (scene === undefined || laid === undefined || loaded.parts === undefined) {
+  if (scene === undefined || laid === undefined) {
     unread.add(where);
     return;
   }
@@ -634,7 +635,6 @@ function checkTapOn(
     marks?.tap === undefined ||
     marks.tap_on === undefined ||
     scene === undefined ||
-    loaded.parts === undefined ||
     laid === undefined
   )
     return;
