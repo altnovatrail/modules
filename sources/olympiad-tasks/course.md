@@ -14,13 +14,19 @@ task and no module.
 - Every task carries a scene of `picture-kit`, shown or not, and the topic's solver proves its key
   from the scene and the givens. No proof, no task.
 - The gates check it — programs, then two agents, a blind solve and a check of originality and tone —
-  and the author reads it. Only a task the author finds good, on its present text, enters the module.
-  An edit after the verdict takes it out until the author looks again; a dropped task's ID is
-  retired and never given again.
+  and it gets a verdict. Only a task with the verdict good, on its present text, enters the module.
+  An edit after the verdict takes it out until it gets a new one; a dropped task's ID is retired and
+  never given again.
+- Nobody may take a verdict for the author's own reading of the task. Grade 1's were given by one
+  word of the author for all its tasks. Grade 2's tasks were read by agents that had not written
+  them, the orchestrator of the epic set good, and the author then walked the grade on the stand.
+  Whether the author reads a sample of a grade's tasks before its release is an open question of
+  `spec`.
 
 ## Who learns
 - Children of grades 1 to 6, about six to twelve years old, all under 13, and an adult who solves
-  beside a child or alone. The author reads every task, since the learners are children.
+  beside a child or alone. Every task is read before a learner meets it, by an agent that did not
+  write it at the least, since the learners are children.
 - A child of grade N knows what school teaches by the end of grade N − 1 and a little of grade N:
   a task needs no rule the grade has not met. The idea's "The learner can" says what that is.
 - The child reads the statement alone, from grade 1 on. No task leans on an adult to read it out.
@@ -28,7 +34,7 @@ task and no module.
 ## Language
 - English, with British spelling: colour, grey, centre, metre, neighbour, favourite, practise (the
   verb). One explanation language for every text of a module. A translation into another language
-  is the source's `translations/` beside it, written after the author's verdict and held by the gate of
+  is the source's `translations/` beside it, written after the verdict and held by the gate of
   translations alone, as `tools/tasks/prompts/translate.md` says; it never changes a task's text.
 - Plain words a child of the grade uses. A word a topic needs that the grade may not know — balance,
   pan, domino — is in the topic's `words` in `gates.json`, and the idea says it.
