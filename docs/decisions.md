@@ -4,7 +4,7 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry that still says `modules` stands on a tag names the tag of its day, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R60.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry that still says `modules` stands on a tag names the tag of its day, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R61.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
@@ -1391,3 +1391,15 @@
 - **Places round a circle.** On your own draws the big wheel without a row of options, rather than write 36 under a wheel whose cabins are to be found, and the dancers without a line through the middle, which would show who is opposite before the child counts. Its options run in rising or the alphabet's order, so no place in the row tells the answer. The reasons of the Box put a trap first, rather than the right one.
 
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.
+
+## Format 0.11
+
+**R60. Every module and the course move to format 0.11, which `module-kit` reads alone, by `module_format_version` alone, and the releases to the line 0.7, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course rise once, at the release, at the majors a move of the format asks while it is v0.** Nothing in a module says how large the target of a tap is, so no lesson changes with it.
+- **The same packages.** Format 0.11 makes the target of a tap 24 units of the paper or 24 CSS px of the screen, whichever is larger, which `canvas` lands. A module built by `module-kit` of 0.10 and of 0.11 differs by the format version and the digests alone: its device part byte for byte, its server part and inventory but for `module_format_version`.
+- **The lessons on a phone.** On a paper drawn small the target of a small part reaches over a larger one beside it that the step names too, and the nearest middle parts them: on the fork of grade 1's `dominoes`, which names the tiles and the places where they meet, a tap on a tile's end may ring the place, which is what the step asks to ring.
+
+— *Rejected:*
+- the size of a target checked by the gate of widget kinds — it depends on the learner's screen, which the gate does not know;
+- the line 0.6 with a minor release — a reader of 0.10 reads none of the newest packages.
+
+— *Consequence:* `modules/*/manifest.yaml`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the versions of the modules and the course, the `spec` submodule at the tag of format 0.11, and `MODULE_KIT_VERSION` with its sums in `.devcontainer/Dockerfile`.
