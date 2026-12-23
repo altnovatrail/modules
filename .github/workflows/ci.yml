@@ -30,21 +30,18 @@ jobs:
     name: Documents
     uses: altnovatrail/.github/.github/workflows/documents.yml@45458f3ce26972fa48642bf8fc7fa1e2aaefcb8d # v0.1.38
 
-  # The repository's own jobs run in a stage of .devcontainer/Dockerfile, by spec's toolchain.sh
-  # from the submodule. The two signatures and "Gate" run in toolchain-core, by TOOLCHAIN_STAGE,
-  # since release-verify and module-kit are in the core; "Modules" runs in toolchain, which adds
-  # canvas's generator that eval-match draws with. Each job decides what to run itself, with no
-  # paths filter on the workflow: a required check of a skipped workflow stays "Pending".
+  # The repository's own jobs run in the stage toolchain of .devcontainer/Dockerfile, by spec's
+  # toolchain.sh from the submodule. The stage holds all that toolchain-core does, module-kit among
+  # it, and canvas's generator over it, which eval-match draws with. The core is the stage of the
+  # release and of "Documents". Each job decides what to run itself, with no paths filter on the
+  # workflow: a required check of a skipped workflow stays "Pending".
   #
-  # Each job takes the image from the cache of GitHub Actions: a file of docker save by the sha256
-  # of the Dockerfile, which pins everything it fetches, so that on a hit an outage of nodejs.org,
-  # GitHub or the Ubuntu snapshot fails no check. The path and key of each stage,
-  # novatrail-<stage>.tar under <stage>-…, are those of .github's workflows, so that the own jobs
-  # and "Documents" share one entry a stage. Only a push to main saves the file, on
-  # a miss: an entry never changes, and one of a pull request is read by its own re-runs alone, so a
-  # run that saves nothing hands toolchain.sh no file to write. A broken entry stays until it is
-  # deleted (gh cache delete): toolchain.sh warns of it and builds. The release takes no cache: what
-  # it signs is built from the Dockerfile alone.
+  # Each job takes the image by the composite action toolchain of .github, which no job copies: from
+  # the cache of GitHub Actions by the sha256 of the Dockerfile, which pins everything it fetches,
+  # so that on a hit an outage of nodejs.org, GitHub or the Ubuntu snapshot fails no check, or built
+  # on a miss. Only a push to main saves it, and only "module-kit signature", so that the jobs do
+  # not save one key. No job names a check: there is no Go code here whose caches the action would
+  # keep. The release takes no cache: what it signs is built from the Dockerfile alone.
 
   # The signature of the module-kit release whose binary the stage installs, by spec's
   # release-verify, and the Dockerfile's sums against that release's SHA256SUMS, on every run.
@@ -59,39 +56,14 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - id: cache
-        name: Core image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: toolchain-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
-      - id: toolchain
-        name: Core image
-        env:
-          TOOLCHAIN_STAGE: toolchain-core
-          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
-              unset TOOLCHAIN_IMAGE_FILE
-          fi
-          sh spec/tools/toolchain/toolchain.sh build
-      - name: Core image to the cache
-        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Free the file of the core image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain-core.tar"
+      - name: Toolchain image
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
       - name: module-kit-verify
         run: sh spec/tools/toolchain/toolchain.sh run just module-kit-verify
 
   # The signature of the canvas release whose generator of synthetic samples the stage toolchain
   # installs, by spec's release-verify, and the Dockerfile's sum against that release's SHA256SUMS,
-  # on every run. It reads the Dockerfile and the release, not the installed file, so it runs in the
-  # core.
+  # on every run. It reads the Dockerfile and the release, not the installed file.
   canvas:
     name: canvas signature
     runs-on: ubuntu-24.04
@@ -103,46 +75,24 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - id: cache
-        name: Core image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Toolchain image
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
         with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: toolchain-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
-      - id: toolchain
-        name: Core image
-        env:
-          TOOLCHAIN_STAGE: toolchain-core
-          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
-              unset TOOLCHAIN_IMAGE_FILE
-          fi
-          sh spec/tools/toolchain/toolchain.sh build
-      - name: Core image to the cache
-        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Free the file of the core image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain-core.tar"
+          save-image: "false"
       - name: canvas-verify
         run: sh spec/tools/toolchain/toolchain.sh run just canvas-verify
 
   # The TypeScript of tools/tasks, the writer of tasks, by the justfile's recipes tasks-lint,
-  # tasks-test, tasks-vuln and tasks-licenses, in the stage toolchain-core, whose Node is the one
-  # package.json names: the tests need nothing of the stage toolchain. Then tasks-sources: each
-  # module with a source holds what its source gives, the tasks the author found good and no other,
-  # and its gates pass, module-kit of the stage checking the format; MathTrail's tasks are not there
-  # to compare with, and the report says so. .github's shared typescript.yml calls recipes named
-  # ci-lint to ci-licenses, and these are named tasks-, so the job is the repository's own. Each
-  # recipe installs the packages of the lock file itself, and tasks-licenses runs spec's recipes
-  # from the submodule and reads Sigstore, the registry and GitHub. Every step runs even when one
-  # before it failed, so that each check reports on the first run. The coverage of tasks-test goes
-  # to the job "Tasks coverage" as an artifact of the run.
+  # tasks-test, tasks-vuln and tasks-licenses, by the Node of the stage, which is the one
+  # package.json names. Then tasks-sources: each module with a source holds what its source gives,
+  # the tasks the author found good and no other, and its gates pass, module-kit of the stage
+  # checking the format; MathTrail's tasks are not there to compare with, and the report says so.
+  # .github's shared typescript.yml calls recipes named ci-lint to ci-licenses, and these are named
+  # tasks-, so the job is the repository's own. Each recipe installs the packages of the lock file
+  # itself, and tasks-licenses runs spec's recipes from the submodule and reads Sigstore, the
+  # registry and GitHub. Every step runs even when one before it failed, so that each check reports
+  # on the first run. The coverage of tasks-test goes to the job "Tasks coverage" as an artifact of
+  # the run.
   tasks:
     name: Tasks
     runs-on: ubuntu-24.04
@@ -154,32 +104,11 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - id: cache
-        name: Core image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: toolchain-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
       - id: toolchain
-        name: Core image
-        env:
-          TOOLCHAIN_STAGE: toolchain-core
-          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
-              unset TOOLCHAIN_IMAGE_FILE
-          fi
-          sh spec/tools/toolchain/toolchain.sh build
-      - name: Core image to the cache
-        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        name: Toolchain image
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
         with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Free the file of the core image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain-core.tar"
+          save-image: "false"
       - name: tasks-lint
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: sh spec/tools/toolchain/toolchain.sh run just tasks-lint
@@ -276,31 +205,11 @@ jobs:
         with:
           submodules: true
           persist-credentials: false
-      - id: cache
-        name: Toolchain image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain.tar
-          key: toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
       - id: toolchain
         name: Toolchain image
-        env:
-          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain.tar
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
-              unset TOOLCHAIN_IMAGE_FILE
-          fi
-          sh spec/tools/toolchain/toolchain.sh build
-      - name: Toolchain image to the cache
-        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
         with:
-          path: ${{ runner.temp }}/novatrail-toolchain.tar
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Free the file of the toolchain image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain.tar"
+          save-image: "false"
       - name: Tests of the recipes
         run: sh spec/tools/toolchain/toolchain.sh run just test
       - name: modules-check
@@ -312,19 +221,20 @@ jobs:
         if: ${{ !cancelled() && steps.toolchain.outcome == 'success' }}
         run: sh spec/tools/toolchain/toolchain.sh run just eval-match
 
-  # The gate of sim: sim at SIM_TAG and its commit SIM_COMMIT, from git, as sim's README has a
-  # caller of the gate of modules take it. just gate-inputs writes the inputs in this
-  # repository's stage toolchain-core — the published versions, checked by release-verify, and the
-  # package of every module —, and the gate runs from the root of sim's checkout in the toolchain
-  # stage of sim's own devcontainer at that commit. sim runs only what of each package changed, or
-  # nothing; it holds invariants and absolute thresholds, so its exit is the job's. A pull request
-  # that moves SIM_COMMIT runs every package, -all; so does a run whose base cannot be read, rather
-  # than run too little.
+  # The gate of sim: sim at SIM_TAG and its commit SIM_COMMIT, from git, as sim's docs/README.md has
+  # a caller of the gate of modules take it. just gate-inputs writes the inputs in this repository's
+  # stage — the published versions, checked by release-verify, and the package of every module —,
+  # and the gate runs from the root of sim's checkout in the toolchain stage of sim's own
+  # devcontainer at that commit. sim runs only what of each package changed, or nothing; it holds
+  # invariants and absolute thresholds, so its exit is the job's. A pull request that moves
+  # SIM_COMMIT runs every package, -all; so does a run whose base cannot be read, rather than run
+  # too little.
   #
-  # sim's image is cached by the sha256 of sim's Dockerfile under its own key, and the gate's caches
-  # of Go by sim's go.sum and Dockerfile, as sim's gate.yml keeps them: only a push to main saves
-  # either. Both checkouts lie under .cache/ of this one, which git ignores, so that the container
-  # of either stage sees them at /work.
+  # sim's image comes by the same action, from sim's Dockerfile, whose hash is the key, and the
+  # gate's caches of Go are kept here by sim's go.sum and Dockerfile, as sim's gate.yml keeps them:
+  # the action's own take in every go.sum of the workspace, and would be saved by a run that built
+  # no bench. Only a push to main saves either. Both checkouts lie under .cache/ of this one, which
+  # git ignores, so that the container of either stage sees them at /work.
   gate:
     name: Gate
     needs: [module-kit]
@@ -377,73 +287,19 @@ jobs:
               echo "all=-all" >> "$GITHUB_OUTPUT"
               echo "sim moves from ${base:-nothing that can be read} to $SIM_COMMIT: the gate runs every package."
           fi
-      - id: cache
-        name: Core image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Toolchain image
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
         with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: toolchain-core-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.devcontainer/Dockerfile') }}
-      - id: toolchain
-        name: Core image
-        env:
-          TOOLCHAIN_STAGE: toolchain-core
-          TOOLCHAIN_IMAGE_FILE: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          if [ "$SAVE" != true ] && [ ! -f "$TOOLCHAIN_IMAGE_FILE" ]; then
-              unset TOOLCHAIN_IMAGE_FILE
-          fi
-          sh spec/tools/toolchain/toolchain.sh build
-      - name: Core image to the cache
-        if: ${{ steps.toolchain.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/novatrail-toolchain-core.tar
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - name: Free the file of the core image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/novatrail-toolchain-core.tar"
+          save-image: "false"
       - name: gate-inputs
         run: sh spec/tools/toolchain/toolchain.sh run just gate-inputs .cache/gate
-      - id: sim-cache
-        name: sim's toolchain image from the cache
-        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # sim's stage takes the name novatrail-toolchain over from this repository's, which no step
+      # after this one runs in. The action reads a file of an image it finds as the one the cache
+      # gave, so this repository's image above must leave none: save-image "false" writes none.
+      - name: sim's toolchain image
+        uses: altnovatrail/.github/.github/actions/toolchain@85757a593bd4005b1f1349049e91c8fc424f2ec2 # e56, before v0.1.39
         with:
-          path: ${{ runner.temp }}/sim-toolchain.tar
-          key: sim-toolchain-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.cache/sim/.devcontainer/Dockerfile') }}
-      - id: sim-toolchain
-        name: sim's toolchain image
-        env:
-          SAVE: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        run: |
-          tar=$RUNNER_TEMP/sim-toolchain.tar
-          restored=false
-          if [ -f "$tar" ]; then
-              restored=true
-              if docker load --quiet --input "$tar" && docker image inspect sim-toolchain > /dev/null; then
-                  rm -f -- "$tar"
-                  echo "sim's toolchain image: loaded from the cache."
-                  exit 0
-              fi
-              echo "::warning::The cache's file of sim's toolchain stage does not load as the image sim-toolchain: it is built from sim's Dockerfile, on every run until the entry is deleted (gh cache delete) or the Dockerfile changes."
-              rm -f -- "$tar"
-          fi
-          docker build --target toolchain --tag sim-toolchain - < .cache/sim/.devcontainer/Dockerfile
-          # Only a run that saves writes the file. A file the cache gave has its entry already, which
-          # no save replaces.
-          if [ "$SAVE" = true ] && [ "$restored" = false ] && ! docker save --output "$tar" sim-toolchain; then
-              echo "::warning::sim's toolchain image could not be saved for the cache: the next run builds it again."
-              rm -f -- "$tar"
-          fi
-      - name: sim's toolchain image to the cache
-        if: ${{ steps.sim-toolchain.outcome == 'success' && steps.sim-cache.outputs.cache-hit != 'true' && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/sim-toolchain.tar
-          key: ${{ steps.sim-cache.outputs.cache-primary-key }}
-      - name: Free the file of sim's toolchain image
-        if: ${{ !cancelled() }}
-        run: rm -f -- "$RUNNER_TEMP/sim-toolchain.tar"
+          dockerfile: .cache/sim/.devcontainer/Dockerfile
       - id: go
         name: The caches of Go of the gate
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -473,7 +329,7 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp \
               --env GOCACHE=/go/build --env GOMODCACHE=/go/mod \
               --volume "$RUNNER_TEMP/go:/go" --volume "$PWD:/work" --workdir /work \
-              sim-toolchain just -f .cache/sim/justfile gate modules ${all[@]+"${all[@]}"} "${inputs[@]}" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/gate.txt"
+              novatrail-toolchain just -f .cache/sim/justfile gate modules ${all[@]+"${all[@]}"} "${inputs[@]}" | tee -a "$GITHUB_STEP_SUMMARY" "$RUNNER_TEMP/gate.txt"
           if ! grep -q '^gate: nothing the bench reads changed' "$RUNNER_TEMP/gate.txt"; then
               echo "ran=true" >> "$GITHUB_OUTPUT"
           fi

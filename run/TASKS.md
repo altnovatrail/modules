@@ -14,17 +14,6 @@ Open tasks outside the current epic, each as its body, in Russian.
 - **Как проверить:** CI PR зелёный; `release-verify` выпуска.
 - **Разделы:** T116.
 
-#### T83. Job «Modules» — на составном действии `toolchain` `.github`
-
-- **Цель:** собственный job «Modules» `ci.yml` берёт образ стадии `toolchain` и кеши Go составным действием `.github/actions/toolchain` `.github` v0.1.33 или новее — без своей копии этих шагов, с восстановлением кешей Go по префиксу без хеша `go.sum`, как `go.yml`.
-- **Почему:** R41: `.github` v0.1.32 дал действие для собственных заданий вызывающего (R49 `.github`), v0.1.33 — восстановление по префиксу (строка 2.7 COORDINATION.md spec); шаги «Modules» — копия правил `go.yml` v0.1.31 (поправка T75 к R36), и перевод на действие убирает её. Отдельной задачей: это меняет то, что запускает CI.
-- **Сделать:**
-  1. «Modules»: шаги образа и кешей Go — двумя вызовами действия, `altnovatrail/.github/.github/actions/toolchain@<sha> # vX.Y.Z` по SHA релиза, с `check: modules`: до работы и после неё с `save: "true"`; Dependabot поднимает его группой `shared-workflows`.
-  2. Шаги рецептов: `toolchain.sh` монтирует `RUNNER_TEMP` только на чтение, а кеши Go действия лежат в `${{ runner.temp }}/go-cache` — каждый шаг запускает `docker run` с этой папкой на `/go-cache` и `GOMODCACHE`, `GOCACHE`, как в комментарии `action.yml`, или другой способ, который сессия выберет и запишет; `.cache/go/` уходит.
-  3. R36 и R41 — переписать на месте, каждую целиком (R160 spec), по строгому правилу ссылок `spec/RULES.md` — поправок в них уже нет; правило `ci`, `docs/architecture.md`, раздел 3.2; запись источника о действии, если её не хватает.
-- **Как проверить:** проверки pull request зелёные, «Modules» — с действием; правило `ci`: `just test`; `just -f spec/justfile docs-check-repo`; `/code-review high`, один круг.
-- **Разделы:** R36, R41; R49 `.github`, поправка T75 к R41 `.github`; действие `toolchain` `.github` v0.1.33, `.github/actions/toolchain/action.yml`.
-
 #### T91. Журнал без переходов на тег (R160 spec)
 
 - **Цель:** журнал `docs/decisions.md` держит решения в силе, а не хронику переходов на теги `spec`: ни одна запись не говорит «`modules` stands on `spec` v…» и «`.devcontainer/` — заготовка v…», и ни одна не ссылается на поправку `spec`, которую тег свернул в её запись.
