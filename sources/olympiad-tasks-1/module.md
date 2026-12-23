@@ -14,8 +14,8 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
   gaps, think of the unluckiest way — and is solved on the sheet in a few steps.
 
 ## What it holds
-- The module is `modules/olympiad-tasks-1/`: the manifest, the skill graph, the trap catalog, the
-  technique catalog and the solving steps, written by hand; `tasks/` and `media/pictures/`, which
+- The module is `modules/olympiad-tasks-1/`: the manifest, the skill graph, the trap catalog and
+  the technique catalog, written by hand; `tasks/` and `media/pictures/`, which
   `just tasks build olympiad-tasks-1` writes from the tasks the author found good; the lessons,
   written by hand once the pools are steady.
 - A skill for each topic, by the topic's ID. Its idea is `topics/<topic>.md`: the header — title,

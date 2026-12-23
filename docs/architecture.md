@@ -12,7 +12,7 @@
 - holds the course `novatrail/olympiad-tasks`, «Olympiad Maths», which joins six modules, one for each school grade, `novatrail/olympiad-tasks-1` to `-6`, as the course below describes: a course is a file of the module format, not a module, and a release publishes it in the module index, beside the modules;
 - holds all the modules in one repository while the format changes: all the modules move to a new format version in one pull request. They may split into a repository per module once the format is v1;
 - holds each module as a folder that the [module format](../spec/format/README.md) defines:
-  - at the folder's root — the module manifest `manifest.yaml`, the skill graph `skill-graph.yaml`, the catalogs `traps.yaml` and `techniques.yaml`, the solving steps `solving-steps.yaml` and, where the module has one, the reading list `reading-list.yaml`;
+  - at the folder's root — the module manifest `manifest.yaml`, the skill graph `skill-graph.yaml`, the catalogs `traps.yaml` and `techniques.yaml` and, where the module has one, the reading list `reading-list.yaml`;
   - the tasks and the lessons — a file for each, `tasks/<id>.yaml` and `lessons/<id>.yaml`;
   - the media files — in `media/`, the eval set — in `eval/`;
   - the license text — the mandatory `LICENSE`, the license notices — `NOTICE`, if they are needed.
@@ -135,7 +135,7 @@ modules/                     the repository root
 
   ```
   modules/<name>/
-  ├── manifest.yaml, skill-graph.yaml, traps.yaml, techniques.yaml, solving-steps.yaml
+  ├── manifest.yaml, skill-graph.yaml, traps.yaml, techniques.yaml
   ├── reading-list.yaml        the books the module recommends, where it has any
   ├── classes.yaml, memo.yaml  the classes of tasks and the adult's memo, where it has them
   ├── widgets/<kind>.*         a kind's .html, .bundle.json and .handles.json, a release of widgets's
@@ -413,7 +413,7 @@ The course `novatrail/olympiad-tasks`, «Olympiad Maths», is `courses/olympiad-
 - **Grade 1**, `novatrail/olympiad-tasks-1` from 2.0.0, is written from its source, `sources/olympiad-tasks-1/`, by the writer of tasks below:
   - the manifest: as a stub's, with a description and rung templates of its own, all with no number;
   - the skill graph: a skill for each topic of the source, by the topic's ID, its title and prerequisites those of the idea's header, `verdict`, no anchor skill; the prerequisites give three tiers, named Foundations, Rules and Hard problems; a skill names its area by what it trains — `logic` for balances, patterns, ordering, enumeration, alternation, the unluckiest case, signs, rules, clues, codes and tables of rows and columns, `space` for pieces, paths, mirrors, figures, cubes, matchsticks, places in a row, views and cuts, and none, so the fallback area of mathematics, for counting, comparing, posts, shapes for numbers, number puzzles, clocks, the calendar, dominoes, coins and legs; the stub's skill `hello` is retired with no skill in its place, and its task's ID `hello-world` stands in `retired.json`;
-  - `traps.yaml` and `techniques.yaml`, the IDs of the source's `mistakes.md` and `ways.md` in the module's own words, each technique's picture the one `techniques.ts` draws, a trap's skills the topics that catch it, and `solving-steps.yaml`: understand, look at the picture, plan, and check before tapping, since a tapped option is sent at once;
+  - `traps.yaml` and `techniques.yaml`, the IDs of the source's `mistakes.md` and `ways.md` in the module's own words, each technique's picture the one `techniques.ts` draws, a trap's skills the topics that catch it;
   - the tasks and their pictures, only those the author has found good; until the first, the module has no task, which the format allows to a module of no fixed set: `module-kit` checks and builds it, its package has no tasks, and the test of five options holds it to nothing;
   - the class `find-by-signs` of `classes.yaml`, the adult's memo `memo.yaml`, and the lesson `attributes`, «Find it by its signs», written by hand from the lesson of spec's `draft/mockup/`: its walk-throughs on the scenes of the kind `cards`, the release's `widgets/cards.*`, at both ends, and between them four tasks on scenes of `cards` of its own, `tasks/attributes-cards-*.yaml`, written by hand, a `choice` of the letters A to E whose key the solver of the kind proves;
   - the class `what-comes-next` and the lesson `patterns`, «What comes next»: its Riddle, Key, Fork and Box on scenes of the kind `line`, the release's `widgets/line.*`, its Recognize on `cards`, and between them four tasks on scenes of `line` of its own, `tasks/patterns-line-*.yaml`, each a `choice` whose key the solver of the kind proves;

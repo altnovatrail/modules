@@ -46,7 +46,6 @@ export function partOf(path: string): string | undefined {
     "traps",
     "techniques",
     "classes",
-    "solving-steps",
     "memo",
     "reading-list",
   ];

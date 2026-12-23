@@ -21,8 +21,8 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
   the sheet in a few steps, some of them sums within 100.
 
 ## What it holds
-- The module is `modules/olympiad-tasks-2/`: the manifest, the skill graph, the trap catalog, the
-  technique catalog and the solving steps, written by hand; `tasks/` and `media/pictures/`, which
+- The module is `modules/olympiad-tasks-2/`: the manifest, the skill graph, the trap catalog and
+  the technique catalog, written by hand; `tasks/` and `media/pictures/`, which
   `just tasks build olympiad-tasks-2` writes from the tasks the author found good; the memo, and the
   lessons with their classes, `classes.yaml`, and their tasks on a widget, `tasks/<topic>-<kind>-*.yaml`,
   each the twin of a task of the pool, written by hand. Their Russian is `translations/ru/` beside this

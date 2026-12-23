@@ -1394,12 +1394,13 @@
 
 ## Format 0.11
 
-**R60. Every module and the course move to format 0.11, which `module-kit` reads alone, by `module_format_version` alone, and the releases to the line 0.7, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course rise once, at the release, at the majors a move of the format asks while it is v0.** Nothing in a module says how large the target of a tap is, so no lesson changes with it.
-- **The same packages.** Format 0.11 makes the target of a tap 24 units of the paper or 24 CSS px of the screen, whichever is larger, which `canvas` lands. A module built by `module-kit` of 0.10 and of 0.11 differs by the format version and the digests alone: its device part byte for byte, its server part and inventory but for `module_format_version`.
+**R60. Every module and the course move to format 0.11, which `module-kit` reads alone, by `module_format_version`, and the releases to the line 0.7, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course rise once, at the release, at the majors a move of the format asks while it is v0.** Nothing in a module says how large the target of a tap is, so no lesson changes with it. The modules of grades 1 and 2 hold no solving steps, which the format has no more: `solving-steps.yaml` and its translations are gone; a task keeps its `givens` and `unknown`.
+- **The same packages.** Format 0.11 makes the target of a tap 24 units of the paper or 24 CSS px of the screen, whichever is larger, which `canvas` lands. A module built by `module-kit` of 0.10 and of 0.11 differs by the format version and the digests alone: its device part byte for byte, its server part and inventory but for `module_format_version` and, in grades 1 and 2, the solving steps.
 - **The lessons on a phone.** On a paper drawn small the target of a small part reaches over a larger one beside it that the step names too, and the nearest middle parts them: on the fork of grade 1's `dominoes`, which names the tiles and the places where they meet, a tap on a tile's end may ring the place, which is what the step asks to ring.
 
 — *Rejected:*
 - the size of a target checked by the gate of widget kinds — it depends on the learner's screen, which the gate does not know;
+- the steps' four short advices moved into the lessons or the memo — no screen showed them, and the lessons teach the course of a solution on their own tasks;
 - the line 0.6 with a minor release — a reader of 0.10 reads none of the newest packages.
 
-— *Consequence:* `modules/*/manifest.yaml`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the versions of the modules and the course, the `spec` submodule at the tag of format 0.11, and `MODULE_KIT_VERSION` with its sums in `.devcontainer/Dockerfile`.
+— *Consequence:* `modules/*/manifest.yaml`, `tools/tasks/translation.ts`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the versions of the modules and the course, the `spec` submodule at the tag of format 0.11, and `MODULE_KIT_VERSION` with its sums in `.devcontainer/Dockerfile`.
