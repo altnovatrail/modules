@@ -1,5 +1,13 @@
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -11,6 +19,7 @@ import {
   installedWidgets,
   main,
   packaged,
+  partsOfKind,
   readRelease,
   readShown,
   readSums,
@@ -1158,24 +1167,30 @@ test("a kind the package has not is refused, and one whose parts the gate cannot
     "lessons/signs.yaml segment 1: widget.kind",
     "tasks/odd.yaml: widget.kind",
   ]);
-  const cards = await widgets.kind("cards");
-  const partless: Widgets = {
-    version: widgets.version,
-    kind: async (name) => (name === "cards" && cards ? { ...cards, parts: undefined } : undefined),
-  };
-  const marked = moduleOf(t, [
-    lesson([step({ view: { scene: "signs", moves: [], parts: ["A"] } })]),
-  ]);
-  await assert.rejects(checkModule(marked.folder, partless, sums), GateError);
-  const hiding = moduleOf(t, [
-    lesson([step({ view: { scene: "signs", moves: [], hidden: ["A"] } })]),
-  ]);
-  assert.deepEqual(rules(await checkModule(hiding.folder, partless, sums)), [
-    "lessons/signs.yaml segment 1 step 1: widget.hidden",
-  ]);
   const unparsed = moduleOf(t, []);
   writeFileSync(join(unparsed.folder, "lessons", "broken.yaml"), "a: [b\n");
   await assert.rejects(checkModule(unparsed.folder, widgets, sums), GateError);
+});
+
+test("a package that gives no parts of a kind fails the gate, whatever the lesson names", async () => {
+  const parts = () => [];
+  assert.equal(await partsOfKind("1.2.3", "cards", async () => ({ parts })), parts);
+  await assert.rejects(
+    partsOfKind("1.2.3", "cards", async (entry) => {
+      throw new Error(`no ${entry}`);
+    }),
+    (error: unknown) =>
+      error instanceof GateError &&
+      error.message ===
+        "widgets 1.2.3: kinds/cards/parts does not load: no @altnovatrail/widgets/kinds/cards/parts",
+  );
+  await assert.rejects(
+    partsOfKind("1.2.3", "cards", async () => ({ hiddenParts: parts })),
+    /kinds\/cards\/parts exports no function parts$/,
+  );
+  // Every kind the package lays has them.
+  for (const kind of readdirSync(join(ROOT, "node_modules", "@altnovatrail", "widgets", "kinds")))
+    assert.equal(typeof (await widgets.kind(kind))?.parts, "function", kind);
 });
 
 test("the release's sums are read line by line, and the release is the one package.json pins", (t) => {

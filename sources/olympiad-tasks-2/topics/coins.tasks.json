@@ -1105,18 +1105,19 @@
     "id": "coins-puzzle-fewest-from-hand",
     "topic": "coins",
     "difficulty": 3,
-    "statement": "Arlo pays for the puzzle exactly with coins from his hand. He uses as few coins as he can. How many coins does he use?",
+    "statement": "Arlo and Yuki each hold out some coins. Together they pay for the puzzle exactly. What is the smallest number of coins they can use?",
     "scene": {
       "kind": "coins",
       "goods": [
         {
-          "thing": "toy.puzzle",
-          "price": "32"
+          "thing": "toy.jigsaw",
+          "price": "45"
         }
       ],
       "groups": [
         {
           "holder": "hand",
+          "label": "Arlo",
           "items": [
             {
               "coin": 20
@@ -1126,11 +1127,20 @@
               "count": 2
             },
             {
-              "coin": 5,
-              "count": 2
+              "coin": 5
+            }
+          ]
+        },
+        {
+          "holder": "hand",
+          "label": "Yuki",
+          "items": [
+            {
+              "coin": 20
             },
             {
-              "coin": 2
+              "coin": 5,
+              "count": 2
             }
           ]
         }
@@ -1143,6 +1153,12 @@
     },
     "options": [
       {
+        "number": 7
+      },
+      {
+        "number": 3
+      },
+      {
         "number": 2
       },
       {
@@ -1150,45 +1166,39 @@
       },
       {
         "number": 5
-      },
-      {
-        "number": 6
-      },
-      {
-        "number": 3
       }
     ],
-    "key": 4,
+    "key": 1,
     "units": [
       "coin",
       "coins"
     ],
     "traps": [
       {
+        "trap": "counted-items-not-values",
+        "text": "That is every coin in both hands."
+      },
+      null,
+      {
         "trap": "ignored-condition",
         "text": "Add them up: they must make the price."
       },
       {
-        "trap": "first-found-not-best",
-        "text": "Try the biggest coin first."
+        "trap": "missed-case",
+        "text": "Look for big coins in both hands."
       },
       {
         "trap": "first-found-not-best",
-        "text": "Bigger coins need fewer of them."
-      },
-      {
-        "trap": "counted-items-not-values",
-        "text": "That is every coin in the hand."
-      },
-      null
+        "text": "Swap small coins for a bigger one."
+      }
     ],
-    "solution": "Take the biggest coin that fits, then the next: 20, then 10 makes 30, then 2 makes 32. That is 3 coins. Two coins make 30 at most with 2 left over, so 3 is the fewest.",
+    "solution": "Look in both hands and take the biggest coins first. There is a coin of 20 in each hand: 20, 40. Then a coin of 5 makes 45. That is 3 coins. Arlo's hand alone makes 45 too, but it takes 4 coins. Two coins make 40 at most, so 3 is the fewest.",
     "solution_scene": {
       "kind": "coins",
       "goods": [
         {
-          "thing": "toy.puzzle",
-          "price": "32"
+          "thing": "toy.jigsaw",
+          "price": "45"
         }
       ],
       "groups": [
@@ -1196,21 +1206,19 @@
           "holder": "none",
           "items": [
             {
-              "coin": 20
+              "coin": 20,
+              "count": 2
             },
             {
-              "coin": 10
-            },
-            {
-              "coin": 2
+              "coin": 5
             }
           ]
         }
       ]
     },
-    "unknown": "The fewest coins from the hand that pay 32 exactly.",
-    "leading_question": "Which is the biggest coin that is not more than 32?",
-    "simpler_case": "A hand holds coins of 10, 5, 5 and 2. How few of them pay 12 exactly?",
+    "unknown": "The fewest coins from both hands that pay 45 exactly.",
+    "leading_question": "Look in both hands: which coins are the biggest?",
+    "simpler_case": "Lena holds coins of 10 and 2, and Ben holds coins of 10, 5 and 5. How few of these coins pay 20 exactly?",
     "techniques": [
       "try",
       "count-in-order"
@@ -1220,25 +1228,25 @@
       "three coins"
     ],
     "made": {
-      "agent": "claude-opus-5.5",
-      "prompt": "f32ec3e7054bc86a222117922c352d7358332fef6197a983132d8783998d86c9",
+      "agent": "claude-opus-5.6",
+      "prompt": "209b4e9baf63a3b1c28d1fd9cf8d58a7ae33cdcc658da556a5cd21fa77ba785e",
       "idea": "4452251d29be4d6376d3a4bb39a6f9f5c8919e22bd4848f844893320f2a03ee3",
-      "date": "2026-12-21"
+      "date": "2026-12-23"
     },
     "gates": {
       "blind": {
         "passed": true,
-        "agent": "claude-opus-5.5",
-        "date": "2026-12-21",
-        "digest": "68991bb4e247e3b910f73558a8069f04d27d8e49fac8e66f7547f6978595d974",
-        "note": "chose E, the key is E: The price is 32. 20 + 10 + 2 = 32 uses 3 coins. No two coins in the hand make 32, so 3 is the fewest.; reading: ok. 'Exactly' and 'as few coins as he can' may need help."
+        "agent": "claude-opus-5.6",
+        "date": "2026-12-23",
+        "digest": "c70f8c895fd7805e45db10a170159949348be003cf72331dc6e71eb6e0b0163a",
+        "note": "chose B, the key is B: The puzzle costs 45. The two biggest coins, Arlo's 20 and Yuki's 20, make only 40, so two coins are not enough; adding one 5 makes 20 + 20 + 5 = 45 exactly, which is 3 coins. Arlo's own four coins also make 45, but that is 4 coins, and the statement says they pay together and asks for the smallest number.; reading: ok"
       },
       "originality": {
         "passed": true,
-        "agent": "claude-opus-5.5",
-        "date": "2026-12-21",
-        "digest": "68991bb4e247e3b910f73558a8069f04d27d8e49fac8e66f7547f6978595d974",
-        "note": "original; tone: ok; Type of the robot reference; price 32 and the hand's coins its own, key 3."
+        "agent": "claude-opus-5.6",
+        "date": "2026-12-23",
+        "digest": "c70f8c895fd7805e45db10a170159949348be003cf72331dc6e71eb6e0b0163a",
+        "note": "original; tone: ok; A common type, no particular problem recognised. Closest: grade 1's coins-drum-fewest, whose question is almost the same and whose answer is 3 too; not a copy. The coins are split between two children's hands and must be pooled, and one hand alone pays 45 with 4 coins: no other fewest-coins task of the topic has this step."
       }
     }
   },

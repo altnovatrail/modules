@@ -55,6 +55,9 @@ kinds each drawn, and the questions read off the picture within the module's sha
 5. Write `solution`, `unknown`, `leading_question`, `simpler_case`, `techniques`, `leak_phrases`
    (every phrase that would give the answer away, the key in words included), and `facts` where the
    statement gives facts to tick.
+   `simpler_case` is a small task of its own, about other people and other things than the task's:
+   "Rumi has 6 leaves" beside a picture of 18 leaves reads as a wrong description of the picture.
+   The platform says before it that a similar, easier task comes first; do not say it again.
 6. Fill `made` with your model as `agent` and today's date; `just tasks stamp <file>` writes the
    digests of this prompt and of the topic's idea.
 7. Run `just tasks gates <module> --topic <topic>` until no gate but G10, G11 and G14 finds anything

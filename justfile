@@ -518,7 +518,7 @@ gate-inputs dir:
 
 # The package of every module of modules/, in <dir>/packages/<folder>/, and the file <dir>/args,
 # one argument a line, of `just gate modules` of sim at SIM_TAG of ci.yml, in the form of sim's
-# README:
+# docs/README.md:
 #
 #   just gate modules (-index <module-index.json> | -first) [-published <folder>]... [-all] <package folder>...
 #
@@ -1619,8 +1619,8 @@ test:
 # The TypeScript of tools/tasks, the writer of tasks, which draws a module's pictures with
 # picture-kit and never enters a module's package. Its packages are those package-lock.json pins,
 # run from where npm ci puts them: nothing is fetched on the fly. The four tasks- recipes are what
-# the job "Tasks" of ci.yml runs, in the stage toolchain-core, whose Node is the one package.json's
-# engines names.
+# the job "Tasks" of ci.yml runs, by the Node of toolchain-core, the one package.json's engines
+# names.
 tasks_bin := "node_modules/.bin"
 
 # Fail on code Biome would format or flag, on a type error, and on font files that are not those

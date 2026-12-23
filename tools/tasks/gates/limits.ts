@@ -4,6 +4,7 @@
 // difficulty. The ideas keep their limits in words for the writer; the header holds the same limits
 // for the gates, and a measure is code, as a condition of read_off is.
 
+import { check, type GearsScene, trains } from "@altnovatrail/picture-kit";
 import { canonical } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 
@@ -59,26 +60,15 @@ function cubesOf(structure: unknown): number {
 }
 
 /**
- * The most gears of a scene of gears that turn one another: gears joined by next, but a gear with a
- * gap, and wheels joined by a belt. A gear the layout happens to set on another's pitch circle, which
- * meshes with it too, is not counted: picture-kit's trains, which knows those, is not among its
- * exports.
+ * The most gears of a scene of gears that turn one another: those that mesh as the picture is laid
+ * out, set beside each other by next or by the layout, and wheels joined by a belt. A scene
+ * picture-kit refuses has none: another gate names what is wrong with it.
  */
 function longestChain(scene: Scene): number {
-  const gears = list(scene.gears).map(record);
-  const parent = new Map<unknown, unknown>(gears.map((g) => [g.id, g.id]));
-  const root = (id: unknown): unknown => {
-    let here = id;
-    while (parent.has(here) && parent.get(here) !== here) here = parent.get(here);
-    return here;
-  };
-  const join = (a: unknown, b: unknown) => {
-    if (parent.has(a) && parent.has(b)) parent.set(root(a), root(b));
-  };
-  for (const g of gears) if (g.next !== undefined && !g.gap) join(g.id, g.next);
-  for (const belt of list(scene.belts).map(record)) join(belt.from, belt.to);
-  const sizes = new Map<unknown, number>();
-  for (const g of gears) sizes.set(root(g.id), (sizes.get(root(g.id)) ?? 0) + 1);
+  if (check(scene).length > 0) return 0;
+  const sizes = new Map<number, number>();
+  for (const root of trains(scene as unknown as GearsScene).root)
+    sizes.set(root, (sizes.get(root) ?? 0) + 1);
   return most([...sizes.values()]) ?? 0;
 }
 
