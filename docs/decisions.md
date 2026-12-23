@@ -200,7 +200,7 @@
 **R08. What is still to decide in the component is a part of its own of [architecture.md](architecture.md), which names only what is deliberately deferred and keeps each decided item under its number, with its gist and where its decision is described; the rest of the document is how it is built, and its table of what to build. Every item is decided.**
 - **What is to decide.** The items stand under their numbers: the archives of `docs/plan/` cite them. What was known and what was chosen from is the entry that decided each — what it rejected and why —, and the facts in it that no run checks are records of [sources.md](sources.md). A new item is the next free subsection; once decided, it names where its decision is described, and the decision moves to how it is built.
 - **What to build** is the table of what is still to build: the part, where it is described, the epic and what it waits for; what is built is the rest of how it is built, and a done epic leaves the table.
-- **The card.** The purpose and boundaries and how it is built, in [architecture.md](architecture.md), repeat or unfold what `spec`'s card of `modules` says, the authors' samples in the eval set included; a change of them that changes the card goes to `spec` as a row «В реестр spec».
+- **The card.** The purpose and boundaries and how it is built, in [architecture.md](architecture.md), repeat or unfold what `spec`'s card of `modules` says, the authors' samples in the eval set included; a change of them that changes the card goes to `spec` as a row «For spec's registers».
 
 — *Why:*
 - The goal of the detailing is a part of what is to decide that is empty or names what is deferred; the items' numbers are needed by the archives.
@@ -551,7 +551,7 @@
 — *Rejected:*
 - the IDs `board-math` and `sheet-math-adults`;
 - a translation into English; the audience of every age;
-- `teaches: [core.linear-equations]`, with a row «в реестр spec»;
+- `teaches: [core.linear-equations]`, with a row «For spec's registers»;
 - a lesson of the three skills with a verdict alone; an explanation before the tasks;
 - the difficulty 3 for all, and the difficulty 1 of `Sheet` for all;
 - a synthetic sample for each task;

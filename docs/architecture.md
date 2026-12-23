@@ -1,6 +1,6 @@
 # modules — architecture
 
-> What the component does, what it does not do and what is still to be decided about it. This is the detail of its card, the one in `spec/docs/architecture.md` whose heading names `modules`. The card stays a summary: if the detail changes what the card says, the card is edited in `spec` by the same route as the questions for `spec`, a row «В реестр spec» of [run/QUESTIONS.md](../run/QUESTIONS.md).
+> What the component does, what it does not do and what is still to be decided about it. This is the detail of its card, the one in `spec/docs/architecture.md` whose heading names `modules`. The card stays a summary: if the detail changes what the card says, the card is edited in `spec` by the same route as the questions for `spec`, a row «For spec's registers» of [run/QUESTIONS.md](../run/QUESTIONS.md).
 >
 > Why it was decided so and not otherwise is in [decisions.md](decisions.md); the work plan is in [RUN.md](../RUN.md). The concepts are those of the glossary in `spec/docs/concepts.md`, the module format is the [format text](../spec/format/README.md), in English. The documents and decisions of `spec` lie in `spec/docs/`.
 
@@ -59,7 +59,7 @@
 
 ## 2. To decide when detailed
 
-Every item is decided, and this section names only what is deliberately deferred. The layout of the modules and the volunteers' samples are items of the card in `spec`, MathTrail's olympiad maths is beyond it, and the layout of the samples in `eval/` is what the eval protocol left to `modules`; each item keeps its number, which the plan's archives cite, and names where below its decision is described. A new item is the next free subsection, by the rules of [RUN.md](../RUN.md): the gist, what is known, the options and the task. A decided item names where its decision is described, the decision itself moves to how it is built, below, and its why is in the log. A question that goes beyond this repository goes «в реестр spec», as a row of [run/QUESTIONS.md](../run/QUESTIONS.md).
+Every item is decided, and this section names only what is deliberately deferred. The layout of the modules and the volunteers' samples are items of the card in `spec`, MathTrail's olympiad maths is beyond it, and the layout of the samples in `eval/` is what the eval protocol left to `modules`; each item keeps its number, which the plan's archives cite, and names where below its decision is described. A new item is the next free subsection, by the rules of [RUN.md](../RUN.md): the gist, what is known, the options and the task. A decided item names where its decision is described, the decision itself moves to how it is built, below, and its why is in the log. A question that goes beyond this repository is a row «For spec's registers» of [run/QUESTIONS.md](../run/QUESTIONS.md).
 
 **Deliberately deferred:**
 - what is still to build — epic E6 in table 2, [run/EPICS.md](../run/EPICS.md), by its row of what to build, below: the volunteers' samples and the eval runner of `tutor` from stage 2, `report-check` on its reports, and the samples of templates, of a choice by hand and of the module of the check board;
@@ -278,7 +278,7 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
      - the declaration "I am 18 or older, and under the laws of where I live I may make this agreement";
      - the text of DCO 1.1 word for word and the certification of clause (a);
      - publication under Apache-2.0 — and the consent withdrawal, below;
-     - runs at Anthropic and OpenAI in CI of `modules`: a new provider is a new version of the set `eval-set` and a row «в реестр spec»;
+     - runs at Anthropic and OpenAI in CI of `modules`: a new provider is a new version of the set `eval-set` and a row «For spec's registers»;
      - samples without names and signatures, on made-up topics;
      - the term of the form.
 
