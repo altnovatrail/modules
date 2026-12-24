@@ -1055,6 +1055,7 @@
 
 **R63. Grade 3's lessons of the tier of rules, from `nets` to `posts-and-gaps`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-three lessons would pass what an entry may hold.
 - **Rules and the way back.** The Key's trap is a box done again rather than the boxes undone in the wrong order: 40 does not divide by 3, so undoing ×3 first gives no number to offer, and that mistake waits in the Fork and the Box, whose numbers divide either way. The twin of the boats draws the machine that the pool's story only tells, as the kind needs a chain; its last two tiles count the children of one boat.
+- **How many times as many.** The technique gets no example, and the adult's card holds the worked bars: the Key's 4 and 11 are keys of tasks that name the technique. The Key shares 33 by 3 parts rather than 27, which with 9 and 36 would tell the lemon cakes of a pool task. The twins of the parcels and of the three players draw the bars their pool tasks leave to the child, rather than show an empty panel: their leading questions ask about the parts rather than to draw the bars.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
 
