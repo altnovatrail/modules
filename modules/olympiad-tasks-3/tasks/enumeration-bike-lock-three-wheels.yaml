@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-bike-lock-three-wheels
+statement:
+  - text: Taro's bike lock has three wheels side by side. Each wheel can show a 2, a 4 or a 5. Read from left to right, the three digits make a three-digit number. How many different numbers can the lock show?
+givens:
+  - The lock has three wheels.
+  - Each wheel can show a 2, a 4 or a 5.
+unknown: How many different numbers the three wheels of the lock can show.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          units:
+            - number
+            - numbers
+          trap_values:
+            - value: "6"
+              trap: ignored-condition
+              text: Two wheels can show the same digit.
+            - value: "9"
+              trap: stopped-early
+              text: There is a third wheel to turn too.
+            - value: "24"
+              trap: missed-case
+              text: All three wheels can show the same digit.
+            - value: "18"
+              trap: missed-case
+              text: Turn the first wheel to every digit.
+    simpler_case: Two lamps stand side by side. Each lamp can shine red, blue, green or white. Both may shine in the same colour. In how many different ways can the two lamps shine?
+leading_question: When the first wheel shows a 2, what can the second wheel show?
+techniques:
+  - grow-a-tree
+  - list-in-order
+leak_phrases:
+  - "27 numbers"
+  - twenty-seven numbers
+  - "3 × 9"
+solution:
+  - text: "Turn the first wheel to 2. The second wheel can show 3 digits, and with each of them the third wheel can show 3 digits: 3 × 3 = 9 numbers. The first wheel can also show 4 or 5, and each gives 9 numbers in the same way. 3 × 9 = 27 numbers."
+  - picture: pictures/enumeration-bike-lock-three-wheels-solution.png
+    alt: "A tree diagram growing to the right from \"2 _ _\" at the left; lines join each node to the nodes to the right of it. To the right of \"2 _ _\": \"2 2 _\", \"2 4 _\", \"2 5 _\". To the right of \"2 2 _\": \"222\", \"224\", \"225\". To the right of \"2 4 _\": \"242\", \"244\", \"245\". To the right of \"2 5 _\": \"252\", \"254\", \"255\"."
+    width: 280
+    height: 426
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 3

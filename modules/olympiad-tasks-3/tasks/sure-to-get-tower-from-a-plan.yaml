@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-tower-from-a-plan
+statement:
+  - text: Hana has drawn a plan of a tower. It shows 3 green bricks and 2 yellow bricks on top of them. The brick bag holds 6 purple, 8 green and 4 yellow bricks. She studies her plan and takes bricks out without looking. What is the smallest number of bricks that is sure to be enough for the tower?
+givens:
+  - the bag holds 6 purple, 8 green and 4 yellow bricks
+  - the tower needs 3 green and 2 yellow bricks
+unknown: The smallest number of bricks that is sure to hold 3 green and 2 yellow ones.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - brick
+            - bricks
+          trap_values:
+            - value: "18"
+              trap: number-from-text
+              text: She can stop before the bag is empty.
+            - value: "13"
+              trap: wrong-worst
+              text: Could yellow be short for longer than green?
+            - value: "10"
+              trap: ignored-condition
+              text: Purple bricks can come out too.
+            - value: "15"
+              trap: stopped-early
+              text: One yellow brick could still be missing.
+    simpler_case: A bowl holds 3 pears, 5 apples and 2 plums. Ben needs one pear and two apples. He takes fruit out without looking. How many must he take to be sure?
+leading_question: Which bricks in the bag does the plan not use?
+techniques:
+  - worst-case
+  - draw
+  - try
+leak_phrases:
+  - sixteen bricks
+  - "16 bricks"
+solution:
+  - text: "The bricks can fall short in two ways. Short of green: only 2 green, with all 6 purple and all 4 yellow, 2 + 6 + 4 = 12 bricks. Short of yellow: only 1 yellow, with all 6 purple and all 8 green, 1 + 6 + 8 = 15 bricks. The larger number is 15. Then only yellow bricks are left in the bag, so the next one is the second yellow brick. 15 + 1 = 16 bricks."
+  - picture: pictures/sure-to-get-tower-from-a-plan-solution.png
+    alt: "3 groups, from left to right: group few green with 2 green balls, 6 purple balls and 4 yellow balls; group few yellow with 1 yellow ball, 6 purple balls and 8 green balls; group next with 1 yellow ball."
+    width: 612
+    height: 198
+skills:
+  primary:
+    - sure-to-get
+band: grade-3
+difficulty: 4

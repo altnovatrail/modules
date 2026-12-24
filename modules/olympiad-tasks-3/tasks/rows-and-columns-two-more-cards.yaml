@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-two-more-cards
+statement:
+  - text: Sami lays number cards on a table in four rows and four columns. Each row and each column must have the cards 1 to 4 once. Only a few cards are on the table so far. What will the two cards at the question marks add up to?
+  - picture: pictures/rows-and-columns-two-more-cards.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, 3, empty, empty. Row 2 from the left: 1, empty, ?, ?. Row 3 from the left: 2, empty, empty, empty. Row 4 from the left: empty, empty, 2, empty."
+    width: 302
+    height: 302
+givens:
+  - Each row has the cards 1 to 4 once
+  - Each column has the cards 1 to 4 once
+unknown: The sum of the two cards at the question marks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: The second row has its smallest card already.
+            - value: "4"
+              trap: stopped-early
+              text: Add both cards, not only one.
+            - value: "5"
+              trap: half-checked
+              text: Look at the empty place in that row.
+            - value: "6"
+              trap: one-clue-only
+              text: Use the columns too, not only the row.
+    simpler_case: Otto lays the cards 5, 6, 8 and 9 in a row. The first card is 5. The 9 is not one of the last two cards. What do the last two cards add up to?
+leading_question: Which number is on the table twice already?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - "3 + 4"
+  - "3 and 4 are left"
+  - the sum is 7
+  - they make seven
+solution:
+  - text: "Look for the 2 of the top row. The first and the third columns have their 2 already, and the second place of the top row is 3. So the 2 of the top row is in the last column. Now look for the 2 of the second row. The first, the third and the last columns have their 2. So it is in the second column. The second row has 1 and 2, so 3 and 4 are left for the question marks. In either order, 3 + 4 = 7."
+  - picture: pictures/rows-and-columns-two-more-cards-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 4, 3, 1, 2. Row 2 from the left: 1, 2, 3, 4. Row 3 from the left: 2, 1, 4, 3. Row 4 from the left: 3, 4, 2, 1."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 3

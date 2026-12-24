@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-four-robots-and-one-count
+statement:
+  - text: Bop, Fip, Mip and Tup are four toy robots. Each robot always tells the truth or always lies. Bop says that Fip tells the truth. Fip says that Mip lies. Mip says that Tup tells the truth. Tup says that exactly two of the four tell the truth. Which robots lie?
+givens:
+  - Each robot always tells the truth or always lies.
+  - Bop says that Fip tells the truth.
+  - Fip says that Mip lies.
+  - Mip says that Tup tells the truth.
+  - Tup says that exactly two of the four tell the truth.
+unknown: Which of the four robots lie.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mip
+          - Mip and Tup
+          - Bop, Fip and Mip
+          - Bop and Fip
+          - Fip
+        check:
+          kind: choice
+          key: Bop and Fip
+          trap_values:
+            - value: Mip
+              trap: trusted-a-liar
+              text: Fip may lie. Look at Mip and Tup.
+            - value: Mip and Tup
+              trap: answered-other-question
+              text: Those two tell the truth.
+            - value: Bop, Fip and Mip
+              trap: rule-unchecked
+              text: Would what Tup says be true then?
+            - value: Fip
+              trap: one-clue-only
+              text: Now look at what Bop says.
+    simpler_case: Lea, Sid and Una each always tell the truth or always lie. Lea says that Sid tells the truth. Sid says that Una lies. Una says that all three of them tell the truth. Who lies?
+leading_question: Which robots say that another robot tells the truth?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Bop and Fip lie
+  - Mip and Tup tell the truth
+  - two robots lie
+solution:
+  - text: "In the picture, a knight is a robot that tells the truth. Bop says that Fip tells the truth. If Fip does, Bop is right. If Fip lies, Bop is wrong. So Bop and Fip both tell the truth or both lie. Mip says that Tup tells the truth, so Mip and Tup go together in the same way. Fip says that Mip lies. So one of Fip and Mip tells the truth and the other lies. That means one pair tells the truth and the other pair lies. So exactly two robots tell the truth, whichever pair it is. Tup says just that, so Tup tells the truth. Mip goes together with Tup, so Mip tells the truth too. The other pair lies. Check: Fip says that Mip lies, and that is false. Bop says that Fip tells the truth, and that is false too. Bop and Fip lie."
+  - picture: pictures/true-and-false-four-robots-and-one-count-solution.png
+    alt: "4 speakers in a row, left to right: Bop, a robot; Fip, a robot; Mip, a robot; Tup, a robot. Each is a knight, who always tells the truth, or a liar, who always lies. Bop says: \"Fip is a knight.\" Fip says: \"Mip is a liar.\" Mip says: \"Tup is a knight.\" Tup says: \"Exactly 2 of us are knights.\""
+    width: 640
+    height: 226
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 3

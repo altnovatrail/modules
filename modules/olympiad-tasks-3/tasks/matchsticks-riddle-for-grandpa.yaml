@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-riddle-for-grandpa
+statement:
+  - text: "Suki has a riddle for her grandpa. \"This sum is false,\" she says. \"One stick must leave its digit and join another digit. The signs stay as they are. Then my sum is true.\" Which sum does Suki mean?"
+  - picture: pictures/matchsticks-riddle-for-grandpa.png
+    alt: "Matches laid out as 8 + 23 = 23, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 8: top, upper left, upper right, middle, lower left, lower right, bottom; +: one match across and one upright through it; 2: top, upper right, middle, lower left, bottom; 3: top, upper right, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 3: top, upper right, middle, lower right, bottom."
+    width: 570
+    height: 140
+givens:
+  - One stick leaves its digit and joins another digit.
+  - The signs stay as they are.
+unknown: The true sum that Suki means.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "8 + 23 = 31"
+          - "9 + 23 = 29"
+          - "0 + 23 = 23"
+          - "6 + 23 = 29"
+          - "8 + 25 = 23"
+        check:
+          kind: choice
+          key: "6 + 23 = 29"
+          trap_values:
+            - value: "8 + 23 = 31"
+              trap: not-one-move
+              text: The last two digits change too much.
+            - value: "9 + 23 = 29"
+              trap: half-checked
+              text: The stick moves well. Now add again.
+            - value: "0 + 23 = 23"
+              trap: not-one-move
+              text: One stick is left over here.
+            - value: "8 + 25 = 23"
+              trap: half-checked
+              text: Are both sides alike now?
+    simpler_case: "Bao laid 9 + 5 = 6 with sticks, but it is false. One stick leaves its digit and joins another digit. Which true sum does he get?"
+leading_question: Which digits in the sum can lose a stick and still be a digit?
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+leak_phrases:
+  - "6 + 23"
+  - the 8 becomes a 6
+  - "23 becomes 29"
+solution:
+  - text: "8 and 23 are 31, but the sticks say 23. The left side is too big. The 8 can give one stick, and then it is a 0, a 6 or a 9. The stick must join another digit. The last 3 with one more stick is a 9, so the right side is 29. Now the first number must be 29 − 23 = 6. The 8 without its upper right stick is a 6. So Suki means 6 + 23 = 29."
+  - picture: pictures/matchsticks-riddle-for-grandpa-solution.png
+    alt: "Matches laid out as 6 + 23 = 29, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 6: top, upper left, middle, lower left, lower right, bottom; +: one match across and one upright through it; 2: top, upper right, middle, lower left, bottom; 3: top, upper right, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 9: top, upper left, upper right, middle, lower right, bottom. Coloured matches: red at the upper left of the 9, the 7th symbol. Empty places drawn dashed, with no match in them: the upper right of the 6, the 1st symbol."
+    width: 570
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 2

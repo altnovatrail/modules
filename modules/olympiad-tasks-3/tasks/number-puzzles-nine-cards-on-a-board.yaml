@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-nine-cards-on-a-board
+statement:
+  - text: Put each card in one square of the board. Every row, every column and both lines from corner to corner must add up to the same number. Which card goes in the square with the question mark?
+  - picture: pictures/number-puzzles-nine-cards-on-a-board.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: empty, empty, empty. Row 2, from left to right: empty, ?, empty. Row 3, from left to right: empty, empty, empty. Below are number cards: 15, 20, 25, 35, 40, 45, 55, 60 and 65."
+    width: 464
+    height: 270
+unknown: The card that goes in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "40"
+          trap_values:
+            - value: "35"
+              trap: half-checked
+              text: Some lines work. Check all four middle lines.
+            - value: "120"
+              trap: stopped-early
+              text: That is what one line makes.
+            - value: "45"
+              trap: half-checked
+              text: Try every line through the middle.
+            - value: "360"
+              trap: stopped-early
+              text: That is what all the cards make.
+    simpler_case: The cards 3, 4, 5, 6 and 7 lie in a row and a column that cross in the middle card. The row has three cards, and so has the column. Each adds up to 15. Which card is in the middle?
+leading_question: What do the three rows make when you add them together?
+techniques:
+  - middle-first
+  - try
+leak_phrases:
+  - forty
+solution:
+  - text: "All nine cards make 15 + 20 + 25 + 35 + 40 + 45 + 55 + 60 + 65 = 360. They fill three rows that make the same, and 3 × 120 = 360, so each line makes 120. Four lines go through the middle: a row, a column and the two from corner to corner. Together they make 4 × 120 = 480. They count each outer square once, and the middle four times, which is three times too many. 480 − 360 = 120, and 120 = 3 × 40. The card is 40."
+  - picture: pictures/number-puzzles-nine-cards-on-a-board-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 35, 65, 20. Row 2, from left to right: 25, 40 on yellow, 55. Row 3, from left to right: 60, 15, 45."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 4

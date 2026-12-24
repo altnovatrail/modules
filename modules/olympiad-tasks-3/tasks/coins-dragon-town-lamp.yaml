@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-dragon-town-lamp
+statement:
+  - text: Dragon Town has only these three kinds of coin, and every dragon has many of each kind. Bop the dragon buys the lamp for exactly the price on its tag. What is the smallest number of coins Bop can pay with?
+  - picture: pictures/coins-dragon-town-lamp.png
+    alt: "Goods on a shelf, each with a price tag: an oil lamp: price 160. Money: 1 yellow coin of 90, 1 yellow coin of 40 and 1 yellow coin of 10."
+    width: 182
+    height: 216
+unknown: The fewest coins that make the price of the lamp exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "5"
+              trap: greedy-coin
+              text: Now try without the biggest coin.
+            - value: "7"
+              trap: first-found-not-best
+              text: Swap the small coins for a bigger one.
+            - value: "3"
+              trap: stopped-early
+              text: Check that the coins reach the price.
+            - value: "8"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+    simpler_case: A toy shop has many coins of 8, 6 and 1. Tess must pay exactly 12. What is the smallest number of coins she can use?
+leading_question: How many of the biggest coins could Bop use?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - four coins
+  - "4 coins"
+solution:
+  - text: "List the ways by the coins of 90. Two of them make 180, which is too much. With one, 70 is left: 40 + 10 + 10 + 10. That way takes 5 coins. With none, four coins of 40 make 4 × 40 = 160. That way takes 4 coins. Fewer than 4 coins of 40 and 10 make at most 120. So the smallest number is 4."
+  - picture: pictures/coins-dragon-town-lamp-solution.png
+    alt: "Group 1: 4 yellow coins of 40. Group 2: 1 yellow coin of 90, 1 yellow coin of 40 and 3 yellow coins of 10."
+    width: 518
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 3

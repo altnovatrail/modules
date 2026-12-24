@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-umbrella-two-signs-agree
+statement:
+  - text: Look for two signs that agree. Which door hides the umbrella?
+  - picture: pictures/true-and-false-umbrella-two-signs-agree.png
+    alt: "4 doors in a row, left to right: door 1; door 2; door 3; door 4. One door hides the umbrella. Exactly one sign is false. The sign on door 1 says: \"The umbrella is behind door 2.\" The sign on door 2 says: \"The umbrella is not here.\" The sign on door 3 says: \"The umbrella is behind a door next to this one.\" The sign on door 4 says: \"The umbrella is not behind door 2.\""
+    width: 640
+    height: 244
+unknown: Which door the umbrella is behind.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: Now read the sign on the third door.
+            - value: "2"
+              trap: trusted-a-liar
+              text: The first sign may be the false one.
+            - value: "3"
+              trap: rule-unchecked
+              text: Count the false signs if it is there.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: The sign on the third door can help.
+    simpler_case: A pen is in a red, a blue or a green bag. The red bag's note says the pen is not here. The blue bag's note says it is not in the red bag. The green bag's note says it is here. Exactly one note is false. Where is the pen?
+leading_question: If sign 2 were false, what would sign 4 be?
+techniques:
+  - sure-first
+  - mark-off
+leak_phrases:
+  - behind door 4
+  - the fourth door
+  - sign 1 is false
+solution:
+  - text: "Sign 2 says the umbrella is not behind door 2. Sign 4 says the same. So these two signs are both true or both false. Only one sign is false, so both are true. The umbrella is not behind door 2. Sign 1 says that it is, so sign 1 is the false one. Then sign 3 is true: the umbrella is next to door 3, behind door 2 or door 4. It is not behind door 2, so it is behind door 4."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 1

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-three-rounds-dark-lamps
+statement:
+  - text: Finn plays three rounds of a game. The scoreboard adds up his points. Two of its lamps are broken, so two digits stay dark. The empty boxes show where. What do the two dark digits add up to?
+  - picture: pictures/missing-digits-three-rounds-dark-lamps.png
+    alt: "An addition in columns, the units lined up on the right: 3 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 1, an empty box, 9. The 2nd number: 2, an empty box, 8. The 3rd number: 1, 5, 7. The sum: 5, 9, 4."
+    width: 208
+    height: 244
+unknown: What the two dark digits add up to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: That fits the tens. Now check the hundreds.
+            - value: "13"
+              trap: missed-carry
+              text: How many tens go over from the ones?
+            - value: "14"
+              trap: missed-carry
+              text: Do any tens go over from the ones?
+            - value: "19"
+              trap: stopped-early
+              text: That is the whole tens column together.
+    simpler_case: "In 1? + 2? + 14 = 55, each question mark hides one digit. What do the two hidden digits add up to?"
+leading_question: Which columns have no dark digit in them?
+techniques:
+  - ones-first
+  - work-backwards
+leak_phrases:
+  - add up to 12
+  - make 12
+  - twelve
+solution:
+  - text: "Start with the ones: 9 + 8 + 7 = 24. Write 4, and 2 tens go over. In the hundreds, 1 + 2 + 1 = 4, but the board shows 5. So 1 hundred goes over from the tens. The tens show 9, so all the tens together make 19. Take away the 5 and the 2 tens that went over: 19 − 5 − 2 = 12. The two dark digits add up to 12. They can be 5 and 7, as in the picture, or another two digits that make 12."
+  - picture: pictures/missing-digits-three-rounds-dark-lamps-solution.png
+    alt: "An addition in columns, the units lined up on the right: 3 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 1, 5, 9. The 2nd number: 2, 7, 8. The 3rd number: 1, 5, 7. The sum: 5, 9, 4. Small carried digits stand above the columns: 2 above the tens and 1 above the hundreds."
+    width: 208
+    height: 270
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 3

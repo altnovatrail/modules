@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-three-islands-of-seals
+statement:
+  - text: Seals live on three islands. A circle shows how many seals live on one island. A box between two islands shows how many live on both together. Which number goes in the box with the question mark?
+  - picture: pictures/number-puzzles-three-islands-of-seals.png
+    alt: "A triangle of 3 circles at its corners and 3 boxes in the middles of its sides; each box is the sum of the two circles beside it. The right side, from the top corner: 125, 290, empty. The bottom side, from the bottom-right corner: empty, ?, 240. The left side, from the bottom-left corner: 240, empty, 125."
+    width: 272
+    height: 245
+unknown: The number in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "405"
+          trap_values:
+            - value: "165"
+              trap: stopped-early
+              text: That is one island. The box counts two.
+            - value: "530"
+              trap: wrong-part
+              text: The other box counts the top island too.
+            - value: "365"
+              trap: wrong-part
+              text: That number goes in the other empty box.
+            - value: "305"
+              trap: missed-carry
+              text: Check the hundreds when you add.
+    simpler_case: Kit and Lou have 8 pens together. Kit has 3 of them. Max has 4 pens. How many pens do Lou and Max have together?
+leading_question: Which two islands does the box with the question mark count?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "405 seals"
+  - four hundred and five
+solution:
+  - text: "The top island has 125 seals. The box beside it shows 290 for the top island and the island at the bottom right. So the bottom right island has 290 − 125 = 165 seals. The box asked is between that island and the one with 240. 165 + 240 = 405. The number is 405."
+  - picture: pictures/number-puzzles-three-islands-of-seals-solution.png
+    alt: "A triangle of 3 circles at its corners and 3 boxes in the middles of its sides; each box is the sum of the two circles beside it. The right side, from the top corner: 125, 290, 165. The bottom side, from the bottom-right corner: 165, 405 on yellow, 240. The left side, from the bottom-left corner: 240, 365, 125."
+    width: 272
+    height: 245
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 2

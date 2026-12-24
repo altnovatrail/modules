@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-ladybird-garden-one-turn
+statement:
+  - text: The ladybird looks the way its small triangle points. A green arrow takes it one square ahead. A bent arrow only turns it on the spot. What does the ladybird find on its last square?
+  - picture: pictures/paths-ladybird-garden-one-turn.png
+    alt: "A board of 4 rows and 6 columns. The ladybird stands at row 2, column 1, facing right. A sunflower at row 1, column 4; a cactus at row 2, column 5; a four-leaf clover at row 2, column 4; a mushroom at row 3, column 3; a tulip at row 3, column 4. The program, read from the left: step forward, step forward, step forward, turn right, step forward."
+    width: 632
+    height: 248
+unknown: What stands on the square where the ladybird stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunflower
+          - Cactus
+          - Four-leaf clover
+          - Mushroom
+          - Tulip
+        check:
+          kind: choice
+          key: Tulip
+          trap_values:
+            - value: Sunflower
+              trap: wrong-way-turn
+              text: Which side is the ladybird's right?
+            - value: Cactus
+              trap: way-not-turned
+              text: The bent arrow turns it another way.
+            - value: Four-leaf clover
+              trap: skipped-a-step
+              text: One more arrow comes after the turn.
+            - value: Mushroom
+              trap: off-by-one
+              text: The square where it starts is no step.
+    simpler_case: "Omar walks along a path towards a gate. A pond is on his right side, and a swing is on his left side. Before the gate he turns left and walks on. What does he come to: the gate, the pond or the swing?"
+leading_question: Which arrows come before the turn, and where do they take the ladybird?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the tulip
+  - finds a tulip
+solution:
+  - text: The ladybird looks to the right of the page. Three steps take it right 3. Then it turns right and stays in that square. Now it looks down the page. The last step takes it down 1. There it finds the tulip.
+  - picture: pictures/paths-ladybird-garden-one-turn-solution.png
+    alt: "A board of 4 rows and 6 columns. The ladybird stands at row 2, column 1, facing right. A sunflower at row 1, column 4; a cactus at row 2, column 5; a mushroom at row 3, column 3; a tulip at row 3, column 4. A red line with an arrow goes from the ladybird through row 2, column 2, then row 2, column 3, then row 2, column 4 to row 3, column 4. The program, read from the left: step forward, step forward, step forward, turn right, step forward."
+    width: 632
+    height: 248
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 1

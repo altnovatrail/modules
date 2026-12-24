@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-ice-castle-block
+statement:
+  - text: It is a cold winter, and Elif builds a castle of ice blocks. Each block needs exactly 4 litres of water. She has a tap and these two empty jugs without marks. One move is to fill a jug, to empty it or to pour it into the other. What is the fewest moves that give her 4 litres in one jug?
+  - picture: pictures/pouring-ice-castle-block.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 5 l; B, a jug that holds 7 l. Now A is empty and B is empty."
+    width: 290
+    height: 182
+unknown: The fewest moves that give 4 litres in one jug.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "2"
+              trap: stopped-early
+              text: What does each jug hold after that?
+            - value: "4"
+              trap: number-from-text
+              text: Those are the litres. Count the moves.
+            - value: "5"
+              trap: off-by-one
+              text: Count the very first filling too.
+            - value: "8"
+              trap: first-found-not-best
+              text: Now try to begin with the other jug.
+    simpler_case: A tin is full and holds 7 cups of rice. Mila fills a mug for 3 cups from it and tips the mug out into a pot. Then she fills the mug from the tin again. How many cups of rice are left in the tin?
+leading_question: What stays in jug B after it has filled the empty jug A?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "6 moves"
+  - six moves
+  - "7 − 3"
+solution:
+  - text: "Write what A and B hold after each move. Move 1: fill B, so 0 and 7. Move 2: pour B into A: 5 and 2. Move 3: empty A: 0 and 2. Move 4: pour B into A: 2 and 0. Move 5: fill B again: 2 and 7. Move 6: pour B into A. Only 5 − 2 = 3 litres fit in, so 7 − 3 = 4 litres stay in B. If she fills A first, she needs 8 moves. The picture starts after move 1. After five moves or fewer, a jug can only hold 0, 2, 3, 5 or 7 litres. So the fewest is 6 moves."
+  - picture: pictures/pouring-ice-castle-block-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 5 l; B, a jug that holds 7 l; the amount in each is written on it. At the start, A is empty and B is full with 7 l. Step 1: an arrow from B into A; after it, A is full with 5 l and B holds 2 l. Step 2: an arrow from A into the sink; after it, A is empty and B holds 2 l. Step 3: an arrow from B into A; after it, A holds 2 l and B is empty. Step 4: an arrow from the tap into B; after it, A holds 2 l and B is full with 7 l. Step 5: an arrow from B into A; after it, A is full with 5 l and B holds 4 l."
+    width: 371
+    height: 852
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 4

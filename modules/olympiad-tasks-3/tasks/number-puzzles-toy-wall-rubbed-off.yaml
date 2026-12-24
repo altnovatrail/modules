@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-toy-wall-rubbed-off
+statement:
+  - text: Every brick of a toy wall holds what the two bricks below it make together. Some numbers have rubbed off. Which number was on the brick with the question mark?
+  - picture: pictures/number-puzzles-toy-wall-rubbed-off.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, ?, 190. The 2nd row from the bottom: 230, empty. The top brick: 560. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 350
+    height: 162
+unknown: The number that was on the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "140"
+          trap_values:
+            - value: "330"
+              trap: stopped-early
+              text: That brick is one row higher.
+            - value: "90"
+              trap: wrong-part
+              text: That number goes on another empty brick.
+            - value: "40"
+              trap: wrong-part
+              text: First find the other brick under the top.
+            - value: "240"
+              trap: missed-carry
+              text: Check the hundreds when you take away.
+    simpler_case: A card with 12 is the sum of the two cards under it. One of them is 5. The other one is the sum of 3 and a hidden card. Which number is hidden?
+leading_question: Which brick of the middle row has lost its number?
+techniques:
+  - work-backwards
+leak_phrases:
+  - one hundred and forty
+solution:
+  - text: "The top brick is 560, and one brick under it is 230. So the other brick under the top is 560 − 230 = 330. That brick stands on the brick asked and on 190. 330 − 190 = 140. The number was 140."
+  - picture: pictures/number-puzzles-toy-wall-rubbed-off-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 90, 140 on yellow, 190. The 2nd row from the bottom: 230, 330. The top brick: 560."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 2

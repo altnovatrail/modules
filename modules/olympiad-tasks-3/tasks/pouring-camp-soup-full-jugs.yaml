@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.reference.json:
+# edit the source and build again, never this file.
+id: pouring-camp-soup-full-jugs
+statement:
+  - text: Two full jugs hold cold berry soup for the camp. Nothing has marks, and no soup may be thrown away. Tomas can only pour from one into another, until the first is empty or the second is full. Each pour is one move. What is the smallest number of moves to get exactly 4 litres in the bucket or a jug?
+  - picture: pictures/pouring-camp-soup-full-jugs.png
+    alt: "3 vessels side by side with red liquid: A, a bucket that holds 11 l; B, a jug that holds 8 l; C, a jug that holds 5 l. Now A is empty, B is full with 8 l and C is full with 5 l."
+    width: 390
+    height: 187
+unknown: The fewest moves that leave 4 litres in the bucket or in a jug.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "4"
+              trap: number-from-text
+              text: Those are the litres. Count the moves.
+            - value: "5"
+              trap: stopped-early
+              text: Look what each one holds then.
+            - value: "7"
+              trap: first-found-not-best
+              text: Try beginning with the other jug.
+            - value: "8"
+              trap: wrong-jug-emptied
+              text: Did you pour any soup straight back?
+    simpler_case: A 7-litre can is full of sand. Two tubs, of 4 and 2 litres, are empty, and nothing has marks. You may only pour from one into another. What is the fewest pours to have exactly 1 litre in one of them?
+leading_question: Which jugs could be poured out first, and what does each choice leave?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "6 moves"
+  - six moves
+  - start with jug C
+solution:
+  - text: "Write what A, B and C hold after each move. The start is 0, 8, 5. Pour C into A: 5, 8, 0. Pour B into A until A is full: 11, 2, 0. Pour A into C: 6, 2, 5. Pour C into B: 6, 7, 0. Pour A into C: 1, 7, 5. Pour C into B until B is full: only 1 litre fits, so it is 1, 8, 4. Jug C holds 4 litres after 6 moves. Beginning with jug B takes 7 moves. After five moves or fewer, 4 litres is in none of the lines, whichever jug goes first. So the fewest is 6 moves."
+  - picture: pictures/pouring-camp-soup-full-jugs-solution.png
+    alt: "3 vessels side by side with red liquid: A, a bucket that holds 11 l; B, a jug that holds 8 l; C, a jug that holds 5 l; the amount in each is written on it. At the start, A is empty, B is full with 8 l and C is full with 5 l. Step 1: an arrow from C into A, then an arrow from B into A; after them, A is full with 11 l, B holds 2 l and C is empty. Step 2: an arrow from A into C; after it, A holds 6 l, B holds 2 l and C is full with 5 l. Step 3: an arrow from C into B; after it, A holds 6 l, B holds 7 l and C is empty. Step 4: an arrow from A into C; after it, A holds 1 l, B holds 7 l and C is full with 5 l. Step 5: an arrow from C into B; after it, A holds 1 l, B is full with 8 l and C holds 4 l."
+    width: 323
+    height: 929
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 5

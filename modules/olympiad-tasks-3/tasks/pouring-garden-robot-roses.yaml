@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-garden-robot-roses
+statement:
+  - text: A garden robot has a tap, an empty 7-litre jug and an empty 11-litre bucket. It fills the jug and pours it all into the bucket. It fills the jug again and pours until the bucket is full. It empties the bucket onto the roses. Then it pours the rest of the jug into the bucket, and one more full jug. How many litres are in the bucket now?
+givens:
+  - The jug holds 7 litres
+  - The bucket holds 11 litres
+unknown: How many litres the bucket holds after the last pour.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: A full jug goes in after that.
+            - value: "4"
+              trap: stopped-early
+              text: That much fitted in the second time.
+            - value: "7"
+              trap: number-from-text
+              text: Some water was still in the jug.
+            - value: "9"
+              trap: off-by-one
+              text: Add the last two amounts again.
+    simpler_case: A box has room for 8 balls. Sana puts in 5 balls. Then she takes 5 more balls and puts them in until the box is full. How many balls does she still have in her hands?
+leading_question: How much room is left in the bucket after the first jug?
+techniques:
+  - log-moves
+  - draw
+leak_phrases:
+  - "10 litres"
+  - ten litres
+  - "3 + 7"
+solution:
+  - text: "The first jug puts 7 litres into the bucket. Now there is room for 11 − 7 = 4 litres more. The robot fills the jug again: here the picture starts. The second jug gives these 4 litres, so 7 − 4 = 3 litres stay in the jug. The robot empties the bucket and pours in the 3 litres. One more full jug adds 7 litres: 3 + 7 = 10. That fits, because the bucket can hold 11. So there are 10 litres in the bucket now."
+  - picture: pictures/pouring-garden-robot-roses-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 7 l; B, a bucket that holds 11 l; the amount in each is written on it. At the start, A is full with 7 l and B holds 7 l. Step 1: an arrow from A into B; after it, A holds 3 l and B is full with 11 l. Step 2: an arrow from B into the sink; after it, A holds 3 l and B is empty. Step 3: an arrow from A into B; after it, A is empty and B holds 3 l. Step 4: an arrow from the tap into A; after it, A is full with 7 l and B holds 3 l. Step 5: an arrow from A into B; after it, A is empty and B holds 10 l."
+    width: 354
+    height: 942
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 3

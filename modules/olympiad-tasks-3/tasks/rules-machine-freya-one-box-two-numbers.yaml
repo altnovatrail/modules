@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-freya-one-box-two-numbers
+statement:
+  - text: Freya put two numbers into her machine, one after the other. Its box did the same thing both times. What does the box do?
+  - picture: pictures/rules-machine-freya-one-box-two-numbers.png
+    alt: "Two number machines, 1 and 2, each read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. Machine 1: 72 goes in; first a box with a question mark; 8 comes out. Machine 2: 45 goes in; first a box with a question mark; 5 comes out."
+    width: 288
+    height: 198
+unknown: What the box of the machine does.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "-64"
+          - "÷8"
+          - "÷9"
+          - "-40"
+          - "×9"
+        check:
+          kind: choice
+          key: "÷9"
+          trap_values:
+            - value: "-64"
+              trap: one-clue-only
+              text: Try your box on the second number too.
+            - value: "÷8"
+              trap: times-slip
+              text: Check your times table facts once more.
+            - value: "-40"
+              trap: one-clue-only
+              text: Try your box on the first number too.
+            - value: "×9"
+              trap: not-undone
+              text: Which number goes in, and which comes out?
+    simpler_case: A secret button changes every number in the same way. It changes 6 into 2, and it changes 15 into 5. What does it change 9 into?
+leading_question: Do the numbers get bigger or smaller in the box?
+techniques:
+  - look-for-pattern
+  - try
+leak_phrases:
+  - divides by 9
+  - divides by nine
+  - divided by 9
+solution:
+  - text: "Both numbers get smaller, so the box takes away or divides. From 72 to 8 it could take away 64, but 45 is too small for that. So try dividing: 72 ÷ 9 = 8, and 45 ÷ 9 = 5. That fits both times. The box does ÷9."
+  - picture: pictures/rules-machine-freya-one-box-two-numbers-solution.png
+    alt: "Two number machines, 1 and 2, each read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. Machine 1: 72 goes in; first a box that divides by 9 (÷9); 8 comes out. Machine 2: 45 goes in; first a box that divides by 9 (÷9); 5 comes out."
+    width: 288
+    height: 198
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 2

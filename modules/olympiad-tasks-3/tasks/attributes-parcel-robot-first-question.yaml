@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.reference.json:
+# edit the source and build again, never this file.
+id: attributes-parcel-robot-first-question
+statement:
+  - text: A robot sends each parcel to van A, B or C. It looks at the number on the parcel and goes down this tree. The first question has rubbed off. Which question was it?
+  - picture: pictures/attributes-parcel-robot-first-question.png
+    alt: "A tree diagram growing down from ? at the top; lines join each node to the nodes below it. Below ?: \"Ends in 5?\" on the branch \"yes\", \"C\" on the branch \"no\". Below \"Ends in 5?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"C\": card \"75\", card \"63\", card \"90\". Below \"A\": card \"15\", card \"35\", card \"55\". Below \"B\": card \"8\", card \"42\", card \"51\"."
+    width: 534
+    height: 358
+unknown: The question in the top box of the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Less than 50?
+          - More than 60?
+          - Ends in 5?
+          - Less than 60?
+          - Less than 70?
+        check:
+          kind: choice
+          key: Less than 60?
+          trap_values:
+            - value: Less than 50?
+              trap: half-checked
+              text: Check every number at A and at B.
+            - value: More than 60?
+              trap: reversed-relation
+              text: That sends the C numbers down yes.
+            - value: Ends in 5?
+              trap: answered-other-question
+              text: That question is lower down the tree.
+            - value: Less than 70?
+              trap: half-checked
+              text: Check every number at C too.
+    simpler_case: "Nia puts the numbers 4, 9 and 18 in a red tin. She puts 26, 31 and 40 in a blue tin. Which question sorts them so: \"Less than 20?\" or \"Less than 30?\""
+leading_question: Which vans can a parcel reach after a yes at the top box?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Less than 60?
+  - less than 60
+solution:
+  - text: "The numbers at A and at B all went down the yes line at the top: 15, 35, 55, 8, 42 and 51. The numbers at C went down the no line: 75, 63 and 90. The largest number on the yes side is 55. The smallest on the no side is 63. \"Less than 50?\" would send 51 and 55 to C, and \"Less than 70?\" would not send 63 there. \"More than 60?\" turns yes and no round. \"Ends in 5?\" would send 8 to C. \"Less than 60?\" sends every number the right way, so that was the question."
+  - picture: pictures/attributes-parcel-robot-first-question-solution.png
+    alt: "A tree diagram growing down from \"Less than 60?\" at the top; lines join each node to the nodes below it. Below \"Less than 60?\": \"Ends in 5?\" on the branch \"yes\", \"C\" on the branch \"no\". Below \"Ends in 5?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"C\": card \"75\", card \"63\", card \"90\". Below \"A\": card \"15\", card \"35\", card \"55\". Below \"B\": card \"8\", card \"42\", card \"51\"."
+    width: 534
+    height: 348
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 3

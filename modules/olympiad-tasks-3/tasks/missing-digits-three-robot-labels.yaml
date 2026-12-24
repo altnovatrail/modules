@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.reference.json:
+# edit the source and build again, never this file.
+id: missing-digits-three-robot-labels
+statement:
+  - text: Ravi has three robots. Each robot has a number, but its label shows letters for the digits. The first two numbers add up to the third. A letter is the same digit on every label. Different letters are different digits. What is the number of the third robot?
+  - picture: pictures/missing-digits-three-robot-labels.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: the letter A, the letter B. The 2nd number: the letter A, the letter C. The sum: the letter C, the letter B, the letter A."
+    width: 208
+    height: 192
+unknown: The number of the third robot, in digits.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "189"
+          trap_values:
+            - value: "167"
+              trap: half-checked
+              text: The ones fit. Now check the tens.
+            - value: "178"
+              trap: half-checked
+              text: Very close. Add up the tens again.
+            - value: "198"
+              trap: swapped-digits
+              text: Look at which letter comes last.
+            - value: "981"
+              trap: swapped-digits
+              text: Read the letters in the label's order.
+    simpler_case: "Zara writes the sum DD + E = EFF. The same letter is the same digit, and different letters are different digits. Which digit is E?"
+leading_question: Which letter stands at the front of the longest number, and how big can it be?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - "98 + 91"
+  - one hundred and eighty-nine
+  - A is 9
+solution:
+  - text: "Two numbers below 100 make less than 200, so the front digit of the third number is 1: C is 1. In the ones, B + 1 makes A. No ten is carried: B = 9 would make A = 0, and no number starts with 0. So A is 1 more than B. In the tens, A + A makes 10 + B. B is 1 less than A, so 10 + B is 9 more than A. A and 9 more is the same as A + A, so A is 9 and B is 8. Check: 98 + 91 = 189. The number of the third robot is 189."
+  - picture: pictures/missing-digits-three-robot-labels-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 9, 8. The 2nd number: 9, 1. The sum: 1, 8, 9. Small carried digits stand above the columns: 1 above the hundreds."
+    width: 208
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 5

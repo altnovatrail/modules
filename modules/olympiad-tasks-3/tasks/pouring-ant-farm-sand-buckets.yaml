@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-ant-farm-sand-buckets
+statement:
+  - text: Tariq has a full 12-litre bucket of sand for his ant farm. His other two buckets are empty. They can hold 8 litres and 3 litres. He may only pour from one bucket into another until the first is empty or the second full. Each pour is one move. What is the smallest number of moves that leaves exactly 10 litres in a bucket?
+givens:
+  - The full bucket holds 12 litres
+  - The empty buckets hold 8 litres and 3 litres
+  - He may only pour from bucket to bucket
+unknown: The fewest moves that leave 10 litres in one bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: Which bucket would be full or empty then?
+            - value: "4"
+              trap: stopped-early
+              text: What does the big bucket hold after that?
+            - value: "7"
+              trap: first-found-not-best
+              text: Try to fill the other bucket first.
+            - value: "10"
+              trap: number-from-text
+              text: That is how much sand he wants.
+    simpler_case: A full jar holds 9 cups of beans. Two tins for 6 cups and for 2 cups are empty. You may only pour from one into another, until one is empty or the other is full. What is the fewest pours to get exactly 4 cups in the jar or in a tin?
+leading_question: How much sand is in the other buckets when one holds 10 litres?
+techniques:
+  - log-moves
+  - work-backwards
+  - try
+leak_phrases:
+  - "5 moves"
+  - five moves
+  - "7 + 3"
+solution:
+  - text: "Call the buckets A, B and C, for 12, 8 and 3 litres. Write what they hold after each move. The start is 12, 0, 0. Pour A into B: 4, 8, 0. Pour B into C: 4, 5, 3. Pour C into A: 7, 5, 0. Pour B into C: 7, 2, 3. Pour C into A: 7 + 3 = 10, so 10, 2, 0. That is 5 moves. If he fills the smallest bucket first, he needs 7 moves. After four moves or fewer, 10 litres is in none of the lines. So the fewest is 5 moves."
+  - picture: pictures/pouring-ant-farm-sand-buckets-solution.png
+    alt: "3 vessels side by side with yellow liquid: A, a bucket that holds 12 l; B, a bucket that holds 8 l; C, a bucket that holds 3 l; the amount in each is written on it. At the start, A is full with 12 l, B is empty and C is empty. Step 1: an arrow from A into B; after it, A holds 4 l, B is full with 8 l and C is empty. Step 2: an arrow from B into C; after it, A holds 4 l, B holds 5 l and C is full with 3 l. Step 3: an arrow from C into A; after it, A holds 7 l, B holds 5 l and C is empty. Step 4: an arrow from B into C; after it, A holds 7 l, B holds 2 l and C is full with 3 l. Step 5: an arrow from C into A; after it, A holds 10 l, B holds 2 l and C is empty."
+    width: 257
+    height: 916
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 4

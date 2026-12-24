@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-elif-letter-two-barriers
+statement:
+  - text: Elif has a letter to post. She walks from A to the postbox at B, and then on to her grandmother at C. A barrier means that nobody can use that street. How many sides of blocks long is her shortest walk?
+  - picture: pictures/paths-elif-letter-two-barriers.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (2, 1), B at (5, 4) and C at (4, 1). The streets between (4, 3) and (4, 4); and between (5, 3) and (5, 4) are closed, with a barrier."
+    width: 320
+    height: 256
+unknown: The length of the shortest walk to the postbox and on to the grandmother.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - side
+            - sides
+          trap_values:
+            - value: "10"
+              trap: ignored-condition
+              text: Look for the barriers near the postbox.
+            - value: "13"
+              trap: off-by-one
+              text: Count the sides, not the crossings.
+            - value: "14"
+              trap: first-found-not-best
+              text: Try another way back from the postbox.
+            - value: "16"
+              trap: first-found-not-best
+              text: Look for a shorter way in each part.
+    simpler_case: A pond lies between Leo's tent and a well. Straight across the pond it would be 5 steps, but nobody can walk there. Round the pond it is 9 steps. Leo walks to the well and back to his tent. How many steps does he walk?
+leading_question: Which street into B is still open?
+techniques:
+  - draw
+leak_phrases:
+  - "12 sides"
+  - twelve sides
+solution:
+  - text: "The barriers close the streets that come down to the bottom street near B. So Elif can come to B only along the bottom street, and its last 2 sides are part of every way. From A she goes 3 sides down and 1 side across, and then these 2 sides: 3 + 1 + 2 = 6 sides. From B she must go back over the same 2 sides. Then she goes 3 sides up and 1 side across to C: 2 + 3 + 1 = 6 sides. In all, 6 + 6 = 12 sides."
+  - picture: pictures/paths-elif-letter-two-barriers-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (2, 1), B at (5, 4) and C at (4, 1). The streets between (4, 3) and (4, 4); and between (5, 3) and (5, 4) are closed, with a barrier. A route is drawn along the streets through (2, 1), (2, 2), (2, 3), (2, 4), (3, 4), (4, 4), (5, 4), (4, 4), (3, 4), (3, 3), (3, 2), (3, 1), (4, 1)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 2

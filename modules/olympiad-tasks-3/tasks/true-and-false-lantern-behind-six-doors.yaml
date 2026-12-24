@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-lantern-behind-six-doors
+statement:
+  - text: One of the doors has a lantern behind it. The door just above or below a door counts as next to it too. Which door hides the lantern?
+  - picture: pictures/true-and-false-lantern-behind-six-doors.png
+    alt: "6 doors in 2 rows of 3. Top row, left to right: door 1; door 2; door 3. Bottom row, left to right: door 4; door 5; door 6. One door hides the lantern. Exactly one sign is true. The sign on door 1 says: \"The lantern is behind door 5.\" The sign on door 2 says: \"The sign on door 5 is false.\" The sign on door 3 says: \"The lantern is behind a door next to this one.\" The sign on door 4 says: \"The lantern is here.\" The sign on door 5 says: \"The sign on door 3 is true.\" The sign on door 6 says: \"The lantern is behind the door above.\" A door next to another shares a side with it."
+    width: 564
+    height: 422
+unknown: Which door the lantern is behind.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "5"
+          - "4"
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: trusted-a-liar
+              text: Then which other signs would be true?
+            - value: "3"
+              trap: wrong-denial
+              text: Not next to it can mean farther away.
+            - value: "5"
+              trap: trusted-a-liar
+              text: Is the first sign true or false?
+            - value: "4"
+              trap: rule-unchecked
+              text: Count the true signs with the lantern there.
+    simpler_case: A button is under a red, a blue or a green cup. The red cup's note says that the blue cup's note is true. The blue cup's note says the button is not under the red cup. The green cup's note says that the red cup's note is false. Exactly one note is true. Where is the button?
+leading_question: Which signs speak about another sign?
+techniques:
+  - sure-first
+  - mark-off
+leak_phrases:
+  - the lantern is behind door 1
+  - only door 1 is left
+  - sign 2 is the one true sign
+solution:
+  - text: "Sign 5 says that sign 3 is true. So signs 3 and 5 are both true or both false. Only one sign is true, so both are false. Sign 2 says that sign 5 is false. That is right, so sign 2 is the one true sign, and all the others are false. Sign 3 is false, so the lantern is not next to door 3: not behind door 2 and not behind door 6. Sign 1 is false, so it is not behind door 5. Sign 4 is false, so it is not behind door 4. Sign 6 is false, so it is not behind the door above door 6, and that is door 3. Only door 1 is left. The lantern is behind door 1."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 4

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/who-has-what.reference.json:
+# edit the source and build again, never this file.
+id: who-has-what-puppet-capes
+statement:
+  - text: Ilya, Noor, Suki and Tavi each make one puppet with one cape. The puppets are a fox, an owl, a bear and a lion. The capes are red, blue, green and orange. The fox wears red. The owl wears red or blue. The bear does not wear green. Suki makes the owl or the lion, but her puppet does not wear blue. What colour does Suki's puppet wear?
+givens:
+  - The fox wears red
+  - The owl wears red or blue
+  - The bear does not wear green
+  - Suki makes the owl or the lion
+  - Suki's puppet does not wear blue
+unknown: The colour of the cape of Suki's puppet.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - green
+          - red
+          - blue
+          - orange
+          - It cannot be told
+        check:
+          kind: choice
+          key: green
+          trap_values:
+            - value: red
+              trap: answered-other-question
+              text: Which puppet wears red?
+            - value: blue
+              trap: ignored-condition
+              text: Read both clues about Suki's puppet again.
+            - value: orange
+              trap: tables-not-joined
+              text: Work out what the bear wears.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Join each puppet to its cape first.
+    simpler_case: A cat, a dog and a rabbit each have one basket. The baskets are brown, yellow and white. The cat's basket is brown. The dog's basket is brown or yellow. What colour is the rabbit's basket?
+leading_question: Which puppet's cape do you know for sure from one clue?
+techniques:
+  - make-a-table
+  - chain
+  - mark-off
+leak_phrases:
+  - the lion wears green
+  - Suki makes the lion
+  - Suki's puppet wears green
+solution:
+  - text: Join the puppets and the capes first. The fox wears red, so the owl wears blue. Green and orange are left for the bear and the lion. The bear does not wear green, so it wears orange, and the lion wears green. Now look at Suki. Her puppet does not wear blue, so it is not the owl. So she makes the lion, and the lion wears green.
+  - picture: pictures/who-has-what-puppet-capes-solution.png
+    alt: "Two tables side by side, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Ilya, Noor, Suki, Tavi. Above the columns of the left table, from the left: a fox, an owl, a bear, a lion. Above the columns of the right table, from the left: red, blue, green, orange. Ilya's row, from the left: in the left table empty, empty, empty, a cross; in the right table empty, empty, a cross, empty. Noor's row, from the left: in the left table empty, empty, empty, a cross; in the right table empty, empty, a cross, empty. Suki's row, from the left: in the left table a cross, a cross, a cross, a tick; in the right table a cross, a cross, a tick, a cross. Tavi's row, from the left: in the left table empty, empty, empty, a cross; in the right table empty, empty, a cross, empty."
+    width: 637
+    height: 352
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 5

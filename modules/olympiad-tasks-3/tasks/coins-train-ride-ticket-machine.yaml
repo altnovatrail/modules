@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-train-ride-ticket-machine
+statement:
+  - text: A ride on the little train costs 70. The ticket machine takes only the exact price. Kofi has one coin of 50 and three coins of 35. He also has one coin of 10 and five coins of 5. What is the smallest number of coins he can put in?
+givens:
+  - a ride costs 70
+  - only the exact price
+  - one coin of 50
+  - three coins of 35
+  - one coin of 10
+  - five coins of 5
+unknown: The fewest coins that make 70 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "4"
+              trap: greedy-coin
+              text: Now try without the biggest coin.
+            - value: "7"
+              trap: first-found-not-best
+              text: Too many small coins. Try bigger ones.
+            - value: "10"
+              trap: ignored-condition
+              text: All the coins are more than the price.
+            - value: "5"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+    simpler_case: Lila has one coin of 10, three coins of 6 and eight coins of 1. She pays exactly 18 for a kite. What is the smallest number of coins she can use?
+leading_question: What must all the coins in the machine make together?
+techniques:
+  - try
+  - list-in-order
+leak_phrases:
+  - "2 coins"
+  - only two coins
+solution:
+  - text: "Start with the coin of 50. Then 20 is left, and 10 + 5 + 5 makes it. That way takes 4 coins. Now leave out the coin of 50. 35 + 35 = 70, and that takes only 2 coins. No single coin is worth 70, so 1 coin will not do. The smallest number is 2."
+  - picture: pictures/coins-train-ride-ticket-machine-solution.png
+    alt: "Group 1: 2 yellow coins of 35. Group 2: 1 yellow coin of 50, 1 yellow coin of 10 and 2 yellow coins of 5."
+    width: 362
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 2

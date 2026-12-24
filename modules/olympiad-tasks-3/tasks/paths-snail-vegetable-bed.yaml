@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-snail-vegetable-bed
+statement:
+  - text: A garden bed has 5 rows of 5 squares. A carrot grows top left, a tomato top right, a potato bottom left and a pepper bottom right. An onion grows in the centre. A snail sits in the middle of the top row and looks down. It goes 2 squares ahead, turns right, goes 2 ahead, turns right again and goes 2 ahead. Which vegetable is it on?
+givens:
+  - a bed of 5 rows of 5 squares
+  - carrot top left, tomato top right
+  - potato bottom left, pepper bottom right, onion in the centre
+  - "the snail: middle of the top row, looks down"
+  - "2 squares, turn right, 2 squares, turn right, 2 squares"
+unknown: The vegetable on the square where the snail stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Onion
+          - Tomato
+          - Potato
+          - Pepper
+          - Carrot
+        check:
+          kind: choice
+          key: Carrot
+          trap_values:
+            - value: Onion
+              trap: skipped-a-step
+              text: Go on after the first turn.
+            - value: Tomato
+              trap: wrong-way-turn
+              text: "The snail looks down: where is its right?"
+            - value: Potato
+              trap: way-not-turned
+              text: The snail turns before it goes on.
+            - value: Pepper
+              trap: wrong-way-turn
+              text: Turn your drawing, so the snail looks ahead.
+    simpler_case: Rosa and Idris stand face to face and look at each other. A tree is on Rosa's left side. Is the tree on the left side or on the right side of Idris?
+leading_question: Where is the snail when it turns for the first time?
+techniques:
+  - draw
+  - point
+leak_phrases:
+  - on the carrot
+  - is the carrot
+solution:
+  - text: Draw the bed with its 5 rows of 5 squares. The snail looks down, so it goes down 2, onto the onion. It turns right. When it looks down, its right is the left side of the page, so it goes left 2. It turns right again and now looks up. It goes up 2, into the top left corner. There it is on the carrot.
+  - picture: pictures/paths-snail-vegetable-bed-solution.png
+    alt: "A board of 5 rows and 5 columns. The snail stands at row 1, column 3, facing down. A carrot at row 1, column 1; a tomato at row 1, column 5; a potato at row 5, column 1; a pepper at row 5, column 5. A red line with an arrow goes from the snail through row 2, column 3, then row 3, column 3, then row 3, column 2, then row 3, column 1, then row 2, column 1 to row 1, column 1. The program, read from the left: step forward, step forward, turn right, step forward, step forward, turn right, step forward, step forward."
+    width: 526
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 2

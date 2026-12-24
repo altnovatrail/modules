@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-penguin-ice-rink
+statement:
+  - text: Rio makes an ice rink for his toy penguins. It takes exactly 4 litres of water. He has a tap, an empty 3-litre jug and an empty 10-litre bucket, but no marks. He counts one move each time he fills one, empties one or pours one into the other. What is the fewest moves to have 4 litres in the jug or in the bucket?
+givens:
+  - The jug holds 3 litres
+  - The bucket holds 10 litres
+  - Rio needs exactly 4 litres
+unknown: The fewest moves that leave 4 litres in the jug or the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "2"
+              trap: stopped-early
+              text: What does the bucket hold after that?
+            - value: "3"
+              trap: off-by-one
+              text: Did you count the very first filling?
+            - value: "6"
+              trap: first-found-not-best
+              text: Try to begin with the bucket.
+            - value: "10"
+              trap: number-from-text
+              text: That is how much the bucket holds.
+    simpler_case: A full sack holds 20 kilograms of sand. Nur takes sand out with a pail for 3 kilograms, full each time. How many full pails must she take out so that 5 kilograms stay?
+leading_question: How much must leave the full bucket so that 4 litres stay?
+techniques:
+  - log-moves
+  - work-backwards
+leak_phrases:
+  - "4 moves"
+  - four moves
+  - "7 − 3"
+solution:
+  - text: "Move 1: fill the bucket, 10 litres. Move 2: fill the jug from the bucket. 10 − 3 = 7 litres stay in the bucket. Move 3: empty the jug. Move 4: fill the jug from the bucket again. 7 − 3 = 4 litres stay in the bucket. After three moves or fewer, the jug and the bucket can only hold 0, 3, 7 or 10 litres. If Rio fills the jug first, the way is longer. So the fewest is 4 moves."
+  - picture: pictures/pouring-penguin-ice-rink-solution.png
+    alt: "2 vessels side by side with blue liquid: vessel 1, a jug that holds 3 l; vessel 2, a bucket that holds 10 l; the amount in each is written on it. At the start, vessel 1 is empty and vessel 2 is empty. Step 1: an arrow from the tap into vessel 2; after it, vessel 1 is empty and vessel 2 is full with 10 l. Step 2: an arrow from vessel 2 into vessel 1; after it, vessel 1 is full with 3 l and vessel 2 holds 7 l. Step 3: an arrow from vessel 1 into the sink; after it, vessel 1 is empty and vessel 2 holds 7 l. Step 4: an arrow from vessel 2 into vessel 1; after it, vessel 1 is full with 3 l and vessel 2 holds 4 l."
+    width: 349
+    height: 838
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 2

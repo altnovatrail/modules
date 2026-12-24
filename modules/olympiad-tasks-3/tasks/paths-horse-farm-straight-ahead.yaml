@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-horse-farm-straight-ahead
+statement:
+  - text: The triangle shows which way the horse looks. Green arrows are steps ahead, and bent arrows are turns on the spot. The horse does the frame as many times as its number says. Then it does the rest of the program and stands still. What is straight ahead of it now?
+  - picture: pictures/paths-horse-farm-straight-ahead.png
+    alt: "A board of 6 rows and 6 columns. The horse stands at row 5, column 4, facing left. A cow at row 3, column 6; a tractor at row 1, column 5; a sheep at row 5, column 5; a tree at row 2, column 6; a goat at row 6, column 6. The program, read from the left: repeat 2 times (step forward, turn right, step forward, step forward), turn right, step forward, step forward."
+    width: 640
+    height: 360
+unknown: What is straight ahead of the horse when the program has ended.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cow
+          - Tractor
+          - Sheep
+          - Tree
+          - Goat
+        check:
+          kind: choice
+          key: Sheep
+          trap_values:
+            - value: Cow
+              trap: frame-once
+              text: Look at the number on the frame.
+            - value: Tractor
+              trap: way-not-turned
+              text: Each run starts the way it looks now.
+            - value: Tree
+              trap: skipped-a-step
+              text: Go on after the frame.
+            - value: Goat
+              trap: off-by-one
+              text: The horse's first square is no step.
+    simpler_case: Yara stands in a room and looks at the door. A window is on her right, a clock is behind her, and a shelf is on her left. She turns right 2 times, and then she turns right once more. What does she look at now?
+leading_question: Where does the horse stand when the frame is done, and which commands are left?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - is the sheep
+  - sees the sheep
+solution:
+  - text: "The horse looks left at first. Run 1: left 1, a turn, up 2. Now it looks up. Run 2: up 1, a turn, right 2. Now it looks right. After the frame it turns right on the spot and looks down. Two steps take it down 2. Straight ahead, on the next square below it, is the sheep."
+  - picture: pictures/paths-horse-farm-straight-ahead-solution.png
+    alt: "A board of 6 rows and 6 columns. The horse stands at row 5, column 4, facing left. A cow at row 3, column 6; a tractor at row 1, column 5; a sheep at row 5, column 5; a tree at row 2, column 6; a goat at row 6, column 6. A red line with an arrow goes from the horse through row 5, column 3, then row 4, column 3, then row 3, column 3, then row 2, column 3, then row 2, column 4, then row 2, column 5, then row 3, column 5 to row 4, column 5. The program, read from the left: repeat 2 times (step forward, turn right, step forward, step forward), turn right, step forward, step forward."
+    width: 640
+    height: 360
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 3

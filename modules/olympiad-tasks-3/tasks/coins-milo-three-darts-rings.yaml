@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-milo-three-darts-rings
+statement:
+  - text: Milo throws three darts at this target. Every dart hits a ring, and a ring may be hit more than once. Then Milo adds up his points. Which number of points can he not get?
+  - picture: pictures/coins-milo-three-darts-rings.png
+    alt: "A target of 3 rings; from the centre out: a yellow centre worth 50, a red ring worth 20 and a blue ring worth 5."
+    width: 328
+    height: 328
+unknown: The number of points that three darts cannot make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "100"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "150"
+              trap: ignored-condition
+              text: The middle may be hit every time.
+            - value: "45"
+              trap: missed-case
+              text: Two darts may hit the same ring.
+            - value: "60"
+              trap: ignored-condition
+              text: One ring may take all the darts.
+            - value: "105"
+              trap: missed-case
+              text: Try two darts in the middle.
+    simpler_case: "A target has two rings, 7 and 2. Two darts hit it, and both may hit the same ring. Which total can they not make: 4, 9 or 12?"
+leading_question: How many darts must be in every total?
+techniques:
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - one hundred
+  - cannot get 100
+solution:
+  - text: "List the ways by the darts in the ring of 50. Three darts there make 150. Two darts there make 100, and the third dart adds 20 or 5: 120 or 105. One dart there leaves two darts that make 40, 25 or 10: 90, 75 or 60. No dart there makes at most 20 + 20 + 20 = 60, and 20 + 20 + 5 is 45. So 150, 105, 60 and 45 can be made. The number 100 is not in the list: two darts of 50 make it, but the third dart always adds more. Milo cannot get 100."
+  - picture: pictures/coins-milo-three-darts-rings-solution.png
+    alt: "3 boards side by side. Board 1: a target of 3 rings; from the centre out: a yellow centre worth 50, a red ring worth 20 and a blue ring worth 5. 3 green darts have hit it: 2 in the yellow centre (50) and 1 in the blue ring (5). Under it, the score 105. Board 2: a target of 3 rings; from the centre out: a yellow centre worth 50, a red ring worth 20 and a blue ring worth 5. 3 green darts have hit it: 3 in the red ring (20). Under it, the score 60. Board 3: a target of 3 rings; from the centre out: a yellow centre worth 50, a red ring worth 20 and a blue ring worth 5. 3 green darts have hit it: 2 in the red ring (20) and 1 in the blue ring (5). Under it, the score 45."
+    width: 588
+    height: 244
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 3

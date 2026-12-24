@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-scooter-wash-seven-litres
+statement:
+  - text: Mei wants exactly 7 litres of water to wash her scooter. She has a tap, two empty jugs and an empty bucket. None of them has marks. To fill one to the top, to empty one, or to pour one into another is one move. What is the fewest moves to get 7 litres in the bucket or in a jug?
+  - picture: pictures/pouring-scooter-wash-seven-litres.png
+    alt: "3 vessels side by side with blue liquid: A, a jug that holds 3 l; B, a jug that holds 4 l; C, a bucket that holds 10 l. Now A is empty, B is empty and C is empty."
+    width: 357
+    height: 187
+unknown: The fewest moves that give 7 litres in the bucket or a jug.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: No mark shows where to stop.
+            - value: "3"
+              trap: off-by-one
+              text: Count each filling and each pour once.
+            - value: "4"
+              trap: first-found-not-best
+              text: That works. Is there a shorter way?
+            - value: "7"
+              trap: number-from-text
+              text: Those are the litres. Count the moves.
+    simpler_case: A full bag holds 11 cups of flour. Tavi has an empty tin for 5 cups. He fills the tin from the bag one time. How many cups of flour stay in the bag?
+leading_question: Which of the three is big enough to hold 7 litres?
+techniques:
+  - log-moves
+  - try
+leak_phrases:
+  - "2 moves"
+  - two moves
+  - "10 − 3"
+solution:
+  - text: "Move 1: fill bucket C to the top, 10 litres. Move 2: pour from it into jug A until the jug is full. 3 litres go out, and 10 − 3 = 7 litres stay in the bucket. The two jugs also give 3 + 4 = 7, but that takes 4 moves: fill A, pour it into C, fill B, pour it into C. One move is not enough, because it can only give 3, 4 or 10 litres. So the fewest is 2 moves."
+  - picture: pictures/pouring-scooter-wash-seven-litres-solution.png
+    alt: "3 vessels side by side with blue liquid: A, a jug that holds 3 l; B, a jug that holds 4 l; C, a bucket that holds 10 l; the amount in each is written on it. At the start, A is empty, B is empty and C is empty. Step 1: an arrow from the tap into C; after it, A is empty, B is empty and C is full with 10 l. Step 2: an arrow from C into A; after it, A is full with 3 l, B is empty and C holds 7 l."
+    width: 421
+    height: 553
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 2

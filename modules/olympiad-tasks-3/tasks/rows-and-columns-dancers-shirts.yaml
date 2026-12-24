@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-dancers-shirts
+statement:
+  - text: Sixteen dancers stand in four rows and four columns. Each of them wears a number from 1 to 4. No row and no column has the same number twice. You can read only some of the numbers. Which number does the dancer at the question mark wear?
+  - picture: pictures/rows-and-columns-dancers-shirts.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, 3, 1. Row 3 from the left: ?, 2, empty, empty. Row 4 from the left: 4, 3, empty, empty."
+    width: 302
+    height: 302
+givens:
+  - Each dancer wears a number from 1 to 4
+  - No row has the same number twice
+  - No column has the same number twice
+unknown: The number of the dancer at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: one-clue-only
+              text: It fits the column. Look along the row.
+            - value: "3"
+              trap: half-checked
+              text: First fill the top of the second column.
+            - value: "4"
+              trap: ignored-condition
+              text: The first column has that number already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start with the second column.
+    simpler_case: A board has three rows and three columns. Each row and each column has just one star. The star of the top row is on the left. The star of the middle row is on the right. In which column is the star of the bottom row?
+leading_question: Which numbers does the second column still need?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - wears a 1
+  - the 1 is at
+  - the dancer wears 1
+  - number one
+solution:
+  - text: The second column has 2 and 3, so 1 and 4 are left for its top two places. The second row has its 1 already. So the 1 of the second column is in the top row. Now look for the 1 of the first column. The top row and the second row have their 1, and the bottom place has 4. So the 1 is at the question mark.
+  - picture: pictures/rows-and-columns-dancers-shirts-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 1, 2, 4. Row 2 from the left: 2, 4, 3, 1. Row 3 from the left: 1, 2, 4, 3. Row 4 from the left: 4, 3, 1, 2."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 2

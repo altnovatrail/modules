@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-picnic-sandwich-drink
+statement:
+  - text: Kai, Lola and Otto have a picnic. Each has one sandwich and one drink. The sandwiches are egg, cheese and jam. The drinks are milk, juice and water. Kai has the jam sandwich and the milk. The child with the cheese sandwich drinks juice. Otto's sandwich is not cheese. Which sandwich and which drink does Otto have?
+givens:
+  - Kai has the jam sandwich
+  - Kai has the milk
+  - The child with the cheese sandwich drinks juice
+  - Otto's sandwich is not cheese
+unknown: Otto's sandwich and Otto's drink.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - egg and juice
+          - cheese and juice
+          - egg and water
+          - jam and water
+          - egg and milk
+        check:
+          kind: choice
+          key: egg and water
+          trap_values:
+            - value: egg and juice
+              trap: tables-not-joined
+              text: Which sandwich goes with the juice?
+            - value: cheese and juice
+              trap: ignored-condition
+              text: Read the clue about Otto's sandwich again.
+            - value: jam and water
+              trap: answered-other-question
+              text: Who has the jam sandwich?
+            - value: egg and milk
+              trap: one-clue-only
+              text: Who drinks the milk?
+    simpler_case: Abi and Tomo each have one soup and one fruit. The soups are carrot and pea. The fruits are a pear and a plum. The child with the pea soup has the plum. Tomo does not have the pea soup. What does Tomo have?
+leading_question: What do you know about the child with the cheese sandwich?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Otto drinks the water
+  - Otto has the egg sandwich
+  - egg and water
+solution:
+  - text: Kai has jam, so Otto does not have jam. Otto does not have cheese either. So his sandwich is egg. Kai drinks the milk. The juice goes with the cheese sandwich, and that is not Otto's. So Otto drinks the water. Otto has egg and water.
+  - picture: pictures/who-has-what-picnic-sandwich-drink-solution.png
+    alt: "Two tables side by side, each of 3 rows and 3 columns. The rows of both are named on the left, from the top: Kai, Lola, Otto. Above the columns of the left table, from the left: egg, cheese, jam. Above the columns of the right table, from the left: milk, juice, water. Kai's row, from the left: in the left table a cross, a cross, a tick; in the right table a tick, a cross, a cross. Lola's row, from the left: in the left table a cross, a tick, a cross; in the right table a cross, a tick, a cross. Otto's row, from the left: in the left table a tick, a cross, a cross; in the right table a cross, a cross, a tick."
+    width: 525
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 2

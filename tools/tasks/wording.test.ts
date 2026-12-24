@@ -10,7 +10,7 @@ import {
   numbersInWords,
   russianNumber,
   sceneIds,
-  stemOf,
+  stemsOf,
   wordingOf,
   wordsOf,
 } from "./wording.ts";
@@ -49,9 +49,13 @@ test("an ending is the class of the last mark, quotation marks and brackets asid
   assert.equal(ending("»”"), "none");
 });
 
-test("a stem is what the nominative and the genitive share, two letters at least", () => {
-  assert.equal(stemOf("Том", "Тома"), "Том");
-  assert.equal(stemOf("Пёс", "Пса"), "Пё");
+test("a stem is what the nominative and the genitive share, and a name that loses its vowel has two", () => {
+  assert.deepEqual(stemsOf("Том", "Тома"), ["Том"]);
+  assert.deepEqual(stemsOf("Лев", "Льва"), ["Лев", "Льв"]);
+  for (const given of ["Лев считает.", "Бабушка Льва.", "Приехали ко Льву."])
+    assert.deepEqual(rules("Lev counts.", given), [], given);
+  for (const given of ["Лена считает.", "Лёд считает.", "Нальём."])
+    assert.deepEqual(rules("Lev counts.", given), ["translation.names"], given);
 });
 
 test("a faithful translation breaks no rule", () => {

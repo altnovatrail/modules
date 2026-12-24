@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-mouse-staircase
+statement:
+  - text: "Milo builds a staircase for his toy mouse. It has 4 steps, one behind the other, and each step is 2 cubes wide. No cube hangs in the air: each one lies on the floor or on another cube. How many cubes are in the staircase?"
+  - picture: pictures/views-mouse-staircase.png
+    alt: "A structure of cubes: stacks of yellow cubes on 4 rows of 2 places; seen from above, from the back row to the front row and from left to right, how many cubes high each place shows: 4, 4; 3, 3; 2, 2; 1, 1."
+    width: 242
+    height: 318
+givens:
+  - "4 steps, each 2 cubes wide"
+  - No cube hangs in the air
+unknown: How many cubes the staircase has, with the hidden ones.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "8"
+              trap: stopped-early
+              text: That is one layer. Go up the stairs.
+            - value: "14"
+              trap: counted-only-seen
+              text: The steps stand on cubes you cannot see.
+            - value: "18"
+              trap: missed-case
+              text: The highest step has its own layer.
+            - value: "21"
+              trap: off-by-one
+              text: Each layer is made of full twos.
+    simpler_case: Lena packs jars in 3 layers. The bottom layer has 2 rows of 3 jars. The next layer has 4 jars, and the top layer has 2 jars. How many jars are there?
+leading_question: How many cubes lie in the bottom layer, right on the floor?
+techniques:
+  - layer-by-layer
+  - count-in-order
+  - draw
+leak_phrases:
+  - "20 cubes"
+  - twenty cubes
+  - are 20
+solution:
+  - text: "Count layer by layer, from the bottom up. All 4 steps stand on the bottom layer, so it has 4 rows of 2 cubes: 4 × 2 = 8. The next layer has 3 rows of 2: 3 × 2 = 6. The next one has 2 rows of 2: 2 × 2 = 4. The top layer has 1 row of 2 cubes. 8 + 6 + 4 + 2 = 20. There are 20 cubes in the staircase."
+  - picture: pictures/views-mouse-staircase-solution.png
+    alt: "4 structures of cubes, side by side. Structure 1: stacks of yellow cubes on 4 rows of 2 places; seen from above, from the back row to the front row and from left to right, how many cubes high each place shows: 1, 1; 1, 1; 1, 1; 1, 1. Structure 2: stacks of yellow cubes on 3 rows of 2 places; seen from above, from the back row to the front row and from left to right, how many cubes high each place shows: 1, 1; 1, 1; 1, 1. Structure 3: stacks of yellow cubes on 2 rows of 2 places; seen from above, from the back row to the front row and from left to right, how many cubes high each place shows: 1, 1; 1, 1. Structure 4: stacks of yellow cubes on 1 row of 2 places; seen from above, from the back row to the front row and from left to right, how many cubes high each place shows: 1, 1."
+    width: 640
+    height: 152
+skills:
+  primary:
+    - views
+band: grade-3
+difficulty: 2

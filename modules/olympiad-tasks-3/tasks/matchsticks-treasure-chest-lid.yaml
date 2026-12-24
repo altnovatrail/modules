@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-treasure-chest-lid
+statement:
+  - text: On the lid of Sana's toy treasure chest there is a sum of sticks. The lid opens only when the sum is true. Sana may move just one stick. Digits and signs may change. With which sum does the lid open?
+  - picture: pictures/matchsticks-treasure-chest-lid.png
+    alt: "Matches laid out as 25 + 5 = 16, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 5: top, upper left, middle, lower right, bottom; +: one match across and one upright through it; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 1: upper right, lower right; 6: top, upper left, middle, lower left, lower right, bottom."
+    width: 520
+    height: 140
+givens:
+  - Only one stick moves.
+  - Digits and signs may change.
+unknown: The true sum that opens the lid.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "25 − 6 = 16"
+          - "25 − 9 = 16"
+          - "25 − 5 = 20"
+          - "11 + 5 = 16"
+          - "26 − 5 = 16"
+        check:
+          kind: choice
+          key: "25 − 9 = 16"
+          trap_values:
+            - value: "25 − 6 = 16"
+              trap: half-checked
+              text: A good move. Now take away again.
+            - value: "25 − 5 = 20"
+              trap: not-one-move
+              text: One stick cannot change the last number so.
+            - value: "11 + 5 = 16"
+              trap: not-one-move
+              text: Compare the sticks of the first number.
+            - value: "26 − 5 = 16"
+              trap: half-checked
+              text: The move works. Is the sum true?
+    simpler_case: "Siti laid 8 + 2 = 5 with sticks, but it is false. She moves one stick, and a sign may change too. Which true sum does she get?"
+leading_question: "Look at the number after the =. Is it bigger or smaller than the first number?"
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+leak_phrases:
+  - "25 − 9"
+  - the 5 becomes a 9
+  - "the + becomes a −"
+solution:
+  - text: "25 and 5 are 30, and that is far more than 16. So let us try to take away. The + can give its upright stick and is then a −. Now that stick needs a new place in a digit. 25 − 5 is 20, not 16. Can the 16 become 20? No: both of its digits would have to change, and the stick joins only one digit. Can the 25 become 21? No: a 5 with one more stick is a 6 or a 9, never a 1. So we must take away 4 more than 5, and that is 9. The stick goes to the upper right of the 5, and the 5 is a 9. 25 − 9 = 16 is true, and only one stick has moved."
+  - picture: pictures/matchsticks-treasure-chest-lid-solution.png
+    alt: "Matches laid out as 25 − 9 = 16, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 5: top, upper left, middle, lower right, bottom; −: one match across; 9: top, upper left, upper right, middle, lower right, bottom; =: two matches across, one above the other; 1: upper right, lower right; 6: top, upper left, middle, lower left, lower right, bottom. Coloured matches: red at the upper right of the 9, the 4th symbol. Empty places drawn dashed, with no match in them: the upright of the −, the 3rd symbol."
+    width: 520
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 3

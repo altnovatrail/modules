@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-dolphin-last-look
+statement:
+  - text: The dolphin's triangle shows which way it looks. For a green arrow it swims one square ahead. For a bent arrow it turns and stays where it is. When the program ends, the dolphin looks straight ahead. What does it see?
+  - picture: pictures/paths-dolphin-last-look.png
+    alt: "A board of 5 rows and 6 columns. The dolphin stands at row 5, column 5, facing left. An octopus at row 1, column 3; an island at row 2, column 1; a ship at row 2, column 5; a shell at row 3, column 2; a tropical fish at row 5, column 2. The program, read from the left: step forward, step forward, turn right, step forward, step forward, step forward, turn left."
+    width: 582
+    height: 304
+unknown: What is straight ahead of the dolphin when the program has ended.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Octopus
+          - Island
+          - Ship
+          - Shell
+          - Tropical fish
+        check:
+          kind: choice
+          key: Island
+          trap_values:
+            - value: Octopus
+              trap: way-not-turned
+              text: The last command changes where it looks.
+            - value: Ship
+              trap: wrong-way-turn
+              text: Which way does the last arrow bend?
+            - value: Shell
+              trap: skipped-a-step
+              text: Count the green arrows between the turns.
+            - value: Tropical fish
+              trap: way-not-turned
+              text: After the first turn it swims another way.
+    simpler_case: Mila looks at a tree. A slide is on her left, and a hut is on her right. She turns left, and then she turns right. What does she look at now?
+leading_question: On which square does the dolphin stop, and what does its last command do?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - sees the island
+  - is the island
+solution:
+  - text: At first the dolphin looks left. Two steps take it left 2. It turns right on the spot and now looks up. Three steps take it up 3. It turns left on the spot, so it looks left again. Straight ahead of it, in the same row, is the island.
+  - picture: pictures/paths-dolphin-last-look-solution.png
+    alt: "A board of 5 rows and 6 columns. The dolphin stands at row 5, column 5, facing left. An octopus at row 1, column 3; an island at row 2, column 1; a ship at row 2, column 5; a shell at row 3, column 2; a tropical fish at row 5, column 2. A red line with an arrow goes from the dolphin through row 5, column 4, then row 5, column 3, then row 4, column 3, then row 3, column 3 to row 2, column 3. The program, read from the left: step forward, step forward, turn right, step forward, step forward, step forward, turn left."
+    width: 582
+    height: 304
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 2

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-robot-chest-sum
+statement:
+  - text: Nia's toy robot shows sums on its chest. The sums are made of sticks. Today the robot is mixed up, and its sum is false. One stick must move to a new place inside its own digit. Which true sum can the robot show then?
+  - picture: pictures/matchsticks-robot-chest-sum.png
+    alt: "Matches laid out as 16 + 4 = 23, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 1: upper right, lower right; 6: top, upper left, middle, lower left, lower right, bottom; +: one match across and one upright through it; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 3: top, upper right, middle, lower right, bottom."
+    width: 520
+    height: 140
+unknown: The true sum that one moved stick makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "16 + 7 = 23"
+          - "10 + 4 = 23"
+          - "19 + 4 = 23"
+          - "16 + 4 = 20"
+          - "16 + 4 = 22"
+        check:
+          kind: choice
+          key: "19 + 4 = 23"
+          trap_values:
+            - value: "16 + 7 = 23"
+              trap: not-one-move
+              text: The four and the seven are not alike.
+            - value: "10 + 4 = 23"
+              trap: half-checked
+              text: The stick moves well. Now add again.
+            - value: "16 + 4 = 20"
+              trap: not-one-move
+              text: Count the sticks of the last digit.
+            - value: "16 + 4 = 22"
+              trap: half-checked
+              text: Add the two numbers on the left again.
+    simpler_case: "Remy laid 6 + 2 = 11 with sticks, but it is false. One stick moves to a new place inside its own digit. Which true sum does he get?"
+leading_question: Is the left side too small or too big, and by how much?
+techniques:
+  - try
+  - list-in-order
+  - act-it-out
+leak_phrases:
+  - "19 + 4"
+  - the 6 becomes a 9
+  - "16 becomes 19"
+solution:
+  - text: "16 and 4 are 20, but the sticks say 23. Could 23 become 20? No: a 3 has 5 sticks and a 0 has 6. So the left side must grow by 3. The 4 cannot be a 7, for a 4 has 4 sticks and a 7 has 3. Can 16 be 19? Yes: the lower left stick of the 6 moves to the upper right, and the 6 is a 9. 19 and 4 are 23. The robot can show 19 + 4 = 23."
+  - picture: pictures/matchsticks-robot-chest-sum-solution.png
+    alt: "Matches laid out as 19 + 4 = 23, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 1: upper right, lower right; 9: top, upper left, upper right, middle, lower right, bottom; +: one match across and one upright through it; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 3: top, upper right, middle, lower right, bottom. Coloured matches: red at the upper right of the 9, the 2nd symbol. Empty places drawn dashed, with no match in them: the lower left of the 9, the 2nd symbol."
+    width: 520
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 1

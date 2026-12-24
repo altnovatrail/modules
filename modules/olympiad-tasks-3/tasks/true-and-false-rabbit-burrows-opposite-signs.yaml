@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-rabbit-burrows-opposite-signs
+statement:
+  - text: Two of the signs say opposite things. Which burrow is the rabbit in?
+  - picture: pictures/true-and-false-rabbit-burrows-opposite-signs.png
+    alt: "4 burrows in a row, left to right: burrow 1; burrow 2; burrow 3; burrow 4. One burrow hides the rabbit. Exactly one sign is false. The sign on burrow 1 says: \"The rabbit is not in burrow 4.\" The sign on burrow 2 says: \"The rabbit is in a burrow next to this one.\" The sign on burrow 3 says: \"The rabbit is somewhere to the left.\" The sign on burrow 4 says: \"The rabbit is here.\" Left and right are as the picture shows them; \"to the left\" and \"left of me\" mean the next one in the same row, and \"somewhere to the left\" any one before it in the row."
+    width: 640
+    height: 244
+unknown: Which burrow the rabbit is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: one-clue-only
+              text: Read the sign on that burrow too.
+            - value: "3"
+              trap: one-clue-only
+              text: Read the sign on that burrow too.
+            - value: "4"
+              trap: trusted-a-liar
+              text: Check the middle signs with the rabbit there.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: The two middle signs can still help you.
+    simpler_case: A bead is under a red, a blue or a green cup. The red cup's note says the bead is here. The blue cup's note says it is not under the red cup. The green cup's note says it is under the blue cup. Exactly one note is false. Where is the bead?
+leading_question: Which sign speaks about the same burrow as sign 1?
+techniques:
+  - sure-first
+  - mark-off
+leak_phrases:
+  - the rabbit is in burrow 1
+  - in the first burrow
+  - sign 4 is false
+solution:
+  - text: "Sign 1 says the rabbit is not in burrow 4. Sign 4 says it is there. These are opposites, so one of them is the false sign. Only one sign is false, so signs 2 and 3 are both true. Sign 2 is true, so the rabbit is next to burrow 2: in burrow 1 or in burrow 3. Sign 3 is true, so it is to the left of burrow 3. That leaves burrow 1. Check: signs 1, 2 and 3 are true and only sign 4 is false. The rabbit is in burrow 1."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 1

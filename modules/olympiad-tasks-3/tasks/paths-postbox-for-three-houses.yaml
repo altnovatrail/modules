@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-postbox-for-three-houses
+statement:
+  - text: A new postbox will stand at a crossing. One child will walk to it from each of the houses A, B and C. Nobody can use a street with a barrier. The three walks, added together, must be as short as they can be. How many sides of blocks are they in all?
+  - picture: pictures/paths-postbox-for-three-houses.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (5, 2), B at (2, 2) and C at (5, 4). The streets between (5, 2) and (5, 3); and between (4, 2) and (5, 2) are closed, with a barrier."
+    width: 320
+    height: 256
+unknown: The smallest sum of the three walks to one postbox.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - side
+            - sides
+          trap_values:
+            - value: "5"
+              trap: ignored-condition
+              text: Which streets can the child from A use?
+            - value: "6"
+              trap: ignored-condition
+              text: Check both barriers near A.
+            - value: "10"
+              trap: first-found-not-best
+              text: Try the crossings between the houses too.
+            - value: "11"
+              trap: off-by-one
+              text: The crossing of a house is no side.
+    simpler_case: Three hens stand beside a long straight fence, at posts 1, 5 and 10. From each post to the next is one step. A bowl of corn is put at one post, so that the three hens walk as few steps in all as they can. How many steps is that?
+leading_question: Which way can the child from A set off?
+techniques:
+  - draw
+  - mark-off
+leak_phrases:
+  - "8 sides"
+  - eight sides
+solution:
+  - text: "The barriers leave only one street open at A, the one that goes up. Put the postbox at M, 2 sides to the right of B. From A the child goes 1 side up, 1 side left and 1 side down: 3 sides. From B it is 2 sides, and from C it is 1 side left and 2 sides up: 3 sides. In all, 3 + 2 + 3 = 8 sides. Can it be less? By the open streets A and B are 5 sides apart, B and C 5 sides, A and C 6 sides. Two children who come to one postbox walk at least as far together as their houses are apart. So the sum 5 + 5 + 6 = 16 counts each walk twice, and half of it is 8. No crossing is better: the walks are 8 sides in all."
+  - picture: pictures/paths-postbox-for-three-houses-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (5, 2), B at (2, 2), C at (5, 4) and M at (4, 2). The streets between (5, 2) and (5, 3); and between (4, 2) and (5, 2) are closed, with a barrier. A route is drawn along the streets through (5, 2), (5, 1), (4, 1), (4, 2), (4, 3), (4, 4), (5, 4)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 5

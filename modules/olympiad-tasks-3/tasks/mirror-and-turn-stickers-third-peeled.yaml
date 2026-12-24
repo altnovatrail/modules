@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-stickers-third-peeled
+statement:
+  - text: Six stickers are stuck one on another. Rafe peels them off, one at a time. He always peels a sticker that nothing covers. Which sticker does he peel third?
+  - picture: pictures/mirror-and-turn-stickers-third-peeled.png
+    alt: "6 flat shapes, laid down one after another; each covers what lies under it. A yellow hexagon on the left. A pink rectangle at the bottom. A green diamond at the top. An orange circle in the middle. A purple circle at the bottom right. A blue rectangle at the top right. The yellow hexagon lies on the green diamond and the orange circle and lies under the pink rectangle. The pink rectangle lies on the yellow hexagon and the orange circle and lies under the purple circle. The green diamond lies on the orange circle and the blue rectangle and lies under the yellow hexagon. The orange circle lies under the yellow hexagon, the pink rectangle, the green diamond, the purple circle and the blue rectangle. The purple circle lies on the pink rectangle and the orange circle. The blue rectangle lies on the orange circle and lies under the green diamond."
+    width: 409
+    height: 309
+unknown: The sticker that comes off third.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - pink
+          - yellow
+          - green
+          - orange
+          - purple
+        check:
+          kind: choice
+          key: yellow
+          trap_values:
+            - value: pink
+              trap: stopped-early
+              text: He peels this one earlier. Keep on counting.
+            - value: green
+              trap: reversed-relation
+              text: Start at the top, not at the bottom.
+            - value: orange
+              trap: reversed-relation
+              text: This one is at the very bottom.
+            - value: purple
+              trap: stopped-early
+              text: This one comes off first of all.
+    simpler_case: Gaby hangs a scarf on a hook. She hangs a coat over the scarf, and a bag over the coat. Then she takes the things off, one at a time, always the one on the outside. What does she take off third?
+leading_question: Which sticker in the picture is not covered by any other?
+techniques:
+  - work-backwards
+  - point
+leak_phrases:
+  - yellow is third
+  - peels yellow third
+  - it is yellow
+solution:
+  - text: Nothing covers the purple sticker, so Rafe peels it first. Purple covered a part of pink. Now nothing covers pink, so pink is second. Pink covered a part of yellow. Now nothing covers yellow. Yellow still covers a part of green, green covers a part of blue, and blue covers a part of orange. So yellow is the only one that can come off third.
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-3
+difficulty: 2

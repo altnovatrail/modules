@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-long-boat-between
+statement:
+  - text: "Five friends sit in a long boat, one behind another: Rafi, Sela, Tam, Uma and Zuri. Rafi is at the front. Uma is at the back. Tam is not next to Rafi. Sela sits right behind Tam. How many friends sit between Rafi and Sela?"
+givens:
+  - Rafi is at the front
+  - Uma is at the back
+  - Tam is not next to Rafi
+  - Sela sits right behind Tam
+unknown: How many friends sit between Rafi and Sela.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: Can Tam sit next to Rafi?
+            - value: "3"
+              trap: off-by-one
+              text: Count neither Rafi nor Sela.
+            - value: "0"
+              trap: reversed-relation
+              text: Sela sits behind Tam, not in front.
+            - value: "4"
+              trap: off-by-one
+              text: Leave out Rafi and Sela themselves.
+    simpler_case: Jo, Ben, Mia and Ari walk in a line. Jo is first and Ben is last. Mia is not next to Jo. Who walks between Jo and Mia?
+leading_question: Which places are left for Sela, Tam and Zuri?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - "2 friends"
+  - two friends
+  - Zuri and Tam
+solution:
+  - text: Rafi is first and Uma is fifth. The second, third and fourth places are left for Sela, Tam and Zuri. Tam is not next to Rafi, so Tam is not second. If Tam were fourth, Sela would be fifth, but Uma sits there. So Tam is third, and Sela is right behind him, fourth. Zuri is second. Zuri and Tam sit between Rafi and Sela. That is 2 friends.
+  - picture: pictures/ordering-long-boat-between-solution.png
+    alt: "5 things in a row, from left to right: a boy (Rafi), a girl (Zuri), a boy (Tam), a girl (Sela), a girl (Uma)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 3

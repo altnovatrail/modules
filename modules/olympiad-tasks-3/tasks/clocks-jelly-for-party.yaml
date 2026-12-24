@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-jelly-for-party
+statement:
+  - text: Una makes a jelly for a party. The clock shows when the party starts. The jelly must be ready then, after 2 hours 40 minutes in the fridge. Which clock shows the latest time she can put it in?
+  - picture: pictures/clocks-jelly-for-party.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 3, the hour hand is between 2 and 3.
+    width: 196
+    height: 202
+  - picture: pictures/clocks-jelly-for-party-options.png
+    alt: "(A) A clock with the numbers 1 to 12, the minute hand points at 7, the hour hand is between 12 and 1. (B) A clock with the numbers 1 to 12, the minute hand points at 3, the hour hand is between 12 and 1. (C) A clock with the numbers 1 to 12, the minute hand points at 11, the hour hand is between 4 and 5. (D) A clock with the numbers 1 to 12, the minute hand points at 11, the hour hand is between 12 and 1. (E) A clock with the numbers 1 to 12, the minute hand points at 7, the hour hand is between 11 and 12."
+    width: 814
+    height: 174
+givens:
+  - The jelly needs 2 hours 40 minutes in the fridge
+  - It must be ready when the party starts
+unknown: The latest time when Una can put the jelly in the fridge.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: past-sixty
+              text: "Back past a whole hour: an earlier hour."
+            - value: B
+              trap: stopped-early
+              text: Go back for the minutes as well.
+            - value: C
+              trap: reversed-relation
+              text: The jelly goes in before the party.
+            - value: D
+              trap: reversed-relation
+              text: Take the minutes back too, not on.
+    simpler_case: "Zak must be at the lake at 1:10. The way there takes 1 hour 30 minutes. What is the latest time he can set off?"
+leading_question: Does the jelly go in before or after the time on the clock?
+techniques:
+  - through-the-hour
+  - work-backwards
+leak_phrases:
+  - "11:35"
+solution:
+  - text: "The party starts at 2:15, and the jelly must go in 2 hours 40 minutes before that. 2 hours back is 12:15. There are still 40 minutes to go back. 15 minutes back is 12:00, and 40 − 15 = 25. 25 minutes before 12:00 is 11:35. If Una puts the jelly in later than that, it will not be ready. So the latest time is 11:35."
+  - picture: pictures/clocks-jelly-for-party-solution.png
+    alt: "4 clocks in a row, each with the numbers 1 to 12. Clock 1: the minute hand points at 3, the hour hand is between 2 and 3. Clock 2: the minute hand points at 3, the hour hand is between 12 and 1. Clock 3: the minute hand points at 12, the hour hand points at 12. Clock 4: the minute hand points at 7, the hour hand is between 11 and 12."
+    width: 624
+    height: 174
+skills:
+  primary:
+    - clocks
+band: grade-3
+difficulty: 2

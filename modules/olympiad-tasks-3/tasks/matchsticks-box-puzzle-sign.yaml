@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.reference.json:
+# edit the source and build again, never this file.
+id: matchsticks-box-puzzle-sign
+statement:
+  - text: Omar found this puzzle on the back of a box. The sum is false, but moving just one stick makes it true. A digit or a sign may change, or both. Which true sum can Omar make?
+  - picture: pictures/matchsticks-box-puzzle-sign.png
+    alt: "Matches laid out as 31 + 9 = 28, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; 1: upper right, lower right; +: one match across and one upright through it; 9: top, upper left, upper right, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 8: top, upper left, upper right, middle, lower left, lower right, bottom."
+    width: 570
+    height: 140
+unknown: The true sum that one moved stick makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "31 − 3 = 28"
+          - "37 − 9 = 28"
+          - "31 − 8 = 28"
+          - "19 + 9 = 28"
+          - "91 − 9 = 28"
+        check:
+          kind: choice
+          key: "37 − 9 = 28"
+          trap_values:
+            - value: "31 − 3 = 28"
+              trap: not-one-move
+              text: The nine and the sign both lose sticks.
+            - value: "31 − 8 = 28"
+              trap: half-checked
+              text: The move works. But is the sum true?
+            - value: "19 + 9 = 28"
+              trap: not-one-move
+              text: Too many sticks change in the first number.
+            - value: "91 − 9 = 28"
+              trap: half-checked
+              text: Is the first number far too big now?
+    simpler_case: "Tara laid 5 + 4 = 5 with sticks, but it is false. She moves one stick, and a sign may change too. Which true sum does she make?"
+leading_question: Work out the left side. Is it too big or too small?
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+leak_phrases:
+  - "37 − 9"
+  - the 1 becomes a 7
+  - "31 becomes 37"
+solution:
+  - text: "31 and 9 are 40, and that is more than 28. So the left side must get smaller. The + can give its upright stick and is then a −. 31 − 9 is 22, and 28 is 6 more. Could we take away 3, not 9? No: the 9 must lose a stick to be a 3. We already have a stick from the sign, and it needs a place. So the first number must grow by 6, from 31 to 37. The 1 takes the stick from the sign as its top and is a 7. 37 − 9 = 28 is true, and only one stick has moved."
+  - picture: pictures/matchsticks-box-puzzle-sign-solution.png
+    alt: "Matches laid out as 37 − 9 = 28, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; 7: top, upper right, lower right; −: one match across; 9: top, upper left, upper right, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 8: top, upper left, upper right, middle, lower left, lower right, bottom. Coloured matches: red at the top of the 7, the 2nd symbol. Empty places drawn dashed, with no match in them: the upright of the −, the 3rd symbol."
+    width: 570
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 4

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-picnic-rug-sum
+statement:
+  - text: "Yara lays a sum of sticks on the picnic rug. Dad looks at it and smiles. \"Not true yet,\" he says. \"Take a stick from one digit and give it to another digit. Then it is right.\" Which sum does Yara get if she does it well?"
+  - picture: pictures/matchsticks-picnic-rug-sum.png
+    alt: "Matches laid out as 29 − 6 = 27, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 9: top, upper left, upper right, middle, lower right, bottom; −: one match across; 6: top, upper left, middle, lower left, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 7: top, upper right, lower right."
+    width: 570
+    height: 140
+givens:
+  - One stick goes from one digit to another digit.
+unknown: The true sum that Yara gets.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "29 − 8 = 21"
+          - "29 − 6 = 23"
+          - "29 − 9 = 27"
+          - "29 − 2 = 27"
+          - "28 − 5 = 27"
+        check:
+          kind: choice
+          key: "29 − 8 = 21"
+          trap_values:
+            - value: "29 − 6 = 23"
+              trap: not-one-move
+              text: The last digit would need more sticks.
+            - value: "29 − 9 = 27"
+              trap: half-checked
+              text: A stick moved. Is the sum true now?
+            - value: "29 − 2 = 27"
+              trap: not-one-move
+              text: Compare the sticks of the middle digits.
+            - value: "28 − 5 = 27"
+              trap: half-checked
+              text: The move works. Now take away again.
+    simpler_case: "Lukas laid 9 − 2 = 8 with sticks, but it is false. One stick goes from one digit to another digit. Which true sum does he get?"
+leading_question: "Work out 29 − 6. Is the number on the right too big or too small?"
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+leak_phrases:
+  - "29 − 8"
+  - the 6 becomes an 8
+  - "27 becomes 21"
+solution:
+  - text: "29 − 6 is 23, but the sticks say 27. So 27 is too big. The 7 can give its top stick, and then it is a 1. The right side is now 21. What must we take from 29 to get 21? 29 − 21 = 8. The stick must turn the 6 into an 8. It can: the stick goes to the empty place at the upper right of the 6. Yara gets 29 − 8 = 21."
+  - picture: pictures/matchsticks-picnic-rug-sum-solution.png
+    alt: "Matches laid out as 29 − 8 = 21, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 9: top, upper left, upper right, middle, lower right, bottom; −: one match across; 8: top, upper left, upper right, middle, lower left, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 1: upper right, lower right. Coloured matches: red at the upper right of the 8, the 4th symbol. Empty places drawn dashed, with no match in them: the top of the 1, the 7th symbol."
+    width: 570
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 2

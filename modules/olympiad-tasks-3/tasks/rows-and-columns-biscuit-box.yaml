@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-biscuit-box
+statement:
+  - text: Omar packs biscuits in a box with 16 places. The number at a place says how many biscuits go there. Each row and each column has the numbers 1 to 4 once. The small number in the dashed frame is for its two places together. Which number belongs at the question mark?
+  - picture: pictures/rows-and-columns-biscuit-box.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, ?. Row 3 from the left: empty, 1, empty, empty. Row 4 from the left: 2, empty, empty, 3. A dashed cage, its sum in its top left corner: 6 round row 1 and columns 2 to 3."
+    width: 302
+    height: 302
+givens:
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+  - The small number is the sum of the two places in the frame
+unknown: The number of biscuits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: First find both ends of the top row.
+            - value: "2"
+              trap: half-checked
+              text: Find the biggest number of the third row.
+            - value: "3"
+              trap: ignored-condition
+              text: The last column has that number already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start with the frame, then its row.
+    simpler_case: The cards 5, 6, 7 and 8 lie in a row. The two cards in the middle add up to 15. The card on the left is not 5. Which card is on the left?
+leading_question: Which places of the top row are outside the frame?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - the 4 is at
+  - "4 belongs"
+  - the number is 4
+  - it is four
+solution:
+  - text: The sum in the frame is 6, and two different numbers make 6 only as 2 and 4. So 1 and 3 stand at the ends of the top row. The last column has its 3 already, so it has 1 at the top, and 3 is at the left end. The first column has 3 and 2, so it still needs 1 and 4. The third row has its 1 already, so its first number is 4. The last column still needs 2 and 4. The third row has its 4 already, so the 4 is at the question mark.
+  - picture: pictures/rows-and-columns-biscuit-box-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 2, 4, 1. Row 2 from the left: 1, 3, 2, 4. Row 3 from the left: 4, 1, 3, 2. Row 4 from the left: 2, 4, 1, 3. A dashed cage, its sum in its top left corner: 6 round row 1 and columns 2 to 3."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 3

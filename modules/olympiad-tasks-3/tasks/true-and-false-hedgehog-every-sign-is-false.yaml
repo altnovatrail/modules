@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-hedgehog-every-sign-is-false
+statement:
+  - text: A hedgehog is asleep in one of the burrows. Which one?
+  - picture: pictures/true-and-false-hedgehog-every-sign-is-false.png
+    alt: "6 burrows in 2 rows of 3. Top row, left to right: burrow 1; burrow 2; burrow 3. Bottom row, left to right: burrow 4; burrow 5; burrow 6. One burrow hides the hedgehog. Every sign is false. The sign on burrow 1 says: \"The hedgehog is in a burrow next to this one.\" The sign on burrow 2 says: \"The hedgehog is in burrow 6.\" The sign on burrow 3 says: \"The hedgehog is here.\" The sign on burrow 4 says: \"The hedgehog is in the burrow above.\" The sign on burrow 5 says: \"The hedgehog is in burrow 4.\" The sign on burrow 6 says: \"The hedgehog is in burrow 3.\" A burrow next to another shares a side with it."
+    width: 564
+    height: 404
+unknown: Which burrow the hedgehog is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5"
+          - "1"
+          - "4"
+          - "6"
+          - "3"
+        check:
+          kind: choice
+          key: "5"
+          trap_values:
+            - value: "1"
+              trap: wrong-denial
+              text: Not next door can mean farther away too.
+            - value: "4"
+              trap: trusted-a-liar
+              text: The sign that says so is false.
+            - value: "6"
+              trap: trusted-a-liar
+              text: Is the second sign true or false?
+            - value: "3"
+              trap: one-clue-only
+              text: Read the sign on that burrow too.
+    simpler_case: "Four cups stand in a row: red, blue, green and white. A nut is under one of them. The red cup's note says the nut is under the cup next to it. The blue cup's note says it is under the green cup. The green cup's note says it is under the red cup. Every note is false. Where is the nut?"
+leading_question: Which burrows does sign 1 speak about?
+techniques:
+  - mark-off
+  - suppose-and-check
+leak_phrases:
+  - the hedgehog is in burrow 5
+  - only burrow 5 is left
+  - the fifth burrow
+solution:
+  - text: Every sign is false, so cross out each burrow that a sign points to. Sign 1 points to the burrows next to it, so cross out 2 and 4. Sign 2 points to burrow 6, so cross out 6. Sign 3 says that the hedgehog is there, so cross out 3. Sign 4 points to the burrow above it, so cross out 1. Signs 5 and 6 point to burrows 4 and 3, and these are crossed out already. Only burrow 5 is left. The hedgehog is in burrow 5.
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 2

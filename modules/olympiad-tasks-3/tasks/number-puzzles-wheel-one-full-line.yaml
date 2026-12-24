@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wheel-one-full-line
+statement:
+  - text: Nia puts numbers on a wheel. Each line runs from one circle, through the middle, to the circle across. All three lines add up to the same number. Which number goes in the circle with the question mark?
+  - picture: pictures/number-puzzles-wheel-one-full-line.png
+    alt: "A wheel of 7 circles: 1 in the middle and 3 straight lines through it, with 1 circle on each side of the middle on every line. The middle circle, on every line, holds 60. The line from the top end, through the middle to the bottom end: 140, 60, 100. The line from the upper right end, through the middle to the lower left end: 75, 60, ?. The line from the lower right end, through the middle to the upper left end: 110, 60, empty."
+    width: 218
+    height: 240
+unknown: The number in the circle with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "165"
+          trap_values:
+            - value: "300"
+              trap: stopped-early
+              text: That is what a whole line makes.
+            - value: "225"
+              trap: shared-once
+              text: The middle circle is on this line too.
+            - value: "135"
+              trap: stopped-early
+              text: Now see what the line still needs.
+            - value: "130"
+              trap: wrong-part
+              text: That number goes in the other empty circle.
+    simpler_case: Two rows of cards add up to the same number. The first row is 5, 3 and 4. The second row is 6, 2 and a hidden card. Which number is hidden?
+leading_question: Which line has a number in every circle?
+techniques:
+  - work-backwards
+leak_phrases:
+  - one hundred and sixty-five
+solution:
+  - text: "One line has all its numbers: 140 + 60 + 100 = 300. So every line makes 300. The line with the question mark has 75 and 60, and 75 + 60 = 135. It still needs 300 − 135 = 165. The number is 165."
+  - picture: pictures/number-puzzles-wheel-one-full-line-solution.png
+    alt: "A wheel of 7 circles: 1 in the middle and 3 straight lines through it, with 1 circle on each side of the middle on every line. The middle circle, on every line, holds 60. The line from the top end, through the middle to the bottom end: 140, 60, 100. The line from the upper right end, through the middle to the lower left end: 75, 60, 165 on yellow. The line from the lower right end, through the middle to the upper left end: 110, 60, 130."
+    width: 218
+    height: 240
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 1

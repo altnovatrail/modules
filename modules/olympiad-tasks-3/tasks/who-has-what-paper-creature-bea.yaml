@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-paper-creature-bea
+statement:
+  - text: Amir, Bea, Femi, Lena and Oskar each cut out one of these paper creatures. Amir's creature is orange. Bea's wears a hat. Femi's has no spots. Lena's has 3 legs. Which creature did Bea cut out?
+  - picture: pictures/who-has-what-paper-creature-bea.png
+    alt: "5 cards of creatures in a row. Every creature is square; each has 2 eyes, a smile, no horns and no tail. From left to right: A: a pink creature with 2 legs, spots and no hat; B: a blue creature with 2 legs, spots and a hat; C: an orange creature with 2 legs, spots and a hat; D: a blue creature with 3 legs, no pattern and no hat; E: an orange creature with 2 legs, no pattern and no hat."
+    width: 490
+    height: 154
+givens:
+  - Amir's creature is orange
+  - Bea's creature wears a hat
+  - Femi's creature has no spots
+  - Lena's creature has 3 legs
+unknown: The creature that Bea cut out.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - It cannot be told
+        check:
+          kind: choice
+          key: B
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Look for a hat on this creature.
+            - value: C
+              trap: one-clue-only
+              text: Use Amir's clue and Femi's clue too.
+            - value: D
+              trap: answered-other-question
+              text: Count the legs. Whose creature is it?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Start with Lena's clue.
+    simpler_case: Kofi, Pip and Zara each have one kite. One kite is red with a long tail. One is white with a long tail. One is white with a short tail. Zara's kite is red. Kofi's kite has a long tail. Which kite is Kofi's?
+leading_question: How many creatures does each clue fit?
+techniques:
+  - mark-off
+  - chain
+leak_phrases:
+  - Bea cut out creature B
+  - B is Bea's
+  - creature B
+solution:
+  - text: Only D has 3 legs, so D is Lena's. D and E have no spots. D is taken, so E is Femi's. C and E are orange. E is taken, so C is Amir's. B and C wear a hat. C is taken, so B is Bea's. Bea cut out creature B.
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 2
