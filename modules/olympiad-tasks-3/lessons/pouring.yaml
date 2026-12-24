@@ -1,0 +1,340 @@
+# The lesson of the topic pouring of grade 3, written by hand in the form of grade 2's: the Riddle on
+# three friends' words about two jugs, over cards of the widget kind cards; the Key on jugs of 3 and
+# 8 litres and the Fork on jugs of 3 and 5, both of the kind moves in its mode of jugs; the four
+# tasks of On your own; Recognize over cards of tasks; then the Box, the Riddle's jugs to pour from.
+# A jug with no marks is sure only when it is full or empty, so a new amount is what stays behind,
+# and every move writes a line of the log. The child pours by the widget's own two taps, where the
+# water comes from and where it goes, with its Undo and Start again, and picks numbers, ways and
+# reasons in the tutor's panel; the program judges each step by what the jugs hold or by the option
+# picked, at once and with no AI; the pen is the child's own and nothing reads it. A state is judged
+# and not the way to it, so the words for one are true however the child came there. The Key lays one
+# scene for its four steps, each opened on the moves before it; its first two hide what the big jug
+# holds, under it and in line 2 of the log, as the second asks it, and the first has a goal of its
+# own, those litres. The Fork's scene tells its two ways whole, each laid into a log of its own, and
+# has no goal. The scenes of moves are those of the lesson among the vectors of the kind in the
+# release of widgets the module pins, and modules' gate proves the key of each by its kind solver.
+id: pouring
+title: Pouring
+skills: [pouring]
+class: pour-and-measure
+technique: log-moves
+for_adult:
+  idea: "The jugs have no marks, so only two things are sure: a jug is full, or it is empty. A new amount is what stays behind once the other jug is full. After every move write how much each jug holds. If a line comes twice, the child is going round in a ring."
+  drawing:
+    text: "Two columns, one for each jug, and a line for every move. The first line is the start and is no move: 0, 0 → 0, 8 → 3, 5 → 0, 5 → 3, 2."
+  ask:
+    - Where are you sure how much water there is?
+    - How much room is left in this jug?
+    - Has this line been there before?
+    - What if you begin with the other jug?
+  mistakes:
+    - mistake: Pours on into a full jug
+      say: “How much more fits in it?”
+    - mistake: Empties the jug that holds the water they need
+      say: “Which jug has a new number now?”
+    - mistake: Wants to fill a jug “nearly to the top”
+      say: “How will you see that this is 3 litres?”
+    - mistake: Stops at the first way that works
+      say: “What if you begin with the other jug?”
+    - mistake: Counts the start as a move
+      say: “What did you do in this line?”
+  avoid:
+    - tell the next move
+    - count the lines for the child
+    - "hurry: a dead end is a line of the log too"
+  game: Take two cups of different sizes, some water, and a bowl for a sink. Guess how much will stay in the big cup when you fill the small one from it. Pour and see. Then swap.
+  praise: The log, not the answer — “You saw that a line came twice.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: advice
+                values: [{id: cannot, label: It cannot be done}, {id: nearly, label: Fill nearly to the top}, {id: pour, label: Pour and see}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: ada, text: "Ada: “You can’t. No jug takes 3 litres.”", signs: {says: cannot}}
+                  - {id: ben, text: "Ben: “Fill the small jug nearly to the top.”", signs: {says: nearly}}
+                  - {id: cleo, text: "Cleo: “You can. Pour, and see what stays.”", signs: {says: pour}}
+            choose: {}
+            goal: {signs: {sign: says, is: pour}}
+          key: [cleo]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nora has a tap, a 4-litre jug and an 11-litre jug with no marks. She needs exactly 3 litres. Who is right?
+            instruction: Tap the one you think is right.
+            lines: ["Nora makes jelly, and it needs exactly 3 litres of water. Three friends help her. Who is right? Just guess — there is no score."]
+            leading_question: When do you know for sure how much is in a jug with no marks?
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            jugs: [{id: small, capacity: 3}, {id: big, capacity: 8}]
+            tap: true
+            moves: [fill, empty, pour]
+            log: 4
+            goal: {amount: {litres: 2}}
+          key: 4
+        fork:
+          scene:
+            jugs: [{id: three, capacity: 3}, {id: five, capacity: 5}]
+            tap: true
+            ways:
+              - id: small-first
+                label: Start with the 3
+                moves: [{fill: three}, {pour: {from: three, to: five}}, {fill: three}, {pour: {from: three, to: five}}, {empty: five}, {pour: {from: three, to: five}}, {fill: three}, {pour: {from: three, to: five}}]
+              - id: big-first
+                label: Start with the 5
+                moves: [{fill: five}, {pour: {from: five, to: three}}, {empty: three}, {pour: {from: five, to: three}}, {fill: five}, {pour: {from: five, to: three}}]
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: Mia has a tap, a 3-litre jug and an 8-litre jug with no marks. She needs 2 litres in the fewest moves.
+            instruction: Fill the big jug. Then pour from it into the small one.
+            lines: ["A jug with no marks is sure only when it is full or empty. Fill the big one, then pour until the small one is full. The log keeps every move."]
+            leading_question: "Two taps make a move: first where the water comes from, then where it goes. Where does the water come from now?"
+            praise: The small jug is full, and the rest stayed in the big one. How much is that?
+            view: {scene: key, moves: [], hidden: [level-big, log.2.big]}
+            hint: {handle: highlight, arguments: {parts: [tap, jug-big]}}
+            state:
+              state: {holds: {small: 3, big: 5}}
+              goal: {amount: {litres: 5, in: big}}
+              key: 2
+              wrong:
+                - state: {holds: {small: 0, big: 0}}
+                  text: "Tap the tap, then the big jug. Then pour: tap the big jug, then the small one."
+                - state: {holds: {small: 0, big: 8}}
+                  text: "The big jug is full. Now pour from it: tap the big jug, then the small one."
+                - state: {holds: {small: 3, big: 0}}
+                  text: That is the small jug. Tap “Start again” and fill the big one.
+                - state: {holds: {small: 0, big: 3}}
+                  text: Only 3 litres went into the big jug. Tap “Start again” and fill it at the tap.
+                - state: {holds: {small: 3, big: 8}}
+                  text: Both jugs are full, so nothing can be poured. Tap “Start again” and fill only the big one.
+                - state: {holds: {small: 0, big: 5}}
+                  text: "You are ahead! Tap “Undo” once: the small jug stays full for now."
+                - state: {holds: {small: 3, big: 2}}
+                  text: You went the whole way! Tap “Undo” until the small jug is full for the first time.
+              otherwise: Tap “Start again”. Fill the big jug, then pour from it into the small one.
+          - stage: key
+            role: notice
+            statement:
+              - text: Mia has a tap, a 3-litre jug and an 8-litre jug with no marks. She needs 2 litres in the fewest moves.
+            instruction: How many litres stayed in the big jug? Pick in the tutor’s panel.
+            lines: ["The question mark in the log is what stayed in the big jug. How many litres is that?"]
+            leading_question: There were 8 litres. How many fitted in the small jug?
+            view: {scene: key, moves: [{fill: big}, {pour: {from: big, to: small}}], hidden: [level-big, log.2.big]}
+            hint: {handle: highlight, arguments: {parts: [jug-small]}}
+            fork:
+              options:
+                - text: "0"
+                  trap: true
+                  feedback: The small jug took only 3 litres, and it was full. The rest stayed in the big one.
+                - text: "3"
+                  feedback: "3 litres went into the small jug. How many of the 8 stayed?"
+                - text: "5"
+                  right: true
+                  feedback: "5! 8 − 3 = 5. The small jug was full, so the rest stayed."
+                - text: "8"
+                  feedback: "8 litres were there before. 3 of them went into the small jug."
+          - stage: key
+            role: record
+            statement:
+              - text: Mia has a tap, a 3-litre jug and an 8-litre jug with no marks. She needs 2 litres in the fewest moves.
+            instruction: "Get 2 litres in the big jug: make room in the small one, and pour again."
+            lines: ["Keep the 5 litres safe. How can you make room in the small jug? Watch the log: a line that comes twice is a ring."]
+            leading_question: The small jug is full. Where can its water go, so that the 5 litres stay?
+            praise: "2 litres stayed in the big jug! 5 − 3 = 2: the small jug took 3 once more."
+            view: {scene: key, moves: [{fill: big}, {pour: {from: big, to: small}}]}
+            hint: {handle: highlight, arguments: {parts: [jug-small]}}
+            state:
+              state: {holds: {small: 3, big: 2}}
+              wrong:
+                - state: {holds: {small: 3, big: 5}}
+                  text: "Make room first: tap the small jug, then the sink."
+                - state: {holds: {small: 0, big: 8}}
+                  trap: true
+                  text: "The big jug is full again, as in line 1: that is a ring. Tap “Start again”, then empty the small jug."
+                - state: {holds: {small: 3, big: 0}}
+                  trap: true
+                  text: The big jug is empty, and you need its water. Tap “Start again”, then empty the small jug.
+                - state: {holds: {small: 0, big: 5}}
+                  text: There is room again! Now pour from the big jug into the small one.
+                - state: {holds: {small: 3, big: 8}}
+                  text: "A full big jug again: the 5 litres are lost in it. Tap “Undo” once."
+                - state: {holds: {small: 0, big: 2}}
+                  text: You have the 2 litres, and went one move on. Tap “Undo” once.
+                - state: {holds: {small: 2, big: 0}}
+                  text: You had the 2 litres in the big jug. Tap “Undo” until they are back.
+              otherwise: Tap “Start again”. Empty the small jug, then pour from the big one.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Mia has a tap, a 3-litre jug and an 8-litre jug with no marks. She needs 2 litres in the fewest moves.
+            instruction: How many moves did it take? Pick in the tutor’s panel.
+            lines: ["To fill, to empty and to pour is one move each. How many moves did the 2 litres take?"]
+            leading_question: Line 0 is the start. Every line after it is a move. How many moves are there?
+            view: {scene: key, moves: [{fill: big}, {pour: {from: big, to: small}}, {empty: small}, {pour: {from: big, to: small}}]}
+            hint: {handle: highlight, arguments: {parts: [log.0]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "2 is how many litres. Now count the moves in the log."
+                - text: "3"
+                  feedback: The first filling is a move too. Count it as well.
+                - text: "4"
+                  right: true
+                  feedback: "4! Fill, pour, empty, pour. No shorter way gets 2 litres."
+                - text: "5"
+                  trap: true
+                  feedback: "Line 0 is the start: no move was made yet. Count from line 1."
+          - stage: fork
+            statement:
+              - text: Now the jugs take 3 and 5 litres, and Mia needs 4 litres in the fewest moves.
+            instruction: "How to begin? Pick in the tutor’s panel: each way writes its log."
+            lines: [Try any way and look at its log.]
+            leading_question: One full jug cannot pour all its water into the other. Which one?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [jug-three, jug-five]}}
+            fork:
+              options:
+                - text: Fill the small jug first
+                  move: {lay: small-first}
+                  trap: true
+                  feedback: "It works: 4 litres in the end! But the log is long. Is there a shorter way?"
+                - text: Fill the big jug first
+                  move: {lay: big-first}
+                  right: true
+                  feedback: "4 litres are in the big jug. Next, see both logs side by side."
+                - text: Get 2 litres twice, both into the small jug
+                  feedback: "2 and 2 is 4, but the small jug takes only 3 litres. It would be full before that."
+          - stage: fork
+            statement:
+              - text: Now the jugs take 3 and 5 litres, and Mia needs 4 litres in the fewest moves.
+            instruction: What is the fewest moves for 4 litres? Pick in the tutor’s panel.
+            lines: ["Both ways give 4 litres. Compare the logs: what is the fewest moves?"]
+            leading_question: The number of the last line tells how many moves a way takes. Which log is shorter?
+            view: {scene: fork, moves: [{lay: small-first}, {lay: big-first}]}
+            hint: {handle: highlight, arguments: {parts: [way-small-first, way-big-first]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "4 is how many litres. Look for the moves: the last line of a log."
+                - text: "6"
+                  right: true
+                  feedback: "6! The big jug first ends at line 6, the small one at line 8."
+                - text: "7"
+                  feedback: "Line 0 is the start: no move was made yet. Count from line 1."
+                - text: "8"
+                  trap: true
+                  feedback: "8 is the way with the small jug first. Look at the other log too."
+  - task: pouring-moves-bubble-mix
+  - task: pouring-moves-scooter-wash
+  - task: pouring-moves-rain-bucket
+  - task: pouring-moves-sea-water
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pouring, label: Pouring}, {id: equal-groups, label: "Groups, times and sharing"}, {id: fractions, label: Parts of a whole}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A cook has a 6-litre jug and a 9-litre jug with no marks. How can she get exactly 3 litres?", signs: {class: pouring}}
+                  - {id: th1, text: "Each of 7 jugs holds 6 litres of juice. How much juice is that in all?", signs: {class: equal-groups}}
+                  - {id: th2, text: "A tank takes 40 litres. A quarter of it is full. How much water is in it?", signs: {class: fractions}}
+            choose: {}
+            goal: {signs: {sign: class, is: pouring}}
+          key: [th0]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: All three have water or juice. In which one must you fill and pour?
+            praise: Yes! Two jugs with no marks, and an exact amount to get.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "That one takes jugs of the same size together. It is Groups, times and sharing."}
+                - {state: {chosen: [th2]}, text: "That one asks for a part of a whole. It is Parts of a whole."}
+              otherwise: "Look again: which one has jugs with no marks?"
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            jugs: [{id: small, capacity: 4}, {id: big, capacity: 11}]
+            tap: true
+            moves: [fill, empty, pour]
+            log: 4
+            goal: {amount: {litres: 3}}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Nora has a tap, a 4-litre jug and an 11-litre jug with no marks. She needs exactly 3 litres.
+            instruction: Get exactly 3 litres in the big jug.
+            lines: ["The riddle again! Now you have the jugs. Get exactly 3 litres, and keep an eye on the log."]
+            leading_question: Fill the big jug, and take the small one out of it. What stays behind each time?
+            praise: "3 litres are in the big jug, and no jug has a mark!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [jug-big]}}
+            state:
+              state: {holds: {small: 4, big: 3}}
+              wrong:
+                - state: {holds: {small: 0, big: 0}}
+                  text: Which jug leaves something behind when you pour from it? Fill that one first.
+                - state: {holds: {small: 4, big: 0}}
+                  text: Pour that on, and nothing stays behind. Tap “Start again” and fill the big jug.
+                - state: {holds: {small: 0, big: 4}}
+                  text: The small jug left nothing behind. Tap “Start again” and fill the big one.
+                - state: {holds: {small: 0, big: 11}}
+                  text: A good start. Now pour from the big jug into the small one.
+                - state: {holds: {small: 4, big: 7}}
+                  text: "7 litres stayed: still too many. Empty the small jug, and pour again."
+                - state: {holds: {small: 0, big: 7}}
+                  text: There is room again. Pour from the big jug once more.
+                - state: {holds: {small: 0, big: 3}}
+                  text: You have the 3 litres, and went one move on. Tap “Undo” once.
+                - state: {holds: {small: 3, big: 0}}
+                  text: You had the 3 litres in the big jug. Tap “Undo” until they are back.
+              otherwise: Read the log. Fill the big jug, and take the small one out of it, again and again.
+          - stage: box
+            lines: ["3 litres! Why does it work? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{fill: big}, {pour: {from: big, to: small}}, {empty: small}, {pour: {from: big, to: small}}]}
+            fork:
+              options:
+                - text: "3 is nearly 4: stop just before the top"
+                  trap: true
+                  feedback: With no mark you cannot see where 3 is. Only full and empty are sure.
+                - text: "The small jug took 4 and 4: 11 − 4 − 4 = 3"
+                  right: true
+                  feedback: "That’s it: only full and empty are sure, and what stays behind is new."
+                - text: The small jug was filled 3 times
+                  feedback: "3 times 4 is 12, but the big jug takes only 11 litres."
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: "That’s it: only full and empty are sure, and what stays behind is new."

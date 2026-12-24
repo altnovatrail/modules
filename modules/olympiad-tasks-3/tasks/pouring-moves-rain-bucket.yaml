@@ -1,0 +1,72 @@
+# A task of On your own of the lesson pouring, written by hand on the widget kind moves, the twin of
+# the topic's task pouring-rain-bucket-paper-paste: the widget draws a tap, the empty jug, the bucket
+# with the 2 litres of rain in it, a sink and a log of the start alone. The child may pour for their
+# own work before tapping an answer beside the sheet, once a touch on a task of a choice reaches the
+# widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: pouring-moves-rain-bucket
+statement:
+  - text: Bram needs exactly 6 litres of water to make paper paste. Rain has left 2 litres in his 10-litre bucket. He also has a tap and an empty 7-litre jug. Nothing has marks. One move is to fill one, to empty one, or to pour one into the other. What is the fewest moves to get 6 litres in the jug or in the bucket?
+givens:
+  - The bucket holds 10 litres and has 2 in it
+  - The empty jug holds 7 litres
+  - Bram needs exactly 6 litres
+unknown: The fewest moves that give 6 litres in the jug or the bucket.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: moves
+  scene_schema: 1
+  scene:
+    jugs:
+      - {id: jug, capacity: 7}
+      - {id: bucket, capacity: 10, holds: 2, label: bucket}
+    tap: true
+    moves: [fill, empty, pour]
+    log: 5
+    goal: {amount: {litres: 6}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "6"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: The jug has no mark to stop at.
+            - value: "2"
+              trap: number-from-text
+              text: That is the rain, in litres.
+            - value: "3"
+              trap: off-by-one
+              text: Did you count both fillings?
+            - value: "6"
+              trap: first-found-not-best
+              text: Try to begin by filling the jug.
+    simpler_case: A pencil case has room for 10 pens, and 7 pens are in it. Mae opens a new pack of 8 pens and fills the case from it. How many pens stay in the pack?
+leading_question: How much more water fits in the bucket now?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+class: pour-and-measure
+leak_phrases:
+  - "4 moves"
+  - four moves
+  - "7 − 1"
+solution:
+  - text: "Move 1: fill the jug, 7 litres. Move 2: pour it all into the bucket. 2 + 7 = 9 litres are in the bucket now. Move 3: fill the jug again. Move 4: pour until the bucket is full. Only 10 − 9 = 1 litre fits in, so 7 − 1 = 6 litres stay in the jug. After three moves or fewer, the jug and the bucket can only hold 0, 2, 3, 5, 7, 9 or 10 litres. So the fewest is 4 moves."
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 3

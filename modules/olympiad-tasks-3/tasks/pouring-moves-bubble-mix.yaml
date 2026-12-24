@@ -1,0 +1,68 @@
+# A task of On your own of the lesson pouring, written by hand on the widget kind moves, the twin of
+# the topic's task pouring-pink-bubble-mix, its mix no longer pink, as the kind draws all water blue:
+# the widget draws the bucket A and the jugs B and C with what each takes and holds, and a log whose
+# line 0 is the start and whose next lines are the three pours told, a sign, an arrow and a sign,
+# their litres left out. The child may pour for their own work before tapping an answer beside the
+# sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is
+# the pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: pouring-moves-bubble-mix
+statement:
+  - text: Tia shares out bubble mix for a party. The first row shows what is there before she pours. Each arrow is one pour, and the rows go from top to bottom. A pour stops when nothing is left or when no more fits in. How many litres does bucket A hold after all three pours?
+unknown: How many litres are in bucket A after the last pour.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: moves
+  scene_schema: 1
+  scene:
+    jugs:
+      - {id: a, capacity: 12, holds: 10, label: A}
+      - {id: b, capacity: 7, holds: 3, label: B}
+      - {id: c, capacity: 5, label: C}
+    moves: [pour]
+    log: 3
+    goal: {after: {moves: [{pour: {from: a, to: b}}, {pour: {from: b, to: c}}, {pour: {from: a, to: b}}], of: a}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "6", "10"]
+        check:
+          kind: choice
+          key: "1"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "6", key: 6}
+            - {option: "10", key: 10}
+          trap_values:
+            - value: "2"
+              trap: off-by-one
+              text: Count again how much fits in jug B.
+            - value: "3"
+              trap: poured-past-full
+              text: Jug B was not empty at first.
+            - value: "6"
+              trap: stopped-early
+              text: Bucket A pours again after that.
+            - value: "10"
+              trap: number-from-text
+              text: That was in the bucket at first.
+    simpler_case: A tin has room for 6 shells, and 4 shells are in it. Leo has 9 shells in his hands. He fills the tin with them. How many shells stay in his hands?
+leading_question: How much more can jug B take at first?
+techniques:
+  - log-moves
+  - act-it-out
+class: pour-and-measure
+leak_phrases:
+  - "1 litre"
+  - one litre
+  - "6 − 5"
+solution:
+  - text: "Write a line for A, B and C after each pour. At first it is 10, 3, 0. Pour 1: jug B can hold 7 litres and has 3, so 4 litres fit in. 10 − 4 = 6, so the line is 6, 7, 0. Pour 2: jug C takes 5 litres from jug B. 7 − 5 = 2, so the line is 6, 2, 5. Pour 3: jug B has room for 7 − 2 = 5 litres. 6 − 5 = 1, so the line is 1, 7, 5. Bucket A holds 1 litre."
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 3
