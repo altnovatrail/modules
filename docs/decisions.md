@@ -1038,6 +1038,7 @@
 - **The class.** A topic of a lower grade keeps that lesson's class ID, and a new topic has a new one; the words are grade 3's own, the techniques and traps from its catalogs.
 - **On your own.** The author reads no sample before the release: a twin keeps the statement and the numbers of a task that the gates have passed, an agent that did not write it has solved blind, and the session that led the work has found good. What a twin adds, its scene and its key, the kind's solver proves. The author walks the lessons in the app after the release.
 - **The memo** is the grade's own, for a child who reads alone and writes: the conditions and the steps stand on lines of the sheet, and the adult asks about the lines. There is no reading list.
+- **Two lists, two circles.** The Key's last pick has a scene of its own, with a slot for the whole circle's total, so that the step before it leaves one part empty. The two steps that fill parts name a goal of their own, every part they fill, rather than the scene's: the Key's is met by the number written before the child's, the Box's asks nothing of the middle. The cards twin tells the outside as 0, without which its count is open.
 
 — *Rejected:*
 - grade 2's lessons again with numbers to 1000 — the pool asks for two or three thoughts one after another, which a larger number does not teach;
