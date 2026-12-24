@@ -1,0 +1,65 @@
+# A task of On your own of the lesson number-puzzles, written by hand on the widget kind sums, the
+# twin of the topic's task number-puzzles-flag-with-three-sides: the widget draws a triangle of
+# four circles a side, one side all given, and asks for the number of the place with the question
+# mark; the child may fill the figure for their own work before tapping a number beside the sheet,
+# once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the
+# pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: number-puzzles-sums-flag-with-three-sides
+statement:
+  - text: Mei sews number patches round the edge of a flag. Each side holds four patches. All three sides add up to the same number. Which number goes on the patch with the question mark?
+unknown: The number on the patch with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    magic:
+      shape: triangle
+      side: 4
+      slots: [50, 20, 45, 35, "?", 10, null, 60, 15]
+      sum: 150
+    box: [25, 80, 90, 105, 150]
+    goal: {value: slot-5}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["25", "80", "90", "105", "150"]
+        check:
+          kind: choice
+          key: "80"
+          option_keys:
+            - {option: "25", key: 25}
+            - {option: "80", key: 80}
+            - {option: "90", key: 90}
+            - {option: "105", key: 105}
+            - {option: "150", key: 150}
+          trap_values:
+            - value: "25"
+              trap: stopped-early
+              text: That patch is in the corner.
+            - value: "150"
+              trap: stopped-early
+              text: That is what a whole side makes.
+            - value: "105"
+              trap: ignored-condition
+              text: The empty corner is on this side too.
+            - value: "90"
+              trap: missed-carry
+              text: Check the tens when you take away.
+    simpler_case: Two rows of boxes share the box at one end, and each row adds up to 12. The first row is 4, 3 and the shared box. The second row is the shared box, 6 and a hidden number. Which number is hidden?
+leading_question: Which patches have no number yet, and on which sides are they?
+techniques:
+  - work-backwards
+class: fill-the-figure
+leak_phrases:
+  - "80"
+  - eighty
+solution:
+  - text: "The right side has all its numbers: 50 + 20 + 45 + 35 = 150. So every side makes 150. The left side has 50 + 15 + 60 = 125, so its empty corner is 150 − 125 = 25. The bottom side then has 35 + 10 + 25 = 70. It still needs 150 − 70 = 80. The patch is 80."
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 2

@@ -1059,6 +1059,7 @@
 - **How many times as many.** The technique gets no example, and the adult's card holds the worked bars: the Key's 4 and 11 are keys of tasks that name the technique. The Key shares 33 by 3 parts rather than 27, which with 9 and 36 would tell the lemon cakes of a pool task. The twins of the parcels and of the three players draw the bars their pool tasks leave to the child, rather than show an empty panel: their leading questions ask about the parts rather than to draw the bars.
 
 - **Nets and cubes.** A step that folds names a goal of its own, the squares folded, as the scene's goal is a picture opposite another. The Key's last step ignores the ring on the lid rather than expecting it: a lesson opened again at the step between has lost it. The Fork asks its question in the tutor's line, as its options say "it". The die's twin offers its numbers rather than taking a written one, as the widget draws them in a row. The shapes' twin says "a cube", and two solutions lose their last sentence, of pictures a twin does not have.
+- **Number figures.** The first step of the Key and of the Box hides the cards, though the story speaks of them, rather than showing what a later step taps. The Key ends on a cross with three cards laid rather than on the empty one: a step expects one state, and the empty cross has eight fillings. The technique gets no example, and the adult's card holds the sum: its 9 is the key of a task that names the technique.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
 
