@@ -1,0 +1,323 @@
+# The lesson of the topic matchsticks of grade 3, written by hand in the form of grade 1's, where a
+# stick moved inside one digit; here it goes from one symbol to another, a sign among them. The
+# Riddle, the Key and the Fork are three sums laid with sticks of the widget kind dots, then come
+# the four tasks of On your own, Recognize over cards of the kind cards, and the Box on the Riddle's
+# sum again. The child rings the sign and the digits that can change, taps a sum of the row of
+# options, moves one stick by the widget's own taps, tries a sum in the tutor's panel, which the
+# widget lays as the sticks it moves, and crosses out the sums that are not true; the program judges
+# each step by its expected marks, by the widget's state or by the picks, at once and with no AI, and
+# the pen is the child's own and nothing reads it. The Key lays one scene for its four steps, so the
+# rings stay where they were put, and hides the row of sums until the child chooses among them. The
+# sum is chosen before the stick is moved: the sticks moved first would read as the answer. The state
+# of the last step counts the moves, so the right sum made in two is another state. The Box plays no
+# move, so its scene is the Riddle's with no operation. The scenes of dots are those of the lesson
+# among the vectors of the kind in the release of widgets the module pins, and modules' gate proves
+# each key by the kind solver.
+id: matchsticks
+title: One stick decides
+skills: [matchsticks]
+class: lay-the-sticks
+technique: try
+for_adult:
+  idea: "One stick can change two things at once: it leaves one digit or sign and joins another. So don’t try every stick. Ask what each digit and sign can turn into, then ask two questions about the new sum: is it true, and did just one stick move?"
+  drawing:
+    text: Write the digits as on a digital clock. Cross out the stick that leaves and draw it thick in its new place. Then work out the new sum. So 9 − 4 = 7 turns into 3 + 4 = 7.
+  ask:
+    - Which side is too big?
+    - What can this digit be if it gives a stick away?
+    - Is the new sum true?
+    - How many sticks have you moved?
+  mistakes:
+    - mistake: Finds a true sum and does not count the sticks
+      say: “How many sticks did you move?”
+    - mistake: Moves one stick and does not work out the new sum
+      say: “Is it true now?”
+    - mistake: Changes only digits
+      say: “What are the plus and the minus made of?”
+    - mistake: Takes a stick away and leaves it out
+      say: “Where does this stick go?”
+  avoid:
+    - move the stick for the child
+    - say which digit changes
+    - say the new sum
+  game: Lay a true sum with real sticks, cotton buds or pencils. The child shuts their eyes, you move one stick, and the child mends the sum. Then swap.
+  praise: "The way, not the answer — “You checked both things: the sum and the stick.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            text: "13+5=6"
+            box: [{id: sixteen, sum: "19-5=6"}, {id: six, sum: "15-9=6"}, {id: eight, sum: "13-5=8"}, {id: four, sum: "13-9=6"}]
+            operations: {choose: {}}
+            goal: {move-one: {across: true}}
+          key: [box-eight]
+        key:
+          scene:
+            text: "9-4=7"
+            box: [{id: five, sum: "5+4=7"}, {id: two, sum: "9-2=7"}, {id: three, sum: "3+4=7"}, {id: one, sum: "9+4=1"}]
+            operations: {move: {across: true}}
+            goal: {reach: {text: "3+4=7"}}
+          key: 1
+        fork:
+          scene:
+            text: "0-2=7"
+            box: [{id: five, sum: "5+2=7"}, {id: nine, sum: "9-2=7"}, {id: six, sum: "6-2=7"}]
+            operations: {suppose: {}, choose: {}}
+            goal: {move-one: {across: true}}
+          key: [box-nine]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Enzo makes stick puzzles for his friend Runa. This sum is not true. Runa moves one stick, and then it is true. A sign may change too. Which sum does she get?
+            instruction: Tap the sum you think Runa gets.
+            lines: [A plus and a minus are made of sticks too! Which sum does Runa get? Just guess — there is no score for this one.]
+            leading_question: This plus has two sticks. What is left if it gives one away?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Enzo lays another sum for Runa. It is not true. Runa moves one stick, and then it is true. Which sum does she get?
+            instruction: Tap the digit or sign that one more stick turns into another sign.
+            lines: ["9 − 4 is 5, but the right side says 7. The left side must grow. Which part of the sum can turn into another sign?"]
+            leading_question: The right side is 7. What sign would make the left side bigger?
+            praise: Yes! One more stick, and the minus is a plus.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [s1, s2, s3, s4, s5]
+              places:
+                - {place: s2, mark: loop}
+              wrong:
+                - {place: s1, mark: loop, text: "A 9 with one more stick is an 8. That is a digit, not a sign."}
+                - {place: s3, mark: loop, text: With one more stick this is not a digit and not a sign.}
+                - {place: s4, mark: loop, text: The equals sign keeps both its sticks. Look for a sign that can change.}
+                - {place: s5, mark: loop, text: With one more stick this is not a digit and not a sign.}
+              otherwise: Which sign can take one more stick?
+          - stage: key
+            role: try
+            statement:
+              - text: Enzo lays another sum for Runa. It is not true. Runa moves one stick, and then it is true. Which sum does she get?
+            instruction: "Tap each digit that can give a stick away: a ring marks it."
+            lines: [The minus needs one more stick. Which digits can give one away and still be digits?]
+            leading_question: Cover one stick of the 4 with a finger. Is it still a digit? Now do the same with the other digits.
+            praise: The 9 can give a stick and be a 3 or a 5. The 7 can give one and be a 1.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [s3]}}
+            marks:
+              tap: loop
+              tap_on: [s1, s3, s5]
+              places:
+                - {place: s2, mark: loop}
+                - {place: s1, mark: loop}
+                - {place: s5, mark: loop}
+              wrong:
+                - {place: s3, mark: loop, text: Take any one stick from the 4. What is left is not a digit.}
+                - {place: s1, mark: none, text: One more digit can give a stick. Look at the first one.}
+                - {place: s5, mark: none, text: "One more digit can give a stick. Cover the top stick of the 7: what is left?"}
+              otherwise: Ring only the digits that can give a stick and still be digits.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Enzo lays another sum for Runa. It is not true. Runa moves one stick, and then it is true. Which sum does she get?
+            instruction: Tap the sum that Runa gets with one stick moved.
+            lines: [So the minus takes a stick from the 9 or from the 7. Ask two questions about each sum. Is it true? Did just one stick move?]
+            leading_question: "When the 9 gives a stick, it is a 3 or a 5. Try each of them in the sum."
+            praise: "3 + 4 = 7. It is true, and just one stick moves. Two times yes!"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-five, box-two, box-three, box-one]
+              places:
+                - {place: s2, mark: loop}
+                - {place: s1, mark: loop}
+                - {place: s5, mark: loop}
+                - {place: box-three, mark: loop}
+              wrong:
+                - {place: box-two, mark: loop, trap: true, text: "9 − 2 is 7, true. But a 4 does not turn into a 2 with one stick moved."}
+                - {place: box-five, mark: loop, text: "Just one stick moves. But is it true? 5 and 4 make 9, not 7."}
+                - {place: box-one, mark: loop, text: "Just one stick moves. But is it true? 9 and 4 make 13, not 1."}
+              otherwise: "Ask both questions: is it true? Did just one stick move?"
+          - stage: key
+            role: record
+            statement:
+              - text: Enzo lays another sum for Runa. It is not true. Runa moves one stick, and then it is true. Which sum does she get?
+            instruction: Tap a stick to lift it. Then tap its new place.
+            lines: ["3 + 4 = 7. Now make it with the sticks: one stick leaves its place and comes to a new one."]
+            leading_question: Think of a 3. Which stick of the 9 does a 3 not have?
+            praise: True! One stick left the 9, and it made the minus a plus.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+            state:
+              state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 1}
+              wrong:
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 0}
+                  text: Tap a stick of the 9 to lift it, then tap the minus.
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 1}
+                  text: "Now the sticks say 5 + 4 = 7. The 9 must be a 3: which other stick can it give?"
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, upper-right]}, moves: 1}
+                  text: Now the sticks say 9 + 4 = 1. The 9 gives the stick, not the 7.
+                - state: {symbols: {s1: [bottom, lower-left, lower-right, middle, top, upper-left], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 1}
+                  text: That stick stayed inside the 9. The minus still needs one.
+                - state: {symbols: {s1: [bottom, lower-left, lower-right, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 1}
+                  text: That stick stayed inside the 9. The minus still needs one.
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 2}
+                  text: The sum is right, but it took more than one move. Tap “Start again” and do it in one move.
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [lower-right, top, upper-right]}, moves: 3}
+                  text: The sum is right, but it took more than one move. Tap “Start again” and do it in one move.
+              otherwise: The 9 gives one stick, and the minus takes it. Tap “Start again” and move just one.
+          - stage: fork
+            statement:
+              - text: Now Runa lays a sum for Enzo. It is not true. Enzo moves one stick, and then it is true. Which sum does he get?
+            instruction: Tap a sum in the tutor’s panel, and see its sticks move.
+            lines: ["Which sum does Enzo get? Ask both questions about it: is it true? Did just one stick move?"]
+            leading_question: Move one stick inside the 0. Which digits can you make?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+            fork:
+              options:
+                - text: "5 + 2 = 7"
+                  move: {suppose: {sticks: [{from: "s1:upper-right", to: "s1:middle"}, {from: "s1:lower-left", to: "s2:upright"}]}}
+                  trap: true
+                  feedback: "5 + 2 = 7 is true! But look: two sticks moved, and one of them went to the minus."
+                - text: "9 − 2 = 7"
+                  move: {suppose: {sticks: [{from: "s1:lower-left", to: "s1:middle"}]}}
+                  right: true
+                  feedback: "9 − 2 = 7. It is true, and just one stick moved, inside the 0. Two times yes!"
+                - text: "6 − 2 = 7"
+                  move: {suppose: {sticks: [{from: "s1:upper-right", to: "s1:middle"}]}}
+                  feedback: Just one stick moved. But is it true? 6 − 2 is 4, not 7.
+          - stage: fork
+            statement:
+              - text: Now Runa lays a sum for Enzo. It is not true. Enzo moves one stick, and then it is true. Which sum does he get?
+            instruction: Tap the sum that is true but needs two sticks moved.
+            lines: ["One more sum here is true, but one stick is not enough for it. Which one?"]
+            leading_question: Look at the sign. Does this minus stay a minus in every sum?
+            praise: "5 + 2 = 7 is true. But the 0 moves one stick inside and gives one away. That makes two."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-five, box-nine, box-six]
+              places:
+                - {place: box-five, mark: loop}
+              wrong:
+                - {place: box-six, mark: loop, trap: true, text: "One stick is enough here, but 6 − 2 is 4. This sum is not true."}
+                - {place: box-nine, mark: loop, text: "One stick is enough here: this is Enzo’s sum. Look for the other true sum."}
+              otherwise: First find the true sums. Then count the sticks that move.
+  - task: matchsticks-dots-robot-chest-sum
+  - task: matchsticks-dots-riddle-for-grandpa
+  - task: matchsticks-dots-treasure-chest-lid
+  - task: matchsticks-dots-fence-day-by-day
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: number-puzzles, label: Number figures}, {id: matchsticks, label: Tasks on sticks}, {id: missing-digits, label: Missing digits and letters}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Each brick holds what the two bricks under it make together. Which number is on the top brick?, signs: {class: number-puzzles}}
+                  - {id: th1, text: "Sticks show 6 + 3 = 8. It is not true. One stick moves. Which true sum comes out?", signs: {class: matchsticks}}
+                  - {id: th2, text: "Two numbers are added in a column, and a blot hides one digit. Which digit is it?", signs: {class: missing-digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: matchsticks}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a sum that is not true yet. What must move to mend it?
+            praise: Yes! A sum made of sticks, and one stick moves to make it true.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one adds up numbers in a wall — it is Number figures.}
+                - {state: {chosen: [th2]}, text: That one looks for a digit under a blot — it is Missing digits and letters.}
+              otherwise: "Look again: which one has a sum made of sticks, and a stick to move?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            text: "13+5=6"
+            box: [{id: sixteen, sum: "19-5=6"}, {id: six, sum: "15-9=6"}, {id: eight, sum: "13-5=8"}, {id: four, sum: "13-9=6"}]
+            goal: {move-one: {across: true}}
+          key: [box-eight]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Enzo makes stick puzzles for his friend Runa. This sum is not true. Runa moves one stick, and then it is true. A sign may change too. Which sum does she get?
+            instruction: "Tap each sum that is not true: a cross marks it."
+            lines: ["Runa’s puzzle from the riddle! First question: is it true? Cross out the sums that are not."]
+            leading_question: Work out the left side of each sum. Is it the number on the right?
+            praise: Two sums are left, and both are true. Now the second question!
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            marks:
+              tap: cross_out
+              tap_on: [box-sixteen, box-six, box-eight, box-four]
+              places:
+                - {place: box-sixteen, mark: cross_out}
+                - {place: box-four, mark: cross_out}
+              wrong:
+                - {place: box-six, mark: cross_out, text: This one is true. Work out its left side again.}
+                - {place: box-eight, mark: cross_out, text: This one is true. Work out its left side again.}
+                - {place: box-sixteen, mark: none, text: One more sum is not true. How much is 19 − 5?}
+                - {place: box-four, mark: none, text: One more sum is not true. How much is 13 − 9?}
+              otherwise: Cross out every sum that is not true, and no other.
+          - stage: box
+            statement:
+              - text: Enzo makes stick puzzles for his friend Runa. This sum is not true. Runa moves one stick, and then it is true. A sign may change too. Which sum does she get?
+            instruction: Tap the sum that Runa gets with one stick moved.
+            lines: ["Two true sums are left. Second question: which of them needs just one stick moved?"]
+            leading_question: The plus gives one stick away. Where does that stick go?
+            praise: "13 − 5 = 8. The plus gave one stick, and the last digit took it."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-six, box-eight]
+              places:
+                - {place: box-sixteen, mark: cross_out}
+                - {place: box-four, mark: cross_out}
+                - {place: box-eight, mark: loop}
+              wrong:
+                - {place: box-six, mark: loop, trap: true, text: "Count: the plus gives a stick to the 5, and one more moves inside the 3. That is two."}
+              otherwise: Count the sticks that move.
+          - stage: box
+            lines: ["Why 13 − 5 = 8? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: It is the first true sum I saw.
+                  feedback: "15 − 9 = 6 is true too. How many sticks move for it?"
+                - text: I guessed.
+                  feedback: A guess is a start! Check it with the two questions.
+                - text: It is true, and just one stick moves.
+                  right: true
+                  feedback: That’s it — two questions, and both answers are yes.
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: That’s it — two questions, and both answers are yes.
