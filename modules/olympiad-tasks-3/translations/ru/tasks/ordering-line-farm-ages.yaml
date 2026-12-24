@@ -1,0 +1,87 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/translations/ru/tasks/ordering-line-farm-ages.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "На ферме пять животных, и все разного возраста. Они стоят в ряд, самое старшее — первым. Коза младше коровы. Овца старше лошади. Коза старше курицы. Корова младше лошади. Какое животное второе по старшинству?"
+givens:
+  - "Коза младше коровы"
+  - "Овца старше лошади"
+  - "Коза старше курицы"
+  - "Корова младше лошади"
+unknown: "Какое животное второе по старшинству."
+widget:
+  scene:
+    line:
+      places: 5
+      first: 1
+      things:
+        cow:
+          picture: "cow"
+          name: "Корова"
+        goat:
+          picture: "goat"
+          name: "Коза"
+        hen:
+          picture: "hen"
+          name: "Курица"
+        horse:
+          picture: "horse"
+          name: "Лошадь"
+        sheep:
+          picture: "sheep"
+          name: "Овца"
+      holds:
+        - "?"
+        - "?"
+        - "?"
+        - "?"
+        - "?"
+      box:
+        - "cow"
+        - "goat"
+        - "hen"
+        - "horse"
+        - "sheep"
+      clues:
+        - id: "cow-goat"
+          before:
+            - "cow"
+            - "goat"
+        - id: "sheep-horse"
+          before:
+            - "sheep"
+            - "horse"
+        - id: "goat-hen"
+          before:
+            - "goat"
+            - "hen"
+        - id: "horse-cow"
+          before:
+            - "horse"
+            - "cow"
+    operations:
+      choose: {}
+    goal:
+      order:
+        who: 2
+items:
+  - answer_slots:
+      - options:
+          - "Корова"
+          - "Коза"
+          - "Лошадь"
+          - "Овца"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Овца старше всех."
+            - text: "Кто старше, лошадь или корова?"
+            - text: "Считай от самого старшего, а не от самого младшего."
+            - text: "Найди животное, которое есть в двух условиях."
+    simpler_case: "В саду растут три дерева. Груша старше яблони. Слива младше яблони. Какое дерево второе по старшинству?"
+leading_question: "Какие условия говорят о корове и что в них сказано?"
+leak_phrases:
+  - "лошадь вторая"
+  - "вторая по старшинству лошадь"
+  - "овца, лошадь, корова"
+solution:
+  - text: "Ставь первым того, кто старше. Коза младше коровы: корова, коза. Коза старше курицы: корова, коза, курица. Корова младше лошади: лошадь, корова, коза, курица. Овца старше лошади: овца, лошадь, корова, коза, курица. Овца самая старшая. Лошадь вторая по старшинству."

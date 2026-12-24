@@ -1,0 +1,79 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind line, the twin of
+# the topic's task ordering-sunflower-flight-first: the widget draws the sunflower, the butterfly,
+# the bee and the three places to fill, with the animals to choose from, in place of the topic's
+# picture. The child draws on the sheet for their own work, nothing of it is checked, and the answer
+# is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: ordering-line-sunflower-flight
+statement:
+  - text: Five animals fly to the sunflower in a line. The ladybird, the owl and the parrot fly at the question marks. The ladybird flies right in front of the bee. The parrot is not first. Who is first?
+givens:
+  - The ladybird flies right in front of the bee
+  - The parrot is not first
+unknown: Which animal is first in the line.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 6
+      things:
+        sunflower: {picture: sunflower}
+        ladybird: {picture: ladybird, name: Ladybird}
+        owl: {picture: owl, name: Owl}
+        parrot: {picture: parrot, name: Parrot}
+        butterfly: {picture: butterfly, name: Butterfly}
+        bee: {picture: bee, name: Bee}
+        untold: {words: It cannot be told}
+      holds: [sunflower, "?", "?", butterfly, "?", bee]
+      box: [bee, ladybird, owl, parrot, untold]
+      clues:
+        - {id: ladybird-bee, just-before: [ladybird, bee]}
+        - {id: parrot-not-first, name: parrot, not: [1]}
+    operations: {choose: {}}
+    goal: {order: {who: 1}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Bee, Ladybird, Owl, Parrot, It cannot be told]
+        check:
+          kind: choice
+          key: Owl
+          option_keys:
+            - {option: Bee, key: [box-bee]}
+            - {option: Ladybird, key: [box-ladybird]}
+            - {option: Owl, key: [box-owl]}
+            - {option: Parrot, key: [box-parrot]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Parrot
+              trap: ignored-condition
+              text: What does the clue about the parrot say?
+            - value: Ladybird
+              trap: one-clue-only
+              text: Another clue tells where the ladybird flies.
+            - value: Bee
+              trap: wrong-end
+              text: The front is at the sunflower.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Place the others, then see who is left.
+    simpler_case: Rui, Dana and Sven run one behind another. Dana is last. Sven is not first. Who is first?
+leading_question: Which places in the line are still free?
+techniques:
+  - draw
+  - try
+class: put-in-order
+leak_phrases:
+  - the owl is first
+  - the owl flies first
+  - owl, parrot
+solution:
+  - text: The picture shows the butterfly third and the bee fifth. The ladybird is right in front of the bee, so the ladybird is fourth. The first and the second places are left for the owl and the parrot. The parrot is not first, so the parrot is second. The owl is first.
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 2

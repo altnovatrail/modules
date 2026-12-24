@@ -1,0 +1,81 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/translations/ru/tasks/ordering-line-sunflower-flight.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Пять животных летят к подсолнуху друг за другом. Божья коровка, сова и попугай летят на местах со знаками вопроса. Божья коровка летит прямо перед пчелой. Попугай не первый. Кто первый?"
+givens:
+  - "Божья коровка летит прямо перед пчелой"
+  - "Попугай не первый"
+unknown: "Какое животное летит первым."
+widget:
+  scene:
+    line:
+      places: 6
+      things:
+        sunflower:
+          picture: "sunflower"
+        ladybird:
+          picture: "ladybird"
+          name: "Божья коровка"
+        owl:
+          picture: "owl"
+          name: "Сова"
+        parrot:
+          picture: "parrot"
+          name: "Попугай"
+        butterfly:
+          picture: "butterfly"
+          name: "Бабочка"
+        bee:
+          picture: "bee"
+          name: "Пчела"
+        untold:
+          words: "Нельзя сказать"
+      holds:
+        - "sunflower"
+        - "?"
+        - "?"
+        - "butterfly"
+        - "?"
+        - "bee"
+      box:
+        - "bee"
+        - "ladybird"
+        - "owl"
+        - "parrot"
+        - "untold"
+      clues:
+        - id: "ladybird-bee"
+          just-before:
+            - "ladybird"
+            - "bee"
+        - id: "parrot-not-first"
+          name: "parrot"
+          not:
+            - 1
+    operations:
+      choose: {}
+    goal:
+      order:
+        who: 1
+items:
+  - answer_slots:
+      - options:
+          - "Пчела"
+          - "Божья коровка"
+          - "Сова"
+          - "Попугай"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Что говорит условие про попугая?"
+            - text: "Где летит божья коровка, говорит другое условие."
+            - text: "Начало — у подсолнуха."
+            - text: "Расставь других и посмотри, кто остался."
+    simpler_case: "Руи, Дана и Свен бегут друг за другом. Дана последняя. Свен не первый. Кто первый?"
+leading_question: "Какие места ещё свободны?"
+leak_phrases:
+  - "сова первая"
+  - "сова летит первой"
+  - "сова, попугай"
+solution:
+  - text: "На картинке бабочка третья, а пчела пятая. Божья коровка летит прямо перед пчелой, значит, божья коровка четвёртая. Первое и второе места остаются сове и попугаю. Попугай не первый, значит, попугай второй. Сова первая."
