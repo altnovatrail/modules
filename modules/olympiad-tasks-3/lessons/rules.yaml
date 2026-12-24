@@ -1,0 +1,330 @@
+# The lesson of the topic rules of grade 3, written by hand in the form of grade 2's: the Riddle on
+# Mara's machine "−50, then ×5" that gave 300, the Key on the machine "×3, then −14" that gave 40 and
+# the Fork on the machine "÷4, then +40" that gave 60, all of the widget kind expr, the four tasks of
+# On your own, Recognize over cards of the kind cards, then the Box on the Riddle's machine again.
+# The child taps the box the number met last and the number that went in, rung by the program, fills
+# the machine's tile and turned boxes by the widget's own taps, and tries numbers in the tutor's
+# panel; the program judges each step by its expected marks, by the widget's state or by the picks,
+# at once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for
+# its four steps: the first three hide the turned boxes and the operations, the first the numbers
+# too, and the Box's first step hides its numbers, as a step shows no part that only a later step
+# takes; a part hidden keeps its room, so nothing moves. The Key's second step has a goal of its own,
+# the middle tile, and its fourth the turned machine. The Fork's scene names the three numbers its
+# options try. The scenes of expr are those of the lesson of rules of grade 3 among the vectors of the
+# kind in the release of widgets the module pins, and modules' gate proves the key of each scene by
+# its kind solver.
+id: rules
+title: Rules and the way back
+skills: [rules]
+class: follow-the-rule
+technique: work-backwards
+for_adult:
+  idea: "To find what went into a machine, walk it backwards: start from what came out and undo the boxes, the last box first. “Multiply” turns into “divide”, “take away” into “add”. The order matters: add and then divide is not divide and then add."
+  drawing:
+    text: Write the machine again backwards — 40 → +14 → 54 → ÷3 → 18 —, each box turned into the one that undoes it.
+  ask:
+    - Which box did the number meet last?
+    - What undoes “multiply by 3”?
+    - "Check it: run your number forwards."
+  mistakes:
+    - mistake: Undoes from the first box
+      say: “Which box came last?”
+    - mistake: Does a box again where it must do the opposite
+      say: “What undoes this box?”
+    - mistake: Stops after one box
+      say: “Is there another box to go back through?”
+    - mistake: Leaves out a box in the middle
+      say: “Did you undo every box?”
+    - mistake: Takes the next fact of the times table
+      say: "“Check it: multiply back.”"
+  avoid:
+    - run the machine for the child
+    - say the opposite of each box before the child tries
+    - say the answer
+  game: Be a machine for each other — “I multiply by 3, then take away 5.” The child says a number, you say what comes out. Then swap — you say what came out, and the child finds what went in.
+  praise: The way, not the answer — “You undid the last box first.”
+segments:
+  - interactive:
+      kind: expr
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            chain: {ops: ["-50", "×5"], tiles: ["?", null, 300]}
+            box: [60, 70, 110, 350]
+            goal: {tile: tile-1}
+          key: 110
+        key:
+          scene:
+            chain: {ops: ["×3", "-14"], tiles: ["?", null, 40]}
+            turned: [null, null]
+            box: [18, 26, 54, 162, "+14", "÷3", "×3"]
+            goal: {tile: tile-1}
+          key: 18
+        fork:
+          scene:
+            chain: {ops: ["÷4", "+40"], tiles: ["?", null, 60]}
+            suppose: [200, 80, 400]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: A number went into Mara’s machine. The first box takes away 50, the second multiplies by 5, and 300 came out. What number went in?
+            instruction: Tap your guess among the options.
+            lines: ["This is Mara’s number machine! Its boxes add, take away, multiply or divide. 300 came out — which number went in? Just guess — there is no score for this one."]
+            leading_question: "Try a number: what would the boxes do to it?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [op-1, op-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: A number went into Mara’s machine. The first box multiplies by 3, the second takes away 14, and 40 came out. What number went in?
+            instruction: Tap the box the number met last.
+            lines: ["Let’s find what went in. Going back, where do we start? Follow the arrows and tap the box the number met last."]
+            leading_question: Put your finger on 40. Which box is just before it?
+            praise: Yes, −14 was the last box. Going back, we start there.
+            view: {scene: key, moves: [], hidden: [turn-op-1, turn-op-2, box-add-14, box-divide-3, box-times-3, box-18, box-26, box-54, box-162]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2, tile-3]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "×3 came first. Follow the arrows to the end."}
+                - {place: tile-3, mark: loop, text: "That is what came out. Which box made it?"}
+              otherwise: Follow the arrows to the end. Which box is last?
+          - stage: key
+            role: try
+            statement:
+              - text: A number went into Mara’s machine. The first box multiplies by 3, the second takes away 14, and 40 came out. What number went in?
+            instruction: Tap the middle tile, then the number that went into −14.
+            lines: ["Go back through −14. Which number, take away 14, leaves 40? Tap the middle tile, then a number among the options."]
+            leading_question: What is the opposite of taking away 14?
+            praise: "54! 54 take away 14 is 40. It fits."
+            view: {scene: key, moves: [], hidden: [turn-op-1, turn-op-2, box-add-14, box-divide-3, box-times-3]}
+            hint: {handle: highlight, arguments: {parts: [op-2]}}
+            state:
+              state: {filled: {tile-2: 54}, chosen: null}
+              goal: {tile: tile-2}
+              key: 54
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: Tap the empty middle tile, then a number among the options.
+                - state: {filled: {tile-2: 26}, chosen: null}
+                  text: "That takes 14 away again. Going back, do the opposite: what undoes −14?"
+                - state: {filled: {tile-2: 18}, chosen: null}
+                  text: "18 take away 14 is 4, not 40. Which number makes 40?"
+                - state: {filled: {tile-2: 162}, chosen: null}
+                  text: "162 take away 14 is 148, not 40. Which number makes 40?"
+                - state: {filled: {}, chosen: 54}
+                  text: "Yes, 54! Now put it in the middle tile: tap the tile, then 54."
+                - state: {filled: {tile-2: 54}, chosen: 18}
+                  text: "The middle tile is right! One more card is chosen: tap it again to let it go."
+                - state: {filled: {tile-2: 54}, chosen: 26}
+                  text: "The middle tile is right! One more card is chosen: tap it again to let it go."
+                - state: {filled: {tile-2: 54}, chosen: 54}
+                  text: "The middle tile is right! One more card is chosen: tap it again to let it go."
+                - state: {filled: {tile-2: 54}, chosen: 162}
+                  text: "The middle tile is right! One more card is chosen: tap it again to let it go."
+              otherwise: "Only the middle tile for now: which number went into −14? To take a card off, tap its tile, then the same card; a card only chosen goes by one more tap."
+          - stage: key
+            role: conclude
+            statement:
+              - text: A number went into Mara’s machine. The first box multiplies by 3, the second takes away 14, and 40 came out. What number went in?
+            instruction: Tap the number that went in.
+            lines: [Now go back through the first box too. Which number went in? Tap it among the options.]
+            leading_question: Now go back through ×3. What is its opposite?
+            praise: "18! 18 times 3 is 54, and 54 take away 14 is 40."
+            view:
+              scene: key
+              moves: [{fill: {at: tile-2, card: 54}}]
+              hidden: [turn-op-1, turn-op-2, box-add-14, box-divide-3, box-times-3]
+            hint: {handle: highlight, arguments: {parts: [op-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-18, box-26, box-54, box-162]
+              places:
+                - {place: op-2, mark: loop}
+                - {place: box-18, mark: loop}
+              wrong:
+                - {place: box-162, mark: loop, trap: true, text: "That is 54 times 3: the box done again. Going back, undo it. What is the opposite of ×3?"}
+                - {place: box-54, mark: loop, text: "That is the middle tile. One more box to go back."}
+                - {place: box-26, mark: loop, text: "That takes 14 away again and skips ×3. Start at 54 in the middle tile."}
+              otherwise: Go back through ×3. What went in?
+          - stage: key
+            role: record
+            statement:
+              - text: A number went into Mara’s machine. The first box multiplies by 3, the second takes away 14, and 40 came out. What number went in?
+            instruction: Tap each turned box, then the card that undoes the box above it.
+            lines: ["Now like in your notebook: write Mara’s machine backwards. Under each box goes the box that undoes it."]
+            leading_question: Say the box above aloud, then its opposite.
+            praise: "40 → +14 → 54 → ÷3 → 18. The machine, backwards!"
+            view:
+              scene: key
+              moves: [{fill: {at: tile-2, card: 54}}]
+            hint: {handle: highlight, arguments: {parts: [turn-op-2]}}
+            state:
+              state: {filled: {tile-2: 54, turn-op-1: "÷3", turn-op-2: "+14"}, chosen: null}
+              goal: {turned: true}
+              key: 2
+              wrong:
+                - state: {filled: {tile-2: 54}, chosen: null}
+                  text: Tap an empty turned box, then a card among the options.
+                - state: {filled: {tile-2: 54, turn-op-1: "×3", turn-op-2: "+14"}, chosen: null}
+                  text: "Going back, do the opposite: multiply turns into divide."
+                - state: {filled: {tile-2: 54, turn-op-1: "+14", turn-op-2: "÷3"}, chosen: null}
+                  text: Each turned box undoes the box above it. What undoes ×3?
+                - state: {filled: {tile-2: 54, turn-op-2: "+14"}, chosen: null}
+                  text: One box is still empty.
+                - state: {filled: {tile-2: 54, turn-op-1: "÷3"}, chosen: null}
+                  text: One box is still empty.
+                - state: {filled: {tile-1: 18, tile-2: 54, turn-op-1: "÷3", turn-op-2: "+14"}, chosen: null}
+                  text: "The turned boxes are right! The first tile stays empty here: tap it, then 18."
+              otherwise: Under each box, put the one that undoes it. To take a card off, tap its box, then the same card; a card only chosen goes by one more tap.
+          - stage: fork
+            statement:
+              - text: "A number went into the machine: ÷4, then +40, and 60 came out. Which number went in?"
+            instruction: Tap a number in the tutor’s panel — the machine runs it.
+            lines: ["Let’s try some numbers! Choose one, and Mara’s machine runs it through."]
+            leading_question: Which number would come out as 60? Try one.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tile-1]}}
+            fork:
+              options:
+                - text: "200"
+                  move: {suppose: {number: 200}}
+                  feedback: "200 comes out as 90, not 60."
+                - text: "80"
+                  move: {suppose: {number: 80}}
+                  right: true
+                  feedback: "80, then 20, then 60. It fits!"
+                - text: "400"
+                  move: {suppose: {number: 400}}
+                  feedback: "400 comes out as 140, not 60."
+          - stage: fork
+            statement:
+              - text: "A number went into the machine: ÷4, then +40, and 60 came out. Which number went in?"
+            instruction: Going back, which box do you undo first? Tap it.
+            lines: ["80 fits! Now walk back from 60. Which box do you undo first? Tap it."]
+            leading_question: Start at 60 and walk back.
+            praise: "+40 first: 60 take away 40 is 20, and 20 times 4 is 80. The last box comes first."
+            view: {scene: fork, moves: [{suppose: {number: 80}}]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "÷4 was first in the machine. Going back, which comes first?"}
+              otherwise: Start at 60 and walk back.
+  - task: rules-expr-kwame-leaf-on-box
+  - task: rules-expr-hamid-card-went-in
+  - task: rules-expr-lucia-take-divide-add
+  - task: rules-expr-children-boats-lake
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: patterns, label: Rows that grow}, {id: shape-sums, label: Balances and shape numbers}, {id: rules, label: Rules and the way back}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The first figure has 4 tiles, the next has 10, then 16, and so on. How many tiles are in figure 9?", signs: {class: patterns}}
+                  - {id: th1, text: "Three circles make 180. Which number is a circle?", signs: {class: shape-sums}}
+                  - {id: th2, text: "Marbles are shared equally among 5 bags. Each bag gets 2 more and now holds 8. How many marbles were shared?", signs: {class: rules}}
+            choose: {}
+            goal: {signs: {sign: class, is: rules}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for steps, one after another, with only the end told. What was there at first?
+            praise: "Yes! ÷5, then +2: a story is a machine too. It asks what went in."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one finds a far figure of a row. It is Rows that grow."}
+                - {state: {chosen: [th1]}, text: "That one finds what a shape stands for. It is Balances and shape numbers."}
+              otherwise: "Look again: which one tells only the end?"
+  - interactive:
+      kind: expr
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            chain: {ops: ["-50", "×5"], tiles: ["?", null, 300]}
+            box: [60, 70, 110, 350]
+            goal: {tile: tile-1}
+          key: 110
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: A number went into Mara’s machine. The first box takes away 50, the second multiplies by 5, and 300 came out. What number went in?
+            instruction: Tap the box the number met last.
+            lines: ["The riddle’s machine again! Going back, where do we start? Tap that box."]
+            leading_question: Which box is just before 300?
+            praise: Yes, ×5 was the last box.
+            view: {scene: box, moves: [], hidden: [box-60, box-70, box-110, box-350]}
+            hint: {handle: highlight, arguments: {parts: [tile-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [op-1, op-2, tile-3]
+              places:
+                - {place: op-2, mark: loop}
+              wrong:
+                - {place: op-1, mark: loop, text: "Which box did the number meet last? Follow the arrows."}
+                - {place: tile-3, mark: loop, text: "300 came out. Which box made it?"}
+              otherwise: Which box is just before 300?
+          - stage: box
+            statement:
+              - text: A number went into Mara’s machine. The first box takes away 50, the second multiplies by 5, and 300 came out. What number went in?
+            instruction: Tap the number that went in.
+            lines: [Now walk back through both boxes. Which number went in? Tap it.]
+            leading_question: Go back through every box, not only the last.
+            praise: "110! 110 take away 50 is 60, and 60 times 5 is 300."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [op-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-60, box-70, box-110, box-350]
+              places:
+                - {place: op-2, mark: loop}
+                - {place: box-110, mark: loop}
+              wrong:
+                - {place: box-70, mark: loop, trap: true, text: "That undoes −50 first. Undo ×5 first: divide 300 by 5. Then add 50."}
+                - {place: box-60, mark: loop, text: "That is the middle tile. One more box to go back."}
+                - {place: box-350, mark: loop, text: "+50 undoes −50, yes. And what undoes ×5?"}
+              otherwise: Go back through every box, not only the last.
+          - stage: box
+            lines: [Why 110? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "I went back from the end: 300 divided by 5, then add 50."
+                  right: true
+                  feedback: That’s it — from the end, the opposite of each box.
+                - text: I undid −50 first, then divided by 5.
+                  feedback: The number met ×5 last. Undo ×5 first.
+                - text: I guessed.
+                  feedback: "A guess is a start! Check it: run 110 through the machine."
+                - text: My grown-up knows why now
+                  right: true
+                  feedback: That’s it — from the end, the opposite of each box.

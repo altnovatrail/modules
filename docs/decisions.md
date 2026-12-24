@@ -1052,6 +1052,7 @@
 — *Consequence:* `modules/olympiad-tasks-3/` — `memo.yaml`, `classes.yaml`, `lessons/*.yaml`, `tasks/<topic>-<kind>-*.yaml`, `widgets/*` —; `sources/olympiad-tasks-3/translations/ru/` and `module.md`; `tools/widgets/shown.yaml` where a step shows a part on purpose; [architecture.md](architecture.md).
 
 **R63. Grade 3's lessons of the tier of rules, from `nets` to `posts-and-gaps`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-three lessons would pass what an entry may hold.
+- **Rules and the way back.** The Key's trap is a box done again rather than the boxes undone in the wrong order: 40 does not divide by 3, so undoing ×3 first gives no number to offer, and that mistake waits in the Fork and the Box, whose numbers divide either way. The twin of the boats draws the machine that the pool's story only tells, as the kind needs a chain; its last two tiles count the children of one boat.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
 
