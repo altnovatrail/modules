@@ -2,16 +2,18 @@
 # Riddle on Nia's puppet shows of a guest, a ride and a thing to bring under two rules, the Key on
 # the three-digit numbers of four cards, the 0 among them, the Fork on clowns, a hat that never goes
 # with an umbrella, all of the widget kind tree in its mode of ways, the four tasks of On your own,
-# Recognize over cards of the kind cards, then the Box on the Riddle's shows again, their pairs laid.
-# The child cuts off by a tap, which puts a cross, a branch a rule forbids before it grows, grows one
-# branch by the widget's own taps, and taps the count under the tree; the program judges each step by
-# its expected marks, by the widget's state or by the picks, with no AI; the pen is the child's own
-# and nothing reads it. The Key lays one scene for its four steps, so the cross and the ring stay
-# where they were put; the branches of the 4 and the 8 never grow, since they are counted by the 2's,
-# and its second step names a goal of its own, that branch grown. Its numbers come in two parts, so
-# that the third step does not show the fourth's answer. The scenes of tree are those of the lesson
-# among the vectors of the kind in the release of widgets the module pins, and modules' gate proves
-# the key of each scene, and of a step's own goal, by its kind solver.
+# Recognize over cards of the kind cards, then the Box on the Riddle's shows again, their pairs
+# laid. The child cuts off by a tap, which puts a cross, a branch a rule forbids before it grows,
+# grows one branch by the widget's own taps, and taps the count under the tree; the program judges
+# each step by its expected marks, by the widget's state or by the picks, with no AI; the pen is the
+# child's own and nothing reads it. The Key lays one tree for its four steps, so the cross stays
+# where it was put; its last step has the row of numbers anew, on a scene of its own, where no ring
+# of the step before stands on a number the new question offers; the branches of the 4 and the 8
+# never grow, since they are counted by the 2's, and its second step names a goal of its own, that
+# branch grown. Its numbers come in two parts, so that the third step does not show the fourth's
+# answer. The scenes of tree, but for that row, are those of the lesson among the vectors of the
+# kind in the release of widgets the module pins, and modules' gate proves the key of each scene,
+# and of a step's own goal, by its kind solver.
 id: enumeration
 title: How many ways
 skills: [enumeration]
@@ -90,6 +92,28 @@ segments:
             options:
               - {id: "3", label: "3"}
               - {id: "6", label: "6"}
+              - {id: "9", label: "9"}
+              - {id: "18", label: "18"}
+              - {id: "24", label: "24"}
+            moves: [grow]
+            goal: {ways: {ask: count}}
+          key: 18
+        key_all:
+          scene:
+            things:
+              zero: {card: 0}
+              two: {card: 2}
+              four: {card: 4}
+              eight: {card: 8}
+            from: [zero, two, four, eight]
+            pick: 3
+            ways: lists
+            rules:
+              - {who: zero, is: not-at, place: left-end}
+            grows: [two, two.zero, two.four, two.eight]
+            options:
+              - {id: "3", label: "3"}
+              - {id: six, label: "6"}
               - {id: "9", label: "9"}
               - {id: "18", label: "18"}
               - {id: "24", label: "24"}
@@ -201,19 +225,20 @@ segments:
             lines: ["The 4 and the 8 would grow just like the 2. We need not draw them! How many numbers are there in all?"]
             leading_question: "The 2 gives 6 numbers. How many do these two cards give?"
             praise: "18! The 2, the 4 and the 8 can stand first, and each gives 6 numbers: 6, 12, 18."
-            view: {scene: key, moves: [{grow: two}, {grow: two.zero}, {grow: two.four}, {grow: two.eight}]}
+            view: {scene: key_all, moves: [{grow: two}, {grow: two.zero}, {grow: two.four}, {grow: two.eight}]}
             hint: {handle: highlight, arguments: {parts: [four, eight]}}
             marks:
               tap: loop
               pick: one
-              tap_on: [option-3, option-9, option-18, option-24]
+              tap_on: [option-3, option-six, option-9, option-18, option-24]
+              others: ignored
               places:
                 - {place: zero, mark: cross_out}
-                - {place: option-6, mark: loop}
                 - {place: option-18, mark: loop}
               wrong:
                 - {place: option-24, mark: loop, trap: true, text: "That counts the branch of 0 too. You cut it off: a number never starts with 0."}
                 - {place: option-3, mark: loop, text: "That is how many cards can stand first. Each of them gives 6 numbers."}
+                - {place: option-six, mark: loop, text: "6 is only the branch of 2. The 4 and the 8 give numbers too."}
                 - {place: option-9, mark: loop, text: "That is 3 and 6 added. But each of the 3 cards gives 6 numbers of its own."}
               otherwise: "Count by sixes, once for each card that can stand first."
           - stage: fork
