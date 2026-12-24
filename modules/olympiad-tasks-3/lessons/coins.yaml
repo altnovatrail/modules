@@ -1,0 +1,372 @@
+# The lesson of the topic coins of grade 3, written by hand in the form of grade 2's: the Riddle on a
+# kite of 66 with many coins of 50, 20 and 2, the Key on a robot of 80 and a purse, the Fork on a
+# rocket of 67, all of the widget kind tree in its mode of coins, the four tasks of On your own,
+# Recognize over cards of the kind cards, then the Box on the Riddle's kite again. The biggest coin
+# first pays the price, but not always with the fewest coins, so the child pays once, tries again
+# without one big coin and keeps the way that is shorter: coins go to the tray by the widget's own
+# taps, and the count is a number tapped. The program judges each step by the widget's state, by its
+# expected marks or by the picks, at once and with no AI; the pen is the child's own and nothing
+# reads it. The purse of the Key pays 80 in two ways only, by seven coins and by four, and the tray
+# of the Box holds one way to pay 66, so the state a step expects is the one right answer to its
+# question. The Key lays two scenes of one purse, which differ in their numbers alone: the ring on
+# the 7 of its second step stays to the end of the stage, and a part that holds a ring takes no tap,
+# so the 7 of its last step, the trap, is an option of another ID, and that step ignores the marks
+# before it. The Riddle's guess is the number the widget chooses. The scenes of tree are those of the
+# lesson of coins of grade 3 among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene that has a goal by its kind solver.
+id: coins
+title: The fewest coins
+skills: [coins]
+class: pay-with-coins
+technique: try
+for_adult:
+  idea: Taking the biggest coin each time often pays the price, but not always the shortest way. So the child pays once, tries again with one big coin fewer, and keeps the way with fewer coins.
+  drawing:
+    text: "Write each way in a line, and how many coins it takes at its end: 50 + 20 + 2 + 2 + 2 + 2 + 2 → 7; 20 + 20 + 20 + 20 → 4. The shortest wins."
+  ask:
+    - Which coin do we start with?
+    - What if one big coin stays out?
+    - Which way is shorter? How can you check?
+  mistakes:
+    - mistake: Takes the 50 first and stops at 7
+      say: “That is one way. What if the 50 stays in the purse?”
+    - mistake: Stops at the first way that pays
+      say: “It pays. Is there a shorter one?”
+    - mistake: Does not reach the price
+      say: “How much money do these coins make?”
+    - mistake: Now thinks the big coin never helps
+      say: “And if the thing costs 70?”
+    - mistake: Says the money, not the coins
+      say: “80 is how many coins?”
+  avoid:
+    - say which coin to leave out
+    - "call the first way wrong: it pays, it is only longer"
+    - say the answer
+  game: "Cut out paper coins, many of 50, 20 and 2. Take turns to name an even price from 60 to 98. Each lays it out in secret with their own coins: whoever uses fewer wins the round."
+  praise: The checking, not the answer — “The first way worked, and you still looked for a shorter one.”
+segments:
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            coins:
+              goods:
+                - {id: kite, picture: kite, price: 66}
+              strip: [50, 20, 2]
+            options:
+              - {id: "6", label: "6"}
+              - {id: "8", label: "8"}
+              - {id: "9", label: "9"}
+              - {id: "15", label: "15"}
+            moves: [choose]
+        first:
+          scene:
+            coins:
+              holders:
+                - {id: purse, look: purse, coins: [50, 20, 20, 20, 20, 2, 2, 2, 2, 2]}
+              tray: 8
+            options:
+              - {id: "3", label: "3"}
+              - {id: "7", label: "7"}
+              - {id: "10", label: "10"}
+              - {id: "80", label: "80"}
+            moves: [take]
+            goal: {coins: {ask: fewest, price: 80}}
+          key: 4
+        second:
+          scene:
+            coins:
+              holders:
+                - {id: purse, look: purse, coins: [50, 20, 20, 20, 20, 2, 2, 2, 2, 2]}
+              tray: 8
+            options:
+              - {id: "1", label: "1"}
+              - {id: "3", label: "3"}
+              - {id: "4", label: "4"}
+              - {id: first, label: "7"}
+            moves: [take]
+            goal: {coins: {ask: fewest, price: 80}}
+          key: 4
+        fork:
+          scene:
+            coins:
+              goods:
+                - {id: rocket, picture: rocket, price: 67}
+              strip: [50, 20, 2, 1]
+              tray: 8
+            options:
+              - {id: "3", label: "3"}
+              - {id: "7", label: "7"}
+              - {id: "10", label: "10"}
+              - {id: "16", label: "16"}
+            moves: [take]
+            goal: {coins: {ask: fewest, good: rocket}}
+          key: 7
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A kite costs 66. Dana has many coins of 50, 20 and 2, and she pays the exact price. What is the smallest number of coins she can give?"
+            instruction: "What do you think? Tap a number."
+            lines: ["The exact price: no money comes back. How few coins will do? Just guess — there is no score for this one."]
+            leading_question: "Look at the price tag. Which coin would you take first, and what is left to pay?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tag-kite]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "A robot costs 80. Dana pays the exact price with coins from this purse. What is the smallest number of coins she can give?"
+            instruction: "Pay 80. Each time take the biggest coin that still fits."
+            lines: ["Let’s start big! Tap a coin, and it goes to the tray. Take the biggest one that still fits, until the tray makes 80."]
+            leading_question: "After the 50, how much is left to pay? Which coin fits into that?"
+            praise: "50, 20 and five 2s make 80. That is one way to pay!"
+            view: {scene: first, moves: [], hidden: [option-3, option-7, option-10, option-80]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            state:
+              state: {taken: {purse: [50, 20, 2, 2, 2, 2, 2]}}
+              wrong:
+                - state: {taken: {}}
+                  text: "Tap a coin in the purse: it goes to the tray. Start with the biggest one."
+                - state: {taken: {purse: [50]}}
+                  text: "50 so far, and 30 more to pay. Which is the biggest coin that fits now?"
+                - state: {taken: {purse: [50, 20]}}
+                  text: "70 so far, and 10 more to pay. A 20 is too much now."
+                - state: {taken: {purse: [50, 20, 20]}}
+                  text: "50, 20 and 20 make 90, and the robot costs 80. Tap Undo, and take a smaller coin."
+                - state: {taken: {purse: [50, 2, 2, 2, 2, 2]}}
+                  text: "60 so far. A 20 still fits: take it too."
+                - state: {taken: {purse: [20, 20, 20, 20]}}
+                  text: "That pays 80 too! We will need it soon. First tap Start again and begin with the 50."
+              otherwise: "Add up the tray: it must make 80. Each time take the biggest coin that still fits."
+          - stage: key
+            role: record
+            statement:
+              - text: "A robot costs 80. Dana pays the exact price with coins from this purse. What is the smallest number of coins she can give?"
+            instruction: "How many coins did this way take? Tap the number."
+            lines: ["It pays! How many coins lie in the tray?"]
+            leading_question: "Count every coin in the tray, the small ones too."
+            praise: "Yes, 7. Remember this number: now we look for a shorter way."
+            view: {scene: first, moves: [{take: purse.1}, {take: purse.2}, {take: purse.6}, {take: purse.6}, {take: purse.6}, {take: purse.6}, {take: purse.6}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-7, option-10, option-80]
+              places:
+                - {place: option-7, mark: loop}
+              wrong:
+                - {place: option-3, mark: loop, text: "That is how many kinds there are: 50, 20 and 2. Count every coin in the tray."}
+                - {place: option-10, mark: loop, text: "That is every coin of the purse. Count only those in the tray."}
+                - {place: option-80, mark: loop, text: "80 is the money. How many coins is that?"}
+              otherwise: "Count every coin in the tray."
+          - stage: key
+            role: try
+            statement:
+              - text: "A robot costs 80. Dana pays the exact price with coins from this purse. What is the smallest number of coins she can give?"
+            instruction: "Leave the 50 in the purse. Pay 80 again."
+            lines: ["It took 7 coins. Is that the fewest? Let’s check! This time the 50 stays in the purse."]
+            leading_question: "Which is the biggest coin now? How many times does it fit into 80?"
+            praise: "20, 20, 20, 20: that is 80 again, with no small coins!"
+            view: {scene: second, moves: [], hidden: [option-1, option-3, option-4, option-first]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            state:
+              state: {taken: {purse: [20, 20, 20, 20]}}
+              wrong:
+                - state: {taken: {}}
+                  text: "Tap a coin in the purse. The 50 stays where it is."
+                - state: {taken: {purse: [50]}}
+                  text: "That is the 50. Tap Undo: this time it stays in the purse."
+                - state: {taken: {purse: [50, 20, 2, 2, 2, 2, 2]}}
+                  text: "That is the first way again. Tap Start again, and leave the 50 in the purse."
+                - state: {taken: {purse: [20, 20, 20]}}
+                  text: "60 so far, and 20 more to pay."
+                - state: {taken: {purse: [20, 20, 20, 2, 2, 2, 2, 2]}}
+                  text: "The tray is full, and it makes only 70. Tap Start again: is there one more 20?"
+              otherwise: "The tray must make 80 without the 50. Undo takes a coin back."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A robot costs 80. Dana pays the exact price with coins from this purse. What is the smallest number of coins she can give?"
+            instruction: "What is the smallest number of coins? Tap it."
+            lines: ["With the 50 it took 7 coins. Now look at the tray. How few coins can pay for the robot?"]
+            leading_question: "Count the coins in the tray. Then compare with 7."
+            praise: "4! With the 50 it was 7. Here the biggest coin first was not the best way."
+            view: {scene: second, moves: [{take: purse.2}, {take: purse.2}, {take: purse.2}, {take: purse.2}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-1, option-3, option-4, option-first]
+              places:
+                - {place: option-4, mark: loop}
+              others: ignored
+              wrong:
+                - {place: option-1, mark: loop, text: "It is one kind of coin. But how many coins of it lie in the tray?"}
+                - {place: option-3, mark: loop, text: "Three 20s make only 60, and the robot costs 80. Count the tray again."}
+                - {place: option-first, mark: loop, trap: true, text: "7 is the first way, the one with the 50. Is the way in the tray shorter?"}
+              otherwise: "Count the coins in the tray."
+          - stage: fork
+            statement:
+              - text: "A rocket costs 67. There are many coins of 50, 20, 2 and 1. What is the smallest number of coins that pays the exact price?"
+            instruction: "How do you find the fewest coins for sure? Choose in the tutor’s panel."
+            lines: ["A new purchase, new coins. How can you be sure it is the fewest?"]
+            leading_question: "Many ways pay 67. How do you know which one is the shortest?"
+            view: {scene: fork, moves: [], hidden: [option-3, option-7, option-10, option-16]}
+            hint: {handle: highlight, arguments: {parts: [tag-rocket]}}
+            fork:
+              options:
+                - text: "Take the 50 first, and stop as soon as it pays"
+                  move: {take: strip-50}
+                  trap: true
+                  feedback: "It pays, with 10 coins. But did anyone check a way without the 50?"
+                - text: "Take only small coins: they always fit"
+                  move: {take: strip-2}
+                  feedback: "They fit, but that makes 34 coins! A 20 does the work of ten 2s."
+                - text: "Pay with the 50, then without it, and compare"
+                  move: {take: strip-20}
+                  right: true
+                  feedback: "Yes! With the 50 it takes 10 coins. Now without it: a 20 goes first."
+          - stage: fork
+            statement:
+              - text: "A rocket costs 67. There are many coins of 50, 20, 2 and 1. What is the smallest number of coins that pays the exact price?"
+            instruction: "What is the smallest number of coins? Tap it."
+            lines: ["With the 50 it takes 10 coins. One 20 is in the tray. Go on without the 50, in your head or with the pen. How many coins in all?"]
+            leading_question: "How many 20s fit into 67? How do you pay what is left?"
+            praise: "7! 20, 20, 20, then 2, 2, 2 and 1. That is shorter than 10."
+            view: {scene: fork, moves: [{take: strip-20}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-7, option-10, option-16]
+              places:
+                - {place: option-7, mark: loop}
+              wrong:
+                - {place: option-3, mark: loop, text: "Three 20s make 60. There is still 7 to pay."}
+                - {place: option-10, mark: loop, trap: true, text: "That is the way with the 50. Go on from the 20 in the tray and compare."}
+                - {place: option-16, mark: loop, text: "That pays, with 20 and 20 and small coins. Does one more 20 fit?"}
+              otherwise: "Pay 67 with 20s first, then with the small coins."
+  - task: coins-tree-scooter-from-piggy-bank
+  - task: coins-tree-tent-from-purse
+  - task: coins-tree-train-ride-ticket-machine
+  - task: coins-tree-piggy-bank-two-stickers
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: compare-groups, label: How many times as many}, {id: remainders, label: Remainders and cycles}, {id: coins, label: Coins and prices}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A boat costs 3 times as much as a ball. Together they cost 40. What does the ball cost?", signs: {class: compare-groups}}
+                  - {id: th1, text: "Coins lie in a row: gold, silver, silver, and so on again. Which coin is at place 20?", signs: {class: remainders}}
+                  - {id: th2, text: "A hat costs 90. There are many coins of 70, 30 and 5. How few coins pay for it?", signs: {class: coins}}
+            choose: {}
+            goal: {signs: {sign: class, is: coins}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for coins with numbers, and somebody who pays with them.
+            praise: Yes! Coins with numbers, a price, and as few coins as you can.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one says “3 times as much” — it is How many times as many."}
+                - {state: {chosen: [th1]}, text: "There the coins stand in a row that repeats, and nobody pays — it is Remainders and cycles."}
+              otherwise: "Look again: in which one does somebody pay with coins?"
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            coins:
+              goods:
+                - {id: kite, picture: kite, price: 66}
+              strip: [50, 20, 2]
+              tray: 8
+            options:
+              - {id: "6", label: "6"}
+              - {id: "8", label: "8"}
+              - {id: "9", label: "9"}
+              - {id: "15", label: "15"}
+            moves: [take]
+            goal: {coins: {ask: fewest, good: kite}}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A kite costs 66. Dana has many coins of 50, 20 and 2, and she pays the exact price. What is the smallest number of coins she can give?"
+            instruction: "Pay 66 with as few coins as you can."
+            lines: ["The kite from the riddle! Now lay the shortest way in the tray."]
+            leading_question: "Think of a way with the 50 and a way without it. Which one is shorter?"
+            praise: "20, 20, 20 and 2, 2, 2: exactly 66!"
+            view: {scene: box, moves: [], hidden: [option-6, option-8, option-9, option-15]}
+            hint: {handle: highlight, arguments: {parts: [tag-kite]}}
+            state:
+              state: {taken: {strip: [20, 20, 20, 2, 2, 2]}}
+              wrong:
+                - state: {taken: {}}
+                  text: "Tap a coin: it goes to the tray. The tray must make 66."
+                - state: {taken: {strip: [50]}}
+                  text: "50 so far, and 16 more to pay, all in 2s. How long will that be? Tap Undo, and try without the 50."
+                - state: {taken: {strip: [50, 20]}}
+                  text: "50 and 20 make 70, and the kite costs 66. Tap Undo."
+                - state: {taken: {strip: [50, 2, 2, 2, 2, 2, 2, 2]}}
+                  trap: true
+                  text: "The tray is full, and it makes only 64. Tap Start again, and try without the 50."
+                - state: {taken: {strip: [20, 20, 20]}}
+                  text: "60 so far, and 6 more to pay."
+                - state: {taken: {strip: [20, 20, 20, 20]}}
+                  text: "80 is too much for the kite. Tap Undo, and take a smaller coin."
+              otherwise: "Add up the tray: it must make 66. Undo takes a coin back."
+          - stage: box
+            statement:
+              - text: "A kite costs 66. Dana has many coins of 50, 20 and 2, and she pays the exact price. What is the smallest number of coins she can give?"
+            instruction: "What is the smallest number of coins? Tap it."
+            lines: ["66 exactly! How many coins is that?"]
+            leading_question: "Count every coin in the tray."
+            praise: "6! With the 50 it takes 9."
+            view: {scene: box, moves: [{take: strip-20}, {take: strip-20}, {take: strip-20}, {take: strip-2}, {take: strip-2}, {take: strip-2}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-6, option-8, option-9, option-15]
+              places:
+                - {place: option-6, mark: loop}
+              wrong:
+                - {place: option-8, mark: loop, text: "That is how many the tray can hold. Count the coins that lie in it."}
+                - {place: option-9, mark: loop, trap: true, text: "9 is the way with the 50: 50 and eight 2s. The tray shows a shorter one."}
+                - {place: option-15, mark: loop, text: "That is the way with only 20 and 20. The tray shows a shorter one."}
+              otherwise: "Count the coins in the tray."
+          - stage: box
+            lines: ["Why 6? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{take: strip-20}, {take: strip-20}, {take: strip-20}, {take: strip-2}, {take: strip-2}, {take: strip-2}]}
+            fork:
+              options:
+                - text: "9: the biggest coin always goes first"
+                  trap: true
+                  feedback: "That way pays, but the tray shows a shorter one. The biggest coin first must be checked."
+                - text: "6: with the 50 it takes 9, without it 6"
+                  right: true
+                  feedback: "That’s it: one way with the 50, one without it, and the shorter one wins."
+                - text: "6: the biggest coin never helps"
+                  feedback: "Sometimes it does help: 50 and 20 pay 70 at once. So check both ways."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: one way with the 50, one without it, and the shorter one wins."
