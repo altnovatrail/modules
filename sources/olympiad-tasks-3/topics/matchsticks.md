@@ -67,14 +67,14 @@ count-rectangles and 3 of fewest-taken.
 3. **Difficulty 3.** "Ida made a board of sticks. Then she took one stick away. The dashed line shows its place. How many squares of any size are still whole?"
    Picture: `matchsticks`, square grid, the 24 sticks of 3 by 3 squares, the stick `[1, 1, 2, 1]` marked ghost. Solution picture: the board with the small squares left; words count each size.
    Answer: 10 (7 of 1 by 1, 2 of 2 by 2, and the whole board; the stick was a side of 2 small and 2 middle squares).
-   Options: 7, 8, 10, 12, 13.
-   Trap: 7 (only-small: counts the small squares alone); 12 (missed-case: 14 less the 2 small ones, and misses the 2 middle ones that are broken too); 13 (missed-case: thinks the stick was a side of one square only); 8 (missed-case: counts the small ones and the whole board and leaves the middle size out).
+   Options: 7, 8, 10, 12, 14.
+   Trap: 7 (only-small: counts the small squares alone); 12 (missed-case: 14 less the 2 small ones, and misses the 2 middle ones that are broken too); 14 (wrong-shape: counts the squares with a side missing as whole); 8 (missed-case: counts the small ones and the whole board and leaves the middle size out).
    Given: `{"ask": "count-squares"}`, no givens; number options.
 4. **Difficulty 4.** "This sum of sticks is not true. Move one stick to make it true. The signs may change too. Which sum do you get?"
    Picture: `matchsticks`, text "13 + 7 = 5". Solution picture: "13 − 7 = 6", the stick that came to the 6 coloured, its old place on the sign dashed: `marks` on symbols 9 and 3, for `char` counts from 0, spaces too.
    Answer: 13 − 7 = 6 (the upright stick of the + goes to the lower left of the 5).
-   Options: 13 − 7 = 6, 13 − 8 = 5, 12 − 7 = 5, 13 − 7 = 9, 3 + 2 = 5.
-   Trap: 13 − 8 = 5 (not-one-move: true, but 7 needs four sticks more to be an 8); 12 − 7 = 5 (not-one-move: true, but one stick moves in the 3 and another leaves the +); 13 − 7 = 9 (half-checked: one stick moves, but 13 less 7 is not 9); 3 + 2 = 5 (not-one-move: true, but the sticks of the 1 are gone).
+   Options: 13 − 7 = 6, 13 − 8 = 5, 12 − 7 = 5, 13 − 7 = 9, 19 − 7 = 5.
+   Trap: 13 − 8 = 5 (not-one-move: true, but 7 needs four sticks more to be an 8); 12 − 7 = 5 (not-one-move: true, but one stick moves in the 3 and another leaves the +); 13 − 7 = 9 (half-checked: one stick moves, but 13 less 7 is not 9); 19 − 7 = 5 (half-checked: one stick goes from the + to the 3, but 19 less 7 is not 5).
    Given: `{"ask": "move-one", "across": true}`, no givens; text options.
 5. **Difficulty 5.** "Zuri laid this board of sticks. She takes some sticks away. Now no square of any size is left. What is the fewest sticks she can take?"
    Picture: `matchsticks`, square grid, the 17 sticks of 3 squares across and 2 down. Solution picture: the board with the sticks `[0, 0, 1, 0]`, `[1, 1, 2, 1]`, `[2, 1, 3, 1]` and `[1, 1, 1, 2]` marked ghost.
@@ -132,7 +132,9 @@ squares side by side have one stick between them, so take care that you do not c
 - coloured cells to count or compare: area's; letters or holes for digits: missing-digits';
 - a stick counted in one digit, or moved in a lone digit: grade 1's;
 - two sticks moved, a stick added or taken away in a sum, a stick laid across the = or broken;
-- a sum with two true answers by one stick, whether offered or not; numbers over 40 in it; 07 for 7;
+- a sum with two true answers by one stick, whether offered or not; numbers over 40 in it; 07 for 7; a simpler case that is a
+  stick sum has one true answer too, and no gate looks: a script tries every move, for 5 + 3 = 6 has two;
+- a move that turns a 1 inside a number into a 7, as 31 into 37: its new stick has no clear place beside the digit before it;
 - an option that one stick also reaches and that is true;
 - "diamond", or a lone stick left in the figure that the statement does not speak of;
 - a shape count over 40, more than 12 small pieces but for a triangle of 4 rows, a board over 3 by 3;

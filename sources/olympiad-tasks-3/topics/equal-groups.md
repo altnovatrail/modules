@@ -117,14 +117,15 @@ Going back, multiply the share by the children, and do not forget the ones that 
 
 ## Pictures
 - `groups` shows one to six holders — box, basket, plate, jar, tree, or none — with at most 24 things
-  in one, and rows of at most 8 where the things stand in rows. The holders hold one size, or two
+  in one, and at most 6 rows of at most 8 where the things stand in rows; in hidden scenes and solutions too. The holders hold one size, or two
   sizes in a task that puts them together. A holder has a label only where the question names it.
 - The picture shows the things before they are shared again; the statement tells the new groups. It
   never shows the new groups, a total, the empty bags, or the things left over apart from the rest.
 - `bars` is mostly the hidden scene of a task in words, for totals past what `groups` holds, and the
   picture of a solution. It may be shown only where a bar is the thing itself, as a ribbon or a shelf
   cut into equal parts with one brace, and the child still has two steps to take.
-- A bar holds at most 8 parts and 12 units. A run of units shows its value on a brace, not inside.
+- A bar holds at most 8 parts and 12 units. Every unit of a scene is worth the same, on all its bars: a first
+  share undone is drawn in parts with their number, so at most 7 of them and the rest. A run of units shows its value on a brace, not inside.
 - No read-off: the words name each holder and its count, or each part and brace, never the total or a
   share.
 - The solution's picture shows the new groups with their things, the last one part-full, or one bar

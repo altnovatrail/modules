@@ -137,7 +137,9 @@ end read the question again: minutes or metres?
 - About two tasks in five have no picture: the statement gives every fact in words and the learner draws the road. It
   then names every object of the hidden scene, "a girl", "by bicycle", "the house": a name alone fails the gate.
 - The solution's picture is the same scene with a place at the meeting and both marks there. A mark close to where
-  its mover sets off is refused, most of all on an `open` road: the scene then has places at its ends and no `open`.
+  its mover sets off is refused, most of all on an `open` road: the scene then has places at its ends and no `open`,
+  and the slower of two who meet has gone three eighths of the road at least, as 3 beside 5 m each minute, not 2 beside 6;
+  else the solution draws no marks.
 - Nothing is read off: the words name every distance and what each goes in a minute, never the answer.
 - `lanes` is no picture of this topic: it draws ladders and sorting lines, not lanes to run in.
 

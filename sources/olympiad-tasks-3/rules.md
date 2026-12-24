@@ -27,8 +27,7 @@ force.
   task does not need is left out of the scene.
 - Every wrong option has a trap of the topic's idea, one its section Mistakes lists, which the
   module's catalogue, `traps.yaml`, holds, and words to the child who taps it: at most 8 words, no
-  digit, kind, naming what to look at, not the child. The same trap may serve two options, but not
-  all four.
+  digit, kind, naming what to look at, not the child. One trap serves at most two options.
 - The key stands at each place about as often as at any other: no place above 30 % of a topic.
 - `leak_phrases` give the answer in words — "six chicks", "D is heavier" — and any phrase that
   gives it away; never a phrase the statement or the picture's words already hold.

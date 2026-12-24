@@ -44,6 +44,7 @@ kinds each drawn, and the questions read off the picture within the module's sha
 1. Pick the question and the difficulty; pick the trap the task is built to catch, from the idea's
    mistakes.
 2. Write the scene first: only the facts the question needs, every one of which the solver reads.
+   A scene spells the colour `gray`, your words "grey".
    Check it: `just tasks gates <module> --topic <topic> --agent <your model>` runs picture-kit's
    `check` (G2) and the proof (G3).
 3. Write the statement for a child of the grade reading alone, within `rules.md`'s limits. The
@@ -51,8 +52,9 @@ kinds each drawn, and the questions read off the picture within the module's sha
    With no picture, the statement gives every fact.
 4. Write the five options: the key, and four wrong options each a trap the child would really fall
    into, one of the idea's Mistakes — no other trap of the catalogue: where none fits an option,
-   choose another option, not another trap —, each with its words to the child — kind, no digit, naming what to look
-   at. Place the key so that the topic's places stay even.
+   choose another option, not another trap —, each with its words to the child — at most 8 words, or G0
+   refuses the task; kind, no digit, naming what to look at. One trap ID serves at most two
+   options. Place the key so that the topic's places stay even.
 5. Write `solution`, `unknown`, `leading_question`, `simpler_case`, `techniques`, `leak_phrases`
    (every phrase that would give the answer away, the key in words included), and `facts` where the
    statement gives facts to tick. An agent who did not write them reads three of these beside the

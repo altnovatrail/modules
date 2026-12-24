@@ -86,7 +86,7 @@ Hold up five fingers: there are four gaps between them. Posts are like fingers, 
 - `line`, style `row`: trees, posts, paper lanterns, flags or cards numbered like floors, 2 to 12 drawn whole, or with `unseen` for a longer line; `line`, style `fence`: 2 to 16 posts. The gaps carry no measure where one gap's worth is the step: the statement tells what several are worth.
 - `line`, style `log`: 1 to 12 cut lines. The picture shows a log's cuts only up to difficulty 2 and never where the number of cuts or of pieces is asked, for its words tell both; from difficulty 3 the log is hidden or left out.
 - `line`, style `numbers`: a track with two `marks`, the first two points, at most 21 ticks up to 999. Shown, its ticks go on past the last point or stand closer than the points, so that they are not the count.
-- `necklace`, closed: posts, trees or lanterns round a lake, 3 to 16 places, two of them told apart by an animal. The picture draws the ring alone, no water.
+- `necklace`, closed: posts, trees or lanterns round a lake, 3 to 16 places, two of them told apart by an animal. The picture draws the ring alone, no water. An open string is not drawn: its thread runs on past both ends, so bells from end to end are a `line`.
 - No street lamp, bench, buoy, floor or tram stop is among the objects, and `thing.lantern` is a paper lantern that hangs: such a story is told in words, and its hidden scene holds posts or cards.
 - Never drawn: the worth of one gap, a mark on every gap, the points where their number is asked, the count of gaps in words.
 - The picture's words name the things in order and never count the gaps. Read-off: none.

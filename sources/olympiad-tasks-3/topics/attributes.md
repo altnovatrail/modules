@@ -150,7 +150,7 @@ out as far as the box lets you. For creatures, say one sign at a time and cross 
   With `exactly`, a whole number from 1 to the length of `in`, it counts those inside just so many of the sets of `in`, whichever
   they are; `out`, `bound` and the givens as before; refused beside `either` or with an empty `in`. "How many do exactly one of the
   two?" is `{"ask": "count-in", "in": [1, 2], "exactly": 1}`: with a box and givens `{"sets": [18, 15], "all": 30, "parts": [{"in": [], "count": 4}]}`,
-  26 are in the circles, 7 in both, so 19. One or two pool tasks ask it.
+  26 are in the circles, 7 in both, so 19. One or two of the 21 tasks ask it.
 - `misplaced` (venn): the one shape or number in a part its signs do not put it in; no members; givens `tests`, one for each
   set, the set's label the words of its test: "red", "circles", "more than 50", "less than 30", "ends in 5", "has a 4". Reads every
   region's things or texts; answers {thing} or {text} of the number. Numbers go to 100.

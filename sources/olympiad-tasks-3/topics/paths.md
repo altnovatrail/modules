@@ -55,7 +55,7 @@ minutes to motion.
   at 5 a long frame with a tail, or a meeting place with a barrier
 
 ## Examples
-1. **Difficulty 1.** "The robot does the commands from left to right. A turn changes only the way it faces. On which letter does it stop?"
+1. **Difficulty 1.** "A green arrow is one step straight ahead. A bent arrow only turns the robot. It does the commands from left to right. On which letter does it stop?"
    Picture: `commands`, walker `toy.robot` at [3, 1] facing right on a board of 5 by 5; marks A [1, 3], B [3, 5], C [5, 3], D [2, 3], E [1, 2]; commands step, step, turn-left, step, step. Solution: the board without D, with the `path` [3, 2], [3, 3], [2, 3], [1, 3].
    Answer: A (2 squares to the right, the turn, 2 squares up).
    Options: A, B, C, D, E.
@@ -67,19 +67,19 @@ minutes to motion.
    Options: 5, 7, 9, 10, 11.
    Trap: 5 (ignored-condition: goes from A to B without C); 7 (ignored-condition: walks through the barrier); 10 (off-by-one: counts the crossings, the first one too); 11 (first-found-not-best: goes a longer way round).
    Given: `{"ask": "shortest-length", "from": "A", "to": "B", "via": "C"}`, no givens; number options.
-3. **Difficulty 3.** "The robot does the frame as many times as its number says. Then it stops and looks straight ahead. Which toy does it look at?"
+3. **Difficulty 3.** "A green arrow is one step straight ahead. A bent arrow only turns the robot. It does the frame as many times as its number says. Then it stops and looks straight ahead. Which toy does it look at?"
    Picture: `commands`, walker `toy.robot` at [4, 2] facing up on a board of 5 by 5; things `toy.teddy` [4, 1], `toy.soccer-ball` [2, 5], `toy.drum` [5, 4], `toy.kite` [1, 4], `toy.gift` [4, 5]; commands one frame, repeat 3 of step, step, turn-right. Solution: the `path` from [3, 2] to [4, 4]; the last step says that it faces left there.
    Answer: the teddy bear (it stops at [4, 4] facing left, and looks along row 4).
    Options: teddy bear, football, drum, kite, gift.
    Trap: football (frame-once: runs the frame once, stops at [2, 2] facing right); drum (frame-once: runs it twice, stops at [2, 4] facing down); kite (way-not-turned: thinks it still faces up); gift (wrong-way-turn: makes the last turn to the left).
    Given: `{"ask": "faces-at-end"}`, no givens; thing options. The solver finds [4, 4] facing left, goes along [4, 3], [4, 2] and [4, 1], and answers `{"thing": "toy.teddy"}`.
-4. **Difficulty 4.** "The robot wants the gift. It must never step on a rock. Which program takes it there?"
+4. **Difficulty 4.** "The robot wants the gift. A green arrow is one step straight ahead. A bent arrow only turns the robot. It must never step on a rock. Which program takes it there?"
    Picture: `commands`, walker `toy.robot` at [5, 1] facing up on a board of 5 by 5, target `toy.gift` at [1, 5], rocks at [3, 2] and [2, 1]; no commands. Solution: the board with the path of the key.
    Answer: B (right 2, up 2, right 2, up 2, on free squares only).
    Options: five `commands` scenes, a program alone: (A) repeat 2 (step, step, turn-right, step, step, turn-left); (B) turn-right, repeat 2 (step, step, turn-left, step, step, turn-right); (C) turn-right, repeat 2 (step, step, turn-left, step, step); (D) turn-right, step, step, turn-left, step, step, turn-right, step, step, turn-left, step; (E) step 4 times, turn-right, step 4 times.
    Trap: A (ignored-condition: ends on the gift, but over the rock at [3, 2]); C (way-not-turned: forgets that the second run starts facing up); D (skipped-a-step: the last step is missing); E (ignored-condition: goes over the rock at [2, 1]).
    Given: `{"ask": "which-program"}`, no givens; picture options A to E.
-5. **Difficulty 5.** "The crab does the whole program, first the frame, then the commands after it. On which letter does it stop?"
+5. **Difficulty 5.** "Green arrows are steps ahead, and bent arrows are turns on the spot. The crab does the whole program, first the frame, then the commands after it. On which letter does it stop?"
    Picture: `commands`, walker `animal.crab` at [5, 2] facing up on a board of 5 by 5; marks A [5, 3], B [2, 4], C [3, 5], D [3, 2], E [5, 4]; commands repeat 7 (step, step, step, turn-right), step, step. Solution: the board with A alone, the frame with 3 for 7, and the `path` of these 3 runs and the tail, from [4, 2] to [5, 3].
    Answer: A (4 runs bring it back; 7 − 4 = 3 runs more end at [5, 5] facing left, then 2 squares).
    Options: A, B, C, D, E.
@@ -112,7 +112,8 @@ two. When friends meet, try a crossing between them, add all their walks, then t
 
 ## Pictures
 - `commands` draws a board of at most 7 by 7 with the walker, its start and a pointer to the way it faces, and the program as a strip of tiles: `step`, `turn-left`, `turn-right`, and a frame `{repeat, do}` with its number from 2 to 9 and one to six commands. `marks` A to E are for `ends-at`, or `things` that differ from one another; for `faces-at-end` the things or marks stand mostly on the edge squares. For `which-program` the board holds the start, the target, rocks as `obstacles` and `walls`, and no program.
-- A program has at least one turn. No plain arrows, no jump, no if, no "?" and no frame inside a frame. The walker is a robot or an animal seen from the side; the pointer tells the way, so the statement never repeats it.
+- A program has at least one turn. No plain arrows, no jump, no if, no "?" and no frame inside a frame. The walker is a robot or an animal seen from the side, whose drawing does not turn: a small triangle, the pointer, shows which way it looks. The statement may say so, never which way that is.
+- A step is drawn as a green arrow that always points up, a turn as a bent one, so every `commands` statement says in words what both mean. A frame's number is explained in the statement at difficulty 2 and 3, and never above.
 - `streets` draws a town of at most 5 crossings across and 4 down: `places` with one letter, `closed` streets with a barrier, `oneway` streets with an arrow, `missing` streets where a park lies. No things and no route in a statement.
 - `grid` draws a board of at most 7 by 7 with one walker, one goal and `nature.rock`, or a house of rooms, `walls` "all" with `doors`.
 - `choices` holds the five programs of `which-program`, each a strip alone, with no board and no start.

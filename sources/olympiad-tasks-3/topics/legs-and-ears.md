@@ -125,8 +125,9 @@ Read the question again: which kind does it ask for? Then check both numbers, th
 
 ## Pictures
 - About six tasks in twenty show a picture, of two sorts. One shows one group of each size side by side,
-  labelled, as "big" with 5 strawberries on a plate and "small" with 3, and the statement tells how many
-  plates and strawberries there are in all. The other shows a third kind in sight beside a fence with a
+  labelled, as "A" with 5 strawberries on a plate and "B" with 3, and the statement tells how many plates and
+  strawberries there are in all. Both are drawn of one size: call them kind A and kind B, or name them by a
+  thing, never "big" and "small". The other shows a third kind in sight beside a fence with a
   "?", and the statement tells the totals of everything.
 - At most 12 things in one group and 24 in all, of one kind.
 - Never drawn: how many there are of either kind behind the fence, the parts of all together, or a
@@ -159,8 +160,8 @@ Read the question again: which kind does it ask for? Then check both numbers, th
   "things-in-all"}`, `of` one of the two holders by its label or index, `groups` 2 to 100, `things-in-all` 3 to
   1000; givens none; reads both holders' items and labels; answers `{number}`, some of each. Refused: a
   scene of any other number of holders, a holder with no label, two with one label, two holders that hold the same
-  number, a fence. Totals that no whole numbers of both make are not proved. Example: "big" with 5 strawberries, "small" with
-  3, `{"of": "big", "groups": 9, "things-in-all": 35}` answers 4.
+  number, a fence. Totals that no whole numbers of both make are not proved. Example: "A" with 5 strawberries, "B" with
+  3, `{"of": "A", "groups": 9, "things-in-all": 35}` answers 4.
 
 ## Not allowed
 - one total alone, or a total of parts where one kind is in sight and the other is alone behind the fence: grade 2 asks that;

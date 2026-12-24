@@ -81,7 +81,8 @@ no real currency: a story town has coins of any whole number.
    four, and the 10 and the 4 make none of them).
    Options: 40, 43, 52, 64, 70.
    Trap: 40 (ignored-condition: forgot that all four may hit the 10); 43 (missed-case: left out 25, 10, 4
-   and 4); 64 (missed-case: left out 25, 25, 10 and 4); 70 (missed-case: left out 25, 25, 10 and 10).
+   and 4); 64 (missed-case: left out 25, 25, 10 and 4); 70 (ignored-condition: forgot that two rings may
+   each take two darts).
    Given: solver `target`, `{"ask": "impossible-total"}`, givens `{"darts": 4}`; number options.
 5. **Difficulty 5.** "In a story town there are only coins of 50, 30, 12 and 1. Emil has many coins of each kind. He buys a rocket for exactly 96. What is the smallest number of coins he can use?"
    No picture. Hidden scene: `coins`, one group with no holder, one coin each of 50, 30, 12 and 1. Solution

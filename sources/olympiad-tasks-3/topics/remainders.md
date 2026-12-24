@@ -52,7 +52,7 @@ Stories, so that no two tasks of the 21 tell the same one: beads, paper lanterns
    Answer: pear (200 is 40 fives and 35 is 7 fives, so nothing is left over and place 235 ends a part). Options: apple, banana, lemon, kiwi, pear.
    Trap: apple (no-rest-is-first: gives the first fruit of the part when nothing is left over); kiwi (off-by-one: stops one place short); banana (quotient-for-rest: counts on by the 47 whole parts); lemon (wrong-rule: takes the part for four fruit long).
    Given: `{"ask": "at-place"}` (pattern), givens `{"place": 235}`; thing options `fruit.apple`, `fruit.banana`, `fruit.lemon`, `fruit.kiwi`, `fruit.pear`.
-4. **Difficulty 4.** "A frog jumps round the lake, always as far as the arrow shows. On which pad is it after 75 jumps?"
+4. **Difficulty 4.** "A frog jumps clockwise round the lake, always as far as the arrow shows. On which pad is it after 75 jumps?"
    Picture: `round`, count 9, look `lake`, `numbers`, a frog at place 1, `start` 1, `way` clockwise, `jumps` step 4, count 1. Solution picture: the same ring, `jumps` step 4, count 2.
    Answer: 4 (the pads are 1, 5, 9, 4, 8, 3, 7, 2, 6 and 1 again: home after 9 jumps; 72 jumps are 8 times home, and 3 are left over). Options: 4, 6, 8, 9, 13.
    Trap: 6 (quotient-for-rest: makes 8 more jumps, not 3); 8 (off-by-one: makes one jump too many); 9 (off-by-one: makes one jump too few); 13 (ring-as-line: goes on past the 9th pad to a 13th).
@@ -84,14 +84,14 @@ Stories, so that no two tasks of the 21 tell the same one: beads, paper lanterns
 Find the part that comes again and count how long it is. Whole parts change nothing: after each one the row starts afresh. So take off as many whole parts as you can, ten of them at once if you like. Then look only at what is left over. Is one left over? Then it is like the first of the part. If nothing is left over, a part has just ended, so it is the last one, not the first. Round a ring a whole part is a whole turn. For long jumps, write down the pads until the frog is home again. That many jumps make one part, and you can take them off too.
 
 ## Pictures
-- `line`, style `row`: things, shapes or cards, 6 to 12 places, two whole parts drawn, for a part of five or six the second at least but for its last place; `labels` only in the solution's picture.
+- `line`, style `row`: things, shapes or cards, 6 to 12 places, two whole parts drawn, for a part of five or six the second at least but for its last place; `labels` only in the solution's picture. A name on a card is three narrow letters, Ali and not Ama.
 - `necklace`: one string, `open`, 6 to 16 beads, two whole parts drawn. A closed necklace has no place 50, so it is not asked for one.
-- `round`: a ring of 5 to 24 places drawn whole, numbered or with names, `start`, `way`, and the first jump alone, the only ring that is jumped round. An `unseen` ring of up to 100 places draws two: the place told and the place opposite it, joined by a line through the centre, for the ring's size; the place told and another, never the one asked, for the place opposite.
+- `round`: a ring of 5 to 24 places drawn whole, numbered or with names, `start`, `way`, and the first jump alone, the only ring that is jumped round. With a jump drawn no arrow shows the way, so the statement says "clockwise" or "against the clock hands". The start stands where its red ring leaves the number clear. An `unseen` ring of up to 100 places draws two: the place told and the place opposite it, joined by a line through the centre, for the ring's size; the place told and another, never the one asked, for the place opposite.
 - Never drawn: a number at each place of a row, a line between two parts, a second jump, the place asked marked, the pads the jumper meets. A "?" stands for no place, since the statement names it.
 - The picture's words name the things in order, or the places, the start, the way and the first jump, never the length of the part or of the way home.
 - Read-off: none.
 - Ten or eleven of the 21 tasks have a picture. The others say the part and "then the same again, and so on", and their hidden scene draws it twice; a hidden ring draws its numbers.
-- The solution's picture is one part with the numbers of the last places as `labels`, or the ring with two jumps.
+- The solution's picture is one part with the numbers of the last places as `labels`, or the ring with two or three jumps.
 
 ## Questions
 - `at-place` (pattern): what stands at a far place; question `{"ask": "at-place"}`; givens `{"place": 235}`, up to 1000, past what the row draws; reads every place of a `line` of style `row` or of an `open` string, and finds a part of up to six, shown whole once and then again but for its last place: 9 places for a part of five, 11 for one of six; answer {thing}, or {number} where the row is of number cards. A row of things needs five kinds in its part, for there are five options; a shorter part is of number cards.

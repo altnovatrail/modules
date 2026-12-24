@@ -138,8 +138,8 @@ every pair, not only the first.
   cannot be answered without it, since it gives a step away. No question is read off.
 - About four tasks in ten have no picture: a story, or a number somebody thinks of. The statement tells
   every box in order and the machine is the hidden scene.
-- The solution picture draws the chain with every tile filled, or the row after the first steps; the table
-  of beads is told in the solution's words.
+- The solution picture draws the chain with every tile filled, or the row after the first steps, a `strip` with no
+  cards beside it, for beside them the picture calls it "Start"; the table of beads is told in the solution's words.
 
 ## Questions
 - `output` (machine): what comes out when the number shown goes in; `times`, 1 to 3 here, runs the machine
