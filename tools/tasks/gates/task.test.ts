@@ -7,8 +7,10 @@ import { optionTexts } from "../convert.ts";
 import { digestOf } from "../review.ts";
 import type { Gate, SourceTask } from "../schema/task-source.ts";
 import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, sourceTask } from "../testing.ts";
+import { comparedTask } from "./duplicates.ts";
 import type { Idea } from "./idea.ts";
 import { ideaOf } from "./idea.ts";
+import { readOff } from "./pool.ts";
 import {
   alt,
   answerOn,
@@ -548,6 +550,41 @@ test("the alts a task shows are its statement's picture and its picture of choic
   assert.deepEqual(shownAlts(sourceTask({ show_picture: false })), []);
   const pictured = sourceTask({ options: [scene("left"), scene("right"), ...numbers(1, 2, 3)] });
   assert.equal(shownAlts(pictured).length, 2);
+});
+
+/** Four clocks, in one row on a wide sheet and in two on a narrow one, whose words count the rows. */
+const clockRows = () =>
+  sourceTask({
+    statement: "How many rows are in the picture?",
+    scene: {
+      kind: "clock",
+      clocks: [{ time: "9:15" }, { time: "10:35" }, { time: "11:55" }, { ask: true }],
+    },
+    options: numbers(2, 1, 3, 4, 5),
+    key: 0,
+  });
+
+test("the gates read the words of the sheet the source's pictures are drawn for", () => {
+  const task = clockRows();
+  const [wide, narrow] = [shownAlts(task), shownAlts(task, "narrow")];
+  assert.match(wide[0]!, /^4 clocks in a row/);
+  assert.match(narrow[0]!, /^4 clocks in 2 rows/);
+  assert.deepEqual(scenes(task, "narrow"), []);
+
+  const leak = "the alt holds the key, 2, as a count of rows";
+  assert.ok(!alt(task, IDEA).includes(leak));
+  assert.ok(alt(task, IDEA, "narrow").includes(leak));
+
+  const idea: Idea = { ...IDEA, readOff: [{ ask: "heaviest", when: "alt-counts-key" }] };
+  assert.equal(readsOff(task, idea), false);
+  assert.equal(readsOff(task, idea, "narrow"), true);
+  assert.ok(
+    !alt(task, idea, "narrow").includes(leak),
+    "a question read off its picture is no leak",
+  );
+  assert.equal(readOff([task], idea, "narrow"), 100);
+  assert.ok(!comparedTask("the pool", task).shown.includes("2 row"));
+  assert.ok(comparedTask("the pool", task, "narrow").shown.includes("2 row"));
 });
 
 test("G5 passes a short statement of small numbers, and finds long sentences, big numbers and a hard text", () => {

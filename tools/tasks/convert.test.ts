@@ -26,6 +26,7 @@ import {
   UNDECIDED,
   write,
 } from "./convert.ts";
+import { ZOOM } from "./render.ts";
 import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
 import { proofTask, SourceError } from "./source.ts";
@@ -281,6 +282,22 @@ test("the band is the one band the manifest names", (t) => {
   assert.throws(() => bandOf(folder), /names 2 bands/);
   writeFileSync(join(folder, "manifest.yaml"), "id: novatrail/x\n");
   assert.throws(() => bandOf(folder), /names 0 bands/);
+});
+
+test("a source of a narrow sheet has its pictures drawn for one, and its tasks say their size", () => {
+  const scales = ["1", "2", "3", "4"].map((label) => ({
+    left: ["fruit.pear"],
+    right: ["fruit.apple"],
+    tilt: "left",
+    label,
+  }));
+  const task = sourceTask({ scene: { kind: "balance", scales } });
+  const wide = convert(task);
+  const narrow = convertTask({ ...at(task), sheet: "narrow" }, "test-module", "grade-1");
+  assert.equal(wide.pictures[0]!.svg, render(task.scene, noto).svg);
+  assert.equal(narrow.pictures[0]!.svg, render(task.scene, noto, { sheet: "narrow" }).svg);
+  assert.ok(narrow.pictures[0]!.width < wide.pictures[0]!.width);
+  assert.match(narrow.yaml, new RegExp(`width: ${narrow.pictures[0]!.width / ZOOM}\\b`));
 });
 
 test("two builds of the source give the same bytes", (t) => {

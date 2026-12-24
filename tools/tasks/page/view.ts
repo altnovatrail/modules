@@ -29,7 +29,10 @@ import { ideaDigest } from "../stamp.ts";
 /** What a run of the gates is given beyond the pool, as the gates' own run takes it. */
 export type GateOptions = { moduleKit?: string | undefined; mathtrail?: string | undefined };
 
-/** A picture a task shows, by the address the page fetches it from, at the size the module gives it. */
+/**
+ * A picture a task shows, by the address the page fetches it from, at the size the module gives it.
+ * The address names the picture's bytes: the same text on another sheet is another picture.
+ */
 export type Shown = { url: string; alt: string; width: number; height: number };
 
 /** An option of a task: its words on the button, whether it is the key, and its trap. */
@@ -156,11 +159,12 @@ export function fingerprint(sourceFolder: string, moduleFolder: string): string 
   return hash.digest("hex");
 }
 
-/** The tasks the converter has written, or why it cannot, by the digest of their text. */
+/** The tasks the converter has written, or why it cannot, by their sheet and the digest of their text. */
 export type Drawings = Map<string, Converted | string[]>;
 
 function converted(placed: Placed, digest: string, module: string, drawings: Drawings) {
-  const known = drawings.get(digest);
+  const key = `${placed.sheet ?? "wide"} ${digest}`;
+  const known = drawings.get(key);
   if (known) return known;
   let made: Converted | string[];
   try {
@@ -169,7 +173,7 @@ function converted(placed: Placed, digest: string, module: string, drawings: Dra
     if (!(error instanceof SourceError)) throw error;
     made = [...error.problems];
   }
-  drawings.set(digest, made);
+  drawings.set(key, made);
   return made;
 }
 
@@ -224,14 +228,14 @@ function optionsOf(task: SourceTask): ShownOption[] {
   });
 }
 
-function shownOf(made: Converted, digest: string, pictures: Map<string, Buffer>) {
+function shownOf(made: Converted, pictures: Map<string, Buffer>) {
   const statement: Shown[] = [];
   const solution: Shown[] = [];
   for (const picture of made.pictures) {
     const url = `${MEDIA}${picture.path}`;
     pictures.set(url, picture.png);
     const shown = {
-      url: `${url}?text=${digest.slice(0, 12)}`,
+      url: `${url}?png=${createHash("sha256").update(picture.png).digest("hex").slice(0, 12)}`,
       alt: picture.alt,
       width: Math.round(picture.width / ZOOM),
       height: Math.round(picture.height / ZOOM),
@@ -319,7 +323,7 @@ export function readView(
       const made = converted(entry, digest, pool.module, drawings);
       if (Array.isArray(made)) view.problems = made;
       else {
-        const shown = shownOf(made, digest, pictures);
+        const shown = shownOf(made, pictures);
         view.pictures = shown.statement;
         view.solutionPictures = shown.solution;
       }

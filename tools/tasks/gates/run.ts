@@ -114,11 +114,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       const idea = pool.ideas.get(task.topic);
       const limits = limitsOf(pool.thresholds, task.topic);
       add("G1", entry, catalogue(task, { ...pool, idea, twice }));
-      const drawn = scenes(task);
+      const drawn = scenes(task, entry.sheet);
       add("G2", entry, drawn);
       if (drawn.length === 0) {
         add("G3", entry, proof(task, idea));
-        add("G4", entry, alt(task, idea));
+        add("G4", entry, alt(task, idea, entry.sheet));
       }
       add("G5", entry, reading(task, limits));
       add("G6", entry, optionsGate(task, limits));
@@ -169,7 +169,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
     live.map((entry) => {
       const limits = limitsOf(pool.thresholds, entry.task.topic);
       return {
-        compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
+        compared: comparedTask(
+          isReference(entry.file) ? "the references" : "the pool",
+          entry.task,
+          entry.sheet,
+        ),
         good: entry.status === "good",
         likeness: {
           similarity: limits.duplicate_similarity,
@@ -193,7 +197,7 @@ export function runGates(pool: Pool, options: Options = {}): Report {
     };
     of("G9", difficulties(tasks, limits));
     of("G12", pictures(tasks, idea, limits));
-    of("G13", balance(tasks, idea, limits));
+    of("G13", balance(tasks, idea, limits, pool.sheet));
   }
   const share = modulePictures(
     live.map((e) => e.task),
@@ -269,7 +273,7 @@ function report(
         failed,
         pictures: Math.round(pictured(tasks)),
         picture_target: idea?.picture ?? null,
-        read_off: Math.round(readOff(tasks, idea)),
+        read_off: Math.round(readOff(tasks, idea, pool.sheet)),
       };
     });
   return {

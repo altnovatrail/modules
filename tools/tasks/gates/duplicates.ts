@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, join } from "node:path";
+import type { Sheet } from "@altnovatrail/picture-kit";
 import { parse } from "yaml";
 import { optionTexts } from "../convert.ts";
 import { canonical } from "../review.ts";
@@ -119,13 +120,14 @@ const WORDED = ["number", "thing", "text", "letter", "truth", "undecided"];
  * A task of a source, to compare: what it shows is its statement and the words of its pictures;
  * its options and key as the learner reads them, where every option is words — a picture's option
  * is a letter the learner reads alike in any task —, and the figure its statement's picture draws.
+ * The words are those of the sheet the source's pictures are drawn for.
  */
-export function comparedTask(from: string, task: SourceTask): Compared {
+export function comparedTask(from: string, task: SourceTask, sheet?: Sheet): Compared {
   const worded = task.options.every((o) => WORDED.some((k) => k in o));
   const options = worded
     ? optionTexts(task.options, "", []).map((o) => o.toLowerCase())
     : undefined;
-  return compared(from, task.id, task.statement, shownAlts(task).join(" "), task.scene, {
+  return compared(from, task.id, task.statement, shownAlts(task, sheet).join(" "), task.scene, {
     options,
     key: options?.[task.key],
     figure: task.show_picture ? figureOf(task.scene) : undefined,
