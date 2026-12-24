@@ -1,0 +1,390 @@
+# The lesson of the topic true-and-false of grade 3, written by hand in the form of grade 2's, which
+# tries every place of the prize in turn; here the child looks first how the sentences stand to each
+# other. The Riddle, the Key and the Fork are three scenes of four children of the widget kind logic,
+# in its mode of tellers, then come the four tasks of On your own, Recognize over cards of the kind
+# cards, and the Box on the Riddle's children again, now with the table of both cases of the first of
+# them. The child rings the two sentences that cannot both be true, puts a tick in the squares by
+# those who surely tell the truth, fills the cells of the table, taps an option, and picks a way in
+# the tutor's panel, which the widget plays by each sentence with its count; the program judges each
+# step by its expected marks or by the picks, at once and with no AI, and the pen is the child's own
+# and nothing reads it. The Key lays one scene for its four steps, so the marks stay where they were
+# put; the two who disagree stand side by side, so that one ring holds both sentences. The step that
+# asks where the one lie is has no part to tap: its answer is one of the two in the ring, with nobody
+# named yet. The Fork's right way is in words alone, as it supposes no case. The scenes of logic are
+# those of the lesson among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves each key by the kind solver.
+id: true-and-false
+title: Who disagrees with whom
+skills: [true-and-false]
+class: find-who-tells-the-truth
+technique: suppose-and-check
+for_adult:
+  idea: "Before trying anything, look for two who quarrel. “I do not have it” and “He is lying” cannot both be true, and cannot both be false: one truth and one lie are always there. If the rule allows one lie, everyone else tells the truth. And where nobody is sure, suppose that one tells the truth and follow it to the end."
+  drawing:
+    text: Write each name with its words. Put one ring round the two who quarrel, and write “1 lie” by it. Put ✓ by the others and read only their words.
+  ask:
+    - Do any two say opposite things? Do any two say the same?
+    - How many lies does the rule allow? Where is one already?
+    - If that is a lie, what is true?
+  mistakes:
+    - mistake: Believes a sentence at once
+      say: “How do you know that it is not a lie?”
+    - mistake: Finds one lie and stops
+      say: “And the others? How many lies are there in all?”
+    - mistake: Takes “Ann has it” and “Ben has it” for opposites
+      say: “Can both be wrong?”
+    - mistake: Says “it cannot be told” too early
+      say: “What do we know for sure already?”
+  avoid:
+    - say who is lying
+    - make the child try every case when two of them quarrel in plain sight
+    - "call a liar bad: here lying is a rule of the game"
+  game: "Hide a coin under one of three toys and speak for them, one sentence each. Agree first: exactly one toy is lying. The child finds who quarrels with whom, then the coin. After that the child speaks for the toys."
+  praise: The way, not the answer — “You did not guess. First you found who quarrels with whom.”
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nico, label: Nico, picture: boy, text: Emi is a liar., says: {is: liar, of: emi}}
+                - {id: emi, label: Emi, picture: girl, text: Toni is a knight., says: {is: knight, of: toni}}
+                - {id: toni, label: Toni, picture: boy, text: Yumi is a liar., says: {is: liar, of: yumi}}
+                - {id: yumi, label: Yumi, picture: girl, text: All four of us are knights., says: {knights: 4}}
+              rule: {is: knights-liars, text: A knight always tells the truth. A liar always lies.}
+              sets:
+                - {id: nico-yumi, of: [nico, yumi], words: Nico and Yumi}
+                - {id: emi-toni, of: [emi, toni], words: Emi and Toni}
+                - {id: all, of: [nico, emi, toni, yumi], words: All}
+            box: [nico, nico-yumi, emi-toni, all]
+            goal: {which: knights}
+          key: [box-emi-toni]
+        key:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: otto, label: Otto, picture: boy, text: I do not have the flag., says: {prize: not-here}}
+                - {id: ines, label: Ines, picture: girl, text: Someone next to me has the flag., says: {prize: next}}
+                - {id: rudi, label: Rudi, picture: boy, text: I do not have the flag., says: {prize: not-here}}
+                - {id: mimi, label: Mimi, picture: girl, text: Rudi is lying., says: {is: liar, of: rudi}}
+              prize: {picture: flag}
+              rule: {is: one-false, text: One of them has the flag. Exactly one of them is lying.}
+              marks: true
+            words: {untold: It cannot be told}
+            box: [otto, ines, rudi, mimi, untold]
+            goal: {where: prize}
+          key: [box-rudi]
+        fork:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: hugo, label: Hugo, picture: boy, text: I do not have the crown., says: {prize: not-here}}
+                - {id: enzo, label: Enzo, picture: boy, text: Lulu has the crown., says: {prize: in, at: lulu}}
+                - {id: lulu, label: Lulu, picture: girl, text: Hugo has the crown., says: {prize: in, at: hugo}}
+                - {id: romy, label: Romy, picture: girl, text: I do not have the crown., says: {prize: not-here}}
+              prize: {picture: crown}
+              rule: {is: one-true, text: One of them has the crown. Exactly one of them tells the truth.}
+            words: {untold: It cannot be told}
+            box: [hugo, enzo, lulu, romy, untold]
+            operations: {suppose: {}}
+            goal: {where: prize}
+          key: [box-romy]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Each of these four children is a knight or a liar. Who are the knights?
+            instruction: Tap your guess.
+            lines: [They all speak about each other. Who can we trust? Just try — there is no score for this one.]
+            leading_question: Nico calls Emi a liar. Can both of them be knights?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:nico"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Four children play a game, and one of them hides a flag. Who has it?
+            instruction: Tap two sentences that cannot both be true.
+            lines: [Do not look for the flag yet! First see who disagrees with whom. Which two say opposite things?]
+            leading_question: Read two sentences at a time. If the first one is true, can the second one be true too?
+            praise: Yes! If Rudi tells the truth, Mimi lies. If Rudi lies, Mimi tells the truth. Just one of the two is right.
+            view: {scene: key, moves: [], hidden: [box]}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: ["says:otto", "says:ines", "says:rudi", "says:mimi"]
+              places:
+                - {place: "says:rudi", mark: loop}
+                - {place: "says:mimi", mark: loop}
+              wrong:
+                - {place: "says:ines", mark: loop, text: Nobody here says the opposite of Ines’s words. Look for two who quarrel.}
+                - {place: "says:otto", mark: loop, text: "Otto and Rudi say the same words, but each about himself. Both can be true."}
+                - {place: "says:rudi", mark: none, text: A quarrel needs two. Who says the opposite of that child?}
+                - {place: "says:mimi", mark: none, text: A quarrel needs two. Who says the opposite of that child?}
+              otherwise: Look for two who cannot both be right.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Four children play a game, and one of them hides a flag. Who has it?
+            instruction: Where is the one lie? Choose an answer.
+            lines: [The rule says that exactly one is lying. So where is this one lie?]
+            leading_question: Here is the rule. If one of the two in the ring lies, how many lies are left for the others?
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            fork:
+              options:
+                - text: "With any of the four: nobody is checked yet."
+                  feedback: One of the two in the ring lies for sure. And how many lies does the rule allow?
+                - text: In the ring, but we cannot tell whose it is yet.
+                  right: true
+                  feedback: Yes! One lie is in the ring for sure, and the rule allows no more.
+                - text: "With Rudi: Mimi says that he is lying."
+                  trap: true
+                  feedback: Maybe. But maybe it is Mimi who lies! Nobody has checked her words yet.
+          - stage: key
+            role: try
+            statement:
+              - text: Four children play a game, and one of them hides a flag. Who has it?
+            instruction: "Put ✓ in the square by each child who surely tells the truth: one tap."
+            lines: [The one lie is in the ring. So who tells the truth for sure?]
+            leading_question: Here is the rule. The one lie is in the ring already. Can anyone outside it lie?
+            praise: Otto and Ines tell the truth. Now their words can be trusted!
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            marks:
+              tap: tick
+              tap_on: ["mark:otto", "mark:ines", "mark:rudi", "mark:mimi"]
+              places:
+                - {place: "says:rudi", mark: loop}
+                - {place: "says:mimi", mark: loop}
+                - {place: "mark:otto", mark: tick}
+                - {place: "mark:ines", mark: tick}
+              wrong:
+                - {place: "mark:rudi", mark: tick, trap: true, text: "One of the two in the ring is lying, and we do not know who yet. Leave them both with no mark."}
+                - {place: "mark:mimi", mark: tick, trap: true, text: "One of the two in the ring is lying, and we do not know who yet. Leave them both with no mark."}
+                - {place: "mark:rudi", mark: cross, text: Maybe — but maybe it is the other one. Leave both in the ring with no mark for now.}
+                - {place: "mark:mimi", mark: cross, text: Maybe — but maybe it is the other one. Leave both in the ring with no mark for now.}
+                - {place: "mark:otto", mark: cross, trap: true, text: "Then there are two lies: this one and the one in the ring. How many does the rule allow?"}
+                - {place: "mark:ines", mark: cross, trap: true, text: "Then there are two lies: this one and the one in the ring. How many does the rule allow?"}
+                - {place: "mark:otto", mark: none, text: One more child is outside the ring. Can there be a second lie there?}
+                - {place: "mark:ines", mark: none, text: One more child is outside the ring. Can there be a second lie there?}
+              otherwise: The one lie is in the ring. Who is outside it?
+          - stage: key
+            role: conclude
+            statement:
+              - text: Four children play a game, and one of them hides a flag. Who has it?
+            instruction: Tap the child who has the flag, among the options.
+            lines: [Now read only the words of those who have a ✓. Who has the flag?]
+            leading_question: Ines tells the truth. Who stands next to her?
+            praise: Rudi! He stands next to Ines, and he is not Otto. So the one lie was his.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:ines"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-otto, box-ines, box-rudi, box-mimi, box-untold]
+              places:
+                - {place: "says:rudi", mark: loop}
+                - {place: "says:mimi", mark: loop}
+                - {place: "mark:otto", mark: tick}
+                - {place: "mark:ines", mark: tick}
+                - {place: box-rudi, mark: loop}
+              wrong:
+                - {place: box-otto, mark: loop, trap: true, text: Otto does stand next to Ines. But he has a ✓. What does he say?}
+                - {place: box-untold, mark: loop, trap: true, text: We do not need to know at first who lies. Read the words with a ✓ once more.}
+                - {place: box-ines, mark: loop, text: "Ines has a ✓. She says that the flag is next to her, not with her."}
+                - {place: box-mimi, mark: loop, text: "Ines has a ✓: the flag is next to her. Does Mimi stand next to Ines?"}
+              otherwise: Read the words of the two with a ✓.
+          - stage: fork
+            statement:
+              - text: Now one of these four children hides a crown. Who has it?
+            instruction: Where do you start? Tap your choice.
+            lines: ["Look at the rule: it is a new one! Now just one of them tells the truth. Which way is right?"]
+            leading_question: Here is the rule. Which two say opposite things? One of them must be right.
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            fork:
+              options:
+                - text: "Hugo has the crown: Lulu says so."
+                  move: {suppose: {case: in-hugo}}
+                  trap: true
+                  feedback: Then Romy tells the truth too. That is two, and the rule allows one. Do not trust before you check!
+                - text: Enzo has it. Then Hugo tells the truth, and that is one.
+                  move: {suppose: {case: in-enzo}}
+                  trap: true
+                  feedback: Hugo tells the truth, that is so. But Romy says “I do not have the crown”, and that is true too. Count them all!
+                - text: "Hugo and Lulu say opposite things: the one truth is there. So Enzo and Romy lie."
+                  right: true
+                  feedback: Yes! One of the two is right, and the rule allows no more. Enzo and Lulu disagree too, but both of them can be lying.
+          - stage: fork
+            statement:
+              - text: Now one of these four children hides a crown. Who has it?
+            instruction: Tap the child who has the crown, among the options.
+            lines: ["Enzo and Romy both lie. Turn their words round: who has the crown?"]
+            leading_question: Here are Romy’s words, and they are a lie. What is true then?
+            praise: Romy! “I do not have the crown” is a lie, so she has it.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:romy"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-hugo, box-enzo, box-lulu, box-romy, box-untold]
+              places:
+                - {place: box-romy, mark: loop}
+              wrong:
+                - {place: box-lulu, mark: loop, trap: true, text: That is what Enzo says. But Enzo lies!}
+                - {place: box-hugo, mark: loop, text: "If Hugo has it, Romy’s words are true. But Romy lies."}
+                - {place: box-enzo, mark: loop, text: "If Enzo has it, Romy’s words are true. But Romy lies."}
+                - {place: box-untold, mark: loop, text: "Romy lies. Turn her words round: what do they tell you now?"}
+              otherwise: Turn round the words of those who lie.
+  - task: true-and-false-logic-umbrella-two-signs-agree
+  - task: true-and-false-logic-bell-in-a-row-of-boxes
+  - task: true-and-false-logic-zak-says-all-three-lie
+  - task: true-and-false-logic-four-robots-and-one-count
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: who-has-what, label: Who has what}, {id: true-and-false, label: True and false}, {id: equal-groups, label: "Groups, times and sharing"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A red, a blue and a green envelope hold a ticket, a photo and a card. The card is in the red one. The ticket is not in the blue one. Where is the photo?", signs: {class: who-has-what}}
+                  - {id: th1, text: "One of three envelopes holds a ticket. On 1: “It is here.” On 2: “It is not in 1.” On 3: “It is not here.” Just one is true. Where is it?", signs: {class: true-and-false}}
+                  - {id: th2, text: "3 envelopes hold 40 stamps each. All the stamps go into albums, 60 in each. How many albums are there?", signs: {class: equal-groups}}
+            choose: {}
+            goal: {signs: {sign: class, is: true-and-false}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for words that can be false, and for a rule about how many are true.
+            praise: Yes! Some words are false there, and a rule says how many are true.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "Every clue there is true: that one asks who has what. Look for a task where some words are false."}
+                - {state: {chosen: [th2]}, text: "Nobody says anything there: that one puts all the stamps into equal groups."}
+              otherwise: "Look again: which one has words that can be false?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nico, label: Nico, picture: boy, text: Emi is a liar., says: {is: liar, of: emi}}
+                - {id: emi, label: Emi, picture: girl, text: Toni is a knight., says: {is: knight, of: toni}}
+                - {id: toni, label: Toni, picture: boy, text: Yumi is a liar., says: {is: liar, of: yumi}}
+                - {id: yumi, label: Yumi, picture: girl, text: All four of us are knights., says: {knights: 4}}
+              rule: {is: knights-liars, text: A knight always tells the truth. A liar always lies.}
+              sets:
+                - {id: nico-yumi, of: [nico, yumi], words: Nico and Yumi}
+                - {id: emi-toni, of: [emi, toni], words: Emi and Toni}
+                - {id: all, of: [nico, emi, toni, yumi], words: All}
+              try: nico
+            table: true
+            box: [nico, nico-yumi, emi-toni, all]
+            goal: {which: knights}
+          key: [box-emi-toni]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Each of these four children is a knight or a liar. Who are the knights?
+            instruction: "Fill in both rows from Nico to Yumi: one tap ✓ for the truth, two taps ✗ for a lie."
+            lines: ["Nobody is sure here, so suppose! In the first row Nico tells the truth, in the second he lies. Go from child to child."]
+            leading_question: Here is the first row. Nico tells the truth in it. So who is Emi?
+            praise: "Both ways are followed to the end. Now check them: can each one be?"
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:true-nico"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:true-nico:nico", "cell:true-nico:emi", "cell:true-nico:toni", "cell:true-nico:yumi", "cell:false-nico:nico", "cell:false-nico:emi", "cell:false-nico:toni", "cell:false-nico:yumi"]
+              places:
+                - {place: "cell:true-nico:nico", mark: tick}
+                - {place: "cell:true-nico:emi", mark: cross}
+                - {place: "cell:true-nico:toni", mark: cross}
+                - {place: "cell:true-nico:yumi", mark: tick}
+                - {place: "cell:false-nico:nico", mark: cross}
+                - {place: "cell:false-nico:emi", mark: tick}
+                - {place: "cell:false-nico:toni", mark: tick}
+                - {place: "cell:false-nico:yumi", mark: cross}
+              wrong:
+                - {place: "cell:true-nico:nico", mark: cross, text: In the first row we suppose that Nico tells the truth. Which mark is that?}
+                - {place: "cell:true-nico:emi", mark: tick, text: "In the first row Nico tells the truth. So who is Emi, by his words?"}
+                - {place: "cell:true-nico:toni", mark: tick, trap: true, text: In the first row Emi lies. So “Toni is a knight” is false. Who is Toni then?}
+                - {place: "cell:true-nico:yumi", mark: cross, trap: true, text: In the first row Toni lies. So “Yumi is a liar” is false. Who is Yumi then?}
+                - {place: "cell:false-nico:nico", mark: tick, text: In the second row we suppose that Nico lies. Which mark is that?}
+                - {place: "cell:false-nico:emi", mark: cross, trap: true, text: In the second row Nico lies. So “Emi is a liar” is false. Who is Emi then?}
+                - {place: "cell:false-nico:toni", mark: cross, text: In the second row Emi tells the truth. What does she say about Toni?}
+                - {place: "cell:false-nico:yumi", mark: tick, text: In the second row Toni tells the truth. What does he say about Yumi?}
+                - {place: "cell:true-nico:nico", mark: none, text: "The first row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:true-nico:emi", mark: none, text: "The first row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:true-nico:toni", mark: none, text: "The first row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:true-nico:yumi", mark: none, text: "The first row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:false-nico:nico", mark: none, text: "The second row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:false-nico:emi", mark: none, text: "The second row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:false-nico:toni", mark: none, text: "The second row has an empty cell. Go from child to child: each speaks of the next."}
+                - {place: "cell:false-nico:yumi", mark: none, text: "The second row has an empty cell. Go from child to child: each speaks of the next."}
+              otherwise: "Go in turn: Nico, Emi, Toni, Yumi."
+          - stage: box
+            statement:
+              - text: Each of these four children is a knight or a liar. Who are the knights?
+            instruction: Tap the answer among the options.
+            lines: ["Two ways, and one of them cannot be. Read Yumi’s words again in each row. So who are the knights?"]
+            leading_question: Here is the first row. Yumi has a ✓ in it. Can her words be true there?
+            praise: Emi and Toni! The first way broke down, so the second one is right.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:true-nico"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-nico, box-nico-yumi, box-emi-toni, box-all]
+              places:
+                - {place: "cell:true-nico:nico", mark: tick}
+                - {place: "cell:true-nico:emi", mark: cross}
+                - {place: "cell:true-nico:toni", mark: cross}
+                - {place: "cell:true-nico:yumi", mark: tick}
+                - {place: "cell:false-nico:nico", mark: cross}
+                - {place: "cell:false-nico:emi", mark: tick}
+                - {place: "cell:false-nico:toni", mark: tick}
+                - {place: "cell:false-nico:yumi", mark: cross}
+                - {place: box-emi-toni, mark: loop}
+              wrong:
+                - {place: box-nico-yumi, mark: loop, trap: true, text: That is the first row. There Yumi says that all four are knights. Is Emi a knight there?}
+                - {place: box-all, mark: loop, trap: true, text: Yumi says so. But Nico calls Emi a liar. Can both of them be knights?}
+                - {place: box-nico, mark: loop, text: "Go on from Nico. If he is a knight, who is Yumi? Then read her words."}
+              otherwise: Find the row where Yumi’s words cannot stand.
+          - stage: box
+            lines: [Why Emi and Toni? Choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: There are always two knights and two liars
+                  feedback: In the first row they are two and two as well. Which row breaks down?
+                - text: Nico speaks first, and the first one lies
+                  feedback: The first one can tell the truth too. Which row breaks down?
+                - text: If Nico is a knight, then Yumi is a knight too. But she says that all are knights, and Emi is not
+                  right: true
+                  feedback: That’s it — one way breaks down, so the other one is right.
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: That’s it — one way breaks down, so the other one is right.
