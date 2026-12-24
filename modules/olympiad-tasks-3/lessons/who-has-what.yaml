@@ -1,0 +1,476 @@
+# The lesson of the topic who-has-what of grade 3, written by hand in the form of grade 2's: the
+# Riddle, the Key and the Fork on two tables of the widget kind logic, which stand side by side with
+# the names once, the four tasks of On your own, Recognize over cards of the kind cards, then the Box
+# on the Riddle's tables again. The child picks the clue that names no child in the tutor's panel,
+# taps ticks and crosses into the cells of both tables, tries what a clue tells of a child, which the
+# widget lays in the tables with the place that breaks ringed, and taps the answer in the row of
+# options; the program judges each step by its expected marks or by the picks, at once and with no
+# AI, and the pen is the child's own and nothing reads it. The Key lays one scene for its five steps,
+# so the marks stay where they were put; a step takes a tap on every cell still open, not only on
+# those it expects, so it does not tell where the marks go. The Fork's first scene leaves out the
+# clue about Arjun's notebook, though the statement has it: with it the right option would show the
+# answer the next step asks. The scenes are those of the lesson among the vectors of the kind logic in
+# the release of widgets the module pins, and modules' gate proves each key by the kind solver.
+id: who-has-what
+title: Who has what
+skills: [who-has-what]
+class: match-by-clues
+technique: make-a-table
+for_adult:
+  idea: "Each child has one thing from each of two lists: a pet and a house. One clue names no child: “The turtle lives in the green house.” It joins the two tables. Whoever has another house has no turtle, and whoever has another pet does not live in the green house. When one child is left for the turtle, that child gets the green house too."
+  drawing:
+    text: "Two tables side by side with the same names: pets in one, houses in the other. First the clues about children. Then ring the two halves of the clue with no name and carry it across: a cross into the pets, a tick into the houses."
+  ask:
+    - Which clue names no child?
+    - This child has another house. What does that tell about the pets?
+    - In which row or column is one cell left?
+    - What does this tick tell the other table?
+  mistakes:
+    - mistake: Fills each table by itself and gets stuck
+      say: “Which clue speaks to both tables?”
+    - mistake: Answers from one clue
+      say: “Which clues have you not used yet?”
+    - mistake: Drops a “not”
+      say: “Read this clue again. Is it a tick or a cross?”
+    - mistake: Names the pet of another house
+      say: “Which house does the question ask about?”
+    - mistake: Thinks that an empty cell means a mistake
+      say: “Do we need it for this question?”
+  avoid:
+    - fill a table for the child
+    - point at the clue with no name
+    - say the answer
+  game: "Three people each hide one spoon, fork or cup, and each picks one colour of napkin. Give clues in turn, one of them with no name: “The cup is under the red napkin.” Who has what? Then the child makes up the clues."
+  praise: The way, not the answer — “You carried the clue from one table into the other. That is how two tables work.”
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            who: [{id: malik, name: Malik}, {id: priya, name: Priya}, {id: bruno, name: Bruno}]
+            what: [{id: football, picture: football}, {id: basketball, picture: basketball}, {id: tennis-ball, picture: tennis-ball}]
+            second: [{id: red, bead: red}, {id: green, bead: green}, {id: white, bead: white}]
+            clues:
+              - {id: football-red, thing: football, with: red}
+              - {id: priya-no-red, who: priya, not: red}
+              - {id: bruno-no-football, who: bruno, not: football}
+            table: true
+            box: [malik, priya, bruno]
+            goal: {match: {whose: red}}
+          key: [box-malik]
+        key:
+          scene:
+            who: [{id: rita, name: Rita}, {id: lukas, name: Lukas}, {id: omid, name: Omid}]
+            what: [{id: parrot, picture: parrot}, {id: cat, picture: cat}, {id: turtle, picture: turtle}]
+            second: [{id: green, bead: green}, {id: yellow, bead: yellow}, {id: white, bead: white}]
+            clues:
+              - {id: rita-yellow, who: rita, has: yellow}
+              - {id: turtle-green, thing: turtle, with: green}
+              - {id: lukas-cat, who: lukas, has: cat}
+            table: true
+            box: [parrot, cat, turtle]
+            goal: {match: {with: white}}
+          key: [box-cat]
+        fork:
+          scene:
+            who: [{id: sara, name: Sara}, {id: arjun, name: Arjun}, {id: tess, name: Tess}]
+            what: [{id: sun, picture: sun}, {id: moon, picture: moon}, {id: star, picture: star}]
+            second: [{id: orange, bead: orange}, {id: green, bead: green}, {id: purple, bead: purple}]
+            clues:
+              - {id: star-not-green, thing: star, not-with: green}
+              - {id: sara-green, who: sara, has: green}
+              - {id: arjun-moon, who: arjun, has: moon}
+            table: true
+            box: [sun, moon, star]
+            operations: {suppose: {}}
+        fork_answer:
+          scene:
+            who: [{id: sara, name: Sara}, {id: arjun, name: Arjun}, {id: tess, name: Tess}]
+            what: [{id: sun, picture: sun}, {id: moon, picture: moon}, {id: star, picture: star}]
+            second: [{id: orange, bead: orange}, {id: green, bead: green}, {id: purple, bead: purple}]
+            clues:
+              - {id: star-not-green, thing: star, not-with: green}
+              - {id: sara-green, who: sara, has: green}
+              - {id: arjun-moon, who: arjun, has: moon}
+              - {id: arjun-no-purple, who: arjun, not: purple}
+            table: true
+            box: [sun, moon, star]
+            goal: {match: {with: purple}}
+          key: [box-star]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Malik, Priya and Bruno each have one ball and one cap. The tables show the balls and the colours of the caps. The child with the football has the red cap. Priya’s cap is not red. Bruno does not have the football. Who has the red cap?
+            instruction: Tap the name you think is right.
+            lines: ["Two clues say “no”, and one names no child at all! Can we still tell? Just try — there is no score for this one."]
+            leading_question: Here is the red cap. Whose can it not be?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:red"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Rita, Lukas and Omid each have one pet and one house. The tables show the pets and the colours of the houses. Rita lives in the yellow house. The turtle lives in the green house. Lukas has the cat. Which pet lives in the white house?
+            instruction: Tap the clue that names no child.
+            lines: ["Two tables this time! The children are the same: their pets on the left, their houses on the right. One clue names no child. Which one?"]
+            leading_question: Read each clue and look for a child’s name.
+            view: {scene: key, moves: [], hidden: [box]}
+            fork:
+              options:
+                - text: Rita lives in the yellow house.
+                  feedback: This clue names a child, Rita. It goes straight into the houses. Which clue names no child?
+                - text: The turtle lives in the green house.
+                  right: true
+                  feedback: Yes! It joins a pet to a house. So it speaks to both tables at once.
+                - text: Lukas has the cat.
+                  feedback: This clue names a child, Lukas. It goes straight into the pets. Which clue names no child?
+          - stage: key
+            role: try
+            statement:
+              - text: Rita, Lukas and Omid each have one pet and one house. The tables show the pets and the colours of the houses. Rita lives in the yellow house. The turtle lives in the green house. Lukas has the cat. Which pet lives in the white house?
+            instruction: "Put in the two clues about children: one tap for ✓, two for ✗. Close the row and the column of each ✓."
+            lines: ["One clue about a child goes into the houses, the other into the pets. And each tick closes its row and its column."]
+            leading_question: Here is Rita’s row, in both tables. Which house is Rita’s? Which houses are not?
+            praise: Two ticks, and each closed its row and its column. But the tables do not talk to each other yet!
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:rita"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:rita:parrot", "cell:rita:cat", "cell:rita:turtle", "cell:rita:green", "cell:rita:yellow", "cell:rita:white", "cell:lukas:parrot", "cell:lukas:cat", "cell:lukas:turtle", "cell:lukas:green", "cell:lukas:yellow", "cell:lukas:white", "cell:omid:parrot", "cell:omid:cat", "cell:omid:turtle", "cell:omid:green", "cell:omid:yellow", "cell:omid:white"]
+              places:
+                - {place: "cell:rita:yellow", mark: tick}
+                - {place: "cell:lukas:cat", mark: tick}
+                - {place: "cell:rita:green", mark: cross}
+                - {place: "cell:rita:white", mark: cross}
+                - {place: "cell:lukas:yellow", mark: cross}
+                - {place: "cell:omid:yellow", mark: cross}
+                - {place: "cell:lukas:parrot", mark: cross}
+                - {place: "cell:lukas:turtle", mark: cross}
+                - {place: "cell:rita:cat", mark: cross}
+                - {place: "cell:omid:cat", mark: cross}
+              wrong:
+                - {place: "cell:lukas:parrot", mark: tick, text: The clue gives Lukas another pet. Read it again.}
+                - {place: "cell:lukas:turtle", mark: tick, text: The clue gives Lukas another pet. Read it again.}
+                - {place: "cell:rita:green", mark: tick, text: The clue gives Rita another house. Read it again.}
+                - {place: "cell:rita:white", mark: tick, text: The clue gives Rita another house. Read it again.}
+                - {place: "cell:rita:yellow", mark: cross, text: That clue says “yes”. Which mark means “yes”?}
+                - {place: "cell:lukas:cat", mark: cross, text: That clue says “yes”. Which mark means “yes”?}
+                - {place: "cell:lukas:yellow", mark: tick, text: "There is one yellow house, and Rita lives in it."}
+                - {place: "cell:omid:yellow", mark: tick, text: "There is one yellow house, and Rita lives in it."}
+                - {place: "cell:rita:cat", mark: tick, text: "There is one cat, and Lukas has it."}
+                - {place: "cell:omid:cat", mark: tick, text: "There is one cat, and Lukas has it."}
+                - {place: "cell:rita:turtle", mark: cross, text: "True! That is the next step. Take this ✗ off for now: first the two clues about children."}
+                - {place: "cell:lukas:green", mark: cross, text: "True! That is the next step. Take this ✗ off for now: first the two clues about children."}
+                - {place: "cell:rita:yellow", mark: none, trap: true, text: One clue tells where Rita lives. Where is its tick?}
+                - {place: "cell:lukas:cat", mark: none, trap: true, text: One clue tells which pet Lukas has. Where is its tick?}
+                - {place: "cell:rita:green", mark: none, text: Rita has one house already. What about the rest of that row?}
+                - {place: "cell:rita:white", mark: none, text: Rita has one house already. What about the rest of that row?}
+                - {place: "cell:lukas:yellow", mark: none, text: The yellow house is taken. Look down its column.}
+                - {place: "cell:omid:yellow", mark: none, text: The yellow house is taken. Look down its column.}
+                - {place: "cell:lukas:parrot", mark: none, text: Lukas has one pet already. What about the rest of that row?}
+                - {place: "cell:lukas:turtle", mark: none, text: Lukas has one pet already. What about the rest of that row?}
+                - {place: "cell:rita:cat", mark: none, text: The cat is taken. Look down its column.}
+                - {place: "cell:omid:cat", mark: none, text: The cat is taken. Look down its column.}
+              otherwise: First only the two clues about children, and what their ticks close.
+          - stage: key
+            role: try
+            statement:
+              - text: Rita, Lukas and Omid each have one pet and one house. The tables show the pets and the colours of the houses. Rita lives in the yellow house. The turtle lives in the green house. Lukas has the cat. Which pet lives in the white house?
+            instruction: Cross out who can’t have the turtle and who can’t live in the green house.
+            lines: ["Now the clue with no name. The turtle and the green house go together, to one child. Whose can they not be?"]
+            leading_question: Here is Rita’s row. Look at the house. Can the turtle live there?
+            praise: "One clue, two crosses: one in each table! Now look down the turtle’s column."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:rita"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:rita:parrot", "cell:rita:turtle", "cell:lukas:green", "cell:lukas:white", "cell:omid:parrot", "cell:omid:turtle", "cell:omid:green", "cell:omid:white"]
+              places:
+                - {place: "cell:rita:yellow", mark: tick}
+                - {place: "cell:lukas:cat", mark: tick}
+                - {place: "cell:rita:green", mark: cross}
+                - {place: "cell:rita:white", mark: cross}
+                - {place: "cell:lukas:yellow", mark: cross}
+                - {place: "cell:omid:yellow", mark: cross}
+                - {place: "cell:lukas:parrot", mark: cross}
+                - {place: "cell:lukas:turtle", mark: cross}
+                - {place: "cell:rita:cat", mark: cross}
+                - {place: "cell:omid:cat", mark: cross}
+                - {place: "cell:rita:turtle", mark: cross}
+                - {place: "cell:lukas:green", mark: cross}
+              wrong:
+                - {place: "cell:rita:turtle", mark: tick, trap: true, text: Rita lives in the yellow house. And in which house does the turtle live?}
+                - {place: "cell:lukas:green", mark: tick, trap: true, text: The turtle lives in the green house. And which pet does Lukas have?}
+                - {place: "cell:omid:turtle", mark: cross, text: Does any clue say the turtle is not Omid’s?}
+                - {place: "cell:omid:green", mark: cross, text: Does any clue say Omid does not live in the green house?}
+                - {place: "cell:omid:turtle", mark: tick, text: "True! That is the next step. Take this ✓ off for now: this step needs only ✗."}
+                - {place: "cell:omid:green", mark: tick, text: "True! That is the next step. Take this ✓ off for now: this step needs only ✗."}
+                - {place: "cell:rita:parrot", mark: tick, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:omid:parrot", mark: tick, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:lukas:white", mark: tick, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:omid:white", mark: tick, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:rita:parrot", mark: cross, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:omid:parrot", mark: cross, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:lukas:white", mark: cross, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:omid:white", mark: cross, text: This clue speaks of the turtle and the green house alone. Look at those two columns.}
+                - {place: "cell:rita:turtle", mark: none, trap: true, text: "Rita’s house is yellow. Carry that into the pets: can the turtle be Rita’s?"}
+                - {place: "cell:lukas:green", mark: none, trap: true, text: "Lukas has the cat. Carry that into the houses: can the green one be Lukas’s?"}
+              otherwise: This clue speaks of the turtle and the green house alone. Look at those two columns.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Rita, Lukas and Omid each have one pet and one house. The tables show the pets and the colours of the houses. Rita lives in the yellow house. The turtle lives in the green house. Lukas has the cat. Which pet lives in the white house?
+            instruction: Put ✓ where one cell is left, and carry it across. Fill both tables.
+            lines: ["Look down the turtle’s column: one cell is left! What does this tick tell about the houses?"]
+            leading_question: Here is the turtle’s column. Who is left for the turtle?
+            praise: Both tables are full! One tick went across and opened the rest.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["col:turtle"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:rita:parrot", "cell:lukas:white", "cell:omid:parrot", "cell:omid:turtle", "cell:omid:green", "cell:omid:white"]
+              places:
+                - {place: "cell:rita:yellow", mark: tick}
+                - {place: "cell:lukas:cat", mark: tick}
+                - {place: "cell:rita:green", mark: cross}
+                - {place: "cell:rita:white", mark: cross}
+                - {place: "cell:lukas:yellow", mark: cross}
+                - {place: "cell:omid:yellow", mark: cross}
+                - {place: "cell:lukas:parrot", mark: cross}
+                - {place: "cell:lukas:turtle", mark: cross}
+                - {place: "cell:rita:cat", mark: cross}
+                - {place: "cell:omid:cat", mark: cross}
+                - {place: "cell:rita:turtle", mark: cross}
+                - {place: "cell:lukas:green", mark: cross}
+                - {place: "cell:omid:turtle", mark: tick}
+                - {place: "cell:omid:green", mark: tick}
+                - {place: "cell:rita:parrot", mark: tick}
+                - {place: "cell:lukas:white", mark: tick}
+                - {place: "cell:omid:parrot", mark: cross}
+                - {place: "cell:omid:white", mark: cross}
+              wrong:
+                - {place: "cell:omid:turtle", mark: cross, text: Then nobody has the turtle. Can that be?}
+                - {place: "cell:omid:parrot", mark: tick, text: Look down the turtle’s column first. Who is left for it?}
+                - {place: "cell:omid:white", mark: tick, trap: true, text: The turtle lives in the green house. And who has the turtle?}
+                - {place: "cell:omid:green", mark: cross, trap: true, text: The turtle lives in the green house. And who has the turtle?}
+                - {place: "cell:rita:parrot", mark: cross, text: Then Rita has no pet. Can that be?}
+                - {place: "cell:lukas:white", mark: cross, text: Then Lukas has no house. Can that be?}
+                - {place: "cell:omid:turtle", mark: none, text: Look down the turtle’s column. Whose cell is still empty?}
+                - {place: "cell:omid:green", mark: none, trap: true, text: "The turtle is Omid’s. Carry that tick: in which house does the turtle live?"}
+                - {place: "cell:omid:parrot", mark: none, text: Omid has one pet already. What about the parrot?}
+                - {place: "cell:omid:white", mark: none, text: Omid has one house already. What about the white one?}
+                - {place: "cell:rita:parrot", mark: none, text: Look at Rita’s row in the pets. Which pet is left?}
+                - {place: "cell:lukas:white", mark: none, text: Look at Lukas’s row in the houses. Which house is left?}
+              otherwise: Where one cell is left in a row or a column, put a tick.
+          - stage: key
+            role: record
+            statement:
+              - text: Rita, Lukas and Omid each have one pet and one house. The tables show the pets and the colours of the houses. Rita lives in the yellow house. The turtle lives in the green house. Lukas has the cat. Which pet lives in the white house?
+            instruction: Tap the pet of the white house among the options.
+            lines: ["Both tables are full. Now read them together: which pet lives in the white house?"]
+            leading_question: Here is the white house. Whose is it? Go along that row into the pets.
+            praise: The cat! The white house is Lukas’s, and Lukas has the cat.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:white"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-parrot, box-cat, box-turtle]
+              places:
+                - {place: "cell:rita:yellow", mark: tick}
+                - {place: "cell:lukas:cat", mark: tick}
+                - {place: "cell:rita:green", mark: cross}
+                - {place: "cell:rita:white", mark: cross}
+                - {place: "cell:lukas:yellow", mark: cross}
+                - {place: "cell:omid:yellow", mark: cross}
+                - {place: "cell:lukas:parrot", mark: cross}
+                - {place: "cell:lukas:turtle", mark: cross}
+                - {place: "cell:rita:cat", mark: cross}
+                - {place: "cell:omid:cat", mark: cross}
+                - {place: "cell:rita:turtle", mark: cross}
+                - {place: "cell:lukas:green", mark: cross}
+                - {place: "cell:omid:turtle", mark: tick}
+                - {place: "cell:omid:green", mark: tick}
+                - {place: "cell:rita:parrot", mark: tick}
+                - {place: "cell:lukas:white", mark: tick}
+                - {place: "cell:omid:parrot", mark: cross}
+                - {place: "cell:omid:white", mark: cross}
+                - {place: box-cat, mark: loop}
+              wrong:
+                - {place: box-turtle, mark: loop, trap: true, text: The turtle lives in the green house. Whose is the white one?}
+                - {place: box-parrot, mark: loop, text: "The parrot is Rita’s, and Rita’s house is yellow. Whose is the white one?"}
+              otherwise: Find the tick under the white house and look along its row.
+          - stage: fork
+            statement:
+              - text: Sara, Arjun and Tess each put one sticker on one notebook. The tables show the stickers and the colours of the notebooks. The star is not on the green notebook. Sara’s notebook is green. Arjun has the moon. Arjun’s notebook is not purple. Which sticker is on the purple notebook?
+            instruction: What does the clue about the star tell about Sara? Tap your choice, and the tables show you.
+            lines: [Stickers and notebooks! The clue about the star names no child and says “not”. What does it tell about Sara?]
+            leading_question: Here is Sara’s row, in both tables. Which notebook is Sara’s? Can the star be on it?
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:sara"]}}
+            fork:
+              options:
+                - text: "Nothing: Sara is not named in it. The star can be Sara’s."
+                  move: {suppose: {pairs: {sara: star}}}
+                  trap: true
+                  feedback: "Look at the notebooks: Sara’s is green, and the star is not on the green one. The clue names no child, but it speaks of Sara too."
+                - text: The star is not Sara’s. So the moon is Sara’s.
+                  move: {suppose: {pairs: {sara: moon}}}
+                  trap: true
+                  feedback: "The star is not Sara’s, true. But Arjun has the moon: one clue is not enough."
+                - text: The star is not Sara’s. The moon is Arjun’s, so the sun is Sara’s.
+                  move: {suppose: {pairs: {sara: sun}}}
+                  right: true
+                  feedback: "Yes! The clue went from the notebooks into the stickers. One clue is still waiting: the one about Arjun’s notebook."
+          - stage: fork
+            statement:
+              - text: Sara, Arjun and Tess each put one sticker on one notebook. The tables show the stickers and the colours of the notebooks. The star is not on the green notebook. Sara’s notebook is green. Arjun has the moon. Arjun’s notebook is not purple. Which sticker is on the purple notebook?
+            instruction: Go through both tables with your pen. Then tap the sticker.
+            lines: ["Now the task’s question: which sticker is on the purple notebook? First find whose notebook it is."]
+            leading_question: Here is Arjun’s row. Not purple, and the green one is Sara’s. Which notebook is left?
+            praise: The star! Arjun’s notebook is orange and Sara’s is green. So the purple one is Tess’s, with the star.
+            view: {scene: fork_answer, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["row:arjun"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-sun, box-moon, box-star]
+              places:
+                - {place: box-star, mark: loop}
+              wrong:
+                - {place: box-moon, mark: loop, trap: true, text: The moon is Arjun’s. Read the clue about Arjun’s notebook again.}
+                - {place: box-sun, mark: loop, text: The sun is Sara’s. What colour is Sara’s notebook?}
+              otherwise: Find whose notebook is purple first.
+  - task: who-has-what-logic-park-toy-bags
+  - task: who-has-what-logic-fruit-green-bowl
+  - task: who-has-what-logic-cherry-cake-candle
+  - task: who-has-what-logic-book-about-horses
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: ordering, label: Order from clues}, {id: who-has-what, label: Who has what}, {id: true-and-false, label: True and false}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Ella is ahead of Kenji in a queue. Yuki is right behind Kenji. Who is last?, signs: {class: ordering}}
+                  - {id: th1, text: Each of three children has one fruit and one cup. The child with the pear has the red cup. Who has the green cup?, signs: {class: who-has-what}}
+                  - {id: th2, text: One of three children has the ball. Only one of them tells the truth. Who has the ball?, signs: {class: true-and-false}}
+            choose: {}
+            goal: {signs: {sign: class, is: who-has-what}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for two lists for the same children. Look for a clue that names no child.
+            praise: Yes! Two lists for the same children, and one clue names no child.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one puts children in one line. It is “Order from clues”.}
+                - {state: {chosen: [th2]}, text: There some of the words are not true. Today every clue is true. That one is “True and false”.}
+              otherwise: "Look again: which one has two lists for the same children?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            who: [{id: malik, name: Malik}, {id: priya, name: Priya}, {id: bruno, name: Bruno}]
+            what: [{id: football, picture: football}, {id: basketball, picture: basketball}, {id: tennis-ball, picture: tennis-ball}]
+            second: [{id: red, bead: red}, {id: green, bead: green}, {id: white, bead: white}]
+            clues:
+              - {id: football-red, thing: football, with: red}
+              - {id: priya-no-red, who: priya, not: red}
+              - {id: bruno-no-football, who: bruno, not: football}
+            table: true
+            box: [malik, priya, bruno]
+            goal: {match: {whose: red}}
+          key: [box-malik]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Malik, Priya and Bruno each have one ball and one cap. The tables show the balls and the colours of the caps. The child with the football has the red cap. Priya’s cap is not red. Bruno does not have the football. Who has the red cap?
+            instruction: "Fill two columns, the football and the red cap: ✓ or ✗ in each cell."
+            lines: [The balls and the caps again! Which clue names no child? Fill the two columns it speaks of.]
+            leading_question: Here is Priya’s row. The cap is not red. Can the football be Priya’s?
+            praise: Both columns are full, though no clue said “yes” to any child!
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:priya"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:malik:football", "cell:malik:red", "cell:priya:football", "cell:priya:red", "cell:bruno:football", "cell:bruno:red"]
+              places:
+                - {place: "cell:priya:red", mark: cross}
+                - {place: "cell:bruno:football", mark: cross}
+                - {place: "cell:priya:football", mark: cross}
+                - {place: "cell:bruno:red", mark: cross}
+                - {place: "cell:malik:football", mark: tick}
+                - {place: "cell:malik:red", mark: tick}
+              wrong:
+                - {place: "cell:priya:red", mark: tick, text: Read the clue about Priya’s cap again.}
+                - {place: "cell:bruno:football", mark: tick, text: Read the clue about Bruno again.}
+                - {place: "cell:priya:football", mark: tick, trap: true, text: The child with the football has the red cap. Can that be Priya?}
+                - {place: "cell:bruno:red", mark: tick, trap: true, text: The red cap goes with the football. Does Bruno have the football?}
+                - {place: "cell:malik:football", mark: cross, text: Does any clue say the football is not Malik’s?}
+                - {place: "cell:malik:red", mark: cross, text: Does any clue say the red cap is not Malik’s?}
+                - {place: "cell:priya:red", mark: none, text: Two clues say “no” to a child. Where are their crosses?}
+                - {place: "cell:bruno:football", mark: none, text: Two clues say “no” to a child. Where are their crosses?}
+                - {place: "cell:priya:football", mark: none, trap: true, text: "Priya’s cap is not red. Carry that to the balls: can the football be Priya’s?"}
+                - {place: "cell:bruno:red", mark: none, trap: true, text: "Bruno has no football. Carry that to the caps: can the red one be Bruno’s?"}
+                - {place: "cell:malik:football", mark: none, text: One cell of a column is still empty. Whose is it?}
+                - {place: "cell:malik:red", mark: none, text: One cell of a column is still empty. Whose is it?}
+              otherwise: "Fill only two columns: the football and the red cap."
+          - stage: box
+            statement:
+              - text: Malik, Priya and Bruno each have one ball and one cap. The tables show the balls and the colours of the caps. The child with the football has the red cap. Priya’s cap is not red. Bruno does not have the football. Who has the red cap?
+            instruction: Tap who has the red cap.
+            lines: ["Many cells are still empty, and that is fine. Who has the red cap?"]
+            leading_question: Here is the red cap’s column. In whose row is the tick?
+            praise: Malik! We cannot tell who has the other balls and caps — and we do not need to.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["col:red"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-malik, box-priya, box-bruno]
+              places:
+                - {place: "cell:priya:red", mark: cross}
+                - {place: "cell:bruno:football", mark: cross}
+                - {place: "cell:priya:football", mark: cross}
+                - {place: "cell:bruno:red", mark: cross}
+                - {place: "cell:malik:football", mark: tick}
+                - {place: "cell:malik:red", mark: tick}
+                - {place: box-malik, mark: loop}
+              wrong:
+                - {place: box-bruno, mark: loop, trap: true, text: The red cap goes with the football. Does Bruno have it?}
+                - {place: box-priya, mark: loop, text: Read the clue about Priya’s cap again.}
+              otherwise: Find the tick under the red cap.
+          - stage: box
+            lines: ["Why Malik, and not Priya or Bruno? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: No clue names Malik, so the red cap is Malik’s
+                  feedback: A name left out proves nothing. Which clue speaks of a ball and a cap at once?
+                - text: The football goes with the red cap, and neither Priya nor Bruno can have them
+                  right: true
+                  feedback: That’s it — one clue went through both tables.
+                - text: Priya and Bruno don’t like red
+                  feedback: No clue says what they like. Which clue led you from the balls to the caps?
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: That’s it — one clue went through both tables.

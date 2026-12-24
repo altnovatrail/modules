@@ -1,0 +1,80 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-book-about-horses: the widget draws the two tables of the
+# four children and their books and bookmarks, side by side, and the row of the task's options. The
+# child may put ticks and crosses in the tables with the pen for their own work; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: who-has-what-logic-book-about-horses
+statement:
+  - text: Hamid, Ida, Leo and Zoe each read one book with one bookmark. The books are about horses, ships, stars and bees. The bookmarks are red, blue, green and yellow. The book about horses has the yellow bookmark. The book about bees has the red one. Hamid reads about ships. Leo's bookmark is red or yellow. Zoe does not read about stars. Who reads the book about horses?
+givens:
+  - The book about horses has the yellow bookmark
+  - The book about bees has the red bookmark
+  - Hamid reads about ships
+  - Leo's bookmark is red or yellow
+  - Zoe does not read about stars
+unknown: The child who reads the book about horses.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: hamid, name: Hamid}, {id: ida, name: Ida}, {id: leo, name: Leo}, {id: zoe, name: Zoe}]
+    what: [{id: horse, picture: horse}, {id: ship, picture: ship}, {id: star, picture: star}, {id: bee, picture: bee}]
+    second: [{id: red, bead: red}, {id: blue, bead: blue}, {id: green, bead: green}, {id: yellow, bead: yellow}]
+    clues:
+      - {id: horse-yellow, thing: horse, with: yellow}
+      - {id: bee-red, thing: bee, with: red}
+      - {id: hamid-ship, who: hamid, has: ship}
+      - {id: leo-red-yellow, who: leo, one-of: [red, yellow]}
+      - {id: zoe-no-star, who: zoe, not: star}
+    table: true
+    words: {untold: It cannot be told}
+    box: [hamid, leo, ida, zoe, untold]
+    goal: {match: {whose: horse}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Hamid, Leo, Ida, Zoe, It cannot be told]
+        check:
+          kind: choice
+          key: It cannot be told
+          option_keys:
+            - {option: Hamid, key: [box-hamid]}
+            - {option: Leo, key: [box-leo]}
+            - {option: Ida, key: [box-ida]}
+            - {option: Zoe, key: [box-zoe]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Hamid
+              trap: answered-other-question
+              text: What does Hamid read about?
+            - value: Leo
+              trap: guessed-undecided
+              text: Could the book be another child's?
+            - value: Ida
+              trap: tables-not-joined
+              text: Work out who reads about stars.
+            - value: Zoe
+              trap: guessed-undecided
+              text: Could the book be another child's?
+    simpler_case: Lars, Pia and Teo each have one cup. The cups are white, black and grey. Pia's cup is not white and not black. Which two children can have the white cup?
+leading_question: For which books do you know the colour of the bookmark?
+techniques:
+  - make-a-table
+  - chain
+  - try
+class: match-by-clues
+leak_phrases:
+  - Leo or Zoe reads about horses
+  - the clues leave two ways
+  - two children can have the horses
+solution:
+  - text: Hamid reads about ships, and Zoe does not read about stars. So Zoe reads about horses or bees. Leo's bookmark is red or yellow. The red one is in the book about bees and the yellow one is in the book about horses. So Leo reads about bees or horses too. If Zoe reads about horses and Leo about bees, every clue is kept. If Leo reads about horses and Zoe about bees, every clue is kept too. So it cannot be told.
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 4

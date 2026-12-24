@@ -1058,5 +1058,6 @@
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
 
 **R64. Grade 3's lessons of the tier of hard problems, from `remainders` to `pouring`, are written as those of its foundations, and each gets a bullet here by the same measure.**
+- **Who has what.** The Fork's first scene leaves out the clue about Arjun's notebook, though the statement has it, rather than hold all four clues: with it the right option would lay the answer that the next step asks. The tasks of the cakes and of the books keep the pool's statement, which lists the things of both lists, though the widget draws them at the heads of the tables, rather than say “The tables show …”: those words have passed the gates and a blind solver.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
