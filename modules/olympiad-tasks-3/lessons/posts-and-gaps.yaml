@@ -1,15 +1,17 @@
 # The lesson of the topic posts-and-gaps of grade 3, written by hand in the form of the younger
-# grades': the Riddle on ten lanterns, the Key on twelve trees and the Fork on a log for eight pieces,
-# all of the widget kind line, the four tasks of On your own, Recognize over cards of the kind cards,
-# then the Box on the Riddle's lanterns again. Braces over a row tell what several gaps come to
-# together and ask the worth of others. The child taps a hop over each gap told and a number among
-# the options, which the program draws, and judges each step by its expected marks, at once and with
-# no AI; the pen is the child's own and nothing reads it. The Box has a scene of its own, since the
-# Riddle's takes a choice that the steps judged by marks never play; so has the Fork's second step,
-# since a line that lets cuts be supposed is not sawn. Neither log has a goal: what one cut takes is
-# the child's step, and a bar that told it would give it away. The scenes of line are those of the
-# lesson among the vectors of the kind in the release of widgets the module pins, and modules' gate
-# proves each key by the kind solver.
+# grades': the Riddle on ten lanterns, the Key on twelve trees and the Fork on a log for eight
+# pieces, all of the widget kind line, the four tasks of On your own, Recognize over cards of the
+# kind cards, then the Box on the Riddle's lanterns again. Braces over a row tell what several gaps
+# come to together and ask the worth of others. The child taps a hop over each gap told and a number
+# among the options, which the program draws, and judges each step by its expected marks, at once
+# and with no AI; the pen is the child's own and nothing reads it. The Key's three picks each have a
+# row of numbers of their own on the same twelve trees, so the hops stay and no ring of the step
+# before stands under a new question. The Box has a scene of its own, since the Riddle's takes a
+# choice that the steps judged by marks never play; so has the Fork's second step, since a line that
+# lets cuts be supposed is not sawn. Neither log has a goal: what one cut takes is the child's step,
+# and a bar that told it would give it away. The scenes of line, but for the Key's rows, are those
+# of the lesson among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves each key by the kind solver.
 id: posts-and-gaps
 title: Posts and gaps
 skills: [posts-and-gaps]
@@ -77,13 +79,53 @@ segments:
                 tree: {picture: tree}
                 n4: {card: 4}
                 n9: {card: 9}
+                n12: {card: 12}
+              holds: [tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree]
+              box: [n4, n9, n12]
+              braces:
+                unit: m
+                runs:
+                  - {from: 1, to: 5, worth: 36}
+                  - {from: 1, to: 12, worth: "?"}
+            operations: {}
+            goal:
+              worth: {from: 1, to: 12}
+          key: 99
+        key_gaps:
+          scene:
+            line:
+              places: 12
+              first: 1
+              things:
+                tree: {picture: tree}
+                n4: {card: 4}
+                nine: {card: 9}
                 n11: {card: 11}
                 n12: {card: 12}
+              holds: [tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree]
+              box: [n4, nine, n11, n12]
+              braces:
+                unit: m
+                runs:
+                  - {from: 1, to: 5, worth: 36}
+                  - {from: 1, to: 12, worth: "?"}
+            operations: {}
+            goal:
+              worth: {from: 1, to: 12}
+          key: 99
+        key_all:
+          scene:
+            line:
+              places: 12
+              first: 1
+              things:
+                tree: {picture: tree}
+                eleven: {card: 11}
                 n90: {card: 90}
                 n99: {card: 99}
                 n108: {card: 108}
               holds: [tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree, tree]
-              box: [n4, n9, n11, n12, n90, n99, n108]
+              box: [eleven, n90, n99, n108]
               braces:
                 unit: m
                 runs:
@@ -177,7 +219,7 @@ segments:
             marks:
               tap: loop
               pick: one
-              tap_on: [box-n4, box-n9, box-n11, box-n12, box-n90, box-n99, box-n108]
+              tap_on: [box-n4, box-n9, box-n12]
               places:
                 - {place: "1-2", mark: hop}
                 - {place: "2-3", mark: hop}
@@ -196,23 +238,24 @@ segments:
             lines: [One gap is 9 metres. Now go all the way to the 12th tree. How many gaps is that?]
             leading_question: To the 2nd tree there is 1 gap, to the 3rd there are 2. And to the 12th?
             praise: "11! 12 trees in a row, and one gap fewer."
-            view: {scene: key, moves: []}
+            view: {scene: key_gaps, moves: []}
             hint: {handle: highlight, arguments: {parts: ["11-12"]}}
             marks:
               tap: loop
               pick: one
-              tap_on: [box-n4, box-n11, box-n12, box-n90, box-n99, box-n108]
+              tap_on: [box-n4, box-nine, box-n11, box-n12]
+              others: ignored
               places:
                 - {place: "1-2", mark: hop}
                 - {place: "2-3", mark: hop}
                 - {place: "3-4", mark: hop}
                 - {place: "4-5", mark: hop}
-                - {place: box-n9, mark: loop}
                 - {place: box-n11, mark: loop}
               wrong:
                 - {place: box-n12, mark: loop, trap: true, text: "12 is the trees. Your 4 hops ended at the 5th tree. What about the 12th?"}
                 - {place: box-n4, mark: loop, text: "4 gaps end at the 5th tree. Go on to the 12th."}
-              otherwise: Those are metres. How many gaps are there from the 1st tree to the 12th?
+                - {place: box-nine, mark: loop, text: "9 is the metres in one gap. How many gaps are there to the 12th tree?"}
+              otherwise: Count the gaps from the 1st tree to the 12th.
           - stage: key
             role: conclude
             statement:
@@ -221,23 +264,23 @@ segments:
             lines: ["11 gaps, 9 metres each. How many metres is that?"]
             leading_question: Take 10 gaps first, and then one more.
             praise: "99! 10 gaps are 90 metres, and one more gap makes 99."
-            view: {scene: key, moves: []}
+            view: {scene: key_all, moves: []}
             hint: {handle: highlight, arguments: {parts: ["11-12"]}}
             marks:
               tap: loop
               pick: one
-              tap_on: [box-n4, box-n12, box-n90, box-n99, box-n108]
+              tap_on: [box-eleven, box-n90, box-n99, box-n108]
+              others: ignored
               places:
                 - {place: "1-2", mark: hop}
                 - {place: "2-3", mark: hop}
                 - {place: "3-4", mark: hop}
                 - {place: "4-5", mark: hop}
-                - {place: box-n9, mark: loop}
-                - {place: box-n11, mark: loop}
                 - {place: box-n99, mark: loop}
               wrong:
                 - {place: box-n108, mark: loop, trap: true, text: That gives 9 metres to each of the 12 trees. The metres lie in the gaps.}
                 - {place: box-n90, mark: loop, text: "90 metres are 10 gaps. How many are there to the 12th tree?"}
+                - {place: box-eleven, mark: loop, text: "11 is how many gaps there are. Each of them is 9 metres."}
               otherwise: One gap is 9 metres. Take 9 metres for each of the 11 gaps.
           - stage: fork
             statement:
