@@ -159,7 +159,7 @@ centimetres, change it first.
   question members `{"through"?, "total"}`, the whole way in the unit of the roads, 1000 for 1 km; givens
   none; answers `{number}`. Refused: another road of the way with no length, two units.
 - `shortest-length` (map): the length of the shortest way; question members `{"from", "to"}`, places by
-  their ids; givens none; reads every road; answers `{number}`. Roads H–A 240 m, A–T 310 m, H–B 180 m,
+  their ids; givens none; reads every road; answers `{number}`. Roads H–A 270 m, A–T 310 m, H–B 180 m,
   B–T 390 m and A–B 60 m give 550 from H to T, by B and A. Refused: a road with no length, two units, over 12 ways.
 - lacks language `ru` (rects): the kind draws and says its scenes in English alone; the tasks are translated,
   so it needs Russian for the words of its picture ("Perimeter of the figure", "All 5 rectangles are

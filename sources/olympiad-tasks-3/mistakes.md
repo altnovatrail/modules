@@ -71,7 +71,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - halves-as-wholes: counts a half square as a whole one. Topics: area.
 - halves-left-out: counts the whole squares alone and leaves the halves out. Topics: area.
 - perimeter-for-area: counts the sides round a shape instead of the squares inside it. Topics: area.
-- one-fold-only: opens one fold of two, so that half of the holes or cuts are missing, or opens both at once the wrong way. Topics: mirror-and-turn.
+- one-fold-only: opens one fold of two, so that half of the holes or cuts are missing. Topics: mirror-and-turn.
 - way-not-turned: moves by the page and not by the way the walker faces: "forward" is always up, "right" always to the right of the page. Topics: paths.
 - folded-inside-out: folds the net the wrong way, so that the cube comes out as its mirror image: the right faces, the other way round their corner. Topics: nets.
 - six-squares-enough: takes any six joined squares for a net, though two of them would land on one face. Topics: nets.
