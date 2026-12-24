@@ -1,0 +1,377 @@
+# The lesson of the topic rows-and-columns of grade 3, written by hand in the form of grade 2's: the
+# Riddle on a mosaic of four shapes, the Key and the Fork on squares of the numbers 1 to 4 with a
+# dashed frame of a sum, all squares of four to fill of the widget kind cells seen flat, the four
+# tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's mosaic
+# again. The child rings a place or a thing of the options by a tap, picks a pair or a reason in the
+# tutor's panel, sees a number put on the frame there, and fills the square by the widget's own
+# taps — a place, then a number —; the program judges each step by its expected marks, by the
+# widget's state or by the option picked, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key lays one scene for its four steps, so the rings of its earlier steps
+# stay where they were put, and the numbers found are moves of the later steps' views. The whole
+# square is filled last, as a state a step expects has to meet the scene's goal and the kind has no
+# move that empties a place. The words for a wrong place tell what its row and its column leave
+# there, and never that another number can go there: by a longer look some of those places are sure
+# too. No scene shows what a place can take, which is what the child is to find. The scenes of cells
+# are those of the lesson among the vectors of the kind in the release of widgets the module pins,
+# and modules' gate proves the key of each scene by its kind solver.
+id: rows-and-columns
+title: Once in every row
+skills: [rows-and-columns]
+class: fill-by-rows-and-columns
+technique: start-where-one-fits
+for_adult:
+  idea: "Begin where only one can go, which is seldom at the question mark. Fill that place and look again: it opens the next. A frame’s sum tells which numbers stand in it; a line that crosses the frame tells where each one stands."
+  drawing:
+    text: "Draw the square. Beside the frame write its two numbers: 6 = 2 + 4. Ring the place where only one number can go: its row has 1, 2 and 4, so write 3 in. Then look along its row and its column again: the ? is 2."
+  ask:
+    - Is there a place where only one can go?
+    - Which two numbers make this sum in one row?
+    - What did the new number change?
+  mistakes:
+    - mistake: Checks the row and forgets the column
+      say: “It fits the row. And the column?”
+    - mistake: Puts 3 and 3 in a frame of 6
+      say: “Can one row have 3 twice?”
+    - mistake: Says it cannot be told
+      say: “Not here yet. Is there another place where it can?”
+    - mistake: Takes the sum alone
+      say: “Which line crosses the frame? What does it say?”
+  avoid:
+    - point at the place to begin
+    - let the child guess and rub out
+    - say the number at the question mark
+  game: "Draw a square of 4 by 4 and take four each of four small things: buttons, beans, coins, paper clips. Take turns to put one down. No row and no column may have the same thing twice. Who gets stuck first?"
+  praise: The way, not the answer — “You began where only one could go.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                star: {shape: star, color: yellow}
+                circle: {shape: circle, color: red}
+                heart: {shape: heart, color: blue}
+                triangle: {shape: triangle, color: green}
+              holds: {A2: heart, A3: star, C4: star, D1: heart, D2: star, D3: circle}
+              asked: A4
+            view: flat
+            operations:
+              fill:
+                box: [star, circle, heart, triangle]
+            goal:
+              latin: {}
+          key: [thing-circle]
+        key:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                one: {card: 1}
+                two: {card: 2}
+                three: {card: 3}
+                four: {card: 4}
+              holds: {A3: two, A4: one, B3: one, C1: one, C3: four, D2: one, D3: three}
+              asked: C4
+              frames:
+                - {id: f1, cells: [B1, B2], sum: 6}
+            view: flat
+            operations:
+              fill:
+                box: [one, two, three, four]
+            goal:
+              latin: {}
+          key: 2
+        fork:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                one: {card: 1}
+                two: {card: 2}
+                three: {card: 3}
+                four: {card: 4}
+              holds: {A2: four, B4: four, C2: three, C4: two}
+              asked: C1
+              frames:
+                - {id: f1, cells: [C3, D3], sum: 7}
+            view: flat
+            operations:
+              fill:
+                box: [one, two, three, four]
+            goal:
+              latin: {}
+          key: 1
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Each row and each column of the mosaic has a star, a circle, a heart and a triangle. Which shape goes at the question mark?"
+            instruction: "Tap the ?, then a shape below."
+            lines: ["Nora is laying a mosaic and has not finished it. What do you think goes at the question mark? Just try — there is no score."]
+            leading_question: "Two shapes still fit at the ?. Is there another place where only one fits?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A4]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 6. Which number goes at the question mark?"
+            instruction: "Choose the pair in the tutor’s panel."
+            lines: ["The dashed frame holds two places of one row. Which two numbers in it make 6?"]
+            leading_question: "Which two different numbers from 1 to 4 make 6?"
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [frame-f1]}}
+            fork:
+              options:
+                - text: "1 and 5"
+                  feedback: "1 and 5 make 6, but there is no 5 here: only 1, 2, 3 and 4."
+                - text: "3 and 3"
+                  trap: true
+                  feedback: "3 and 3 make 6, but both places are in one row. Can a row have 3 twice?"
+                - text: "2 and 4"
+                  right: true
+                  feedback: "Yes! 2 and 4 make 6. Which of them is first, we do not know yet."
+          - stage: key
+            role: try
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 6. Which number goes at the question mark?"
+            instruction: "Tap the place where only one can go."
+            lines: ["So the frame takes 2 and 4. Do not begin at the ?. Where do the row and the column leave only one number?"]
+            leading_question: "This row has a 1, and the frame takes 2 and 4. What is left?"
+            praise: "Yes! This row has a 1, and the frame takes 2 and 4. Only 3 can go here."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [row-B]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [A1, A2, B1, B2, B4, C2, C4, D1, D4]
+              places:
+                - {place: B4, mark: loop}
+              wrong:
+                - {place: C4, mark: loop, trap: true, text: "2 or 3 can still go at the ?. Do not stop here: where can only one number go?"}
+                - {place: B1, mark: loop, text: "The frame takes 2 and 4, but it does not say which is first. Look beside it."}
+                - {place: B2, mark: loop, text: "The frame takes 2 and 4, but it does not say which is first. Look beside it."}
+                - {place: A1, mark: loop, text: "Its row and its column still leave two numbers there: 3 or 4. Where do they leave only one?"}
+                - {place: A2, mark: loop, text: "Its row and its column still leave two numbers there: 3 or 4. Where do they leave only one?"}
+                - {place: C2, mark: loop, text: "Its row and its column still leave two numbers there: 2 or 3. Where do they leave only one?"}
+                - {place: D1, mark: loop, text: "Its row and its column still leave two numbers there: 2 or 4. Where do they leave only one?"}
+                - {place: D4, mark: loop, text: "Its row and its column still leave two numbers there: 2 or 4. Where do they leave only one?"}
+              otherwise: "Find a place that only one number fits."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 6. Which number goes at the question mark?"
+            instruction: "Tap the number for the ?."
+            lines: ["The 3 is in. Now look at the ? again: along its row, then up its column. Which number goes there?"]
+            leading_question: "Point along the row, then up the column. Which number is in neither?"
+            praise: "2! The row has 1 and 4, and the column has 1 and the new 3."
+            view: {scene: key, moves: [{fill: {at: B4, thing: three}}]}
+            hint: {handle: highlight, arguments: {parts: [row-C, column-4]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-one, box-two, box-three, box-four]
+              places:
+                - {place: B4, mark: loop}
+                - {place: box-two, mark: loop}
+              wrong:
+                - {place: box-three, mark: loop, trap: true, text: "3 fits the row. Now look up the column: the new 3 stands right above."}
+                - {place: box-one, mark: loop, text: "The row begins with a 1 already."}
+                - {place: box-four, mark: loop, text: "The row has a 4 already, right beside the ?."}
+              otherwise: "Look along the row, then up the column."
+          - stage: key
+            role: record
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 6. Which number goes at the question mark?"
+            instruction: "Tap an empty place, then a number."
+            lines: ["Now fill the whole square, as you would in your notebook. Each new number opens the next place."]
+            leading_question: "Which line has only one empty place now? Begin there."
+            praise: "Each row and each column has 1, 2, 3 and 4 once, and the frame makes 6."
+            view: {scene: key, moves: [{fill: {at: B4, thing: three}}, {fill: {at: C4, thing: two}}]}
+            hint: {handle: highlight, arguments: {parts: [column-4]}}
+            state:
+              state: {marks: {}, filled: {A1: three, A2: four, B1: four, B2: two, B4: three, C2: three, C4: two, D1: two, D4: four}}
+              wrong:
+                - state: {marks: {}, filled: {B4: three, C4: two}}
+                  text: "Tap an empty place, then a number below the square."
+                - state: {marks: {}, filled: {A1: three, A2: four, B1: two, B2: four, B4: three, C2: three, C4: two, D1: two, D4: four}}
+                  trap: true
+                  text: "The frame makes 6. But look down the first column: 2 is there twice."
+              otherwise: "Each row and each column needs 1, 2, 3 and 4 once. Is a place still empty, or a number there twice?"
+          - stage: fork
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 7. Which number goes at the question mark?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["7 is 3 and 4. This frame stands on end: one place is above the other. Which number is on top?"]
+            leading_question: "The top place of the frame is in the row of the ?. What does that row have already?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [row-C]}}
+            fork:
+              options:
+                - text: "3 on top, 4 below"
+                  move: {fill: {at: C3, thing: three}}
+                  trap: true
+                  feedback: "The sum is right. Now look along the row: a 3 stands right beside the new one."
+                - text: "4 on top, 3 below"
+                  move: {fill: {at: C3, thing: four}}
+                  right: true
+                  feedback: "Yes! The row has a 3 already, so 4 is on top and 3 goes below."
+                - text: "Either way: both make 7"
+                  feedback: "The sum lets both. But a row crosses the frame: does it let both?"
+          - stage: fork
+            statement:
+              - text: "Each row and each column has the numbers 1 to 4 once. The frame adds up to 7. Which number goes at the question mark?"
+            instruction: "Tap the number for the ?."
+            lines: ["The frame is filled: 4 on top, 3 below. Which number goes at the ? now?"]
+            leading_question: "Read along the row of the ?. What does it have now?"
+            praise: "1! The row has 3, 4 and 2 now, so only 1 is left."
+            view: {scene: fork, moves: [{fill: {at: C3, thing: four}}, {fill: {at: D3, thing: three}}]}
+            hint: {handle: highlight, arguments: {parts: [row-C]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-one, box-two, box-three, box-four]
+              places:
+                - {place: box-one, mark: loop}
+              wrong:
+                - {place: box-four, mark: loop, trap: true, text: "4 fits the column. But the frame has put a 4 in this row."}
+                - {place: box-three, mark: loop, text: "The row has a 3 already, right beside the ?."}
+                - {place: box-two, mark: loop, text: "The row has a 2 already, at its end."}
+              otherwise: "Read along the row of the ?."
+  - task: rows-and-columns-cells-toy-car-park
+  - task: rows-and-columns-cells-pool-lockers
+  - task: rows-and-columns-cells-magnet-board
+  - task: rows-and-columns-cells-number-quilt
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: rows-and-columns, label: Once in every row}, {id: who-has-what, label: Who has what}, {id: number-puzzles, label: Number figures}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Three friends have a red, a blue and a yellow kite. Whose is the red one?", signs: {class: who-has-what}}
+                  - {id: th1, text: "Numbers 1 to 5 stand in a cross. Both lines add up to 9. What is in the middle?", signs: {class: number-puzzles}}
+                  - {id: th2, text: "Each row and column has a cup, a jug, a bowl and a spoon once. Which one is missing?", signs: {class: rows-and-columns}}
+            choose: {}
+            goal: {signs: {sign: class, is: rows-and-columns}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a square where every row and every column has the same things.
+            praise: Yes! Each row and each column has all four, each once.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one matches friends with their things — it is Who has what.}
+                - {state: {chosen: [th1]}, text: "There the lines have the same sum, and a number stands only once — it is Number figures."}
+              otherwise: "Look again: which one has a square of rows and columns?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              things:
+                star: {shape: star, color: yellow}
+                circle: {shape: circle, color: red}
+                heart: {shape: heart, color: blue}
+                triangle: {shape: triangle, color: green}
+              holds: {A2: heart, A3: star, C4: star, D1: heart, D2: star, D3: circle}
+              asked: A4
+            view: flat
+            operations:
+              fill:
+                box: [star, circle, heart, triangle]
+            goal:
+              latin: {}
+          key: [thing-circle]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Each row and each column of the mosaic has a star, a circle, a heart and a triangle. Which shape goes at the question mark?"
+            instruction: "Tap the place where only one can go."
+            lines: ["Nora’s mosaic again! Where do we begin? Find the place where the row and the column leave only one shape."]
+            leading_question: "Two shapes still fit at the ?. Look for a line with only one empty place."
+            praise: "Yes! This row has a heart, a star and a circle. Only the triangle is left."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [A4]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [A1, A4, B1, B2, B3, B4, C1, C2, C3, D4]
+              places:
+                - {place: D4, mark: loop}
+              wrong:
+                - {place: A4, mark: loop, trap: true, text: "A circle or a triangle can still go at the ?. Begin where only one can go."}
+                - {place: A1, mark: loop, text: "Its row and its column still leave two shapes there: a circle or a triangle."}
+                - {place: B2, mark: loop, text: "Its row and its column still leave two shapes there: a circle or a triangle."}
+                - {place: C1, mark: loop, text: "Its row and its column still leave two shapes there: a circle or a triangle."}
+                - {place: C2, mark: loop, text: "Its row and its column still leave two shapes there: a circle or a triangle."}
+                - {place: B3, mark: loop, text: "Its row and its column still leave two shapes there: a heart or a triangle."}
+                - {place: C3, mark: loop, text: "Its row and its column still leave two shapes there: a heart or a triangle."}
+                - {place: B1, mark: loop, text: "Its row and its column still leave three shapes there. Look for a line with one empty place."}
+                - {place: B4, mark: loop, text: "Its row and its column still leave three shapes there. Look for a line with one empty place."}
+              otherwise: "Find a place that only one shape fits."
+          - stage: box
+            statement:
+              - text: "Each row and each column of the mosaic has a star, a circle, a heart and a triangle. Which shape goes at the question mark?"
+            instruction: "Tap the shape for the ?."
+            lines: ["The triangle is in. Now look at the ? again. Which shape goes there?"]
+            leading_question: "Look along the row, then down the column: something new stands there."
+            praise: "The circle! The row has a heart and a star, and the column has the new triangle."
+            view: {scene: box, moves: [{fill: {at: D4, thing: triangle}}]}
+            hint: {handle: highlight, arguments: {parts: [row-A, column-4]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-star, box-circle, box-heart, box-triangle]
+              places:
+                - {place: D4, mark: loop}
+                - {place: box-circle, mark: loop}
+              wrong:
+                - {place: box-triangle, mark: loop, trap: true, text: "The triangle fits the row. Now look down the column: the new triangle is at the bottom."}
+                - {place: box-star, mark: loop, text: "The row has a star already."}
+                - {place: box-heart, mark: loop, text: "The row has a heart already."}
+              otherwise: "Look along the row, then down the column."
+          - stage: box
+            statement:
+              - text: "Each row and each column of the mosaic has a star, a circle, a heart and a triangle. Which shape goes at the question mark?"
+            instruction: "Choose why in the tutor’s panel."
+            lines: ["Why the circle? Tell your grown-up — or choose the reason."]
+            leading_question: "Which place did we fill first, and why that one?"
+            view: {scene: box, moves: [{fill: {at: D4, thing: triangle}}, {fill: {at: A4, thing: circle}}]}
+            hint: {handle: highlight, arguments: {parts: [column-4]}}
+            fork:
+              options:
+                - text: "Its row has room for a circle"
+                  feedback: "The row has room for a triangle too. What ruled the triangle out?"
+                - text: "I began where only one shape could go"
+                  right: true
+                  feedback: "That’s it — one sure place opens the next."
+                - text: "The square has few circles"
+                  feedback: "How many there are does not decide. Which line of the ? got a new shape?"
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it — one sure place opens the next."

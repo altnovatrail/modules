@@ -1,0 +1,82 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-toy-car-park: the widget lays a square
+# of four by four to fill with four toys, five of them given, and its "?"; the child may fill
+# places by the widget's own taps — a place, then a toy —, and draws with the pen, both for their
+# own work, which nothing checks, and taps an answer beside the sheet. The options stand by name,
+# as the things of the row do, rather than in the topic's order. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: rows-and-columns-cells-toy-car-park
+statement:
+  - text: Rafi makes a car park for his toys. Each row has a car, a bus, a tractor and a bicycle. Each column has all four as well. Some places are still empty. Which toy must stand at the question mark?
+givens:
+  - Each row has each toy once
+  - Each column has each toy once
+unknown: The toy at the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      things:
+        bicycle: {picture: bicycle}
+        bus: {picture: bus}
+        car: {picture: car}
+        tractor: {picture: tractor}
+      holds: {B3: car, C3: tractor, C4: bus, D1: car, D2: tractor}
+      asked: A3
+    view: flat
+    operations:
+      fill:
+        box: [bicycle, bus, car, tractor]
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Bicycle, Bus, Car, Tractor, It cannot be told]
+        check:
+          kind: choice
+          key: Bicycle
+          option_keys:
+            - {option: Bicycle, key: [thing-bicycle]}
+            - {option: Bus, key: [thing-bus]}
+            - {option: Car, key: [thing-car]}
+            - {option: Tractor, key: [thing-tractor]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Bus
+              trap: half-checked
+              text: Look where the bottom row needs its bus.
+            - value: Car
+              trap: ignored-condition
+              text: Its column has a car already.
+            - value: Tractor
+              trap: one-clue-only
+              text: It fits the row. Look down the column.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Fill a place in the bottom row first.
+    simpler_case: Chloe has three rows and three columns of fruit. Each row and each column has a pear, a lemon and a peach once. The top row starts with a pear and a lemon. The middle row ends with a lemon. Which fruit is at the end of the bottom row?
+leading_question: Which toys does the bottom row still need?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - the bicycle stands
+  - a bicycle stands
+  - it is the bicycle
+  - the bicycle goes
+solution:
+  - text: The bottom row has a car and a tractor, so it still needs a bus and a bicycle. The last column has a bus already. So the bus of the bottom row stands in the third place. Now the third column has a car, a tractor and a bus. So the bicycle stands at the question mark.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 2
