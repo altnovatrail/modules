@@ -487,6 +487,10 @@ export const SCENE_WORDS = new Set([
 // of line names its thing by the thing's ID, {name: max}.
 export const SCENE_IDS = new Set(["clues"]);
 
+// The values a kind reads under a member that holds a word elsewhere, by the member above: a road of
+// moves is told in m or km, which the kind words itself, while a unit of dots is the word it draws.
+export const SCENE_VALUES = new Set(["road.unit"]);
+
 // The members that hold a map of words, each of its strings a word whatever its key: views' words,
 // {arrow: Front}.
 const WORD_MAPS = new Set(["words"]);
@@ -495,13 +499,15 @@ const WORD_MAPS = new Set(["words"]);
  * Whether a string of a scene at its place is a word the kind draws: its member is one of
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
- * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS.
+ * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS, nor
+ * is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
   const member = keys.at(-1);
   return (
     !keys.some((key) => SCENE_IDS.has(key)) &&
+    !SCENE_VALUES.has(keys.slice(-2).join(".")) &&
     ((member !== undefined && SCENE_WORDS.has(member)) ||
       keys.some((key) => WORD_MAPS.has(key)) ||
       (member === "letter" && keys.includes("node_marks")))

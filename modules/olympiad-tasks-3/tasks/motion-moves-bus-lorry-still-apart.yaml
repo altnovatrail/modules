@@ -1,0 +1,74 @@
+# A task of On your own of the lesson motion, written by hand on the widget kind moves, the twin of
+# the topic's task motion-bus-lorry-still-apart: the widget draws a bus and a lorry on a road told
+# in kilometres and hours, with their paces and the gap between them and a log of the start alone,
+# and the child draws with the pen, which nothing checks, and taps a number beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: motion-moves-bus-lorry-still-apart
+statement:
+  - text: It is 420 kilometres from town A to town B. A bus leaves A for B and goes 40 kilometres each hour. At the same time a lorry leaves B for A on the same road. It goes 50 kilometres each hour. How many kilometres apart are they after 4 hours?
+givens:
+  - The towns are 420 kilometres apart
+  - The bus goes 40 kilometres each hour
+  - The lorry goes 50 kilometres each hour
+  - They set off at the same time
+unknown: How far apart the bus and the lorry are after 4 hours.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: moves
+  scene_schema: 1
+  scene:
+    road:
+      length: 420
+      movers:
+        - {id: bus, picture: bus, at: 0, speed: 40, goes: right}
+        - {id: lorry, picture: lorry, at: 420, speed: 50, goes: left}
+      unit: km
+    moves: [minute]
+    log: 1
+    goal: {apart: {at: 4}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["60", "150", "220", "360", "380"]
+        check:
+          kind: choice
+          key: "60"
+          option_keys:
+            - {option: "60", key: 60}
+            - {option: "150", key: 150}
+            - {option: "220", key: 220}
+            - {option: "360", key: 360}
+            - {option: "380", key: 380}
+          trap_values:
+            - value: "360"
+              trap: stopped-early
+              text: They have gone that far. What is left?
+            - value: "220"
+              trap: one-mover-only
+              text: The bus moves too, not only the lorry.
+            - value: "380"
+              trap: chase-as-meeting
+              text: They come from two ends. Count both ways.
+            - value: "150"
+              trap: times-slip
+              text: Check how far they go in that time.
+    simpler_case: Two dogs stand 20 metres apart. They set off together and walk towards each other. One goes 3 metres each minute, the other 2 metres. How many metres apart are they after 2 minutes?
+leading_question: In the first hour, does only one of them move, or do both?
+techniques:
+  - close-the-gap
+  - draw
+  - make-a-table
+class: close-the-gap
+leak_phrases:
+  - "60 kilometres"
+  - "60 km"
+  - sixty
+solution:
+  - text: "Each hour the bus goes 40 kilometres and the lorry goes 50 kilometres towards it. So the gap gets 40 + 50 = 90 kilometres smaller each hour. In 4 hours it gets 4 × 90 = 360 kilometres smaller. 420 − 360 = 60. They are 60 kilometres apart."
+skills:
+  primary:
+    - motion
+band: grade-3
+difficulty: 3
