@@ -8,6 +8,7 @@ import {
   objects,
   type Proof,
   prove,
+  type Sheet,
   sameValue,
   solvers,
   type Value,
@@ -86,9 +87,11 @@ export function scenesOf(task: SourceTask): { where: string; scene: unknown }[] 
   return out;
 }
 
-/** G2: picture-kit draws every scene of the task. */
-export function scenes(task: SourceTask): string[] {
-  return scenesOf(task).flatMap(({ where, scene }) => check(scene).map((p) => `${where}: ${p}`));
+/** G2: picture-kit draws every scene of the task, on the sheet the source's pictures are drawn for. */
+export function scenes(task: SourceTask, sheet: Sheet = "wide"): string[] {
+  return scenesOf(task).flatMap(({ where, scene }) =>
+    check(scene, { sheet }).map((p) => `${where}: ${p}`),
+  );
 }
 
 /** The solver of the topic's idea that answers the task's question on its scene, or why there is none. */
@@ -220,15 +223,17 @@ const OTHER_STRINGS = ["left", "right", "level", "red", "blue", "green", "A", "B
  * scene; a fact no such change keeps drawable is not judged. Given answers, the solver's answer on
  * a scene, nor is a fact whose drawable changes all leave the answer as it is: it belongs to the
  * drawing alone, as the gap of a gear apart from the others, or where a sheet of a pile lies while
- * every overlap stays.
+ * every overlap stays. The words are those of the sheet given: a sheet may lay a picture out another
+ * way, and its words say the places.
  */
 export function unnamed(
   scene: unknown,
   reads: readonly string[],
   answers?: (scene: unknown) => string,
+  sheet: Sheet = "wide",
 ): string[] {
   const answer = answers?.(scene);
-  const alt = describe(scene);
+  const alt = describe(scene, { sheet });
   const strings = leavesOf(scene, [], [])
     .map((leaf) => leaf.value)
     .filter((v): v is string => typeof v === "string");
@@ -248,9 +253,9 @@ export function unnamed(
       let matters = answers === undefined;
       for (const to of tries) {
         const other = changed(scene, leaf.path, to);
-        if (check(other).length > 0) continue;
+        if (check(other, { sheet }).length > 0) continue;
         drawable = true;
-        if (describe(other) !== alt) {
+        if (describe(other, { sheet }) !== alt) {
           named = true;
           break;
         }
@@ -287,14 +292,18 @@ export function thingWords(task: SourceTask): string[] {
   return [...out];
 }
 
-/** The alternative texts of the pictures a task shows before it is answered: its statement's and its choices'. */
-export function shownAlts(task: SourceTask): string[] {
+/**
+ * The alternative texts of the pictures a task shows before it is answered, its statement's and its
+ * choices', drawn for the sheet given.
+ */
+export function shownAlts(task: SourceTask, sheet: Sheet = "wide"): string[] {
   const out: string[] = [];
-  if (task.show_picture && task.scene && check(task.scene).length === 0)
-    out.push(describe(task.scene));
+  if (task.show_picture && task.scene && check(task.scene, { sheet }).length === 0)
+    out.push(describe(task.scene, { sheet }));
   const options = choicesOf(task.options);
   const choices = { kind: "choices", options };
-  if (options.length > 1 && check(choices).length === 0) out.push(describe(choices));
+  if (options.length > 1 && check(choices, { sheet }).length === 0)
+    out.push(describe(choices, { sheet }));
   return out;
 }
 
@@ -316,15 +325,15 @@ export function answerOn(task: SourceTask, name: string, scene: unknown): string
  * read_off, in every task, or, with the condition alt-counts-key, where the words of the statement's
  * picture count the thing the statement's "how many" asks for by the key.
  */
-export function readsOff(task: SourceTask, idea: Idea | undefined): boolean {
+export function readsOff(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wide"): boolean {
   const entry = idea?.readOff.find((r) => r.ask === task.question.ask);
   if (!entry) return false;
   if (entry.when === undefined) return true;
   const key = task.options[task.key];
   const word = askedWord(task.statement);
   if (!key || !("number" in key) || word === undefined) return false;
-  if (!task.show_picture || !task.scene || check(task.scene).length > 0) return false;
-  return countsAt(describe(task.scene), key.number, word) > 0;
+  if (!task.show_picture || !task.scene || check(task.scene, { sheet }).length > 0) return false;
+  return countsAt(describe(task.scene, { sheet }), key.number, word) > 0;
 }
 
 const UNDECIDED_WORDS = /\b(?:cannot|can not|can't) (?:be told|tell)\b/i;
@@ -356,8 +365,9 @@ export function countsOfFacts(
   reads: readonly string[],
   n: number,
   word: string,
+  sheet: Sheet = "wide",
 ): number {
-  const before = countsAt(describe(scene), n, word);
+  const before = countsAt(describe(scene, { sheet }), n, word);
   let made = 0;
   for (const read of reads) {
     const path = pathOf(read);
@@ -368,8 +378,8 @@ export function countsOfFacts(
       );
       for (const to of tries) {
         const other = changed(scene, leaf.path, to);
-        if (check(other).length > 0) continue;
-        made += Math.max(0, before - countsAt(describe(other), n, word));
+        if (check(other, { sheet }).length > 0) continue;
+        made += Math.max(0, before - countsAt(describe(other, { sheet }), n, word));
         break;
       }
     }
@@ -391,13 +401,14 @@ function numberLeaks(
   key: number,
   texts: { what: string; text: string }[],
   reads: readonly string[] | undefined,
+  sheet: Sheet,
 ): string[] {
   const word = askedWord(task.statement);
   if (word === undefined) return [];
   const told = toldNumbers(task).has(key);
   const sceneAlt =
-    task.show_picture && task.scene && check(task.scene).length === 0
-      ? describe(task.scene)
+    task.show_picture && task.scene && check(task.scene, { sheet }).length === 0
+      ? describe(task.scene, { sheet })
       : undefined;
   const out: string[] = [];
   for (const { what, text } of texts) {
@@ -408,7 +419,7 @@ function numberLeaks(
         ? told
         : text === sceneAlt &&
           reads !== undefined &&
-          countsOfFacts(task.scene, reads, key, word) >= count;
+          countsOfFacts(task.scene, reads, key, word, sheet) >= count;
     if (!input) out.push(`${what} holds the key, ${key}, as a count of ${word}`);
   }
   return out;
@@ -421,7 +432,7 @@ function numberLeaks(
  * told" — unless the topic reads the question's answer off the picture; and no leak phrase stands
  * in either.
  */
-export function alt(task: SourceTask, idea: Idea | undefined): string[] {
+export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wide"): string[] {
   const out: string[] = [];
   const found = proofOf(task, idea);
   const solver = solverFor(task, idea);
@@ -429,11 +440,14 @@ export function alt(task: SourceTask, idea: Idea | undefined): string[] {
     task.show_picture &&
     task.scene &&
     found &&
-    check(task.scene).length === 0 &&
+    check(task.scene, { sheet }).length === 0 &&
     "name" in solver
   )
-    for (const fact of unnamed(task.scene, found.reads, (scene) =>
-      answerOn(task, solver.name, scene),
+    for (const fact of unnamed(
+      task.scene,
+      found.reads,
+      (scene) => answerOn(task, solver.name, scene),
+      sheet,
     ))
       out.push(`the alt does not name ${fact}, a fact the solver read`);
   if (!task.show_picture && found && task.scene) {
@@ -446,14 +460,14 @@ export function alt(task: SourceTask, idea: Idea | undefined): string[] {
             out.push(`no picture is shown, and the statement does not name the ${word} of ${read}`);
         }
   }
-  const alts = shownAlts(task);
+  const alts = shownAlts(task, sheet);
   const texts = [
     { what: "the statement", text: task.statement },
     ...alts.map((text) => ({ what: "the alt", text })),
   ];
-  if (!readsOff(task, idea)) {
+  if (!readsOff(task, idea, sheet)) {
     const key = task.options[task.key]!;
-    if ("number" in key) out.push(...numberLeaks(task, key.number, texts, found?.reads));
+    if ("number" in key) out.push(...numberLeaks(task, key.number, texts, found?.reads, sheet));
     for (const { what, text } of texts) {
       if ("undecided" in key && UNDECIDED_WORDS.test(text))
         out.push(`${what} holds the key, that it cannot be told`);

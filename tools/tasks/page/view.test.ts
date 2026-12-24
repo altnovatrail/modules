@@ -64,12 +64,12 @@ test("a task is shown as the learner sees it, with what the author judges it by"
   );
   assert.equal(shown.pictures.length, 1);
   const [picture] = shown.pictures;
-  assert.equal(picture!.url, `${MEDIA}pictures/pear-apple.png?text=${shown.digest.slice(0, 12)}`);
+  const png = view.pictures.get(`${MEDIA}pictures/pear-apple.png`)!;
+  const bytes = createHash("sha256").update(png).digest("hex");
+  assert.equal(picture!.url, `${MEDIA}pictures/pear-apple.png?png=${bytes.slice(0, 12)}`);
   assert.match(picture!.alt, /pear/);
   assert.ok(picture!.width > 0 && picture!.height > 0);
-  assert.ok(
-    view.pictures.get(`${MEDIA}pictures/pear-apple.png`)!.subarray(1, 4).equals(Buffer.from("PNG")),
-  );
+  assert.ok(png.subarray(1, 4).equals(Buffer.from("PNG")));
   assert.deepEqual(shown.solutionPictures, []);
   assert.deepEqual(shown.solver, {
     name: "balance",
@@ -147,9 +147,13 @@ test("a task twice is shown once, and the pictures of a text already drawn are n
     ["pear-apple"],
   );
   assert.equal(drawings.size, 1);
-  const kept = drawings.get(digestOf(task));
+  const kept = drawings.get(`wide ${digestOf(task)}`);
   readView(source, module, {}, drawings);
-  assert.equal(drawings.get(digestOf(task)), kept);
+  assert.equal(drawings.get(`wide ${digestOf(task)}`), kept);
+  // The same text on another sheet is another drawing.
+  writeFileSync(join(source, "pictures.json"), '{ "sheet": "narrow" }');
+  readView(source, module, {}, drawings);
+  assert.equal(drawings.size, 2);
 });
 
 test("a source whose verdicts cannot be read is no view, only its problems", (t) => {

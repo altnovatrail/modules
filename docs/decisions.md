@@ -4,7 +4,7 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R65.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R66.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
@@ -1088,3 +1088,13 @@
 - **Two kinds together.** The tasks of On your own open with the stars and part the ants from the trains by the chairs, rather than stand by difficulty from the chairs on: a child who has just found 5 in the Key would tap 5 again, and the ants and the trains are 6 both. The puppets are cards of 4 and 6 rather than heads over a fence: the kind has no ant, and a grasshopper in its place would be called one on the bar.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
+
+## The sheet of a module's pictures
+
+**R65. A source names the sheet its pictures are drawn for in `pictures.json`, one for the module; without it the sheet is wide.** `olympiad-tasks-3` is drawn for the narrow one, a phone's.
+
+— *Why:* a change of the sheet changes no task's text or digest, so verdicts and AI gates hold, and grades 1 and 2 keep their bytes.
+
+— *Rejected:* the sheet in each scene, which makes each task another task and voids its gates.
+
+— *Consequence:* `tools/tasks/`; `sources/olympiad-tasks-3/pictures.json`; `docs/architecture.md`.

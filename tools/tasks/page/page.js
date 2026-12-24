@@ -579,11 +579,16 @@ function onSubmit(event) {
   void submit("fix");
 }
 
+/** What of a task an open page is drawn from again for: its text, its verdict and its pictures. */
+function drawnFrom(task) {
+  const pictures = [...(task?.pictures ?? []), ...(task?.solutionPictures ?? [])];
+  return [task?.digest, task?.status, ...pictures.map((picture) => picture.url)].join(" ");
+}
+
 async function refresh() {
   if (!(await loadList()) || !state.current) return;
   const { status, body } = await api(`/api/task/${encodeURIComponent(state.current)}`);
-  if (status === 200 && (body.digest !== state.task?.digest || body.status !== state.task?.status))
-    renderTask(body);
+  if (status === 200 && drawnFrom(body) !== drawnFrom(state.task)) renderTask(body);
 }
 
 async function start() {

@@ -2,6 +2,7 @@
 // share of pictures, of the topic and of the module, and the balance of keys, traps, kinds and
 // questions read off the picture. A topic's pool is held to them once it has pool_minimum tasks.
 
+import type { Sheet } from "@altnovatrail/picture-kit";
 import type { SourceTask } from "../schema/task-source.ts";
 import type { Idea } from "./idea.ts";
 import { readsOff } from "./task.ts";
@@ -16,8 +17,8 @@ export function share(tasks: readonly SourceTask[], holds: (task: SourceTask) =>
 export const pictured = (tasks: readonly SourceTask[]) => share(tasks, (t) => t.show_picture);
 
 /** The share of tasks whose question the topic's idea reads off the picture, by readsOff. */
-export const readOff = (tasks: readonly SourceTask[], idea: Idea | undefined) =>
-  share(tasks, (t) => readsOff(t, idea));
+export const readOff = (tasks: readonly SourceTask[], idea: Idea | undefined, sheet?: Sheet) =>
+  share(tasks, (t) => readsOff(t, idea, sheet));
 
 const percent = (value: number) => `${Math.round(value)}%`;
 
@@ -89,6 +90,7 @@ export function balance(
   tasks: readonly SourceTask[],
   idea: Idea | undefined,
   limits: Limits,
+  sheet?: Sheet,
 ): string[] {
   if (tasks.length < limits.pool_minimum) return [];
   const out: string[] = [];
@@ -105,7 +107,7 @@ export function balance(
     const drawn = new Set(tasks.flatMap(kindsOf));
     const unused = idea.kinds.filter((kind) => !drawn.has(kind));
     if (unused.length > 0) out.push(`no task draws the kind ${unused.join(", ")} of the topic`);
-    const own = readOff(tasks, idea);
+    const own = readOff(tasks, idea, sheet);
     if (own > limits.read_off_share)
       out.push(
         `${percent(own)} of the tasks read the answer off the picture, more than ${limits.read_off_share}%`,

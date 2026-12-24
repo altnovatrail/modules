@@ -72,6 +72,27 @@ test("the tasks of balance pass the gates of a task and of the pool under their 
   ]);
 });
 
+test("a run reads the words of the pictures as the source's sheet draws them", (t) => {
+  const task = sourceTask({
+    statement: "How many rows are in the picture?",
+    scene: {
+      kind: "clock",
+      clocks: [{ time: "9:15" }, { time: "10:35" }, { time: "11:55" }, { ask: true }],
+    },
+    options: [2, 1, 3, 4, 5].map((number) => ({ number })),
+    key: 0,
+  });
+  const { source, module } = gatedSource(t, { balance: [task] });
+  const leaks = () =>
+    run(source, module).findings.filter((f) => f.message.includes("as a count of rows"));
+  assert.deepEqual(leaks(), []);
+  writeFileSync(join(source, "pictures.json"), '{ "sheet": "narrow" }');
+  assert.deepEqual(
+    leaks().map((f) => [f.gate, f.task]),
+    [["G4", task.id]],
+  );
+});
+
 // A task of picture options goes from its source through the gates of a task and into the module:
 // the solver proves the key by its letter, and the converter draws the scenes in that order. The five
 // orders of one task are near duplicates of one another, which G8 finds.
