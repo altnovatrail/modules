@@ -1,0 +1,77 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-chick-hen-round-the-wall: the widget draws the board, the chick
+# with the way it looks, the hen, the wall and the five programs one under another, each with its
+# letter; the child draws each program's way with the pen, which nothing checks, and taps a letter
+# among the options. The programs stand in another order than the topic's task has them, the right
+# one third, so that the four tasks of the lesson do not keep their answers in one place. It writes
+# no key of its scene: modules' gate proves the answer by the kind solver and maps the proof to the
+# option whose option key it is.
+id: paths-cells-chick-hen-round-the-wall
+statement:
+  - text: The chick wants to be with the hen, but a wall is in the way. The triangle shows which way the chick looks. A green arrow is one square ahead, and a bent arrow is a turn. The chick does a frame as many times as its number says. Which program takes it to the hen and not through the wall?
+unknown: The program that brings the chick to the hen and not through the wall.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 7
+      cols: 5
+      walls: [[B4, C4], [B5, C5]]
+      things:
+        hen: {picture: hen}
+      holds: {A5: hen}
+    view: flat
+    operations: {}
+    options:
+      - {id: a, operations: {strip: {from: D5, figure: {picture: chick}, faces: left, arrows: [{repeat: 2, arrows: [step, turn-right, step]}, turn-left, step]}}}
+      - {id: b, operations: {strip: {from: D5, figure: {picture: chick}, faces: left, arrows: [{repeat: 2, arrows: [step, step, turn-left, step]}, step]}}}
+      - {id: c, operations: {strip: {from: D5, figure: {picture: chick}, faces: left, arrows: [{repeat: 2, arrows: [step, step, turn-right, step]}, step]}}}
+      - {id: d, operations: {strip: {from: D5, figure: {picture: chick}, faces: left, arrows: [{repeat: 2, arrows: [step, step, turn-right, step]}, turn-right, step]}}}
+      - {id: e, operations: {strip: {from: D5, figure: {picture: chick}, faces: left, arrows: [{repeat: 2, arrows: [step, step, turn-right, step]}]}}}
+    goal: {strip_to: {thing: hen}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: C
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: "Check each step: is the wall there?"
+            - value: B
+              trap: wrong-way-turn
+              text: Which side is the chick's right at first?
+            - value: D
+              trap: way-not-turned
+              text: Which way does it look after the frame?
+            - value: E
+              trap: skipped-a-step
+              text: Where does the chick stand at the end?
+    simpler_case: A hedge stands between a hare and some clover. The hedge has a gap at its left end only. Way One goes straight ahead. Way Two goes left, then ahead, then right. Way Three goes right, then ahead, then left. Which way takes the hare to the clover and not through the hedge?
+leading_question: Where can the chick get past the wall?
+techniques:
+  - point
+  - mark-off
+  - work-backwards
+class: follow-the-way
+leak_phrases:
+  - program C
+  - C is the program
+solution:
+  - text: "The wall has a free end on its left, so the chick must walk round there. Follow C. The chick looks left at first. Run 1: left 2, a turn, up 1. Now it looks up. Run 2: up 2, a turn, right 1. Now it looks right, and the last step takes it right 1, to the hen. A comes to the hen too, but through the wall. B turns to the other side and ends in the bottom row. D turns once too often and walks away from the hen. E stops beside the hen, one step too early. The answer is C."
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 3
