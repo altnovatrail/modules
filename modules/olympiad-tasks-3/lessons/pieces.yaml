@@ -1,0 +1,374 @@
+# The lesson of the topic pieces of grade 3, written by hand in the form of grade 2's: the Riddle on
+# the flag of Mira's toy boat with a hole of five squares, the Key and the Fork on the boat of ten
+# squares and a set of pieces, a piece and its mirror image among them, all of the widget kind cells
+# seen flat, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's flag again. No piece may be turned over. The child taps the pieces, crossed out or
+# rung by the program, and lays them on the boat, choosing, turning and putting each down by taps;
+# the program judges each step by its expected marks, by the widget's state or by the picks, at once
+# and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for its
+# four steps, so the crosses and the ring of a step stay on the next. Its second step lays one piece
+# of the two and names a goal of its own, the fewest squares left bare, which every state meets, as
+# half the boat does not meet the scene's; its third and fourth steps open with that piece laid. The
+# Fork paints the squares of that piece, so that another is laid over the squares left. The scenes of
+# cells are those of the lesson of pieces of grade 3 among the vectors of the kind in the release of
+# widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: pieces
+title: Which pieces fit
+skills: [pieces]
+class: which-piece-fits
+technique: count-in-order
+for_adult:
+  idea: Count the board’s squares, then each piece’s, and cross out what cannot fit. Then begin at the narrowest place, where few pieces can lie. A piece turned round is the same piece; its mirror image is another one.
+  drawing:
+    text: Write the board’s count beside it and each piece’s count under it; cross out the pieces with no partner; ring the two that make the board; draw both into it in pencil.
+  ask:
+    - How many squares has the board? And all the pieces together?
+    - Where is the board narrowest? Which piece can lie there?
+    - Is that a turn, or did you turn it over?
+  mistakes:
+    - mistake: Takes the mirror image
+      say: “Cut it out and keep the same side up. Does it fit now?”
+    - mistake: The count fits, the shape does not
+      say: "“Lay it: does a square stay bare?”"
+    - mistake: Rejects the right piece because it is turned
+      say: “Turn it. Is it still the same piece?”
+    - mistake: Tries every piece to find the one left over
+      say: “How many squares are too many?”
+  avoid:
+    - turn a piece over to make it fit
+    - stop at the count because “the numbers add up”
+    - lay the pieces for the child
+  game: Colour one side of squared paper and cut out a piece of five squares and its mirror image. Turn them on the table, coloured side up, and take turns to say which is which.
+  praise: The way, not the answer — “You began at the narrowest place.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              marks: {A1: {color: blue}, A4: {color: blue}, A5: {color: blue}, B1: {color: blue}, B2: {color: blue}, B4: {color: blue}, B5: {color: blue}, C1: {color: blue}, C2: {color: blue}, C5: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A2, A3, B2, C1, C2]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A2, A3, B1, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A1, A2, B2, B3, C3]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A3, B1, B2, B3, C1]], flip: false}}}
+              - {id: e, operations: {polyomino: {shapes: [[A3, B1, B2, B3, C1, C2]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-d]
+        key:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              holes: [A2, A3, A5, B2, B5]
+            view: flat
+            operations:
+              polyomino:
+                set:
+                  - {id: a, cells: [A2, B2, B3, C1, C2]}
+                  - {id: b, cells: [A1, A2, B2, B3, C2]}
+                  - {id: c, cells: [A1, B1, B2, C2, C3]}
+                  - {id: d, cells: [A1, A2, A3, B1, B2, B3]}
+                  - {id: e, cells: [A3, B3, C1, C2, C3]}
+                  - {id: f, cells: [A1, A2, A3]}
+                flip: false
+                pieces: 2
+            goal:
+              polyomino_fill: {}
+          key: [figure-b, figure-e]
+        fork:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              holes: [A2, A3, A5, B2, B5]
+              marks: {A1: {color: yellow}, B1: {color: yellow}, C1: {color: yellow}, C2: {color: yellow}, C3: {color: yellow}}
+            view: flat
+            operations:
+              polyomino:
+                set:
+                  - {id: a, cells: [A2, B2, B3, C1, C2]}
+                  - {id: b, cells: [A1, A2, B2, B3, C2]}
+                  - {id: c, cells: [A1, B1, B2, C2, C3]}
+                flip: false
+                pieces: 1
+              lay_on: {"on": hole}
+            goal:
+              polyomino_fill: {}
+          key: [figure-b]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Which patch fills the hole in Mira’s flag? It may be turned round, but not turned over.
+            instruction: Tap the patch you think will fit.
+            lines: ["It is the flag of Mira’s boat. The cloth is bright on one side only, so a patch is never turned over. Just try — there is no score."]
+            leading_question: Count the squares of the hole. Which patches have as many?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A2, A3, B3, C3, C4]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Make Mira’s boat from two pieces. You may turn a piece round, but not turn it over.
+            instruction: Tap each piece with no partner.
+            lines: ["Count the boat’s squares, then each piece’s. Has a piece no partner to make the boat’s number? Cross it out."]
+            leading_question: The boat has 2 squares in the top row, 3 in the middle and 5 below. How many in all?
+            praise: "The boat has 10 squares. D has 6 and F has 3: no piece has the 4 or the 7 they need. The others have 5 each."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1, A4]}}
+            marks:
+              tap: cross_out
+              tap_on: [figure-a, figure-b, figure-c, figure-d, figure-e, figure-f]
+              places:
+                - {place: figure-d, mark: cross_out}
+                - {place: figure-f, mark: cross_out}
+              wrong:
+                - {place: figure-a, mark: cross_out, text: "A has 5 squares, and other pieces have 5 too: 5 and 5 make 10. Keep A for now."}
+                - {place: figure-b, mark: cross_out, text: "B has 5 squares, and other pieces have 5 too: 5 and 5 make 10. Keep B for now."}
+                - {place: figure-c, mark: cross_out, text: "C has 5 squares, and other pieces have 5 too: 5 and 5 make 10. Keep C for now."}
+                - {place: figure-e, mark: cross_out, text: "E has 5 squares, and other pieces have 5 too: 5 and 5 make 10. Keep E for now."}
+                - {place: figure-d, mark: none, text: "The boat has 10 squares, and D has 6. Which piece has the 4 that would make 10?"}
+                - {place: figure-f, mark: none, text: "The boat has 10 squares, and F has 3. Which piece has the 7 that would make 10?"}
+              otherwise: Cross out each piece that has no partner to make the boat’s number.
+          - stage: key
+            role: try
+            statement:
+              - text: Make Mira’s boat from two pieces. You may turn a piece round, but not turn it over.
+            instruction: Turn a piece, tap the mast’s top.
+            lines: ["Begin at the hardest place: the mast at the left, two squares tall and one wide. Which piece can stand there? Lay it."]
+            leading_question: The mast is long and thin. Which piece has a long straight arm?
+            praise: E stands at the mast. No other piece of five reaches its top without leaving the boat.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A1, B1]}}
+            state:
+              state:
+                marks: {}
+                polyomino: [[A1, B1, C1, C2, C3]]
+              goal:
+                polyomino_empty: {}
+              key: 0
+              wrong:
+                - state:
+                    marks: {}
+                    polyomino: []
+                  text: Tap a piece, turn it with more taps, then tap the top of the mast.
+                - state:
+                    marks: {}
+                    polyomino: [[A4, B4, C2, C3, C4]]
+                  text: That is the funnel, and the mast is still bare. Tap E to lift it, turn it, and lay it at the mast.
+                - state:
+                    marks: {}
+                    polyomino: [[A4, B3, B4, C2, C3]]
+                  text: C lies on the boat, but the mast is still bare. Which piece reaches the top of the mast?
+                - state:
+                    marks: {}
+                    polyomino: [[A4, B3, B4, C4, C5]]
+                  text: B lies on the boat, but the mast is still bare. Which piece reaches the top of the mast?
+                - state:
+                    marks: {}
+                    polyomino: [[A1, B1, C1]]
+                  text: "F covers the mast, but you crossed it out: no piece has the 7 squares it needs. Which other piece reaches the top?"
+                - state:
+                    marks: {}
+                    polyomino: [[A1, B1, C1, C2, C3], [A4, B3, B4, C4, C5]]
+                  text: "Both lie well! For now leave the mast alone: tap the other piece to lift it. It comes next."
+              otherwise: Cover the mast with one piece of 5 squares, and lay nothing else yet. Tap a piece to lift it.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Make Mira’s boat from two pieces. You may turn a piece round, but not turn it over.
+            instruction: Tap the piece for the squares left.
+            lines: ["E stands at the mast, and five squares are left. A, B and C have 5 squares each. Which one fits? Turn each in your mind."]
+            leading_question: "Turn each piece: one square on top, like the funnel. Is its step on the left?"
+            praise: B! Turn it half round. The funnel is on top, the step on the left, the foot on the right.
+            view: {scene: key, moves: [{polyomino: {lay: {cells: [A1, B1, C1, C2, C3]}}}]}
+            hint: {handle: highlight, arguments: {parts: [A4, B3, C5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [figure-a, figure-b, figure-c]
+              places:
+                - {place: figure-d, mark: cross_out}
+                - {place: figure-f, mark: cross_out}
+                - {place: figure-b, mark: loop}
+              wrong:
+                - {place: figure-a, mark: loop, trap: true, text: "A has its step on the right and its foot on the left. It is the mirror image: it would have to be turned over."}
+                - {place: figure-c, mark: loop, trap: true, text: "C has 5 squares, but they go like stairs. Lay it in your mind: the top of the funnel stays bare."}
+              otherwise: Which piece has the shape of the five squares left?
+          - stage: key
+            role: record
+            statement:
+              - text: Make Mira’s boat from two pieces. You may turn a piece round, but not turn it over.
+            instruction: Turn B, tap the funnel’s top.
+            lines: ["Now lay B, as you would draw it in your notebook. Turn it, but keep the same side up."]
+            leading_question: "Turn B half round: then one square stands on top, like the funnel."
+            praise: "B and E cover the boat: ten squares, none bare, and nothing turned over."
+            view: {scene: key, moves: [{polyomino: {lay: {cells: [A1, B1, C1, C2, C3]}}}]}
+            hint: {handle: highlight, arguments: {parts: [figure-b]}}
+            state:
+              state:
+                marks: {}
+                polyomino: [[A1, B1, C1, C2, C3], [A4, B3, B4, C4, C5]]
+              wrong:
+                - state:
+                    marks: {}
+                    polyomino: [[A1, B1, C1, C2, C3]]
+                  text: Tap B, turn it with more taps, then tap the top of the funnel.
+                - state:
+                    marks: {}
+                    polyomino: [[A4, B3, B4, C4, C5]]
+                  text: B lies well. Now lay E at the mast again.
+                - state:
+                    marks: {}
+                    polyomino: []
+                  text: The boat is bare. Lay E at the mast, then B on the squares left.
+              otherwise: Both pieces must cover every square of the boat. Tap a piece to lift it, and try another way.
+          - stage: fork
+            statement:
+              - text: E and B make the boat. A and C have 5 squares too. Can A or C take B’s place?
+            instruction: "Choose in the tutor’s panel: lay a piece, or answer."
+            lines: ["The yellow squares are E’s. A looks so much like B! Lay A or C in B’s place and see."]
+            leading_question: "Lay A in B’s place: which square stays bare?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [figure-a]}}
+            fork:
+              options:
+                - text: Lay A in B’s place
+                  move: {lay_on: {piece: a}}
+                  feedback: "One square stays bare, and one lies outside the boat. Turn A any way you like: it is always so."
+                - text: Lay C in B’s place
+                  move: {lay_on: {piece: c}}
+                  feedback: C has 5 squares, but the funnel stays bare, and one square lies outside the boat.
+                - text: "No: the count fits, the shape does not"
+                  right: true
+                  feedback: Yes! C has another shape, and A is B turned over. A turn never makes a mirror image.
+                - text: "Yes, A: it only needs one more turn"
+                  trap: true
+                  feedback: "A turn is not enough: its step stays on the wrong side. Lay A there and see."
+  - task: pieces-cells-robot-cuts-wrong-key
+  - task: pieces-cells-dog-stickers-on-bag
+  - task: pieces-cells-toy-ship-deck-repair
+  - task: pieces-cells-puppet-king-crown-spare
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pieces, label: Tasks on pieces}, {id: mirror-and-turn, label: "Mirrors, folds and layers"}, {id: area, label: Area on squares}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: A card is turned a quarter round. What does it look like now?, signs: {class: mirror-and-turn}}
+                  - {id: th1, text: Which two pieces make the raft?, signs: {class: pieces}}
+                  - {id: th2, text: How many squares does the pond cover?, signs: {class: area}}
+            choose: {}
+            goal: {signs: {sign: class, is: pieces}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: Look for a shape to cover, and pieces to choose from.
+            praise: Yes! A shape to cover, and pieces to choose from.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one turns a whole card with its picture — it is Mirrors, folds and layers."}
+                - {state: {chosen: [th2]}, text: That one asks how big a shape is — it is Area on squares.}
+              otherwise: "Look again: which one has a shape to cover, and pieces to choose from?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 3
+              cols: 5
+              marks: {A1: {color: blue}, A4: {color: blue}, A5: {color: blue}, B1: {color: blue}, B2: {color: blue}, B4: {color: blue}, B5: {color: blue}, C1: {color: blue}, C2: {color: blue}, C5: {color: blue}}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {polyomino: {shapes: [[A2, A3, B2, C1, C2]], flip: false}}}
+              - {id: b, operations: {polyomino: {shapes: [[A2, A3, B1, B2]], flip: false}}}
+              - {id: c, operations: {polyomino: {shapes: [[A1, A2, B2, B3, C3]], flip: false}}}
+              - {id: d, operations: {polyomino: {shapes: [[A3, B1, B2, B3, C1]], flip: false}}}
+              - {id: e, operations: {polyomino: {shapes: [[A3, B1, B2, B3, C1, C2]], flip: false}}}
+            goal:
+              shape_fills: {}
+          key: [option-d]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Which patch fills the hole in Mira’s flag? It may be turned round, but not turned over.
+            instruction: Tap each patch that cannot fit by its count.
+            lines: ["Mira’s flag again! Count the hole’s squares, then each patch’s. Cross out what cannot fit."]
+            leading_question: How many squares has the hole? And each patch?
+            praise: B has 4 squares, E has 6. A, C and D have 5, as the hole has.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A2, A3, B3, C3, C4]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d, option-e]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-e, mark: cross_out}
+              wrong:
+                - {place: option-d, mark: cross_out, trap: true, text: "D has 5 squares too. It only lies turned: it is still the same patch."}
+                - {place: option-a, mark: cross_out, text: "A has 5 squares, as the hole has. Keep it for now."}
+                - {place: option-c, mark: cross_out, text: "C has 5 squares, as the hole has. Keep it for now."}
+                - {place: option-b, mark: none, text: Count B’s squares. And the hole’s?}
+                - {place: option-e, mark: none, text: Count E’s squares again. And the hole’s?}
+              otherwise: Cross out each patch that has not as many squares as the hole.
+          - stage: box
+            statement:
+              - text: Which patch fills the hole in Mira’s flag? It may be turned round, but not turned over.
+            instruction: Tap the patch that fills the hole.
+            lines: ["Three are left. Which one fills the hole? Turn each in your mind, and never over."]
+            leading_question: Find three squares in a line. Which way does each end go?
+            praise: "D! Turned a quarter, it is the hole: three squares in a line, and both ends the right way."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-a, option-c, option-d]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-c, option-d]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-e, mark: cross_out}
+                - {place: option-d, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, trap: true, text: "A looks like the hole, but its ends go the other way. It is the mirror image: it would have to be turned over."}
+                - {place: option-c, mark: loop, trap: true, text: "C has 5 squares, but they go like stairs. In the hole three squares stand in a line."}
+              otherwise: Find three squares in a line. Which way does each end go?
+          - stage: box
+            lines: [Why D? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: It has 5 squares, as the hole has
+                  feedback: A and C have 5 squares too. What else must fit?
+                - text: I counted, then turned the ones left in my mind
+                  right: true
+                  feedback: That’s it — count first, then turn, and never over.
+                - text: It looks most like the hole
+                  feedback: A looks even more like it, but it is the mirror image. Turn D and see.
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: That’s it — count first, then turn, and never over.

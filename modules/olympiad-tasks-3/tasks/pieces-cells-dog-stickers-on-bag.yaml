@@ -1,0 +1,80 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task pieces-dog-stickers-on-bag: the widget draws the dog to cover and the
+# five stickers, each in a slot of its own, and the child may lay two of them by taps. The child
+# draws with the pen for their own work, which nothing checks, and taps an answer beside the sheet.
+# It writes no key of its scene: modules' gate proves the scene by the kind solver and maps the
+# proof to the option whose option key it is.
+id: pieces-cells-dog-stickers-on-bag
+statement:
+  - text: Taro sticks a dog on his school bag. He needs only two of these stickers. The glue is on the back, so a sticker may be turned round, but not turned over. Which two stickers make the dog?
+givens:
+  - two stickers make the dog
+  - a sticker may be turned round
+  - a sticker may not be turned over
+unknown: Which two stickers make the dog.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      holes: [A2, A3, A4, C1, D1, D3]
+    view: flat
+    operations:
+      polyomino:
+        set:
+          - {id: a, cells: [A1, A2, A3, B2, B3]}
+          - {id: b, cells: [A1, B1, B2, C1, C2]}
+          - {id: c, cells: [A1, B1, B2, B3, B4]}
+          - {id: d, cells: [A3, A4, B1, B2, B3]}
+          - {id: e, cells: [A2, B1, B2, C1, D1]}
+        flip: false
+        pieces: 2
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A and B, A and D, B and D, B and E, C and D]
+        check:
+          kind: choice
+          key: B and D
+          option_keys:
+            - {option: A and B, key: [figure-a, figure-b]}
+            - {option: A and D, key: [figure-a, figure-d]}
+            - {option: B and D, key: [figure-b, figure-d]}
+            - {option: B and E, key: [figure-b, figure-e]}
+            - {option: C and D, key: [figure-c, figure-d]}
+          trap_values:
+            - value: A and B
+              trap: judged-by-look
+              text: Both look alike. Who covers the tail?
+            - value: A and D
+              trap: turn-for-mirror
+              text: One of them would have to turn over.
+            - value: B and E
+              trap: turn-for-mirror
+              text: "Turn E round: can it reach the tail?"
+            - value: C and D
+              trap: half-checked
+              text: The count is right, but they overlap.
+    simpler_case: "A paper step has a row of 2 squares with 1 more square on top of its left end. Ida has three pieces: 1 square alone, 2 squares in a line, and 3 squares in a line. Which two of them cover the step?"
+leading_question: Which squares of the dog stick out from its body?
+techniques:
+  - count-in-order
+  - try
+  - act-it-out
+class: which-piece-fits
+leak_phrases:
+  - B and D
+  - D and B
+solution:
+  - text: "The dog has 1 + 4 + 3 + 2 = 10 squares, and every sticker has 5. So any two have the right count, and the shapes decide. Start at the tail, the square that sticks up on the left. Only C and D can cover it and stay inside the dog. With C there, the 5 squares left have an open place in the middle, and no sticker has that shape. With D there, a block of 4 squares and one leg are left. B is just that shape. A is the mirror image of B, so it does not fit. The answer is B and D."
+skills:
+  primary:
+    - pieces
+band: grade-3
+difficulty: 3

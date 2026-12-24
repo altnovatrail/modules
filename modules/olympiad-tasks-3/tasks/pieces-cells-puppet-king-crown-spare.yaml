@@ -1,0 +1,77 @@
+# A task of On your own of the lesson pieces, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task pieces-puppet-king-crown-spare: the widget draws the crown to cover
+# and the five pieces, each in a slot of its own, and the child may lay four of them by taps; the
+# piece left over is told by the four that cover the crown. The child draws with the pen for their
+# own work, which nothing checks, and taps an answer beside the sheet. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: pieces-cells-puppet-king-crown-spare
+statement:
+  - text: Chloe makes a felt crown for a puppet king. She has cut out five pieces, but she needs only four of them. They cover the crown with no gap and no overlap, and each may be turned round. Which piece is not used?
+unknown: Which piece is not used.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 5
+      holes: [A2, A4, D1, D5]
+    view: flat
+    operations:
+      polyomino:
+        set:
+          - {id: a, cells: [A1, A2, B2, B3, B4]}
+          - {id: b, cells: [A1, A2, B1]}
+          - {id: c, cells: [A1, A2, B2, B3, C2]}
+          - {id: d, cells: [A1, A2, A3]}
+          - {id: e, cells: [A2, A3, B2, C1, C2]}
+        flip: false
+        pieces: 4
+    goal:
+      polyomino_fill: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: E
+          option_keys:
+            - {option: A, key: [figure-b, figure-c, figure-d, figure-e]}
+            - {option: B, key: [figure-a, figure-c, figure-d, figure-e]}
+            - {option: C, key: [figure-a, figure-b, figure-d, figure-e]}
+            - {option: D, key: [figure-a, figure-b, figure-c, figure-e]}
+            - {option: E, key: [figure-a, figure-b, figure-c, figure-d]}
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: The size is right. Now lay the others.
+            - value: B
+              trap: off-by-one
+              text: The others have more squares than the crown.
+            - value: C
+              trap: judged-by-look
+              text: It looks awkward. Try the middle point.
+            - value: D
+              trap: off-by-one
+              text: Count the squares of the others again.
+    simpler_case: Pita has four paper strips, of 2, 3, 5 and 6 squares. Three of them together cover 2 rows of 5 squares. Which strip is not used?
+leading_question: Where is the crown only one square wide?
+techniques:
+  - count-in-order
+  - mark-off
+  - try
+class: which-piece-fits
+leak_phrases:
+  - E is not used
+  - E is left over
+solution:
+  - text: "The crown has 3 + 5 + 5 + 3 = 16 squares. The five pieces have 5 + 3 + 5 + 3 + 5 = 21 squares. 21 − 16 = 5, so the piece that is not used has 5 squares: it is A, C or E. Try E. Wherever it lies in the crown, one or two squares are cut off from the rest, and the smallest piece has 3 squares. So E cannot be used. A, B, C and D cover the crown. The answer is E."
+skills:
+  primary:
+    - pieces
+band: grade-3
+difficulty: 4
