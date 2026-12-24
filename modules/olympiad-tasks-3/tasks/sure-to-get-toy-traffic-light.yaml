@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-toy-traffic-light
+statement:
+  - text: Bruno makes a toy traffic light. Its three lights will be a red ball, a yellow ball and a green ball. He chats with a friend and takes balls from the basket without looking. How many must he take to be sure of all three colours?
+  - picture: pictures/sure-to-get-toy-traffic-light.png
+    alt: "A basket: 4 red balls, 7 yellow balls and 5 green balls."
+    width: 272
+    height: 240
+unknown: How many balls Bruno must take to be sure of a red, a yellow and a green one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - ball
+            - balls
+          trap_values:
+            - value: "3"
+              trap: lucky-case
+              text: The first balls may share a colour.
+            - value: "16"
+              trap: number-from-text
+              text: He can stop before the basket is empty.
+            - value: "10"
+              trap: wrong-worst
+              text: Could another colour stay away longer than yellow?
+            - value: "12"
+              trap: stopped-early
+              text: The red ball could still be missing.
+    simpler_case: A box holds 4 round buttons and 6 square buttons. Ada wants one button of each shape. She takes buttons without looking. How many must she take to be sure?
+leading_question: Could one colour stay in the basket while Bruno takes many balls?
+techniques:
+  - worst-case
+  - draw
+  - try
+leak_phrases:
+  - thirteen balls
+  - "13 balls"
+solution:
+  - text: "Leave out each colour in turn and see how many balls can come without it. Without red: 7 + 5 = 12. Without yellow: 4 + 5 = 9. Without green: 4 + 7 = 11. The most is 12, all of them yellow and green. Then only red balls are left in the basket, so the next ball is red. 12 + 1 = 13 balls."
+  - picture: pictures/sure-to-get-toy-traffic-light-solution.png
+    alt: "2 groups, from left to right: group unlucky with 7 yellow balls and 5 green balls; group next with 1 red ball."
+    width: 366
+    height: 198
+skills:
+  primary:
+    - sure-to-get
+band: grade-3
+difficulty: 2

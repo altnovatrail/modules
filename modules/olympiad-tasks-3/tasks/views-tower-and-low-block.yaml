@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-tower-and-low-block
+statement:
+  - text: Two blocks lie in a clear box. Each one is glued out of small cubes. Noor fills the rest of the box with small cubes, right up to the top. How many small cubes does she need?
+  - picture: pictures/views-tower-and-low-block.png
+    alt: "A box 4 wide, 4 deep and 3 high, open at the top, its floor and its back and left walls ruled into squares of side 1, its front and right walls of glass; x runs to the right, y toward the front and z up, from its back left corner on the floor. In the box: a red block 2 wide, 2 deep and 3 high at (0, 0, 0), ruled into cubes of side 1; a yellow block 2 wide, 2 deep and 1 high at (2, 0, 0), ruled into cubes of side 1."
+    width: 440
+    height: 444
+givens:
+  - The blocks are glued out of small cubes
+  - The box must be full to the top
+unknown: How many small cubes fill the rest of the box.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "32"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "33"
+              trap: off-by-one
+              text: Count the cubes of the two blocks again.
+            - value: "36"
+              trap: missed-case
+              text: The low yellow block takes up room too.
+            - value: "44"
+              trap: missed-case
+              text: The tall red block takes up room too.
+            - value: "48"
+              trap: stopped-early
+              text: That is the empty box. Blocks take room.
+    simpler_case: A tin has room for 2 layers of 6 cakes. On the left is a pile of 2 cakes, and beside it is 1 cake. How many more cakes fit in the tin?
+leading_question: How many small cubes are in the red block, with the hidden ones?
+techniques:
+  - layer-by-layer
+  - draw
+  - count-in-order
+leak_phrases:
+  - "32 cubes"
+  - thirty-two cubes
+  - needs 32
+  - "32 small cubes"
+  - thirty-two small cubes
+solution:
+  - text: "One layer of the box is 4 rows of 4 cubes: 4 × 4 = 16. The box is 3 layers high: 16 + 16 + 16 = 48, so 48 cubes fill it. The red block has 3 layers of 4 cubes: 3 × 4 = 12. The yellow block is one layer of 4 cubes. 12 + 4 = 16. 48 − 16 = 32. Noor needs 32 small cubes."
+skills:
+  primary:
+    - views
+band: grade-3
+difficulty: 3

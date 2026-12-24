@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-three-friends-one-dart-each
+statement:
+  - text: Three friends throw one dart each at this board. Every dart hits it, and two or three darts may land in the same part. The friends add up their points. Which of these totals can they never get?
+  - picture: pictures/coins-three-friends-one-dart-each.png
+    alt: "A round target cut into 4 equal parts; clockwise from the top: a red part worth 120, a blue part worth 70, a green part worth 50 and an orange part worth 15."
+    width: 328
+    height: 328
+unknown: The total that three darts on this board cannot make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "200"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "150"
+              trap: ignored-condition
+              text: All three darts may hit one part.
+            - value: "100"
+              trap: missed-case
+              text: Two darts may hit the smallest number.
+            - value: "255"
+              trap: missed-case
+              text: Two darts may hit the biggest number.
+            - value: "190"
+              trap: missed-case
+              text: Try two darts in the same part.
+    simpler_case: "A board has two parts, 10 and 3. Two darts hit it, and both may land in the same part. Which total can they never make: 13, 15 or 20?"
+leading_question: Choose one of the totals. Which part could the first dart hit?
+techniques:
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - two hundred
+  - never get 200
+solution:
+  - text: "Try each total with the biggest numbers first. 255 is 120 + 120 + 15. 190 is 70 + 70 + 50. 150 is 50 + 50 + 50. 100 is 70 + 15 + 15. Now try 200. With a dart in 120, two darts must make 80, but 70 needs 10 more, 50 needs 30 more and 15 needs 65 more. With no dart in 120, two darts in 70 leave 60, and no part has 60. One dart in 70 leaves 130, but two darts in 50 make only 100. With no dart in 120 or 70, three darts make at most 150. So they can never get 200."
+  - picture: pictures/coins-three-friends-one-dart-each-solution.png
+    alt: "3 boards side by side. Board 1: a round target cut into 4 equal parts; clockwise from the top: a red part worth 120, a blue part worth 70, a green part worth 50 and an orange part worth 15. 3 green darts have hit it: 2 in the red part (120) and 1 in the orange part (15). Under it, the score 255. Board 2: a round target cut into 4 equal parts; clockwise from the top: a red part worth 120, a blue part worth 70, a green part worth 50 and an orange part worth 15. 3 green darts have hit it: 2 in the blue part (70) and 1 in the green part (50). Under it, the score 190. Board 3: a round target cut into 4 equal parts; clockwise from the top: a red part worth 120, a blue part worth 70, a green part worth 50 and an orange part worth 15. 3 green darts have hit it: 1 in the blue part (70) and 2 in the orange part (15). Under it, the score 100."
+    width: 588
+    height: 244
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 4

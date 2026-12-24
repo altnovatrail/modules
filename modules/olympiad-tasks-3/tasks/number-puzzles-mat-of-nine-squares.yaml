@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-mat-of-nine-squares
+statement:
+  - text: Leo paints numbers on a mat. All rows, all columns and both lines from corner to corner add up to the same number. Which number goes in the square with the question mark?
+  - picture: pictures/number-puzzles-mat-of-nine-squares.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: empty, 130, empty. Row 2, from left to right: 170, 100, 30. Row 3, from left to right: ?, empty, 150."
+    width: 198
+    height: 198
+unknown: The number in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "80"
+          trap_values:
+            - value: "70"
+              trap: stopped-early
+              text: That square helps you. It is not asked.
+            - value: "50"
+              trap: wrong-part
+              text: That number goes in another corner.
+            - value: "300"
+              trap: stopped-early
+              text: That is what every line makes.
+            - value: "90"
+              trap: missed-carry
+              text: Check the tens when you take away.
+    simpler_case: Two lines of cards each add up to 10. The first line is 5, 2 and a red card. The second line is the same red card, 6 and a blue card. Which number is on the blue card?
+leading_question: Which line of the mat has all three numbers?
+techniques:
+  - work-backwards
+leak_phrases:
+  - eighty
+solution:
+  - text: "The middle row has all its numbers: 170 + 100 + 30 = 300. So every line makes 300. The middle column has 130 + 100 = 230, so its bottom square is 300 − 230 = 70. The bottom row then has 70 + 150 = 220. It still needs 300 − 220 = 80. The number is 80."
+  - picture: pictures/number-puzzles-mat-of-nine-squares-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 50, 130, 120. Row 2, from left to right: 170, 100, 30. Row 3, from left to right: 80 on yellow, 70, 150."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 2

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-nine-tulips-in-bunches
+statement:
+  - text: A flower stall sells tulips in three ways. One tulip costs 30, a bunch of three costs 70 and a bunch of four costs 95. Amir wants exactly nine tulips for his grandmother. What is the least money he can pay?
+givens:
+  - one tulip costs 30
+  - a bunch of three costs 70
+  - a bunch of four costs 95
+  - exactly nine tulips
+unknown: The least money that buys exactly nine tulips.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "210"
+          trap_values:
+            - value: "220"
+              trap: greedy-coin
+              text: Try fewer of the biggest bunch.
+            - value: "270"
+              trap: first-found-not-best
+              text: Bunches can cost less than single tulips.
+            - value: "190"
+              trap: stopped-early
+              text: Count the tulips in those bunches.
+            - value: "230"
+              trap: first-found-not-best
+              text: Add up another way with more bunches.
+    simpler_case: One pencil costs 4, a pack of two costs 6 and a pack of three costs 10. Ada needs exactly four pencils. What is the least money she can pay?
+leading_question: How many bunches of four could Amir buy at most?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - two hundred and ten
+  - least is 210
+solution:
+  - text: "List the ways by the bunches of four. Two of them hold 8 tulips, and one single tulip makes 9: 95 + 95 + 30 = 220. With one of them, 5 tulips are left. A bunch of three and two single ones are the cheapest way: 95 + 70 + 30 + 30 = 225. With none, three bunches of three hold 9 tulips: 3 × 70 = 210. Fewer bunches of three need more single tulips, and three single ones cost 90, more than a bunch. So the least is 210."
+  - picture: pictures/coins-nine-tulips-in-bunches-solution.png
+    alt: "Goods on a shelf, each with a price tag: 3 tulips together: price 70; 3 tulips together: price 70; 3 tulips together: price 70."
+    width: 478
+    height: 138
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 4

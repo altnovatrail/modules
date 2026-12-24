@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-button-jars-a-and-b
+statement:
+  - text: Femi counts the buttons in two jars and adds the numbers. Then he writes letters over two of the digits. The same letter is always the same digit. Different letters are different digits. Which digit is A?
+  - picture: pictures/missing-digits-button-jars-a-and-b.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: the letter A, 7. The 2nd number: the letter B, 6. The sum: 1, 3, 3."
+    width: 208
+    height: 192
+unknown: The digit that the letter A stands for, if the sum tells it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "4"
+          - "6"
+          - "8"
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: What would the other letter have to be?
+            - value: "4"
+              trap: guessed-undecided
+              text: That digit fits. Does another digit fit too?
+            - value: "6"
+              trap: letter-two-ways
+              text: Can both letters be the same digit?
+            - value: "8"
+              trap: guessed-undecided
+              text: It fits, but is it the only one?
+    simpler_case: Two different digits, D and E, add up to 3. Neither of them is 0. Which digits can D be?
+leading_question: Which column holds both letters?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - cannot be told
+  - cannot tell
+  - A can be more than one digit
+solution:
+  - text: "Ones: 7 + 6 = 13. Write 3, and 1 ten goes over. In the tens, A + B + 1 = 13, so A + B = 12. Now try digits. If A is 4, then B is 8, and 47 + 86 = 133. If A is 8, then B is 4, and 87 + 46 = 133. Both sums are right, so A can be more than one digit. Nothing else tells you about A. So it cannot be told which digit A is."
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 3

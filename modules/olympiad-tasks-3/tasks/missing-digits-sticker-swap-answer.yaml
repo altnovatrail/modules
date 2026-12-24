@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-sticker-swap-answer
+statement:
+  - text: Bao leaves a paper strip on Ivy's desk. On it is a secret word in code. Each shape is always the same letter. He also gives her four words in code and the same four words in letters. But the words in letters are in another order. What is the secret word?
+  - picture: pictures/missing-digits-sticker-swap-answer.png
+    alt: "4 words in a secret script, numbered 1 to 4, each glyph standing for one letter: word 1 is green triangle, red heart, blue square; word 2 is orange circle, green triangle, green triangle; word 3 is yellow star, red heart, orange circle; word 4 is orange circle, blue square, blue square. Their meanings, in alphabetical order and not in the order of the words: ADD, ALL, LED and SEA. A message of 1 code: blue square, red heart, orange circle, green triangle."
+    width: 578
+    height: 190
+unknown: The secret word on Bao's paper strip.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - SEAL
+          - LEAD
+          - SALE
+          - DEAL
+          - SLED
+        check:
+          kind: choice
+          key: DEAL
+          trap_values:
+            - value: SEAL
+              trap: swapped-digits
+              text: Which word begins with a star?
+            - value: LEAD
+              trap: half-checked
+              text: Try your letters on the first word too.
+            - value: SALE
+              trap: swapped-digits
+              text: Look for the first shape in the words.
+            - value: SLED
+              trap: half-checked
+              text: Is the first shape also in word three?
+    simpler_case: Jin writes ODD, OFF and DO in a number code. DO is 2-1. Which of the other two words is 1-3-3?
+leading_question: Which code words end with the same shape twice?
+techniques:
+  - mark-off
+  - try
+leak_phrases:
+  - DEAL
+  - secret word is DEAL
+solution:
+  - text: "Code words 2 and 4 end with the same shape twice, so they are ADD and ALL. Both begin with the orange circle, so it is A. Code word 3 ends with the circle, so it is SEA, and code word 1 is LED. LED tells that the green triangle is L, the red heart is E and the blue square is D. So code word 2 is ALL and code word 4 is ADD. Now read the strip: blue square D, red heart E, orange circle A, green triangle L. The secret word is DEAL."
+  - picture: pictures/missing-digits-sticker-swap-answer-solution.png
+    alt: "A table of 4 words in a code where each glyph stands for one letter: LED is green triangle, red heart, blue square; ALL is orange circle, green triangle, green triangle; SEA is yellow star, red heart, orange circle; ADD is orange circle, blue square, blue square. A message of 1 code: blue square, red heart, orange circle, green triangle."
+    width: 350
+    height: 178
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 4

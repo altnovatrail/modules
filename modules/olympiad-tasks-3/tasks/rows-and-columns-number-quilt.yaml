@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-number-quilt
+statement:
+  - text: Wren sews the numbers 1 to 4 on a quilt. Each row and each column has every number once. A dashed thread goes round two places at a time. The small number there is the sum of the two places inside. Which number does Wren sew at the question mark?
+  - picture: pictures/rows-and-columns-number-quilt.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: ?, empty, empty, empty. Row 3 from the left: empty, empty, empty, 1. Row 4 from the left: empty, 3, empty, empty. 3 dashed cages, each with its sum in its top left corner: 4 round row 1 and columns 3 to 4; 5 round rows 3 to 4 and column 3; 5 round rows 3 to 4 and column 1."
+    width: 302
+    height: 302
+givens:
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+  - The small number is the sum of the two places inside
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: Its column needs that number in the frame.
+            - value: "2"
+              trap: half-checked
+              text: Look at both ends of the top row.
+            - value: "4"
+              trap: one-clue-only
+              text: First find the numbers in its column's frame.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start with the smallest sum.
+    simpler_case: Eda writes two different numbers from 5, 6, 7 and 8, one under the other. They add up to 13. No row may have the same number twice. The row of the top number has 5 and 6 already. The row of the bottom number has a 6 already. Which number is at the top?
+leading_question: Which frame has the smallest sum?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - Wren sews 3
+  - Wren sews a 3
+  - the number is 3
+  - number three
+solution:
+  - text: The frame in the top row makes 4, so it holds 1 and 3. The last column has its 1 already, so the top row ends with 3, and 1 is in the third column. The frame in the third column makes 5. This column has its 1, so the frame holds 2 and 3. The bottom row has a 3, so the 2 is at the bottom. The frame in the first column makes 5 too, as 1 and 4 or as 2 and 3. The bottom row has 2 and 3 already, so this frame holds 1 and 4. So the top two places of the first column are 2 and 3. The top row has its 3 already, so the number at the question mark is 3.
+  - picture: pictures/rows-and-columns-number-quilt-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 4, 1, 3. Row 2 from the left: 3, 1, 4, 2. Row 3 from the left: 4, 2, 3, 1. Row 4 from the left: 1, 3, 2, 4. 3 dashed cages, each with its sum in its top left corner: 4 round row 1 and columns 3 to 4; 5 round rows 3 to 4 and column 3; 5 round rows 3 to 4 and column 1."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 4

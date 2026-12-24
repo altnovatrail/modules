@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-beat-the-best-score
+statement:
+  - text: In a card game Nadia has the cards 1, 3, 5 and 8. She lays three of them side by side, and the three-digit number is her score. The best score so far is 350. How many different scores can Nadia make that are higher?
+givens:
+  - The cards are 1, 3, 5 and 8.
+  - Nadia lays three cards.
+  - Her score is more than 350.
+unknown: How many different scores higher than 350 Nadia can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - score
+            - scores
+          trap_values:
+            - value: "24"
+              trap: ignored-condition
+              text: The score must be higher than the best.
+            - value: "12"
+              trap: missed-case
+              text: Look again at the smaller first cards.
+            - value: "18"
+              trap: ignored-condition
+              text: Look at the middle card as well.
+            - value: "4"
+              trap: stopped-early
+              text: Try the other first cards as well.
+    simpler_case: Omar makes two-digit numbers from the cards 2, 4 and 7. Each card is used only once in a number. How many different numbers higher than 45 can he make?
+leading_question: Which place of a number do you look at first to see how big it is?
+techniques:
+  - grow-a-tree
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - "16 scores"
+  - sixteen scores
+  - "12 + 4"
+solution:
+  - text: "A score that starts with 1 is too low. A score that starts with 5 or 8 is always high enough. Each of them leaves 3 cards for the middle and then 2 for the end: 3 × 2 = 6 scores, and 6 + 6 = 12 scores in all. If the 3 is first, the middle card must be 5 or 8, because 315 and 318 are too low. That gives 351, 358, 381 and 385, 4 scores more. 12 + 4 = 16 scores."
+  - picture: pictures/enumeration-beat-the-best-score-solution.png
+    alt: "A tree diagram growing to the right from \"3 _ _\" at the left; lines join each node to the nodes to the right of it. To the right of \"3 _ _\": \"3 5 _\", \"3 8 _\". To the right of \"3 5 _\": \"351\", \"358\". To the right of \"3 8 _\": \"381\", \"385\"."
+    width: 280
+    height: 196
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 4

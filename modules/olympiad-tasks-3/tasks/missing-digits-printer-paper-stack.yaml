@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-printer-paper-stack
+statement:
+  - text: A stack of paper lies beside the school printer. This week the printer uses 268 sheets of it. Now 475 sheets are left. How many sheets were in the stack at first?
+givens:
+  - the printer uses 268 sheets
+  - "475 sheets are left"
+unknown: How many sheets were in the stack at first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "743"
+          units:
+            - sheet
+            - sheets
+          trap_values:
+            - value: "213"
+              trap: smaller-from-larger
+              text: Were there more sheets at first, or fewer?
+            - value: "643"
+              trap: missed-carry
+              text: Do the tens make a new hundred?
+            - value: "733"
+              trap: missed-carry
+              text: Do the ones make a new ten?
+            - value: "734"
+              trap: swapped-digits
+              text: Right digits. Now check their places.
+    simpler_case: Tam gives away 38 shells. Now he has 47 shells. How many shells did he have at first?
+leading_question: Did the stack get bigger or smaller this week?
+techniques:
+  - work-backwards
+  - ones-first
+leak_phrases:
+  - "743 sheets"
+  - seven hundred and forty-three
+  - "475 + 268"
+solution:
+  - text: "Put the used sheets back on the stack: add 475 and 268. Ones: 5 + 8 = 13. Write 3, and 1 ten goes over. Tens: 7 + 6 + 1 = 14. Write 4, and 1 hundred goes over. Hundreds: 4 + 2 + 1 = 7. So 743 sheets were in the stack at first."
+  - picture: pictures/missing-digits-printer-paper-stack-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 4, 7, 5. The 2nd number: 2, 6, 8. The sum: 7, 4, 3. Small carried digits stand above the columns: 1 above the tens and 1 above the hundreds."
+    width: 208
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 2

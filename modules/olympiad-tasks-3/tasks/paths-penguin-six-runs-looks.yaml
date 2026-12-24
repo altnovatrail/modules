@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-penguin-six-runs-looks
+statement:
+  - text: The penguin looks the way its triangle points. Green arrows are steps ahead, and bent arrows are turns on the spot. The penguin does all the runs of the frame first, and then the commands after it. At the end it stands still and looks straight ahead. What does it see first?
+  - picture: pictures/paths-penguin-six-runs-looks.png
+    alt: "A board of 6 rows and 6 columns. The penguin stands at row 5, column 3, facing right. A ship at row 6, column 2; a snowman at row 2, column 1; a fir tree at row 5, column 6; a tent at row 1, column 5; a fish at row 1, column 2. The program, read from the left: repeat 6 times (step forward, step forward, turn left, step forward), step forward, step forward, turn left."
+    width: 640
+    height: 360
+unknown: The first thing straight ahead of the penguin when the program has ended.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ship
+          - Snowman
+          - Fir tree
+          - Tent
+          - Fish
+        check:
+          kind: choice
+          key: Ship
+          trap_values:
+            - value: Snowman
+              trap: way-not-turned
+              text: Do every run, then every command after them.
+            - value: Fir tree
+              trap: frame-once
+              text: Count the runs of the frame again.
+            - value: Tent
+              trap: frame-once
+              text: It comes home, but more runs follow.
+            - value: Fish
+              trap: wrong-way-turn
+              text: "Turn your sheet: which side is its left?"
+    simpler_case: A toy train goes round a track with 4 equal sides. The station is at one corner. The train leaves the station and stops after 7 sides. How many sides has it gone since it last passed the station?
+leading_question: Where does the penguin stand after each of the first runs, and which way does it look?
+techniques:
+  - look-for-pattern
+  - point
+leak_phrases:
+  - sees the ship
+  - the ship first
+solution:
+  - text: "Draw the first runs of the frame. Run 1 takes the penguin right 2 and up 1, and it looks up. Run 2 takes it up 2 and left 1, and it looks left. Run 3 takes it left 2 and down 1. Run 4 takes it down 2 and right 1: it is back at its start and looks right, as at first. So 4 runs change nothing, and 6 − 4 = 2 runs are left to do. After run 2 it looks left. Two more steps take it left 2, and the turn left makes it look down the page. The first thing below it is the ship."
+  - picture: pictures/paths-penguin-six-runs-looks-solution.png
+    alt: "A board of 6 rows and 6 columns. The penguin stands at row 5, column 3, facing right. A ship at row 6, column 2; a snowman at row 2, column 1; a fir tree at row 5, column 6; a tent at row 1, column 5; a fish at row 1, column 2. A red line with an arrow goes from the penguin through row 5, column 4, then row 5, column 5, then row 4, column 5, then row 3, column 5, then row 2, column 5, then row 2, column 4, then row 2, column 3 to row 2, column 2. The program, read from the left: repeat 2 times (step forward, step forward, turn left, step forward), step forward, step forward, turn left."
+    width: 640
+    height: 360
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 5

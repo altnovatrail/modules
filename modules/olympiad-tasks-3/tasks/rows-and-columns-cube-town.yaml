@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-cube-town
+statement:
+  - text: Zara builds a toy town. Each row and each column has towers of 1, 2, 3 and 4 cubes, one of each. A number at the edge says how many towers you see from that side. A taller tower hides all the lower ones behind it. How many cubes does the tower at the question mark have?
+  - picture: pictures/rows-and-columns-cube-town.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: ?, empty, empty, empty. Numbers outside the grid: above the columns, from the left, none, none, 1, none; below the columns, from the left, none, none, 2, 2; on the right of the rows, from the top, none, 4, none, none."
+    width: 333
+    height: 366
+givens:
+  - Each row has towers of 1, 2, 3 and 4 cubes
+  - Each column has towers of 1, 2, 3 and 4 cubes
+  - An edge number says how many towers you see from there
+  - A taller tower hides the lower ones behind it
+unknown: The number of cubes in the tower at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: reversed-relation
+              text: Look at the last column from below.
+            - value: "3"
+              trap: ignored-condition
+              text: Use the number under the third column.
+            - value: "4"
+              trap: half-checked
+              text: It fits the row. Check its column too.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Use the numbers at the bottom as well.
+    simpler_case: Three trees stand in a line. They are 5, 6 and 7 metres tall. A taller tree hides the lower ones behind it. From the left end Amira sees all three trees. How tall is the tree in the middle?
+leading_question: From which side can you see every tower of a line?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - a tower of one cube
+  - "1 is left for"
+  - it has one cube
+  - just one cube
+solution:
+  - text: "From the right you see all 4 towers of the second row. So from the right they grow 1, 2, 3, 4, and that row starts on the left with 4. In the third column you see 1 tower from the top, so the top one is 4. From the bottom you see 2: the bottom tower and the 4. If the bottom tower were 1 or 2, you would see the 3 as well. So it is 3. In the last column you also see 2 from the bottom. The bottom tower there is not 4, or you would see only 1. The 1 of that column is in the second row, and the bottom row has its 3. So that corner tower is 2. The bottom row now has 3 and 2, so 1 or 4 is left for the question mark. The first column has its 4 in the second row. So the tower at the question mark has 1 cube."
+  - picture: pictures/rows-and-columns-cube-town-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 1, 4, 3. Row 2 from the left: 4, 3, 2, 1. Row 3 from the left: 3, 2, 1, 4. Row 4 from the left: 1, 4, 3, 2. Numbers outside the grid: above the columns, from the left, none, none, 1, none; below the columns, from the left, none, none, 2, 2; on the right of the rows, from the top, none, 4, none, none."
+    width: 333
+    height: 366
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 5

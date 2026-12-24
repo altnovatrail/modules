@@ -279,12 +279,20 @@ export function ending(text: string): string {
 const named = (text: string, name: string) =>
   new RegExp(`(?<!\\p{L})${name}(?!\\p{L})`, "u").test(text);
 
-/** The part of a Russian name every form of it begins with: what its nominative and genitive share. */
-export function stemOf(nom: string, gen: string): string {
+/**
+ * The beginnings of a Russian name, one of which each form of it has: what its nominative and
+ * genitive share. A name whose vowel falls out, as Лев and Льва, shares one letter, which marks
+ * nobody: it has two, the nominative and the genitive less its ending, Льв.
+ */
+export function stemsOf(nom: string, gen: string): string[] {
   let i = 0;
   while (i < nom.length && nom[i] === gen[i]) i++;
-  return nom.slice(0, Math.max(i, 2));
+  return i < 2 ? [nom, gen.slice(0, -1)] : [nom.slice(0, i)];
 }
+
+/** Whether a Russian text has a word that begins as a name of the table does in one of its forms. */
+const says = (text: string, stems: readonly string[]) =>
+  new RegExp(`(?<!\\p{L})(?:${stems.join("|")})`, "u").test(text);
 
 /**
  * The rules a translated text breaks against its base's, by the language of each: base in from,
@@ -348,8 +356,7 @@ export function wordingOf(
     const people = base.replaceAll("Dot paper", "dot paper");
     for (const [name, entry] of Object.entries(names)) {
       if (!named(people, name)) continue;
-      const stem = stemOf(entry.ru.nom, entry.ru.gen);
-      if (!new RegExp(`(?<!\\p{L})${stem}`, "u").test(given))
+      if (!says(given, stemsOf(entry.ru.nom, entry.ru.gen)))
         add(
           "translation.names",
           `names ${name}, whom the table of names calls ${entry.ru.nom} (${entry.ru.gen})`,
@@ -357,8 +364,7 @@ export function wordingOf(
     }
     for (const [name, entry] of Object.entries(creatures)) {
       if (!named(base, name)) continue;
-      const stem = lower(stemOf(entry.ru.nom, entry.ru.gen));
-      if (!new RegExp(`(?<!\\p{L})${stem}`, "u").test(lower(given)))
+      if (!says(lower(given), stemsOf(entry.ru.nom, entry.ru.gen).map(lower)))
         add(
           "translation.names",
           `names the creatures ${name}, which the table of names calls ${entry.ru.nom}`,

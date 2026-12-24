@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-box-of-treats
+statement:
+  - text: Ines fills a square box with treats. Every row and every column gets one croissant, one doughnut, one cupcake and one pie. Which treat goes at the question mark?
+  - picture: pictures/rows-and-columns-box-of-treats.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, a cupcake. Row 2 from the left: empty, a cupcake, a croissant, empty. Row 3 from the left: empty, ?, a pie, empty. Row 4 from the left: empty, a doughnut, a cupcake, a croissant."
+    width: 302
+    height: 302
+givens:
+  - Every row has each treat once
+  - Every column has each treat once
+unknown: The treat at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Pie
+          - Cupcake
+          - It cannot be told
+          - Doughnut
+          - Croissant
+        check:
+          kind: choice
+          key: Croissant
+          trap_values:
+            - value: Pie
+              trap: half-checked
+              text: Look along its row as well.
+            - value: Cupcake
+              trap: one-clue-only
+              text: Look up and down its column too.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Use the row and the column together.
+            - value: Doughnut
+              trap: ignored-condition
+              text: There is a doughnut in that column already.
+    simpler_case: A board has three rows and three columns. Every row and every column has a car, a bus and a ship once. An empty place has a car in its row and a ship in its column. What goes there?
+leading_question: Which treats are already in the column of the question mark?
+techniques:
+  - start-where-one-fits
+  - mark-off
+leak_phrases:
+  - the croissant goes
+  - a croissant goes
+  - it needs a croissant
+  - the missing treat is a croissant
+solution:
+  - text: The column of the question mark has a cupcake and a doughnut already. A croissant or a pie can still go there. The row of the question mark has a pie already. So the croissant goes at the question mark.
+  - picture: pictures/rows-and-columns-box-of-treats-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a croissant, a pie, a doughnut, a cupcake. Row 2 from the left: a doughnut, a cupcake, a croissant, a pie. Row 3 from the left: a cupcake, a croissant, a pie, a doughnut. Row 4 from the left: a pie, a doughnut, a cupcake, a croissant."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 1

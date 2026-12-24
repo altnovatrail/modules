@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-bikes-bell-or-basket
+statement:
+  - text: The numbers in the picture count the bikes outside a school. How many of the bikes have a bell, a basket or both?
+  - picture: pictures/attributes-bikes-bell-or-basket.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"a bell\" and an orange circle \"a basket\", overlapping. In \"a bell\" but outside \"a basket\": the number 9. In both \"a bell\" and \"a basket\": the number 4. In \"a basket\" but outside \"a bell\": the number 7. Outside every circle, in the box: the number 5."
+    width: 366
+    height: 254
+unknown: How many bikes have at least one of the two, a bell or a basket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          units:
+            - bike
+            - bikes
+          trap_values:
+            - value: "16"
+              trap: kind-too-narrow
+              text: Bikes with both belong here too.
+            - value: "24"
+              trap: double-count
+              text: Count the bikes with both just once.
+            - value: "13"
+              trap: answered-other-question
+              text: Those are only the bikes with a bell.
+            - value: "25"
+              trap: neither-forgotten
+              text: Some bikes are outside both circles.
+    simpler_case: "3 toy robots have a hat but no flag, and 2 have a flag but no hat. 1 robot has both, and 4 robots have neither. How many robots have a hat, a flag or both?"
+leading_question: Which number counts the bikes with no bell and no basket?
+techniques:
+  - mark-off
+leak_phrases:
+  - "20 bikes"
+  - twenty bikes
+solution:
+  - text: "Look at every part that is inside a circle. 9 bikes have only a bell, 4 have both, and 7 have only a basket. 9 + 4 + 7 = 20. The 5 bikes outside both circles have no bell and no basket, so leave them out. So 20 bikes have a bell, a basket or both."
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 1

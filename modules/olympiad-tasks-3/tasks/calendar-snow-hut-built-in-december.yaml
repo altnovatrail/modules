@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-snow-hut-built-in-december
+statement:
+  - text: The sheet shows the day when Ilse's snow hut melted. She had built the hut on 12 December of the year before. On which day of the week did she build it?
+  - picture: pictures/calendar-snow-hut-built-in-december.png
+    alt: "A torn-off calendar sheet: January, 12, Thursday."
+    width: 164
+    height: 210
+givens:
+  - The sheet shows the day the hut melted
+  - Ilse built it on 12 December of the year before
+unknown: The day of the week when Ilse built her snow hut.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Thursday
+          - Tuesday
+          - Monday
+          - Sunday
+          - Wednesday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Thursday
+              trap: month-length
+              text: December is longer than four whole weeks.
+            - value: Tuesday
+              trap: month-length
+              text: How many days does December have?
+            - value: Sunday
+              trap: reversed-relation
+              text: She built it before it melted. Count back.
+            - value: Wednesday
+              trap: answered-other-question
+              text: That is only the day before it melted.
+    simpler_case: Ravi took down his tent on a Tuesday. He had put it up 10 days before that day. On which day of the week did he put it up?
+leading_question: Which month ends between the two dates, and how many days does it have?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Monday
+  - on a Monday
+solution:
+  - text: "From 12 December to 12 January there are 31 days, for December has 31 days. 4 × 7 = 28, so 31 days are 4 whole weeks and 3 days. Go back from Thursday. The 4 weeks back come to a Thursday again. Three more days back are Wednesday, Tuesday, Monday. Ilse built the hut on Monday."
+  - picture: pictures/calendar-snow-hut-built-in-december-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: December, 12, Monday. Sheet 2: January, 12, Thursday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 2

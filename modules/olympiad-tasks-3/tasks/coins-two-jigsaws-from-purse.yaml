@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-two-jigsaws-from-purse
+statement:
+  - text: Juno buys two jigsaw puzzles for 140 each. Her purse holds one coin of 100 and five coins of 70. It also holds two coins of 20 and six coins of 10. She pays the exact price with as few coins as she can. How many coins does she give?
+givens:
+  - two jigsaw puzzles for 140 each
+  - one coin of 100
+  - five coins of 70
+  - two coins of 20
+  - six coins of 10
+  - she pays the exact price
+unknown: The fewest coins from the purse that pay for both puzzles.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: Those coins do not reach the price yet.
+            - value: "5"
+              trap: greedy-coin
+              text: Now try without the biggest coin.
+            - value: "14"
+              trap: ignored-condition
+              text: The whole purse is more than the price.
+            - value: "6"
+              trap: first-found-not-best
+              text: That pays. Now look for fewer coins.
+    simpler_case: Two balls cost 7 each. Sami has one coin of 10, two coins of 7 and four coins of 1. He pays the exact price. What is the smallest number of coins he can use?
+leading_question: How much must Juno pay for the two puzzles altogether?
+techniques:
+  - try
+  - list-in-order
+leak_phrases:
+  - gives four
+  - "4 coins"
+solution:
+  - text: "Two puzzles cost 140 + 140 = 280. With the coin of 100, 180 is left: 70 + 70 + 20 + 20. That way takes 5 coins. Without the coin of 100, four coins of 70 make 4 × 70 = 280. That way takes 4 coins. Three coins make at most 100 + 70 + 70 = 240, so 3 will not do. Juno gives 4 coins."
+  - picture: pictures/coins-two-jigsaws-from-purse-solution.png
+    alt: "Group 1: 4 yellow coins of 70. Group 2: 1 yellow coin of 100, 2 yellow coins of 70 and 2 yellow coins of 20."
+    width: 518
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 3

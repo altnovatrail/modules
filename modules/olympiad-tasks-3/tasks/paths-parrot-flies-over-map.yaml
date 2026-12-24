@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-parrot-flies-over-map
+statement:
+  - text: A parrot flies over a map. Its triangle shows which way it looks. A green arrow takes it one square ahead, and a bent arrow only turns it. It does the frame as many times as the number says, and then the last two commands. Where does the parrot land?
+  - picture: pictures/paths-parrot-flies-over-map.png
+    alt: "A board of 6 rows and 5 columns. The parrot stands at row 4, column 4, facing down. A castle at row 1, column 3; a tent at row 6, column 2; a house at row 3, column 3; an island at row 2, column 4; a mountain at row 2, column 3. The program, read from the left: repeat 3 times (step forward, turn right, step forward, step forward), turn left, step forward."
+    width: 584
+    height: 360
+unknown: What is on the square where the parrot lands.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Castle
+          - Tent
+          - House
+          - Island
+          - Mountain
+        check:
+          kind: choice
+          key: Castle
+          trap_values:
+            - value: Tent
+              trap: frame-once
+              text: Look at the number on the frame.
+            - value: House
+              trap: wrong-way-turn
+              text: Which way does the last arrow bend?
+            - value: Island
+              trap: way-not-turned
+              text: It turns before its last step.
+            - value: Mountain
+              trap: skipped-a-step
+              text: Go on after the frame.
+    simpler_case: Lily looks at a lake. A bridge is on her right, a forest is behind her, and a field is on her left. She turns right 3 times, then she turns left once and walks ahead. What does she walk towards?
+leading_question: The parrot looks down at first. Where is it after the first run?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - the castle
+  - lands on the castle
+solution:
+  - text: "At first the parrot looks down, so its right is the left side of the page. Run 1: down 1, a turn, left 2. Now it looks left. Run 2: left 1, a turn, up 2. Now it looks up. Run 3: up 1, a turn, right 2. Now it looks right. The frame is done. The parrot turns left on the spot and looks up again. The last step takes it up 1, to the castle."
+  - picture: pictures/paths-parrot-flies-over-map-solution.png
+    alt: "A board of 6 rows and 5 columns. The parrot stands at row 4, column 4, facing down. A castle at row 1, column 3; a tent at row 6, column 2; a house at row 3, column 3; an island at row 2, column 4. A red line with an arrow goes from the parrot through row 5, column 4, then row 5, column 3, then row 5, column 2, then row 5, column 1, then row 4, column 1, then row 3, column 1, then row 2, column 1, then row 2, column 2, then row 2, column 3 to row 1, column 3. The program, read from the left: repeat 3 times (step forward, turn right, step forward, step forward), turn left, step forward."
+    width: 584
+    height: 360
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 3

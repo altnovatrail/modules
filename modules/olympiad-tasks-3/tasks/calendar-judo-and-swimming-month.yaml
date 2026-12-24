@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-judo-and-swimming-month
+statement:
+  - text: In a month of 31 days, Enzo goes to judo every Thursday and swims every Friday. He goes to judo five times, but he swims only four times. On which day of the week is the 1st of this month?
+givens:
+  - The month has 31 days
+  - It has five Thursdays
+  - It has four Fridays
+unknown: The day of the week of the 1st of the month.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Wednesday
+          - Thursday
+          - Tuesday
+          - Sunday
+          - Friday
+        check:
+          kind: choice
+          key: Tuesday
+          trap_values:
+            - value: Wednesday
+              trap: month-length
+              text: How many days come after four whole weeks?
+            - value: Thursday
+              trap: off-by-one
+              text: Would Friday come only four times then?
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Go back by the days left, not weeks.
+            - value: Friday
+              trap: answered-other-question
+              text: That is the day when Enzo swims.
+    simpler_case: Ilya's camp lasts 9 days. Two of its days are Sundays, but only one is a Monday. On which day of the week does the camp begin?
+leading_question: Which dates of the month come after the 28th?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - Tuesday
+  - Tuesdays
+solution:
+  - text: "31 days are 4 whole weeks and 3 days. In the 4 weeks each weekday comes four times. The 3 days left over are the 29th, 30th and 31st, and only their weekdays come five times. Thursday is one of them, but Friday, the day after it, is not. So Thursday is the last of the three, the 31st. Then the 30th is a Wednesday and the 29th is a Tuesday. The 29th is 4 whole weeks after the 1st, so the 1st is a Tuesday too."
+  - picture: pictures/calendar-judo-and-swimming-month-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Tuesday, and the dates follow in order, a row for each week, up to the 31st. The 3rd is coloured yellow. The 10th is coloured yellow. The 17th is coloured yellow. The 24th is coloured yellow. The 31st is coloured yellow. The 4th is coloured blue. The 11th is coloured blue. The 18th is coloured blue. The 25th is coloured blue."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 4

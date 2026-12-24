@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-phone-rings-slow-clock
+statement:
+  - text: "Olu's phone rings. It is Grandma, and the right time is 5:08. The clock in Olu's room is 23 minutes slow. What does that clock show when the phone rings?"
+givens:
+  - "The phone rings at 5:08, the right time"
+  - The clock in Olu's room is 23 minutes slow
+unknown: The time on the clock in Olu's room.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5:31"
+          - "5:45"
+          - "4:85"
+          - "5:00"
+          - "4:45"
+        check:
+          kind: choice
+          key: "4:45"
+          trap_values:
+            - value: "5:31"
+              trap: reversed-relation
+              text: Is a slow clock ahead or behind?
+            - value: "5:45"
+              trap: past-sixty
+              text: "Back past a whole hour: an earlier hour."
+            - value: "4:85"
+              trap: hour-as-hundred
+              text: No clock shows so many minutes.
+            - value: "5:00"
+              trap: stopped-early
+              text: There are some more minutes to go back.
+    simpler_case: "Suri's watch is 10 minutes slow. The right time is 2:05. What does her watch show?"
+leading_question: Is a slow clock behind the right time or ahead of it?
+techniques:
+  - through-the-hour
+  - draw
+leak_phrases:
+  - "4:45"
+  - quarter to 5
+  - quarter to five
+solution:
+  - text: "The clock is slow, so it is behind the right time. It shows the time 23 minutes before 5:08. 8 minutes back is 5:00, and 23 − 8 = 15. 15 minutes before 5:00 is 4:45. The clock in Olu's room shows 4:45."
+  - picture: pictures/clocks-phone-rings-slow-clock-solution.png
+    alt: "3 clocks in a row, each with the numbers 1 to 12. Clock 1: the minute hand points between 1 and 2, at minute 8, the hour hand is between 5 and 6. Clock 2: the minute hand points at 12, the hour hand points at 5. Clock 3: the minute hand points at 9, the hour hand is between 4 and 5."
+    width: 556
+    height: 202
+skills:
+  primary:
+    - clocks
+band: grade-3
+difficulty: 3

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/sure-to-get.reference.json:
+# edit the source and build again, never this file.
+id: sure-to-get-board-game-counters
+statement:
+  - text: Zuri sets up a board game. She needs 4 black counters, 3 red counters and 1 white counter. The bag holds 9 black, 6 red and 5 white counters. She reads the rules and takes counters out without looking. What is the smallest number of counters that is sure to be enough for the game?
+givens:
+  - the bag holds 9 black, 6 red and 5 white counters
+  - the game needs 4 black, 3 red and 1 white
+unknown: The smallest number of counters that is sure to hold 4 black, 3 red and 1 white.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "17"
+          units:
+            - counter
+            - counters
+          trap_values:
+            - value: "8"
+              trap: lucky-case
+              text: Many of them may share one colour.
+            - value: "20"
+              trap: number-from-text
+              text: She can stop before the bag is empty.
+            - value: "15"
+              trap: wrong-worst
+              text: Could another colour keep her waiting longer?
+            - value: "16"
+              trap: stopped-early
+              text: One colour could still be short.
+    simpler_case: A bowl holds 5 red and 3 blue beads. Tom needs 2 red beads and 1 blue bead. He takes beads without looking. How many must he take to be sure?
+leading_question: Could Zuri hold a lot of counters and still not be able to play?
+techniques:
+  - worst-case
+  - draw
+  - try
+leak_phrases:
+  - seventeen counters
+  - "17 counters"
+solution:
+  - text: "The counters can fall short in three ways. Short of black: only 3 black, with all 6 red and all 5 white, 3 + 6 + 5 = 14. Short of red: only 2 red, with all 9 black and all 5 white, 2 + 9 + 5 = 16. Short of white: no white, with all 9 black and all 6 red, 9 + 6 = 15. The largest of these is 16, so 16 counters may still not be enough. With one more, no colour can be short. 16 + 1 = 17 counters."
+  - picture: pictures/sure-to-get-board-game-counters-solution.png
+    alt: "2 groups, from left to right: group unlucky with 9 black balls, 5 white balls and 2 red balls; group next with 1 red ball."
+    width: 410
+    height: 198
+skills:
+  primary:
+    - sure-to-get
+band: grade-3
+difficulty: 5

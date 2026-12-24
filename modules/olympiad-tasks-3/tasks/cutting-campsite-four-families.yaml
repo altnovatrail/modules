@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/cutting.tasks.json:
+# edit the source and build again, never this file.
+id: cutting-campsite-four-families
+statement:
+  - text: Four families camp on this field, each in its own tent. They share the field along the lines. Every family gets a part with one tent. The parts have the same shape and size, but they may lie turned round. Which picture is right?
+  - picture: pictures/cutting-campsite-four-families.png
+    alt: "A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2."
+    width: 248
+    height: 307
+  - picture: pictures/cutting-campsite-four-families-options.png
+    alt: "(A) A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 4 parts, A to D. Part A: row 1: columns 2 to 4; row 2: column 3. Part B: row 2: column 2; row 3: columns 1 and 2; row 4: column 2. Part C: row 2: column 4; row 3: columns 3 and 4; row 4: column 4. Part D: row 4: column 3; row 5: columns 2 to 4. (B) A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 4 parts, A to D. Part A: row 1: column 2; row 2: column 2; row 3: columns 1 and 2. Part B: row 1: columns 3 and 4; row 2: columns 3 and 4; row 3: column 3. Part C: row 3: column 4; row 4: columns 3 and 4; row 5: column 4. Part D: row 4: column 2; row 5: columns 2 and 3. (C) A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 3 parts, A to C. Part A: row 1: columns 2 to 4; row 2: columns 2 to 4. Part B: row 3: columns 1 to 4. Part C: row 4: columns 2 to 4; row 5: columns 2 to 4. (D) A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 4 parts, A to D. Part A: row 1: column 2; row 2: column 2; row 3: columns 1 and 2. Part B: row 1: columns 3 and 4; row 2: columns 3 and 4. Part C: row 3: columns 3 and 4; row 4: columns 3 and 4. Part D: row 4: column 2; row 5: columns 2 to 4. (E) A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 4 parts, A to D. Part A: row 1: column 2; row 2: column 2; row 3: columns 1 and 2. Part B: row 1: columns 3 and 4; row 2: column 3; row 3: column 3. Part C: row 2: column 4; row 3: column 4; row 4: columns 3 and 4. Part D: row 4: column 2; row 5: columns 2 to 4."
+    width: 814
+    height: 174
+unknown: Which picture gives each family the same shape and one tent.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Same shapes. Now look at the tents.
+            - value: B
+              trap: wrong-shape
+              text: Count the squares of every part.
+            - value: C
+              trap: stopped-early
+              text: Count the families, then the parts.
+            - value: D
+              trap: half-checked
+              text: Each has a tent. Same shape too?
+    simpler_case: A row of 9 squares has a flag on squares 1, 5 and 9. It is cut into three parts of one shape, with one flag each. How many squares does each part have?
+leading_question: What must there be in every part?
+techniques:
+  - count-in-order
+  - try
+  - mark-off
+leak_phrases:
+  - E is right
+  - picture E
+solution:
+  - text: "The field has 3 + 3 + 4 + 3 + 3 = 16 squares, and 16 ÷ 4 = 4, so each part has 4 squares. C has only three parts. In B the parts are not all of 4 squares. In D two parts are square blocks and two are not. In A all four parts have one shape, but the top part has two tents and the part on the left has none. In E each part is 3 squares in a row with 1 more square at one end. Some lie turned round. Turn them back, and all four lie exactly on one another. Each part has one tent. Picture E is right."
+  - picture: pictures/cutting-campsite-four-families-solution.png
+    alt: "A figure on squared paper of 16 squares, in 5 rows and 4 columns of squares counted from the top left: row 1: columns 2 to 4; row 2: columns 2 to 4; row 3: columns 1 to 4; row 4: columns 2 to 4; row 5: columns 2 to 4. Cuts may run along the grid lines. Tents stand in row 1, column 2; row 1, column 4; row 3, column 4; and row 5, column 2. A thick line cuts the figure into 4 parts, A to D. Part A: row 1: column 2; row 2: column 2; row 3: columns 1 and 2. Part B: row 1: columns 3 and 4; row 2: column 3; row 3: column 3. Part C: row 2: column 4; row 3: column 4; row 4: columns 3 and 4. Part D: row 4: column 2; row 5: columns 2 to 4."
+    width: 248
+    height: 307
+skills:
+  primary:
+    - cutting
+band: grade-3
+difficulty: 4

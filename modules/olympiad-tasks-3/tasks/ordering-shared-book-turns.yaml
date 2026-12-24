@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-shared-book-turns
+statement:
+  - text: Five friends read the same book, one after another. Sana reads it after Rhys. Olu reads it after Kemi. Dina reads it before Rhys. Sana reads it after Olu. Rhys reads it before Kemi. The first reader has turn 1. Which turn does Olu have?
+givens:
+  - Sana reads after Rhys
+  - Olu reads after Kemi
+  - Dina reads before Rhys
+  - Sana reads after Olu
+  - Rhys reads before Kemi
+unknown: Which turn Olu has to read the book.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "3"
+              trap: off-by-one
+              text: Count Olu's own turn too.
+            - value: "2"
+              trap: wrong-end
+              text: Count the turns from the first reader.
+            - value: "1"
+              trap: reversed-relation
+              text: Olu reads the book after Kemi.
+            - value: "5"
+              trap: ignored-condition
+              text: Someone still reads the book after Olu.
+    simpler_case: Nell, Tom and Ivy sing one after another. Ivy sings after Tom. Nell sings after Ivy. Who sings second?
+leading_question: Who reads the book before Rhys?
+techniques:
+  - chain
+  - act-it-out
+leak_phrases:
+  - Olu has turn 4
+  - Olu is fourth
+  - turn four
+  - turn 4
+solution:
+  - text: "Dina reads before Rhys, and Rhys reads before Kemi: Dina, Rhys, Kemi. Olu reads after Kemi: Dina, Rhys, Kemi, Olu. Sana reads after Olu: Dina, Rhys, Kemi, Olu, Sana. In this line Sana reads after Rhys too, so every clue is true. Three friends read before Olu, so Olu has turn 4."
+  - picture: pictures/ordering-shared-book-turns-solution.png
+    alt: "5 things in a row, from left to right: a girl (Dina), a boy (Rhys), a girl (Kemi), a boy (Olu), a girl (Sana)."
+    width: 468
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 2

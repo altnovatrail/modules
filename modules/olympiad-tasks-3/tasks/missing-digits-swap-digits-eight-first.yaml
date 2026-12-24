@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-swap-digits-eight-first
+statement:
+  - text: Uma writes a two-digit number that starts with 8. She swaps its two digits and gets a smaller number. She takes the smaller number away from the bigger one. The answer is 27. What is the last digit of her first number?
+givens:
+  - the first number starts with 8
+  - the second number has the same two digits, swapped
+  - the answer of the take-away is 27
+unknown: The last digit of the number that starts with 8.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "1"
+              trap: smaller-from-larger
+              text: Which digit is on top in the ones?
+            - value: "2"
+              trap: swapped-digits
+              text: That digit is in the answer.
+            - value: "6"
+              trap: missed-carry
+              text: The ones took a ten. Is it gone?
+            - value: "7"
+              trap: missed-carry
+              text: That ten is taken away, not added.
+    simpler_case: Bo writes a two-digit number that starts with 3. Then he swaps its two digits. Both numbers together make 77. What is the last digit of his first number?
+leading_question: Where does the 8 stand in the second number?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - "85 − 58"
+  - the hidden digit is 5
+  - first number is 85
+solution:
+  - text: "Write it in columns: 8 and the hidden digit on top, and under them the hidden digit and 8. In the ones, the hidden digit minus 8 must end in 7. No digit is big enough, so take one ten. Then 10 and the hidden digit, minus 8, make 7. 15 − 8 = 7, so the hidden digit is 5. Check the tens: 7 tens are left, and 7 − 5 = 2. So 85 − 58 = 27. The last digit of her first number is 5."
+  - picture: pictures/missing-digits-swap-digits-eight-first-solution.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: 8, 5. The number taken away: 5, 8. The difference: 2, 7."
+    width: 162
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 3

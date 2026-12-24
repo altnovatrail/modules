@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-shell-two-truths-and-two-lies
+statement:
+  - text: "One of four children has a shell. They stand in this order: Yan, Ema, Ike, Fay. Two of them tell the truth and two of them lie. Yan says that Fay has the shell. Ema says that Yan has it. Ike says that a child next to him has it. Fay says that Yan does not have it. Who has the shell?"
+givens:
+  - One of the four has the shell.
+  - They stand in the order Yan, Ema, Ike, Fay.
+  - Two tell the truth and two lie.
+  - Yan says that Fay has the shell.
+  - Ema says that Yan has the shell.
+  - Ike says that a child next to him has the shell.
+  - Fay says that Yan does not have the shell.
+unknown: Which of the four children has the shell.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Yan
+          - Ema
+          - Ike
+          - Fay
+          - It cannot be told
+        check:
+          kind: choice
+          key: Ema
+          trap_values:
+            - value: Yan
+              trap: trusted-a-liar
+              text: Count who is right if Yan has it.
+            - value: Ike
+              trap: rule-unchecked
+              text: Would two of them be right then?
+            - value: Fay
+              trap: trusted-a-liar
+              text: If Yan is right, is Ike right too?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Now look at Yan and Ike.
+    simpler_case: A key is in a red, a blue or a green box. The red box's note says the key is here. The blue box's note says it is not in the red box. The green box's note says it is here. Exactly two notes are true. Where is the key?
+leading_question: Which two children speak about Yan?
+techniques:
+  - sure-first
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Ema has the shell
+  - Ike and Fay tell the truth
+  - Yan and Ema lie
+solution:
+  - text: "In the picture, a knight is a child who tells the truth. Ema says that Yan has the shell. Fay says that Yan does not. These are opposites, so exactly one of these two is right. Two of the four tell the truth, so exactly one of Yan and Ike is right too. If Yan is right, Fay has the shell. But Fay stands next to Ike, so Ike is right as well. That is one too many. So Yan is wrong and Ike is right. The shell is with a child next to Ike: Ema or Fay. Yan is wrong, so it is not Fay. Check: with Ema, only Ike and Fay are right. Ema has the shell."
+  - picture: pictures/true-and-false-shell-two-truths-and-two-lies-solution.png
+    alt: "4 people in a row, left to right: Yan, a child; Ema, a child; Ike, a child; Fay, a child. One of them has the shell. Each is a knight, who always tells the truth, or a liar, who always lies. Yan says: \"Fay has the shell.\" Ema says: \"Yan has the shell.\" Ike says: \"A neighbour of mine has the shell.\" Fay says: \"Yan does not have the shell.\""
+    width: 640
+    height: 264
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 3

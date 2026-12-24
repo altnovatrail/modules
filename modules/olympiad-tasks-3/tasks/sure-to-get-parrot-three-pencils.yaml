@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/sure-to-get.reference.json:
+# edit the source and build again, never this file.
+id: sure-to-get-parrot-three-pencils
+statement:
+  - text: "Bea is drawing a parrot in three colours: green, yellow and blue. Her bag holds 9 green, 4 yellow and 6 blue pencils. She watches the parrot and takes pencils out without looking. How many must she take to be sure that she has all three colours?"
+givens:
+  - "9 green pencils"
+  - "4 yellow pencils"
+  - "6 blue pencils"
+  - all three colours are needed
+unknown: How many pencils Bea must take to be sure of a green, a yellow and a blue one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - pencil
+            - pencils
+          trap_values:
+            - value: "10"
+              trap: ignored-condition
+              text: The parrot needs three colours, not only two.
+            - value: "15"
+              trap: stopped-early
+              text: One colour could still be missing.
+            - value: "3"
+              trap: lucky-case
+              text: The first pencils may share a colour.
+            - value: "14"
+              trap: wrong-worst
+              text: Could a different colour stay away longer?
+    simpler_case: A tin holds 3 red and 5 white counters. Tom wants one counter of each colour. He takes counters without looking. How many must he take to be sure?
+leading_question: Could Bea hold many pencils and still miss a colour?
+techniques:
+  - worst-case
+  - draw
+  - try
+leak_phrases:
+  - sixteen pencils
+  - "16 pencils"
+solution:
+  - text: "Leave out each colour in turn and see how many pencils can come without it. Without green: 4 + 6 = 10. Without blue: 9 + 4 = 13. Without yellow: 9 + 6 = 15. So the unluckiest 15 pencils are all green and blue. Then only yellow pencils are left in the bag, and the next one must be yellow. 15 + 1 = 16 pencils."
+  - picture: pictures/sure-to-get-parrot-three-pencils-solution.png
+    alt: "2 groups, from left to right: group unlucky with 9 green balls and 6 blue balls; group next with 1 yellow ball."
+    width: 366
+    height: 198
+skills:
+  primary:
+    - sure-to-get
+band: grade-3
+difficulty: 2

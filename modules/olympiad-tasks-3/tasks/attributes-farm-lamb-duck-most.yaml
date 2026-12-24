@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-farm-lamb-duck-most
+statement:
+  - text: "31 children came to a farm one morning. The farmer let 14 of them feed a lamb and 9 of them feed a duck. What is the largest number of children who could have fed neither?"
+givens:
+  - There are 31 children.
+  - "14 children fed a lamb."
+  - "9 children fed a duck."
+unknown: The most children who could have fed neither animal.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "17"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "8"
+              trap: shared-once
+              text: One child could have fed both animals.
+            - value: "22"
+              trap: reversed-relation
+              text: Some of those children fed a lamb.
+            - value: "5"
+              trap: answered-other-question
+              text: Those children fed a lamb but no duck.
+            - value: "9"
+              trap: answered-other-question
+              text: Those are the children who fed a duck.
+    simpler_case: There are 10 cups on a table. 4 of the cups are big, and 3 are blue. What is the largest number of cups that could be neither big nor blue?
+leading_question: Do we know how many children fed both animals?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - "17 children"
+  - seventeen children
+solution:
+  - text: "Draw one circle for the lamb and one for the duck. The children who fed neither are outside both circles. The 14 children who fed a lamb are always inside. So at most 31 − 14 = 17 children can be outside. Can it be 17? Let all 9 children who fed a duck be among the 14 who fed a lamb. Then 14 − 9 = 5 children fed only a lamb, and 5 + 9 = 14 children are inside. The other 17 fed neither, so it works. The largest number is 17 children."
+  - picture: pictures/attributes-farm-lamb-duck-most-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"fed a lamb\" and an orange circle \"fed a duck\", overlapping. In \"fed a lamb\" but outside \"fed a duck\": the number 5. In both \"fed a lamb\" and \"fed a duck\": the number 9. In \"fed a duck\" but outside \"fed a lamb\": the number 0. Outside every circle, in the box: the number 17."
+    width: 385
+    height: 254
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 4

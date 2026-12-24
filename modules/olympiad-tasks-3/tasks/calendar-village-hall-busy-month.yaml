@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-village-hall-busy-month
+statement:
+  - text: A month has 31 days. The village hall holds a market every Tuesday, a play every Thursday and a dance every Sunday. That makes five markets, four plays and four dances in the month. On which day of the week is the 1st of the month?
+givens:
+  - The month has 31 days
+  - It has five Tuesdays
+  - It has four Thursdays
+  - It has four Sundays
+unknown: The day of the week of the 1st of the month.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunday
+          - Friday
+          - Tuesday
+          - Thursday
+          - Monday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Sunday
+              trap: off-by-one
+              text: Would there be only four dances then?
+            - value: Friday
+              trap: quotient-for-rest
+              text: Go back by the days left, not weeks.
+            - value: Tuesday
+              trap: off-by-one
+              text: Would there be only four plays then?
+            - value: Thursday
+              trap: answered-other-question
+              text: That is the day of the plays.
+    simpler_case: A fair lasts 10 days. Two of its days are Fridays, but only one is a Saturday. On which day of the week does the fair begin?
+leading_question: If a month of 31 days began on a Wednesday, which days would come five times?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - Monday
+  - Mondays
+solution:
+  - text: "31 days are 4 whole weeks and 3 days. So the weekdays of the 1st, 2nd and 3rd come five times, and all the others come four times. Tuesday comes five times, so it is the 1st, the 2nd or the 3rd. If Tuesday is the 1st, then Thursday is the 3rd and comes five times too, but it comes only four times. If Tuesday is the 3rd, then Sunday is the 1st and comes five times too, but it comes only four times. So Tuesday is the 2nd, and the 1st is a Monday."
+  - picture: pictures/calendar-village-hall-busy-month-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Monday, and the dates follow in order, a row for each week, up to the 31st. The 2nd is coloured yellow. The 9th is coloured yellow. The 16th is coloured yellow. The 23rd is coloured yellow. The 30th is coloured yellow. The 4th is coloured blue. The 11th is coloured blue. The 18th is coloured blue. The 25th is coloured blue. The 7th is coloured green. The 14th is coloured green. The 21st is coloured green. The 28th is coloured green."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 5

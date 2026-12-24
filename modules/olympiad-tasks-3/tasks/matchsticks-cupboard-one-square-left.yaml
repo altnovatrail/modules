@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-cupboard-one-square-left
+statement:
+  - text: Wren laid a cupboard with sticks. Now she takes sticks away until exactly one whole square is left. That square may be small or big. What is the fewest sticks she can take?
+  - picture: pictures/matchsticks-cupboard-one-square-left.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 2 matches end to end from (0, 0) to (2, 0); 2 matches end to end from (0, 1) to (2, 1); 2 matches end to end from (0, 2) to (2, 2); 2 matches end to end from (0, 3) to (2, 3). Standing upright: 3 matches end to end from (0, 0) to (0, 3); 3 matches end to end from (1, 0) to (1, 3); 3 matches end to end from (2, 0) to (2, 3)."
+    width: 140
+    height: 190
+givens:
+  - Exactly one whole square is left, small or big.
+  - Wren takes as few sticks as she can.
+unknown: The fewest sticks Wren can take so that one whole square is left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - stick
+            - sticks
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: Count again how many whole squares are left.
+            - value: "4"
+              trap: first-found-not-best
+              text: That can work. Can fewer sticks do it?
+            - value: "7"
+              trap: double-count
+              text: One stick can break several squares at once.
+            - value: "5"
+              trap: first-found-not-best
+              text: Try sticks that are sides of more squares.
+    simpler_case: Taro lays 3 squares in a row with sticks. Two squares side by side have one stick between them. He wants exactly one whole square to be left. What is the fewest sticks he can take?
+leading_question: How many whole squares does the cupboard have at first, small and big?
+techniques:
+  - mark-off
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - three sticks
+  - "3 sticks"
+solution:
+  - text: "At first there are 8 whole squares: 6 small ones and 2 bigger ones, 2 by 2. A stick inside the cupboard breaks 2 small squares and at most 1 bigger one. An outer stick breaks 1 small square and at most 2 bigger ones. So one stick breaks at most 3 squares, and 2 sticks break at most 6. Then 8 − 6 = 2 squares or more are left, and that is too many. 3 sticks are enough. The stick between the two top squares breaks both of them. The stick under the left middle square breaks it, the square below it and the upper bigger one. The stick above the right middle square breaks it and the lower bigger one. Only the bottom right small square is left. Wren takes 3 sticks."
+  - picture: pictures/matchsticks-cupboard-one-square-left-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 2 matches end to end from (0, 0) to (2, 0); one match from (0, 1) to (1, 1); one match from (1, 2) to (2, 2); 2 matches end to end from (0, 3) to (2, 3). Standing upright: 3 matches end to end from (0, 0) to (0, 3); 2 matches end to end from (1, 1) to (1, 3); 3 matches end to end from (2, 0) to (2, 3). Empty places drawn dashed, with no match in them: from (1, 1) to (2, 1); from (0, 2) to (1, 2); from (1, 0) to (1, 1)."
+    width: 140
+    height: 190
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 4

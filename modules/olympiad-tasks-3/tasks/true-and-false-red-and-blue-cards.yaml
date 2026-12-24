@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-red-and-blue-cards
+statement:
+  - text: In a game, five children each hold a red or a blue card. With a red card you always tell the truth. With a blue card you always lie. Ana says that Cy lies. Ben says that Dot lies. Cy says that Ana lies. Dot says that Ben lies. Eva says that exactly one child holds a red card. How many children hold a red card?
+givens:
+  - A child with a red card always tells the truth.
+  - A child with a blue card always lies.
+  - Ana says that Cy lies.
+  - Ben says that Dot lies.
+  - Cy says that Ana lies.
+  - Dot says that Ben lies.
+  - Eva says that exactly one child holds a red card.
+unknown: How many of the five children hold a red card.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "0"
+              trap: rule-unchecked
+              text: Then what Ana says would be true.
+            - value: "1"
+              trap: trusted-a-liar
+              text: Eva may hold a blue card.
+            - value: "3"
+              trap: answered-other-question
+              text: That counts the blue cards.
+            - value: "4"
+              trap: trusted-a-liar
+              text: Ana and Cy cannot both be right.
+    simpler_case: Lia, Tom and Rio each always tell the truth or always lie. Lia says that Tom lies. Tom says that Lia lies. Rio says that nobody lies. Who is sure to be lying?
+leading_question: Who does Ana speak about, and who does that child speak about?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - two red cards
+  - "2 red cards"
+  - two children hold a red card
+  - "2 children hold a red card"
+  - Eva lies
+solution:
+  - text: "The picture calls a child with a red card a knight and a child with a blue card a liar. Ana and Cy each say that the other lies. If Ana tells the truth, Cy lies. If Ana lies, Cy tells the truth. So exactly one of these two holds a red card. In the same way, exactly one of Ben and Dot holds a red card. That makes 2 red cards already. Eva says there is exactly one, so Eva lies and holds a blue card. We cannot tell who holds the red cards, but we know how many: 1 + 1 = 2. So 2 children hold a red card."
+  - picture: pictures/true-and-false-red-and-blue-cards-solution.png
+    alt: "5 people in a row, left to right: Ana, a child; Ben, a child; Cy, a child; Dot, a child; Eva, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Ana says: \"Cy is a liar.\" Ben says: \"Dot is a liar.\" Cy says: \"Ana is a liar.\" Dot says: \"Ben is a liar.\" Eva says: \"Exactly 1 of us is a knight.\""
+    width: 639
+    height: 244
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 3

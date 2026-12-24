@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-bath-mats-two-taken
+statement:
+  - text: Five mats lie in a pile on the floor. Efe takes away the top mat, and then the next one. Which mat is on top of the pile now?
+  - picture: pictures/mirror-and-turn-bath-mats-two-taken.png
+    alt: "5 flat shapes, laid down one after another; each covers what lies under it. A pink rectangle on the left. A green rectangle at the top. A brown rectangle at the bottom. A yellow rectangle at the top right. A blue square on the right. The pink rectangle lies on the brown rectangle and lies under the green rectangle. The green rectangle lies on the pink rectangle and the brown rectangle and lies under the yellow rectangle. The brown rectangle lies under the pink rectangle, the green rectangle, the yellow rectangle and the blue square. The yellow rectangle lies on the green rectangle and the brown rectangle and lies under the blue square. The blue square lies on the brown rectangle and the yellow rectangle."
+    width: 409
+    height: 249
+unknown: The mat that is on top once two mats are gone.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - yellow
+          - pink
+          - brown
+          - blue
+          - green
+        check:
+          kind: choice
+          key: green
+          trap_values:
+            - value: yellow
+              trap: stopped-early
+              text: Efe takes this mat away too.
+            - value: pink
+              trap: one-clue-only
+              text: Look again. Something still lies on this mat.
+            - value: brown
+              trap: reversed-relation
+              text: This mat lies under all the others.
+            - value: blue
+              trap: stopped-early
+              text: This is the first mat that Efe takes.
+    simpler_case: Nell puts a wool hat on a shelf. She puts a straw hat on it, and a sun hat on top. Then she takes one hat off the pile. Which hat is on top now?
+leading_question: Which mat in the picture has nothing lying on it?
+techniques:
+  - work-backwards
+  - act-it-out
+leak_phrases:
+  - green is on top
+  - the green mat is on top
+  - it is green
+solution:
+  - text: Nothing lies on the blue mat, so Efe takes it first. The blue mat lay on yellow. Now nothing lies on yellow, so Efe takes the yellow mat next. Three mats are left. Green lies on pink and on brown, and nothing lies on green. So the green mat is on top now.
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-3
+difficulty: 1

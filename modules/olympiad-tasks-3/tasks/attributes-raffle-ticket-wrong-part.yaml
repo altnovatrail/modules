@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-raffle-ticket-wrong-part
+statement:
+  - text: Ravi sorts the raffle tickets by their numbers. He puts one ticket in the wrong part of the picture. Which ticket is it?
+  - picture: pictures/attributes-raffle-ticket-wrong-part.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"more than 60\" and an orange circle \"ends in 0\", overlapping. In \"more than 60\" but outside \"ends in 0\": 78, 91 and 64. In both \"more than 60\" and \"ends in 0\": 70, 50 and 90. In \"ends in 0\" but outside \"more than 60\": 20 and 60. Outside every circle, in the box: 17 and 35."
+    width: 390
+    height: 286
+unknown: The ticket that is not in the part its number belongs to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "60"
+          - "91"
+          - "50"
+          - "70"
+          - "35"
+        check:
+          kind: choice
+          key: "50"
+          trap_values:
+            - value: "60"
+              trap: half-checked
+              text: A number is not more than itself.
+            - value: "91"
+              trap: answered-other-question
+              text: It passes one test, so check its part.
+            - value: "70"
+              trap: half-checked
+              text: This one passes both tests.
+            - value: "35"
+              trap: neither-forgotten
+              text: A number may stand outside both circles.
+    simpler_case: A box is only for numbers that are more than 10 and end in 5. Joss puts in 15, 45, 5 and 75. Which number does not belong in the box?
+leading_question: What must be true of a number inside each circle?
+techniques:
+  - mark-off
+leak_phrases:
+  - ticket 50
+  - "50 is in the wrong part"
+solution:
+  - text: Test the numbers part by part. 78, 91 and 64 are more than 60 and do not end in 0, so they are right. 20 and 60 end in 0 and are not more than 60, so they are right. 17 and 35 pass no test, so the outside is right for them. In the middle a number must pass both tests. 70 and 90 do. 50 ends in 0, but it is not more than 60. So ticket 50 is in the wrong part.
+  - picture: pictures/attributes-raffle-ticket-wrong-part-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"more than 60\" and an orange circle \"ends in 0\", overlapping. In \"more than 60\" but outside \"ends in 0\": 78, 91 and 64. In both \"more than 60\" and \"ends in 0\": 70 and 90. In \"ends in 0\" but outside \"more than 60\": 20, 60 and 50. Outside every circle, in the box: 17 and 35."
+    width: 390
+    height: 286
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 2

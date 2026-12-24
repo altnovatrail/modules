@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-ice-rink-first-and-last-day
+statement:
+  - text: An ice rink comes to the park for the winter. The first sheet shows its first day, and the second sheet shows its last day. The rink is open every day, on the first and the last day too. How many days is it open?
+  - picture: pictures/calendar-ice-rink-first-and-last-day.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: November, 26. Sheet 2: January, 7."
+    width: 322
+    height: 210
+givens:
+  - The first sheet is the first day
+  - The second sheet is the last day
+  - The rink is open every day, on both of these days too
+unknown: How many days the ice rink is open.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "43"
+          units:
+            - days
+          trap_values:
+            - value: "42"
+              trap: off-by-one
+              text: Count the first and the last day too.
+            - value: "36"
+              trap: past-december
+              text: The rink stays open after December ends.
+            - value: "38"
+              trap: wrong-start
+              text: It opens before December. Count those days too.
+            - value: "44"
+              trap: month-length
+              text: How many days does November have?
+    simpler_case: A street fair begins on 29 April and ends on 2 May. It is open on the first day, on the last day and on each day between them. How many days is it open?
+leading_question: Which whole month lies between the two sheets?
+techniques:
+  - draw
+leak_phrases:
+  - "43 days"
+  - forty-three days
+solution:
+  - text: "Count the open days month by month. November has 30 days. The rink is open on 26, 27, 28, 29 and 30 November, so on 5 days. It is open all through December, which has 31 days. In January it is open from the 1st to the 7th, so on 7 days. 5 + 31 + 7 = 43. The rink is open for 43 days."
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 3

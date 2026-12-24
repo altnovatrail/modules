@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-rain-bucket-paper-paste
+statement:
+  - text: Bram needs exactly 6 litres of water to make paper paste. Rain has left 2 litres in his 10-litre bucket. He also has a tap and an empty 7-litre jug. Nothing has marks. One move is to fill one, to empty one, or to pour one into the other. What is the fewest moves to get 6 litres in the jug or in the bucket?
+givens:
+  - The bucket holds 10 litres and has 2 in it
+  - The empty jug holds 7 litres
+  - Bram needs exactly 6 litres
+unknown: The fewest moves that give 6 litres in the jug or the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: The jug has no mark to stop at.
+            - value: "2"
+              trap: number-from-text
+              text: That is the rain, in litres.
+            - value: "3"
+              trap: off-by-one
+              text: Did you count both fillings?
+            - value: "6"
+              trap: first-found-not-best
+              text: Try to begin by filling the jug.
+    simpler_case: A pencil case has room for 10 pens, and 7 pens are in it. Mae opens a new pack of 8 pens and fills the case from it. How many pens stay in the pack?
+leading_question: How much more water fits in the bucket now?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "4 moves"
+  - four moves
+  - "7 − 1"
+solution:
+  - text: "Move 1: fill the jug, 7 litres. Move 2: pour it all into the bucket. 2 + 7 = 9 litres are in the bucket now. Move 3: fill the jug again. Move 4: pour until the bucket is full. Only 10 − 9 = 1 litre fits in, so 7 − 1 = 6 litres stay in the jug. After three moves or fewer, the jug and the bucket can only hold 0, 2, 3, 5, 7, 9 or 10 litres. So the fewest is 4 moves."
+  - picture: pictures/pouring-rain-bucket-paper-paste-solution.png
+    alt: "2 vessels side by side with blue liquid: vessel 1, a jug that holds 7 l; vessel 2, a bucket that holds 10 l; the amount in each is written on it. At the start, vessel 1 is empty and vessel 2 holds 2 l. Step 1: an arrow from the tap into vessel 1; after it, vessel 1 is full with 7 l and vessel 2 holds 2 l. Step 2: an arrow from vessel 1 into vessel 2; after it, vessel 1 is empty and vessel 2 holds 9 l. Step 3: an arrow from the tap into vessel 1; after it, vessel 1 is full with 7 l and vessel 2 holds 9 l. Step 4: an arrow from vessel 1 into vessel 2; after it, vessel 1 holds 6 l and vessel 2 is full with 10 l."
+    width: 295
+    height: 824
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 3

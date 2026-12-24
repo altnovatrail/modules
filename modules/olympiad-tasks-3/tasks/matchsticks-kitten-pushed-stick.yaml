@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.reference.json:
+# edit the source and build again, never this file.
+id: matchsticks-kitten-pushed-stick
+statement:
+  - text: Mei laid a true sum with sticks. Her kitten pushed one stick to a new place, and now the sum is false. Mei puts that stick back. Which sum did she lay?
+  - picture: pictures/matchsticks-kitten-pushed-stick.png
+    alt: "Matches laid out as 8 + 15 = 21, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 8: top, upper left, upper right, middle, lower left, lower right, bottom; +: one match across and one upright through it; 1: upper right, lower right; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 1: upper right, lower right."
+    width: 470
+    height: 140
+unknown: The true sum that Mei laid.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "8 + 15 = 31"
+          - "6 + 15 = 21"
+          - "8 + 15 = 23"
+          - "8 + 13 = 21"
+          - "6 + 19 = 21"
+        check:
+          kind: choice
+          key: "8 + 13 = 21"
+          trap_values:
+            - value: "8 + 15 = 31"
+              trap: half-checked
+              text: Add the two numbers again.
+            - value: "6 + 15 = 21"
+              trap: not-one-move
+              text: Count the sticks of the first digit.
+            - value: "8 + 15 = 23"
+              trap: not-one-move
+              text: The last digit would need more new sticks.
+            - value: "6 + 19 = 21"
+              trap: half-checked
+              text: The move works, but add the numbers again.
+    simpler_case: "Leo laid 7 + 2 = 10 with sticks, but it is false. One stick inside the 2 moves to a new place. Which true sum does he get?"
+leading_question: What do 8 and 15 really make, and what do the sticks say?
+techniques:
+  - try
+  - list-in-order
+  - act-it-out
+leak_phrases:
+  - "8 + 13"
+  - the 5 becomes a 3
+  - "15 becomes 13"
+solution:
+  - text: "8 and 15 are 23, but the sticks say 21. Can 21 become 23? No: its 1 needs three more sticks to be a 3. So the left side must get smaller by 2. The 8 is a 6 only if it loses a stick, and then that stick is left over. Look inside the 5: its upper left stick can move to the upper right. Then the 5 is a 3, and 15 is 13. 8 and 13 are 21, so the sum is true. Mei laid 8 + 13 = 21."
+  - picture: pictures/matchsticks-kitten-pushed-stick-solution.png
+    alt: "Matches laid out as 8 + 13 = 21, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 8: top, upper left, upper right, middle, lower left, lower right, bottom; +: one match across and one upright through it; 1: upper right, lower right; 3: top, upper right, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 1: upper right, lower right. Coloured matches: red at the upper right of the 3, the 4th symbol. Empty places drawn dashed, with no match in them: the upper left of the 3, the 4th symbol."
+    width: 470
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 1

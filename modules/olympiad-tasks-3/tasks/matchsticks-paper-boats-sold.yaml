@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-paper-boats-sold
+statement:
+  - text: Raj sells paper boats at a school fair. His sticks tell how many boats he had, how many he sold and how many are left. One stick lies in a wrong place in its digit, so the sum is false. What do the sticks say when it lies right?
+  - picture: pictures/matchsticks-paper-boats-sold.png
+    alt: "Matches laid out as 20 − 7 = 22, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 0: top, upper left, upper right, lower left, lower right, bottom; −: one match across; 7: top, upper right, lower right; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 2: top, upper right, middle, lower left, bottom."
+    width: 570
+    height: 140
+unknown: The true sum about the paper boats.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "20 − 7 = 13"
+          - "29 − 7 = 22"
+          - "26 − 7 = 22"
+          - "26 − 4 = 22"
+          - "20 − 7 = 32"
+        check:
+          kind: choice
+          key: "29 − 7 = 22"
+          trap_values:
+            - value: "20 − 7 = 13"
+              trap: not-one-move
+              text: That needs new sticks in two digits.
+            - value: "26 − 7 = 22"
+              trap: half-checked
+              text: The stick moves well. Now take away again.
+            - value: "26 − 4 = 22"
+              trap: not-one-move
+              text: Two digits change here, not one.
+            - value: "20 − 7 = 32"
+              trap: half-checked
+              text: Can more boats be left than before?
+    simpler_case: "Uma laid 7 − 2 = 4 with sticks, but it is false. One stick moves to a new place inside its own digit. Which true sum does she get?"
+leading_question: Which of the three numbers should be the biggest when some boats are sold?
+techniques:
+  - try
+  - list-in-order
+  - act-it-out
+leak_phrases:
+  - "29 − 7"
+  - the 0 becomes a 9
+  - "20 becomes 29"
+solution:
+  - text: "20 − 7 is 13, but the sticks say that 22 boats are left. Raj cannot have more boats after he sells some, so look at the first number. 7 boats are sold and 22 are left. 22 + 7 = 29, so he had 29 boats. The sticks say 20. Can the 0 be a 9? Yes: its lower left stick moves to the middle. The sticks then say 29 − 7 = 22."
+  - picture: pictures/matchsticks-paper-boats-sold-solution.png
+    alt: "Matches laid out as 29 − 7 = 22, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 2: top, upper right, middle, lower left, bottom; 9: top, upper left, upper right, middle, lower right, bottom; −: one match across; 7: top, upper right, lower right; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 2: top, upper right, middle, lower left, bottom. Coloured matches: red at the middle of the 9, the 2nd symbol. Empty places drawn dashed, with no match in them: the lower left of the 9, the 2nd symbol."
+    width: 570
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 2

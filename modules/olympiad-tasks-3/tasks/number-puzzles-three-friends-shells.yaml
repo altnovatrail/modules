@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-three-friends-shells
+statement:
+  - text: Three friends stand at the corners of a yard. A circle shows how many shells one friend has. A box shows how many the two friends beside it have together. How many shells does the friend with the question mark have?
+  - picture: pictures/number-puzzles-three-friends-shells.png
+    alt: "A triangle of 3 circles at its corners and 3 boxes in the middles of its sides; each box is the sum of the two circles beside it. The right side, from the top corner: 75, 160, empty. The bottom side, from the bottom-right corner: empty, 250, ?. The left side, from the bottom-left corner: ?, empty, 75."
+    width: 272
+    height: 245
+unknown: How many shells the friend with the question mark has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "165"
+          trap_values:
+            - value: "85"
+              trap: stopped-early
+              text: That is the friend on the way.
+            - value: "240"
+              trap: wrong-part
+              text: That number belongs in the empty box.
+            - value: "155"
+              trap: missed-carry
+              text: Check the tens when you take away.
+            - value: "175"
+              trap: wrong-part
+              text: Those two friends do not share that box.
+    simpler_case: Ana and Ben have 9 plums together, and Ana has 4 of them. Ben and Cleo have 8 plums together. How many plums does Cleo have?
+leading_question: Which box with a number is beside the friend whose shells you know?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "165 shells"
+  - one hundred and sixty-five
+solution:
+  - text: "The friend at the top has 75 shells. The box beside that friend shows 160, so the friend at the bottom right has 160 − 75 = 85. The next box shows 250 for that friend and the friend with the question mark. 250 − 85 = 165. The friend with the question mark has 165 shells."
+  - picture: pictures/number-puzzles-three-friends-shells-solution.png
+    alt: "A triangle of 3 circles at its corners and 3 boxes in the middles of its sides; each box is the sum of the two circles beside it. The right side, from the top corner: 75, 160, 85. The bottom side, from the bottom-right corner: 85, 250, 165 on yellow. The left side, from the bottom-left corner: 165 on yellow, 240, 75."
+    width: 272
+    height: 245
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 2

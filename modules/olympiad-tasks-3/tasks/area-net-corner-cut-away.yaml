@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/area.tasks.json:
+# edit the source and build again, never this file.
+id: area-net-corner-cut-away
+statement:
+  - text: Fumi hangs up a net with square holes. One corner of the net is cut away. Count the small squares and the bigger ones too. How many squares are there in the net?
+  - picture: pictures/area-net-corner-cut-away.png
+    alt: A grid of 3 rows and 5 columns, 1 of its places left out of the board (row 1, column 1). Every cell is empty.
+    width: 351
+    height: 223
+unknown: How many squares of all sizes the net has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "23"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "26"
+              trap: judged-by-look
+              text: The missing corner breaks some bigger squares.
+            - value: "14"
+              trap: only-small
+              text: Small squares join into bigger ones too.
+            - value: "24"
+              trap: off-by-one
+              text: Count each size once more.
+            - value: "21"
+              trap: stopped-early
+              text: Look for squares three holes wide too.
+    simpler_case: Bo draws 2 rows of 2 small squares, close together. How many squares of all sizes can he find?
+leading_question: What sizes of square can you see in the net?
+techniques:
+  - count-in-order
+leak_phrases:
+  - "23 squares"
+  - twenty-three
+solution:
+  - text: "Count one size at a time. There are 4 + 5 + 5 = 14 small squares. Squares of 4 small ones: 3 in the top two rows, and 4 in the bottom two rows, so 7. Squares of 9 small ones: all three rows are needed. One such square would use the missing corner, so only 2 are left. 14 + 7 + 2 = 23 squares."
+  - picture: pictures/area-net-corner-cut-away-solution.png
+    alt: "A grid of 3 rows and 5 columns, 1 of its places left out of the board (row 1, column 1). Row 1 from the left: no cell, empty, yellow, yellow, yellow. Row 2 from the left: empty, empty, yellow, yellow, yellow. Row 3 from the left: empty, empty, yellow, yellow, yellow. Coloured cells: 9 yellow; 5 not coloured."
+    width: 351
+    height: 223
+skills:
+  primary:
+    - area
+band: grade-3
+difficulty: 2

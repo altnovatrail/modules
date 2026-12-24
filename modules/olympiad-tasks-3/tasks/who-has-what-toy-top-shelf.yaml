@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/who-has-what.tasks.json:
+# edit the source and build again, never this file.
+id: who-has-what-toy-top-shelf
+statement:
+  - text: Efe, Nell and Zuri each put one toy on one shelf. The tables show the toys and the shelves. Efe has the robot. Nell has the rocket. The rocket is on the middle shelf. The robot is not on the top shelf. Whose toy is on the top shelf?
+  - picture: pictures/who-has-what-toy-top-shelf.png
+    alt: "Two tables side by side, each of 3 rows and 3 columns, every place empty. The rows of both are named on the left, from the top: Efe, Nell, Zuri. Above the columns of the left table, from the left: a robot, a rocket, a teddy bear. Above the columns of the right table, from the left: top, middle, bottom."
+    width: 525
+    height: 299
+givens:
+  - Efe has the robot
+  - Nell has the rocket
+  - The rocket is on the middle shelf
+  - The robot is not on the top shelf
+unknown: The child whose toy is on the top shelf.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Efe
+          - It cannot be told
+          - Nell
+          - Zuri
+          - Nobody
+        check:
+          kind: choice
+          key: Zuri
+          trap_values:
+            - value: Efe
+              trap: ignored-condition
+              text: Read the clue about the robot again.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try each child's toy on the top shelf.
+            - value: Nell
+              trap: tables-not-joined
+              text: Which shelf is the rocket on?
+            - value: Nobody
+              trap: ignored-condition
+              text: Each shelf holds one toy.
+    simpler_case: Ola and Remy each hang one coat on one hook. One hook is high and one is low. Ola's coat is blue. The blue coat is not on the high hook. Whose coat is on the high hook?
+leading_question: Which clues speak about a toy and a shelf?
+techniques:
+  - make-a-table
+  - chain
+leak_phrases:
+  - Zuri's toy is on the top shelf
+  - the teddy bear is on the top shelf
+  - the top shelf is Zuri's
+solution:
+  - text: Nell has the rocket, and the rocket is on the middle shelf. So Nell's toy is not on the top shelf. Efe has the robot, and the robot is not on the top shelf. So Efe's toy is not there. Only Zuri is left. Zuri's toy is on the top shelf.
+  - picture: pictures/who-has-what-toy-top-shelf-solution.png
+    alt: "Two tables side by side, each of 3 rows and 3 columns. The rows of both are named on the left, from the top: Efe, Nell, Zuri. Above the columns of the left table, from the left: a robot, a rocket, a teddy bear. Above the columns of the right table, from the left: top, middle, bottom. Efe's row, from the left: in the left table a tick, a cross, a cross; in the right table a cross, a cross, a tick. Nell's row, from the left: in the left table a cross, a tick, a cross; in the right table a cross, a tick, a cross. Zuri's row, from the left: in the left table a cross, a cross, a tick; in the right table a tick, a cross, a cross."
+    width: 525
+    height: 299
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 2

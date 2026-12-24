@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-two-boxes-on-strip
+statement:
+  - text: Kian prints a sum on a strip of paper. The printer skips two digits and leaves empty boxes in their places. Kian finds both digits and adds them together. What does he get?
+  - picture: pictures/missing-digits-two-boxes-on-strip.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: an empty box, 8, 5. The 2nd number: 2, an empty box, 7. The sum: 6, 4, 2."
+    width: 208
+    height: 192
+unknown: What the two missing digits add up to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: That is only one of the digits.
+            - value: "5"
+              trap: stopped-early
+              text: One digit found. Now add the other.
+            - value: "9"
+              trap: missed-carry
+              text: Look at what the ones carry over.
+            - value: "10"
+              trap: missed-carry
+              text: Look at what goes over, both times.
+    simpler_case: "In 4? + ?8 = 73, each question mark hides one digit. What do the two hidden digits add up to?"
+leading_question: Which column has no empty box in it?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - "5 + 3"
+  - "385 + 257"
+  - Kian gets 8
+solution:
+  - text: "Start with the ones: 5 + 7 = 12. Write 2, and 1 ten goes over. In the tens, 8 and the hidden digit and 1 more end in 4. 8 + 1 = 9, and 9 + 5 = 14, so this digit is 5, and 1 hundred goes over. In the hundreds, the hidden digit and 2 and 1 more make 6, so this digit is 3. Check: 385 + 257 = 642. Now add the two digits: 5 + 3 = 8. Kian gets 8."
+  - picture: pictures/missing-digits-two-boxes-on-strip-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 3, 8, 5. The 2nd number: 2, 5, 7. The sum: 6, 4, 2. Small carried digits stand above the columns: 1 above the tens and 1 above the hundreds."
+    width: 208
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 2

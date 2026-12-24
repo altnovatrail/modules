@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-four-closed-jars
+statement:
+  - text: Four closed jars of marbles stand at the corners of a mat. A box between two jars shows how many marbles they hold together. Nobody knows how many are in each jar. Which number goes in the box with the question mark?
+  - picture: pictures/number-puzzles-four-closed-jars.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: empty, ?, empty. The right side, from the top-right corner: empty, 310, empty. The bottom side, from the bottom-right corner: empty, 260, empty. The left side, from the bottom-left corner: empty, 180, empty."
+    width: 264
+    height: 264
+unknown: The number in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "230"
+          trap_values:
+            - value: "490"
+              trap: stopped-early
+              text: That is what all four jars hold.
+            - value: "390"
+              trap: wrong-part
+              text: Which two boxes count every jar once?
+            - value: "130"
+              trap: wrong-part
+              text: Pair the boxes across from each other.
+            - value: "260"
+              trap: number-from-text
+              text: The box across counts two other jars.
+    simpler_case: Four children each have some shells. Ann and Ben have 6 together, and Cleo and Dan have 5 together. Ann and Cleo have 7 together. How many shells do Ben and Dan have together?
+leading_question: Which jars does the box on the left count, and which does the box on the right count?
+techniques:
+  - middle-first
+  - work-backwards
+leak_phrases:
+  - "230 marbles"
+  - two hundred and thirty
+solution:
+  - text: "The right box counts the two jars on the right, and the left box counts the two jars on the left. So these two boxes count each jar once: 310 + 180 = 490 marbles in all four jars. The top box and the bottom box count each jar once too, so they also make 490. 490 − 260 = 230. The picture shows one way to fill the jars; the top box is 230 in every way. The number is 230."
+  - picture: pictures/number-puzzles-four-closed-jars-solution.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: 100, 230 on yellow, 130. The right side, from the top-right corner: 130, 310, 180. The bottom side, from the bottom-right corner: 180, 260, 80. The left side, from the bottom-left corner: 80, 180, 100."
+    width: 264
+    height: 264
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 4

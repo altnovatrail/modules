@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-hide-and-seek-open
+statement:
+  - text: Six friends hide in the garden, and Gus finds them one by one. He finds Jamal last. He finds Lea right after Rok. He finds Tia after Rok, and exactly two friends between them. He finds Eda before Cy. Who is found fourth?
+givens:
+  - Jamal is found last
+  - Lea is found right after Rok
+  - Tia is found after Rok
+  - Exactly two friends are found between Rok and Tia
+  - Eda is found before Cy
+unknown: Who is found fourth, if the clues tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tia
+          - Lea
+          - Cy
+          - Eda
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Tia
+              trap: guessed-undecided
+              text: Can Rok be found a little later?
+            - value: Lea
+              trap: ignored-condition
+              text: Then when is Tia found?
+            - value: Cy
+              trap: guessed-undecided
+              text: Can Rok be found a little earlier?
+            - value: Eda
+              trap: reversed-relation
+              text: Eda is found before Cy.
+    simpler_case: A red, a blue, a green and a white boat leave one by one. The white boat leaves last. The blue boat leaves right after the red boat. Which two boats can leave first?
+leading_question: How many places after Rok does Tia come?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - cannot be told
+  - can't be told
+  - Tia or Cy
+  - Cy or Tia
+solution:
+  - text: Jamal is sixth. Two friends are found between Rok and Tia, so Tia comes three places after Rok. If Rok is first, Lea is second and Tia is fourth. Eda comes before Cy, so Eda is third and Cy is fifth. If Rok is second, Lea is third and Tia is fifth. Then Eda is first and Cy is fourth. Rok cannot be third, for then Tia would be sixth, and Jamal is sixth. A later place for Rok leaves no place for Tia. So two orders fit. The fourth is Tia in one and Cy in the other. It cannot be told who is found fourth.
+  - picture: pictures/ordering-hide-and-seek-open-solution.png
+    alt: "6 things in a row, from left to right: a boy (Rok), a girl (Lea), a girl (Eda), a girl (Tia), a boy (Cy), a boy (Jamal)."
+    width: 564
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 4

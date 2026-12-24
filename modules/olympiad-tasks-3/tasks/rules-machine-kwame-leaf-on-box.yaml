@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-kwame-leaf-on-box
+statement:
+  - text: A leaf has landed on the last box of Kwame's machine and hides the writing. What does the last box do?
+  - picture: pictures/rules-machine-kwame-leaf-on-box.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 7 goes in; first a box that multiplies by 6 (×6); then a box with a question mark; 25 comes out."
+    width: 354
+    height: 98
+unknown: What the last box of the machine does.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "-27"
+          - "-24"
+          - "-17"
+          - "+18"
+          - "-10"
+        check:
+          kind: choice
+          key: "-17"
+          trap_values:
+            - value: "-27"
+              trap: missed-carry
+              text: Look again at the ten you opened.
+            - value: "-24"
+              trap: times-slip
+              text: Check what comes out of the first box.
+            - value: "+18"
+              trap: skipped-a-step
+              text: The first box changed the number too.
+            - value: "-10"
+              trap: times-slip
+              text: Check the first box once more.
+    simpler_case: Juno has 3 bags with 4 nuts in each. She gives some nuts to a friend. Now she has 10 nuts. How many nuts did she give away?
+leading_question: Which box can you read, and which number goes into it?
+techniques:
+  - point
+  - try
+leak_phrases:
+  - takes away 17
+  - minus seventeen
+  - seventeen
+solution:
+  - text: "7 goes into the first box: 7 × 6 = 42. So 42 goes into the last box, and 25 comes out. The number got smaller by 42 − 25 = 17. The last box takes away 17: it does −17."
+  - picture: pictures/rules-machine-kwame-leaf-on-box-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 7 goes in; first a box that multiplies by 6 (×6), and the tile after it shows 42; then a box that takes away 17 (−17); 25 comes out."
+    width: 440
+    height: 98
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 1

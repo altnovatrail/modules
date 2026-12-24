@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-mouse-two-rows-of-two
+statement:
+  - text: Where is the mouse?
+  - picture: pictures/true-and-false-mouse-two-rows-of-two.png
+    alt: "4 burrows in 2 rows of 2. Top row, left to right: burrow 1; burrow 2. Bottom row, left to right: burrow 3; burrow 4. One burrow hides the mouse. Exactly one sign is true. The sign on burrow 1 says: \"The mouse is in burrow 4.\" The sign on burrow 2 says: \"The mouse is not in burrow 4.\" The sign on burrow 3 says: \"The mouse is in the burrow above.\" The sign on burrow 4 says: \"The mouse is here.\""
+    width: 384
+    height: 406
+unknown: Which burrow the mouse is in, if the signs tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: "1"
+              trap: rule-unchecked
+              text: Count the true signs with the mouse there.
+            - value: "2"
+              trap: guessed-undecided
+              text: It could be. Try the other burrows too.
+            - value: "3"
+              trap: guessed-undecided
+              text: It could be. Try the other burrows too.
+            - value: "4"
+              trap: rule-unchecked
+              text: Would only one sign be true then?
+    simpler_case: A pea is under a red, a blue or a green cup. The red cup's note says the pea is here. The blue cup's note says it is not under the red cup. The green cup's note says it is here. Exactly one note is true. Under which cup is the pea sure not to be?
+leading_question: What do signs 2 and 4 say about burrow 4?
+techniques:
+  - sure-first
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - it cannot be told
+  - two burrows fit
+  - in burrow 2 or in burrow 3
+solution:
+  - text: "Signs 1 and 4 say the same: the mouse is in burrow 4. So they are both true or both false. Only one sign is true, so both are false. The mouse is not in burrow 4. Sign 2 says just that, so sign 2 is the one true sign, and sign 3 is false. Sign 3 says that the mouse is in the burrow above it, and that is burrow 1. So the mouse is not in burrow 1. That leaves burrows 2 and 3. Try both. With the mouse in burrow 2, only sign 2 is true. With the mouse in burrow 3, only sign 2 is true again. Both burrows fit, and no sign tells them apart. It cannot be told which burrow the mouse is in."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 3
