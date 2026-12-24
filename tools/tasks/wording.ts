@@ -344,8 +344,10 @@ export function wordingOf(
       `${words(given).length} words, and at most ${most} for the ${words(base).length} of its base`,
     );
   if (from === "en" && to === "ru") {
+    // Dot paper, as a picture's words call it, is no girl named Dot.
+    const people = base.replaceAll("Dot paper", "dot paper");
     for (const [name, entry] of Object.entries(names)) {
-      if (!named(base, name)) continue;
+      if (!named(people, name)) continue;
       const stem = stemOf(entry.ru.nom, entry.ru.gen);
       if (!new RegExp(`(?<!\\p{L})${stem}`, "u").test(given))
         add(
