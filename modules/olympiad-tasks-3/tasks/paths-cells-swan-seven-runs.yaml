@@ -1,0 +1,72 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-swan-seven-runs: the widget draws the board, the swan with the way
+# it looks, the letters and the program, one frame, only shown; the child draws the swan's way with
+# the pen, which nothing checks, and taps a letter among the options. It writes no key of its scene:
+# modules' gate proves the answer by the kind solver and maps the proof to the option whose option
+# key it is.
+id: paths-cells-swan-seven-runs
+statement:
+  - text: The swan looks the way its triangle points. A green arrow is one square ahead, and a bent arrow is a turn on the spot. The whole program is one frame, and the swan swims every run of it. On which letter does the swan stop?
+unknown: The letter on the square where the swan stops.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 6
+      cols: 6
+      things:
+        a: {letter: A}
+        b: {letter: B}
+        c: {letter: C}
+        d: {letter: D}
+        e: {letter: E}
+      holds: {B2: a, E3: b, C4: c, B6: d, B3: e}
+    view: flat
+    operations:
+      strip: {from: D1, figure: {picture: swan}, faces: down, arrows: [{repeat: 7, arrows: [step, turn-left, step, step]}], shown: true}
+    goal: {strip_end: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: A
+          option_keys:
+            - {option: A, key: [thing-a]}
+            - {option: B, key: [thing-b]}
+            - {option: C, key: [thing-c]}
+            - {option: D, key: [thing-d]}
+            - {option: E, key: [thing-e]}
+          trap_values:
+            - value: B
+              trap: frame-once
+              text: Look at the number on the frame.
+            - value: C
+              trap: frame-once
+              text: "Tick off the runs: is each one done?"
+            - value: D
+              trap: wrong-way-turn
+              text: "Turn your sheet: which side is its left?"
+            - value: E
+              trap: skipped-a-step
+              text: Finish the last run before you stop.
+    simpler_case: "Four stools stand in a ring: a red one, then a blue one, a green one and a yellow one, and then the red one again. A toy bird starts on the red stool and hops from each stool to the next. On which stool is it after 6 hops?"
+leading_question: Draw the first runs one by one. What do you see about the squares where they end?
+techniques:
+  - look-for-pattern
+  - point
+class: follow-the-way
+leak_phrases:
+  - stops on A
+  - the letter A
+solution:
+  - text: "Draw the first runs. Run 1: down 1, a turn, right 2. The swan looks right. Run 2: right 1, a turn, up 2. It looks up. Run 3: up 1, a turn, left 2. It looks left. Run 4: left 1, a turn, down 2. Now it is back at its start and looks down, as at first. So 4 runs change nothing, and 7 − 4 = 3 runs are left to do. They end where run 3 ended, on A."
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 4
