@@ -1,0 +1,71 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic,
+# the twin of the topic's task true-and-false-umbrella-two-signs-agree: the widget draws the four
+# doors, each with its sign, under the rule, and the row of the task's options. The child may
+# write by the signs with the pen for their own work; nothing of it is checked, and the answer is
+# an option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: true-and-false-logic-umbrella-two-signs-agree
+statement:
+  - text: Look for two signs that agree. Which door hides the umbrella?
+unknown: Which door the umbrella is behind.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: doors
+      tellers:
+        - {id: d1, label: "1", text: The umbrella is behind door 2., says: {prize: in, at: d2}}
+        - {id: d2, label: "2", text: The umbrella is not here., says: {prize: not-here}}
+        - {id: d3, label: "3", text: The umbrella is behind a door next to this one., says: {prize: next}}
+        - {id: d4, label: "4", text: The umbrella is not behind door 2., says: {prize: not-in, at: d2}}
+      prize: {picture: umbrella}
+      rule: {is: one-false, text: One door hides the umbrella. Exactly one sign is false.}
+    words: {untold: It cannot be told}
+    box: [d1, d2, d3, d4, untold]
+    goal: {where: prize}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", It cannot be told]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "1", key: [box-d1]}
+            - {option: "2", key: [box-d2]}
+            - {option: "3", key: [box-d3]}
+            - {option: "4", key: [box-d4]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: Now read the sign on the third door.
+            - value: "2"
+              trap: trusted-a-liar
+              text: The first sign may be the false one.
+            - value: "3"
+              trap: rule-unchecked
+              text: Count the false signs if it is there.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: The sign on the third door can help.
+    simpler_case: A pen is in a red, a blue or a green bag. The red bag's note says the pen is not here. The blue bag's note says it is not in the red bag. The green bag's note says it is here. Exactly one note is false. Where is the pen?
+leading_question: If sign 2 were false, what would sign 4 be?
+techniques:
+  - sure-first
+  - mark-off
+class: find-who-tells-the-truth
+leak_phrases:
+  - behind door 4
+  - the fourth door
+  - sign 1 is false
+solution:
+  - text: "Sign 2 says the umbrella is not behind door 2. Sign 4 says the same. So these two signs are both true or both false. Only one sign is false, so both are true. The umbrella is not behind door 2. Sign 1 says that it is, so sign 1 is the false one. Then sign 3 is true: the umbrella is next to door 3, behind door 2 or door 4. It is not behind door 2, so it is behind door 4."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 1
