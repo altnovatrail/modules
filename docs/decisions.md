@@ -718,7 +718,7 @@
 - the font fetched into a cache at each run and checked there — a build would need the network, and the OFL lets the files lie in the repository;
 - the variable file of Golos Text — resvg-js draws all its weights alike.
 
-— *Consequence:* `package.json`, `package-lock.json`, `.npmrc`, `tsconfig.json`, `biome.json`, `licenses.json`; `tools/tasks/`; the `justfile` — the `tasks-` recipes; `.github/workflows/ci.yml` — the jobs "Tasks" and "Tasks coverage"; `.github/dependabot.yml`; `test/tasks.test.mjs`; `.claude/rules/tasks.md`; [architecture.md](architecture.md).
+— *Consequence:* `package.json`, `package-lock.json`, `.npmrc`, `tsconfig.json`, `biome.json`, `licenses.json`; `tools/tasks/`; the `justfile` — the `tasks-` recipes; `.github/workflows/ci.yml` — the jobs "Tasks" and "Tasks coverage"; `.github/dependabot.yml`; `test/tasks.test.mjs`; `.claude/rules/tasks.md`; `.claude/rules/gates.md`; [architecture.md](architecture.md).
 
 ## The areas of skills
 
