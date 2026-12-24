@@ -1,0 +1,416 @@
+# The lesson of the topic missing-digits of grade 3, written by hand in the form of grade 2's: the
+# Riddle, the Key and the Fork on the column of the widget kind sums, now of three places — a
+# take-away over a 0 whose two letters hide one digit, and two sums with one letter in two columns —,
+# the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's letters again. The child rings a column or a digit of the box, fills the column by the
+# widget's own taps — a place, then a digit, which goes under every copy of a letter at once; the
+# same digit again empties them all —, and tries a digit for the letter in the tutor's panel; the
+# program judges each step by its expected marks, by the widget's state or by the option picked, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key lays one scene for
+# its four steps, so the rings of its earlier steps stay where they were put; the scene takes no
+# choice of a digit, so a tap on a digit with no place chosen plays nothing there and the states its
+# steps expect hold none. Its second step has a goal of its own, the ones column filled, its fourth
+# the whole column. The ones right with more beside them meet the second step's goal and are still
+# not its state: a digit on the "?" and a 1 over the hundreds are named among the wrong states, and
+# otherwise says to leave the other squares empty. The box is hidden where a step asks for a column.
+# The letters are Latin capitals in every language, as in the topic's tasks. The scenes of sums are
+# those of the lesson among the vectors of the kind in the release of widgets the module pins, and
+# modules' gate proves the key of each scene by its kind solver.
+id: missing-digits
+title: Missing digits
+skills: [missing-digits]
+class: find-the-hidden-digits
+technique: ones-first
+for_adult:
+  idea: "Letters hide the digits of a sum, and one letter is one digit everywhere. Start from the ones, for nothing goes over into them. If the ones of the answer are less than a digit added, they made ten or more, and a ten went over. Then put the letter’s digit into the tens too: they may send a hundred on."
+  drawing:
+    text: "Write the column with its letters. The ones: 7 + 6 = 13, so write 7 at every A and a small 1 over the tens. The tens: 7 + 7 + 1 = 15, so write 5 and a small 1 over the hundreds. The hundreds: 1 + 1 = 2."
+  ask:
+    - Which column gets nothing from a neighbour?
+    - Where else does this letter stand?
+    - What went over, and where did you write it?
+  mistakes:
+    - mistake: "Forgets the ten: 4 in place of 5, as 7 + 7 = 14"
+      say: “What did the ones send to the tens?”
+    - mistake: Takes 3 from 6 and writes 3 for A
+      say: “What do 3 and 6 make?”
+    - mistake: Checks a letter in one column only
+      say: “Does it fit in the tens too?”
+    - mistake: Forgets the hundred that goes over
+      say: “The tens made 15. Where does the 1 go?”
+    - mistake: In 504 − AA = 438, takes 4 from 8
+      say: “Which number do we take away from?”
+  avoid:
+    - write the small 1 for the child
+    - say which digit fits before the child tries one
+    - say the answer
+  game: Write a sum of two numbers in a column and work it out. Pick a digit that stands in it twice and stick the same letter over each copy. The child finds the digit, starting from the ones. Then swap.
+  praise: The way, not the answer — “You put the letter’s digit in every place and checked each column.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            column: {sign: "-", operands: [[5, 0, 4], [A, A]], result: [4, 3, 8]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {letter: A}
+          key: 6
+        key:
+          scene:
+            column: {sign: "+", operands: [[1, A, A], [A, 6]], result: [2, "?", 3]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            choose: false
+            goal: {value: cell-3-2}
+          key: 5
+        fork:
+          scene:
+            column: {sign: "+", operands: [[2, A, A], [3, A]], result: [3, 2, 6]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {letter: A}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Letters hide digits in this take-away. Each A is the same digit. Which digit is A?
+            instruction: Tap the digit you think A hides.
+            lines: [A letter took the place of a digit — in two places at once! Which digit is it? Just guess — there is no score for this one.]
+            leading_question: Take A away from 4, and 8 is left. But 8 is more than 4! Where do more ones come from?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [column-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Nora hides some digits of a sum. Each A is the same digit. Which digit goes in place of the question mark?
+            instruction: Tap the column to start from.
+            lines: ["Three columns now, and one letter in two of them! Which column do we start from?"]
+            leading_question: Over two of the columns there is room for a number that goes over. Which column gets nothing from a neighbour?
+            praise: Yes — the ones! Nothing goes over into them, so only A is missing.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [carry-3, carry-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [column-3, column-2, column-1]
+              places:
+                - {place: column-1, mark: loop}
+              wrong:
+                - {place: column-2, mark: loop, text: "A and the question mark are both missing there, and maybe a ten too. Start where only one thing is missing."}
+                - {place: column-3, mark: loop, text: "From 1 to 2: a hundred came over from the tens. But that does not tell which digit A is."}
+              otherwise: In which column is only one thing missing?
+          - stage: key
+            role: try
+            statement:
+              - text: Nora hides some digits of a sum. Each A is the same digit. Which digit goes in place of the question mark?
+            instruction: "Tap an A, then a digit: it goes under every A. Then fill the small ten."
+            lines: [A and 6 make a number that ends in 3. But 3 is less than 6! So what did they make?]
+            leading_question: Which number after 6 ends in 3? Count on from 6 to it.
+            praise: "Yes: 7 and 6 make 13. The 3 is in the answer, and the ten went over the tens."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-3-1]}}
+            state:
+              state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7}, chosen: null}
+              goal: {fill: column-1}
+              key: [1, 7]
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: "Tap any A, then a digit: it stands under every A at once. The same digit again takes it off."
+                - state: {filled: {cell-1-2: 7, cell-1-1: 7, cell-2-2: 7}, chosen: null}
+                  text: "The 7 fits: 7 and 6 make 13. Now write the ten of 13 small over the tens."
+                - state: {filled: {carry-2: 1}, chosen: null}
+                  text: "Yes, a ten went over. Now A: tap one A, then the digit. It goes under every A by itself."
+                - state: {filled: {cell-1-2: 3, cell-1-1: 3, cell-2-2: 3}, chosen: null}
+                  text: "6 take away 3 is 3. But here we add: 3 and 6 make 9, not a number that ends in 3."
+                - state: {filled: {carry-2: 1, cell-1-2: 3, cell-1-1: 3, cell-2-2: 3}, chosen: null}
+                  text: "6 take away 3 is 3. But here we add: 3 and 6 make 9, not a number that ends in 3."
+                - state: {filled: {cell-1-2: 9, cell-1-1: 9, cell-2-2: 9}, chosen: null}
+                  text: "9 and 6 make 15, and 15 ends in 5, not 3."
+                - state: {filled: {carry-2: 1, cell-1-2: 9, cell-1-1: 9, cell-2-2: 9}, chosen: null}
+                  text: "9 and 6 make 15, and 15 ends in 5, not 3."
+                - state: {filled: {cell-1-2: 6, cell-1-1: 6, cell-2-2: 6}, chosen: null}
+                  text: Very close! Count on from 6 to 13. How many steps is that?
+                - state: {filled: {carry-2: 1, cell-1-2: 6, cell-1-1: 6, cell-2-2: 6}, chosen: null}
+                  text: Very close! Count on from 6 to 13. How many steps is that?
+                - state: {filled: {cell-1-2: 8, cell-1-1: 8, cell-2-2: 8}, chosen: null}
+                  text: Very close! Count on from 6 to 13. How many steps is that?
+                - state: {filled: {carry-2: 1, cell-1-2: 8, cell-1-1: 8, cell-2-2: 8}, chosen: null}
+                  text: Very close! Count on from 6 to 13. How many steps is that?
+                - state: {filled: {carry-2: 7, cell-1-2: 1, cell-1-1: 1, cell-2-2: 1}, chosen: null}
+                  text: You found both! But the 7 goes under A, and the ten over the tens.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 5}, chosen: null}
+                  text: You found everything! But first the ones alone. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 5}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 0}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 0}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 1}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 1}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 2}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 2}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 3}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 3}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 4}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 4}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 6}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 6}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 7}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 7}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 8}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 8}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 9}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 9}, chosen: null}
+                  text: The ones are right! The rest comes later. To empty a square, tap it, then the same digit again.
+              otherwise: In the ones, which digit and 6 make 13? The ten of 13 goes small over the tens. Leave the other squares empty.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Nora hides some digits of a sum. Each A is the same digit. Which digit goes in place of the question mark?
+            instruction: Tap the digit that goes in place of the question mark.
+            lines: ["A is found, so it is known in the tens too! Now work out the tens. Which digit goes under the line?"]
+            leading_question: What do the tens add now? Look at the very top of the column too.
+            praise: "Yes: 5! 7, 7 and the small 1 make 15. The 5 stays in the tens."
+            view: {scene: key, moves: [{fill: {at: cell-1-1, number: 7}}, {fill: {at: carry-2, number: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [column-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: column-1, mark: loop}
+                - {place: box-5, mark: loop}
+              wrong:
+                - {place: box-4, mark: loop, trap: true, text: "7 and 7 make 14 — but the small 1 is there too! Add it."}
+                - {place: box-3, mark: loop, text: "The small 1 is added, not taken away."}
+                - {place: box-1, mark: loop, text: That 1 goes over to the hundreds. Which digit stays in the tens?}
+                - {place: box-8, mark: loop, text: "7 and the small 1 make 8. But there is one more 7 in the tens."}
+                - {place: box-7, mark: loop, text: "7 is A. What do both 7s and the small 1 make?"}
+              otherwise: "Add up the tens: 7, 7 and the small 1. Which digit does that number end in?"
+          - stage: key
+            role: record
+            statement:
+              - text: Nora hides some digits of a sum. Each A is the same digit. Which digit goes in place of the question mark?
+            instruction: Fill the question mark, then the small square over the hundreds.
+            lines: ["The tens made more than ten, so something goes over again. Write it all in and check the hundreds."]
+            leading_question: The tens made 15. One digit stays under the line. Where does the other go?
+            praise: It holds! 7 and 6 make 13. 7, 7 and 1 make 15. 1 and 1 make 2. So 177 and 76 make 253.
+            view: {scene: key, moves: [{fill: {at: cell-1-1, number: 7}}, {fill: {at: carry-2, number: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [column-2]}}
+            state:
+              state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 5}, chosen: null}
+              goal: {fill: true}
+              key: [1, 1, 7, 7, 7, 5]
+              wrong:
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7}, chosen: null}
+                  text: Tap the question mark, then 5. Then the small square over the hundreds, then 1.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 5}, chosen: null}
+                  text: The 5 is right. But the tens made 15! Write what goes over small over the hundreds.
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7}, chosen: null}
+                  text: "Yes, a hundred went over. Now the question mark: which digit of 15 stays?"
+                - state: {filled: {carry-3: 5, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 1}, chosen: null}
+                  text: You found both! But the 5 stays in the tens, and the 1 goes over to the hundreds.
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 4}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15, not 14."
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 4}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15, not 14."
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 0}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 0}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 1}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 1}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 2}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 2}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 3}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 3}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 6}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 6}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 7}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 7}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 8}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 8}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 9}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+                - state: {filled: {carry-3: 1, carry-2: 1, cell-1-2: 7, cell-1-1: 7, cell-2-2: 7, cell-3-2: 9}, chosen: null}
+                  text: "Check the tens: 7, 7 and the small 1 make 15. Which digit stays there?"
+              otherwise: "Go through it again: 7 and 6 make 13. Then 7, 7 and the small 1 make 15."
+          - stage: fork
+            statement:
+              - text: Nora hides one digit under each A of a new sum. Which digit is A?
+            instruction: "Pick a digit in the tutor’s panel: it goes under every A."
+            lines: [Pick a digit. It goes under every A at once — and you see which column breaks.]
+            leading_question: "Look at the ones: A and A end in 6. More than one digit can do that!"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [column-1]}}
+            fork:
+              options:
+                - text: "3"
+                  move: {suppose: {at: cell-1-1, number: 3}}
+                  trap: true
+                  feedback: "With 3 the ones hold: 3 and 3 make 6. But the tens make 6 too, and we need 2. A is one digit everywhere."
+                - text: "8"
+                  move: {suppose: {at: cell-1-1, number: 8}}
+                  right: true
+                  feedback: With 8 the ones make 16, so a ten goes over. In the tens, 8, 3 and 1 make 12. In the hundreds, 2 and 1 make 3. It holds!
+                - text: "9"
+                  move: {suppose: {at: cell-1-1, number: 9}}
+                  trap: true
+                  feedback: "With 9 the tens make 12, if no ten comes over. But 9 and 9 make 18: a ten does go over, and the ones break."
+          - stage: fork
+            statement:
+              - text: Nora hides one digit under each A of a new sum. Which digit is A?
+            instruction: "Tap the column that tells us at once: the tens made more than ten."
+            lines: ["3 and 8 both fit the ones. Can we choose without trying? One column shows that the tens made more than ten."]
+            leading_question: Is there a column with no A in it? Look at it from top to bottom.
+            praise: "Yes! 2 on top and 3 in the answer: a hundred came over. With 3 the tens are too small for that, so A is 8."
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [column-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [column-3, column-2, column-1]
+              places:
+                - {place: column-3, mark: loop}
+              wrong:
+                - {place: column-1, mark: loop, text: "The ones fit both 3 and 8: they cannot choose. Look at the other end."}
+                - {place: column-2, mark: loop, text: "A hides there, so we cannot see yet what the tens make. Is there a column with no A?"}
+              otherwise: Is there a column with no A?
+  - task: missing-digits-sums-tile-under-sofa
+  - task: missing-digits-sums-robot-steps-walked
+  - task: missing-digits-sums-turtle-stickers
+  - task: missing-digits-sums-diary-two-letters
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: shape-sums, label: Balances and shape numbers}, {id: digits, label: Digits of a number}, {id: missing-digits, label: Missing digits}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Two stars and 40 make 100. Each star is the same number. What number is a star?", signs: {class: shape-sums}}
+                  - {id: th1, text: "Three of the cards 2, 8, 0 and 6 make a number. What is the smallest one?", signs: {class: digits}}
+                  - {id: th2, text: "In a column, 2A4 + 35A = 653. Each A is the same digit. Which digit is A?", signs: {class: missing-digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: missing-digits}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a column where something hides a digit.
+            praise: Yes! In a column, a letter hides a digit.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "There a star is a whole number, not a digit in a column. It is Balances and shape numbers."}
+                - {state: {chosen: [th1]}, text: "There cards make a number, and no digit is hidden. It is Digits of a number."}
+              otherwise: "Look again: which one has a column with a hidden digit?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            column: {sign: "-", operands: [[5, 0, 4], [A, A]], result: [4, 3, 8]}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            goal: {letter: A}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Letters hide digits in this take-away. Each A is the same digit. Which digit is A?
+            instruction: Tap the column to start from.
+            lines: ["The riddle’s letters again! First: which column do we start from?"]
+            leading_question: A column can give a ten or a hundred to its neighbour. Which column gives nothing away?
+            praise: Yes — the ones! They give nothing away, so only A is missing.
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [carry-3, carry-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [column-3, column-2, column-1]
+              places:
+                - {place: column-1, mark: loop}
+              wrong:
+                - {place: column-2, mark: loop, text: "A is missing there, and a ten may be gone too. Start where only one thing is missing."}
+                - {place: column-3, mark: loop, text: "From 5 to 4: a hundred went to the tens. But that does not tell which digit A is."}
+              otherwise: In which column is only one thing missing?
+          - stage: box
+            statement:
+              - text: Letters hide digits in this take-away. Each A is the same digit. Which digit is A?
+            instruction: Tap the digit that A hides.
+            lines: ["Find A in the ones, then check it in the tens. Look out: there is a 0 on top!"]
+            leading_question: "8 ones are left, and only 4 stand on top. How many ones are there once a ten comes?"
+            praise: "6! 14 take away 6 is 8. That ten came from the hundreds, through the 0. So 9 tens are left there, and 9 take away 6 is 3."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [cell-3-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: column-1, mark: loop}
+                - {place: box-6, mark: loop}
+              wrong:
+                - {place: box-7, mark: loop, trap: true, text: "10 take away 7 is 3 — but one of the ten tens went to the ones. And 14 take away 7 is 7, not 8."}
+                - {place: box-4, mark: loop, trap: true, text: "4 is 8 take away 4. But the 8 is what is left! 4 take away 4 is 0."}
+                - {place: box-2, mark: loop, text: "4 and 8 make 12. But here we take A away."}
+                - {place: box-0, mark: loop, text: "A number never starts with 0, and A starts one here."}
+              otherwise: Which digit do we take away from 14 to leave 8?
+          - stage: box
+            lines: [Why 6? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: In the tens, 10 take away 7 is 3
+                  feedback: "That is 7, not 6: the ten that went to the ones is forgotten. Start from the ones."
+                - text: I start from the ones and check the tens
+                  right: true
+                  feedback: That’s it — the ones give the digit, and the tens check it, with the ten that went.
+                - text: I guess
+                  feedback: A guess is a good start! Then check it in every column.
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: That’s it — the ones give the digit, and the tens check it, with the ten that went.
