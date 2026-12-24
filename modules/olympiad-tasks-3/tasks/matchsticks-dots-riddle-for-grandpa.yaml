@@ -1,0 +1,72 @@
+# A task of On your own of the lesson matchsticks, written by hand on the widget kind dots, the
+# twin of the topic's task matchsticks-riddle-for-grandpa: the widget lays Suki's sum, 8 + 23 = 23,
+# whose stick goes from one digit to another, and plays no move. The sums to choose from stand in
+# the scene for the solver alone: on a task the widget leaves them to the buttons beside the sheet.
+# The child may draw on the sticks with the pen for their own work; nothing of it is checked, and
+# the answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: matchsticks-dots-riddle-for-grandpa
+statement:
+  - text: "Suki has a riddle for her grandpa. \"This sum is false,\" she says. \"One stick must leave its digit and join another digit. The signs stay as they are. Then my sum is true.\" Which sum does Suki mean?"
+givens:
+  - One stick leaves its digit and joins another digit.
+  - The signs stay as they are.
+unknown: The true sum that Suki means.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    text: "8+23=23"
+    box: [{id: a, sum: "8+23=31"}, {id: b, sum: "9+23=29"}, {id: c, sum: "0+23=23"}, {id: d, sum: "6+23=29"}, {id: e, sum: "8+25=23"}]
+    goal: {move-one: {across: true}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "8 + 23 = 31"
+          - "9 + 23 = 29"
+          - "0 + 23 = 23"
+          - "6 + 23 = 29"
+          - "8 + 25 = 23"
+        check:
+          kind: choice
+          key: "6 + 23 = 29"
+          option_keys:
+            - {option: "8 + 23 = 31", key: [box-a]}
+            - {option: "9 + 23 = 29", key: [box-b]}
+            - {option: "0 + 23 = 23", key: [box-c]}
+            - {option: "6 + 23 = 29", key: [box-d]}
+            - {option: "8 + 25 = 23", key: [box-e]}
+          trap_values:
+            - value: "8 + 23 = 31"
+              trap: not-one-move
+              text: The last two digits change too much.
+            - value: "9 + 23 = 29"
+              trap: half-checked
+              text: The stick moves well. Now add again.
+            - value: "0 + 23 = 23"
+              trap: not-one-move
+              text: One stick is left over here.
+            - value: "8 + 25 = 23"
+              trap: half-checked
+              text: Are both sides alike now?
+    simpler_case: "Bao laid 9 + 5 = 6 with sticks, but it is false. One stick leaves its digit and joins another digit. Which true sum does he get?"
+leading_question: Which digits in the sum can lose a stick and still be a digit?
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+class: lay-the-sticks
+leak_phrases:
+  - "6 + 23"
+  - the 8 becomes a 6
+  - "23 becomes 29"
+solution:
+  - text: "8 and 23 are 31, but the sticks say 23. The left side is too big. The 8 can give one stick, and then it is a 0, a 6 or a 9. The stick must join another digit. The last 3 with one more stick is a 9, so the right side is 29. Now the first number must be 29 − 23 = 6. The 8 without its upper right stick is a 6. So Suki means 6 + 23 = 29."
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 2
