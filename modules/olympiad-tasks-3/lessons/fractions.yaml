@@ -1,0 +1,366 @@
+# The lesson of the topic fractions of grade 3, written by hand in the form of grade 3's lesson of
+# equal groups: the Riddle on 32 sheets of paper that three children take from, the Key on a jar of
+# buttons — a third, then a third of what is left — and the Fork on the way back, from what is left
+# to the whole, all of the widget kind bars in its mode of strips; the four tasks of On your own,
+# Recognize over cards of the kind cards, then the Box on the Riddle's paper again. The child cuts
+# the bar by the widget's own scissors, crosses out the part that is taken, taps a number, ringed by
+# the program, and tries in the tutor's panel how to find one part; the program judges each step by
+# its expected marks, by the widget's state or by the option picked, at once and with no AI; the pen
+# is the child's own and nothing reads it. A state counts how many parts of each cut are taken, not
+# which, so any part the child taps is right. A tap gives back a part of the last cut alone, so where
+# too much was taken before it the words send the child to the widget's undo. The Key's second scene is the first one's bar with a
+# second cut and a name that says what is left, and the ring on 60 stands on no part of it, so its
+# last step ignores the others. The scissors are hidden once every cut is made. The Fork's first
+# scene has no "?": a part supposed would put the answer of the next step in its place. The scenes of
+# bars are those of the lesson among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver; the riddle's and the
+# Fork's first have no goal, and so no key.
+id: fractions
+title: Parts of a whole
+skills: [fractions]
+class: take-a-part
+technique: draw-bars
+for_adult:
+  idea: "A half, a third and a quarter are one of 2, 3 or 4 equal parts. But a part is always of something: once the first is taken, the whole is smaller, and the next part comes from what is left. To go back, ask how many equal parts are left: with a quarter gone, 3 parts of 4."
+  drawing:
+    text: "All of it is one bar. Cut it into equal parts, cross out the part that is taken, and then cut only what is left. 90: 30 gone, 60 left → 20 gone, 40 left."
+  ask:
+    - A part of what?
+    - Is it still the whole bar?
+    - How many equal parts are left?
+  mistakes:
+    - mistake: Takes the second part of the whole again
+      say: “Are there still 90 in the jar?”
+    - mistake: Takes away 3 for a third
+      say: “Into how many equal parts do we cut it?”
+    - mistake: Stops halfway, or gives what was taken
+      say: “What does the question ask?”
+    - mistake: Going back, takes a quarter of what is left
+      say: “Was the gift a part of all the stickers, or of the ones left?”
+  avoid:
+    - write the parts as fractions, for that comes later
+    - say “just divide by 3”
+    - draw the bar for the child
+  game: "Take a strip of paper and 24 pieces of pasta. Tear off a third of the strip and count out a third of the pasta, then a quarter of what is left. Then swap: the child tears, and you count."
+  praise: "The way, not the answer — “You cut only what was left.”"
+segments:
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            strips:
+              bars:
+                - {id: paper, label: "32 sheets", more: 32}
+              options:
+                - {id: maya, label: Maya}
+                - {id: theo, label: Theo}
+                - {id: ines, label: Ines}
+                - {id: same, label: All the same}
+        third:
+          scene:
+            strips:
+              bars:
+                - {id: buttons, label: "90 buttons", into: [{parts: 3}]}
+              braces:
+                - {over: buttons, number: 90}
+                - {left: buttons, number: "?"}
+              options:
+                - {id: "30", label: "30"}
+                - {id: "60", label: "60"}
+                - {id: "87", label: "87"}
+            operations: {cut: {}, take: {}}
+            goal: {value: {}}
+          key: 60
+        rest:
+          scene:
+            strips:
+              bars:
+                - {id: buttons, label: After Maya 60 are left, into: [{parts: 3}, {parts: 3}]}
+              braces:
+                - {over: buttons, number: 90}
+                - {left: buttons, number: "?"}
+              options:
+                - {id: "20", label: "20"}
+                - {id: "30", label: "30"}
+                - {id: "40", label: "40"}
+                - {id: "57", label: "57"}
+            operations: {cut: {}, take: {}}
+            goal: {value: {}}
+          key: 40
+        fork:
+          scene:
+            strips:
+              bars:
+                - {id: stickers, label: Maya’s stickers, units: 4}
+              braces:
+                - {over: stickers, from: 2, to: 4, number: 12}
+            operations: {suppose: {}}
+        whole:
+          scene:
+            strips:
+              bars:
+                - {id: stickers, label: Maya’s stickers, units: 4}
+              braces:
+                - {over: stickers, from: 2, to: 4, number: 12}
+                - {over: stickers, number: "?"}
+              options:
+                - {id: "4", label: "4"}
+                - {id: "15", label: "15"}
+                - {id: "16", label: "16"}
+                - {id: "48", label: "48"}
+            goal: {value: {}}
+          key: 16
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "There are 32 sheets of paper. Maya takes a quarter. Theo takes a third of what is left. Ines takes a half of what is still left. Who takes the most?"
+            instruction: "Tap the answer you think is right."
+            lines: ["Maya, Theo and Ines are making costumes for a play. Who takes the most? Just guess — there is no score."]
+            leading_question: "Ines takes a half. But a half of what?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [paper]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "A jar holds 90 buttons. Maya takes a third of them. Then Theo takes a third of what is left. How many buttons are left in the jar?"
+            instruction: "Cut the bar. Then cross out Maya’s part."
+            lines: ["The bar is all 90 buttons. Tap the scissors, then tap one part: Maya takes it."]
+            leading_question: "A third is one of 3 equal parts. Cut first, then tap one part."
+            praise: "One of 3 equal parts is crossed out: that is Maya’s third."
+            view: {scene: third, moves: [], hidden: [option-30, option-60, option-87]}
+            hint: {handle: highlight, arguments: {parts: [cut-buttons]}}
+            state:
+              state: {cuts: {buttons: [1]}, chosen: null}
+              wrong:
+                - {state: {cuts: {buttons: []}, chosen: null}, text: "Tap the scissors: they cut the bar into 3 equal parts."}
+                - {state: {cuts: {buttons: [0]}, chosen: null}, text: "There are 3 equal parts now. Tap one of them: Maya takes it."}
+              otherwise: "Maya takes just one part. Tap a crossed-out part to give it back."
+          - stage: key
+            role: notice
+            statement:
+              - text: "A jar holds 90 buttons. Maya takes a third of them. Then Theo takes a third of what is left. How many buttons are left in the jar?"
+            instruction: "Tap how many buttons are left after Maya."
+            lines: ["The 90 buttons are 3 equal parts. How many are in the parts that are left?"]
+            leading_question: "How many buttons are in one part? 2 such parts are left."
+            praise: "60! One part is 90 ÷ 3 = 30, and 2 such parts are left."
+            view: {scene: third, moves: [{cut: {bar: buttons, count: 1}}, {take: {bar: buttons, count: 1}}], hidden: [cut-buttons]}
+            hint: {handle: highlight, arguments: {parts: [buttons-1-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-30, option-60, option-87]
+              places:
+                - {place: option-60, mark: loop}
+              wrong:
+                - {place: option-30, mark: loop, text: "30 is the part Maya takes. How many are left?"}
+                - {place: option-87, mark: loop, text: "That takes away 3 buttons. A third is one of 3 equal parts."}
+              otherwise: "Find one part. Then count the parts that are left."
+          - stage: key
+            role: try
+            statement:
+              - text: "A jar holds 90 buttons. Maya takes a third of them. Then Theo takes a third of what is left. How many buttons are left in the jar?"
+            instruction: "Cut what is left. Then cross out Theo’s part."
+            lines: ["Maya’s part is gone. A new cut goes only through what is left: 60 buttons."]
+            leading_question: "Theo takes a third too, but of what is left. Tap the scissors, then tap one new part."
+            praise: "Both take a third. But Theo’s third is smaller: less was left."
+            view: {scene: rest, moves: [{cut: {bar: buttons, count: 1}}, {take: {bar: buttons, count: 1}}], hidden: [option-20, option-30, option-40, option-57]}
+            hint: {handle: highlight, arguments: {parts: [cut-buttons]}}
+            state:
+              state: {cuts: {buttons: [1, 1]}, chosen: null}
+              wrong:
+                - {state: {cuts: {buttons: [1]}, chosen: null}, text: "Tap the scissors: they cut only what is left."}
+                - {state: {cuts: {buttons: [2]}, chosen: null}, trap: true, text: "That gives Theo a third of all 90 buttons. Give it back, then cut what is left."}
+                - {state: {cuts: {buttons: [2, 0]}, chosen: null}, trap: true, text: "That gives Theo a third of all 90 buttons. Go back by the arrow beside the scissors, then cut what is left."}
+                - {state: {cuts: {buttons: [2, 1]}, chosen: null}, trap: true, text: "That gives Theo a third of all 90 buttons. Go back by the arrow beside the scissors, then cut what is left."}
+                - {state: {cuts: {buttons: [2, 2]}, chosen: null}, trap: true, text: "That gives Theo a third of all 90 buttons. Go back by the arrow beside the scissors, then cut what is left."}
+                - {state: {cuts: {buttons: [2, 3]}, chosen: null}, trap: true, text: "That gives Theo a third of all 90 buttons. Go back by the arrow beside the scissors, then cut what is left."}
+                - {state: {cuts: {buttons: [1, 0]}, chosen: null}, text: "What is left is 3 equal parts now. Tap one of them: Theo takes it."}
+                - {state: {cuts: {buttons: [1, 2]}, chosen: null}, text: "Theo takes just one part. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {buttons: [1, 3]}, chosen: null}, text: "Theo takes just one part. Tap a crossed-out part to give it back."}
+              otherwise: "Maya takes one part, no more and no less. Then cut what is left."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A jar holds 90 buttons. Maya takes a third of them. Then Theo takes a third of what is left. How many buttons are left in the jar?"
+            instruction: "Tap how many buttons are left in the jar."
+            lines: ["Now the 60 buttons are 3 equal parts, and one is gone. How many are left?"]
+            leading_question: "How many buttons are in one small part? 2 such parts are left."
+            praise: "40! Theo takes 60 ÷ 3 = 20, and 2 parts of 20 are left."
+            view: {scene: rest, moves: [{cut: {bar: buttons, count: 1}}, {take: {bar: buttons, count: 1}}, {cut: {bar: buttons, count: 1}}, {take: {bar: buttons, count: 1}}], hidden: [cut-buttons]}
+            hint: {handle: highlight, arguments: {parts: [buttons-2-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-20, option-30, option-40, option-57]
+              others: ignored
+              places:
+                - {place: option-40, mark: loop}
+              wrong:
+                - {place: option-30, mark: loop, trap: true, text: "30 are left if Theo takes 30 too. But he takes a third of what is left: of 60."}
+                - {place: option-20, mark: loop, text: "20 is the part Theo takes. How many are left?"}
+                - {place: option-57, mark: loop, text: "That takes away 3 buttons. Theo takes one of 3 equal parts."}
+              otherwise: "Find one small part. Then count the small parts that are left."
+          - stage: fork
+            statement:
+              - text: "Maya gives a quarter of her stickers to Theo. Now she has 12 stickers. How many stickers did she have at first?"
+            instruction: "Try each way in the tutor’s panel."
+            lines: ["This time we go back. The first part is the gift. The brace shows what is left: 12. How do you find one part?"]
+            leading_question: "Maya gave one of 4 equal parts. How many parts does the brace cover?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [stickers-1]}}
+            fork:
+              options:
+                - text: Find a quarter of 12
+                  move: {suppose: {unit: 3}}
+                  trap: true
+                  feedback: "3 in a part: the brace covers 9, not 12. The gift is a quarter of all the stickers, not of the 12."
+                - text: Share 12 into 3 equal parts
+                  move: {suppose: {unit: 4}}
+                  right: true
+                  feedback: "4 in a part: the brace covers 12. It fits! 3 parts are left, and the gift is one more."
+                - text: One part is 12
+                  move: {suppose: {unit: 12}}
+                  feedback: "12 in a part: the brace covers 36. But only 12 stickers are left."
+          - stage: fork
+            statement:
+              - text: "Maya gives a quarter of her stickers to Theo. Now she has 12 stickers. How many stickers did she have at first?"
+            instruction: "Tap how many she had at first."
+            lines: ["The parts are empty again. How many stickers are in the whole bar?"]
+            leading_question: "12 is 3 parts, and the whole bar is 4 parts."
+            praise: "16! One part is 12 ÷ 3 = 4, and 4 × 4 = 16."
+            view: {scene: whole, moves: []}
+            hint: {handle: highlight, arguments: {parts: [stickers]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-4, option-15, option-16, option-48]
+              places:
+                - {place: option-16, mark: loop}
+              wrong:
+                - {place: option-15, mark: loop, trap: true, text: "15 is 12 and a quarter of 12. But the gift is as big as each part that is left."}
+                - {place: option-4, mark: loop, text: "4 is one part, the gift. How many are in all 4 parts?"}
+                - {place: option-48, mark: loop, text: "That is 4 parts of 12. But 12 is 3 parts together."}
+              otherwise: "Find one part of the 12. Then take all 4 parts."
+  - task: fractions-bars-parcel-van-noon
+  - task: fractions-bars-cows-drink-in-evening
+  - task: fractions-bars-trees-watered-twice
+  - task: fractions-bars-boats-more-blue
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: compare-groups, label: How many times as many}, {id: cutting, label: Cutting into equal parts}, {id: fractions, label: Parts of a whole}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Bo has 3 times as many pens as Ira. Together they have 36. How many has Ira?, signs: {class: compare-groups}}
+                  - {id: th1, text: Cut this sheet into 4 parts of the same shape. Where do the cuts go?, signs: {class: cutting}}
+                  - {id: th2, text: "A rope is 40 m long. Ann cuts off a quarter, then a half of what is left. How long is it now?", signs: {class: fractions}}
+            choose: {}
+            goal: {signs: {sign: class, is: fractions}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a part that is taken, and for what is left.
+            praise: Yes! A quarter first, then a half of what is left.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one says “3 times as many” — it is How many times as many.}
+                - {state: {chosen: [th1]}, text: That one cuts a shape and asks for no number — it is Cutting into equal parts.}
+              otherwise: "Look again: where is a part taken, and then a part of what is left?"
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            strips:
+              bars:
+                - {id: paper, label: "32 sheets", into: [{parts: 4}, {parts: 3}, {parts: 2}]}
+              braces:
+                - {over: paper, number: 32}
+                - {taken: paper, number: "?"}
+              options:
+                - {id: "8", label: "8"}
+                - {id: "12", label: "12"}
+                - {id: "16", label: "16"}
+            operations: {cut: {}, take: {}}
+            goal: {value: {}}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "There are 32 sheets of paper. Maya takes a quarter. Theo takes a third of what is left. Ines takes a half of what is still left. Who takes the most?"
+            instruction: "Cut and cross out — three times."
+            lines: ["The riddle’s paper again! First Maya, then Theo, then Ines."]
+            leading_question: "Tap the scissors, then tap one part. Then the same for the next child."
+            praise: "Three cuts, three parts. Look how long each part is."
+            view: {scene: box, moves: [], hidden: [option-8, option-12, option-16]}
+            hint: {handle: highlight, arguments: {parts: [cut-paper]}}
+            state:
+              state: {cuts: {paper: [1, 1, 1]}, chosen: null}
+              wrong:
+                - {state: {cuts: {paper: []}, chosen: null}, text: "Tap the scissors, then tap one part: Maya takes it."}
+                - {state: {cuts: {paper: [0]}, chosen: null}, text: "The cut is made. Tap one of the new parts to cross it out."}
+                - {state: {cuts: {paper: [1, 0]}, chosen: null}, text: "The cut is made. Tap one of the new parts to cross it out."}
+                - {state: {cuts: {paper: [1, 1, 0]}, chosen: null}, text: "The cut is made. Tap one of the new parts to cross it out."}
+                - {state: {cuts: {paper: [1]}, chosen: null}, text: "Someone has no paper yet. Cut what is left, then cross out one part."}
+                - {state: {cuts: {paper: [1, 1]}, chosen: null}, text: "Someone has no paper yet. Cut what is left, then cross out one part."}
+                - {state: {cuts: {paper: [2]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {paper: [3]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {paper: [4]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {paper: [1, 2]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {paper: [1, 3]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+                - {state: {cuts: {paper: [1, 1, 2]}, chosen: null}, text: "Each of them takes just one part of a cut. Tap a crossed-out part to give it back."}
+              otherwise: "Someone took too much before the last cut. Go back by the arrow beside the scissors: one part each time."
+          - stage: box
+            statement:
+              - text: "There are 32 sheets of paper. Maya takes a quarter. Theo takes a third of what is left. Ines takes a half of what is still left. Who takes the most?"
+            instruction: "Tap how many sheets Ines takes."
+            lines: ["Ines takes a half. A half of how many?"]
+            leading_question: "Find Maya’s part first. How many sheets does she leave for Theo?"
+            praise: "8! After Maya and Theo 16 sheets are left. A half of 16 is 8."
+            view: {scene: box, moves: [{cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}, {cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}, {cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}], hidden: [cut-paper]}
+            hint: {handle: highlight, arguments: {parts: [paper-1-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-8, option-12, option-16]
+              places:
+                - {place: option-8, mark: loop}
+              wrong:
+                - {place: option-16, mark: loop, trap: true, text: "16 is a half of all 32 sheets. Ines takes a half of what is still left."}
+                - {place: option-12, mark: loop, text: "12 is a half of 24. But Theo takes his part before Ines."}
+              otherwise: "How many sheets are left when Ines comes?"
+          - stage: box
+            instruction: "Compare the three crossed-out parts."
+            lines: ["Who takes the most, and why? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}, {cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}, {cut: {bar: paper, count: 1}}, {take: {bar: paper, count: 1}}], hidden: [cut-paper]}
+            fork:
+              options:
+                - text: "Ines: a half is the most"
+                  feedback: "Only of the same whole. Her half is of 16, and Maya’s quarter is of 32. Compare the parts."
+                - text: "All the same: each time less is left"
+                  right: true
+                  feedback: "That’s it: 8, 8 and 8. Always ask — a part of what?"
+                - text: "Maya: she takes from all 32"
+                  feedback: "Maya takes a quarter of 32: that is 8. How many does Ines take?"
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: 8, 8 and 8. Always ask — a part of what?"
