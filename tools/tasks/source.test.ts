@@ -124,15 +124,16 @@ test("a task's picture options are its choices, in the order of their letters", 
 test("the schema refuses a copy of the options in the question or the givens", () => {
   for (const member of ["among", "choices", "option", "options"]) {
     const asked = sourceTask({ question: { ask: "heaviest", [member]: [] } });
-    assert.match(
-      problemsOf(asked).join("\n"),
-      /\/0\/question: property name must be valid/,
-      member,
-    );
+    const refused =
+      member === "among"
+        ? /\/0\/question\/among: must be integer/
+        : /\/0\/question: property name must be valid/;
+    assert.match(problemsOf(asked).join("\n"), refused, member);
     const given = sourceTask({ givens: { [member]: [] } });
     assert.match(problemsOf(given).join("\n"), /\/0\/givens: property name must be valid/, member);
   }
   assert.deepEqual(problemsOf(sourceTask({ givens: { weights: [1] } })), []);
+  assert.deepEqual(problemsOf(sourceTask({ question: { ask: "shared-left", among: 6 } })), []);
 });
 
 test("a source is its topics' tasks, each in the file of its topic", (t) => {

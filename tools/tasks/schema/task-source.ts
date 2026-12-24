@@ -35,7 +35,8 @@ export type SourceTask = {
   /** The solver reads the options and picture options from options: neither member copies them. */
   question: {
     ask: string;
-    among?: never;
+    /** Among how many things are shared, a number: never a copy of the options. */
+    among?: number;
     choices?: never;
     option?: never;
     options?: never;

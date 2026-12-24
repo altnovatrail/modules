@@ -1,0 +1,647 @@
+[
+  {
+    "id": "number-puzzles-wheel-one-full-line",
+    "topic": "number-puzzles",
+    "difficulty": 1,
+    "statement": "Nia puts numbers on a wheel. Each line runs from one circle, through the middle, to the circle across. All three lines add up to the same number. Which number goes in the circle with the question mark?",
+    "scene": {
+      "kind": "magic",
+      "shape": "wheel",
+      "lines": 3,
+      "perArm": 1,
+      "slots": [
+        60,
+        140,
+        75,
+        110,
+        100,
+        {
+          "ask": true
+        },
+        null
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "slot"
+    },
+    "options": [
+      {
+        "number": 300
+      },
+      {
+        "number": 225
+      },
+      {
+        "number": 165
+      },
+      {
+        "number": 135
+      },
+      {
+        "number": 130
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "That is what a whole line makes."
+      },
+      {
+        "trap": "shared-once",
+        "text": "The middle circle is on this line too."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Now see what the line still needs."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "That number goes in the other empty circle."
+      }
+    ],
+    "solution": "One line has all its numbers: 140 + 60 + 100 = 300. So every line makes 300. The line with the question mark has 75 and 60, and 75 + 60 = 135. It still needs 300 − 135 = 165. The number is 165.",
+    "solution_scene": {
+      "kind": "magic",
+      "shape": "wheel",
+      "lines": 3,
+      "perArm": 1,
+      "slots": [
+        60,
+        140,
+        75,
+        110,
+        100,
+        {
+          "value": 165,
+          "fill": "yellow"
+        },
+        130
+      ]
+    },
+    "unknown": "The number in the circle with the question mark.",
+    "leading_question": "Which line has a number in every circle?",
+    "simpler_case": "Two rows of cards add up to the same number. The first row is 5, 3 and 4. The second row is 6, 2 and a hidden card. Which number is hidden?",
+    "techniques": [
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "one hundred and sixty-five"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "02412aafcb5cd47b8de1663a6578e7c45592e1af4283de4e96b71e0f18b41468",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b3c75269cca64da92deb4e3b0c3cef8dce126a694370dbd9791fc2f83a3ed197",
+        "note": "chose C, the key is C: The full line is 140 + 60 + 100 = 300. The line with the question mark has 75 + 60 = 135, so 300 - 135 = 165.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b3c75269cca64da92deb4e3b0c3cef8dce126a694370dbd9791fc2f83a3ed197",
+        "note": "the simpler case's answer: 4"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b3c75269cca64da92deb4e3b0c3cef8dce126a694370dbd9791fc2f83a3ed197",
+        "note": "original; tone: ok; A common type, equal lines through a middle; own numbers and figure."
+      }
+    }
+  },
+  {
+    "id": "number-puzzles-three-friends-shells",
+    "topic": "number-puzzles",
+    "difficulty": 2,
+    "statement": "Three friends stand at the corners of a yard. A circle shows how many shells one friend has. A box shows how many the two friends beside it have together. How many shells does the friend with the question mark have?",
+    "scene": {
+      "kind": "magic",
+      "shape": "triangle",
+      "perSide": 3,
+      "rule": "neighbours",
+      "slots": [
+        75,
+        160,
+        null,
+        250,
+        {
+          "ask": true
+        },
+        null
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "slot"
+    },
+    "options": [
+      {
+        "number": 85
+      },
+      {
+        "number": 165
+      },
+      {
+        "number": 240
+      },
+      {
+        "number": 155
+      },
+      {
+        "number": 175
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "That is the friend on the way."
+      },
+      null,
+      {
+        "trap": "wrong-part",
+        "text": "That number belongs in the empty box."
+      },
+      {
+        "trap": "missed-carry",
+        "text": "Check the tens when you take away."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "Those two friends do not share that box."
+      }
+    ],
+    "solution": "The friend at the top has 75 shells. The box beside that friend shows 160, so the friend at the bottom right has 160 − 75 = 85. The next box shows 250 for that friend and the friend with the question mark. 250 − 85 = 165. The friend with the question mark has 165 shells.",
+    "solution_scene": {
+      "kind": "magic",
+      "shape": "triangle",
+      "perSide": 3,
+      "rule": "neighbours",
+      "slots": [
+        75,
+        160,
+        85,
+        250,
+        {
+          "value": 165,
+          "fill": "yellow"
+        },
+        240
+      ]
+    },
+    "unknown": "How many shells the friend with the question mark has.",
+    "leading_question": "Which box with a number is beside the friend whose shells you know?",
+    "simpler_case": "Ana and Ben have 9 plums together, and Ana has 4 of them. Ben and Cleo have 8 plums together. How many plums does Cleo have?",
+    "techniques": [
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "165 shells",
+      "one hundred and sixty-five"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "02412aafcb5cd47b8de1663a6578e7c45592e1af4283de4e96b71e0f18b41468",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "82e8e56e7ef5430581176aa9db6bfb59b7da72019da809da5e08aaacd3e3f5e2",
+        "note": "chose B, the key is B: The friend at the right has 160 - 75 = 85 shells, so the friend with the question mark has 250 - 85 = 165.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "82e8e56e7ef5430581176aa9db6bfb59b7da72019da809da5e08aaacd3e3f5e2",
+        "note": "the simpler case's answer: 3"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "82e8e56e7ef5430581176aa9db6bfb59b7da72019da809da5e08aaacd3e3f5e2",
+        "note": "original; tone: ok; A common type, an arithmagon with one corner given; own story and numbers."
+      }
+    }
+  },
+  {
+    "id": "number-puzzles-wall-after-rain",
+    "topic": "number-puzzles",
+    "difficulty": 3,
+    "statement": "Yusuf chalks numbers on a wall. On every brick above the bottom row, he writes the sum of the two numbers under it. Then rain washes three numbers away. Which number was on the brick with the question mark?",
+    "scene": {
+      "kind": "pyramid",
+      "rows": [
+        [
+          500
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          150,
+          {
+            "ask": true
+          },
+          170
+        ]
+      ],
+      "rule": "sum"
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "brick"
+    },
+    "options": [
+      {
+        "number": 90
+      },
+      {
+        "number": 180
+      },
+      {
+        "number": 320
+      },
+      {
+        "number": 140
+      },
+      {
+        "number": 240
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "shared-once",
+        "text": "The brick asked helps both bricks above it."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Those are the two outer bricks together."
+      },
+      {
+        "trap": "missed-carry",
+        "text": "Adding the outer bricks? Check the hundreds."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "That brick is one row higher."
+      }
+    ],
+    "solution": "The left brick of the middle row is 150 and the brick asked. The right one is 170 and the brick asked. Together they make the top, 500. So 500 is 150, 170 and the brick asked two times. 150 + 170 = 320, and 500 − 320 = 180. Two equal numbers make 180, so each is 90. Check: 150 + 90 = 240, 90 + 170 = 260, and 240 + 260 = 500. The number was 90.",
+    "solution_scene": {
+      "kind": "pyramid",
+      "rows": [
+        [
+          500
+        ],
+        [
+          240,
+          260
+        ],
+        [
+          150,
+          {
+            "value": 90,
+            "fill": "yellow"
+          },
+          170
+        ]
+      ],
+      "rule": "sum"
+    },
+    "unknown": "The number on the brick with the question mark.",
+    "leading_question": "Which bricks of the bottom row make each empty brick above them?",
+    "simpler_case": "Cards lie in three rows, and each card is the sum of the two cards under it. The bottom row is 2, a hidden card and 3. The top card is 13. Which number is hidden?",
+    "techniques": [
+      "middle-first",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "ninety"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "02412aafcb5cd47b8de1663a6578e7c45592e1af4283de4e96b71e0f18b41468",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7c94e6ce076a59e993cb5f847980d3b48d23ed3d1c9fbbf01e10a8d05525739e",
+        "note": "chose A, the key is A: The top is 150 + ? + ? + 170 = 500, so the two middle numbers make 180 and each is 90. Check: 240 + 260 = 500.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7c94e6ce076a59e993cb5f847980d3b48d23ed3d1c9fbbf01e10a8d05525739e",
+        "note": "the simpler case's answer: 4"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7c94e6ce076a59e993cb5f847980d3b48d23ed3d1c9fbbf01e10a8d05525739e",
+        "note": "original; tone: ok; A common type, the middle brick of a number wall; own story and numbers."
+      }
+    }
+  },
+  {
+    "id": "number-puzzles-seven-lights-told",
+    "topic": "number-puzzles",
+    "difficulty": 4,
+    "statement": "Priya builds a wheel with seven lights. One light is in the middle, and three straight lines go through it. Each line holds three lights. She writes the numbers 3, 7, 8, 9, 14, 15 and 20 on the lights, each number once. Every line adds up to 30. Which number is on the middle light?",
+    "scene": {
+      "kind": "magic",
+      "shape": "wheel",
+      "lines": 3,
+      "perArm": 1,
+      "slots": [
+        {
+          "ask": true
+        },
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "pool": [
+        3,
+        7,
+        8,
+        9,
+        14,
+        15,
+        20
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "slot"
+    },
+    "givens": {
+      "sum": 30
+    },
+    "facts": [
+      "Three lines go through the middle light",
+      "Each line holds three lights",
+      "The numbers are 3, 7, 8, 9, 14, 15 and 20",
+      "Every line adds up to 30"
+    ],
+    "options": [
+      {
+        "number": 14
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 15
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 7
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "shared-once",
+        "text": "How many lines hold the middle light?"
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "One line would need the same number twice."
+      },
+      {
+        "trap": "half-checked",
+        "text": "One line works. Try the other two lines."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Try to finish all three lines."
+      },
+      null
+    ],
+    "solution": "All seven numbers make 3 + 7 + 8 + 9 + 14 + 15 + 20 = 76. The three lines make 30 + 30 + 30 = 90. The lines hold each outer light once, but the middle light three times. So the lines make more than the seven numbers, by the middle light two times. 90 − 76 = 14, and 14 is 7 + 7. Check: 3 + 7 + 20, 8 + 7 + 15 and 9 + 7 + 14 all make 30. The middle light is 7.",
+    "solution_scene": {
+      "kind": "magic",
+      "shape": "wheel",
+      "lines": 3,
+      "perArm": 1,
+      "slots": [
+        {
+          "value": 7,
+          "fill": "yellow"
+        },
+        3,
+        8,
+        9,
+        20,
+        15,
+        14
+      ]
+    },
+    "unknown": "The number on the middle light.",
+    "leading_question": "What do the three lines make when you add them together?",
+    "simpler_case": "A row and a column of boxes cross in one box. Each has three boxes. The cards 2, 3, 4, 5 and 6 fill the five boxes, and the row and the column each add up to 11. Which card is where they cross?",
+    "techniques": [
+      "middle-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "middle light is 7",
+      "seven is in the middle"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "02412aafcb5cd47b8de1663a6578e7c45592e1af4283de4e96b71e0f18b41468",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "94b58b51df74f13bcb5136f169a393757061bd63adf998d59bb1b7fb3d19a7aa",
+        "note": "chose E, the key is E: All seven numbers make 76, three lines make 90, and the middle is counted two extra times: 14, so it is 7. Check: 3 + 20, 8 + 15 and 9 + 14 are each 23.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "94b58b51df74f13bcb5136f169a393757061bd63adf998d59bb1b7fb3d19a7aa",
+        "note": "the simpler case's answer: 2; \"by the middle light two times\" is right but stiff to read."
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "94b58b51df74f13bcb5136f169a393757061bd63adf998d59bb1b7fb3d19a7aa",
+        "note": "original; tone: ok; A common type, a magic wheel; its own set of seven numbers, not 1 to 7."
+      }
+    }
+  },
+  {
+    "id": "number-puzzles-star-of-ten-lanterns",
+    "topic": "number-puzzles",
+    "difficulty": 5,
+    "statement": "Ten lanterns hang on a star. Each straight line holds four lanterns, and every line adds up to the same number. Put each card on one lantern that has no number yet. Which card goes on the lantern with the question mark?",
+    "scene": {
+      "kind": "magic",
+      "shape": "star",
+      "points": 5,
+      "slots": [
+        {
+          "ask": true
+        },
+        2,
+        null,
+        14,
+        4,
+        8,
+        3,
+        null,
+        null,
+        null
+      ],
+      "pool": [
+        5,
+        6,
+        10,
+        11,
+        12
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "slot"
+    },
+    "options": [
+      {
+        "number": 11
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 12
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Some lines agree. Check all five."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Three lines can agree. Look at the rest."
+      },
+      {
+        "trap": "wrong-part",
+        "text": "That card goes on another lantern."
+      },
+      null,
+      {
+        "trap": "half-checked",
+        "text": "Two lines can agree. Check the others."
+      }
+    ],
+    "solution": "The lanterns with numbers make 2 + 14 + 4 + 8 + 3 = 31, and the cards make 5 + 6 + 10 + 11 + 12 = 44. All ten make 31 + 44 = 75. Every lantern hangs on two lines, so the five lines make 75 + 75 = 150. All five lines make the same number, and 5 × 30 = 150, so each line makes 30. One line from the question mark holds 2, 14 and 4, which make 20. It still needs 30 − 20 = 10. The card is 10.",
+    "solution_scene": {
+      "kind": "magic",
+      "shape": "star",
+      "points": 5,
+      "slots": [
+        {
+          "value": 10,
+          "fill": "yellow"
+        },
+        2,
+        5,
+        14,
+        4,
+        8,
+        3,
+        6,
+        12,
+        11
+      ]
+    },
+    "unknown": "The card that goes on the lantern with the question mark.",
+    "leading_question": "What do all ten lanterns make together?",
+    "simpler_case": "Four straight lines cross at six dots. Each dot is on two lines, and each line has three dots. The numbers on the dots make 24 together, and every line adds up to the same number. One line has 3, 1 and a hidden number. Which number is hidden?",
+    "techniques": [
+      "middle-first",
+      "work-backwards",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "card 10",
+      "ten is at the top"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "02412aafcb5cd47b8de1663a6578e7c45592e1af4283de4e96b71e0f18b41468",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "709fd8d36b159cb88cbfd0b0f679f16be993ec2ff9cadaa1325d0100b11ae021",
+        "note": "chose D, the key is D: The line ?, 2, 14, 4 has 20 without the card and the line right point, 14, 8, 3 has 25, so ? is 5 more than the right point: 11 and 6, or 10 and 5. With 11 the sum is 31 and the left point and its neighbour need 19, which no two cards left make. With 10 the sum is 30 and all fits: left 12, upper left 11, lower left 6, right 5.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "709fd8d36b159cb88cbfd0b0f679f16be993ec2ff9cadaa1325d0100b11ae021",
+        "note": "the simpler case's answer: 8"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "709fd8d36b159cb88cbfd0b0f679f16be993ec2ff9cadaa1325d0100b11ae021",
+        "note": "original; tone: ok; A common type, a magic star with some numbers given; own numbers and cards."
+      }
+    }
+  }
+]
