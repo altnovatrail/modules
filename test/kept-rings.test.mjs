@@ -5,14 +5,11 @@
 // may stay where the step's own view has spent the thing ringed, as a card laid on its place.
 // Grade 3 alone is held to it: a released lesson of a lower grade does not change.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { parse } from "yaml";
 
-import { ROOT } from "./helpers.mjs";
-
-const lessons = join(ROOT, "modules", "olympiad-tasks-3", "lessons");
+import { ROOT, mustRun, temporaryFolder } from "./helpers.mjs";
 
 /** The row a part stands in, by the kind's own name before the part's: "box" of "box-9". */
 const row = (place) => place.split("-")[0];
@@ -49,11 +46,12 @@ function kept(lesson) {
   return found;
 }
 
-test("no step of grade 3 asks for a part of a row where an earlier ring lies", () => {
-  const files = readdirSync(lessons).filter((name) => name.endsWith(".yaml"));
-  assert.ok(files.length > 0);
-  const found = files.flatMap((name) => kept(parse(readFileSync(join(lessons, name), "utf8"))));
-  assert.deepEqual(found, []);
+test("no step of grade 3 asks for a part of a row where an earlier ring lies", (t) => {
+  const out = join(temporaryFolder(t), "package");
+  mustRun("module-kit", ["build", join(ROOT, "modules", "olympiad-tasks-3"), out]);
+  const lessons = Object.values(JSON.parse(readFileSync(join(out, "server.json"), "utf8")).lessons);
+  assert.ok(lessons.length > 0);
+  assert.deepEqual(lessons.flatMap(kept), []);
 });
 
 test("a ring kept under a new question of its row is found, and one on a spent card is not", () => {
