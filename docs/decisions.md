@@ -1059,5 +1059,6 @@
 
 **R64. Grade 3's lessons of the tier of hard problems, from `remainders` to `pouring`, are written as those of its foundations, and each gets a bullet here by the same measure.**
 - **Who has what.** The Fork's first scene leaves out the clue about Arjun's notebook, though the statement has it, rather than hold all four clues: with it the right option would lay the answer that the next step asks. The tasks of the cakes and of the books keep the pool's statement, which lists the things of both lists, though the widget draws them at the heads of the tables, rather than say “The tables show …”: those words have passed the gates and a blind solver.
+- **How many ways.** The technique gets no example rather than the mockup's of the cards 0, 2, 4 and 8: its 12 and 18 are keys of the pool's tasks that name the technique. The Russian calls a rule «правило», as the pool's tasks do, rather than the brief's «запрет», which the child would then meet as another thing on their own. The posters' tree starts at the animals, whose owl has the rule, so the twin's solution in Russian speaks of the sky rather than of the first box.
 
 — *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.

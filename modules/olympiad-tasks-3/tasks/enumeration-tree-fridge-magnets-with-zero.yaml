@@ -1,0 +1,74 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-fridge-magnets-with-zero: the widget lays
+# the three digits and the tree's root grown with its first column, the 0 among them with no sign of
+# the rule, which is the child's to find. It has no option and no move, so a touch on the sheet goes
+# to the pen, and nothing of the child's drawing is checked. It writes no key of its scene: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-fridge-magnets-with-zero
+statement:
+  - text: "Kwame has three digit magnets: 0, 4 and 7. He puts all three side by side on the fridge door. They must make a three-digit number. How many different numbers can he make?"
+givens:
+  - The magnets are 0, 4 and 7.
+  - Kwame uses all three magnets.
+  - The number has three digits.
+unknown: How many different three-digit numbers the three magnets can make.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      zero: {card: 0}
+      four: {card: 4}
+      seven: {card: 7}
+    from: [zero, four, seven]
+    pick: 3
+    ways: lists
+    rules:
+      - {who: zero, is: not-at, place: left-end}
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "5", "6", "18"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "18", key: 18}
+          trap_values:
+            - value: "2"
+              trap: stopped-early
+              text: Another magnet can stand first too.
+            - value: "5"
+              trap: wrong-operation
+              text: Do not add the choices for each place.
+            - value: "6"
+              trap: leading-zero
+              text: A number does not start with zero.
+            - value: "18"
+              trap: ignored-condition
+              text: There is only one magnet of each digit.
+    simpler_case: Bisi has the cards 0, 1, 3 and 8. She lays two of them side by side to make a two-digit number. How many different numbers can she make?
+leading_question: Can every one of the three magnets stand first?
+techniques:
+  - grow-a-tree
+  - list-in-order
+  - act-it-out
+class: count-the-ways
+leak_phrases:
+  - "4 numbers"
+  - four numbers
+  - "2 + 2"
+solution:
+  - text: "The 0 cannot stand first, because then the number would not have three digits. So 4 or 7 stands first. If 4 is first, the 0 and the 7 can follow in 2 ways: 407 and 470. If 7 is first, there are 2 ways again: 704 and 740. 2 + 2 = 4 numbers."
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 2
