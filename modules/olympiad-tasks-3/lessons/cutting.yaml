@@ -1,0 +1,337 @@
+# The lesson of the topic cutting of grade 3, written by hand in the form of grade 2's: the Riddle on
+# the hedgehogs' lawn with a mushroom in each of its three parts, the Key on the mice's cheese of
+# fifteen squares and its four cuts, the Fork on Ravi's carpet, whose three beds have as many squares
+# and two shapes, all of the widget kind cells seen flat, the four tasks of On your own, Recognize
+# over cards of the kind cards, then the Box on the Riddle's lawn again. No figure is a rectangle, so
+# the size of a part comes from a count and a division, not from halves. The child picks a number in
+# the tutor's panel, taps the cuts, and cuts the cheese by a tap on each side its cut runs along, and
+# the program crosses out and rings what is tapped and judges each step by the pick, by its expected
+# marks or by the widget's state, at once and with no AI; the pen is the child's own and nothing
+# reads it. The Key lays one cheese for its four steps, its cuts hidden at the first, where the
+# squares of one part are asked; its third step crosses out the wrong cut of the two left, since a
+# ring tapped there could stand round it, and the program rings the other; the last step's own goal
+# alone reads the cheese's sketch. The Fork asks first whether the beds are one shape, then which
+# bed differs. The scenes of cells are those of the lesson of cutting of grade 3 among the vectors
+# of the kind in the release of widgets the module pins, and modules' gate proves the key of each by
+# its solver.
+id: cutting
+title: Cut into equal parts
+skills: [cutting]
+class: cut-into-parts
+technique: count-in-order
+for_adult:
+  idea: "Count first: the squares of the whole figure, shared by the number of parts, tell the size of one part. Then check the shape: every part must lie exactly on another. A part turned round is the same part."
+  drawing:
+    text: "Write how many squares each row has, add them up and share: 2 + 2 + 4 + 4 + 3 = 15 and 15 ÷ 3 = 5; colour each part in its own colour and write its count in it; draw the right cut on the figure."
+  ask:
+    - How many squares has the whole figure? And one part?
+    - Two parts match. Does the third one?
+    - Which way must you turn this part to lay it on that one?
+  mistakes:
+    - mistake: As many squares, but another shape
+      say: “Lay one on the other.”
+    - mistake: A turned part taken for another shape
+      say: “Turn the paper. Is it still the same part?”
+    - mistake: Trusts straight lines
+      say: “Count the squares of each part.”
+    - mistake: Gives the number of parts for the squares of one
+      say: “Is that the mice, or the cheese?”
+  avoid:
+    - cut it for the child
+    - say “they look the same”
+    - stop at the count because “it is 5 each”
+  game: On squared paper draw a shape of 5 squares. Draw round it three times, side by side, each time turned another way. Hide the lines inside, swap papers, and find each other’s three parts.
+  praise: The way, not the answer — “You counted first, and then you turned every part.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet:
+              rows: 5
+              cols: 4
+              holes: [A1, A2, A4, B4, D3, D4, E3, E4]
+              things:
+                mushroom: {picture: mushroom}
+              holds: {A3: mushroom, C4: mushroom, E2: mushroom}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {cut: {sides: ["v1:C", "v1:D", "h2:1", "h2:2", "h2:3", "h4:2"]}}}
+              - {id: b, operations: {cut: {sides: ["v1:C", "v1:D", "v2:B", "v2:C", "h2:1", "h4:2"]}}}
+              - {id: c, operations: {cut: {sides: ["h2:1", "h2:2", "h2:3", "h3:1", "h3:2"]}}}
+            goal:
+              parts_alike: {parts: 3, flip: false, things: true}
+          key: [option-a]
+        key:
+          scene:
+            sheet:
+              rows: 5
+              cols: 4
+              holes: [A1, A2, B1, B2, E1]
+            view: flat
+            operations:
+              cut: {sketch: true}
+            options:
+              - {id: a, operations: {cut: {sides: ["v1:D", "v3:C", "h2:3", "h3:2", "h3:3", "h3:4"]}}}
+              - {id: b, operations: {cut: {sides: ["h2:3", "h2:4", "h3:1", "h3:2", "h3:3", "h3:4"]}}}
+              - {id: c, operations: {cut: {sides: ["v2:D", "v3:C", "h2:3", "h3:1", "h3:2", "h3:4", "h4:3", "h4:4"]}}}
+              - {id: d, operations: {cut: {sides: ["v2:D", "v3:C", "h2:3", "h3:3", "h3:4", "h4:2"]}}}
+            options_tap: false
+            goal:
+              parts_alike: {parts: 3, flip: false}
+          key: [option-d]
+        fork:
+          scene:
+            sheet:
+              rows: 4
+              cols: 4
+              holes: [A4]
+              walls: [[B1, B2], [C1, C2], [C3, C4], [D3, D4], [A2, B2], [A3, B3], [B2, C2], [B3, C3], [C1, D1]]
+              things:
+                a: {letter: A}
+                b: {letter: B}
+                c: {letter: C}
+              holds: {A1: a, B2: c, C2: b}
+            view: flat
+            operations:
+              lay_on: {}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Three hedgehogs share this lawn along the lines. All parts have one shape and size, and one mushroom each. A part may be turned round. Which way is right?
+            instruction: Tap the way you think is right.
+            lines: ["Three hedgehogs, one lawn. Which way is right? Just try — there is no score for this one."]
+            leading_question: "Look at each part: how many squares has it, and how many mushrooms?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A3, C4, E2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Three mice share this cheese along the lines. All three parts have one shape and size. A part may be turned round. Which cut is right?
+            instruction: "Choose in the tutor’s panel: the squares in one part."
+            lines: ["Count the squares row by row, and share them between three. How many has one part?"]
+            leading_question: The rows have 2, 2, 4, 4 and 3 squares. Add them, then share between three mice.
+            view: {scene: key, moves: [], hidden: [option-a, option-b, option-c, option-d]}
+            fork:
+              options:
+                - text: "3"
+                  trap: true
+                  feedback: "3 is how many mice there are. How many squares does one mouse get?"
+                - text: "4"
+                  feedback: "Three parts of 4 make only 12. The cheese has more squares: count every row."
+                - text: "5"
+                  right: true
+                  feedback: "Yes: 2 + 2 + 4 + 4 + 3 = 15 squares. Shared by three, that is 5 in each part."
+                - text: "15"
+                  feedback: That is the whole cheese. Share it between three mice.
+          - stage: key
+            role: try
+            statement:
+              - text: Three mice share this cheese along the lines. All three parts have one shape and size. A part may be turned round. Which cut is right?
+            instruction: Tap each cut whose parts do not all have 5 squares.
+            lines: ["Each part must have 5 squares. Count the parts of every cut, and cross out each cut that fails."]
+            leading_question: "Start with C: its parts have 5, 5 and 5 squares. Now count the others the same way."
+            praise: "Yes: A has parts of 5, 4 and 6 squares, B of 4, 4 and 7. In C and D every part has 5."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-c]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-b, mark: cross_out}
+              wrong:
+                - {place: option-c, mark: cross_out, text: "Count the parts of C again: 5, 5 and 5. C stays for now."}
+                - {place: option-d, mark: cross_out, text: "Count the parts of D again: 5, 5 and 5. D stays for now."}
+                - {place: option-b, mark: none, trap: true, text: "The lines of B are straight. But count each part: has it 5 squares?"}
+                - {place: option-a, mark: none, text: "Count the parts of A one by one. Has each of them 5 squares?"}
+              otherwise: "Count the squares of each part, one cut at a time."
+          - stage: key
+            role: conclude
+            statement:
+              - text: Three mice share this cheese along the lines. All three parts have one shape and size. A part may be turned round. Which cut is right?
+            instruction: Tap the cut with a part of another shape.
+            lines: ["Two cuts are left, 5 squares in every part. But one of them has a part of another shape. Turn the parts in your mind."]
+            leading_question: In each cut, start with the top part. Turn it in your mind and lay it on the other two.
+            praise: "Yes: two parts of C match, but the top one has another shape. The parts of D are one shape, turned three ways."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-c, option-d]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-c, option-d]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-b, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-d, mark: loop}
+              wrong:
+                - {place: option-d, mark: cross_out, trap: true, text: "The parts of D lie three different ways. But turn one, and it covers the next. A turned part is the same part."}
+              otherwise: Lay one part on another in your mind. Turn it if you must.
+          - stage: key
+            role: record
+            statement:
+              - text: Three mice share this cheese along the lines. All three parts have one shape and size. A part may be turned round. Which cut is right?
+            instruction: "Cut the cheese along D’s line: tap each side of it."
+            lines: ["Now cut the cheese itself, as in your notebook. Tap a side between two squares, and it splits. Tap it again, and it mends."]
+            leading_question: Follow D’s thick line on the cheese, one side after another.
+            praise: "The cheese falls into three parts, just like D: 5 squares in each, one shape, turned three ways."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [option-d]}}
+            state:
+              state: {marks: {}, cut: ["v2:D", "v3:C", "h2:3", "h3:3", "h3:4", "h4:2"], option: null}
+              goal: {cut_as: {option: d}}
+              key: [option-d]
+              wrong:
+                - state: {marks: {}, cut: [], option: null}
+                  text: Tap a side between two squares, and it splits.
+                - state: {marks: {}, cut: ["v1:D", "v3:C", "h2:3", "h3:2", "h3:3", "h3:4"], option: null}
+                  text: That is A’s line. Tap each extra cut to mend it, then follow D’s thick line.
+                - state: {marks: {}, cut: ["h2:3", "h2:4", "h3:1", "h3:2", "h3:3", "h3:4"], option: null}
+                  text: That is B’s line. Tap each extra cut to mend it, then follow D’s thick line.
+                - state: {marks: {}, cut: ["v2:D", "v3:C", "h2:3", "h3:1", "h3:2", "h3:4", "h4:3", "h4:4"], option: null}
+                  text: That is C’s line. Tap each extra cut to mend it, then follow D’s thick line.
+              otherwise: "Follow D’s thick line with your finger: cut each side it runs along, and no other. A tap on a wrong cut mends it."
+          - stage: fork
+            statement:
+              - text: Ravi cuts this carpet into three beds for his three cats, 5 squares in each. Are all three beds one shape?
+            instruction: "Choose in the tutor’s panel: lay a bed, or answer."
+            lines: ["Lay one bed on another and see, or answer."]
+            leading_question: Look at A and C. Would C lie on A after one turn?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [thing-a, thing-c]}}
+            fork:
+              options:
+                - text: Lay C on A
+                  move: {lay_on: {part: c, "on": a}}
+                  feedback: "Turned a quarter, C covers A: these two are one shape. And what about B?"
+                - text: Lay B on A
+                  move: {lay_on: {part: b, "on": a}}
+                  feedback: One square of B sticks out, and one square of A stays bare.
+                - text: "Yes: 5 squares in each bed"
+                  trap: true
+                  feedback: The squares match, but does the shape? Lay one bed on another and see.
+                - text: "No: one bed is another shape"
+                  right: true
+                  feedback: Yes! The same number of squares is not yet one shape. Now find that bed.
+          - stage: fork
+            statement:
+              - text: Ravi cuts this carpet into three beds for his three cats, 5 squares in each. Are all three beds one shape?
+            instruction: "Choose in the tutor’s panel: the bed of another shape."
+            lines: ["One bed is not like the other two. Which one? A bed may be turned."]
+            leading_question: Find a bed that covers another one after a turn. Which bed is left?
+            view: {scene: fork, moves: []}
+            fork:
+              options:
+                - text: A
+                  feedback: "A has a match: turn C a quarter, and it covers A."
+                - text: B
+                  right: true
+                  feedback: Yes, B! A and C are one shape, only turned. B is not, though it has 5 squares too.
+                - text: C
+                  trap: true
+                  feedback: C lies turned round, but it covers A. A turned part is the same part.
+  - task: cutting-cells-three-cleaning-robots
+  - task: cutting-cells-toffee-some-eaten
+  - task: cutting-cells-ice-four-penguins
+  - task: cutting-cells-campsite-four-families
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pieces, label: Pieces that fit together}, {id: cutting, label: Cutting into equal parts}, {id: area, label: Area on squares}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which two pieces fill the hole?, signs: {class: pieces}}
+                  - {id: th1, text: Which cut gives three parts of one shape?, signs: {class: cutting}}
+                  - {id: th2, text: How many squares does the pond cover?, signs: {class: area}}
+            choose: {}
+            goal: {signs: {sign: class, is: cutting}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: Look for one figure that is cut along its lines.
+            praise: Yes! One figure, cut along its lines into parts of one shape.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "There the pieces lie ready, and two of them fill a hole — it is Pieces that fit together."}
+                - {state: {chosen: [th2]}, text: That one counts the squares a shape covers — it is Area on squares.}
+              otherwise: "Look again: which one cuts a figure into parts of one shape?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet:
+              rows: 5
+              cols: 4
+              holes: [A1, A2, A4, B4, D3, D4, E3, E4]
+              things:
+                mushroom: {picture: mushroom}
+              holds: {A3: mushroom, C4: mushroom, E2: mushroom}
+            view: flat
+            operations: {}
+            options:
+              - {id: a, operations: {cut: {sides: ["v1:C", "v1:D", "h2:1", "h2:2", "h2:3", "h4:2"]}}}
+              - {id: b, operations: {cut: {sides: ["v1:C", "v1:D", "v2:B", "v2:C", "h2:1", "h4:2"]}}}
+              - {id: c, operations: {cut: {sides: ["h2:1", "h2:2", "h2:3", "h3:1", "h3:2"]}}}
+            goal:
+              parts_alike: {parts: 3, flip: false, things: true}
+          key: [option-a]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Three hedgehogs share this lawn along the lines. All parts have one shape and size, and one mushroom each. A part may be turned round. Which way is right?
+            instruction: Tap each way that is wrong. The one left gets a ring.
+            lines: ["The hedgehogs’ lawn again! Count the squares, check the shape, then the mushrooms. Cross out each wrong way."]
+            leading_question: Where are the mushrooms? Is there one in each part?
+            praise: "Yes: A is left — 4 squares in each part, one shape, one mushroom in each."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A3, C4, E2]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-b, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-a, mark: loop}
+              wrong:
+                - {place: option-a, mark: cross_out, trap: true, text: "The parts of A lie three different ways. Turn one: is it still the same part?"}
+                - {place: option-b, mark: none, text: One shape. But count the mushrooms in each part of B.}
+                - {place: option-c, mark: none, text: Each part of C has 4 squares and a mushroom. But are its parts one shape?}
+              otherwise: "Count the squares, check the shape, then the mushrooms."
+          - stage: box
+            lines: [Why A? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: Each part has 4 squares
+                  feedback: So has each part of B and C. Check the shape and the mushrooms too.
+                - text: "4 squares, one shape, one mushroom in each part"
+                  right: true
+                  feedback: That’s it — the squares, then the shape, then what lies on each part.
+                - text: The lines are straight
+                  feedback: "Those are the lines of C, and its parts have three shapes. Straight lines are not enough."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: That’s it — the squares, then the shape, then what lies on each part.

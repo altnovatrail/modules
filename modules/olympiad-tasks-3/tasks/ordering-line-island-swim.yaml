@@ -1,0 +1,86 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind line, the twin of
+# the topic's task ordering-island-swim-dolphin: the widget draws the island, the turtle, the
+# dolphin and the three places to fill, with the three animals that stand on them, in place of the
+# topic's picture; it is only to look at. The kind lets one pass the one just in front alone, so the
+# story of the scene has three passes where the statement has one. The child draws on the sheet for
+# their own work, nothing of it is checked, and the answer is an option tapped beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: ordering-line-island-swim
+statement:
+  - text: Five animals swim to the island in a line. The octopus, the penguin and the whale swim at the question marks. The octopus is not next to the turtle. The whale is behind the turtle. Now the dolphin passes the penguin. Counting from the island, in which place is the dolphin now?
+givens:
+  - The octopus is not next to the turtle
+  - The whale is behind the turtle
+  - Now the dolphin passes the penguin
+unknown: In which place the dolphin is after it passes the penguin.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 6
+      things:
+        island: {picture: island}
+        dolphin: {picture: dolphin, name: Dolphin}
+        octopus: {picture: octopus, name: Octopus}
+        penguin: {picture: penguin, name: Penguin}
+        turtle: {picture: turtle, name: Turtle}
+        whale: {picture: whale, name: Whale}
+      holds: [island, "?", "?", turtle, "?", dolphin]
+      box: [octopus, penguin, whale]
+      clues:
+        - {id: octopus-turtle, not-next-to: [octopus, turtle]}
+        - {id: turtle-whale, before: [turtle, whale]}
+      story:
+        - {passes: dolphin}
+        - {passes: dolphin}
+        - {passes: dolphin}
+    operations: {}
+    goal: {order: {where: dolphin}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "5"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+          trap_values:
+            - value: "1"
+              trap: passed-takes-ahead
+              text: The dolphin does not pass the octopus.
+            - value: "3"
+              trap: off-by-one
+              text: The dolphin is ahead of the penguin now.
+            - value: "5"
+              trap: ignored-condition
+              text: That was before the dolphin passed the penguin.
+            - value: "4"
+              trap: one-clue-only
+              text: Find the place of the penguin first.
+    simpler_case: A red car, a blue car and a bus drive in a line, in this order. The bus passes the blue car. Which of the three is last now?
+leading_question: Which free place is behind the turtle?
+techniques:
+  - draw
+  - act-it-out
+class: put-in-order
+leak_phrases:
+  - the dolphin is second
+  - in place 2
+  - in the second place
+  - octopus, dolphin
+solution:
+  - text: The picture shows the turtle third and the dolphin fifth. The octopus is not next to the turtle, so it is neither second nor fourth. The octopus is first. The whale is behind the turtle, so the whale is fourth. The penguin is left for the second place. The dolphin passes the penguin and takes its place. The line is octopus, dolphin, penguin, turtle, whale now. The dolphin is in place 2.
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 3

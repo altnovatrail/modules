@@ -1,0 +1,63 @@
+# A task of On your own of the lesson rules, written by hand on the widget kind expr, the twin of
+# the topic's task rules-machine-lucia-take-divide-add-back: the widget draws the machine of three
+# boxes with the tile in asked, and the row of the answer's options, and the child may fill the
+# empty places from the row for their own work before tapping the answer beside the sheet, once a
+# touch on a task of a choice reaches the widget, spec's Д360 — until then the touch is the pen's;
+# nothing of it is checked. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: rules-expr-lucia-take-divide-add
+statement:
+  - text: "Lucia knows only the number that came out of her machine. Which number did she put into it?"
+unknown: The number Lucia put into the machine.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["-60", "÷4", "+35"], tiles: ["?", null, null, 125]}
+    box: [300, 360, 380, 420, 560]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["300", "360", "380", "420", "560"]
+        check:
+          kind: choice
+          key: "420"
+          option_keys:
+            - {option: "300", key: 300}
+            - {option: "360", key: 360}
+            - {option: "380", key: 380}
+            - {option: "420", key: 420}
+            - {option: "560", key: 560}
+          trap_values:
+            - value: "300"
+              trap: not-undone
+              text: To undo taking away, do the opposite.
+            - value: "360"
+              trap: stopped-early
+              text: One more box is still to undo.
+            - value: "380"
+              trap: times-slip
+              text: Check your times table fact once more.
+            - value: "560"
+              trap: skipped-a-step
+              text: Undo the last box too.
+    simpler_case: "Pablo has some shells. He gives 3 of them away. Then he shares the rest equally between 2 boxes, and each box holds 5 shells. How many shells did he have at first?"
+leading_question: Which box stands right before the number that Lucia knows?
+techniques:
+  - work-backwards
+  - try
+class: follow-the-rule
+leak_phrases:
+  - "four hundred and twenty"
+  - "420 went in"
+  - "put in 420"
+solution:
+  - text: "Go back from 125, one box at a time. The last box added 35, so take it away: 125 − 35 = 90. The middle box divided by 4, so multiply: 90 × 4 = 360. The first box took 60 away, so add it: 360 + 60 = 420. Check: 420 − 60 = 360, 360 ÷ 4 = 90, and 90 + 35 = 125. Lucia put in 420."
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 3

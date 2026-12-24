@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-pink-bubble-mix
+statement:
+  - text: Tia shares out pink bubble mix for a party. The first row shows what is there before she pours. Each arrow is one pour, and the rows go from top to bottom. A pour stops when nothing is left or when no more fits in. How many litres does bucket A hold after all three pours?
+  - picture: pictures/pouring-pink-bubble-mix.png
+    alt: "3 vessels side by side with pink liquid: A, a bucket that holds 12 l; B, a jug that holds 7 l; C, a jug that holds 5 l; the amount in each is written on it. At the start, A holds 10 l, B holds 3 l and C is empty. Step 1: an arrow from A into B; after it, A shows a question mark instead of its level, B shows a question mark instead of its level and C shows a question mark instead of its level. Step 2: an arrow from B into C; after it, A shows a question mark instead of its level, B shows a question mark instead of its level and C shows a question mark instead of its level. Step 3: an arrow from A into B; after it, A shows a question mark instead of its level, B shows a question mark instead of its level and C shows a question mark instead of its level."
+    width: 291
+    height: 539
+unknown: How many litres are in bucket A after the last pour.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "2"
+              trap: off-by-one
+              text: Count again how much fits in jug B.
+            - value: "3"
+              trap: poured-past-full
+              text: Jug B was not empty at first.
+            - value: "6"
+              trap: stopped-early
+              text: Bucket A pours again after that.
+            - value: "10"
+              trap: number-from-text
+              text: That was in the bucket at first.
+    simpler_case: A tin has room for 6 shells, and 4 shells are in it. Leo has 9 shells in his hands. He fills the tin with them. How many shells stay in his hands?
+leading_question: How much more can jug B take at first?
+techniques:
+  - log-moves
+  - act-it-out
+leak_phrases:
+  - "1 litre"
+  - one litre
+  - "6 − 5"
+solution:
+  - text: "Write a line for A, B and C after each pour. At first it is 10, 3, 0. Pour 1: jug B can hold 7 litres and has 3, so 4 litres fit in. 10 − 4 = 6, so the line is 6, 7, 0. Pour 2: jug C takes 5 litres from jug B. 7 − 5 = 2, so the line is 6, 2, 5. Pour 3: jug B has room for 7 − 2 = 5 litres. 6 − 5 = 1, so the line is 1, 7, 5. Bucket A holds 1 litre."
+  - picture: pictures/pouring-pink-bubble-mix-solution.png
+    alt: "3 vessels side by side with pink liquid: A, a bucket that holds 12 l; B, a jug that holds 7 l; C, a jug that holds 5 l; the amount in each is written on it. At the start, A holds 10 l, B holds 3 l and C is empty. Step 1: an arrow from A into B; after it, A holds 6 l, B is full with 7 l and C is empty. Step 2: an arrow from B into C; after it, A holds 6 l, B holds 2 l and C is full with 5 l. Step 3: an arrow from A into B; after it, A holds 1 l, B is full with 7 l and C is full with 5 l."
+    width: 291
+    height: 539
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 3

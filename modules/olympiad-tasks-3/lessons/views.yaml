@@ -1,0 +1,313 @@
+# The lesson of the topic views of grade 3, written by hand in the form of grade 2's: the Riddle,
+# the Key and the Fork on blocks of cubes of the widget kind solids, the four tasks of On your own,
+# then Recognize over cards of tasks and the Box on the Riddle's block again. The child picks the
+# number of a layer in the tutor's panel, lifts the top layer off by a tap, and taps the number of
+# all the cubes left in a row under the block; in the Fork the widget takes the second tunnel out
+# or lifts the top layer, by the option picked. The program judges each step by its expected marks,
+# by the widget's state or by the option, at once and with no AI; the pen is the child's own and
+# nothing reads it. The row of numbers stays hidden until the step that taps it. The scenes are
+# those of the lesson among the vectors of the kind solids in the release of widgets the module
+# pins, and modules' gate proves each key by the kind solver.
+id: views
+title: Cubes, layer by layer
+skills: [views]
+class: see-from-each-side
+technique: layer-by-layer
+for_adult:
+  idea: A layer of cubes is rows of the same length, so its number is a times table fact. Count one layer, then the next, and add them. Then take off what is not there — corners, or a tunnel that goes right through. Where two tunnels cross, the shared cube goes only once.
+  drawing:
+    text: Draw each layer as squares seen from above. Cross out the cubes that are gone. Write the number under each layer and add.
+  ask:
+    - How many cubes are in one whole layer?
+    - What holds this cube up?
+    - Where does the tunnel come out?
+    - Was this cube gone already?
+  mistakes:
+    - mistake: Counts only the cubes in sight
+      say: “What lies under this one?”
+    - mistake: Takes the shared cube of two tunnels twice
+      say: “Can it be taken out again?”
+    - mistake: Takes only the ends of a tunnel
+      say: “Look in at one end. What do you see?”
+    - mistake: Forgets the corners at the back
+      say: “How many corners has a layer?”
+    - mistake: Stops at one layer, or at the cubes taken out
+      say: “What does the question ask?”
+  avoid:
+    - count for the child
+    - take the block apart before the child has guessed
+    - teach a formula, as rows and layers are enough
+  game: Build a block of 2 layers from cubes or sugar lumps, 3 rows of 4 in each. One of you takes some cubes away, the other says how many are left, layer by layer. Then take the block apart and check.
+  praise: The way, not the answer — “You counted layer by layer, and no hidden cube got lost.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            block:
+              size: [5, 2, 3]
+              out:
+                - {tunnel: front, at: [3, 2]}
+            box: [{number: 23}, {number: 28}, {number: 29}, {number: 30}]
+            goal: {left: true}
+          key: 28
+        key:
+          scene:
+            block:
+              size: [4, 3, 2]
+              out:
+                - {corners: top}
+              lift: true
+            box: [{number: 14}, {number: 16}, {number: 20}, {number: 24}]
+            goal: {left: true}
+          key: 20
+        fork:
+          scene:
+            block:
+              size: [4, 3, 3]
+              cuts:
+                - {id: front, label: the first tunnel, tunnel: front, at: [2, 2]}
+                - {id: side, label: the second tunnel, tunnel: right, at: [2, 2]}
+              lift: [3]
+            box: [{number: 6}, {number: 29}, {number: 30}, {number: 32}]
+            goal: {left: true}
+          key: 30
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Leo glues a solid block of cubes, 5 wide, 2 deep and 3 high. Then he pushes one straight tunnel right through it. How many cubes are left?
+            instruction: Tap the number you think is right.
+            lines: [A block with a tunnel. How many cubes are left? Just guess — there is no score for this one.]
+            leading_question: Where does the tunnel come out? Are there cubes you cannot see?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Vera glues a block of cubes, 4 wide, 3 deep and 2 high. She takes off the 4 corner cubes of the top layer. How many cubes are left?
+            instruction: Choose the number in the tutor’s panel.
+            lines: [Start with the bottom layer. It lies whole under the top one. How many cubes are in it?]
+            leading_question: One row along the front has 4 cubes. How many such rows lie one behind another?
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [layer-1]}}
+            fork:
+              options:
+                - text: "6"
+                  feedback: "6 counts only the cubes in sight. The top layer hides the rest."
+                - text: "7"
+                  feedback: "7 is 4 and 3 added. The layer is 3 rows, with 4 cubes in each."
+                - text: "12"
+                  right: true
+                  feedback: "12! It is 3 rows of 4 cubes: 3 × 4."
+                - text: "24"
+                  feedback: "24 is two whole layers. Count the bottom one alone."
+          - stage: key
+            role: try
+            statement:
+              - text: Vera glues a block of cubes, 4 wide, 3 deep and 2 high. She takes off the 4 corner cubes of the top layer. How many cubes are left?
+            instruction: Tap the top layer. Then press Check.
+            lines: [Is it really 12 down there? Lift the top layer off and look.]
+            leading_question: Which cubes lie on top of the others? Tap any of them.
+            praise: "There they are: 3 rows of 4, all 12. Now every cube is in sight."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, lifted: [2]}
+              goal: {lifted: [2]}
+              key: 1
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, lifted: []}
+                  text: The top layer still lies on the bottom one. Tap it to lift it off.
+              otherwise: The top layer still lies on the bottom one. Tap it to lift it off.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Vera glues a block of cubes, 4 wide, 3 deep and 2 high. She takes off the 4 corner cubes of the top layer. How many cubes are left?
+            instruction: Choose the number in the tutor’s panel.
+            lines: ["Now the top layer: it has lost its corners. How many cubes are in it?"]
+            leading_question: How many cubes would this layer have with its corners?
+            view: {scene: key, moves: [{lift: 2}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "4 is what Vera took off. How many stayed in the layer?"
+                - text: "8"
+                  right: true
+                  feedback: "8! A whole layer is 12, and 4 corners are gone: 12 − 4."
+                - text: "10"
+                  feedback: "10 takes off only two corners. Look at the back ones too."
+                - text: "12"
+                  feedback: "12 is a whole layer. This one has lost its corners."
+          - stage: key
+            role: record
+            statement:
+              - text: Vera glues a block of cubes, 4 wide, 3 deep and 2 high. She takes off the 4 corner cubes of the top layer. How many cubes are left?
+            instruction: Tap the number of all the cubes left.
+            lines: ["Write it as in your notebook: the bottom layer, then the top one. How many cubes are left?"]
+            leading_question: You know the number of each layer. What do you do with the two numbers?
+            praise: "20! 12 in the bottom layer and 8 in the top one: 12 + 8 = 20."
+            view: {scene: key, moves: [{lift: 2}]}
+            hint: {handle: highlight, arguments: {parts: [layer-1, layer-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-14, box-16, box-20, box-24]
+              places:
+                - {place: box-20, mark: loop}
+              wrong:
+                - {place: box-14, mark: loop, trap: true, text: "14 counts only the cubes we saw before the layer went up. The others were hidden."}
+                - {place: box-16, mark: loop, text: "16 is two layers without corners. The bottom layer kept its corners."}
+                - {place: box-24, mark: loop, text: "24 is the block before Vera took off the corners."}
+              otherwise: Add the two layers.
+          - stage: fork
+            statement:
+              - text: Ida’s block was made of 36 cubes. Two straight tunnels go right through it and cross inside. How many cubes are left?
+            instruction: Choose in the tutor’s panel.
+            lines: [The first tunnel took 3 cubes. The second one is coloured. How many more will it take?]
+            leading_question: Where do the two tunnels cross? Is that cube still there?
+            view: {scene: fork, moves: [{take: front}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [cut-side]}}
+            fork:
+              options:
+                - text: "4 more"
+                  move: {lift: 3}
+                  trap: true
+                  feedback: Look inside. The row has 4 places, but one is empty already. No cube can go twice.
+                - text: "3 more"
+                  move: {take: side}
+                  right: true
+                  feedback: "3 more! Where the tunnels cross, the cube was gone already. 3 and 3: that makes 6 gone."
+                - text: "2 more"
+                  move: {lift: 3}
+                  feedback: Look inside. The tunnel goes right through, so it takes a cube between its ends too.
+          - stage: fork
+            statement:
+              - text: Ida’s block was made of 36 cubes. Two straight tunnels go right through it and cross inside. How many cubes are left?
+            instruction: Tap the number of cubes left.
+            lines: ["Both tunnels are out, and the top layer is lifted. How many cubes are left in all?"]
+            leading_question: Look at the middle layer. How many places in it are empty?
+            praise: "30! 36 − 6. Layer by layer it is the same: 12 + 6 + 12."
+            view: {scene: fork, moves: [{take: front}, {take: side}, {lift: 3}]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-6, box-29, box-30, box-32]
+              places:
+                - {place: box-30, mark: loop}
+              wrong:
+                - {place: box-29, mark: loop, trap: true, text: "29 takes away 7. But the cube where the tunnels cross went only once."}
+                - {place: box-32, mark: loop, text: "32 takes away only the 4 ends. The tunnels go right through."}
+                - {place: box-6, mark: loop, text: "6 cubes are gone. How many are left?"}
+              otherwise: Take the 6 cubes away from 36.
+  - task: views-solids-snail-castle-count
+  - task: views-solids-ice-cubes-in-a-box
+  - task: views-solids-flags-on-top-corners
+  - task: views-solids-mole-digs-two-tunnels
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: area, label: Area on squares}, {id: views, label: Cube buildings}, {id: nets, label: Nets and cubes}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: How many squares does the pond cover on the squared paper?, signs: {class: area}}
+                  - {id: th1, text: A block of cubes has a hole right through it. How many cubes are left?, signs: {class: views}}
+                  - {id: th2, text: This shape folds into a cube. Which picture is opposite the star?, signs: {class: nets}}
+            choose: {}
+            goal: {signs: {sign: class, is: views}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for cubes that lie in layers.
+            praise: Yes! Cubes in layers, and some of them are gone or hidden.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one counts squares on flat paper — it is Area on squares.}
+                - {state: {chosen: [th2]}, text: That one folds a flat shape into a cube — it is Nets and cubes.}
+              otherwise: "Look again: which one has cubes that lie in layers?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            block:
+              size: [5, 2, 3]
+              out:
+                - {tunnel: front, at: [3, 2]}
+              lift: [3]
+            box: [{number: 23}, {number: 28}, {number: 29}, {number: 30}]
+            goal: {left: true}
+          key: 28
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Leo glues a solid block of cubes, 5 wide, 2 deep and 3 high. Then he pushes one straight tunnel right through it. How many cubes are left?
+            instruction: Choose the number in the tutor’s panel.
+            lines: ["Leo’s block again, with its top layer lifted! How many cubes are in the middle layer?"]
+            leading_question: How many places does the layer have? How many of them are empty?
+            view: {scene: box, moves: [{lift: 3}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            fork:
+              options:
+                - text: "8"
+                  right: true
+                  feedback: "8! A whole layer is 10, and the tunnel took 2: 10 − 2."
+                - text: "9"
+                  feedback: "9 takes off only the front cube. The tunnel goes right through."
+                - text: "10"
+                  feedback: "10 is a whole layer. The tunnel goes through this one."
+          - stage: box
+            statement:
+              - text: Leo glues a solid block of cubes, 5 wide, 2 deep and 3 high. Then he pushes one straight tunnel right through it. How many cubes are left?
+            instruction: Tap the number of cubes left.
+            lines: [Now all three layers. How many cubes are left? Tap the number.]
+            leading_question: These two layers are whole. How many cubes are in each?
+            praise: "28! Three layers: 10 + 8 + 10."
+            view: {scene: box, moves: [{lift: 3}]}
+            hint: {handle: highlight, arguments: {parts: [layer-1, layer-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-23, box-28, box-29, box-30]
+              places:
+                - {place: box-28, mark: loop}
+              wrong:
+                - {place: box-23, mark: loop, trap: true, text: "23 counts only the cubes we saw before the layer went up. More hide inside."}
+                - {place: box-29, mark: loop, text: "29 takes off only the front cube. The tunnel goes right through."}
+                - {place: box-30, mark: loop, text: "30 is the whole block, before the tunnel."}
+              otherwise: Add the three layers.
+          - stage: box
+            lines: [Why 28? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{lift: 3}]}
+            fork:
+              options:
+                - text: I count each layer and add the layers
+                  right: true
+                  feedback: "That’s it — layer by layer, and no hidden cube is lost."
+                - text: I count the cubes I can see
+                  feedback: Some cubes hide inside the block. Which layers are they in?
+                - text: I guess
+                  feedback: "A guess is a start. Check it: count one layer first."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it — layer by layer, and no hidden cube is lost."

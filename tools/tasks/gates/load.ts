@@ -4,9 +4,10 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
+import type { Sheet } from "@altnovatrail/picture-kit";
 import { digestOf, type Filed, readReviews, type Status, statusOf } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
-import { type Placed, SourceError, schemaProblems, topicFiles } from "../source.ts";
+import { type Placed, SourceError, schemaProblems, sheetOf, topicFiles } from "../source.ts";
 import { type Catalogue, type Idea, readCatalogue, readIdeas, readSkills } from "./idea.ts";
 import { readThresholds, type Thresholds } from "./thresholds.ts";
 
@@ -29,6 +30,7 @@ export const GATES = {
   G14: "author",
   G15: "limits",
   G16: "solution",
+  G17: "help",
 } as const;
 
 export type GateName = keyof typeof GATES;
@@ -47,6 +49,8 @@ export type Pool = {
   module: string;
   sourceFolder: string;
   moduleFolder: string;
+  /** The sheet the source's pictures are drawn for, or none for a wide one. */
+  sheet?: Sheet;
   /** Every task, by topic, its reference tasks first, and in the order of each file. */
   entries: Entry[];
   /** The topics that have a file of tasks or of reference tasks. */
@@ -89,8 +93,9 @@ export function loadPool(sourceFolder: string, moduleFolder: string): Pool {
       for (const id of ids) retired.add(id);
     else problems.push("retired.json: must be an array of task IDs");
   }
+  const sheet = sheetOf(sourceFolder, problems);
   const folder = join(sourceFolder, "topics");
-  const raw: { task: SourceTask; file: string; valid: boolean }[] = [];
+  const raw: (Placed & { valid: boolean })[] = [];
   const topics: string[] = [];
   for (const { name, topic } of topicFiles(folder)) {
     const file = `topics/${name}`;
@@ -123,7 +128,12 @@ export function loadPool(sourceFolder: string, moduleFolder: string): Pool {
       const object = task !== null && typeof task === "object" ? (task as { id?: unknown }) : {};
       const id = typeof object.id === "string" ? object.id : `${file}[${i}]`;
       for (const message of wrong) findings.push({ gate: "G0", topic, task: id, message });
-      raw.push({ task: { ...(object as SourceTask), id }, file, valid: wrong.length === 0 });
+      raw.push({
+        task: { ...(object as SourceTask), id },
+        file,
+        ...sheet,
+        valid: wrong.length === 0,
+      });
     });
   }
   const topicOf = new Map(raw.map(({ task }) => [task.id, task.topic]));
@@ -143,6 +153,7 @@ export function loadPool(sourceFolder: string, moduleFolder: string): Pool {
     module: basename(sourceFolder),
     sourceFolder,
     moduleFolder,
+    ...sheet,
     entries: raw.map((entry) => ({
       ...entry,
       status: statusOf(entry.task, verdicts),

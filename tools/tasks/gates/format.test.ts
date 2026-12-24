@@ -74,12 +74,10 @@ test("the format is module-kit's check of the module with every task that conver
   });
   assert.deepEqual(found.module, ["by-hand kept"]);
   const failed = checkFormat(module, converted, fakeModuleKit(temporary(t), 2));
-  assert.deepEqual(failed.module, [
-    "by-hand kept",
-    "module-kit could not check the module: exit 2",
-  ]);
+  assert.deepEqual(failed.module, ["by-hand kept"]);
+  assert.equal(failed.failed, "module-kit could not check the module: exit 2");
   const missing = checkFormat(module, [], join(temporary(t), "none"));
-  assert.match(missing.module.join(), /module-kit could not check the module: spawnSync .* ENOENT/);
+  assert.match(missing.failed!, /module-kit could not check the module: spawnSync .* ENOENT/);
 });
 
 test("the format's check leaves the translations to their own gate, and the manifest names none", (t) => {

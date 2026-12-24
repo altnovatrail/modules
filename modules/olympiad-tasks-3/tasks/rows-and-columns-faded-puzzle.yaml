@@ -1,0 +1,65 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-faded-puzzle
+statement:
+  - text: Ada finds an old puzzle, but most of its numbers are too pale to read. The numbers 1 to 4 are once in each row and each column. They are also once in each block with thick lines. The point of a sign shows the smaller number. Which number was at the question mark?
+  - picture: pictures/rows-and-columns-faded-puzzle.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, 3, ?, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: 2, empty, empty, empty. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4. Signs between places beside each other, the point at the smaller: (2, 3) > (2, 4); (3, 3) > (3, 4); (1, 4) > (2, 4)."
+    width: 302
+    height: 302
+givens:
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+  - Each block has the numbers 1 to 4 once
+  - The point of a sign shows the smaller number
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: reversed-relation
+              text: The point shows the smaller number. Look again.
+            - value: "3"
+              trap: ignored-condition
+              text: The top row has that number already.
+            - value: "4"
+              trap: half-checked
+              text: Check the sign in the third row too.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start in the block at the top left.
+    simpler_case: Taro writes 7, 8 and 9 in a row. The number in the middle is smaller than both numbers beside it. The number on the left is smaller than the number on the right. Which number is on the right?
+leading_question: At which place do the points of two signs meet?
+techniques:
+  - start-where-one-fits
+  - try
+  - chain
+  - mark-off
+leak_phrases:
+  - the 2 is at
+  - the number was 2
+  - it was a 2
+  - number two
+solution:
+  - text: The first column has its 2, so the 2 of the top left block is in the second column. It stands under the 3, in the second row. In the top right block, two signs meet at the last number of the second row. So two numbers of this block are bigger than it. It is not 2, because this row has its 2. It is not 3, because only one number is bigger than 3. So it is 1. In the bottom right block the 2 is not in the bottom row, so it is in the third row. If it were the third number there, the last one would be 1. But the last column has its 1 already. So the 2 is in the last column. Now look for the 2 of the top right block. The second row and the last column have their 2 already. So the 2 is at the question mark.
+  - picture: pictures/rows-and-columns-faded-puzzle-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 3, 2, 4. Row 2 from the left: 4, 2, 3, 1. Row 3 from the left: 3, 1, 4, 2. Row 4 from the left: 2, 4, 1, 3. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4. Signs between places beside each other, the point at the smaller: (2, 3) > (2, 4); (3, 3) > (3, 4); (1, 4) > (2, 4)."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 4

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/digits.reference.json:
+# edit the source and build again, never this file.
+id: digits-puppet-tickets-zeros
+statement:
+  - text: Tickets for a puppet show are numbered from 96 to 210. Nadia prints every number with rubber stamps, one digit at a time. How many times does she press the stamp with the digit 0?
+givens:
+  - The first ticket is 96.
+  - The last ticket is 210.
+  - Each digit of a number is one press of a stamp.
+unknown: How many times the digit 0 is printed.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "32"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "12"
+              trap: missed-case
+              text: The tens can hold that digit too.
+            - value: "31"
+              trap: ignored-condition
+              text: Do not forget the last ticket.
+            - value: "22"
+              trap: missed-case
+              text: Look at the tens after each full hundred.
+            - value: "30"
+              trap: missed-case
+              text: Some tickets need that stamp twice.
+    simpler_case: Jonas writes down every number from 15 to 25. How many times does he write the digit 2?
+leading_question: In which places of a ticket's number can a 0 stand?
+techniques:
+  - list-in-order
+leak_phrases:
+  - "32 times"
+  - thirty-two
+  - "12 and 20"
+solution:
+  - text: "Count the 0s place by place. In the ones there is a 0 in 100, 110, 120 and so on to 210: that is 12. In the tens there is a 0 in 100 to 109: that is 10. There is a 0 in the tens in 200 to 209 too: 10 more. No number starts with 0. 12 + 10 + 10 = 32, so she presses the stamp 32 times."
+  - picture: pictures/digits-puppet-tickets-zeros-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 1, 2. The 2nd number: 2, 0. The sum: 3, 2."
+    width: 162
+    height: 192
+skills:
+  primary:
+    - digits
+band: grade-3
+difficulty: 4

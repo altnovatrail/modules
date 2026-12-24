@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-lucia-take-divide-add-back
+statement:
+  - text: Lucia knows only the number that came out of her machine. Which number did she put into it?
+  - picture: pictures/rules-machine-lucia-take-divide-add-back.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that takes away 60 (−60); then a box that divides by 4 (÷4); then a box that adds 35 (+35); 125 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 362
+    height: 206
+unknown: The number Lucia put into the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "420"
+          trap_values:
+            - value: "360"
+              trap: stopped-early
+              text: One more box is still to undo.
+            - value: "560"
+              trap: skipped-a-step
+              text: Undo the last box too.
+            - value: "380"
+              trap: times-slip
+              text: Check your times table fact once more.
+            - value: "300"
+              trap: not-undone
+              text: To undo taking away, do the opposite.
+    simpler_case: Pablo has some shells. He gives 3 of them away. Then he shares the rest equally between 2 boxes, and each box holds 5 shells. How many shells did he have at first?
+leading_question: Which box stands right before the number that Lucia knows?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - four hundred and twenty
+solution:
+  - text: "Go back from 125, one box at a time. The last box added 35, so take it away: 125 − 35 = 90. The middle box divided by 4, so multiply: 90 × 4 = 360. The first box took 60 away, so add it: 360 + 60 = 420. Check: 420 − 60 = 360, 360 ÷ 4 = 90, and 90 + 35 = 125. Lucia put in 420."
+  - picture: pictures/rules-machine-lucia-take-divide-add-back-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 420 goes in; first a box that takes away 60 (−60), and the tile after it shows 360; then a box that divides by 4 (÷4), and the tile after it shows 90; then a box that adds 35 (+35); 125 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 358
+    height: 206
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 3

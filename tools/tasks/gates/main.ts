@@ -2,29 +2,22 @@
 // every finding, as text or as JSON:
 //
 //   node tools/tasks/gates/main.ts <source folder> <module folder> [--topic <topic>] [--json]
+//       [--agent <agent>]
 //
-// It exits 1 when a finding fails the run, 2 when it cannot run, and 0 otherwise. module-kit checks
+// With --agent, the writer of the topic's tasks, it adds to the topic's record of attempts,
+// attempts/<topic>.jsonl of the source, each task whose text the record does not hold yet, with what
+// refused it. It exits 1 when a finding fails the run, 2 when it cannot run, and 0 otherwise. module-kit checks
 // the format where it is on the PATH, and MathTrail's tasks are compared where MATHTRAIL_EXAMPLES
 // names the folder of their examples.
 
+import { recordAttempts, table } from "../attempts.ts";
 import { SourceError } from "../source.ts";
 import { moduleKitOnPath } from "./format.ts";
 import { loadPool } from "./load.ts";
 import { type Report, runGates } from "./run.ts";
 
-const USAGE = "usage: gates/main.ts <source folder> <module folder> [--topic <topic>] [--json]";
-
-function pad(rows: readonly string[][]): string[] {
-  const widths = rows[0]!.map((_, i) => Math.max(...rows.map((row) => row[i]!.length)));
-  return rows.map((row) =>
-    row
-      .map((cell, i) =>
-        i === 0 || i === row.length - 1 ? cell.padEnd(widths[i]!) : cell.padStart(widths[i]!),
-      )
-      .join("  ")
-      .trimEnd(),
-  );
-}
+const USAGE =
+  "usage: gates/main.ts <source folder> <module folder> [--topic <topic> [--agent <agent>]] [--json]";
 
 /** The report as text: a line of the module, the table of the topics, the findings and the notes. */
 export function text(report: Report): string {
@@ -33,7 +26,7 @@ export function text(report: Report): string {
   const lines = [
     `The gates of ${report.module}: ${tasks} tasks in ${report.topics.length} ${report.topics.length === 1 ? "topic" : "topics"}, ${good} of them good`,
     "",
-    ...pad([
+    ...table([
       ["topic", "tasks", "references", "good", "passed", "pictures", "read-off", "failed by gate"],
       ...report.topics.map((t) => [
         t.topic,
@@ -68,12 +61,20 @@ export function text(report: Report): string {
 export function main(
   args: readonly string[],
   env: Readonly<Record<string, string | undefined>> = process.env,
+  day?: string,
 ): { out: string; err: string; status: number } {
   const json = args.includes("--json");
   const at = args.indexOf("--topic");
   const topic = at < 0 ? undefined : args[at + 1];
-  const rest = args.filter((arg, i) => arg !== "--json" && (at < 0 || (i !== at && i !== at + 1)));
-  if (rest.length !== 2 || (at >= 0 && (topic === undefined || topic.startsWith("--"))))
+  const by = args.indexOf("--agent");
+  const agent = by < 0 ? undefined : args[by + 1]?.trim();
+  const taken = new Set([at, by].flatMap((i) => (i < 0 ? [] : [i, i + 1])));
+  const rest = args.filter((arg, i) => arg !== "--json" && !taken.has(i));
+  if (
+    rest.length !== 2 ||
+    (at >= 0 && (!topic || topic.startsWith("--"))) ||
+    (by >= 0 && (!agent || agent.startsWith("--") || topic === undefined))
+  )
     return { out: "", err: `${USAGE}\n`, status: 2 };
   const [sourceFolder, moduleFolder] = rest as [string, string];
   let report: Report;
@@ -86,6 +87,12 @@ export function main(
       moduleKit: moduleKitOnPath(env.PATH),
       mathtrail: env.MATHTRAIL_EXAMPLES,
     });
+    if (agent !== undefined && topic !== undefined) {
+      const added = recordAttempts(sourceFolder, topic, report, agent, day);
+      report.notes.push(
+        `attempts: ${added.length === 0 ? "no text is new to the record" : `recorded ${added.join(", ")}`}`,
+      );
+    }
   } catch (error) {
     if (!(error instanceof SourceError)) throw error;
     return { out: "", err: `${error.problems.join("\n")}\n`, status: 2 };

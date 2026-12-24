@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-camp-tents-by-number
+statement:
+  - text: Eight children at a camp each pick a number. Each child follows the picture from the top to find a tent. The numbers are 53, 40, 62, 38, 84, 12, 47 and 95. How many children sleep in tent B?
+  - picture: pictures/attributes-camp-tents-by-number.png
+    alt: "A tree diagram growing down from \"More than 40?\" at the top; lines join each node to the nodes below it. Below \"More than 40?\": \"Has a 3?\" on the branch \"yes\", \"Ends in 2?\" on the branch \"no\". Below \"Has a 3?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"Ends in 2?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\"."
+    width: 337
+    height: 250
+givens:
+  - The numbers are 53, 40, 62, 38, 84, 12, 47 and 95.
+unknown: How many of the numbers lead to tent B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: There is one more question to answer.
+            - value: "6"
+              trap: half-checked
+              text: Check the question at the top too.
+            - value: "1"
+              trap: reversed-relation
+              text: Tent B is down the no line.
+            - value: "2"
+              trap: answered-other-question
+              text: Those children sleep in another tent.
+    simpler_case: Nils has keys with the numbers 8, 15, 21, 32 and 44. He picks up each key with a number more than 10. Then he puts back each key with a number that ends in 5. How many keys does he still hold?
+leading_question: Try the first number, 53. Which tent does it lead to?
+techniques:
+  - mark-off
+leak_phrases:
+  - "4 children"
+  - four children
+solution:
+  - text: "Begin with the top question. 53, 62, 84, 47 and 95 are more than 40, so they go down the yes line. 40, 38 and 12 go down the no line, away from tent B. Now ask the five numbers: has a 3? 53 has a 3, so it goes to tent A. 62, 84, 47 and 95 have no 3, so they go to tent B. So 4 children sleep in tent B."
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 2

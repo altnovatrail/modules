@@ -157,12 +157,16 @@ test("MathTrail's tasks are those of grades 1–2 of its examples, where the fol
   writeFileSync(
     join(folder, "counting.gaps.json"),
     JSON.stringify([
-      { id: "g1", grade_level: MATHTRAIL_GRADES, question: "Six trees grow in a row." },
+      { id: "g1", grade_level: MATHTRAIL_GRADES[0], question: "Six trees grow in a row." },
       { id: "g2", grade_level: "3-4", question: "Older." },
-      { id: "g3", grade_level: MATHTRAIL_GRADES },
+      { id: "g3", grade_level: MATHTRAIL_GRADES[0] },
     ]),
   );
   writeFileSync(join(folder, "other.json"), "{}");
+  assert.deepEqual(
+    mathtrailTasks(folder, ["1-2", "3-4"])!.map((task) => task.id),
+    ["g1", "g2"],
+  );
   writeFileSync(join(folder, "broken.json"), "{");
   assert.deepEqual(
     mathtrailTasks(folder)!.map((c) => [c.from, c.id]),
@@ -409,7 +413,7 @@ function mathtrail(question: string, options: string[], key: number, picture?: u
       JSON.stringify([
         {
           id: "mt",
-          grade_level: MATHTRAIL_GRADES,
+          grade_level: MATHTRAIL_GRADES[0],
           question,
           options: Object.fromEntries(options.map((o, i) => ["ABCDE"[i], o])),
           correct_answer: "ABCDE"[key],
@@ -628,21 +632,21 @@ test("MathTrail's options are in the order of their letters, with the key and th
     JSON.stringify([
       {
         id: "a",
-        grade_level: MATHTRAIL_GRADES,
+        grade_level: MATHTRAIL_GRADES[0],
         question: "Q?",
         options: { B: "Six", A: 5 },
         correct_answer: "B",
       },
       {
         id: "b",
-        grade_level: MATHTRAIL_GRADES,
+        grade_level: MATHTRAIL_GRADES[0],
         question: "Q?",
         options: { A: ["5"] },
         correct_answer: "A",
       },
       {
         id: "c",
-        grade_level: MATHTRAIL_GRADES,
+        grade_level: MATHTRAIL_GRADES[0],
         question: "Q?",
         options: ["5"],
         correct_answer: "F",

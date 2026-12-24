@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "A line of the record of a topic's attempts",
+  "description": "One line of sources/<module>/attempts/<topic>.jsonl, the record of what a topic's tasks cost: a text of a task a writer gave the gates, a result of a gate AI runs, or what an agent spent on the topic. Lines are only added, in no order a reader relies on; the topic is the file's name, and none of it enters the module.",
+  "type": "object",
+  "properties": {
+    "agent": {
+      "$ref": "#/$defs/line",
+      "description": "Who wrote the text, ran the gate or spent the tokens: the agent's model, or its name."
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$",
+      "description": "The day, YYYY-MM-DD."
+    }
+  },
+  "required": ["what", "agent", "date"],
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "what": {
+          "const": "attempt",
+          "description": "A text of a task given to the gates that a program runs, once for each text."
+        },
+        "agent": true,
+        "date": true,
+        "task": { "$ref": "#/$defs/line" },
+        "digest": { "$ref": "#/$defs/digest" },
+        "refused": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/gate" },
+          "additionalProperties": {
+            "type": "array",
+            "items": { "type": "string" },
+            "minItems": 1
+          },
+          "description": "What refused the text, by gate, the first of its findings; empty when none did. The gates AI runs and the author's verdict are not among them."
+        }
+      },
+      "required": ["what", "task", "digest", "refused"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "what": {
+          "const": "judged",
+          "description": "A result of a gate AI runs."
+        },
+        "agent": true,
+        "date": true,
+        "task": { "$ref": "#/$defs/line" },
+        "digest": { "$ref": "#/$defs/digest" },
+        "gate": { "$ref": "#/$defs/gate" },
+        "passed": { "type": "boolean" },
+        "note": {
+          "$ref": "#/$defs/line",
+          "description": "What the agent found, of a result that did not pass."
+        }
+      },
+      "required": ["what", "task", "digest", "gate", "passed"],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "what": {
+          "const": "spent",
+          "description": "What the run of an agent on the topic took, whatever the number of its tasks."
+        },
+        "agent": true,
+        "date": true,
+        "work": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+          "description": "What the agent did: write, fix, blind, originality, help, or another work in one word."
+        },
+        "tokens": { "$ref": "#/$defs/count" },
+        "tool_uses": { "$ref": "#/$defs/count" },
+        "seconds": { "$ref": "#/$defs/count" }
+      },
+      "required": ["what", "work", "tokens"],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "line": {
+      "type": "string",
+      "pattern": "^\\S(.*\\S)?$"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "The digest of the task's text, as the author's verdict holds it."
+    },
+    "gate": {
+      "type": "string",
+      "pattern": "^G[0-9]+$"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

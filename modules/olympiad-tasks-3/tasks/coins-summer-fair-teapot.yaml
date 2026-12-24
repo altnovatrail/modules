@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-summer-fair-teapot
+statement:
+  - text: A summer fair has its own coins of 250, 120, 90 and 10. Everyone there has plenty of each kind. Felix picks a teapot for his aunt, and it costs 670. He pays the exact price with as few coins as he can. How many coins does he use?
+givens:
+  - coins of 250, 120, 90 and 10
+  - plenty of each kind
+  - the teapot costs 670
+  - he pays the exact price
+unknown: The fewest coins that make 670 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "8"
+              trap: greedy-coin
+              text: Try again with one big coin fewer.
+            - value: "7"
+              trap: first-found-not-best
+              text: That pays. Now try a bigger coin.
+            - value: "4"
+              trap: stopped-early
+              text: Check that the coins reach the price.
+            - value: "10"
+              trap: greedy-coin
+              text: Use fewer of the next biggest coin.
+    simpler_case: A toy shop has many coins of 14, 8, 6 and 1. Aiko must pay exactly 26. What is the smallest number of coins she can use?
+leading_question: How many coins of 250 could Felix use at most?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - five coins
+  - "5 coins"
+solution:
+  - text: "List the ways by the coins of 250. With two of them, 170 is left. That is 120 and five coins of 10, or 90 and eight coins of 10. The first is better: 2 + 6 = 8 coins in all. With one of them, 420 is left. Three more coins make at most 3 × 120 = 360, so four or more are needed. 120 + 120 + 90 + 90 = 420 does it: 1 + 4 = 5 coins in all. With no coin of 250, five coins make at most 5 × 120 = 600, so 6 or more are needed. The fewest is 5 coins."
+  - picture: pictures/coins-summer-fair-teapot-solution.png
+    alt: "Group 1: 1 yellow coin of 250, 2 yellow coins of 120 and 2 yellow coins of 90. Group 2: 2 yellow coins of 250, 1 yellow coin of 120 and 5 yellow coins of 10."
+    width: 518
+    height: 130
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 5

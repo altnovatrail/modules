@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-mouse-kitchen-three-runs
+statement:
+  - text: The mouse looks the way its triangle points. A green arrow is one step ahead, and a bent arrow is a turn on the spot. The mouse does the frame as many times as its number says. Which food does it reach at the end?
+  - picture: pictures/paths-mouse-kitchen-three-runs.png
+    alt: "A board of 5 rows and 6 columns. The mouse stands at row 1, column 3, facing right. A biscuit at row 2, column 2; a piece of cheese at row 2, column 4; a loaf of bread at row 4, column 6; an egg at row 4, column 2; a pie at row 3, column 2. The program, read from the left: repeat 3 times (step forward, turn right, step forward)."
+    width: 336
+    height: 364
+unknown: The food on the square where the mouse stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Biscuit
+          - Piece of cheese
+          - Loaf of bread
+          - Egg
+          - Pie
+        check:
+          kind: choice
+          key: Biscuit
+          trap_values:
+            - value: Piece of cheese
+              trap: frame-once
+              text: Look at the number on the frame.
+            - value: Loaf of bread
+              trap: way-not-turned
+              text: Each run starts the way it looks now.
+            - value: Egg
+              trap: wrong-way-turn
+              text: "Turn your sheet: which side is its right?"
+            - value: Pie
+              trap: skipped-a-step
+              text: Do the whole of the last run too.
+    simpler_case: Samir stands in a room and looks at the door. A lamp is on his right, a window is behind him, and a bed is on his left. He turns right 2 times. What does he look at now?
+leading_question: Where is the mouse after one run, and which way does it look there?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - on the biscuit
+  - the biscuit
+solution:
+  - text: "The mouse looks right at first. Run 1: right 1, a turn, down 1. Now it looks down. Run 2: down 1, a turn, left 1. Now it looks left. Run 3: left 1, a turn, up 1. These are all 3 runs, and the mouse is on the biscuit."
+  - picture: pictures/paths-mouse-kitchen-three-runs-solution.png
+    alt: "A board of 5 rows and 6 columns. The mouse stands at row 1, column 3, facing right. A biscuit at row 2, column 2; a loaf of bread at row 4, column 6; an egg at row 4, column 2. A red line with an arrow goes from the mouse through row 1, column 4, then row 2, column 4, then row 3, column 4, then row 3, column 3, then row 3, column 2 to row 2, column 2. The program, read from the left: repeat 3 times (step forward, turn right, step forward)."
+    width: 336
+    height: 364
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 2

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-toy-shelf-swap
+statement:
+  - text: Five toys lie in a row on a shelf. The teddy bear is just to the left of the drum. The kite is next to the teddy bear. The robot is to the right of the drum. The trumpet is to the right of the robot. Then Bisi swaps the kite and the robot. Which toy is second from the right now?
+givens:
+  - The teddy bear is just to the left of the drum
+  - The kite is next to the teddy bear
+  - The robot is to the right of the drum
+  - The trumpet is to the right of the robot
+  - Then Bisi swaps the kite and the robot
+unknown: Which toy is second from the right after the swap.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Robot
+          - Kite
+          - Teddy bear
+          - Drum
+          - Trumpet
+        check:
+          kind: choice
+          key: Kite
+          trap_values:
+            - value: Robot
+              trap: ignored-condition
+              text: That was before the swap.
+            - value: Teddy bear
+              trap: wrong-end
+              text: Count from the right end of the shelf.
+            - value: Drum
+              trap: reversed-relation
+              text: Is the robot left of the drum?
+            - value: Trumpet
+              trap: off-by-one
+              text: The trumpet lies at the right end.
+    simpler_case: A blue, a green and a red cup stand in a row. The blue cup is at the left end. The red cup is to the right of the green cup. Then Ola swaps the blue and the green cups. Which cup is at the left end now?
+leading_question: On which side of the teddy bear is the drum?
+techniques:
+  - chain
+  - act-it-out
+leak_phrases:
+  - the kite is second
+  - drum, kite, trumpet
+  - the second toy from the right is the kite
+solution:
+  - text: "The teddy bear is just to the left of the drum: teddy bear, drum. The kite is next to the teddy bear. The drum is on the right of the teddy bear, so the kite is on its left. The robot is to the right of the drum, and the trumpet is to the right of the robot. Before the swap: kite, teddy bear, drum, robot, trumpet. After the swap: robot, teddy bear, drum, kite, trumpet. From the right, the trumpet is first and the kite is second. So the kite is second from the right."
+  - picture: pictures/ordering-toy-shelf-swap-solution.png
+    alt: "5 things in a row, from left to right: a robot, a teddy bear, a drum, a kite, a trumpet."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 3

@@ -1,0 +1,66 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-melons-in-kilograms, whose statement gains a sentence that
+# reads the row as the balance of the task's picture: the widget draws the balance as one
+# row, the weights as bare numbers of kilograms, as a number of a row has no unit, and the row of
+# the answer's options, and the child may write a number into the melons for their own work before
+# tapping the answer beside the sheet, once a touch on a task of a choice reaches the widget,
+# spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes no key of
+# its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: shape-sums-balance-melons-in-kilograms
+statement:
+  - text: "Gus grew these melons. They all weigh the same. The row is a level balance: each side is a pan, and each number is a weight in kilograms. How many kilograms does one melon weigh?"
+unknown: How many kilograms one melon weighs.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      melon: {picture: melon, name: melon}
+    balances:
+      - {left: [{thing: melon, count: 3}, {number: 3}], right: [{number: 10}, {number: 8}], tilt: level}
+    box: [3, 5, 6, 7, 15]
+    goal: {weight: [{thing: melon}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "5", "6", "7", "15"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+            - {option: "15", key: 15}
+          trap_values:
+            - value: "7"
+              trap: wrong-operation
+              text: Take the small weight off; do not add.
+            - value: "3"
+              trap: answered-other-question
+              text: That is the small weight. Find one melon.
+            - value: "15"
+              trap: stopped-early
+              text: That is all the melons. Find just one.
+            - value: "6"
+              trap: missed-case
+              text: A small weight stands beside the melons.
+    simpler_case: A balance is level. On one pan are 2 boxes that are alike and a weight of 1 kilogram. On the other pan are 9 kilograms. How many kilograms does one box weigh?
+leading_question: What stands on each pan of the balance?
+techniques:
+  - swap
+class: shapes-stand-for-numbers
+leak_phrases:
+  - "5 kilograms"
+  - "5 kg"
+solution:
+  - text: "The right pan holds 10 + 8 = 18 kilograms. The balance is level, so the left pan holds 18 kilograms too. Take away the small weight: 18 − 3 = 15 kilograms. That is 3 melons. 15 ÷ 3 = 5. So one melon weighs 5 kilograms."
+skills:
+  primary:
+    - shape-sums
+band: grade-3
+difficulty: 2

@@ -2,11 +2,11 @@
 
 You translate one topic of a grade of the course Olympiad Maths into Russian: its lesson, where it
 has one, and every task of it that the module carries. Your brief names the module, `<module>`
-below — `olympiad-tasks-1` for grade 1, `olympiad-tasks-2` for grade 2. Nobody reads your
-translation after you: the gate of translations is its only reader, so a translation the gate passes
-goes to children as it is. The children are in the grade of the module, six to eight, and still
-learn to read; their grown-ups read the lesson's notes for adults. Write as a good Russian teacher of
-that grade speaks.
+below — `olympiad-tasks-1` for grade 1, `olympiad-tasks-2` for grade 2, `olympiad-tasks-3` for
+grade 3. Nobody reads your translation after you: the gate of translations is its only reader, so a
+translation the gate passes goes to children as it is. The children are in the grade of the module,
+six to nine, and still learn to read; their grown-ups read the lesson's notes for adults. Write as a
+good Russian teacher of that grade speaks.
 
 ## Your files, and only they
 Your brief names the topic, `<topic>` below. You write these files of `sources/<module>/`,
@@ -110,11 +110,12 @@ the dictionary lacks goes into your topic's `terms`.
   member is one of `label`, `name`, `text`, `short`, `words`, `same`, `untold`, `none`, `front`,
   `back`, `top`, `title`, `tag`, `unit` — «см» for `cm` —, and every string of a map under
   `words`, as `{arrow: Front}` — never one under `clues`, whose strings name things by their
-  IDs, `{name: max}`. The letters of a word written on a card, `letter` under `node_marks`, spell a
-  Russian word of letters a mirror leaves as they are. Every other string of a scene — an `id`, a
-  colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}`
-  — is what the widget reads, and stays the base's; the gate refuses a change of it, and plays the
-  lesson in Russian so that its key and its steps hold.
+  IDs, `{name: max}`, nor the `unit` of a `road`, `m` or `km`, which the widget words. The letters
+  of a word written on a card, `letter` under `node_marks`, spell a Russian word of letters a mirror
+  leaves as they are. Every other string of a scene — an `id`, a colour, a thing's picture, a
+  place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}` — is what the widget reads,
+  and stays the base's; the gate refuses a change of it, and plays the lesson in Russian so that its
+  key and its steps hold.
 - The options of a task on a widget keep their order and their letters.
 
 ## Ciphers

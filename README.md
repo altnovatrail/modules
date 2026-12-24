@@ -3,6 +3,7 @@
 [![CI](https://github.com/altnovatrail/modules/actions/workflows/ci.yml/badge.svg)](https://github.com/altnovatrail/modules/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/altnovatrail/modules/actions/workflows/codeql.yml/badge.svg)](https://github.com/altnovatrail/modules/actions/workflows/codeql.yml)
 [![Coverage](https://codecov.io/gh/altnovatrail/modules/branch/main/graph/badge.svg)](https://codecov.io/gh/altnovatrail/modules)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18653/badge)](https://www.bestpractices.dev/projects/18653)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/altnovatrail/modules/badge)](https://scorecard.dev/viewer/?uri=github.com/altnovatrail/modules)
 [![License](https://img.shields.io/github/license/altnovatrail/modules)](LICENSE)
 
@@ -12,7 +13,7 @@
 [![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=altnovatrail_modules&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=altnovatrail_modules)
 [![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=altnovatrail_modules&metric=vulnerabilities)](https://sonarcloud.io/summary/new_code?id=altnovatrail_modules)
 
-The official NovaTrail modules of the first slice: the course Olympiad Maths, olympiad maths for grades 1 to 6, which joins six modules, one for each grade. Beside them is a small module in Russian for adults: the tasks of tutor's check board, which the author solves in the app on a learner's path. A course is a file of the module format that names the module of each grade, published in the module index beside the modules. A module is data, not code and not instructions to a model: a folder whose layout spec's module format sets, with its skill graph, lessons, tasks, traps and techniques in YAML, its media, its license's text, and an eval set: synthetic samples and samples that adult volunteers and authors made for eval, never learners' work.
+The official NovaTrail modules of the first slice: the course Olympiad Maths, olympiad maths for grades 1 to 6, which joins six modules, one for each grade. Beside them is a small module in Russian and English for every age, the introductory set: the tasks of tutor's check board, on which a new learner gets to know the app. A course is a file of the module format that names the module of each grade, published in the module index beside the modules. A module is data, not code and not instructions to a model: a folder whose layout spec's module format sets, with its skill graph, lessons, tasks, traps and techniques in YAML, its media, its license's text, and an eval set: synthetic samples and samples that adult volunteers and authors made for eval, never learners' work.
 
 A component of [NovaTrail](https://github.com/altnovatrail/spec), a universal open platform for adaptive learning, interactive lessons and AI tutoring. It tries the module format, together with module-kit, on modules of unlike subjects at once.
 

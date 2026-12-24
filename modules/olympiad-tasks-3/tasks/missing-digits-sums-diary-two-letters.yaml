@@ -1,0 +1,63 @@
+# A task of On your own of the lesson missing-digits, written by hand on the widget kind sums, the
+# twin of the topic's task missing-digits-diary-two-letters: the widget draws the column AA + AB =
+# 1B2 and asks for the digit of B, over a box of digits; the child may fill the column for their
+# own work before tapping an answer beside the sheet, once a touch on a task of a choice reaches
+# the widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: missing-digits-sums-diary-two-letters
+statement:
+  - text: Lena keeps a secret sum in her diary. She hides some of its digits behind letters. The same letter always hides the same digit. Different letters hide different digits. Which digit does B hide?
+unknown: The digit that the letter B hides.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    column: {sign: "+", operands: [[A, A], [A, B]], result: [1, B, 2]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {letter: B}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "4", "5", "6", "7"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "6", key: 6}
+            - {option: "7", key: 7}
+          trap_values:
+            - value: "3"
+              trap: half-checked
+              text: That fits the ones. Try the tens too.
+            - value: "4"
+              trap: half-checked
+              text: The ones are right. Now check the tens.
+            - value: "6"
+              trap: letter-two-ways
+              text: Can both letters hide the same digit?
+            - value: "7"
+              trap: swapped-digits
+              text: That digit hides behind the other letter.
+    simpler_case: "In Ben's sum CD + C = 30, C is the same digit both times. D is a different digit. Which digit is D?"
+leading_question: What does the ones column tell you about A and B together?
+techniques:
+  - ones-first
+  - try
+class: find-the-hidden-digits
+leak_phrases:
+  - B hides 5
+  - B is 5
+  - "77 + 75"
+solution:
+  - text: "In the ones, A + B ends in 2. If A + B were 2, both numbers would be too small to make more than 100. So A + B = 12, and 1 ten is carried. In the tens, A + A + 1 must make 10 + B. Try the different digits that make 12. If A is 9, B is 3, but the tens make 19. If A is 8, B is 4, but the tens make 17. If A is 7, B is 5, and the tens make 15: that fits. If A is 5, B is 7, but the tens make 11. If A is 4 or 3, the tens make less than 10. So the sum is 77 + 75 = 152, and B hides 5."
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 4

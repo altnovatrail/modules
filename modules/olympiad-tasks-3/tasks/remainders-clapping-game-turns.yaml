@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-clapping-game-turns
+statement:
+  - text: The children play a clapping game. Each card tells them how many times to clap in that turn. The picture shows the first turns, and the numbers go on in the same way. How many times do the children clap in turn 47?
+  - picture: pictures/remainders-clapping-game-turns.png
+    alt: "8 things in a row, from left to right: a card \"3\", a card \"6\", a card \"2\", a card \"5\", a card \"3\", a card \"6\", a card \"2\", a card \"5\"."
+    width: 456
+    height: 76
+givens:
+  - each card is one turn
+  - the numbers go on in the same way
+  - the question is about turn 47
+unknown: How many times the children clap in turn 47.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "5"
+              trap: off-by-one
+              text: Count along the turns left over once more.
+            - value: "6"
+              trap: wrong-rule
+              text: Look where the first number comes again.
+            - value: "11"
+              trap: quotient-for-rest
+              text: That counts whole parts, not claps.
+            - value: "3"
+              trap: stopped-early
+              text: That counts the turns left over.
+    simpler_case: "Leaves lie in a row: red, yellow, green, then the same three again, and so on. What colour is the 8th leaf?"
+leading_question: Which number comes after the first 5, and where did you see it before?
+techniques:
+  - whole-parts-off
+  - point
+leak_phrases:
+  - two claps
+  - clap twice
+  - "2 claps"
+solution:
+  - text: "The numbers 3, 6, 2, 5 come again and again, so a part has 4 turns. 40 turns are 10 whole parts and 4 more turns are 1 part, so 44 turns are whole parts. Turns 45, 46 and 47 are left over. They are like the first three cards: 3, 6, 2. In turn 47 the children clap 2 times."
+  - picture: pictures/remainders-clapping-game-turns-solution.png
+    alt: "4 things in a row, from left to right: a card \"3\" (45), a card \"6\" (46), a card \"2\" (47), a card \"5\" (48)."
+    width: 286
+    height: 108
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 1

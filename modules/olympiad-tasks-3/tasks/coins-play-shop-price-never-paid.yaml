@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-play-shop-price-never-paid
+statement:
+  - text: Nadia plays shop with paper coins of 150, 100 and 60. She has plenty of each kind. She writes five prices, but one of them can never be paid exactly. Which price is it?
+givens:
+  - coins of 150, 100 and 60
+  - plenty of each kind
+  - one price can never be paid exactly
+unknown: The price that these coins never make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "290"
+          trap_values:
+            - value: "270"
+              trap: missed-case
+              text: Try the biggest coin with the smallest coins.
+            - value: "280"
+              trap: ignored-condition
+              text: One kind of coin may be used often.
+            - value: "310"
+              trap: greedy-coin
+              text: Try again with one big coin fewer.
+            - value: "320"
+              trap: missed-case
+              text: Try two coins of the same kind.
+    simpler_case: "Eli has many coins of 5 and 3. Which price can he never pay exactly: 7, 8 or 9?"
+leading_question: Choose one price. How many coins of 150 could fit into it?
+techniques:
+  - list-in-order
+  - count-in-steps
+leak_phrases:
+  - two hundred and ninety
+  - "290 can never"
+solution:
+  - text: "Four of the prices can be paid. 270 is 150 + 60 + 60. 280 is 100 + 60 + 60 + 60. 310 is 150 + 100 + 60. 320 is 100 + 100 + 60 + 60. Now try 290. With one coin of 150, 140 is left. A coin of 100 leaves 40, and coins of 60 alone make 120 or 180. With no coin of 150, two coins of 100 leave 90, and one leaves 190. Coins of 60 make 60, 120, 180 or 240, so they make neither. Coins of 60 alone make 240 or 300, not 290. So 290 can never be paid."
+  - picture: pictures/coins-play-shop-price-never-paid-solution.png
+    alt: "Group 1: 1 yellow coin of 150 and 2 yellow coins of 60. Group 2: 1 yellow coin of 100 and 3 yellow coins of 60."
+    width: 414
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 4

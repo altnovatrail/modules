@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-paper-dragon-sure-count
+statement:
+  - text: "Six friends carry a long paper dragon, one behind another: Fay, Mae, Omid, Rui, Sid and Yan. Fay is right behind Rui. Omid is next to Rui. Omid is next to Mae too. Sid is next to Mae. How many friends are between Omid and Yan?"
+givens:
+  - Fay is right behind Rui
+  - Omid is next to Rui
+  - Omid is next to Mae
+  - Sid is next to Mae
+unknown: How many friends are between Omid and Yan.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3"
+          - "4"
+          - "0"
+          - "2"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "3"
+              trap: off-by-one
+              text: Count only the friends between them.
+            - value: "4"
+              trap: off-by-one
+              text: Leave out Omid and Yan themselves.
+            - value: "0"
+              trap: ignored-condition
+              text: Who is next to Omid on each side?
+            - value: It cannot be told
+              trap: stopped-early
+              text: Try each place for Yan and count again.
+    simpler_case: The pig walks right behind the cow. The hen walks right behind the pig. A goat walks with them, at the front or at the back. How many animals are between the goat and the pig?
+leading_question: On which side of Rui can Omid be?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - "2 friends"
+  - two friends
+  - Sid and Mae are between
+  - Rui and Fay are between
+solution:
+  - text: "Fay is right behind Rui. Omid is next to Rui, so Omid is right in front of Rui. Mae is next to Omid, so Mae is right in front of Omid. Sid is next to Mae, so Sid is right in front of Mae. These five go together: Sid, Mae, Omid, Rui, Fay. Yan can only be in front of Sid or behind Fay. If Yan is first, Sid and Mae are between Yan and Omid. If Yan is last, Rui and Fay are between Omid and Yan. Both times it is 2 friends."
+  - picture: pictures/ordering-paper-dragon-sure-count-solution.png
+    alt: "6 things in a row, from left to right: a boy (Yan), a boy (Sid), a girl (Mae), a boy (Omid), a boy (Rui), a girl (Fay)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 5

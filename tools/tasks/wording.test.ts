@@ -10,7 +10,7 @@ import {
   numbersInWords,
   russianNumber,
   sceneIds,
-  stemOf,
+  stemsOf,
   wordingOf,
   wordsOf,
 } from "./wording.ts";
@@ -49,9 +49,13 @@ test("an ending is the class of the last mark, quotation marks and brackets asid
   assert.equal(ending("»”"), "none");
 });
 
-test("a stem is what the nominative and the genitive share, two letters at least", () => {
-  assert.equal(stemOf("Том", "Тома"), "Том");
-  assert.equal(stemOf("Пёс", "Пса"), "Пё");
+test("a stem is what the nominative and the genitive share, and a name that loses its vowel has two", () => {
+  assert.deepEqual(stemsOf("Том", "Тома"), ["Том"]);
+  assert.deepEqual(stemsOf("Лев", "Льва"), ["Лев", "Льв"]);
+  for (const given of ["Лев считает.", "Бабушка Льва.", "Приехали ко Льву."])
+    assert.deepEqual(rules("Lev counts.", given), [], given);
+  for (const given of ["Лена считает.", "Лёд считает.", "Нальём."])
+    assert.deepEqual(rules("Lev counts.", given), ["translation.names"], given);
 });
 
 test("a faithful translation breaks no rule", () => {
@@ -70,6 +74,8 @@ test("each rule finds its fault", () => {
   ]);
   assert.deepEqual(rules("Tom counts.", "Пётр считает."), ["translation.names"]);
   assert.deepEqual(rules("Two Pibs sing.", "Две зопы поют."), ["translation.names"]);
+  assert.deepEqual(rules("Dot paper: two bags.", "Бумага: два мешка."), []);
+  assert.deepEqual(rules("Dot has two bags.", "У Тома два мешка."), ["translation.names"]);
   assert.deepEqual(rules("Two Pibs sing.", "Два пиба поют."), []);
   assert.deepEqual(rules("Ты нашёл.", "Ты нашёл."), ["translation.gender"]);
 });
@@ -229,6 +235,7 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["things", "max", "name"]), true);
   assert.equal(isSceneWord(["sheets", "0", "tag"]), true, "the words on a sheet of cycle");
   assert.equal(isSceneWord(["plane", "unit"]), true, "the unit dots writes after a length");
+  assert.equal(isSceneWord(["road", "unit"]), false, "what a road of moves is told in");
   const mark = ["sheet", "node_marks", "v1:h1", "letter"];
   assert.equal(isSceneWord(mark), true, "a letter of a word written on a card of cells");
   assert.equal(isSceneWord(["things", "red", "letter"]), false, "the letter that names a thing");

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-fair-just-one-ride
+statement:
+  - text: "32 children came to a fair. 24 of them rode on the train, and 17 went down the slide. What is the largest number of children who could have done just one of the two?"
+givens:
+  - There are 32 children.
+  - "24 children rode on the train."
+  - "17 children went down the slide."
+unknown: The most children who could have done one of the two and not the other.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "23"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "24"
+              trap: answered-other-question
+              text: That is all who rode on the train.
+            - value: "7"
+              trap: reversed-relation
+              text: That is the fewest, not the most.
+            - value: "32"
+              trap: shared-once
+              text: Some children must have done both.
+            - value: "15"
+              trap: stopped-early
+              text: Add those who only did the slide.
+    simpler_case: "8 dogs are in a park. 6 of them have a ball, and 5 have a stick. What is the largest number of dogs that could have just one of the two?"
+leading_question: Could all the children have done just one of the two?
+techniques:
+  - try
+  - draw
+  - middle-first
+leak_phrases:
+  - "23 children"
+  - twenty-three children
+solution:
+  - text: "24 + 17 = 41, but there are only 32 children. 41 − 32 = 9, so at least 9 children did both. That leaves 32 − 9 = 23 children at most who did just one. Can it be 23? Let 9 children do both. Then 24 − 9 = 15 rode only on the train, and 17 − 9 = 8 did only the slide. 15 + 8 = 23, and 15 + 9 + 8 = 32, so it works. The largest number is 23 children."
+  - picture: pictures/attributes-fair-just-one-ride-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"train\" and an orange circle \"slide\", overlapping. In \"train\" but outside \"slide\": the number 15. In both \"train\" and \"slide\": the number 9. In \"slide\" but outside \"train\": the number 8. Outside every circle, in the box: the number 0."
+    width: 361
+    height: 254
+skills:
+  primary:
+    - attributes
+band: grade-3
+difficulty: 5

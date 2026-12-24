@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-plan-with-two-spots
+statement:
+  - text: The plan shows Aiko's building from above, with the front at the bottom. Each number says how many cubes stand on that square. Two numbers are lost. But Aiko still has flat pictures of the building from the front and from the left. How many cubes are in the building?
+  - picture: pictures/views-plan-with-two-spots.png
+    alt: "The plan of a building of blue cubes, the front at the bottom: a grid of 3 rows of 3 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 4, a question mark, 1; 1, 1, 2; a question mark, 1, 1. Beside it, views of it: from the front, columns 4, 3 and 2 squares high, from left to right; from the left, columns 4, 2 and 2 squares high, from left to right."
+    width: 411
+    height: 197
+givens:
+  - The front is at the bottom of the plan
+  - A number says how many cubes stand on a square
+unknown: How many cubes all the stacks have, with the two lost ones.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "9"
+              trap: counted-only-seen
+              text: Those are squares of one flat picture.
+            - value: "11"
+              trap: missed-case
+              text: The two lost stacks have cubes too.
+            - value: "15"
+              trap: off-by-one
+              text: Add the rows of the plan once more.
+            - value: "18"
+              trap: half-checked
+              text: Check the front row in the left picture.
+    simpler_case: Two piles of books stand one behind the other. From the front, the higher pile looks 5 books high. The pile at the back has 3 books. How many books are in the two piles?
+leading_question: In which column and in which row of the plan is each question mark?
+techniques:
+  - point
+  - draw
+  - count-in-order
+leak_phrases:
+  - "16 cubes"
+  - sixteen cubes
+  - are 16
+solution:
+  - text: "First look at the lost number at the back. In the front picture the middle column is 3 high. The other two stacks of that column are only 1 high, so the lost stack has 3 cubes. Now look at the lost number at the front. In the left picture the last column is the front row, and it is 2 high. The other two stacks of that row are only 1 high, so this lost stack has 2 cubes. Now add the rows. The back row has 4 + 3 + 1 = 8, the middle row has 1 + 1 + 2 = 4, and the front row has 2 + 1 + 1 = 4. 8 + 4 + 4 = 16. There are 16 cubes in the building."
+  - picture: pictures/views-plan-with-two-spots-solution.png
+    alt: "The plan of a building of blue cubes, the front at the bottom: a grid of 3 rows of 3 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 4, 3, 1; 1, 1, 2; 2, 1, 1. Beside it, views of it: from the front, columns 4, 3 and 2 squares high, from left to right; from the left, columns 4, 2 and 2 squares high, from left to right."
+    width: 411
+    height: 197
+skills:
+  primary:
+    - views
+band: grade-3
+difficulty: 3

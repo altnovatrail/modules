@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-toy-rocket-last-open
+statement:
+  - text: Children wait to sit in the toy rocket. Elin, Femi, Ruby and Tavi stand at the question marks. Tavi is next to Joss. Ruby is right behind Femi. Who is last in the line?
+  - picture: pictures/ordering-toy-rocket-last-open.png
+    alt: "6 things in a row, from left to right: a rocket, a question mark, a boy (Joss), a question mark, a question mark, a question mark."
+    width: 420
+    height: 108
+givens:
+  - Tavi is next to Joss
+  - Ruby is right behind Femi
+unknown: Who is last in the line, if the clues tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ruby
+          - Tavi
+          - Femi
+          - Elin
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Ruby
+              trap: guessed-undecided
+              text: Can Elin be last too?
+            - value: Tavi
+              trap: ignored-condition
+              text: Tavi must stand next to Joss.
+            - value: Femi
+              trap: reversed-relation
+              text: Who stands in front, Femi or Ruby?
+            - value: Elin
+              trap: guessed-undecided
+              text: Can Ruby be last too?
+    simpler_case: An ant, a bee and a snail go home in a line. The bee is second. Which two animals can be last?
+leading_question: Which two children must stand one right behind the other?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - cannot be told
+  - can't be told
+  - Ruby or Elin
+  - Elin or Ruby
+solution:
+  - text: The picture shows Joss second. Tavi is next to Joss, so Tavi is first or third, not last. Femi is not last, for Ruby is right behind him. So Ruby or Elin is last. One line is Tavi, Joss, Elin, Femi, Ruby. Another line is Tavi, Joss, Femi, Ruby, Elin. Both clues are true in both lines. The last child is Ruby in one and Elin in the other. It cannot be told who is last.
+  - picture: pictures/ordering-toy-rocket-last-open-solution.png
+    alt: "6 things in a row, from left to right: a rocket, a boy (Tavi), a boy (Joss), a girl (Elin), a boy (Femi), a girl (Ruby)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 3

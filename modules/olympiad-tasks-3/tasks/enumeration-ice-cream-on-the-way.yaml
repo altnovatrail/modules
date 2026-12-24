@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-ice-cream-on-the-way
+statement:
+  - text: Juan walks along the streets from his house to the tent. He stops for an ice cream on the way. He never walks along the closed street. His whole walk is one of the shortest from the house to the tent. How many different walks can he take?
+  - picture: pictures/enumeration-ice-cream-on-the-way.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a house labelled A at (4, 1) and a tent labelled B at (1, 4). The street between (2, 2) and (2, 3) is closed, with a barrier. An ice cream cone at (3, 2)."
+    width: 256
+    height: 256
+unknown: How many shortest walks lead from the house past the ice cream to the tent, off the closed street.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "14"
+              trap: half-checked
+              text: Every walk goes past the ice cream.
+            - value: "12"
+              trap: half-checked
+              text: Look for the barrier on the streets.
+            - value: "6"
+              trap: wrong-operation
+              text: Each way there goes with every way on.
+            - value: "4"
+              trap: stopped-early
+              text: That is only one part of the walk.
+    simpler_case: Five footbridges lead to an island. Three other bridges lead on from the island to the town, but one of these three is closed. In how many different ways can you cross the island to the town?
+leading_question: Into which two parts does the ice cream split the walk?
+techniques:
+  - draw
+  - list-in-order
+leak_phrases:
+  - "8 walks"
+  - eight walks
+  - "2 × 4"
+solution:
+  - text: "First go to the ice cream: one block left and one block down, in either order. That is 2 ways. From there the tent is two blocks left and two blocks down. If Juan goes left first, the next street down is closed, so he goes left again and then down twice: 1 way. If he goes down first, two blocks left and one block down remain. That block down can come first, second or third: 3 ways. So 1 + 3 = 4 ways lead on. Each way to the ice cream goes with each way on: 2 × 4 = 8 walks."
+  - picture: pictures/enumeration-ice-cream-on-the-way-solution.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a house labelled A at (4, 1) and a tent labelled B at (1, 4). The street between (2, 2) and (2, 3) is closed, with a barrier. An ice cream cone at (3, 2). A route is drawn along the streets through (4, 1), (3, 1), (3, 2), (3, 3), (2, 3), (1, 3), (1, 4)."
+    width: 256
+    height: 256
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 4

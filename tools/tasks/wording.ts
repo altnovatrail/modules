@@ -279,12 +279,20 @@ export function ending(text: string): string {
 const named = (text: string, name: string) =>
   new RegExp(`(?<!\\p{L})${name}(?!\\p{L})`, "u").test(text);
 
-/** The part of a Russian name every form of it begins with: what its nominative and genitive share. */
-export function stemOf(nom: string, gen: string): string {
+/**
+ * The beginnings of a Russian name, one of which each form of it has: what its nominative and
+ * genitive share. A name whose vowel falls out, as Лев and Льва, shares one letter, which marks
+ * nobody: it has two, the nominative and the genitive less its ending, Льв.
+ */
+export function stemsOf(nom: string, gen: string): string[] {
   let i = 0;
   while (i < nom.length && nom[i] === gen[i]) i++;
-  return nom.slice(0, Math.max(i, 2));
+  return i < 2 ? [nom, gen.slice(0, -1)] : [nom.slice(0, i)];
 }
+
+/** Whether a Russian text has a word that begins as a name of the table does in one of its forms. */
+const says = (text: string, stems: readonly string[]) =>
+  new RegExp(`(?<!\\p{L})(?:${stems.join("|")})`, "u").test(text);
 
 /**
  * The rules a translated text breaks against its base's, by the language of each: base in from,
@@ -344,10 +352,11 @@ export function wordingOf(
       `${words(given).length} words, and at most ${most} for the ${words(base).length} of its base`,
     );
   if (from === "en" && to === "ru") {
+    // Dot paper, as a picture's words call it, is no girl named Dot.
+    const people = base.replaceAll("Dot paper", "dot paper");
     for (const [name, entry] of Object.entries(names)) {
-      if (!named(base, name)) continue;
-      const stem = stemOf(entry.ru.nom, entry.ru.gen);
-      if (!new RegExp(`(?<!\\p{L})${stem}`, "u").test(given))
+      if (!named(people, name)) continue;
+      if (!says(given, stemsOf(entry.ru.nom, entry.ru.gen)))
         add(
           "translation.names",
           `names ${name}, whom the table of names calls ${entry.ru.nom} (${entry.ru.gen})`,
@@ -355,8 +364,7 @@ export function wordingOf(
     }
     for (const [name, entry] of Object.entries(creatures)) {
       if (!named(base, name)) continue;
-      const stem = lower(stemOf(entry.ru.nom, entry.ru.gen));
-      if (!new RegExp(`(?<!\\p{L})${stem}`, "u").test(lower(given)))
+      if (!says(lower(given), stemsOf(entry.ru.nom, entry.ru.gen).map(lower)))
         add(
           "translation.names",
           `names the creatures ${name}, which the table of names calls ${entry.ru.nom}`,
@@ -479,6 +487,10 @@ export const SCENE_WORDS = new Set([
 // of line names its thing by the thing's ID, {name: max}.
 export const SCENE_IDS = new Set(["clues"]);
 
+// The values a kind reads under a member that holds a word elsewhere, by the member above: a road of
+// moves is told in m or km, which the kind words itself, while a unit of dots is the word it draws.
+export const SCENE_VALUES = new Set(["road.unit"]);
+
 // The members that hold a map of words, each of its strings a word whatever its key: views' words,
 // {arrow: Front}.
 const WORD_MAPS = new Set(["words"]);
@@ -487,13 +499,15 @@ const WORD_MAPS = new Set(["words"]);
  * Whether a string of a scene at its place is a word the kind draws: its member is one of
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
- * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS.
+ * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS, nor
+ * is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
   const member = keys.at(-1);
   return (
     !keys.some((key) => SCENE_IDS.has(key)) &&
+    !SCENE_VALUES.has(keys.slice(-2).join(".")) &&
     ((member !== undefined && SCENE_WORDS.has(member)) ||
       keys.some((key) => WORD_MAPS.has(key)) ||
       (member === "letter" && keys.includes("node_marks")))

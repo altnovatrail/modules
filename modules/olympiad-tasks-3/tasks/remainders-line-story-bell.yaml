@@ -1,0 +1,79 @@
+# A task of On your own of the lesson remainders, written by hand on the widget kind line, the twin
+# of the topic's task remainders-story-bell-passes: the widget draws the seven friends round a ring
+# with the start and the arrow of the way, and the child draws with the pen for their own count, which
+# nothing checks, and taps a name beside the sheet. The scene proves the place where the passes end,
+# and the option key maps the place to the friend: it writes no key of its scene, and modules' gate
+# proves it.
+id: remainders-line-story-bell
+statement:
+  - text: Seven friends make up a story together. The friend who holds the bell says one sentence. Then the bell goes to the next friend, the way the arrow shows. Otto has the bell first. Who holds it after 108 passes?
+givens:
+  - the bell always goes to the next friend
+  - Otto has the bell first
+  - there are 108 passes
+unknown: The friend who holds the bell after 108 passes.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 7
+      first: 1
+      closed: true
+      things:
+        lola: {picture: girl, name: Lola}
+        omar: {picture: boy, name: Omar}
+        pia: {picture: girl, name: Pia}
+        otto: {picture: boy, name: Otto}
+        ines: {picture: girl, name: Ines}
+        jun: {picture: boy, name: Jun}
+        zoe: {picture: girl, name: Zoe}
+      holds: [lola, omar, pia, otto, ines, jun, zoe]
+    operations: {}
+    goal:
+      lands: {from: 4, step: 1, jumps: 108, way: anticlockwise}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Lola, Omar, Otto, Pia, Zoe]
+        check:
+          kind: choice
+          key: Lola
+          option_keys:
+            - {option: Lola, key: 1}
+            - {option: Omar, key: 2}
+            - {option: Otto, key: 4}
+            - {option: Pia, key: 3}
+            - {option: Zoe, key: 7}
+          trap_values:
+            - value: Otto
+              trap: stopped-early
+              text: Whole turns end here. Some passes are left.
+            - value: Zoe
+              trap: off-by-one
+              text: Follow the arrow and count the passes again.
+            - value: Pia
+              trap: quotient-for-rest
+              text: Go on by the passes left over.
+            - value: Omar
+              trap: off-by-one
+              text: Otto's own turn is not a pass.
+    simpler_case: "A bee flies round four flowers: rose, tulip, daisy, poppy, then the rose again, and so on. Each flight takes it to the next flower. It starts on the rose. On which flower is it after 6 flights?"
+leading_question: How many passes bring the bell back to Otto for the first time?
+techniques:
+  - whole-parts-off
+  - point
+class: count-what-is-left
+leak_phrases:
+  - Lola holds
+  - Lola has the bell
+  - goes to Lola
+solution:
+  - text: There are 7 friends, so after 7 passes the bell is back with Otto. 70 passes are 10 whole turns and 35 passes are 5 whole turns. After 105 passes Otto has the bell again. 3 passes are left over. The arrow goes from Otto to Pia, then to Omar, then to Lola. After 108 passes Lola holds the bell.
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 2

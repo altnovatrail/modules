@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-four-boats-at-a-dock
+statement:
+  - text: Four boats lie at the corners of a square dock. A circle shows how many crates one boat has. A box between two boats shows how many they have together. How many crates does the boat with the question mark have?
+  - picture: pictures/number-puzzles-four-boats-at-a-dock.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: 140, 310, empty. The right side, from the top-right corner: empty, 290, empty. The bottom side, from the bottom-right corner: empty, 350, ?. The left side, from the bottom-left corner: ?, empty, 140."
+    width: 264
+    height: 264
+unknown: How many crates the boat with the question mark has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "230"
+          trap_values:
+            - value: "170"
+              trap: stopped-early
+              text: That is the first boat you find.
+            - value: "120"
+              trap: stopped-early
+              text: You are nearly there. One more boat.
+            - value: "370"
+              trap: wrong-part
+              text: That number goes in the empty box.
+            - value: "330"
+              trap: missed-carry
+              text: Check the hundreds when you take away.
+    simpler_case: A red jar holds 2 buttons. The red jar and the blue jar hold 7 together. The blue jar and the green jar hold 9 together. How many buttons are in the green jar?
+leading_question: Which box with a number is beside the boat that shows its crates?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "230 crates"
+  - two hundred and thirty
+solution:
+  - text: "Go round from the boat with 140 crates. The top box shows 310, so the boat at the top right has 310 − 140 = 170. The right box shows 290, so the boat at the bottom right has 290 − 170 = 120. The bottom box shows 350, so the boat asked has 350 − 120 = 230. The boat has 230 crates."
+  - picture: pictures/number-puzzles-four-boats-at-a-dock-solution.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: 140, 310, 170. The right side, from the top-right corner: 170, 290, 120. The bottom side, from the bottom-right corner: 120, 350, 230 on yellow. The left side, from the bottom-left corner: 230 on yellow, 370, 140."
+    width: 264
+    height: 264
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 3

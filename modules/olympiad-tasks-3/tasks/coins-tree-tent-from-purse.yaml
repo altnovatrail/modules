@@ -1,0 +1,68 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-tent-from-purse: the widget lays the tent over its tag,
+# the purse round its nine coins and a tray of eight, in place of the topic's picture, and plays
+# take with the goal of the fewest coins, so the tutor's showings work in grown-up mode, with no
+# option and no choose: a touch on the sheet of a task of a choice is the pen's, nothing on the
+# panel is checked, and the answer is an option tapped beside the sheet. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: coins-tree-tent-from-purse
+statement:
+  - text: Priya buys the tent and gives exactly the right money. All her coins come from this purse. How few coins can she give?
+unknown: The fewest coins from the purse that make the price of the tent.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: purse, look: purse, coins: [90, 60, 60, 10, 10, 10, 10, 5, 5]}
+      goods:
+        - {id: tent, picture: tent, price: 130}
+      tray: 8
+    moves: [take]
+    goal: {coins: {ask: fewest, good: tent}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "3", "4", "5", "9"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "9", key: 9}
+          trap_values:
+            - value: "2"
+              trap: stopped-early
+              text: "60 and 60 make less than the price."
+            - value: "4"
+              trap: first-found-not-best
+              text: Swap two small coins for one coin.
+            - value: "5"
+              trap: greedy-coin
+              text: Try again without the biggest coin.
+            - value: "9"
+              trap: ignored-condition
+              text: The whole purse is more than the price.
+    simpler_case: Omar has one coin of 8, two coins of 6 and four coins of 1. He pays exactly 12 for a book. What is the smallest number of coins he can use?
+leading_question: Which coins in the purse could Priya start with?
+techniques:
+  - try
+  - list-in-order
+class: pay-with-coins
+leak_phrases:
+  - three coins
+  - "3 coins"
+solution:
+  - text: "With the coin of 90, 40 is left, and that takes four coins of 10. That way needs 5 coins. Now leave out the coin of 90. Two coins of 60 make 120, and one coin of 10 makes 130. That way needs 3 coins. Two coins will not do: 60 + 60 = 120 is too little and 90 + 60 = 150 is too much. The fewest is 3 coins."
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 2

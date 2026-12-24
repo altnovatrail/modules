@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-sunflower-flight-first
+statement:
+  - text: Five animals fly to the sunflower in a line. The ladybird, the owl and the parrot fly at the question marks. The ladybird flies right in front of the bee. The parrot is not first. Who is first?
+  - picture: pictures/ordering-sunflower-flight-first.png
+    alt: "6 things in a row, from left to right: a sunflower, a question mark, a question mark, a butterfly, a question mark, a bee."
+    width: 420
+    height: 76
+givens:
+  - The ladybird flies right in front of the bee
+  - The parrot is not first
+unknown: Which animal is first in the line.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Parrot
+          - Ladybird
+          - Owl
+          - Bee
+          - It cannot be told
+        check:
+          kind: choice
+          key: Owl
+          trap_values:
+            - value: Parrot
+              trap: ignored-condition
+              text: What does the clue about the parrot say?
+            - value: Ladybird
+              trap: one-clue-only
+              text: Another clue tells where the ladybird flies.
+            - value: Bee
+              trap: wrong-end
+              text: The front is at the sunflower.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Place the others, then see who is left.
+    simpler_case: Rui, Dana and Sven run one behind another. Dana is last. Sven is not first. Who is first?
+leading_question: Which places in the line are still free?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - the owl is first
+  - the owl flies first
+  - owl, parrot
+solution:
+  - text: The picture shows the butterfly third and the bee fifth. The ladybird is right in front of the bee, so the ladybird is fourth. The first and the second places are left for the owl and the parrot. The parrot is not first, so the parrot is second. The owl is first.
+  - picture: pictures/ordering-sunflower-flight-first-solution.png
+    alt: "6 things in a row, from left to right: a sunflower, an owl, a parrot, a butterfly, a ladybird, a bee."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 2

@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-piles-of-books
+statement:
+  - text: Mateo makes piles of books on a big table. The height of a pile is the number of its books. Each row and each column has the heights 1 to 4 once. An edge number tells how many piles you see from there. A higher pile hides all the lower ones behind it. What is the height of the pile at the question mark?
+  - picture: pictures/rows-and-columns-piles-of-books.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, ?. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: empty, empty, empty, empty. Numbers outside the grid: above the columns, from the left, none, 2, none, none; on the left of the rows, from the top, none, 3, none, 1; on the right of the rows, from the top, none, 2, none, none."
+    width: 364
+    height: 334
+givens:
+  - Each row has the heights 1 to 4 once
+  - Each column has the heights 1 to 4 once
+  - An edge number tells how many piles you see from there
+  - A higher pile hides all the lower ones behind it
+unknown: The height of the pile at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: reversed-relation
+              text: Count the second row from its other end.
+            - value: "2"
+              trap: one-clue-only
+              text: Use the numbers at all the edges.
+            - value: "3"
+              trap: half-checked
+              text: Find the highest pile of every row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start where you see only one pile.
+    simpler_case: A red, a blue, a green and a yellow box stand in a line in this order, from left to right. Each has another height. A higher box hides every lower one behind it. From the left you see three boxes. From the right you see two. Which box is the highest?
+leading_question: From which edge do you see only one pile?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - "4 books high"
+  - four books
+  - the highest pile is at
+  - the pile is 4
+solution:
+  - text: Look for the highest pile, 4, in every row. In the bottom row you see only 1 pile from the left, so the 4 stands first. In the second row you see 3 piles from the left, so at least two stand before the 4. From the right you see 2, so the 4 is not last. So it is in the third place. In the second column you see 2 piles from the top, so the top pile is not 4. The second row and the bottom row have their 4 already. So the 4 of the second column is in the third row. Now the first, the second and the third columns have their 4. So the 4 of the top row is in the last column. The pile at the question mark is 4 books high.
+  - picture: pictures/rows-and-columns-piles-of-books-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 3, 1, 4. Row 2 from the left: 1, 2, 4, 3. Row 3 from the left: 3, 4, 2, 1. Row 4 from the left: 4, 1, 3, 2. Numbers outside the grid: above the columns, from the left, none, 2, none, none; on the left of the rows, from the top, none, 3, none, 1; on the right of the rows, from the top, none, 2, none, none."
+    width: 364
+    height: 334
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 5

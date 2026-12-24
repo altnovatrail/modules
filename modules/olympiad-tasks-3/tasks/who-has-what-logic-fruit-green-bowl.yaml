@@ -1,0 +1,75 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-fruit-green-bowl: the widget draws the two tables of the
+# three children and their fruits and bowls, side by side, and the row of the task's options. The
+# child may put ticks and crosses in the tables with the pen for their own work; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: who-has-what-logic-fruit-green-bowl
+statement:
+  - text: Mateo, Sana and Wren each have one fruit in one bowl. The tables show the fruits and the colours of the bowls. Sana has the apple. Her bowl is not green. The pear is in the red bowl. Which fruit is in the green bowl?
+givens:
+  - Sana has the apple
+  - Sana's bowl is not green
+  - The pear is in the red bowl
+unknown: The fruit in the green bowl.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: mateo, name: Mateo}, {id: sana, name: Sana}, {id: wren, name: Wren}]
+    what: [{id: apple, picture: apple}, {id: pear, picture: pear}, {id: banana, picture: banana}]
+    second: [{id: red, bead: red}, {id: green, bead: green}, {id: blue, bead: blue}]
+    clues:
+      - {id: sana-apple, who: sana, has: apple}
+      - {id: sana-no-green, who: sana, not: green}
+      - {id: pear-red, thing: pear, with: red}
+    table: true
+    words: {untold: It cannot be told, none: No fruit}
+    box: [pear, banana, apple, none, untold]
+    goal: {match: {with: green}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Pear, Banana, Apple, No fruit, It cannot be told]
+        check:
+          kind: choice
+          key: Banana
+          option_keys:
+            - {option: Pear, key: [box-pear]}
+            - {option: Banana, key: [box-banana]}
+            - {option: Apple, key: [box-apple]}
+            - {option: No fruit, key: [box-none]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Pear
+              trap: answered-other-question
+              text: Which bowl is the pear in?
+            - value: Apple
+              trap: ignored-condition
+              text: Read the clue about Sana's bowl again.
+            - value: No fruit
+              trap: ignored-condition
+              text: Each bowl holds one fruit.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try each fruit in the green bowl.
+    simpler_case: There are a big box, a small box and a round box. They hold a key, a ring and a bell, one in each. The ring is in the small box. The key is not in the round box. What is in the round box?
+leading_question: Whose fruit do you know from the clues?
+techniques:
+  - chain
+  - mark-off
+class: match-by-clues
+leak_phrases:
+  - the banana is in the green bowl
+  - the green bowl holds the banana
+  - the banana's bowl is green
+solution:
+  - text: The pear is in the red bowl, so it is not in the green one. Sana has the apple, and her bowl is not green. So the apple is not in the green bowl. Only the banana is left. The banana is in the green bowl. We cannot tell whose it is, but we do not need it.
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 2

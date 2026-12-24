@@ -1,0 +1,312 @@
+# The lesson of the topic digits of grade 3, written by hand in the form of grade 2's: the Riddle,
+# the Key and the Fork on the number of digit cards of the widget kind sums — three places side by
+# side and a card for each digit, used once —, the four tasks of On your own, Recognize over cards
+# of the kind cards, then the Box on the Riddle's cards again. The child rings a place or a card,
+# lays the last cards by the widget's own taps — a place, then a card —, and tries the first card in
+# the tutor's panel, where the widget lays the rest of the number round it; the program judges each
+# step by its expected marks, by the widget's state or by the option picked, at once and with no AI;
+# the pen is the child's own and nothing reads it. The Key lays one scene for its four steps, so the
+# rings of its earlier steps stay where they were put, and a ringed card takes no tap of a later
+# step. The scenes of the Key and of the Box take no choice of a card, so a tap on a card with no
+# place chosen plays nothing there and the states their steps expect hold none; those states are the
+# whole number, which meets the goal of the scene. The first step of the Fork shows its cards though
+# the second rings one: its options are compared with them. The scenes of sums are those of the
+# lesson among the vectors of the kind in the release of widgets the module pins, and modules' gate
+# proves the key of each scene by its kind solver.
+id: digits
+title: Digits of a number
+skills: [digits]
+class: count-tens-and-ones
+technique: first-place-first
+for_adult:
+  idea: "The first digit weighs more than all the others together: 400 is more than 399. So the largest or the smallest number is built from the first place, and a 0 never stands there. “Even” or “odd” asks for one look at the last place."
+  drawing:
+    text: "Draw three empty squares and write the cards 4, 1, 0 and 7 under them. In the first square goes 1, for 0 may not stand there. Then 0, then 4: 104."
+  ask:
+    - Which place decides most?
+    - May this card stand first?
+    - Which card must stand last?
+  mistakes:
+    - mistake: "Starts with 0: 014"
+      say: “Can a three-digit number start with 0?”
+    - mistake: "Leaves the 0 out: 147"
+      say: “Did you look at every card for the second place?”
+    - mistake: "Fills the last place first: 410"
+      say: “Which place counts hundreds?”
+    - mistake: "Forgets “odd”: 506"
+      say: “What must an odd number end in?”
+    - mistake: "Keeps an odd card for the end though another is left: 605"
+      say: “Is there one more odd card?”
+  avoid:
+    - lay the cards for the child
+    - say that 0 may not stand first before the child has tried it
+    - say the answer
+  game: Write the digits 0 to 9 on ten slips of paper and draw four. One of you lays the largest three-digit number, the other the smallest. Next time the number must be even; then swap.
+  praise: The way, not the answer — “You looked at the first place first, and then you checked the last one.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            number: {places: 3}
+            box: [7, 2, 9, 5]
+            goal: {smallest: even}
+          key: 572
+        key:
+          scene:
+            number: {places: 3}
+            box: [4, 1, 0, 7]
+            choose: false
+            goal: {smallest: true}
+          key: 104
+        fork:
+          scene:
+            number: {places: 3}
+            box: [6, 0, 9, 5]
+            goal: {smallest: odd}
+          key: 509
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nils has the cards 7, 2, 9 and 5. He lays three of them side by side to make the smallest even three-digit number. Which card goes first?
+            instruction: Tap the card you think goes first.
+            lines: [Nils makes door numbers for his toy hotel out of digit cards. Which card goes first here? Just guess — there is no score for this one.]
+            leading_question: The number must be even. Which of the three places says so?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Nils has the cards 4, 1, 0 and 7. He lays three of them side by side. What is the smallest three-digit number he can make?
+            instruction: Tap the place that decides most.
+            lines: ["Three places for three cards: hundreds, tens and ones. Which place changes the number most? Tap it."]
+            leading_question: "Add one here: the number grows by only 1. Where does it grow most?"
+            praise: Yes, the hundreds! 200 is more than 199, so we start there.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [place-3, place-2, place-1]
+              places:
+                - {place: place-3, mark: loop}
+              wrong:
+                - {place: place-1, mark: loop, trap: true, text: The ones change the number least. Look at the other end.}
+                - {place: place-2, mark: loop, text: "Add one here: the number grows by 10. Is there a place where it grows more?"}
+              otherwise: Which place makes the number grow most?
+          - stage: key
+            role: try
+            statement:
+              - text: Nils has the cards 4, 1, 0 and 7. He lays three of them side by side. What is the smallest three-digit number he can make?
+            instruction: Tap the card that goes in the hundreds.
+            lines: [A small number needs small hundreds. Which card goes first?]
+            leading_question: A three-digit number has hundreds. Which card gives none?
+            praise: "Yes: 1! 0 may not stand first, and 1 is the smallest of the others."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-1, box-0, box-7]
+              places:
+                - {place: place-3, mark: loop}
+                - {place: box-1, mark: loop}
+              wrong:
+                - {place: box-0, mark: loop, trap: true, text: "0 is the smallest card. But a number never starts with 0. Which is the smallest of the others?"}
+                - {place: box-4, mark: loop, text: "4 may stand first. But is there a smaller card that may?"}
+              otherwise: That makes the hundreds large. Which card makes them small?
+          - stage: key
+            role: conclude
+            statement:
+              - text: Nils has the cards 4, 1, 0 and 7. He lays three of them side by side. What is the smallest three-digit number he can make?
+            instruction: Tap the card that goes in the tens.
+            lines: ["1 stands first. The same question again: which card is best for the tens?"]
+            leading_question: Look at every card that is left. Which rule was only for the first place?
+            praise: "Yes: 0! It may not stand first, but it may stand second."
+            view: {scene: key, moves: [{fill: {at: place-3, number: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [place-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-0, box-7]
+              places:
+                - {place: place-3, mark: loop}
+                - {place: box-1, mark: loop}
+                - {place: box-0, mark: loop}
+              wrong:
+                - {place: box-4, mark: loop, trap: true, text: One card is left out. 0 may not stand first — but this is the second place.}
+              otherwise: "7 makes the tens large. Which card makes them small?"
+          - stage: key
+            role: record
+            statement:
+              - text: Nils has the cards 4, 1, 0 and 7. He lays three of them side by side. What is the smallest three-digit number he can make?
+            instruction: "Fill the ones: tap the last place, then a card."
+            lines: ["One place is left. Ask the same question, and the number is ready."]
+            leading_question: "4 and 7 are left. Which one keeps the number small?"
+            praise: "104! The hundreds first, then the tens, then the ones."
+            view: {scene: key, moves: [{fill: {at: place-3, number: 1}}, {fill: {at: place-2, number: 0}}]}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            state:
+              state: {filled: {place-3: 1, place-2: 0, place-1: 4}, chosen: null}
+              wrong:
+                - state: {filled: {place-3: 1, place-2: 0}, chosen: null}
+                  text: Tap the last place, then the card for it.
+                - state: {filled: {place-3: 1, place-2: 0, place-1: 7}, chosen: null}
+                  text: That makes 107. Is there a smaller card left for the ones?
+                - state: {filled: {place-3: 1, place-1: 0}, chosen: null}
+                  text: The 0 has left the tens. Tap the middle place, then 0.
+              otherwise: Keep 1 first and 0 second. Then find the smallest card left for the ones.
+          - stage: fork
+            statement:
+              - text: Nils has the cards 6, 0, 9 and 5. He lays three of them side by side to make the smallest odd three-digit number. Which number is it?
+            instruction: Pick the first card in the tutor’s panel.
+            lines: ["Now the number must be odd. Which card goes first? Pick one: the rest is laid after it, as small as it can be."]
+            leading_question: Which of the four cards are odd? How many are there?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            fork:
+              options:
+                - text: "6"
+                  move: {suppose: {at: place-3, number: 6}}
+                  trap: true
+                  feedback: "605 is odd, but 9 is odd too. Is there a smaller first card?"
+                - text: "5"
+                  move: {suppose: {at: place-3, number: 5}}
+                  right: true
+                  feedback: With 5 first it is 509. It is odd, and 5 is the smallest card that may stand first. That is it!
+                - text: "0"
+                  move: {suppose: {at: place-3, number: 0}}
+                  trap: true
+                  feedback: That makes 059, which is only 59. A three-digit number never starts with 0.
+          - stage: fork
+            statement:
+              - text: Nils has the cards 6, 0, 9 and 5. He lays three of them side by side to make the smallest odd three-digit number. Which number is it?
+            instruction: Tap the card that goes in the ones.
+            lines: ["5 stands first. Could we know that it may, without trying? Find the card that makes the number odd."]
+            leading_question: Look only at the last place. What must an odd number end in?
+            praise: "Yes, 9! An odd card is left for the ones, so 5 may stand first: 509."
+            view: {scene: fork, moves: [{fill: {at: place-3, number: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-6, box-0, box-9, box-5]
+              places:
+                - {place: box-9, mark: loop}
+              wrong:
+                - {place: box-0, mark: loop, trap: true, text: "Then the number ends in 0, so it is even. It must be odd."}
+                - {place: box-6, mark: loop, trap: true, text: "Then the number ends in 6, so it is even. It must be odd."}
+                - {place: box-5, mark: loop, text: "5 stands first already, and each card is used once. Is there another odd card?"}
+              otherwise: Which card that is left is odd?
+  - task: digits-sums-game-score
+  - task: digits-sums-tree-house
+  - task: digits-sums-toy-street
+  - task: digits-sums-toy-car
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: number-puzzles, label: Number figures}, {id: digits, label: Digits of a number}, {id: missing-digits, label: Missing digits and letters}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The cards 2, 3, 5, 7 and 8 go into a cross. Both lines add up to 15. Which card is in the middle?", signs: {class: number-puzzles}}
+                  - {id: th1, text: "Three of the cards 2, 9, 4 and 3 make a number. What is the largest odd one?", signs: {class: digits}}
+                  - {id: th2, text: "One digit is hidden: 3?4 + 182 = 546. Which digit is it?", signs: {class: missing-digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: digits}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for cards that are laid side by side to make a number.
+            praise: Yes! Cards make a number, and it must be the largest one that is odd.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one adds up the lines of a cross — it is Number figures.}
+                - {state: {chosen: [th2]}, text: That one finds a digit hidden in a sum — it is Missing digits and letters.}
+              otherwise: "Look again: which one makes a number out of cards?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            number: {places: 3}
+            box: [7, 2, 9, 5]
+            choose: false
+            goal: {smallest: even}
+          key: 572
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Nils has the cards 7, 2, 9 and 5. He lays three of them side by side to make the smallest even three-digit number. Which card goes first?
+            instruction: Tap the card that goes first.
+            lines: [The riddle’s cards again! The number is even and as small as it can be. Which card goes first?]
+            leading_question: What must an even number end in? Find the card for the last place.
+            praise: "Yes: 5! 2 is the only even card, so it waits for the ones. 5 is the smallest of the rest."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-7, box-2, box-9, box-5]
+              places:
+                - {place: box-5, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, trap: true, text: "With 2 first, the ones get 5, 7 or 9. Is that number even?"}
+              otherwise: That card may stand first. But is there a smaller one that may?
+          - stage: box
+            statement:
+              - text: Nils has the cards 7, 2, 9 and 5. He lays three of them side by side to make the smallest even three-digit number. Which card goes first?
+            instruction: "Finish the number: tap a place, then a card."
+            lines: ["5 stands first. Which cards go in the other two places?"]
+            leading_question: Which card must stand last? Put it there first.
+            praise: "572! It ends in 2, so it is even, and no smaller card fits the tens."
+            view: {scene: box, moves: [{fill: {at: place-3, number: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            state:
+              state: {filled: {place-3: 5, place-2: 7, place-1: 2}, chosen: null}
+              wrong:
+                - state: {filled: {place-3: 5}, chosen: null}
+                  text: Tap an empty place, then the card for it.
+                - state: {filled: {place-3: 5, place-2: 2, place-1: 7}, chosen: null}
+                  trap: true
+                  text: "527 ends in 7. Is it even?"
+                - state: {filled: {place-3: 5, place-2: 9, place-1: 2}, chosen: null}
+                  text: "592 is even. Is there a smaller card for the tens?"
+                - state: {filled: {place-3: 5, place-1: 2}, chosen: null}
+                  text: "2 stands last. Which card goes in the tens?"
+                - state: {filled: {place-3: 5, place-2: 7}, chosen: null}
+                  text: "7 is in the tens. Which card makes the number even?"
+              otherwise: Keep 5 first. The last card must be even, and the tens as small as they can be.
+          - stage: box
+            lines: [Why does 5 go first? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{fill: {at: place-3, number: 5}}, {fill: {at: place-2, number: 7}}, {fill: {at: place-1, number: 2}}]}
+            fork:
+              options:
+                - text: The smallest card always goes first
+                  feedback: Then 2 goes first, and no even card is left for the ones.
+                - text: I start with the first place, and keep the even card for the ones
+                  right: true
+                  feedback: That’s it — the first place first, and one look at the last.
+                - text: I guess
+                  feedback: "A guess is a good start! Then check it: which card must stand last?"
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: That’s it — the first place first, and one look at the last.

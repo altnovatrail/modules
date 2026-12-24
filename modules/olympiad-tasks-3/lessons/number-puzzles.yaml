@@ -1,0 +1,349 @@
+# The lesson of the topic number-puzzles of grade 3, written by hand in the form of grade 2's: the
+# Riddle and the Key on a cross of five circles and the Fork on a wall of bricks, all of the widget
+# kind sums, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's cross again. The child rings a circle or a card by a tap, picks a number or a word in
+# the tutor's panel, sees a number tried on the wall there, and fills two circles by the widget's
+# own taps — a circle, then a card —; the program judges each step by its expected marks, by the
+# widget's state or by the option picked, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key lays one scene for its five steps, so the rings of its earlier steps
+# stay where they were put; its scene takes no choice of a card, so a tap on a card with no circle
+# chosen plays nothing there and the state its last step expects holds none. The empty cross has
+# eight fillings, all with one card in the middle: the last step's view lays three cards, and one
+# filling is left. The second and the third step of the Key show the cards though the fourth rings
+# one: the numbers to pick are compared with them. The scenes of sums are those of the lesson among
+# the vectors of the kind in the release of widgets the module pins, and modules' gate proves the
+# key of each scene by its kind solver.
+id: number-puzzles
+title: Number figures
+skills: [number-puzzles]
+class: fill-the-figure
+technique: middle-first
+for_adult:
+  idea: "The middle of a cross is on two lines. So the lines count it twice, and the cards count it once. Add up the cards, add up the lines and compare: what is too much is the middle. It goes in first, and then the rest."
+  drawing:
+    text: "Draw a cross of five circles and ring the middle one. The cards 1, 3, 5, 7 and 9 make 25. Two lines of 17 make 34. 34 − 25 = 9 is the middle."
+  ask:
+    - Which place is on both lines?
+    - How much do all the cards make? And the lines?
+    - Why do the lines make more than the cards?
+  mistakes:
+    - mistake: "Makes one line right and stops: 3, 5 and 9 make 17, but 1, 5 and 7 do not"
+      say: “And the other line?”
+    - mistake: "Counts the shared place once: 41 − 12 − 9 = 20 for the middle brick"
+      say: “How many bricks above does it help?”
+    - mistake: Gives the sum of a line or of all the cards
+      say: “Is there a card like that?”
+    - mistake: Uses one card twice
+      say: “Which cards are still on the table?”
+    - mistake: "Loses a ten: 17 + 17 as 24"
+      say: “Do the ones make a new ten?”
+  avoid:
+    - lay a card on the cross for the child
+    - say that the middle is counted twice
+    - say the answer
+  game: "Write 2, 3, 4, 5 and 6 on scraps of paper. Lay a cross in which both lines make 12. Then try 11, and then 13: a new card comes to the middle each time."
+  praise: The way, not the answer — “You looked for the shared place first.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              sum: 85
+            box: [10, 20, 30, 35, 55]
+            once: true
+            goal: {value: slot-3}
+          key: 20
+        key:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              sum: 17
+            box: [1, 3, 5, 7, 9]
+            once: true
+            choose: false
+            goal: {value: slot-3}
+          key: 9
+        fork:
+          scene:
+            wall: [[41], [null, null], [12, "?", 9]]
+            box: [10, 19, 20, 22, 29, 32, 38, 41]
+            goal: {value: brick-1-2}
+          key: 10
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Ada lays five cards on a cross, one in each circle. The row and the column both add up to 85. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card you think goes in the circle with the question mark."
+            lines: ["Ada’s cross is still empty, and both lines must make 85. Which card goes in the middle? Just guess — there is no score for this one."]
+            leading_question: "Which lines go through the question mark?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Ada lays five new cards on a cross, one in each circle. The row and the column both add up to 17. Which card goes in the circle with the question mark?"
+            instruction: "Tap the circle that is on both lines."
+            lines: ["Two lines cross here: the row and the column. Which circle is on both of them?"]
+            leading_question: "Trace the row from left to right. Which of its circles is in the column too?"
+            praise: "Yes — the middle circle is in the row and in the column. Keep an eye on it."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5]
+              places:
+                - {place: slot-3, mark: loop}
+              wrong:
+                - {place: slot-1, mark: loop, text: "The top circle is only in the column. Which one is on both lines?"}
+                - {place: slot-2, mark: loop, text: "The left circle is only in the row. Which one is on both lines?"}
+                - {place: slot-4, mark: loop, text: "The right circle is only in the row. Which one is on both lines?"}
+                - {place: slot-5, mark: loop, text: "The bottom circle is only in the column. Which one is on both lines?"}
+              otherwise: "Trace the row, then the column. Which circle do you pass twice?"
+          - stage: key
+            role: record
+            statement:
+              - text: "Ada lays five new cards on a cross, one in each circle. The row and the column both add up to 17. Which card goes in the circle with the question mark?"
+            instruction: "Add up all five cards. Pick the number in the tutor’s panel."
+            lines: ["Every card goes on the cross once. How much do all five cards make together?"]
+            leading_question: "1 and 9 make 10, and 3 and 7 make 10. Which card is left?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            fork:
+              options:
+                - text: "17"
+                  feedback: "17 is one line, and a line has three cards. Here add all five."
+                - text: "25"
+                  right: true
+                  feedback: "25! 1 and 9 make 10, 3 and 7 make 10, and 5 more."
+                - text: "35"
+                  feedback: "That is a ten too many. Two pairs make 20, and one card is left."
+          - stage: key
+            role: record
+            statement:
+              - text: "Ada lays five new cards on a cross, one in each circle. The row and the column both add up to 17. Which card goes in the circle with the question mark?"
+            instruction: "Add up the two lines. Pick the number in the tutor’s panel."
+            lines: ["Now the lines. The row makes 17, and the column makes 17. How much do the two lines make together?"]
+            leading_question: "The row is one 17, and the column is one more 17."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-row, line-column]}}
+            fork:
+              options:
+                - text: "17"
+                  feedback: "17 is one line. Add the row and the column."
+                - text: "25"
+                  trap: true
+                  feedback: "25 is all the cards, each counted once. But the card in the middle circle is in the row and in the column. The lines count it twice."
+                - text: "34"
+                  right: true
+                  feedback: "34! That is more than the cards make, because the lines count the card in the middle circle twice."
+                - text: "42"
+                  feedback: "42 is one line and all the cards. Add only the two lines, 17 and 17."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Ada lays five new cards on a cross, one in each circle. The row and the column both add up to 17. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card that goes in the circle with the question mark."
+            lines: ["The two lines make 34, but the cards make only 25. The card in the middle circle is counted one time too many. Which card is it?"]
+            leading_question: "How much more is 34 than 25?"
+            praise: "9! 34 take away 25 is 9. That is the card the lines count twice."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-1, box-3, box-5, box-7, box-9]
+              places:
+                - {place: slot-3, mark: loop}
+                - {place: box-9, mark: loop}
+              wrong:
+                - {place: box-1, mark: loop, trap: true, text: "With 1 in the middle, 7 and 9 finish one line. But 3 and 5 do not finish the other."}
+                - {place: box-3, mark: loop, trap: true, text: "With 3 in the middle, 5 and 9 finish one line. But 1 and 7 do not finish the other."}
+                - {place: box-5, mark: loop, trap: true, text: "With 5 in the middle, 3 and 9 finish one line. But 1 and 7 do not finish the other."}
+                - {place: box-7, mark: loop, trap: true, text: "With 7 in the middle, 1 and 9 finish one line. But 3 and 5 do not finish the other."}
+              otherwise: "Take 25 away from 34."
+          - stage: key
+            role: try
+            statement:
+              - text: "Ada lays five new cards on a cross, one in each circle. The row and the column both add up to 17. Which card goes in the circle with the question mark?"
+            instruction: "Fill the two empty circles: tap a circle, then a card."
+            lines: ["9 is in the middle, 1 is on the left and 3 is at the top. Which cards finish the row and the column?"]
+            leading_question: "1 and 9 make 10. How much more makes 17?"
+            praise: "1, 9 and 7 make 17. And 3, 9 and 5 make 17. Every card is used once!"
+            view: {scene: key, moves: [{fill: {at: slot-3, number: 9}}, {fill: {at: slot-2, number: 1}}, {fill: {at: slot-1, number: 3}}]}
+            hint: {handle: highlight, arguments: {parts: [slot-4]}}
+            state:
+              state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-4: 7, slot-5: 5}, chosen: null}
+              wrong:
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9}, chosen: null}
+                  text: "Tap an empty circle, then a card under the cross."
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-4: 7}, chosen: null}
+                  text: "The row is right: 1, 9 and 7 make 17. Now fill the bottom circle."
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-5: 5}, chosen: null}
+                  text: "The column is right: 3, 9 and 5 make 17. Now fill the right circle."
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-4: 5, slot-5: 7}, chosen: null}
+                  text: "1, 9 and 5 make 15, and 3, 9 and 7 make 19. Swap the two cards."
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-4: 5}, chosen: null}
+                  text: "1, 9 and 5 make 15, not 17."
+                - state: {filled: {slot-1: 3, slot-2: 1, slot-3: 9, slot-5: 7}, chosen: null}
+                  text: "3, 9 and 7 make 19, not 17."
+              otherwise: "Keep 9 in the middle, 1 on the left and 3 at the top. To empty a circle, tap it, then tap the same number again."
+          - stage: fork
+            statement:
+              - text: "Ada builds a wall of three rows. Each brick holds the sum of the two bricks under it. Which number is on the brick with the question mark?"
+            instruction: "Try a number in the tutor’s panel and watch the wall."
+            lines: ["Pick a number for the question mark. It goes in, and the bricks above it are filled. Do they still make 41?"]
+            leading_question: "Which bricks above stand on the brick with the question mark?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [brick-1-2]}}
+            fork:
+              options:
+                - text: "10"
+                  move: {suppose: {at: brick-1-2, number: 10}}
+                  right: true
+                  feedback: "With 10, the middle row is 22 and 19. And 22 and 19 make 41. It all adds up!"
+                - text: "20"
+                  move: {suppose: {at: brick-1-2, number: 20}}
+                  trap: true
+                  feedback: "With 20, the middle row is 32 and 29. They make 61, and that is 20 too many. Look: the brick helps both bricks above it."
+                - text: "29"
+                  move: {suppose: {at: brick-1-2, number: 29}}
+                  feedback: "With 29, the left brick above is 41 already. And the right one still adds 38."
+          - stage: fork
+            statement:
+              - text: "Ada builds a wall of three rows. Each brick holds the sum of the two bricks under it. Which number is on the brick with the question mark?"
+            instruction: "Count the middle brick. Choose in the tutor’s panel."
+            lines: ["10 fits. Now without trying: 41 − 12 − 9 = 20. How many times is the middle brick in this 20?"]
+            leading_question: "The left brick above is 12 and the middle brick. The right one is the middle brick and 9."
+            view: {scene: fork, moves: [{fill: {at: brick-1-2, number: 10}}, {fill: {at: brick-2-1, number: 22}}, {fill: {at: brick-2-2, number: 19}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [brick-2-1, brick-2-2]}}
+            fork:
+              options:
+                - text: "Once"
+                  trap: true
+                  feedback: "Once is only 10. The middle brick helps both bricks above it, so the top counts it again."
+                - text: "Twice"
+                  right: true
+                  feedback: "Yes — the top counts the middle brick twice. Two equal numbers make 20, so each is 10."
+                - text: "Three times"
+                  feedback: "Only two bricks stand on the middle one. Count again."
+  - task: number-puzzles-sums-two-lines-of-tiles
+  - task: number-puzzles-sums-toy-wall-rubbed-off
+  - task: number-puzzles-sums-flag-with-three-sides
+  - task: number-puzzles-sums-tulips-where-paths-cross
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: number-puzzles, label: Number figures}, {id: digits, label: Digits of a number}, {id: shape-sums, label: Balances and shape numbers}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Make the largest even number from the cards 3, 6 and 8. Use each card once.", signs: {class: digits}}
+                  - {id: th1, text: "A circle and a square make 45. Two circles and a square make 70. What is the circle?", signs: {class: shape-sums}}
+                  - {id: th2, text: "The cards 1 to 7 go on a wheel, each used once. Its three lines all make 12. Which card is in the middle?", signs: {class: number-puzzles}}
+            choose: {}
+            goal: {signs: {sign: class, is: number-puzzles}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for numbers in a figure whose lines all make the same.
+            praise: Yes! Numbers in a figure, lines that make the same, and a place they share.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one makes a number from digits — it is Digits of a number.}
+                - {state: {chosen: [th1]}, text: That one finds a shape’s number — it is Balances and shape numbers.}
+              otherwise: "Look again: which one has numbers in a figure with lines?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              sum: 85
+            box: [10, 20, 30, 35, 55]
+            once: true
+            goal: {value: slot-3}
+          key: 20
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Ada lays five cards on a cross, one in each circle. The row and the column both add up to 85. Which card goes in the circle with the question mark?"
+            instruction: "Tap the circle that is on both lines."
+            lines: ["The riddle’s cross again! First: which circle is on both lines?"]
+            leading_question: "Trace the row from left to right. Which of its circles is in the column too?"
+            praise: "Yes — the middle circle. The lines count it twice, and the cards only once."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5]
+              places:
+                - {place: slot-3, mark: loop}
+              wrong:
+                - {place: slot-1, mark: loop, text: "The top circle is only in the column. Which one is on both lines?"}
+                - {place: slot-2, mark: loop, text: "The left circle is only in the row. Which one is on both lines?"}
+                - {place: slot-4, mark: loop, text: "The right circle is only in the row. Which one is on both lines?"}
+                - {place: slot-5, mark: loop, text: "The bottom circle is only in the column. Which one is on both lines?"}
+              otherwise: "Trace the row, then the column. Which circle do you pass twice?"
+          - stage: box
+            statement:
+              - text: "Ada lays five cards on a cross, one in each circle. The row and the column both add up to 85. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card that goes in the circle with the question mark."
+            lines: ["Add up the cards, then add up the two lines. What is too much is the card in the middle circle. Which one is it?"]
+            leading_question: "The cards make 150, and the two lines make 170. How much more is that?"
+            praise: "20! The cards make 150, and the two lines make 170. The 20 too many is the card in the middle circle."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-10, box-20, box-30, box-35, box-55]
+              places:
+                - {place: slot-3, mark: loop}
+                - {place: box-20, mark: loop}
+              wrong:
+                - {place: box-10, mark: loop, trap: true, text: "With 10 in the middle, 20 and 55 finish one line. But 30 and 35 do not finish the other."}
+                - {place: box-30, mark: loop, trap: true, text: "With 30 in the middle, 20 and 35 finish one line. But 10 and 55 do not finish the other."}
+                - {place: box-35, mark: loop, trap: true, text: "With 35 in the middle, 20 and 30 finish one line. But 10 and 55 do not finish the other."}
+                - {place: box-55, mark: loop, trap: true, text: "With 55 in the middle, 10 and 20 finish one line. But 30 and 35 do not finish the other."}
+              otherwise: "Take what the cards make away from what the lines make."
+          - stage: box
+            lines: ["Why 20? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "The card in the middle of the row of cards goes in the middle"
+                  feedback: "Not always: here that card is 30, and with it only one line works."
+                - text: "The middle is on both lines, so they count it twice"
+                  right: true
+                  feedback: "That’s it — what the lines make too much is the shared card."
+                - text: "I try the cards one by one"
+                  feedback: "Trying works, but it takes long. Compare the lines with the cards: the middle comes at once."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it — what the lines make too much is the shared card."

@@ -7,14 +7,20 @@
 import { bandOf } from "../convert.ts";
 import type { Filed, Status } from "../review.ts";
 import { byCode, isReference, SourceError } from "../source.ts";
-import { comparedTask, duplicates, mathtrailTasks, moduleTasks } from "./duplicates.ts";
+import {
+  comparedTask,
+  duplicates,
+  MATHTRAIL_GRADES,
+  mathtrailTasks,
+  moduleTasks,
+} from "./duplicates.ts";
 import { checkFormat, convertAll } from "./format.ts";
 import { withinLimits } from "./limits.ts";
 import { type Entry, type Finding, GATES, type GateName, type Pool, valid } from "./load.ts";
 import { balance, difficulties, modulePictures, pictured, pictures, readOff } from "./pool.ts";
 import { solutionAgrees } from "./solution.ts";
 import {
-  AI_GATES,
+  aiGates,
   alt,
   author,
   catalogue,
@@ -28,7 +34,10 @@ import { limitsOf } from "./thresholds.ts";
 
 /** What a run of the gates is given beyond the pool. */
 export type Options = {
-  /** The one topic whose tasks and pool the report gives; all when none. */
+  /**
+   * The one topic whose tasks and pool the report gives; all when none. The gates of a task run on its
+   * tasks alone then, and module-kit's findings of the module as a whole are left to a run of all.
+   */
   topic?: string | undefined;
   /** The module-kit that checks the format; G7 checks only the repository's own test without it. */
   moduleKit?: string | undefined;
@@ -87,6 +96,10 @@ export function runGates(pool: Pool, options: Options = {}): Report {
   const notes: string[] = [];
   const entries = valid(pool);
   const live = entries.filter((e) => e.status !== "drop");
+  const inTopic = (entry: Entry) =>
+    options.topic === undefined || entry.task.topic === options.topic;
+  const asked = live.filter(inTopic);
+  const ai = aiGates(pool.thresholds);
   const seen = new Map<string, number>();
   for (const { task } of pool.entries) seen.set(task.id, (seen.get(task.id) ?? 0) + 1);
   const twice = new Set([...seen].filter(([, n]) => n > 1).map(([id]) => id));
@@ -95,22 +108,21 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       findings.push({ gate, topic: entry.task.topic, task: entry.task.id, message });
   };
 
-  for (const entry of entries) {
+  for (const entry of entries.filter(inTopic)) {
     const { task } = entry;
     if (entry.status !== "drop") {
       const idea = pool.ideas.get(task.topic);
       const limits = limitsOf(pool.thresholds, task.topic);
       add("G1", entry, catalogue(task, { ...pool, idea, twice }));
-      const drawn = scenes(task);
+      const drawn = scenes(task, entry.sheet);
       add("G2", entry, drawn);
       if (drawn.length === 0) {
         add("G3", entry, proof(task, idea));
-        add("G4", entry, alt(task, idea));
+        add("G4", entry, alt(task, idea, entry.sheet));
       }
       add("G5", entry, reading(task, limits));
       add("G6", entry, optionsGate(task, limits));
-      for (const [gate, name] of Object.entries(AI_GATES))
-        add(gate as GateName, entry, recorded(task, name, entry.status));
+      for (const [gate, name] of ai) add(gate, entry, recorded(task, name, entry.status));
       add("G15", entry, withinLimits(task, idea));
       add("G16", entry, solutionAgrees(task));
     }
@@ -126,13 +138,16 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       });
 
   try {
-    const { converted, refused } = convertAll(live, pool.module, bandOf(pool.moduleFolder));
-    for (const entry of live) add("G7", entry, refused.get(entry.task.id) ?? []);
+    const { converted, refused } = convertAll(asked, pool.module, bandOf(pool.moduleFolder));
+    for (const entry of asked) add("G7", entry, refused.get(entry.task.id) ?? []);
     if (options.moduleKit) {
       const found = checkFormat(pool.moduleFolder, converted, options.moduleKit);
-      for (const entry of live) add("G7", entry, found.tasks.get(entry.task.id) ?? []);
-      for (const message of found.module)
+      for (const entry of asked) add("G7", entry, found.tasks.get(entry.task.id) ?? []);
+      const ofModule = options.topic === undefined ? found.module : [];
+      for (const message of [...ofModule, ...(found.failed === undefined ? [] : [found.failed])])
         findings.push({ gate: "G7", topic: "", task: null, message });
+      if (options.topic !== undefined)
+        notes.push("G7: the format of the module as a whole is checked by a run of all its topics");
     }
   } catch (error) {
     if (!(error instanceof SourceError)) throw error;
@@ -142,10 +157,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
   if (!options.moduleKit)
     notes.push("G7: module-kit is not on the PATH, so module-kit did not check the format");
 
-  const mathtrail = mathtrailTasks(options.mathtrail);
+  const grades = pool.thresholds.mathtrail_grades ?? MATHTRAIL_GRADES;
+  const mathtrail = mathtrailTasks(options.mathtrail, grades);
   notes.push(
     mathtrail
-      ? `G8: compared with ${mathtrail.length} tasks of MathTrail for grades 1–2`
+      ? `G8: compared with ${mathtrail.length} tasks of MathTrail for grades ${grades.join(", ")}`
       : "G8: not compared with MathTrail's tasks: MATHTRAIL_EXAMPLES names no folder of them",
   );
   const others = [...moduleTasks(pool.moduleFolder), ...(mathtrail ?? [])];
@@ -153,7 +169,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
     live.map((entry) => {
       const limits = limitsOf(pool.thresholds, entry.task.topic);
       return {
-        compared: comparedTask(isReference(entry.file) ? "the references" : "the pool", entry.task),
+        compared: comparedTask(
+          isReference(entry.file) ? "the references" : "the pool",
+          entry.task,
+          entry.sheet,
+        ),
         good: entry.status === "good",
         likeness: {
           similarity: limits.duplicate_similarity,
@@ -163,8 +183,9 @@ export function runGates(pool: Pool, options: Options = {}): Report {
       };
     }),
     others,
+    options.topic === undefined ? undefined : new Set(asked.map((e) => e.task.id)),
   );
-  for (const entry of live) add("G8", entry, near.get(entry.task.id) ?? []);
+  for (const entry of asked) add("G8", entry, near.get(entry.task.id) ?? []);
 
   const topics = [...new Set([...pool.topics, ...pool.ideas.keys()])].sort(byCode);
   for (const topic of topics) {
@@ -176,7 +197,7 @@ export function runGates(pool: Pool, options: Options = {}): Report {
     };
     of("G9", difficulties(tasks, limits));
     of("G12", pictures(tasks, idea, limits));
-    of("G13", balance(tasks, idea, limits));
+    of("G13", balance(tasks, idea, limits, pool.sheet));
   }
   const share = modulePictures(
     live.map((e) => e.task),
@@ -252,7 +273,7 @@ function report(
         failed,
         pictures: Math.round(pictured(tasks)),
         picture_target: idea?.picture ?? null,
-        read_off: Math.round(readOff(tasks, idea)),
+        read_off: Math.round(readOff(tasks, idea, pool.sheet)),
       };
     });
   return {

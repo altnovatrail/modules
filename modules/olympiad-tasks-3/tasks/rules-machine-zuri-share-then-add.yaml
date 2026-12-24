@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rules.reference.json:
+# edit the source and build again, never this file.
+id: rules-machine-zuri-share-then-add
+statement:
+  - text: Zuri's machine changes a number in two steps, one box after the other. Which number belongs in the last tile?
+  - picture: pictures/rules-machine-zuri-share-then-add.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 54 goes in; first a box that divides by 6 (÷6); then a box that adds 47 (+47); a question mark comes out."
+    width: 354
+    height: 98
+unknown: The number in the last tile of the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "56"
+          trap_values:
+            - value: "46"
+              trap: missed-carry
+              text: Look again at the ten the ones make.
+            - value: "55"
+              trap: times-slip
+              text: Check the sharing in the first box.
+            - value: "9"
+              trap: stopped-early
+              text: The number still goes through the last box.
+            - value: "57"
+              trap: times-slip
+              text: Check the first box by multiplying back.
+    simpler_case: A machine has two boxes. The first divides by 4, and the second adds 10. Emil puts in 20. Which number comes out?
+leading_question: Which box does the number go through first, and what does that box do?
+techniques:
+  - point
+leak_phrases:
+  - fifty-six
+solution:
+  - text: "54 goes into the first box: 54 ÷ 6 = 9. Then 9 goes into the second box: 9 + 47 = 56. The number in the last tile is 56."
+  - picture: pictures/rules-machine-zuri-share-then-add-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 54 goes in; first a box that divides by 6 (÷6), and the tile after it shows 9; then a box that adds 47 (+47); 56 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 354
+    height: 206
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 1

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-grandpa-signs
+statement:
+  - text: Yuki makes a number puzzle for her grandpa. Each row and each column has the numbers 1 to 4 once. A sign between two places points at the smaller number. What do the numbers at the two question marks add up to?
+  - picture: pictures/rows-and-columns-grandpa-signs.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, empty, empty, empty. Row 2 from the left: empty, empty, empty, 4. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: empty, empty, ?, ?. Signs between places beside each other, the point at the smaller: (1, 1) < (1, 2); (2, 2) > (2, 3); (2, 1) > (3, 1)."
+    width: 302
+    height: 302
+givens:
+  - Each row has 1, 2, 3 and 4 once
+  - Each column has 1, 2, 3 and 4 once
+  - A sign points at the smaller number
+unknown: The sum of the numbers at the two question marks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "3"
+              trap: reversed-relation
+              text: A sign points at the smaller number.
+            - value: "4"
+              trap: ignored-condition
+              text: Check the sign in the second row.
+            - value: "6"
+              trap: stopped-early
+              text: Find the second number of the last row.
+            - value: "7"
+              trap: half-checked
+              text: First fill in the whole first column.
+    simpler_case: Nadia puts the cards 6, 7, 8 and 9 in a row. The first card is bigger than 8. The second card is smaller than 7. What do the last two cards add up to?
+leading_question: Which numbers are still missing from the first column?
+techniques:
+  - chain
+  - start-where-one-fits
+  - mark-off
+leak_phrases:
+  - "2 + 3"
+  - "2 and 3 are left"
+  - the sum is 5
+  - they make five
+solution:
+  - text: "The first column still needs 1, 3 and 4. The second row has its 4, and its first number is the bigger one at the sign. So the second row starts with 3 and the third row with 1. The last row takes the 4. The second row still needs 1 and 2, and its sign puts 2 before 1. Now find the 1 of the second column. It is not in the top row, where the number is bigger than 2. The second and third rows have their 1 already. So it is in the last row. The last row starts 4, 1, and 2 and 3 are left for the question marks. In either order, 2 + 3 = 5."
+  - picture: pictures/rows-and-columns-grandpa-signs-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 3, 4, 1. Row 2 from the left: 3, 2, 1, 4. Row 3 from the left: 1, 4, 2, 3. Row 4 from the left: 4, 1, 3, 2. Signs between places beside each other, the point at the smaller: (1, 1) < (1, 2); (2, 2) > (2, 3); (2, 1) > (3, 1)."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 3

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-kwame-three-empty-boxes
+statement:
+  - text: Kwame makes a puzzle for his sister. She puts a digit in each empty box, so that the take-away is right. She may use a digit more than once. No number may start with 0. How many different ways can she find?
+  - picture: pictures/missing-digits-kwame-three-empty-boxes.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: an empty box, 2. The number taken away: an empty box, 7. The difference: 4, an empty box."
+    width: 162
+    height: 192
+unknown: In how many ways the three boxes can be filled.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "1"
+              trap: stopped-early
+              text: That way works. Are there any more?
+            - value: "5"
+              trap: missed-carry
+              text: The ones took a ten. Check the tens.
+            - value: "6"
+              trap: missed-carry
+              text: Is the ten taken away, or added?
+            - value: "9"
+              trap: half-checked
+              text: Both boxes in the tens must fit.
+    simpler_case: "D and E are digits from 1 to 9, and D − E = 7. How many different ways are there to choose D and E?"
+leading_question: Which column has only one empty box?
+techniques:
+  - ones-first
+  - list-in-order
+leak_phrases:
+  - "4 ways"
+  - four ways
+  - "62 − 17"
+solution:
+  - text: "Start with the ones. 2 is less than 7, so take one ten: 12 − 7 = 5. The last box is always 5. In the tens, the top box loses 1 ten. After that it must be 4 more than the box under it. So the top box is 5 more than the box under it. The lower box cannot be 0. If it is 1, 2, 3 or 4, the top box is 6, 7, 8 or 9. If it is 5 or more, the top box is too big for one digit. The ways are 62 − 17, 72 − 27, 82 − 37 and 92 − 47. She can find 4 ways."
+  - picture: pictures/missing-digits-kwame-three-empty-boxes-solution.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: 6, 2. The number taken away: 1, 7. The difference: 4, 5."
+    width: 162
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 4

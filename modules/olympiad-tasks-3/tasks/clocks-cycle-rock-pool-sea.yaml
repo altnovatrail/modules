@@ -1,0 +1,70 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-rock-pool-sea: the widget draws clock A at 2:55, the time now; its
+# buttons turn it by an hour or by five minutes. The child may draw on the sheet for their own
+# work, and turn the clock once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked, and the answer is an option tapped
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: clocks-cycle-rock-pool-sea
+statement:
+  - text: Fen and her dad look at the crabs in a rock pool. The clock shows the time now. In 3 hours 20 minutes, the sea will cover the pool. At what time will that be?
+givens:
+  - The sea will cover the pool in 3 hours 20 minutes
+unknown: The time when the sea covers the pool.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "2:55"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A], minutes: [60, 5]}
+    goal: {later: {from: A, minutes: [200]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5:15", "5:75", "6:15", "7:15", "11:35"]
+        check:
+          kind: choice
+          key: "6:15"
+          option_keys:
+            - {option: "5:15", key: [5, 15]}
+            - {option: "5:75", key: [5, 75]}
+            - {option: "6:15", key: [6, 15]}
+            - {option: "7:15", key: [7, 15]}
+            - {option: "11:35", key: [11, 35]}
+          trap_values:
+            - value: "5:75"
+              trap: hour-as-hundred
+              text: After fifty-nine minutes a new hour starts.
+            - value: "5:15"
+              trap: past-sixty
+              text: The long hand passes twelve on the way.
+            - value: "11:35"
+              trap: reversed-relation
+              text: The sea comes later, not earlier.
+            - value: "7:15"
+              trap: misread-hands
+              text: Which hour has the short hand passed?
+    simpler_case: "Gus starts to paint a chair at 1:45. He is done 1 hour 30 minutes later. At what time is he done?"
+leading_question: Will the sea cover the pool before or after the time on the clock?
+techniques:
+  - through-the-hour
+  - draw
+class: count-on-the-clock
+leak_phrases:
+  - "6:15"
+  - quarter past 6
+  - quarter past six
+solution:
+  - text: "The clock shows 2:55. 3 hours on is 5:55. There are still 20 minutes to go. From 5:55 to 6:00 is 5 minutes, and 20 − 5 = 15. 15 minutes after 6:00 is 6:15. The sea will cover the pool at 6:15."
+skills:
+  primary:
+    - clocks
+band: grade-3
+difficulty: 1

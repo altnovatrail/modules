@@ -36,7 +36,14 @@ import {
   writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
-import { type Lang, SceneError, type Thing, unitOf, wordOf } from "@altnovatrail/picture-kit";
+import {
+  type Lang,
+  SceneError,
+  type Sheet,
+  type Thing,
+  unitOf,
+  wordOf,
+} from "@altnovatrail/picture-kit";
 import { draw, ZOOM } from "./render.ts";
 import { readReviews, statusOf } from "./review.ts";
 import type { Scene, SourceOption, SourceTask, SourceTrap } from "./schema/task-source.ts";
@@ -177,9 +184,13 @@ function drawn(
   where: string,
   problems: string[],
   speech?: Speech,
+  sheet?: Sheet,
 ): Drawn | undefined {
   try {
-    const picture = draw(scene, speech && { lang: speech.lang, texts: speech.texts });
+    const picture = draw(scene, {
+      ...(speech && { lang: speech.lang, texts: speech.texts }),
+      ...(sheet && { sheet }),
+    });
     return { path, ...picture };
   } catch (error) {
     if (!(error instanceof SceneError)) throw error;
@@ -251,7 +262,7 @@ export function convertTask(
   band: string,
   speech?: Speech,
 ): Converted {
-  const { task, file } = placed;
+  const { task, file, sheet } = placed;
   const where = `${file}: ${task.id}: `;
   const problems: string[] = [];
   const texts = optionTexts(task.options, where, problems, speech);
@@ -264,7 +275,14 @@ export function convertTask(
   const statement: Yaml[] = [{ text: task.statement }];
   const solution: Yaml[] = [{ text: task.solution }];
   const add = (into: Yaml[], name: string, scene: unknown, member: string) => {
-    const picture = drawn(`${PICTURES}/${name}.png`, scene, `${where}${member}`, problems, speech);
+    const picture = drawn(
+      `${PICTURES}/${name}.png`,
+      scene,
+      `${where}${member}`,
+      problems,
+      speech,
+      sheet,
+    );
     if (!picture) return;
     pictures.push(picture);
     into.push(part(picture));

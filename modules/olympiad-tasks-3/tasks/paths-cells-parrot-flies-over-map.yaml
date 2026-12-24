@@ -1,0 +1,72 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind cells seen flat, the
+# twin of the topic's task paths-parrot-flies-over-map: the widget draws the map, the parrot with
+# the way it looks and the program with its frame, only shown; the child draws the parrot's way with
+# the pen, which nothing checks, and taps the thing it lands on among the options. It writes no key
+# of its scene: modules' gate proves the answer by the kind solver and maps the proof to the option
+# whose option key it is.
+id: paths-cells-parrot-flies-over-map
+statement:
+  - text: A parrot flies over a map. Its triangle shows which way it looks. A green arrow takes it one square ahead, and a bent arrow only turns it. It does the frame as many times as the number says, and then the last two commands. Where does the parrot land?
+unknown: What is on the square where the parrot lands.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 6
+      cols: 5
+      things:
+        castle: {picture: castle}
+        tent: {picture: tent}
+        house: {picture: house}
+        island: {picture: island}
+        mountain: {picture: mountain}
+      holds: {A3: castle, F2: tent, C3: house, B4: island, B3: mountain}
+    view: flat
+    operations:
+      strip: {from: D4, figure: {picture: parrot}, faces: down, arrows: [{repeat: 3, arrows: [step, turn-right, step, step]}, turn-left, step], shown: true}
+    goal: {strip_end: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Castle, Tent, House, Island, Mountain]
+        check:
+          kind: choice
+          key: Castle
+          option_keys:
+            - {option: Castle, key: [thing-castle]}
+            - {option: Tent, key: [thing-tent]}
+            - {option: House, key: [thing-house]}
+            - {option: Island, key: [thing-island]}
+            - {option: Mountain, key: [thing-mountain]}
+          trap_values:
+            - value: Tent
+              trap: frame-once
+              text: Look at the number on the frame.
+            - value: House
+              trap: wrong-way-turn
+              text: Which way does the last arrow bend?
+            - value: Island
+              trap: way-not-turned
+              text: It turns before its last step.
+            - value: Mountain
+              trap: skipped-a-step
+              text: Go on after the frame.
+    simpler_case: Lily looks at a lake. A bridge is on her right, a forest is behind her, and a field is on her left. She turns right 3 times, then she turns left once and walks ahead. What does she walk towards?
+leading_question: The parrot looks down at first. Where is it after the first run?
+techniques:
+  - point
+  - mark-off
+class: follow-the-way
+leak_phrases:
+  - the castle
+  - lands on the castle
+solution:
+  - text: "At first the parrot looks down, so its right is the left side of the page. Run 1: down 1, a turn, left 2. Now it looks left. Run 2: left 1, a turn, up 2. Now it looks up. Run 3: up 1, a turn, right 2. Now it looks right. The frame is done. The parrot turns left on the spot and looks up again. The last step takes it up 1, to the castle."
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 3

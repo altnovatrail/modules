@@ -1,0 +1,72 @@
+# A task of On your own of the lesson matchsticks, written by hand on the widget kind dots, the
+# twin of the topic's task matchsticks-treasure-chest-lid: the widget lays the sum on the lid, 25 +
+# 5 = 16, whose stick may leave a sign too, and plays no move. The sums to choose from stand in the
+# scene for the solver alone: on a task the widget leaves them to the buttons beside the sheet. The
+# child may draw on the sticks with the pen for their own work; nothing of it is checked, and the
+# answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: matchsticks-dots-treasure-chest-lid
+statement:
+  - text: On the lid of Sana's toy treasure chest there is a sum of sticks. The lid opens only when the sum is true. Sana may move just one stick. Digits and signs may change. With which sum does the lid open?
+givens:
+  - Only one stick moves.
+  - Digits and signs may change.
+unknown: The true sum that opens the lid.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    text: "25+5=16"
+    box: [{id: a, sum: "25-6=16"}, {id: b, sum: "25-9=16"}, {id: c, sum: "25-5=20"}, {id: d, sum: "11+5=16"}, {id: e, sum: "26-5=16"}]
+    goal: {move-one: {across: true}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "25 − 6 = 16"
+          - "25 − 9 = 16"
+          - "25 − 5 = 20"
+          - "11 + 5 = 16"
+          - "26 − 5 = 16"
+        check:
+          kind: choice
+          key: "25 − 9 = 16"
+          option_keys:
+            - {option: "25 − 6 = 16", key: [box-a]}
+            - {option: "25 − 9 = 16", key: [box-b]}
+            - {option: "25 − 5 = 20", key: [box-c]}
+            - {option: "11 + 5 = 16", key: [box-d]}
+            - {option: "26 − 5 = 16", key: [box-e]}
+          trap_values:
+            - value: "25 − 6 = 16"
+              trap: half-checked
+              text: A good move. Now take away again.
+            - value: "25 − 5 = 20"
+              trap: not-one-move
+              text: One stick cannot change the last number so.
+            - value: "11 + 5 = 16"
+              trap: not-one-move
+              text: Compare the sticks of the first number.
+            - value: "26 − 5 = 16"
+              trap: half-checked
+              text: The move works. Is the sum true?
+    simpler_case: "Siti laid 8 + 2 = 5 with sticks, but it is false. She moves one stick, and a sign may change too. Which true sum does she get?"
+leading_question: "Look at the number after the =. Is it bigger or smaller than the first number?"
+techniques:
+  - list-in-order
+  - try
+  - act-it-out
+class: lay-the-sticks
+leak_phrases:
+  - "25 − 9"
+  - the 5 becomes a 9
+  - "the + becomes a −"
+solution:
+  - text: "25 and 5 are 30, and that is far more than 16. So let us try to take away. The + can give its upright stick and is then a −. Now that stick needs a new place in a digit. 25 − 5 is 20, not 16. Can the 16 become 20? No: both of its digits would have to change, and the stick joins only one digit. Can the 25 become 21? No: a 5 with one more stick is a 6 or a 9, never a 1. So we must take away 4 more than 5, and that is 9. The stick goes to the upper right of the 5, and the 5 is a 9. 25 − 9 = 16 is true, and only one stick has moved."
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 3

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-six-chests-key
+statement:
+  - text: Which chest hides the key?
+  - picture: pictures/true-and-false-six-chests-key.png
+    alt: "6 chests in 2 rows of 3. Top row, left to right: chest 1; chest 2; chest 3. Bottom row, left to right: chest 4; chest 5; chest 6. One chest hides the key. Exactly one sign is true. The sign on chest 1 says: \"The key is in a chest next to this one.\" The sign on chest 2 says: \"The key is not here.\" The sign on chest 3 says: \"The key is in the chest below.\" The sign on chest 4 says: \"The key is in the chest above.\" The sign on chest 5 says: \"The key is here.\" The sign on chest 6 says: \"The key is not in chest 2.\" A chest next to another shares a side with it."
+    width: 423
+    height: 481
+unknown: Which chest hides the key.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "4"
+          - "5"
+          - "6"
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: One sign fits. Now read all the others.
+            - value: "4"
+              trap: rule-unchecked
+              text: Count the true signs with the key there.
+            - value: "5"
+              trap: trusted-a-liar
+              text: The sign on that chest may be false.
+            - value: "6"
+              trap: rule-unchecked
+              text: Sign three fits. Now count the true signs.
+    simpler_case: A button is in a red, a blue or a green bag. The red bag's note says it is not in the green bag. The blue bag's note says it is not here. The green bag's note says it is not here. Exactly one note is true. Where is the button?
+leading_question: If sign 5 were true, which other signs would be true too?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - the key is in chest 2
+  - chest 2 hides the key
+  - signs 2 and 6 are false
+solution:
+  - text: Sign 2 says the key is not in chest 2. Sign 6 says the same. So these two are both true or both false. Only one sign is true, so both are false. It is false that the key is not in chest 2, so the key is in chest 2. Check the others. Sign 1 is true, for chest 2 is next to chest 1. Signs 3, 4 and 5 point to chests 6, 1 and 5, so they are false. Just one sign is true, as the rule says. The key is in chest 2.
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 2

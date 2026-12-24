@@ -36,7 +36,7 @@ test("just tasks builds, runs the gates, serves the review, stamps, writes the l
   const repo = repository(t);
   const other = run(repo, "tasks", ["draw", "olympiad-tasks-1"]);
   assert.equal(other.status, 2);
-  assert.match(other.stderr, /tasks: the command is build, gates, review, stamp, learner, record, techniques or translate, not "draw"/);
+  assert.match(other.stderr, /tasks: the command is build, gates, review, stamp, learner, record, attempts, spent, techniques or translate, not "draw"/);
   mkdirSync(join(repo, "modules", "olympiad-tasks-1"), { recursive: true });
   const unsourced = run(repo, "tasks", ["build", "olympiad-tasks-1"]);
   assert.equal(unsourced.status, 2);

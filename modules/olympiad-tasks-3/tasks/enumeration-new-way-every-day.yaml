@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-new-way-every-day
+statement:
+  - text: Every day Siti cycles from the house to the mountain. She keeps to the streets, stays off the closed one and takes one of the shortest ways. Each day she wants a way she has not taken before. For how many days can she do this?
+  - picture: pictures/enumeration-new-way-every-day.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a house labelled A at (1, 4) and a mountain labelled B at (4, 1). The street between (2, 3) and (3, 3) is closed, with a barrier."
+    width: 256
+    height: 256
+unknown: How many different shortest ways lead from the house to the mountain off the closed street.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - day
+            - days
+          trap_values:
+            - value: "20"
+              trap: ignored-condition
+              text: Look for the barrier on the streets.
+            - value: "13"
+              trap: missed-case
+              text: One way is missing. List them in order.
+            - value: "7"
+              trap: stopped-early
+              text: She can set off another way too.
+            - value: "6"
+              trap: wrong-operation
+              text: Do not add the blocks. Count the ways.
+    simpler_case: An ant crawls along the lines of squared paper. It must go four squares to the right and one square up, always by a shortest way. How many different ways are there?
+leading_question: From which two sides can Siti come to a crossing in the middle?
+techniques:
+  - draw
+  - mark-off
+leak_phrases:
+  - "14 days"
+  - fourteen days
+  - "14 ways"
+  - fourteen ways
+solution:
+  - text: "Siti goes only right or up. Write at each crossing how many ways reach it: add the numbers at the crossing to the left and at the one below. In the bottom row every number is 1. In the next row come 1 and 2. The street after the 2 is closed, so the next crossing is reached only from below: 1. The last one gets 1 + 1 = 2. The row above gets 1, 1 + 2 = 3, 3 + 1 = 4 and 4 + 2 = 6. The top row gets 1, 1 + 3 = 4, 4 + 4 = 8 and 8 + 6 = 14. So there are 14 ways, one for each of 14 days."
+  - picture: pictures/enumeration-new-way-every-day-solution.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a house labelled A at (1, 4) and a mountain labelled B at (4, 1). The street between (2, 3) and (3, 3) is closed, with a barrier. A route is drawn along the streets through (1, 4), (1, 3), (2, 3), (2, 2), (3, 2), (3, 1), (4, 1)."
+    width: 256
+    height: 256
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 3

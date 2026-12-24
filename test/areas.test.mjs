@@ -54,7 +54,7 @@ for (const name of MODULES) {
       assert.notEqual(skill.area, fallback, `${id} writes out the fallback area ${fallback}`);
       assert.equal(areas[id], skill.area ?? fallback, `the area of ${id}`);
     }
-    if (/^olympiad-tasks-[3-6]$/.test(name)) {
+    if (/^olympiad-tasks-[4-6]$/.test(name)) {
       assert.deepEqual(Object.values(areas), [fallback], "a stub's one skill names an area");
     }
   });

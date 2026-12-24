@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-toy-box-lock
+statement:
+  - text: The number at the question mark opens Bruno's toy box. Each row, each column and each block with thick lines has the numbers 1 to 4 once. The small number in a dashed frame is the sum of its two places. Which number opens the box?
+  - picture: pictures/rows-and-columns-toy-box-lock.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: ?, 1, empty, empty. Row 4 from the left: empty, empty, empty, empty. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4. 3 dashed cages, each with its sum in its top left corner: 5 round row 1 and columns 1 to 2; 7 round rows 3 to 4 and column 1; 7 round rows 2 to 3 and column 4."
+    width: 302
+    height: 302
+givens:
+  - Each row has 1, 2, 3 and 4 once
+  - Each column has 1, 2, 3 and 4 once
+  - Each block has 1, 2, 3 and 4 once
+  - A frame's small number is the sum of its two places
+unknown: The number that opens the box.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: That number is in the row already.
+            - value: "2"
+              trap: half-checked
+              text: Check the sum of its frame.
+            - value: "3"
+              trap: one-clue-only
+              text: The sum fits. Now check the whole row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start in the block of the question mark.
+    simpler_case: Emil writes two different numbers from 5, 6, 7 and 8 side by side. They add up to 15. Right under the first one stands a 7, and no column has the same number twice. Which number did Emil write first?
+leading_question: Which frames can be filled with only one pair of numbers?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - "4 opens the box"
+  - number four opens
+  - It is 4
+  - the box opens with 4
+solution:
+  - text: Each frame of 7 holds 3 and 4. So the block of the question mark has 3, 4 and 1, and 2 is left for its last place, in the bottom row. The last column has 3 and 4 in its frame, so 1 and 2 stand at its ends. The bottom row has its 2, so 1 is at the bottom and 2 at the top. Now the top row has its 2, so its frame of 5 is 1 and 4, and 3 comes next to them. The block at the top right has that 3, so its place in the frame of 7 is 4. The other place of that frame is 3, and it stands in the row of the question mark. So the question mark is not 3. It is 4.
+  - picture: pictures/rows-and-columns-toy-box-lock-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 4, 3, 2. Row 2 from the left: 2, 3, 1, 4. Row 3 from the left: 4, 1, 2, 3. Row 4 from the left: 3, 2, 4, 1. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4. 3 dashed cages, each with its sum in its top left corner: 5 round row 1 and columns 1 to 2; 7 round rows 3 to 4 and column 1; 7 round rows 2 to 3 and column 4."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 4

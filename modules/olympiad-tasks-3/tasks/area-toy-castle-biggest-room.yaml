@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/area.reference.json:
+# edit the source and build again, never this file.
+id: area-toy-castle-biggest-room
+statement:
+  - text: This is the plan of a toy castle. The thick lines are walls, and each small square is one floor tile. How many tiles are in the biggest room?
+  - picture: pictures/area-toy-castle-biggest-room.png
+    alt: "A grid of 5 rows and 6 columns. Every cell is empty. Thick walls: between row 1, column 3 and row 2, column 3; between row 1, column 4 and row 1, column 5; between row 1, column 4 and row 2, column 4; between row 2, column 2 and row 2, column 3; between row 2, column 4 and row 2, column 5; between row 3, column 2 and row 3, column 3; between row 3, column 3 and row 4, column 3; between row 3, column 4 and row 3, column 5; between row 3, column 4 and row 4, column 4; between row 4, column 1 and row 5, column 1; between row 4, column 2 and row 4, column 3; between row 4, column 2 and row 5, column 2; between row 4, column 3 and row 5, column 3; between row 4, column 4 and row 4, column 5; between row 4, column 4 and row 5, column 4; between row 4, column 5 and row 5, column 5; between row 4, column 6 and row 5, column 6."
+    width: 415
+    height: 351
+unknown: How many tiles the biggest room has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - tile
+            - tiles
+          trap_values:
+            - value: "16"
+              trap: perimeter-for-area
+              text: Count the tiles inside, not the walls round.
+            - value: "8"
+              trap: judged-by-look
+              text: Another room bends and holds more.
+            - value: "30"
+              trap: stopped-early
+              text: That is the whole castle. Choose one room.
+            - value: "9"
+              trap: off-by-one
+              text: Count the tiles row by row again.
+    simpler_case: A field has two parts. One part is 2 rows of 3 squares. The other part is one row of 5 squares. How many squares does the bigger part have?
+leading_question: Which rooms look large enough to be worth counting?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "10 tiles"
+  - ten tiles
+solution:
+  - text: "Two rooms look large, so count both row by row. The room on the right has 4 rows of 2 tiles, and that is 8. The room at the top left has 4 tiles in its first row and 2 in each of the next three rows: 4 + 2 + 2 + 2 = 10. The other rooms have only 4, 2 and 6 tiles. So the biggest room has 10 tiles."
+  - picture: pictures/area-toy-castle-biggest-room-solution.png
+    alt: "A grid of 5 rows and 6 columns. Row 1 from the left: orange, orange, orange, orange, empty, empty. Row 2 from the left: orange, orange, empty, empty, empty, empty. Row 3 from the left: orange, orange, empty, empty, empty, empty. Row 4 from the left: orange, orange, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, empty, empty. Coloured cells: 10 orange; 20 not coloured. Thick walls: between row 1, column 3 and row 2, column 3; between row 1, column 4 and row 1, column 5; between row 1, column 4 and row 2, column 4; between row 2, column 2 and row 2, column 3; between row 2, column 4 and row 2, column 5; between row 3, column 2 and row 3, column 3; between row 3, column 3 and row 4, column 3; between row 3, column 4 and row 3, column 5; between row 3, column 4 and row 4, column 4; between row 4, column 1 and row 5, column 1; between row 4, column 2 and row 4, column 3; between row 4, column 2 and row 5, column 2; between row 4, column 3 and row 5, column 3; between row 4, column 4 and row 4, column 5; between row 4, column 4 and row 5, column 4; between row 4, column 5 and row 5, column 5; between row 4, column 6 and row 5, column 6."
+    width: 415
+    height: 351
+skills:
+  primary:
+    - area
+band: grade-3
+difficulty: 1

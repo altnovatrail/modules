@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-sunflower-tiny-tiles
+statement:
+  - text: Noor makes a picture of a sunflower from tiny tiles. She wants to start with one tile of each colour. The pot holds 10 brown, 30 green and 20 yellow tiles. She picks tiles out without looking. What is the smallest number of tiles that is sure to hold all three colours?
+givens:
+  - "10 brown tiles"
+  - "30 green tiles"
+  - "20 yellow tiles"
+  - all three colours are needed
+unknown: The smallest number of tiles that is sure to hold a brown, a green and a yellow one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "51"
+          units:
+            - tile
+            - tiles
+          trap_values:
+            - value: "41"
+              trap: wrong-worst
+              text: Could another colour stay away longer than yellow?
+            - value: "50"
+              trap: stopped-early
+              text: The brown tiles could still be missing.
+            - value: "31"
+              trap: ignored-condition
+              text: That is sure of only two colours.
+            - value: "60"
+              trap: number-from-text
+              text: She can stop before the pot is empty.
+    simpler_case: A bag holds 10 red beads and 20 blue beads. Ali wants one bead of each colour. He takes beads without looking. How many must he take to be sure?
+leading_question: Would a few tiles be sure to bring Noor every colour?
+techniques:
+  - worst-case
+  - draw
+  - try
+leak_phrases:
+  - fifty-one tiles
+  - "51 tiles"
+solution:
+  - text: "Leave out each colour in turn. Without green, 10 + 20 = 30 tiles can come. Without yellow, 10 + 30 = 40 tiles. Without brown, 30 + 20 = 50 tiles. The most is 50, all of them green and yellow. Then only brown tiles are left in the pot, so the next tile is brown. 50 + 1 = 51 tiles."
+  - picture: pictures/sure-to-get-sunflower-tiny-tiles-solution.png
+    alt: "2 groups, from left to right: group unlucky with 3 packs of ten green balls and 2 packs of ten yellow balls; group next with 1 brown ball."
+    width: 492
+    height: 174
+skills:
+  primary:
+    - sure-to-get
+band: grade-3
+difficulty: 3

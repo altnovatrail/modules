@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-just-one-of-four-is-truthful
+statement:
+  - text: Lou, Nia, Raj and Tia play a game. Just one of the four tells the truth, and the others lie. Lou says that Nia lies. Nia says that Tia lies. Raj says that Nia lies. Tia says that Lou tells the truth. Who tells the truth?
+givens:
+  - Just one of the four tells the truth.
+  - Lou says that Nia lies.
+  - Nia says that Tia lies.
+  - Raj says that Nia lies.
+  - Tia says that Lou tells the truth.
+unknown: Which of the four tells the truth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lou
+          - Nia
+          - Raj
+          - Tia
+          - It cannot be told
+        check:
+          kind: choice
+          key: Nia
+          trap_values:
+            - value: Lou
+              trap: trusted-a-liar
+              text: If Lou is right, is Raj right too?
+            - value: Raj
+              trap: one-clue-only
+              text: Who else says the same as Raj?
+            - value: Tia
+              trap: rule-unchecked
+              text: Then Lou would tell the truth as well.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Look for two who say the same.
+    simpler_case: Exactly one of Uma, Jon and Pat tells the truth. Uma says that Jon lies. Pat says that Jon lies. Jon says that Pat lies. Who tells the truth?
+leading_question: Who speaks about Nia, and what do they say?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Nia tells the truth
+  - Lou and Raj lie
+  - Lou and Raj are both wrong
+solution:
+  - text: "Lou and Raj say the same: Nia lies. So they are both right or both wrong. Only one of the four tells the truth, so both are wrong. It is false that Nia lies, so Nia tells the truth. Check Tia: she says that Lou tells the truth, but Lou lies, so Tia lies. Nia says just that. Only Nia tells the truth."
+  - picture: pictures/true-and-false-just-one-of-four-is-truthful-solution.png
+    alt: "4 people in a row, left to right: Lou, a child; Nia, a child; Raj, a child; Tia, a child. Exactly one of them tells the truth. Lou says: \"Nia is lying.\" Nia says: \"Tia is lying.\" Raj says: \"Nia is lying.\" Tia says: \"Lou tells the truth.\""
+    width: 424
+    height: 287
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 2

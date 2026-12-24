@@ -1,11 +1,12 @@
 // A module's source, sources/<module>/ beside its folder modules/<module>/: the tasks of each topic,
 // its reference tasks, topics/<topic>.reference.json, and the rest of its pool,
-// topics/<topic>.tasks.json, both valid against schema/task-source.schema.json; and retired.json,
-// the task IDs the module had and never gives again. The source never enters a package.
+// topics/<topic>.tasks.json, both valid against schema/task-source.schema.json; retired.json, the
+// task IDs the module had and never gives again; and pictures.json, where the module has one, the
+// sheet its pictures are drawn for. The source never enters a package.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import type { Option, Task } from "@altnovatrail/picture-kit";
+import { type Option, type Sheet, sheets, type Task } from "@altnovatrail/picture-kit";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import type { Scene, SourceOption, SourceTask } from "./schema/task-source.ts";
 
@@ -112,9 +113,10 @@ export function schemaProblems(value: unknown, where: string): string[] {
 
 /**
  * A task with the file it stands in, from the source's folder: topics/<topic>.tasks.json, or
- * topics/<topic>.reference.json for a reference task.
+ * topics/<topic>.reference.json for a reference task, and the sheet the source's pictures are drawn
+ * for, a wide one when it names none.
  */
-export type Placed = { task: SourceTask; file: string };
+export type Placed = { task: SourceTask; file: string; sheet?: Sheet };
 
 /** A module's source, read and checked: its module's folder name and every task, by topic file. */
 export type Source = { module: string; tasks: Placed[] };
@@ -126,6 +128,23 @@ function json(path: string, where: string, problems: string[]): unknown {
     problems.push(`${where}: ${(error as Error).message}`);
     return undefined;
   }
+}
+
+/** The file of the source that names the sheet its pictures are drawn for, as {"sheet": "narrow"}. */
+export const SHEET = "pictures.json";
+
+/** The sheet the pictures of the source in folder are drawn for, as a member of a Placed, or none. */
+export function sheetOf(folder: string, problems: string[]): { sheet?: Sheet } {
+  const path = join(folder, SHEET);
+  if (!existsSync(path)) return {};
+  const before = problems.length;
+  const value = json(path, SHEET, problems);
+  if (problems.length > before) return {};
+  const { sheet, ...rest } = (value ?? {}) as { sheet?: unknown };
+  const known = sheets.find((name) => name === sheet);
+  if (known !== undefined && Object.keys(rest).length === 0) return { sheet: known };
+  problems.push(`${SHEET}: must hold sheet alone, one of ${sheets.join(", ")}`);
+  return {};
 }
 
 /**
@@ -143,6 +162,7 @@ export function readSource(folder: string): Source {
       for (const id of ids) retired.add(id);
     else if (ids !== undefined) problems.push("retired.json: must be an array of task IDs");
   }
+  const sheet = sheetOf(folder, problems);
   const topics = join(folder, "topics");
   const tasks: Placed[] = [];
   const seen = new Map<string, string>();
@@ -163,7 +183,7 @@ export function readSource(folder: string): Source {
       const other = seen.get(task.id);
       if (other) problems.push(`${file}: ${task.id}: the ID is also a task's of ${other}`);
       seen.set(task.id, file);
-      tasks.push({ task, file });
+      tasks.push({ task, file, ...sheet });
     }
   }
   if (problems.length > 0) throw new SourceError(problems);

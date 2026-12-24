@@ -1,0 +1,73 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-train-ride-ticket-machine: the statement tells the price
+# and every coin, the widget lays the ten coins in a purse over a tray of eight, with no good and no
+# tag, and plays take with the goal of the fewest coins, so the tutor's showings work in grown-up
+# mode, with no option and no choose: a touch on the sheet of a task of a choice is the pen's,
+# nothing on the panel is checked, and the answer is an option tapped beside the sheet. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: coins-tree-train-ride-ticket-machine
+statement:
+  - text: A ride on the little train costs 70. The ticket machine takes only the exact price. Kofi has one coin of 50 and three coins of 35. He also has one coin of 10 and five coins of 5. What is the smallest number of coins he can put in?
+givens:
+  - a ride costs 70
+  - only the exact price
+  - one coin of 50
+  - three coins of 35
+  - one coin of 10
+  - five coins of 5
+unknown: The fewest coins that make 70 exactly.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: purse, look: purse, coins: [50, 35, 35, 35, 10, 5, 5, 5, 5, 5]}
+      tray: 8
+    moves: [take]
+    goal: {coins: {ask: fewest, price: 70}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "4", "5", "7", "10"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "10", key: 10}
+          trap_values:
+            - value: "4"
+              trap: greedy-coin
+              text: Now try without the biggest coin.
+            - value: "5"
+              trap: first-found-not-best
+              text: That pays, but fewer coins can too.
+            - value: "7"
+              trap: first-found-not-best
+              text: Too many small coins. Try bigger ones.
+            - value: "10"
+              trap: ignored-condition
+              text: All the coins are more than the price.
+    simpler_case: Lila has one coin of 10, three coins of 6 and eight coins of 1. She pays exactly 18 for a kite. What is the smallest number of coins she can use?
+leading_question: What must all the coins in the machine make together?
+techniques:
+  - try
+  - list-in-order
+class: pay-with-coins
+leak_phrases:
+  - "2 coins"
+  - only two coins
+solution:
+  - text: "Start with the coin of 50. Then 20 is left, and 10 + 5 + 5 makes it. That way takes 4 coins. Now leave out the coin of 50. 35 + 35 = 70, and that takes only 2 coins. No single coin is worth 70, so 1 coin will not do. The smallest number is 2."
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 2

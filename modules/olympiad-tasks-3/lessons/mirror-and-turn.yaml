@@ -1,0 +1,332 @@
+# The lesson of the topic mirror-and-turn of grade 3, written by hand in the form of grade 2's: the
+# Riddle over a sheet folded twice and snipped, the Key over a star punched through four layers, the
+# Fork over a heart in the corner with no fold, of the widget kind cells seen flat, the four tasks
+# of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's sheet again.
+# Each step's view lays the sheet folded and punched, with as many folds opened as the steps before
+# have opened. In the Key the child opens the folds by the widget's button, one at a time; in the
+# Riddle, the Fork and the Box the paper is only shown, as a button there would give the answer
+# away, and a pick of the Fork opens it. The program judges each step by its expected marks, or by
+# the widget's state, at once and with no AI; the pen is the child's own and nothing reads it. The
+# Key's second step stops with one fold open, so it names a goal of its own; its pictures are hidden
+# until the bottom half is open, and the pictures crossed out there stay crossed out. The scenes are
+# those of the lesson among the vectors of the kinds cells and cards in the release of widgets the
+# module pins, and modules' gate proves each key by the kind solver.
+id: mirror-and-turn
+title: Mirrors, folds and layers
+skills: [mirror-and-turn]
+class: turn-or-mirror
+technique: open-fold-by-fold
+for_adult:
+  idea: "A folded sheet is opened one fold at a time, the last fold first. Everything on the open part is copied across the fold: just as far from it, and the other way round, as in a mirror. Each fold doubles the layers, so one punch gives 2 holes after one fold and 4 after two."
+  drawing:
+    text: Draw the folded sheet and its hole. Draw the last fold as a line, and copy the hole across it. Then draw the fold before it, and copy all the holes across that one.
+  ask:
+    - Which fold did she make last?
+    - How many layers are there here?
+    - How far is the hole from the fold?
+    - Which way up is the copy?
+  mistakes:
+    - mistake: Opens one fold and stops
+      say: “Is any part still folded?”
+    - mistake: Slides the hole across instead of mirroring it
+      say: “It was next to the fold. Is the copy next to it too?”
+    - mistake: Copies the place but not the way it stands
+      say: “The star was folded over. Which way up is it now?”
+    - mistake: Counts one hole for one punch
+      say: “How many layers did the punch go through?”
+  avoid:
+    - unfold the sheet for the child
+    - say “just multiply by two”
+    - open both folds at once
+  game: Fold a paper napkin twice and snip a small piece off. Before you open it, each of you draws how it will look. Open one fold, look, correct the drawing, then open the next.
+  praise: The way, not the answer — “You opened one fold and copied, and only then the next.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet: {rows: 4, cols: 4}
+            view: flat
+            operations:
+              paper: {lines: [h2, v2], unfold: true, shown: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 4, punches: {A1: {sign: corner}, A4: {sign: corner, turned: 1}, D1: {sign: corner, turned: 3}, D4: {sign: corner, turned: 2}}}}
+              - {id: b, sheet: {rows: 4, cols: 4, punches: {C2: {sign: corner, turned: 1}, C3: {sign: corner}}}}
+              - {id: c, sheet: {rows: 4, cols: 4, punches: {B2: {sign: corner, turned: 2}, B3: {sign: corner, turned: 3}, C2: {sign: corner, turned: 1}, C3: {sign: corner}}}}
+            goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v2, lay: left}], punches: [{cell: C3, sign: corner}]}}
+          key: [option-c]
+        key:
+          scene:
+            sheet: {rows: 4, cols: 6}
+            view: flat
+            operations:
+              paper: {lines: [h2, v3], unfold: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 6, punches: {B5: {sign: star, turned: 2}, C5: {sign: star}}}}
+              - {id: b, sheet: {rows: 4, cols: 6, punches: {B2: {sign: star, turned: 2}, B5: {sign: star, turned: 2}, C2: {sign: star}, C5: {sign: star}}}}
+              - {id: c, sheet: {rows: 4, cols: 6, punches: {B3: {sign: star, turned: 2}, B5: {sign: star, turned: 2}, C3: {sign: star}, C5: {sign: star}}}}
+              - {id: d, sheet: {rows: 4, cols: 6, punches: {A2: {sign: star}, A5: {sign: star}, C2: {sign: star}, C5: {sign: star}}}}
+            options_tap: false
+            goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [{cell: C5, sign: star}]}}
+          key: [option-b]
+        fork:
+          scene:
+            sheet: {rows: 4, cols: 6}
+            view: flat
+            operations:
+              paper: {lines: [h2, v3], unfold: true, shown: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 6, punches: {D1: {sign: heart}, D6: {sign: heart}}}}
+              - {id: b, sheet: {rows: 4, cols: 6, punches: {A1: {sign: heart}, A6: {sign: heart}, D1: {sign: heart}, D6: {sign: heart}}}}
+              - {id: c, sheet: {rows: 4, cols: 6, punches: {B3: {sign: heart}, B6: {sign: heart}, D3: {sign: heart}, D6: {sign: heart}}}}
+              - {id: d, sheet: {rows: 4, cols: 6, punches: {A1: {sign: heart, turned: 2}, A6: {sign: heart, turned: 2}, D1: {sign: heart}, D6: {sign: heart}}}}
+            goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [{cell: D6, sign: heart}]}}
+          key: [option-d]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Dana folds a sheet in half, and then again. She snips off the corner where both folds meet. What does the open sheet look like?
+            instruction: Tap the picture you think.
+            lines: ["Dana makes flags out of folded paper. Only one snip! Just guess — there is no score for this one."]
+            leading_question: Look for the snipped corner. Is it at the edge of the open sheet or in the middle?
+            view: {scene: riddle, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v2, lay: left}}}, {paper: {punch: {cell: C3}}}]}
+            hint: {handle: highlight, arguments: {parts: [C3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Dana folds a sheet in half, top onto bottom, and then left onto right. She punches a star through all the layers. What does the open sheet look like?
+            instruction: How many layers does the star go through? Choose in the tutor’s panel.
+            lines: ["First, count the layers. How many are there after both folds?"]
+            leading_question: After the first fold there are 2 layers. The second fold lays both of them over.
+            view: {scene: key, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: C5}}}], hidden: [option-a, option-b, option-c, option-d]}
+            hint: {handle: highlight, arguments: {parts: [C5]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: One fold makes 2 layers. Dana folded the sheet once more.
+                - text: "3"
+                  feedback: The second fold lays both layers over, not just one.
+                - text: "4"
+                  right: true
+                  feedback: "Yes: 2 layers, and 2 more laid on them. The star goes through all 4."
+                - text: "8"
+                  feedback: "8 layers need three folds. Count the folds again."
+          - stage: key
+            role: try
+            statement:
+              - text: Dana folds a sheet in half, top onto bottom, and then left onto right. She punches a star through all the layers. What does the open sheet look like?
+            instruction: "Open only the last fold: tap the button under the sheet."
+            lines: ["Now open the sheet, one fold at a time. The last fold opens first. Watch where the copy of the star is."]
+            leading_question: The button under the sheet opens the last fold. One tap is enough.
+            praise: Two stars now! The copy is as far from the fold as the first star, on the other side.
+            view: {scene: key, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: C5}}}], hidden: [option-a, option-b, option-c, option-d]}
+            hint: {handle: highlight, arguments: {parts: [unfold]}}
+            state:
+              state: {marks: {}, paper: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [C5], opened: 1}, option: null}
+              goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [{cell: C5, sign: star}], opened: 1}}
+              key: 4
+              wrong:
+                - state: {marks: {}, paper: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [C5], opened: 0}, option: null}
+                  text: "Tap “Open a fold” under the sheet: the left half goes back."
+                - state: {marks: {}, paper: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [C5], opened: 2}, option: null}
+                  text: Both folds are open. Tap the arrow beside the button and keep the first fold closed.
+              otherwise: Open the last fold, and only that one.
+          - stage: key
+            role: notice
+            statement:
+              - text: Dana folds a sheet in half, top onto bottom, and then left onto right. She punches a star through all the layers. What does the open sheet look like?
+            instruction: Look at the bottom half only. Tap each picture where it is wrong.
+            lines: ["One fold is open, so the bottom half is ready. Which two pictures already have it wrong?"]
+            leading_question: "Count squares from the fold in the middle: the same number on each side."
+            praise: "Yes: A has no copy across this fold, and in C the copy is too close to it."
+            view: {scene: key, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: C5}}}, {paper: {unfold: {}}}]}
+            hint: {handle: highlight, arguments: {parts: [C2, C5]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              wrong:
+                - {place: option-b, mark: cross_out, text: In B both bottom stars are second from the fold. Keep B for now.}
+                - {place: option-d, mark: cross_out, text: In D both bottom stars are second from the fold. Keep D for now.}
+                - {place: option-a, mark: none, text: "Look at A: is there a star on the left half?"}
+                - {place: option-c, mark: none, text: Look at C and count from the fold. Is the left star second too?}
+              otherwise: Look only at the bottom half for now.
+          - stage: key
+            role: record
+            statement:
+              - text: Dana folds a sheet in half, top onto bottom, and then left onto right. She punches a star through all the layers. What does the open sheet look like?
+            instruction: "Open the fold that is left: tap the button under the sheet."
+            lines: ["B and D are left. Only the top half can tell them apart, so open the first fold."]
+            leading_question: The top half still lies on the bottom one. The button takes it back up.
+            praise: Four stars! The top two are copies across the first fold.
+            view: {scene: key, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: C5}}}, {paper: {unfold: {}}}], hidden: [option-a, option-b, option-c, option-d]}
+            hint: {handle: highlight, arguments: {parts: [unfold]}}
+            state:
+              state: {marks: {}, paper: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [C5], opened: 2}, option: null}
+              goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [{cell: C5, sign: star}], opened: 2}}
+              key: 5
+              wrong:
+                - state: {marks: {}, paper: {folds: [{line: h2, lay: top}, {line: v3, lay: left}], punches: [C5], opened: 1}, option: null}
+                  text: "Tap “Open a fold” under the sheet: the top half goes back up."
+              otherwise: Open the fold that is still closed.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Dana folds a sheet in half, top onto bottom, and then left onto right. She punches a star through all the layers. What does the open sheet look like?
+            instruction: B or D? Tap the picture of the open sheet.
+            lines: ["Four stars! Two pictures are left. How far from the fold are the top stars, and which way up?"]
+            leading_question: The bottom stars are next to the fold. So their copies are next to it too, on the other side.
+            praise: B! Open the last fold and copy across it. Then open the first fold and copy all you have.
+            view: {scene: key, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: C5}}}, {paper: {unfold: {}}}, {paper: {unfold: {}}}]}
+            hint: {handle: highlight, arguments: {parts: [B2, B5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-b, option-d]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+                - {place: option-b, mark: loop}
+              wrong:
+                - {place: option-d, mark: loop, trap: true, text: "In D the top stars slid up. Across this fold a copy is just as close, and upside down."}
+              otherwise: "Look at the sheet: how far is each star from the first fold?"
+          - stage: fork
+            statement:
+              - text: Dana folds a new sheet the same way. She punches a heart in the corner where there is no fold. How many hearts will the open sheet have?
+            instruction: "Choose in the tutor’s panel: the sheet shows it."
+            lines: [Now the heart is far from both folds. What do you think?]
+            leading_question: How many layers lie in that corner? Each layer gets its own heart.
+            view: {scene: fork, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: D6}}}], hidden: [option-a, option-b, option-c, option-d]}
+            hint: {handle: highlight, arguments: {parts: [D6]}}
+            fork:
+              options:
+                - text: "Two: the fold gives one more"
+                  move: {paper: {unfold: {}}}
+                  trap: true
+                  feedback: Two so far, but the top half is still folded down. One more fold is left.
+                - text: "Four: one in every layer"
+                  move: {paper: {unfold: {folds: 2}}}
+                  right: true
+                  feedback: Four layers, four hearts. Each fold you open copies all the hearts you have.
+                - text: "One: she punched only once"
+                  feedback: One punch, but how many layers were under it?
+          - stage: fork
+            statement:
+              - text: Which picture shows Dana’s open sheet?
+            instruction: Tap the picture.
+            lines: [Both folds are open. Now find the picture. Look where each heart is and which way up it is.]
+            leading_question: The top half was folded down. Which way up are its hearts now?
+            praise: D! Four corners, four hearts, and the top two are upside down.
+            view: {scene: fork, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v3, lay: left}}}, {paper: {punch: {cell: D6}}}, {paper: {unfold: {folds: 2}}}]}
+            hint: {handle: highlight, arguments: {parts: [A6]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-a, option-b, option-c, option-d]
+              places:
+                - {place: option-d, mark: loop}
+              wrong:
+                - {place: option-a, mark: loop, text: A has only two hearts. Both folds are open now.}
+                - {place: option-b, mark: loop, text: Which way up are the top hearts in B? Look at the sheet.}
+                - {place: option-c, mark: loop, text: In C the hearts slid. Each copy is as far from the fold as its heart.}
+              otherwise: Find the picture that looks like the open sheet.
+  - task: mirror-and-turn-cells-teddy-mat
+  - task: mirror-and-turn-cells-puppet-curtain-holes
+  - task: mirror-and-turn-cells-toy-train-ticket
+  - task: mirror-and-turn-cells-wooden-block-print
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: nets, label: Nets and cubes}, {id: pieces, label: Pieces that fit together}, {id: mirror-and-turn, label: "Mirrors, folds and layers"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Which cube can be folded from this net?, signs: {class: nets}}
+                  - {id: th1, text: Which two pieces fit together to make a square?, signs: {class: pieces}}
+                  - {id: th2, text: A sheet is folded twice and a hole is punched. Which is the open sheet?, signs: {class: mirror-and-turn}}
+            choose: {}
+            goal: {signs: {sign: class, is: mirror-and-turn}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a sheet that is folded first and opened later.
+            praise: Yes! A sheet folded, then punched. And it asks how it looks when it is open.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: A net folds up into a cube — that is Nets and cubes. Here a flat sheet is opened again.}
+                - {state: {chosen: [th1]}, text: There pieces are put side by side — that is Pieces that fit together.}
+              otherwise: "Look again: which one has a sheet that is folded and opened?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet: {rows: 4, cols: 4}
+            view: flat
+            operations:
+              paper: {lines: [h2, v2], unfold: true, shown: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 4, punches: {A1: {sign: corner}, A4: {sign: corner, turned: 1}, D1: {sign: corner, turned: 3}, D4: {sign: corner, turned: 2}}}}
+              - {id: b, sheet: {rows: 4, cols: 4, punches: {C2: {sign: corner, turned: 1}, C3: {sign: corner}}}}
+              - {id: c, sheet: {rows: 4, cols: 4, punches: {B2: {sign: corner, turned: 2}, B3: {sign: corner, turned: 3}, C2: {sign: corner, turned: 1}, C3: {sign: corner}}}}
+            options_tap: false
+            goal: {paper_as: {folds: [{line: h2, lay: top}, {line: v2, lay: left}], punches: [{cell: C3, sign: corner}]}}
+          key: [option-c]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Dana folds a sheet in half, and then again. She snips off the corner where both folds meet. What does the open sheet look like?
+            instruction: Cross out each picture that does not fit. The one left gets a ring.
+            lines: ["Dana’s sheet from the riddle! Open one fold at a time in your head, and tap away the pictures that do not fit."]
+            leading_question: "Open the last fold: two snips meet at the fold. Now the other fold."
+            praise: "Yes: C is left."
+            view: {scene: box, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v2, lay: left}}}, {paper: {punch: {cell: C3}}}]}
+            hint: {handle: highlight, arguments: {parts: [C3]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-b, mark: cross_out}
+              lays:
+                - {place: option-c, mark: loop}
+              wrong:
+                - {place: option-c, mark: cross_out, text: Open one fold at a time from the snipped corner. What do the four snips make?}
+                - {place: option-a, mark: none, text: In A the outer corners are gone. Was the snip at an outer corner or where the folds meet?}
+                - {place: option-b, mark: none, text: B shows one fold open. Open the other fold as well.}
+              otherwise: Open the last fold first, then the other.
+          - stage: box
+            lines: [Why C? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{paper: {fold: {line: h2, lay: top}}}, {paper: {fold: {line: v2, lay: left}}}, {paper: {punch: {cell: C3}}}]}
+            fork:
+              options:
+                - text: She snipped only once, so there is one cut
+                  feedback: One snip, but how many layers did it go through?
+                - text: "That corner is the middle of the sheet: four layers, four snips, one hole"
+                  right: true
+                  feedback: "That’s it: open one fold, copy the cut, then open the next."
+                - text: The corners of the sheet were cut off
+                  feedback: "Look at C: are its four corners still there?"
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: open one fold, copy the cut, then open the next."

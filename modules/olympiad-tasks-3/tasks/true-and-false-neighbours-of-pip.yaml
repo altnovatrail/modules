@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-neighbours-of-pip
+statement:
+  - text: Who are the liars?
+  - picture: pictures/true-and-false-neighbours-of-pip.png
+    alt: "4 people in a row, left to right: Nur, a girl; Sol, a boy; Pip, a girl; Teo, a boy. Each is a knight, who always tells the truth, or a liar, who always lies. Nur says: \"Pip is a liar.\" Sol says: \"At least one of my neighbours is a knight.\" Pip says: \"All my neighbours are liars.\" Teo says: \"Pip is a knight.\""
+    width: 424
+    height: 349
+unknown: Which of the four are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Pip
+          - Nur and Sol
+          - Sol and Teo
+          - Nur, Sol and Teo
+          - Pip and Teo
+        check:
+          kind: choice
+          key: Pip and Teo
+          trap_values:
+            - value: Pip
+              trap: wrong-denial
+              text: Must both neighbours of Pip be knights then?
+            - value: Nur and Sol
+              trap: answered-other-question
+              text: Look for the liars, not the knights.
+            - value: Sol and Teo
+              trap: one-clue-only
+              text: Pip says so. Now look at Teo.
+            - value: Nur, Sol and Teo
+              trap: trusted-a-liar
+              text: Then would Teo be right about Pip?
+    simpler_case: Lia, Sam and Ugo sit in a row, in this order. Each always tells the truth or always lies. Lia says that Sam lies. Sam says that both of his neighbours lie. Ugo says that Sam tells the truth. Who lies?
+leading_question: Which two children speak about Pip, and do they agree?
+techniques:
+  - suppose-and-check
+  - sure-first
+leak_phrases:
+  - Pip and Teo are liars
+  - Nur and Sol are knights
+  - Pip is lying
+solution:
+  - text: "Suppose Pip is a knight. Then all her neighbours are liars, so Teo is a liar. But Teo says that Pip is a knight, and that would be true. A liar cannot say it. So Pip is a liar. Teo says that Pip is a knight. That is false, so Teo is a liar too. Nur says that Pip is a liar. That is true, so Nur is a knight. Sol has Nur, a knight, beside him. So Sol tells the truth and is a knight. Check Pip: her neighbours are not all liars, for Sol is a knight. So what she says is false. The liars are Pip and Teo."
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 3

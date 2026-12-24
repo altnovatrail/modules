@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rules.tasks.json:
+# edit the source and build again, never this file.
+id: rules-machine-lars-hundreds-back
+statement:
+  - text: A number travels through all the boxes of Lars's machine. With which number does this journey start?
+  - picture: pictures/rules-machine-lars-hundreds-back.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that adds 140 (+140); then a box that divides by 6 (÷6); then a box that multiplies by 3 (×3); 150 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 371
+    height: 206
+unknown: The number that goes into the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "160"
+          trap_values:
+            - value: "300"
+              trap: stopped-early
+              text: One more box is still to undo.
+            - value: "760"
+              trap: skipped-a-step
+              text: The last box changed the number too.
+            - value: "440"
+              trap: not-undone
+              text: To undo adding, do the opposite.
+            - value: "260"
+              trap: missed-carry
+              text: Look again at the hundred you opened.
+    simpler_case: Mina thinks of a number. She adds 10 to it. Then she divides by 5, and then she multiplies by 2. She gets 12. Which number did she think of?
+leading_question: Which box did the number leave just before the end?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - one hundred and sixty
+solution:
+  - text: "Go back from 150, one box at a time. The last box multiplied by 3, so divide: 150 ÷ 3 = 50. The middle box divided by 6, so multiply: 50 × 6 = 300. The first box added 140, so take it away: 300 − 140 = 160. Check: 160 + 140 = 300, 300 ÷ 6 = 50, and 50 × 3 = 150. The journey starts with 160."
+  - picture: pictures/rules-machine-lars-hundreds-back-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 160 goes in; first a box that adds 140 (+140), and the tile after it shows 300; then a box that divides by 6 (÷6), and the tile after it shows 50; then a box that multiplies by 3 (×3); 150 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 367
+    height: 206
+skills:
+  primary:
+    - rules
+band: grade-3
+difficulty: 4

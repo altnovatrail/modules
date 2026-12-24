@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-of-times
+statement:
+  - text: Zoe builds a times wall. She multiplies the numbers on two bricks side by side. She writes the answer on the brick above them. Which number goes on the top brick?
+  - picture: pictures/number-puzzles-wall-of-times.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 2, empty, 5. The 2nd row from the bottom: 8, empty. The top brick: ?."
+    width: 264
+    height: 162
+unknown: The number on the top brick.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "160"
+          trap_values:
+            - value: "40"
+              trap: shared-once
+              text: The middle brick helps both bricks above it.
+            - value: "20"
+              trap: stopped-early
+              text: That brick is just under the top.
+            - value: "16"
+              trap: missed-carry
+              text: The second brick holds tens. Look again.
+            - value: "4"
+              trap: stopped-early
+              text: That is the empty brick at the bottom.
+    simpler_case: In a small wall, two numbers side by side are multiplied, and the answer goes above them. The bottom row is 2, a hidden number and 1. The number above the first two is 6. Which number is at the top?
+leading_question: Which two bricks does the brick with 8 stand on?
+techniques:
+  - work-backwards
+leak_phrases:
+  - one hundred and sixty
+solution:
+  - text: "The brick with 8 stands on 2 and the empty brick. 2 × 4 = 8, so the empty brick at the bottom is 4. The empty brick of the middle row is 4 × 5 = 20. The top brick is 8 × 20 = 160. The top brick is 160."
+  - picture: pictures/number-puzzles-wall-of-times-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 2, 4, 5. The 2nd row from the bottom: 8, 20. The top brick: 160 on yellow."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 3

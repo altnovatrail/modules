@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-big-wheel-september-to-october
+statement:
+  - text: A big wheel opened in the park on Monday 8 September. September has 30 days. The wheel closed on 8 October of the same year. On which day of the week did it close?
+givens:
+  - The wheel opened on Monday 8 September
+  - September has 30 days
+  - It closed on 8 October of the same year
+unknown: The day of the week when the big wheel closed.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Monday
+          - Saturday
+          - Tuesday
+          - Wednesday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Friday
+              trap: quotient-for-rest
+              text: Count on by the days left, not weeks.
+            - value: Monday
+              trap: month-length
+              text: September is longer than four whole weeks.
+            - value: Saturday
+              trap: reversed-relation
+              text: October comes after September. Count on.
+            - value: Tuesday
+              trap: off-by-one
+              text: Look again at how many days are left.
+    simpler_case: Dev washed his dog on a Tuesday. He washed it again 9 days later. On which day of the week was that?
+leading_question: How many days are there from 8 September to 8 October?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Wednesday
+  - on a Wednesday
+solution:
+  - text: "From 8 September to 8 October there are 30 days, for September has 30 days. 4 × 7 = 28, so 30 days are 4 whole weeks and 2 days. After the 4 weeks it is Monday again. Two days after Monday is Wednesday. The wheel closed on Wednesday."
+  - picture: pictures/calendar-big-wheel-september-to-october-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: September, 8, Monday. Sheet 2: October, 8, Wednesday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 1

@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-album-one-stamp-a-page
+statement:
+  - text: Every page of Leo's thick album holds one stamp. You can see the stamps of pages 1 to 10. The order of the stamps never changes. What is on the stamp of page 147?
+  - picture: pictures/remainders-album-one-stamp-a-page.png
+    alt: "10 things in a row, from left to right: a rocket, a shell, a crown, a bell, a cactus, a rocket, a shell, a crown, a bell, a cactus."
+    width: 656
+    height: 76
+givens:
+  - each page has one stamp
+  - the order of the stamps never changes
+  - the question is about page 147
+unknown: What the stamp of page 147 shows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Rocket
+          - Crown
+          - Bell
+          - Cactus
+          - Shell
+        check:
+          kind: choice
+          key: Shell
+          trap_values:
+            - value: Rocket
+              trap: off-by-one
+              text: Count the pages left over once more.
+            - value: Crown
+              trap: wrong-rule
+              text: How many stamps come before the next rocket?
+            - value: Bell
+              trap: quotient-for-rest
+              text: Go on by the pages left over.
+            - value: Cactus
+              trap: stopped-early
+              text: Whole parts end here. Some pages are left.
+    simpler_case: "Bowls stand in a row: red, white, blue, green, then the same four again, and so on. What colour is the 11th bowl?"
+leading_question: On which page does the rocket come for the second time?
+techniques:
+  - whole-parts-off
+  - point
+leak_phrases:
+  - shows a shell
+  - has a shell
+  - shell on page 147
+solution:
+  - text: "The stamps rocket, shell, crown, bell and cactus come again and again: a part has 5 pages. 100 pages are 20 whole parts and 45 pages are 9 whole parts, so page 145 ends a part. 2 pages are left over. Page 146 has a rocket, and page 147 has a shell. The stamp of page 147 shows a shell."
+  - picture: pictures/remainders-album-one-stamp-a-page-solution.png
+    alt: "5 things in a row, from left to right: a rocket (146), a shell (147), a crown (148), a bell (149), a cactus (150)."
+    width: 353
+    height: 108
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 2

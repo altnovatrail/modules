@@ -109,6 +109,13 @@ export function passedAI(task: SourceTask): SourceTask {
   return { ...task, gates: { blind: gate, originality: gate } };
 }
 
+/** Hold the module of the source to G17 too, as gates.json of a module does. */
+export function heldToHelp(source: string): void {
+  const path = join(source, "gates.json");
+  const thresholds = JSON.parse(readFileSync(path, "utf8"));
+  writeFileSync(path, JSON.stringify({ ...thresholds, help_read: true }));
+}
+
 /** A new temporary folder, removed after the test. */
 export function temporary(t: { after: (fn: () => void) => void }): string {
   const folder = mkdtempSync(join(tmpdir(), "tasks-test-"));

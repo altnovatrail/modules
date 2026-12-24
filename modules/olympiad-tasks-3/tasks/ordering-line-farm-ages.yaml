@@ -1,0 +1,82 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind line, the twin of
+# the topic's task ordering-farm-ages-second-oldest: the widget draws the five places of the line,
+# the oldest first, as the statement says, and the five animals to choose from. The row has no cell
+# for “It cannot be told”, which is an option beside the sheet. The child draws on the sheet for
+# their own work, nothing of it is checked, and the answer is an option tapped beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: ordering-line-farm-ages
+statement:
+  - text: Five farm animals are all of different ages. They stand in a line, the oldest first. The goat is younger than the cow. The sheep is older than the horse. The goat is older than the hen. The cow is younger than the horse. Which animal is the second oldest?
+givens:
+  - The goat is younger than the cow
+  - The sheep is older than the horse
+  - The goat is older than the hen
+  - The cow is younger than the horse
+unknown: Which animal is the second oldest.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 5
+      first: 1
+      things:
+        cow: {picture: cow, name: Cow}
+        goat: {picture: goat, name: Goat}
+        hen: {picture: hen, name: Hen}
+        horse: {picture: horse, name: Horse}
+        sheep: {picture: sheep, name: Sheep}
+      holds: ["?", "?", "?", "?", "?"]
+      box: [cow, goat, hen, horse, sheep]
+      clues:
+        - {id: cow-goat, before: [cow, goat]}
+        - {id: sheep-horse, before: [sheep, horse]}
+        - {id: goat-hen, before: [goat, hen]}
+        - {id: horse-cow, before: [horse, cow]}
+    operations: {choose: {}}
+    goal: {order: {who: 2}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Cow, Goat, Horse, Sheep, It cannot be told]
+        check:
+          kind: choice
+          key: Horse
+          option_keys:
+            - {option: Cow, key: [box-cow]}
+            - {option: Goat, key: [box-goat]}
+            - {option: Horse, key: [box-horse]}
+            - {option: Sheep, key: [box-sheep]}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: Sheep
+              trap: off-by-one
+              text: The sheep is the oldest of all.
+            - value: Cow
+              trap: reversed-relation
+              text: Who is older, the horse or the cow?
+            - value: Goat
+              trap: wrong-end
+              text: Count from the oldest, not from the youngest.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Look for an animal that two clues name.
+    simpler_case: Three trees grow in a garden. The pear tree is older than the apple tree. The plum tree is younger than the apple tree. Which tree is the second oldest?
+leading_question: Which clues speak of the cow, and what do they say?
+techniques:
+  - chain
+class: put-in-order
+leak_phrases:
+  - the horse is the second oldest
+  - the second oldest is the horse
+  - sheep, horse, cow
+solution:
+  - text: "Put the older animal first. The goat is younger than the cow: cow, goat. The goat is older than the hen: cow, goat, hen. The cow is younger than the horse: horse, cow, goat, hen. The sheep is older than the horse: sheep, horse, cow, goat, hen. The sheep is the oldest. The horse is the second oldest."
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 2

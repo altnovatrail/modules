@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { topicOfFile } from "../source.ts";
-import { BALANCE_IDEA, gatedSource, MADE, passedAI, sourceTask } from "../testing.ts";
+import { BALANCE_IDEA, gatedSource, heldToHelp, MADE, passedAI, sourceTask } from "../testing.ts";
 import { type Drawings, fingerprint, MEDIA, readView } from "./view.ts";
 
 const scene = (tilt: string) => ({
@@ -64,12 +64,12 @@ test("a task is shown as the learner sees it, with what the author judges it by"
   );
   assert.equal(shown.pictures.length, 1);
   const [picture] = shown.pictures;
-  assert.equal(picture!.url, `${MEDIA}pictures/pear-apple.png?text=${shown.digest.slice(0, 12)}`);
+  const png = view.pictures.get(`${MEDIA}pictures/pear-apple.png`)!;
+  const bytes = createHash("sha256").update(png).digest("hex");
+  assert.equal(picture!.url, `${MEDIA}pictures/pear-apple.png?png=${bytes.slice(0, 12)}`);
   assert.match(picture!.alt, /pear/);
   assert.ok(picture!.width > 0 && picture!.height > 0);
-  assert.ok(
-    view.pictures.get(`${MEDIA}pictures/pear-apple.png`)!.subarray(1, 4).equals(Buffer.from("PNG")),
-  );
+  assert.ok(png.subarray(1, 4).equals(Buffer.from("PNG")));
   assert.deepEqual(shown.solutionPictures, []);
   assert.deepEqual(shown.solver, {
     name: "balance",
@@ -147,9 +147,13 @@ test("a task twice is shown once, and the pictures of a text already drawn are n
     ["pear-apple"],
   );
   assert.equal(drawings.size, 1);
-  const kept = drawings.get(digestOf(task));
+  const kept = drawings.get(`wide ${digestOf(task)}`);
   readView(source, module, {}, drawings);
-  assert.equal(drawings.get(digestOf(task)), kept);
+  assert.equal(drawings.get(`wide ${digestOf(task)}`), kept);
+  // The same text on another sheet is another drawing.
+  writeFileSync(join(source, "pictures.json"), '{ "sheet": "narrow" }');
+  readView(source, module, {}, drawings);
+  assert.equal(drawings.size, 2);
 });
 
 test("a source whose verdicts cannot be read is no view, only its problems", (t) => {
@@ -240,6 +244,21 @@ test("the gates AI runs are shown with their results on the present text, and a 
     [
       [null, null],
       [null, null],
+    ],
+  );
+});
+
+test("G17 is shown where gates.json holds the module to it", (t) => {
+  const { source, module } = gatedSource(t, { balance: [passedAI(sourceTask())] });
+  heldToHelp(source);
+  assert.deepEqual(
+    readView(source, module)
+      .tasks.get("pear-apple")!
+      .ai.map((a) => [a.gate, a.result?.passed ?? null]),
+    [
+      ["G10", true],
+      ["G11", true],
+      ["G17", null],
     ],
   );
 });

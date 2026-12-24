@@ -1,0 +1,690 @@
+[
+  {
+    "id": "rules-machine-zuri-share-then-add",
+    "topic": "rules",
+    "difficulty": 1,
+    "statement": "Zuri's machine changes a number in two steps, one box after the other. Which number belongs in the last tile?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷6",
+            "+47"
+          ],
+          "values": [
+            54,
+            null,
+            "?"
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "output"
+    },
+    "options": [
+      {
+        "number": 46
+      },
+      {
+        "number": 55
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 56
+      },
+      {
+        "number": 57
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "missed-carry",
+        "text": "Look again at the ten the ones make."
+      },
+      {
+        "trap": "times-slip",
+        "text": "Check the sharing in the first box."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The number still goes through the last box."
+      },
+      null,
+      {
+        "trap": "times-slip",
+        "text": "Check the first box by multiplying back."
+      }
+    ],
+    "solution": "54 goes into the first box: 54 ÷ 6 = 9. Then 9 goes into the second box: 9 + 47 = 56. The number in the last tile is 56.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷6",
+            "+47"
+          ],
+          "values": [
+            54,
+            9,
+            56
+          ]
+        }
+      ]
+    },
+    "unknown": "The number in the last tile of the machine.",
+    "leading_question": "Which box does the number go through first, and what does that box do?",
+    "simpler_case": "A machine has two boxes. The first divides by 4, and the second adds 10. Emil puts in 20. Which number comes out?",
+    "techniques": [
+      "point"
+    ],
+    "leak_phrases": [
+      "fifty-six"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "a4c24c4c4c558c67c7cc7036210218f256cbba5c37c21725be7430c964cbdbd5",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "2c10bfcd1a44dbb5b686dae233fdda3ddff0bd06a1a75fd3717602d6764088b0",
+        "note": "chose D, the key is D: 54 ÷ 6 = 9, then 9 + 47 = 56.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "2c10bfcd1a44dbb5b686dae233fdda3ddff0bd06a1a75fd3717602d6764088b0",
+        "note": "the simpler case's answer: 15"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "2c10bfcd1a44dbb5b686dae233fdda3ddff0bd06a1a75fd3717602d6764088b0",
+        "note": "original; tone: ok; A common two-box machine run forwards, with its own boxes and numbers."
+      }
+    }
+  },
+  {
+    "id": "rules-beads-suri-card-four-steps",
+    "topic": "rules",
+    "difficulty": 2,
+    "statement": "The picture shows Suri's beads before the first step. How many beads are there in the row after 4 steps?",
+    "scene": {
+      "kind": "states",
+      "rules": [
+        {
+          "from": [
+            {
+              "ball": "orange"
+            }
+          ],
+          "to": [
+            {
+              "ball": "orange"
+            },
+            {
+              "ball": "purple"
+            },
+            {
+              "ball": "purple"
+            }
+          ]
+        }
+      ],
+      "mode": "all",
+      "kept": true,
+      "word": [
+        {
+          "ball": "orange"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "orange"
+        },
+        {
+          "ball": "orange"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "length-after",
+      "steps": 4
+    },
+    "options": [
+      {
+        "number": 22
+      },
+      {
+        "number": 28
+      },
+      {
+        "number": 12
+      },
+      {
+        "number": 24
+      },
+      {
+        "number": 34
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "There is one more step to do."
+      },
+      null,
+      {
+        "trap": "changed-one-only",
+        "text": "Every orange bead changes in each step."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Count the beads of the first row too."
+      },
+      {
+        "trap": "times-slip",
+        "text": "Check how many new beads all steps bring."
+      }
+    ],
+    "solution": "In a step, each orange bead stays and brings 2 new purple beads. The purple beads stay as they are. So there are always 3 orange beads, and every step brings 3 × 2 = 6 new beads. The row starts with 4 beads. After the first step it has 4 + 6 = 10 beads, as the picture shows. Then it has 16, 22 and 28 beads. After 4 steps there are 28 beads.",
+    "solution_scene": {
+      "kind": "states",
+      "strip": [
+        {
+          "ball": "orange"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "orange"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "orange"
+        },
+        {
+          "ball": "purple"
+        },
+        {
+          "ball": "purple"
+        }
+      ]
+    },
+    "unknown": "How many beads the row has after 4 steps.",
+    "leading_question": "Which beads change in a step, and which beads just stay?",
+    "simpler_case": "Noam has a row of one red bead and one white bead. In each step, every red bead turns into a red bead and a white bead. White beads stay. How many beads are there after 3 steps?",
+    "techniques": [
+      "make-a-table",
+      "look-for-pattern"
+    ],
+    "leak_phrases": [
+      "28 beads",
+      "twenty-eight"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "a4c24c4c4c558c67c7cc7036210218f256cbba5c37c21725be7430c964cbdbd5",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b525b8932873630a63d6a2f2f0f9c772eb4dfe81b54aaf5347dff33ff99085f8",
+        "note": "chose B, the key is B: Each of the 3 orange beads stays orange and brings 2 purple ones, so every step adds 6 beads: 4 + 4 × 6 = 28.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b525b8932873630a63d6a2f2f0f9c772eb4dfe81b54aaf5347dff33ff99085f8",
+        "note": "the simpler case's answer: 5"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "b525b8932873630a63d6a2f2f0f9c772eb4dfe81b54aaf5347dff33ff99085f8",
+        "note": "original; tone: ok; A common type, a replacement rule followed for some steps; no one problem is retold."
+      }
+    }
+  },
+  {
+    "id": "rules-chairs-hall-rows-at-first",
+    "topic": "rules",
+    "difficulty": 3,
+    "statement": "Now there are 48 chairs in the hall. Before that, some children carried 24 chairs out into the garden. At first, all the chairs stood in the hall in rows, with 8 chairs in each row. How many rows of chairs were there at first?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "×8",
+            "-24"
+          ],
+          "values": [
+            "?",
+            null,
+            48
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "48 chairs are in the hall now",
+      "24 chairs were carried out",
+      "8 chairs stood in each row"
+    ],
+    "options": [
+      {
+        "number": 6
+      },
+      {
+        "number": 30
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 3
+      },
+      {
+        "number": 72
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "Think of the chairs in the garden too."
+      },
+      {
+        "trap": "undid-from-the-start",
+        "text": "First undo what happened last."
+      },
+      null,
+      {
+        "trap": "not-undone",
+        "text": "Going back, the garden chairs come back in."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That counts chairs. The question asks for rows."
+      }
+    ],
+    "solution": "Go back from the end. The last thing was that 24 chairs were carried out, so put them back: 48 + 24 = 72 chairs. They stood 8 in a row, so share 72 into eights: 72 ÷ 8 = 9 rows. Check: 9 × 8 = 72, and 72 − 24 = 48. At first there were 9 rows.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "×8",
+            "-24"
+          ],
+          "values": [
+            9,
+            72,
+            48
+          ]
+        }
+      ]
+    },
+    "unknown": "How many rows of chairs there were at first.",
+    "leading_question": "Were there more chairs or fewer chairs in the hall before the children carried some out?",
+    "simpler_case": "Some bags hold 5 nuts each. Rumi tips all the nuts into a bowl and eats 4 of them. Now 16 nuts are in the bowl. How many bags were there?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "9 rows",
+      "nine rows"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "a4c24c4c4c558c67c7cc7036210218f256cbba5c37c21725be7430c964cbdbd5",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "29ddd6b28e745d3fda15bad8f67dc8d66dd7815824cd12ce1f1f21ad27217412",
+        "note": "chose C, the key is C: Put the 24 chairs back: 48 + 24 = 72 chairs at first, 72 ÷ 8 = 9 rows.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "29ddd6b28e745d3fda15bad8f67dc8d66dd7815824cd12ce1f1f21ad27217412",
+        "note": "the simpler case's answer: 4"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "29ddd6b28e745d3fda15bad8f67dc8d66dd7815824cd12ce1f1f21ad27217412",
+        "note": "original; tone: ok; A common story to undo from its end; the story and the numbers are not the idea's example."
+      }
+    }
+  },
+  {
+    "id": "rules-machine-ilse-hidden-box-third-number",
+    "topic": "rules",
+    "difficulty": 4,
+    "statement": "Ilse used her machine two times, first for one number and then for another. A sticker hides what the first box does, but that box does the same thing every time. Now Ilse puts in the number 9. Which number comes out?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "?",
+            "+15"
+          ],
+          "values": [
+            4,
+            null,
+            39
+          ],
+          "label": "1",
+          "color": "blue"
+        },
+        {
+          "ops": [
+            "?",
+            "+15"
+          ],
+          "values": [
+            7,
+            null,
+            57
+          ],
+          "label": "2",
+          "color": "blue"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "output",
+      "both": true
+    },
+    "givens": {
+      "input": 9
+    },
+    "options": [
+      {
+        "number": 69
+      },
+      {
+        "number": 44
+      },
+      {
+        "number": 59
+      },
+      {
+        "number": 63
+      },
+      {
+        "number": 54
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "one-clue-only",
+        "text": "Try your hidden box on the second number."
+      },
+      {
+        "trap": "one-clue-only",
+        "text": "Try your hidden box on the first number."
+      },
+      {
+        "trap": "times-slip",
+        "text": "Check your times table fact once more."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The number still goes through the last box."
+      }
+    ],
+    "solution": "Undo the last box both times. 39 − 15 = 24, so the hidden box turns 4 into 24. 57 − 15 = 42, so it turns 7 into 42. Adding 20 fits 4 and 24, but 7 + 20 is only 27. Multiplying by 6 fits both: 4 × 6 = 24 and 7 × 6 = 42. Now run 9 through the machine: 9 × 6 = 54, and 54 + 15 = 69. The number 69 comes out.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "×6",
+            "+15"
+          ],
+          "values": [
+            9,
+            54,
+            69
+          ]
+        }
+      ]
+    },
+    "unknown": "The number that comes out when 9 goes in.",
+    "leading_question": "Which of the two boxes can you already undo?",
+    "simpler_case": "A secret rule does the same thing to every number. It turns 2 into 10, and it turns 3 into 15. What does it turn 4 into?",
+    "techniques": [
+      "look-for-pattern",
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "sixty-nine",
+      "multiplies by 6"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "a4c24c4c4c558c67c7cc7036210218f256cbba5c37c21725be7430c964cbdbd5",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7b07a6f0009fd4f18d90cddf972ebdfbd0e594f823aa5181a804a3f16cd46cda",
+        "note": "chose A, the key is A: Before +15 the numbers were 24 and 42, so the hidden box turns 4 into 24 and 7 into 42: it is ×6. Then 9 × 6 = 54 and 54 + 15 = 69.; reading: ok; the words say a sticker, the picture shows a dashed box with a question mark, which misleads no one"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7b07a6f0009fd4f18d90cddf972ebdfbd0e594f823aa5181a804a3f16cd46cda",
+        "note": "the simpler case's answer: 20"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "7b07a6f0009fd4f18d90cddf972ebdfbd0e594f823aa5181a804a3f16cd46cda",
+        "note": "original; tone: ok; Its number pairs and boxes are not those of the idea."
+      }
+    }
+  },
+  {
+    "id": "rules-geese-lake-three-mornings",
+    "topic": "rules",
+    "difficulty": 5,
+    "statement": "Each morning the geese on a lake make two equal groups. One group flies away and the other stays. Then 20 new geese land on the lake. After the third morning there are 60 geese on the lake. How many geese were there before the first morning?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "+20",
+            "÷2",
+            "+20",
+            "÷2",
+            "+20"
+          ],
+          "values": [
+            "?",
+            null,
+            null,
+            null,
+            null,
+            null,
+            60
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "Two equal groups each morning",
+      "One group flies away",
+      "Then 20 new geese land",
+      "60 geese after the third morning"
+    ],
+    "options": [
+      {
+        "number": 80
+      },
+      {
+        "number": 340
+      },
+      {
+        "number": 480
+      },
+      {
+        "number": 120
+      },
+      {
+        "number": 200
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "That goes back only one morning."
+      },
+      {
+        "trap": "undid-from-the-start",
+        "text": "The new geese came last. Undo them first."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Think of the new geese each morning too."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Count the mornings you have gone back."
+      },
+      null
+    ],
+    "solution": "Go back one morning at a time. Each time, first take away the 20 new geese, then double, because the group that flew away was as big as the group that stayed. Third morning: 60 − 20 = 40, and 40 × 2 = 80. Second morning: 80 − 20 = 60, and 60 × 2 = 120. First morning: 120 − 20 = 100, and 100 × 2 = 200. Before the first morning there were 200 geese.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "+20",
+            "÷2",
+            "+20",
+            "÷2",
+            "+20"
+          ],
+          "values": [
+            200,
+            100,
+            120,
+            60,
+            80,
+            40,
+            60
+          ]
+        }
+      ]
+    },
+    "unknown": "How many geese were on the lake before the first morning.",
+    "leading_question": "What was the very last thing that happened on the third morning?",
+    "simpler_case": "Each morning Leni shares all her shells equally between two boxes and gives one box to a friend. Each afternoon she finds 3 more shells. After the second afternoon she has 7 shells. How many shells did she have before the first morning?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "200 geese",
+      "two hundred"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "267976f15966be483769b69d90a3516e9e624ede4e075550ffc7ce77be3cfdcc",
+      "idea": "a4c24c4c4c558c67c7cc7036210218f256cbba5c37c21725be7430c964cbdbd5",
+      "date": "2026-12-24"
+    },
+    "gates": {
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "a4deb8ee6b50bfc867efd734d432000017352e2c7061286a244f89444e616543",
+        "note": "chose E, the key is E: Going back from 60: take off the 20 that landed and double, three times: 60 -> 40 -> 80, 80 -> 60 -> 120, 120 -> 100 -> 200. Forward check: 200 -> 100+20=120 -> 60+20=80 -> 40+20=60.; reading: ok"
+      },
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "a4deb8ee6b50bfc867efd734d432000017352e2c7061286a244f89444e616543",
+        "note": "the simpler case's answer: 10"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-24",
+        "digest": "a4deb8ee6b50bfc867efd734d432000017352e2c7061286a244f89444e616543",
+        "note": "original; tone: ok; Of the family of the old puzzle of geese that land by halves on lakes, but with another rule, story and numbers; the idea's pot doubles and loses, this lake halves and gains; no other task of the topic runs rounds."
+      }
+    }
+  }
+]

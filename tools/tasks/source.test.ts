@@ -3,6 +3,7 @@ import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { checkTask } from "@altnovatrail/picture-kit";
+import { loadPool } from "./gates/load.ts";
 import {
   byCode,
   choicesOf,
@@ -17,7 +18,14 @@ import {
   topicFiles,
   topicOfFile,
 } from "./source.ts";
-import { made, mirrorTask, sourceTask, BALANCE as TESTING_BALANCE, temporary } from "./testing.ts";
+import {
+  gatedSource,
+  made,
+  mirrorTask,
+  sourceTask,
+  BALANCE as TESTING_BALANCE,
+  temporary,
+} from "./testing.ts";
 
 const BALANCE = TESTING_BALANCE.all;
 
@@ -124,15 +132,16 @@ test("a task's picture options are its choices, in the order of their letters", 
 test("the schema refuses a copy of the options in the question or the givens", () => {
   for (const member of ["among", "choices", "option", "options"]) {
     const asked = sourceTask({ question: { ask: "heaviest", [member]: [] } });
-    assert.match(
-      problemsOf(asked).join("\n"),
-      /\/0\/question: property name must be valid/,
-      member,
-    );
+    const refused =
+      member === "among"
+        ? /\/0\/question\/among: must be integer/
+        : /\/0\/question: property name must be valid/;
+    assert.match(problemsOf(asked).join("\n"), refused, member);
     const given = sourceTask({ givens: { [member]: [] } });
     assert.match(problemsOf(given).join("\n"), /\/0\/givens: property name must be valid/, member);
   }
   assert.deepEqual(problemsOf(sourceTask({ givens: { weights: [1] } })), []);
+  assert.deepEqual(problemsOf(sourceTask({ question: { ask: "shared-left", among: 6 } })), []);
 });
 
 test("a source is its topics' tasks, each in the file of its topic", (t) => {
@@ -198,6 +207,32 @@ test("an ID is the source's once, a reference task's or another's, and a referen
 test("a source with no topics has no tasks", (t) => {
   const { source } = made(t, {});
   assert.deepEqual(readSource(source).tasks, []);
+});
+
+test("pictures.json names the sheet every task's pictures are drawn for, and nothing else", (t) => {
+  const { source, module } = gatedSource(t, { balance: [sourceTask()] });
+  assert.equal(readSource(source).tasks[0]!.sheet, undefined);
+  const file = join(source, "pictures.json");
+  writeFileSync(file, '{ "sheet": "narrow" }');
+  assert.equal(readSource(source).tasks[0]!.sheet, "narrow");
+  assert.equal(loadPool(source, module).entries[0]!.sheet, "narrow");
+  for (const wrong of [
+    '{ "sheet": "phone" }',
+    '{ "sheet": "wide", "zoom": 3 }',
+    "{}",
+    "null",
+    "[]",
+  ]) {
+    writeFileSync(file, wrong);
+    assert.equal(
+      refused(source),
+      "pictures.json: must hold sheet alone, one of wide, narrow",
+      wrong,
+    );
+    assert.throws(() => loadPool(source, module), SourceError);
+  }
+  writeFileSync(file, "{");
+  assert.match(refused(source), /^pictures\.json: /);
 });
 
 function refused(source: string): string {

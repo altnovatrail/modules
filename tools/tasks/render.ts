@@ -42,8 +42,9 @@ export function rasterise(svg: string): { png: Buffer; width: number; height: nu
 }
 
 /**
- * A scene drawn as PNG, in the language say names, English by default. picture-kit checks it first
- * and throws its SceneError, with every problem, for a scene its kind refuses.
+ * A scene drawn as PNG, in the language and for the sheet say names, English and a wide one by
+ * default. picture-kit checks it first and throws its SceneError, with every problem, for a scene its
+ * kind refuses.
  */
 export function draw(scene: unknown, say?: Say): Picture {
   const { svg, alt } = render(scene, noto, say);

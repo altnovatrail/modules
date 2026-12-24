@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-cloakroom-shelf
+statement:
+  - text: Sofia tidies the shelf by the door. Every row of the shelf has one hat, one scarf, one boot and one umbrella. So does every column. What goes at the question mark?
+  - picture: pictures/rows-and-columns-cloakroom-shelf.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, an umbrella, empty, empty. Row 2 from the left: an umbrella, empty, a scarf, empty. Row 3 from the left: a boot, empty, empty, an umbrella. Row 4 from the left: empty, a hat, ?, a boot."
+    width: 302
+    height: 302
+givens:
+  - Every row has each thing once
+  - Every column has each thing once
+unknown: The thing at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Hat
+          - Scarf
+          - Boot
+          - Umbrella
+          - It cannot be told
+        check:
+          kind: choice
+          key: Umbrella
+          trap_values:
+            - value: Hat
+              trap: one-clue-only
+              text: It fits the column. Look along the row.
+            - value: Scarf
+              trap: half-checked
+              text: It fits the row. Look up its column.
+            - value: Boot
+              trap: ignored-condition
+              text: That row has a boot already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Look along the row, then up the column.
+    simpler_case: A window has three rows and three columns of pictures. Every row and every column has a sun, a moon and a star once. An empty place has a moon in its row and a star in its column. Which picture goes there?
+leading_question: What is already in the row of the question mark?
+techniques:
+  - mark-off
+  - start-where-one-fits
+leak_phrases:
+  - the umbrella goes
+  - an umbrella goes
+  - it needs an umbrella
+  - the umbrella is missing
+solution:
+  - text: The row of the question mark has a hat and a boot. So a scarf or an umbrella is left for it. The column of the question mark has a scarf already. So the umbrella goes at the question mark.
+  - picture: pictures/rows-and-columns-cloakroom-shelf-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a hat, an umbrella, a boot, a scarf. Row 2 from the left: an umbrella, a boot, a scarf, a hat. Row 3 from the left: a boot, a scarf, a hat, an umbrella. Row 4 from the left: a scarf, a hat, an umbrella, a boot."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 1

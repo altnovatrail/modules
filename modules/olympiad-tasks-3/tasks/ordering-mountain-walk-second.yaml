@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-mountain-walk-second
+statement:
+  - text: Four animals walk to the mountain, one behind another. The bear, the hedgehog and the koala walk at the question marks. The koala is right behind the fox. The bear is behind the hedgehog. Who is second?
+  - picture: pictures/ordering-mountain-walk-second.png
+    alt: "5 things in a row, from left to right: a mountain, a question mark, a question mark, a fox, a question mark."
+    width: 353
+    height: 76
+givens:
+  - The koala is right behind the fox
+  - The bear is behind the hedgehog
+unknown: Which animal is second in the walk.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Hedgehog
+          - Bear
+          - Koala
+          - Fox
+          - It cannot be told
+        check:
+          kind: choice
+          key: Bear
+          trap_values:
+            - value: Hedgehog
+              trap: reversed-relation
+              text: Is the bear ahead of the hedgehog?
+            - value: Koala
+              trap: ignored-condition
+              text: Another clue tells where the koala walks.
+            - value: Fox
+              trap: wrong-end
+              text: The front is at the mountain.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the clue about the koala too.
+    simpler_case: Ada, Finn and Ola walk in a line. Ada is first. Finn is behind Ola. Who is second?
+leading_question: Which clue speaks of the animal that you can see?
+techniques:
+  - draw
+leak_phrases:
+  - the bear is second
+  - the bear walks second
+  - hedgehog, bear
+solution:
+  - text: The picture shows the fox in the third place. The koala is right behind the fox, so the koala is fourth. The first and the second places are left for the bear and the hedgehog. The bear is behind the hedgehog, so the hedgehog is first. The bear is second.
+  - picture: pictures/ordering-mountain-walk-second-solution.png
+    alt: "5 things in a row, from left to right: a mountain, a hedgehog, a bear, a fox, a koala."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 1

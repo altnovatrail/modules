@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-full-chests-and-empty-chests
+statement:
+  - text: Each chest holds gold or is empty. Which chests hold gold?
+  - picture: pictures/true-and-false-full-chests-and-empty-chests.png
+    alt: "4 chests in a row, left to right: chest 1; chest 2; chest 3; chest 4. A chest with gold has a true sign; an empty one has a false sign. The sign on chest 1 says: \"Chest 2 is empty.\" The sign on chest 2 says: \"No chest holds gold.\" The sign on chest 3 says: \"Chest 1 is empty.\" The sign on chest 4 says: \"Chest 3 is empty.\""
+    width: 424
+    height: 307
+unknown: Which chests hold gold.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - None of them
+          - "1"
+          - "2 and 3"
+          - "1, 3 and 4"
+          - "1 and 4"
+        check:
+          kind: choice
+          key: "1 and 4"
+          trap_values:
+            - value: None of them
+              trap: trusted-a-liar
+              text: Would that make the second sign true?
+            - value: "1"
+              trap: one-clue-only
+              text: Go on. Now read the last two signs.
+            - value: "2 and 3"
+              trap: answered-other-question
+              text: Those chests are the empty ones.
+            - value: "1, 3 and 4"
+              trap: rule-unchecked
+              text: Does the third sign fit a full chest?
+    simpler_case: There are two jars, a tall one and a short one. A jar with marbles in it has a true note, and an empty jar has a false one. The tall jar's note says that both jars are empty. The short jar's note says that the tall jar is empty. Which jar holds marbles?
+leading_question: If the sign on chest 2 were true, what would be in chest 2?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - chests 1 and 4
+  - chest 2 is the empty one
+  - two chests hold gold
+solution:
+  - text: Start with sign 2. It says that no chest holds gold. If it were true, chest 2 would hold gold, and then the sign would be wrong. So sign 2 is false and chest 2 is empty. Sign 1 says that chest 2 is empty. That is true, so chest 1 holds gold. Sign 3 says that chest 1 is empty. That is false, so chest 3 is empty. Sign 4 says that chest 3 is empty. That is true, so chest 4 holds gold. Chests 1 and 4 hold gold.
+skills:
+  primary:
+    - true-and-false
+band: grade-3
+difficulty: 2

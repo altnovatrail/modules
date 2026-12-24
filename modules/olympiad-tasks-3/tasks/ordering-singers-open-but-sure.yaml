@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-singers-open-but-sure
+statement:
+  - text: Six friends sing one at a time. Suri sings first. Zoe sings right after Milo. Finn also sings after Milo. Exactly two friends sing between Lola and Pete. Who sings third?
+givens:
+  - Suri sings first
+  - Zoe sings right after Milo
+  - Finn sings after Milo
+  - Exactly two friends sing between Lola and Pete
+unknown: Who sings third.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Zoe
+          - Milo
+          - Lola
+          - Pete
+          - It cannot be told
+        check:
+          kind: choice
+          key: Milo
+          trap_values:
+            - value: Zoe
+              trap: reversed-relation
+              text: Zoe sings after Milo, not before.
+            - value: Lola
+              trap: ignored-condition
+              text: Then where can Finn sing?
+            - value: Pete
+              trap: one-clue-only
+              text: Check this place with every clue.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Look at the third place in each order.
+    simpler_case: Nell, Ben, Cleo and Theo each read a page, one after another. Nell reads first. Exactly one friend reads between Ben and Cleo. Who reads third?
+leading_question: Suri has the first turn. Which turns are left for Lola and Pete?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Milo sings third
+  - Milo is third
+  - Milo is 3rd
+solution:
+  - text: "Suri is 1st. Lola and Pete have two friends between them, so they sing 2nd and 5th, or 3rd and 6th. Try 3rd and 6th: Milo and Zoe sing one right after the other, so they take 4th and 5th. Then Finn is 2nd, before Milo, and that is wrong. So Lola and Pete sing 2nd and 5th. Milo and Zoe take 3rd and 4th, and Finn is 6th. Lola and Pete can change places, but Milo sings third in both orders."
+  - picture: pictures/ordering-singers-open-but-sure-solution.png
+    alt: "6 things in a row, from left to right: a girl (Suri), a girl (Lola), a boy (Milo), a girl (Zoe), a boy (Pete), a boy (Finn)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 5

@@ -1,0 +1,77 @@
+# A task of On your own of the lesson who-has-what, written by hand on the widget kind logic, the
+# twin of the topic's task who-has-what-cherry-cake-candle: the widget draws the two tables of the
+# three children and their cakes and candles, side by side, and the row of the task's options. The
+# child may put ticks and crosses in the tables with the pen for their own work; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: who-has-what-logic-cherry-cake-candle
+statement:
+  - text: Arlo, Elif and Mina each bake one cake and put one candle on it. The cakes are honey, lemon and cherry. The candles are red, green and blue. The honey cake has the blue candle. The lemon cake does not have the red candle. Arlo's candle is green. Elif's candle is not red. Who bakes the cherry cake?
+givens:
+  - The honey cake has the blue candle
+  - The lemon cake does not have the red candle
+  - Arlo's candle is green
+  - Elif's candle is not red
+unknown: The child who bakes the cherry cake.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: arlo, name: Arlo}, {id: elif, name: Elif}, {id: mina, name: Mina}]
+    what: [{id: honey, picture: honey}, {id: lemon, picture: lemon}, {id: cherry, picture: cherry}]
+    second: [{id: red, bead: red}, {id: green, bead: green}, {id: blue, bead: blue}]
+    clues:
+      - {id: honey-blue, thing: honey, with: blue}
+      - {id: lemon-not-red, thing: lemon, not-with: red}
+      - {id: arlo-green, who: arlo, has: green}
+      - {id: elif-no-red, who: elif, not: red}
+    table: true
+    words: {untold: It cannot be told, none: Nobody}
+    box: [arlo, untold, mina, elif, none]
+    goal: {match: {whose: cherry}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Arlo, It cannot be told, Mina, Elif, Nobody]
+        check:
+          kind: choice
+          key: Mina
+          option_keys:
+            - {option: Arlo, key: [box-arlo]}
+            - {option: It cannot be told, key: untold}
+            - {option: Mina, key: [box-mina]}
+            - {option: Elif, key: [box-elif]}
+            - {option: Nobody, key: [box-none]}
+          trap_values:
+            - value: Arlo
+              trap: tables-not-joined
+              text: Which candle is on the cherry cake?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Work out who has the red candle.
+            - value: Elif
+              trap: ignored-condition
+              text: Read the clue about Elif again.
+            - value: Nobody
+              trap: ignored-condition
+              text: Each cake is baked by one child.
+    simpler_case: Bao and Eda each have one pet with one bed. The pets are a cat and a dog. The beds are grey and brown. The cat's bed is not brown. Bao's bed is grey. Who has the dog?
+leading_question: Which two clues speak about a cake and a candle?
+techniques:
+  - make-a-table
+  - chain
+class: match-by-clues
+leak_phrases:
+  - Mina bakes the cherry cake
+  - the cherry cake is Mina's
+  - Mina's candle is red
+solution:
+  - text: The honey cake has the blue candle, and the lemon cake does not have the red one. So the red candle is on the cherry cake. Arlo's candle is green, and Elif's is not red. So the red candle is Mina's. The red candle is on the cherry cake, so Mina bakes the cherry cake.
+skills:
+  primary:
+    - who-has-what
+band: grade-3
+difficulty: 3

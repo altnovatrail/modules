@@ -1,0 +1,122 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/translations/ru/tasks/paths-cells-chick-hen-round-the-wall.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Цыплёнок хочет к курице, но мешает стена. Треугольник показывает, куда смотрит цыплёнок. Зелёная стрелка — это одна клетка вперёд, а изогнутая — поворот. Цыплёнок выполняет рамку столько раз, сколько говорит число на ней. Какая программа приведёт его к курице, но не сквозь стену?"
+unknown: "Программа, которая приводит цыплёнка к курице, но не сквозь стену."
+widget:
+  scene:
+    sheet:
+      rows: 7
+      cols: 5
+      walls:
+        - - "B4"
+          - "C4"
+        - - "B5"
+          - "C5"
+      things:
+        hen:
+          picture: "hen"
+      holds:
+        A5: "hen"
+    view: "flat"
+    operations: {}
+    options:
+      - id: "a"
+        operations:
+          strip:
+            from: "D5"
+            figure:
+              picture: "chick"
+            faces: "left"
+            arrows:
+              - repeat: 2
+                arrows:
+                  - "step"
+                  - "turn-right"
+                  - "step"
+              - "turn-left"
+              - "step"
+      - id: "b"
+        operations:
+          strip:
+            from: "D5"
+            figure:
+              picture: "chick"
+            faces: "left"
+            arrows:
+              - repeat: 2
+                arrows:
+                  - "step"
+                  - "step"
+                  - "turn-left"
+                  - "step"
+              - "step"
+      - id: "c"
+        operations:
+          strip:
+            from: "D5"
+            figure:
+              picture: "chick"
+            faces: "left"
+            arrows:
+              - repeat: 2
+                arrows:
+                  - "step"
+                  - "step"
+                  - "turn-right"
+                  - "step"
+              - "step"
+      - id: "d"
+        operations:
+          strip:
+            from: "D5"
+            figure:
+              picture: "chick"
+            faces: "left"
+            arrows:
+              - repeat: 2
+                arrows:
+                  - "step"
+                  - "step"
+                  - "turn-right"
+                  - "step"
+              - "turn-right"
+              - "step"
+      - id: "e"
+        operations:
+          strip:
+            from: "D5"
+            figure:
+              picture: "chick"
+            faces: "left"
+            arrows:
+              - repeat: 2
+                arrows:
+                  - "step"
+                  - "step"
+                  - "turn-right"
+                  - "step"
+    goal:
+      strip_to:
+        thing: "hen"
+items:
+  - answer_slots:
+      - options:
+          - "A"
+          - "B"
+          - "C"
+          - "D"
+          - "E"
+        check:
+          trap_values:
+            - text: "Проверь каждый шаг: нет ли там стены?"
+            - text: "Какая сторона у цыплёнка правая в самом начале?"
+            - text: "Куда он смотрит после рамки?"
+            - text: "Где цыплёнок стоит в конце?"
+    simpler_case: "Между зайцем и клевером стоит забор. Проход в заборе только у левого края. Первый путь идёт прямо вперёд. Второй путь — влево, вперёд, потом вправо. Третий путь — вправо, вперёд, потом влево. Какой путь приведёт зайца к клеверу, но не сквозь забор?"
+leading_question: "Где цыплёнок может обойти стену?"
+leak_phrases:
+  - "программа C"
+  - "C подходит"
+solution:
+  - text: "Слева стена кончается, поэтому цыплёнок должен обойти её там. Иди по программе C. Сначала цыплёнок смотрит влево. Круг 1: влево 2, поворот, вверх 1. Теперь он смотрит вверх. Круг 2: вверх 2, поворот, вправо 1. Теперь он смотрит вправо, и последний шаг ведёт его на 1 клетку вправо, к курице. A тоже приводит к курице, но сквозь стену. B поворачивает в другую сторону и приводит в нижний ряд. В D есть лишний поворот, и цыплёнок уходит от курицы. E останавливается рядом с курицей, на шаг раньше. Ответ — C."

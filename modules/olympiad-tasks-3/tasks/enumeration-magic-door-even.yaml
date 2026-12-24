@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-magic-door-even
+statement:
+  - text: "A magic door has four buttons: 0, 1, 4 and 7. Theo presses three different buttons, one after another, and so writes a number. The door opens for every three-digit number that is even. How many different numbers can Theo open the door with?"
+givens:
+  - The buttons are 0, 1, 4 and 7.
+  - Theo presses three different buttons.
+  - The number has three digits and is even.
+unknown: How many even three-digit numbers three different buttons can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - number
+            - numbers
+          trap_values:
+            - value: "18"
+              trap: ignored-condition
+              text: The door opens for even numbers only.
+            - value: "6"
+              trap: stopped-early
+              text: An even number can end another way too.
+            - value: "12"
+              trap: leading-zero
+              text: A number does not start with zero.
+            - value: "4"
+              trap: missed-case
+              text: A number that ends in zero is even.
+    simpler_case: Yan has the cards 0, 3 and 8. He puts two of them side by side to make an even two-digit number. How many different numbers can he make?
+leading_question: Which digit of a number tells you whether it is even?
+techniques:
+  - grow-a-tree
+  - list-in-order
+leak_phrases:
+  - "10 numbers"
+  - ten numbers
+  - "6 + 4"
+solution:
+  - text: "An even number from these buttons ends in 0 or in 4. If it ends in 0, then 1, 4 or 7 can stand first, and one of the 2 buttons left stands in the middle: 3 × 2 = 6 numbers. If it ends in 4, then 0 cannot stand first, so only 1 or 7 can. One of the 2 buttons left stands in the middle: 2 × 2 = 4 numbers. 6 + 4 = 10 numbers."
+  - picture: pictures/enumeration-magic-door-even-solution.png
+    alt: "A tree diagram growing to the right from \"even\" at the left; lines join each node to the nodes to the right of it. To the right of \"even\": \"_ _ 0\", \"_ _ 4\". To the right of \"_ _ 0\": \"1 _ 0\", \"4 _ 0\", \"7 _ 0\". To the right of \"_ _ 4\": \"1 _ 4\", \"7 _ 4\". To the right of \"1 _ 0\": \"140\", \"170\". To the right of \"4 _ 0\": \"410\", \"470\". To the right of \"7 _ 0\": \"710\", \"740\". To the right of \"1 _ 4\": \"104\", \"174\". To the right of \"7 _ 4\": \"704\", \"714\"."
+    width: 382
+    height: 472
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 4

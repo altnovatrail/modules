@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-flower-pots-open
+statement:
+  - text: Five plants grow in pots, all of different heights. The sunflower is taller than the cactus. The rose is shorter than the cactus. The tulip is shorter than the cactus too. The daisy is shorter than the tulip. Which plant is the third tallest?
+givens:
+  - The sunflower is taller than the cactus
+  - The rose is shorter than the cactus
+  - The tulip is shorter than the cactus
+  - The daisy is shorter than the tulip
+unknown: Which plant is the third tallest, if the clues tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tulip
+          - Rose
+          - Cactus
+          - Daisy
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Tulip
+              trap: guessed-undecided
+              text: Can the rose be the third tallest too?
+            - value: Rose
+              trap: guessed-undecided
+              text: Can the tulip be the third tallest too?
+            - value: Cactus
+              trap: off-by-one
+              text: How many plants are taller than the cactus?
+            - value: Daisy
+              trap: reversed-relation
+              text: Which is taller, the daisy or the tulip?
+    simpler_case: A red, a blue and a green car drive in a line. The red car is ahead of the blue car. The red car is ahead of the green car too. Which two cars can be second?
+leading_question: Which plants are shorter than the cactus?
+techniques:
+  - chain
+  - try
+leak_phrases:
+  - cannot be told
+  - can't be told
+  - the rose or the tulip
+  - both can be third
+solution:
+  - text: The sunflower is taller than the cactus. The rose and the tulip are shorter than the cactus. The daisy is shorter than the tulip, so it is shorter than the cactus too. So the sunflower is the tallest, and the cactus comes next. No clue compares the rose with the tulip. One order is sunflower, cactus, rose, tulip, daisy. Another is sunflower, cactus, tulip, rose, daisy. Every clue is true in both. The third plant is the rose in one and the tulip in the other. It cannot be told which plant is the third tallest.
+  - picture: pictures/ordering-flower-pots-open-solution.png
+    alt: "5 things in a row, from left to right: a sunflower (1st), a cactus (2nd), a rose (3rd), a tulip (4th), a daisy (5th)."
+    width: 353
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-3
+difficulty: 3

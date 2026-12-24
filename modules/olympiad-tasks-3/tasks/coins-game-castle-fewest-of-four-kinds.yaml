@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-game-castle-fewest-of-four-kinds
+statement:
+  - text: A board game has its own coins of 200, 100, 80 and 10. The box holds plenty of each kind. Suki must pay exactly 460 to build a castle. What is the smallest number of coins she can use?
+givens:
+  - coins of 200, 100, 80 and 10
+  - plenty of each kind
+  - she pays exactly 460
+unknown: The fewest coins that make 460 exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "8"
+              trap: greedy-coin
+              text: Try again with one big coin fewer.
+            - value: "5"
+              trap: first-found-not-best
+              text: That works. Now try a bigger coin.
+            - value: "3"
+              trap: ignored-condition
+              text: Check that your coins make the exact price.
+            - value: "9"
+              trap: greedy-coin
+              text: Too many small coins. Try another way.
+    simpler_case: A toy shop has plenty of coins of 10, 8 and 1. Arlo must pay exactly 16. What is the smallest number of coins he can use?
+leading_question: How many coins of 200 could Suki use at most?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - four coins
+  - "4 coins"
+solution:
+  - text: "List the ways by the coins of 200. With two of them, 60 is left, and that takes six coins of 10: 8 coins in all. With one of them, 260 is left. Two more coins make at most 100 + 100 = 200, so at least three more are needed. 100 + 80 + 80 = 260 does it: 4 coins in all. With no coin of 200, four coins make at most 400, so at least 5 are needed. The smallest number is 4."
+  - picture: pictures/coins-game-castle-fewest-of-four-kinds-solution.png
+    alt: "Group 1: 1 yellow coin of 200, 1 yellow coin of 100 and 2 yellow coins of 80. Group 2: 2 yellow coins of 200 and 6 yellow coins of 10."
+    width: 466
+    height: 130
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 5

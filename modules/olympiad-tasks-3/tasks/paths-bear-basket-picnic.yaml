@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-bear-basket-picnic
+statement:
+  - text: The bear is going to have a picnic by the tree. It must pick up its basket first. It goes up, down, left or right, one square at each step, but never onto a rock. What is the fewest steps it needs in all, to the basket and then on to the tree?
+  - picture: pictures/paths-bear-basket-picnic.png
+    alt: "A grid of 5 rows and 5 columns. Row 1 from the left: empty, empty, empty, rock, tree. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, rock, rock. Row 4 from the left: empty, empty, empty, empty, empty. Row 5 from the left: bear, rock, rock, basket, empty."
+    width: 351
+    height: 351
+unknown: The fewest steps to the basket and then on to the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - step
+            - steps
+          trap_values:
+            - value: "7"
+              trap: skipped-a-step
+              text: The way to the basket counts too.
+            - value: "8"
+              trap: ignored-condition
+              text: The bear needs its basket first.
+            - value: "10"
+              trap: ignored-condition
+              text: Look for rocks above the basket.
+            - value: "13"
+              trap: off-by-one
+              text: The bear's own square is no step.
+    simpler_case: A cat sits on a mat. Its ball is 3 steps to the left of the mat, and its cushion is 3 steps to the right of the mat. The cat fetches the ball and then goes to the cushion. What is the fewest steps it needs?
+leading_question: Which rocks are in the way between the basket and the tree?
+techniques:
+  - draw
+  - mark-off
+leak_phrases:
+  - "12 steps"
+  - twelve steps
+solution:
+  - text: "Go to the basket first. Rocks lie in the row between, so the bear goes round them: up 1, right 3, down 1. That is 5 steps. Now go on to the tree. The two rocks above the basket reach the edge of the board, so the bear must pass them on the left: up 1, left 1, up 2, right 2, up 1. That is 7 steps, and it goes no further left than it must. In all, 5 + 7 = 12 steps."
+  - picture: pictures/paths-bear-basket-picnic-solution.png
+    alt: "A grid of 5 rows and 5 columns. Row 1 from the left: empty, empty, empty, rock, tree. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, rock, rock. Row 4 from the left: empty, empty, empty, empty, empty. Row 5 from the left: bear, rock, rock, basket, empty. A red line with an arrow goes from row 5, column 1 through row 4, column 1, then row 4, column 2, then row 4, column 3, then row 4, column 4, then row 5, column 4, then row 4, column 4, then row 4, column 3, then row 3, column 3, then row 2, column 3, then row 2, column 4, then row 2, column 5 to row 1, column 5."
+    width: 351
+    height: 351
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 2

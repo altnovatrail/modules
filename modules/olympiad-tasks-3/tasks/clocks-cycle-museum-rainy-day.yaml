@@ -1,0 +1,69 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-museum-rainy-day: the widget draws clock A at 10:40, the way in, which
+# turns, and clock B at 2:25, the way out; its buttons turn it by an hour or by five minutes. The
+# child may draw on the sheet for their own work, and turn the clock once a touch on a task of a
+# choice reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: clocks-cycle-museum-rainy-day
+statement:
+  - text: Kemal goes to a museum on a rainy day. Clock A shows the time when he goes in. Clock B shows the time when he comes out. How long is he in the museum?
+unknown: How long Kemal is in the museum.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: A, time: "10:40", label: A}
+        - {id: B, time: "2:25", label: B}
+      rows: [[A, B]]
+    operations:
+      hop: {clocks: [A], minutes: [60, 5]}
+    goal: {how-long: {from: A, to: B}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3 hours 45 minutes", "3 hours 85 minutes", "4 hours", "4 hours 45 minutes", "8 hours 15 minutes"]
+        check:
+          kind: choice
+          key: "3 hours 45 minutes"
+          option_keys:
+            - {option: "3 hours 45 minutes", key: [3, 45]}
+            - {option: "3 hours 85 minutes", key: [3, 85]}
+            - {option: "4 hours", key: 4}
+            - {option: "4 hours 45 minutes", key: [4, 45]}
+            - {option: "8 hours 15 minutes", key: [8, 15]}
+          trap_values:
+            - value: "4 hours 45 minutes"
+              trap: past-sixty
+              text: Count the whole hours once more.
+            - value: "4 hours"
+              trap: hour-numbers-only
+              text: Look at the long hands as well.
+            - value: "8 hours 15 minutes"
+              trap: past-twelve
+              text: After twelve comes one o'clock.
+            - value: "3 hours 85 minutes"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+    simpler_case: "Eli plays in the park from 11:40 to 1:10. How long does he play?"
+leading_question: At what time does Kemal go in, and at what time does he come out?
+techniques:
+  - through-the-hour
+  - draw
+class: count-on-the-clock
+leak_phrases:
+  - "3 hours 45 minutes"
+  - "225 minutes"
+solution:
+  - text: "Kemal goes in at 10:40 and comes out at 2:25. From 10:40 to 11:00 is 20 minutes. From 11:00 to 2:00 is 3 hours. From 2:00 to 2:25 is 25 minutes. 20 + 25 = 45. He is in the museum for 3 hours 45 minutes."
+skills:
+  primary:
+    - clocks
+band: grade-3
+difficulty: 2

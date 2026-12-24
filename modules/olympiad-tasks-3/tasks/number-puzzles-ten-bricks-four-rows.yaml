@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-ten-bricks-four-rows
+statement:
+  - text: Dina writes a number on each brick of the bottom row. Each brick above the bottom row gets the sum of the two bricks it stands on. Then she covers some of the numbers. Which number is under the question mark?
+  - picture: pictures/number-puzzles-ten-bricks-four-rows.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 25, 60, ?, 45. The 2nd row from the bottom: empty, empty, empty. The 3rd row from the bottom: empty, empty. The top brick: 460."
+    width: 344
+    height: 208
+unknown: The number under the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "70"
+          trap_values:
+            - value: "210"
+              trap: stopped-early
+              text: That is the brick asked, more than once.
+            - value: "330"
+              trap: shared-once
+              text: The two inner bricks help more than once.
+            - value: "130"
+              trap: wrong-part
+              text: That brick is one row higher.
+            - value: "105"
+              trap: shared-once
+              text: How many ways lead up from this brick?
+    simpler_case: A tower has three rows of cubes. Each cube above the bottom row is the sum of the two cubes under it. The bottom row is 1, a hidden number and 4. The top cube is 11. Which number is hidden?
+leading_question: Which bricks stand on the brick with the question mark?
+techniques:
+  - middle-first
+  - work-backwards
+leak_phrases:
+  - seventy
+solution:
+  - text: "Call the brick asked the star. The row above the bottom is 25 + 60 = 85, then 60 and a star, then 45 and a star. The next row up is 85 + 60 = 145 and a star, then 60 + 45 = 105 and two stars. The top brick is 145 + 105 = 250 and three stars. It is 460, so three stars make 460 − 250 = 210. 3 × 70 = 210, so a star is 70. Check: 85, 130 and 115 make 215 and 245, and 215 + 245 = 460. The number is 70."
+  - picture: pictures/number-puzzles-ten-bricks-four-rows-solution.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 25, 60, 70 on yellow, 45. The 2nd row from the bottom: 85, 130, 115. The 3rd row from the bottom: 215, 245. The top brick: 460."
+    width: 344
+    height: 208
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 5

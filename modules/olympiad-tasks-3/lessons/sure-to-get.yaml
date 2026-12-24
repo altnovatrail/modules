@@ -1,0 +1,343 @@
+# The lesson of the topic sure-to-get of grade 3, written by hand in the form of grade 1's: the
+# Riddle on a jar of 7 green and 8 pink balls, the Key on a box of 6 red, 4 blue and 3 green, the
+# Fork on a basket of 6 yellow and 2 pink that gives the worst balls, all of the widget kind boxes,
+# the four tasks of On your own, then Recognize over cards of tasks and the Box on the Riddle's jar
+# again. A wish of two parts fails in two ways, so the child takes both unlucky handfuls out of the
+# box, keeps the larger and adds one. The child takes balls out by the widget's own taps, with its
+# Undo and Start again, picks numbers and reasons in the tutor's panel, and taps a tray on the
+# table; the program judges each step by the widget's state, by the option picked or by its
+# expected mark, at once and with no AI; the pen is the child's own and nothing reads it. The Key's
+# third step has a scene of its own, the same box where only red may run short, so that the
+# handful it expects is the largest of that scene. The scenes are those of the lesson among the
+# vectors of the kind boxes in the release of widgets the module pins, and modules' gate proves
+# each key by the kind solver.
+id: sure-to-get
+title: Two unlucky handfuls
+skills: [sure-to-get]
+class: sure-whatever-comes
+technique: worst-case
+for_adult:
+  idea: "“Sure” is not “lucky”. When two kinds of things are needed, bad luck comes in two ways: too few of one, or too few of the other. Lay out both unlucky handfuls, take the bigger one, and add one ball."
+  drawing:
+    text: "Write the handfuls one under the other, colour by colour: 6 + 1 + 3 = 10, short of blue; 1 + 4 + 3 = 8, short of red. Ring the bigger one, and add one: 11."
+  ask:
+    - What can run short? And what else?
+    - Can one more come, and still not be enough?
+    - Which unlucky handful is bigger?
+  mistakes:
+    - mistake: Adds what is needed, 2 and 2
+      say: “What if the first four are all red?”
+    - mistake: Looks at one colour alone
+      say: “What if the other one runs short?”
+    - mistake: Takes the smaller handful
+      say: “Which of the two must we fear?”
+    - mistake: Forgets the colour nobody needs
+      say: “Can green balls come too?”
+    - mistake: Stops at the unlucky handful
+      say: “Is what you need there already?”
+  avoid:
+    - say the number
+    - lay out the handfuls for the child
+    - let luck pass as “sure”
+  game: "Put 5 blue and 3 red socks in a bag. You need 2 blue and 1 red. One of you plays the naughty bag and hands over the least useful sock each time. The other says “surely enough!” when certain. Then swap."
+  praise: The way, not the answer — “You checked both unlucky handfuls.”
+segments:
+  - interactive:
+      kind: boxes
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            bag:
+              look: jar
+              balls:
+                - {color: green, count: 7}
+                - {color: pink, count: 8}
+            options:
+              - {id: "4", label: "4"}
+              - {id: "9", label: "9"}
+              - {id: "10", label: "10"}
+              - {id: "15", label: "15"}
+            moves: [choose]
+            goal: {sure: {all: [{k: 1, of: green}, {k: 3, of: pink}]}}
+          key: 10
+        key:
+          scene:
+            bag:
+              look: box
+              balls:
+                - {color: red, count: 6}
+                - {color: blue, count: 4}
+                - {color: green, count: 3}
+            moves: [out]
+            goal: {unlucky: {all: [{k: 2, of: red}, {k: 2, of: blue}]}}
+          key: 10
+        key_red:
+          scene:
+            bag:
+              look: box
+              balls:
+                - {color: red, count: 6}
+                - {color: blue, count: 4}
+                - {color: green, count: 3}
+            moves: [out]
+            goal: {unlucky: {k: 2, of: red}}
+          key: 8
+        fork:
+          scene:
+            bag:
+              look: basket
+              balls:
+                - {color: yellow, count: 6}
+                - {color: pink, count: 2}
+            draw: {label: Take one without looking}
+            moves: [draw]
+            goal: {sure: {all: [{k: 2, of: yellow}, {k: 1, of: pink}]}}
+          key: 7
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A jar has 7 green and 8 pink balls. How many must Max take without looking to be sure of 1 green and 3 pink?"
+            instruction: "Tap a number: just guess."
+            lines: ["Max is getting a magic trick ready. How many balls must he take? Just guess — there is no score."]
+            leading_question: "What can go wrong: too few pink, or no green?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [bag]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "A box has 6 red, 4 blue and 3 green balls. How many must Max take without looking to be sure of 2 red and 2 blue?"
+            instruction: "Take out all you can without 2 blue."
+            lines: ["The box is naughty: it keeps blue back. What is the most Max can take and still not have 2 blue?"]
+            leading_question: "Can a red ball be the second blue one? And a green ball?"
+            praise: "6 red, 3 green and 1 blue, and still not 2 blue. Any ball more would be the second blue one."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [in-red]}}
+            state:
+              state: {out: {red: 6, blue: 1, green: 3}}
+              wrong:
+                - state: {out: {}}
+                  text: "Tap a row: one of its balls goes to the table."
+                - state: {out: {red: 2, blue: 2}}
+                  trap: true
+                  text: "Lucky! Just what Max needs. But a naughty box does not give that."
+                - state: {out: {red: 6}}
+                  text: "Can only red balls come? Look at the other rows too."
+                - state: {out: {red: 6, green: 3}}
+                  text: "One blue ball can come too: 1 blue is still not 2."
+                - state: {out: {red: 6, blue: 1}}
+                  text: "Max does not need green balls, but the box can give them too."
+                - state: {out: {red: 6, blue: 2, green: 3}}
+                  text: "2 blue are out already: one too many. Tap Undo or Start again."
+                - state: {out: {red: 1, blue: 4, green: 3}}
+                  text: "This handful is short of red. Now it is blue that must run short."
+              otherwise: "Are 2 blue out? Tap Undo or Start again; if not, more balls can come."
+          - stage: key
+            role: notice
+            statement:
+              - text: "A box has 6 red, 4 blue and 3 green balls. How many must Max take without looking to be sure of 2 red and 2 blue?"
+            instruction: "Count the balls on the table."
+            lines: ["This is the unlucky handful short of blue. How big is it?"]
+            leading_question: "Go tray by tray: red, blue, green."
+            view: {scene: key, moves: [{out: red}, {out: red}, {out: red}, {out: red}, {out: red}, {out: red}, {out: blue}, {out: green}, {out: green}, {out: green}]}
+            hint: {handle: highlight, arguments: {parts: [box-red]}}
+            fork:
+              options:
+                - text: "7"
+                  feedback: "7 are the red and the blue. Count the green ones too."
+                - text: "9"
+                  feedback: "9 are the red and the green. One blue came out too."
+                - text: "10"
+                  right: true
+                  feedback: "Yes: even with 10, Max can be short of blue."
+                - text: "13"
+                  feedback: "13 are all the balls. Count only the table."
+          - stage: key
+            role: try
+            statement:
+              - text: "A box has 6 red, 4 blue and 3 green balls. How many must Max take without looking to be sure of 2 red and 2 blue?"
+            instruction: "Take out all you can without 2 red."
+            lines: ["The balls went back. Now the box keeps red back. The green ones are out again: take the rest."]
+            leading_question: "Can a blue ball be the second red one?"
+            praise: "4 blue, 3 green and 1 red: that makes 8, and still not 2 red."
+            view: {scene: key_red, moves: [{out: green}, {out: green}, {out: green}]}
+            hint: {handle: highlight, arguments: {parts: [in-blue]}}
+            state:
+              state: {out: {red: 1, blue: 4, green: 3}}
+              wrong:
+                - state: {out: {green: 3}}
+                  text: "Tap a row: one of its balls goes to the table."
+                - state: {out: {blue: 4, green: 3}}
+                  text: "One red ball can come too: 1 red is still not 2."
+                - state: {out: {red: 2, blue: 2, green: 3}}
+                  trap: true
+                  text: "Lucky! 2 red and 2 blue. But a naughty box does not give that."
+                - state: {out: {red: 2, blue: 4, green: 3}}
+                  text: "2 red are out already: one too many. Tap Undo or Start again."
+                - state: {out: {red: 6, blue: 1, green: 3}}
+                  text: "That handful is short of blue, you have it already. Now it is red that must run short."
+              otherwise: "Are 2 red out? Tap Undo or Start again; if not, more balls can come."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A box has 6 red, 4 blue and 3 green balls. How many must Max take without looking to be sure of 2 red and 2 blue?"
+            instruction: "Choose how many are surely enough."
+            lines: ["Short of blue: 10. Short of red: 8. The naughty box can give either."]
+            leading_question: "Which of the two handfuls must Max fear?"
+            view: {scene: key, moves: [{out: red}, {out: blue}, {out: blue}, {out: blue}, {out: blue}, {out: green}, {out: green}, {out: green}]}
+            hint: {handle: highlight, arguments: {parts: [bag]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "Only with luck: the first 4 can all be red."
+                - text: "9"
+                  trap: true
+                  feedback: "That is enough if red runs short. But if blue does, 10 are not enough."
+                - text: "10"
+                  feedback: "With 10, Max can still be short of blue. What comes next?"
+                - text: "11"
+                  right: true
+                  feedback: "11! After the unlucky 10, only blue balls are left. The next one must be blue."
+                - text: "13"
+                  feedback: "13 are surely enough, but can fewer be enough too?"
+          - stage: fork
+            statement:
+              - text: "A basket has 6 yellow and 2 pink balls. How many must Max take without looking to be sure of 2 yellow and 1 pink?"
+            instruction: "Choose a number in the tutor’s panel."
+            lines: ["Now the basket is naughty. Choose a number: it gives you that many, the worst for Max."]
+            leading_question: "Which colour can the basket keep back longer?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [bag]}}
+            fork:
+              options:
+                - text: "Take 3"
+                  move: {draw: 3}
+                  feedback: "3 yellow and no pink. 3 are enough only with luck."
+                - text: "Take 4"
+                  move: {draw: 4}
+                  trap: true
+                  feedback: "4 are enough if yellow runs short. But look: 4 yellow and no pink!"
+                - text: "Take 7"
+                  move: {draw: 7}
+                  right: true
+                  feedback: "All 6 yellow came first. Then only pink was left: it had to come."
+          - stage: fork
+            statement:
+              - text: "A basket has 6 yellow and 2 pink balls. How many must Max take without looking to be sure of 2 yellow and 1 pink?"
+            instruction: "Tap the tray of that colour."
+            lines: ["Which colour did the basket keep back to the end? Tap its tray on the table."]
+            leading_question: "6 balls were out, and one colour had not come yet. Which?"
+            praise: "Pink! No pink for 6 balls: that is the bigger unlucky handful, so count from it."
+            view: {scene: fork, moves: [{draw: 7}]}
+            hint: {handle: highlight, arguments: {parts: [box-yellow]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-yellow, box-pink]
+              places:
+                - {place: box-pink, mark: loop}
+              wrong:
+                - {place: box-yellow, mark: loop, text: "The yellow ones came first, all 6. Which colour came last?"}
+              otherwise: "Which colour came last?"
+  - task: sure-to-get-boxes-play-tent-poles
+  - task: sure-to-get-boxes-toy-traffic-light
+  - task: sure-to-get-boxes-rolling-game-white-and-red
+  - task: sure-to-get-boxes-caterpillar-five-balls
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: compare-groups, label: How many times as many}, {id: enumeration, label: How many ways}, {id: sure-to-get, label: Sure to get}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A bag holds 20 beads. Red ones are 3 times as many as blue. How many are red?", signs: {class: compare-groups}}
+                  - {id: th1, text: "Lena has 3 caps and 2 scarves. How many ways can she put on a cap and a scarf?", signs: {class: enumeration}}
+                  - {id: th2, text: "A drawer holds 6 black, 5 grey and 2 blue socks. Ira takes socks without looking. How many to be sure of 2 black and 1 blue?", signs: {class: sure-to-get}}
+            choose: {}
+            goal: {signs: {sign: class, is: sure-to-get}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Where are things taken without looking?
+            praise: "Yes! Taken without looking, and a wish of two parts."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one says “3 times as many” — it is How many times as many."}
+                - {state: {chosen: [th1]}, text: "That one counts the ways to choose — it is How many ways."}
+              otherwise: "Look again: in which task are things taken without looking?"
+  - interactive:
+      kind: boxes
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            bag:
+              look: jar
+              balls:
+                - {color: green, count: 7}
+                - {color: pink, count: 8}
+            moves: [out]
+            goal: {unlucky: {all: [{k: 1, of: green}, {k: 3, of: pink}]}}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A jar has 7 green and 8 pink balls. How many must Max take without looking to be sure of 1 green and 3 pink?"
+            instruction: "Take out the bigger unlucky handful."
+            lines: ["The riddle’s jar again! It can be naughty in two ways. Which unlucky handful is bigger?"]
+            leading_question: "Max needs two colours. Which one can run short for longer?"
+            praise: "7 green and 2 pink: no bigger handful, and the trick still does not work."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [bag]}}
+            state:
+              state: {out: {green: 7, pink: 2}}
+              wrong:
+                - state: {out: {}}
+                  text: "Tap a row: one of its balls goes to the table."
+                - state: {out: {pink: 8}}
+                  trap: true
+                  text: "8 pink, no green: that is one unlucky handful. Can one short of pink be bigger?"
+                - state: {out: {green: 7}}
+                  text: "Pink balls can come too: 2 pink are still not 3."
+                - state: {out: {green: 7, pink: 1}}
+                  text: "One more pink can come: 2 pink are still not 3."
+                - state: {out: {green: 1, pink: 3}}
+                  text: "Lucky! Just what Max needs. But a naughty jar does not give that."
+                - state: {out: {green: 7, pink: 3}}
+                  text: "1 green and 3 pink are out: the trick works. One pink is too many: tap Undo or Start again."
+              otherwise: "Are 1 green and 3 pink out? Tap Undo or Start again; if not, more balls can come."
+          - stage: box
+            statement:
+              - text: "A jar has 7 green and 8 pink balls. How many must Max take without looking to be sure of 1 green and 3 pink?"
+            instruction: "Choose why in the tutor’s panel."
+            lines: ["Why 10? Tell your grown-up — or choose the reason."]
+            leading_question: "Count the balls on the table. What must come next?"
+            view: {scene: box, moves: [{out: green}, {out: green}, {out: green}, {out: green}, {out: green}, {out: green}, {out: green}, {out: pink}, {out: pink}]}
+            hint: {handle: highlight, arguments: {parts: [box-green]}}
+            fork:
+              options:
+                - text: "8 pink, then one more"
+                  feedback: "That makes 9. But 7 green and 2 pink is a bigger unlucky handful."
+                - text: "7 green and 2 pink, then one more"
+                  right: true
+                  feedback: "That’s it: two unlucky handfuls, take the bigger one, and add one ball."
+                - text: "All 15 balls, just to be safe"
+                  feedback: "15 are surely enough, but fewer are enough too."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: two unlucky handfuls, take the bigger one, and add one ball."

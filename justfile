@@ -2,8 +2,9 @@
 # stage of .devcontainer/Dockerfile, by spec's tools/toolchain/toolchain.sh in ci.yml and the same
 # way in the devcontainer. Every recipe is bash; its tests are in test/, run by `just test`, and some
 # of them test content: answer-options.test.mjs the answer options of each task,
-# module-page.test.mjs what the page of a module shows, and
-# areas.test.mjs the format version of every module and course and the area of each skill, and
+# module-page.test.mjs what the page of a module shows,
+# areas.test.mjs the format version of every module and course and the area of each skill,
+# kept-rings.test.mjs the rings a grade 3 lesson keeps from step to step, and
 # reading-list.test.mjs the reading lists in the packages.
 #
 # The calls of module-kit follow the forms of its CLI:
@@ -1676,23 +1677,31 @@ tasks-fonts:
 # nothing, and fails on every file that is not byte for byte what the source gives; build --all
 # <folder> writes every task into folder, for the review. gates runs the gates over the source and
 # prints its report, --topic <topic> of one topic and --json as JSON, and fails on a finding of a
-# task the author found good; MATHTRAIL_EXAMPLES, where it names the folder content/examples of
-# mathtrail-standalone, adds MathTrail's tasks of grades 1–2 to what the tasks are compared with.
+# task the author found good; --topic <topic> --agent <agent>, of the writer at work on the topic,
+# adds each text of a task it has not recorded yet, with what refused it, to the source's
+# attempts/<topic>.jsonl; MATHTRAIL_EXAMPLES, where it names the folder content/examples of
+# mathtrail-standalone, adds MathTrail's tasks of the module's grades to what the tasks are compared
+# with.
 # review serves the review page on http://127.0.0.1:5181 alone, --port <port> on another port: every
 # task as the learner sees it, with the gates' findings, and the author's verdict on it filed into
 # the source's review/<topic>.json; it runs until it is stopped. stamp <file> [<id> ...], of a file
 # of the source's topics/, writes the sha256 of tools/tasks/prompts/write.md and of the topic's idea
 # into made.prompt and made.idea of the tasks a writer has just put there, or of those IDs. learner
-# --topic <topic> <folder> writes into a new folder what the learner sees of each task of the
+# --topic <topic> [--whole] <folder> [<id> ...] writes into a new folder what the learner sees of each task of the
 # topic, for the blind solve of G10 — 001/, 002/, … with statement.txt, options.txt and the PNG of
 # the statement and of the picture options —, and the map of the numbers to the tasks beside it,
-# <folder>.map.json. record <results.json> --agent <agent> [--map <map.json>] writes the results the
-# agents of tools/tasks/prompts/blind.md or originality.md answered into gates.blind or
-# gates.originality of their tasks, each on the text the agent judged. techniques draws the picture
+# <folder>.map.json, --whole the key, the solution and the texts that help too, for G17. record
+# <results.json> --agent <agent> [--map <map.json>] writes the results the agents of
+# tools/tasks/prompts/blind.md, originality.md or help.md answered into gates.blind,
+# gates.originality or gates.help of their tasks, each on the text the agent judged, and into the
+# topic's record of attempts. spent --topic <topic> --agent <agent> --work <work> --tokens <n>
+# [--tool-uses <n>] [--seconds <n>] adds to that record what an agent's run on the topic took, and
+# attempts [--topic <topic>] [--json] reports from it what a good task costs and what each gate
+# refuses. techniques draws the picture
 # of each technique from the source's techniques.json into the module's media/techniques/, and
 # refuses a catalog that does not name each picture as its drawing gives it; techniques --check draws
 # again, writes nothing, and fails on every picture that is not byte for byte what the source gives.
-# Build, gate, review, stamp, view, record or draw the techniques of a module from its source.
+# Build, gate, review, stamp, view, record, count or draw the techniques of a module from its source.
 [positional-arguments]
 tasks command module *options:
     #!/usr/bin/env bash
@@ -1704,9 +1713,10 @@ tasks command module *options:
         stamp) program=tools/tasks/stamp.ts ;;
         learner) program=tools/tasks/learner.ts ;;
         record) program=tools/tasks/record.ts ;;
+        attempts | spent) program=tools/tasks/attempts.ts ;;
         techniques) program=tools/tasks/techniques.ts ;;
         translate) program=tools/tasks/translate.ts ;;
-        *) echo "tasks: the command is build, gates, review, stamp, learner, record, techniques or translate, not \"$1\"" >&2; exit 2 ;;
+        *) echo "tasks: the command is build, gates, review, stamp, learner, record, attempts, spent, techniques or translate, not \"$1\"" >&2; exit 2 ;;
     esac
     if [ ! -d "sources/$2" ] || [ ! -d "modules/$2" ]; then
         echo "tasks: $2 needs a source sources/$2/ and a module modules/$2/" >&2
@@ -1730,6 +1740,12 @@ tasks command module *options:
     fi
     if [ "$1" = record ]; then
         exec node "$program" "sources/$2" "${@:3}"
+    fi
+    if [ "$1" = spent ]; then
+        exec node "$program" spent "sources/$2" "${@:3}"
+    fi
+    if [ "$1" = attempts ]; then
+        exec node "$program" report "sources/$2" "modules/$2" "${@:3}"
     fi
     if [ "$1" = translate ]; then
         exec node "$program" --source "sources/$2" "${@:4}" "modules/$2" "$3"

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-sea-water-toy-boats
+statement:
+  - text: Esra's toy boats need exactly 8 litres of sea water. Bucket A is full of sea water, and B and C are empty. There is no tap, nothing has marks, and no water may be lost. In one move she pours from one into another. She stops when the first is empty or the second is full. What is the fewest moves that leave 8 litres in bucket A?
+  - picture: pictures/pouring-sea-water-toy-boats.png
+    alt: "3 vessels side by side with blue liquid: A, a bucket that holds 9 l; B, a bucket that holds 6 l; C, a jug that holds 4 l. Now A is full with 9 l, B is empty and C is empty."
+    width: 359
+    height: 187
+unknown: The fewest moves that leave 8 litres in bucket A.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: Can she see when to stop pouring?
+            - value: "6"
+              trap: first-found-not-best
+              text: Try to begin with the other one.
+            - value: "7"
+              trap: wrong-jug-emptied
+              text: Is any line in your list twice?
+            - value: "8"
+              trap: number-from-text
+              text: That is how much water she wants.
+    simpler_case: A full box holds 10 cups of beads. Two tins for 7 cups and for 2 cups are empty. You may only pour from one into another, until one is empty or the other is full. What is the fewest pours to get exactly 6 cups in the box or in a tin?
+leading_question: What can A, B and C hold after just one move?
+techniques:
+  - log-moves
+  - work-backwards
+  - try
+leak_phrases:
+  - "5 moves"
+  - five moves
+  - "4 + 4"
+solution:
+  - text: "Write what A, B and C hold after each move. The start is 9, 0, 0. Pour A into C: 5, 0, 4. Pour A into B: 0, 5, 4. Pour C into A: 4, 5, 0. Pour B into C until C is full: 4, 1, 4. Pour C into A: 4 + 4 = 8, so 8, 1, 0. That is 5 moves. If she fills B first, the shortest way takes 6 moves. After four moves or fewer, A holds 8 litres in none of the lines, whichever she fills first. So the fewest is 5 moves."
+  - picture: pictures/pouring-sea-water-toy-boats-solution.png
+    alt: "3 vessels side by side with blue liquid: A, a bucket that holds 9 l; B, a bucket that holds 6 l; C, a jug that holds 4 l; the amount in each is written on it. At the start, A is full with 9 l, B is empty and C is empty. Step 1: an arrow from A into C; after it, A holds 5 l, B is empty and C is full with 4 l. Step 2: an arrow from A into B; after it, A is empty, B holds 5 l and C is full with 4 l. Step 3: an arrow from C into A; after it, A holds 4 l, B holds 5 l and C is empty. Step 4: an arrow from B into C; after it, A holds 4 l, B holds 1 l and C is full with 4 l. Step 5: an arrow from C into A; after it, A holds 8 l, B holds 1 l and C is empty."
+    width: 244
+    height: 771
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 5

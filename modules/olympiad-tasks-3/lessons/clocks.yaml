@@ -1,0 +1,356 @@
+# The lesson of the topic clocks of grade 3, written by hand in the form of grade 2's: the Riddle on
+# three clocks to choose, the Key on Tom's walk, the Fork on Tom's picnic, the four tasks of On your
+# own, Recognize over cards of the kind cards, then the Box on the Riddle's ride again, on a clock
+# that turns. Every clock is the dial of the widget kind cycle, which a hop of an hour and a hop of
+# five minutes turn, the two counted apart in the widget's state, so that a step can ask for the
+# hours alone and for the stop at the whole hour. The child turns the clock by the widget's own
+# four buttons, taps a clock or a number of its face, and picks minutes, times and a reason in the
+# tutor's panel; the program judges each step by the widget's state, by its expected mark or by the
+# option picked, at once and with no AI; the pen is the child's own and nothing reads it. The Key
+# lays one scene for its four steps, each opened on the state the step before ended in; its first
+# two steps and the first of the Box expect a state on the way, so each names a goal of its own. The
+# Fork's option 6:70 has no move, as no clock shows it, and 7:30 is the widget's supposition of the
+# hour kept. The scenes of cycle are those of the lesson among the vectors of the kind in the
+# release of widgets the module pins, and modules' gate proves the key of each scene by its kind
+# solver.
+id: clocks
+title: Clock times
+skills: [clocks]
+class: count-on-the-clock
+technique: through-the-hour
+for_adult:
+  idea: "An hour has 60 minutes, not 100, so times are not taken away in columns. Go back in parts: the whole hours first, then the minutes to the whole hour, then the minutes left. The same works going on."
+  drawing:
+    text: "Draw a line and mark the whole hours on it. Hop back from the end, write how long each hop is, and stop at the whole hour — 1:15 → 2 h → 11:15 → 15 min → 11:00 → 20 min → 10:40."
+  ask:
+    - Was it earlier or later?
+    - How many whole hours are in it?
+    - How many minutes to the whole hour?
+    - How many minutes are left?
+  mistakes:
+    - mistake: "Takes away in columns and gets 10:80"
+      say: “How many minutes has an hour? Is there such a time?”
+    - mistake: "Goes past the whole hour and keeps the old one, 11:40"
+      say: “Is that earlier than 11:15, or later?”
+    - mistake: "Takes the hours and stops, 11:15"
+      say: “And the minutes?”
+    - mistake: Takes all 35 minutes again from the whole hour
+      say: “How many minutes are gone already?”
+    - mistake: Goes on instead of back
+      say: “Did the walk begin before its end, or after?”
+  avoid:
+    - write times in columns
+    - turn the hands for the child
+    - "go on to 13:00 and the 24-hour clock"
+  game: "“When did we begin?” The adult says “It is 1:15, and we walked for 2 hours 35 minutes”; the child goes back aloud, “11:15, 11:00, 10:40”; then swap."
+  praise: The way, not the answer — “You stopped at the whole hour.”
+segments:
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: p, time: "3:45"}
+                - {id: q, time: "3:10"}
+                - {id: s, time: "2:45"}
+              rows: [[p, q, s]]
+            operations:
+              choose: {among: [p, q, s]}
+            goal: {which: {time: "2:45"}}
+          key: [s]
+        key:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: A, time: "1:15"}
+              rows: [[A]]
+            operations:
+              hop: {clocks: [A], minutes: [60, 5]}
+            goal: {earlier: {from: A, minutes: [155]}}
+          key: [10, 40]
+        fork:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: T, time: "8:10"}
+              rows: [[T]]
+            operations:
+              hop: {clocks: [T], minutes: [60, 5]}
+              suppose: {hour: kept}
+            goal: {earlier: {from: T, minutes: [100]}}
+          key: [6, 30]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Tom’s bike ride ended at 4:10. It took 1 hour 25 minutes. Which clock shows when it began?"
+            instruction: Tap the clock you think shows when it began.
+            lines: ["Tom writes down when every trip of his club begins. This time he forgot! Which clock is it? Just guess — there is no score."]
+            leading_question: "Did the ride begin before 4:10 or after it? Go one hour back first."
+            view: {scene: riddle, moves: []}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Tom’s walk ended at 1:15. It took 2 hours 35 minutes. When did it begin?"
+            instruction: "Tap «◀ 1 h» once for each whole hour of the walk."
+            lines: ["The walk ended at 1:15. It took hours and minutes, so go back in parts. First take back only the whole hours."]
+            leading_question: "Look at 2 hours 35 minutes. How many whole hours are in it?"
+            praise: "11:15! From 1 back to 12, then to 11. Now only the minutes are left."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [A-back-hour]}}
+            state:
+              state: {hops: {A: {"60": -2, "5": 0}}}
+              goal: {earlier: {from: A, minutes: [120]}}
+              key: [11, 15]
+              wrong:
+                - state: {hops: {A: {"60": 0, "5": 0}}}
+                  text: "Tap «◀ 1 h» once for each whole hour of the walk."
+                - state: {hops: {A: {"60": 2, "5": 0}}}
+                  trap: true
+                  text: "3:15 is later than the end. The walk began earlier: go back with «◀ 1 h»."
+                - state: {hops: {A: {"60": 1, "5": 0}}}
+                  text: "2:15 is later than the end. The walk began earlier: go back with «◀ 1 h»."
+                - state: {hops: {A: {"60": -1, "5": 0}}}
+                  text: That is one hour. How many whole hours did the walk take?
+                - state: {hops: {A: {"60": -3, "5": 0}}}
+                  text: "That is one hour too many. Tap «1 h ▶» once."
+                - state: {hops: {A: {"60": -2, "5": -7}}}
+                  text: "You took the minutes too! For now only the hours: put the minutes back with «5 ▶»."
+              otherwise: Go back by the whole hours of the walk, no more and no fewer. No hops of 5 yet.
+          - stage: key
+            role: try
+            statement:
+              - text: "Tom’s walk ended at 1:15. It took 2 hours 35 minutes. When did it begin?"
+            instruction: "Tap «◀ 5» until the long hand comes to 12."
+            lines: ["It is 11:15, and 35 minutes are still to go back. Do not take them all at once: stop at the whole hour first."]
+            leading_question: At a whole hour, where does the long hand stand?
+            praise: "11:00, a whole hour! The way to it took 15 minutes: 5, 10, 15."
+            view: {scene: key, moves: [{hop: {clock: A, by: -2, minutes: 60}}]}
+            hint: {handle: highlight, arguments: {parts: [A-12]}}
+            state:
+              state: {hops: {A: {"60": -2, "5": -3}}}
+              goal: {earlier: {from: A, minutes: [135]}}
+              key: [11, 0]
+              wrong:
+                - state: {hops: {A: {"60": -2, "5": 0}}}
+                  text: "Tap «◀ 5»: each tap is 5 minutes back. Stop when the long hand is on 12."
+                - state: {hops: {A: {"60": -2, "5": -7}}}
+                  text: "You went past the whole hour. Stop at it first: the long hand on 12."
+                - state: {hops: {A: {"60": -2, "5": -4}}}
+                  text: "You went past the whole hour. Stop at it first: the long hand on 12."
+                - state: {hops: {A: {"60": -2, "5": -1}}}
+                  text: Not a whole hour yet. Go on until the long hand is on 12.
+                - state: {hops: {A: {"60": -2, "5": -2}}}
+                  text: Not a whole hour yet. Go on until the long hand is on 12.
+                - state: {hops: {A: {"60": -2, "5": 9}}}
+                  text: "12:00 is a whole hour, but a later one. The walk began earlier: go back."
+              otherwise: "Keep the 2 hours back. From 11:15 go back to the first whole hour, and stop there."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Tom’s walk ended at 1:15. It took 2 hours 35 minutes. When did it begin?"
+            instruction: How many minutes are left to go back? Pick in the tutor’s panel.
+            lines: ["You are at 11:00. The violet numbers count the minutes already gone. How many of the 35 are left?"]
+            leading_question: "Read the last violet number. Those minutes are gone: take them away from 35."
+            view: {scene: key, moves: [{hop: {clock: A, by: -2, minutes: 60}}, {hop: {clock: A, by: -3, minutes: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [A-12]}}
+            fork:
+              options:
+                - text: "15"
+                  feedback: "15 are gone already, up to 11:00. How many of the 35 are left?"
+                - text: "20"
+                  right: true
+                  feedback: "20! 15 are gone and 20 are left: 35 in all."
+                - text: "35"
+                  trap: true
+                  feedback: "35 is all of them, and some are gone already. Take those away."
+                - text: "50"
+                  feedback: "That is 35 and 15 more. But the 15 are a part of the 35: take them away."
+          - stage: key
+            role: record
+            statement:
+              - text: "Tom’s walk ended at 1:15. It took 2 hours 35 minutes. When did it begin?"
+            instruction: "Tap «◀ 5» for the 20 minutes left."
+            lines: ["Go back the last 20 minutes from 11:00. Then the clock shows when the walk began."]
+            leading_question: How many fives make 20?
+            praise: "10:40! From 1:15 to 11:15, to 11:00, to 10:40. The walk began at 10:40."
+            view: {scene: key, moves: [{hop: {clock: A, by: -2, minutes: 60}}, {hop: {clock: A, by: -3, minutes: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [A-back]}}
+            state:
+              state: {hops: {A: {"60": -2, "5": -7}}}
+              wrong:
+                - state: {hops: {A: {"60": -2, "5": -3}}}
+                  text: "Tap «◀ 5» once for each 5 of the 20 minutes."
+                - state: {hops: {A: {"60": -2, "5": -10}}}
+                  trap: true
+                  text: That is 35 more, and 15 were gone already. The violet numbers must stop at 35.
+                - state: {hops: {A: {"60": -2, "5": 1}}}
+                  text: "11:20 is later than 11:00. Keep going back with «◀ 5»."
+                - state: {hops: {A: {"60": -2, "5": -6}}}
+                  text: "One hop more: the violet numbers must come to 35."
+                - state: {hops: {A: {"60": -2, "5": -8}}}
+                  text: "One hop too many: tap «5 ▶» once. The violet numbers stop at 35."
+              otherwise: "Keep the 2 hours back. Go back by fives: the violet numbers must stop at 35."
+          - stage: fork
+            statement:
+              - text: "Tom’s picnic ended at 8:10. It took 1 hour 40 minutes. When did it begin?"
+            instruction: "Which time is 40 minutes before 7:10? Pick in the tutor’s panel."
+            lines: ["The picnic ended at 8:10. The hour is taken back already: 7:10. Now 40 minutes back. Try them!"]
+            leading_question: "How many minutes is it from 7:10 back to the whole hour?"
+            view: {scene: fork, moves: [{hop: {clock: T, by: -1, minutes: 60}}]}
+            hint: {handle: highlight, arguments: {parts: [T-12]}}
+            fork:
+              options:
+                - text: "6:30"
+                  move: {hop: {clock: T, by: -8, minutes: 5}}
+                  right: true
+                  feedback: "6:30 is 40 minutes before 7:10. Eight hops back, and the hour went back too. It fits!"
+                - text: "6:70"
+                  trap: true
+                  feedback: "710 − 40 is 670. But no clock shows 70 minutes: an hour has 60 of them, not 100."
+                - text: "7:30"
+                  move: {suppose: {clock: T, by: -8, hour: kept}}
+                  feedback: "7:30 is later than 7:10! Going back past 12, the hour goes back too."
+          - stage: fork
+            statement:
+              - text: "Tom’s picnic ended at 8:10. It took 1 hour 40 minutes. When did it begin?"
+            instruction: Tap the whole hour the clock passed on the way.
+            lines: ["From 7:10 back to 6:30 the clock passed a whole hour. Which one? Tap its number."]
+            leading_question: When the long hand was on 12, which number was the short hand on?
+            praise: "7:00! 10 minutes back to it, then 30 more: that makes 40."
+            view: {scene: fork, moves: [{hop: {clock: T, by: -1, minutes: 60}}, {hop: {clock: T, by: -8, minutes: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [T-short]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [T-1, T-2, T-3, T-4, T-5, T-6, T-7, T-8, T-9, T-10, T-11, T-12]
+              places:
+                - {place: T-7, mark: loop}
+              wrong:
+                - {place: T-12, mark: loop, trap: true, text: The long hand was on 12 then. Which number did the short hand point at?}
+                - {place: T-6, mark: loop, text: "6:00 is earlier than 6:30. The clock did not go so far."}
+                - {place: T-8, mark: loop, text: "8:00 comes later than 7:10. Look between 7:10 and 6:30."}
+              otherwise: "Start at 7:10 and go back. Which whole hour comes first?"
+  - task: clocks-cycle-rock-pool-sea
+  - task: clocks-cycle-museum-rainy-day
+  - task: clocks-cycle-chick-first-crack
+  - task: clocks-cycle-hut-clock-slow
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: clocks, label: Clock times}, {id: calendar, label: Dates across months}, {id: motion, label: Moving and meeting}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "3 June is a Monday. Which day of the week is 3 July?", signs: {class: calendar}}
+                  - {id: th1, text: "A bus comes in at 12:20. The ride took 1 hour 55 minutes. When did it leave?", signs: {class: clocks}}
+                  - {id: th2, text: Ana and Ben are 600 metres apart. Each minute they come 100 metres nearer. When do they meet?, signs: {class: motion}}
+            choose: {}
+            goal: {signs: {sign: class, is: clocks}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for hours and minutes together, and a start or an end to find.
+            praise: Yes! Hours and minutes, and a start to find.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one asks for a day of the week. It is Dates across months.}
+                - {state: {chosen: [th2]}, text: That one asks when two children meet. It is Moving and meeting.}
+              otherwise: "Look again: which one has hours and minutes together?"
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: R, time: "4:10"}
+              rows: [[R]]
+            operations:
+              hop: {clocks: [R], minutes: [60, 5]}
+            goal: {earlier: {from: R, minutes: [85]}}
+          key: [2, 45]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Tom’s bike ride ended at 4:10. It took 1 hour 25 minutes. When did it begin?"
+            instruction: "Take back the hour. Then go to the whole hour with «◀ 5»."
+            lines: ["The riddle again! Now you can turn the clock. Go back and stop at the whole hour on the way."]
+            leading_question: At a whole hour the long hand is on 12.
+            praise: "3:00! One hour back, then 10 minutes to the whole hour."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [R-12]}}
+            state:
+              state: {hops: {R: {"60": -1, "5": -2}}}
+              goal: {earlier: {from: R, minutes: [70]}}
+              key: [3, 0]
+              wrong:
+                - state: {hops: {R: {"60": 0, "5": 0}}}
+                  text: "Tap «◀ 1 h» once. Then «◀ 5» until the long hand is on 12."
+                - state: {hops: {R: {"60": -1, "5": 0}}}
+                  text: "The hour is taken. Now the minutes: «◀ 5» until the long hand is on 12."
+                - state: {hops: {R: {"60": 0, "5": -2}}}
+                  text: "4:00 is a whole hour, but the ride took an hour more. Tap «◀ 1 h» too."
+                - state: {hops: {R: {"60": -1, "5": -5}}}
+                  text: "You are at the start already! Now show the stop on the way: the whole hour."
+                - state: {hops: {R: {"60": 1, "5": 0}}}
+                  text: "5:10 is later than the end. The ride began earlier: go back."
+              otherwise: One hour back. Then fives, and stop when the long hand is on 12.
+          - stage: box
+            statement:
+              - text: "Tom’s bike ride ended at 4:10. It took 1 hour 25 minutes. When did it begin?"
+            instruction: "Tap «◀ 5» for the minutes left."
+            lines: ["Some of the 25 minutes are gone. Go back the rest, and the clock shows when the ride began."]
+            leading_question: The last violet number says how many are gone. How many are left?
+            praise: "2:45! The ride began at 2:45."
+            view: {scene: box, moves: [{hop: {clock: R, by: -1, minutes: 60}}, {hop: {clock: R, by: -2, minutes: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [R-back]}}
+            state:
+              state: {hops: {R: {"60": -1, "5": -5}}}
+              wrong:
+                - state: {hops: {R: {"60": -1, "5": -2}}}
+                  text: "Tap «◀ 5» for the minutes left. The violet numbers must come to 25."
+                - state: {hops: {R: {"60": -1, "5": -7}}}
+                  trap: true
+                  text: That is 25 more, and 10 were gone already. The violet numbers must stop at 25.
+                - state: {hops: {R: {"60": -1, "5": 1}}}
+                  text: "3:15 is later than 3:00. Keep going back with «◀ 5»."
+              otherwise: "Keep the hour back. Go back by fives: the violet numbers must stop at 25."
+          - stage: box
+            lines: ["Why 2:45? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{hop: {clock: R, by: -1, minutes: 60}}, {hop: {clock: R, by: -5, minutes: 5}}]}
+            fork:
+              options:
+                - text: "410 − 125 = 285."
+                  trap: true
+                  feedback: "That would be 2:85, and no clock shows it: an hour has 60 minutes, not 100."
+                - text: "1 hour back, 10 minutes to 3:00, then 15 more."
+                  right: true
+                  feedback: "That’s it: stop at the whole hour, then go on with the minutes left."
+                - text: "1 hour back from 4:10, and that is all."
+                  feedback: "That is 3:10. The ride took 25 minutes more."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: stop at the whole hour, then go on with the minutes left."

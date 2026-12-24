@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-pool-lockers
+statement:
+  - text: The pool has 16 lockers in a square. Each row and each column of lockers has the numbers 1 to 4 once. Some of the numbers have come off. Which number was on the locker with the question mark?
+  - picture: pictures/rows-and-columns-pool-lockers.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, 2, 1, ?. Row 3 from the left: empty, 1, 4, 2. Row 4 from the left: empty, empty, 2, empty."
+    width: 302
+    height: 302
+givens:
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+unknown: The number on the locker with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: It fits the column. Look along the row.
+            - value: "2"
+              trap: ignored-condition
+              text: Its row and its column have that number.
+            - value: "4"
+              trap: half-checked
+              text: Fill the row below first.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start in a row with one empty locker.
+    simpler_case: Hana lays the cards 7, 8 and 9 once in every row and every column of a small square. The bottom row has an empty place, then 7, then 9. The row above it ends with 7. Which card is in the middle of the row above?
+leading_question: Which row has the most numbers in place?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - the locker has 3
+  - "3 is left"
+  - the number is 3
+  - number three
+solution:
+  - text: The third row has 1, 4 and 2, so its first locker is 3. The second row has 2 and 1, so its two empty lockers are 3 and 4. The first column has its 3 already. So the first locker of the second row is 4. The 3 is left for the locker with the question mark.
+  - picture: pictures/rows-and-columns-pool-lockers-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 4, 3, 1. Row 2 from the left: 4, 2, 1, 3. Row 3 from the left: 3, 1, 4, 2. Row 4 from the left: 1, 3, 2, 4."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 2

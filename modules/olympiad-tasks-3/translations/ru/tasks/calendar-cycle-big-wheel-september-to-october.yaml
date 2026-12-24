@@ -1,0 +1,66 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/translations/ru/tasks/calendar-cycle-big-wheel-september-to-october.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "В понедельник, 8 сентября, в парке открылось колесо обозрения. В сентябре 30 дней. Колесо закрылось 8 октября того же года. В какой день недели оно закрылось?"
+givens:
+  - "Колесо открылось в понедельник, 8 сентября"
+  - "В сентябре 30 дней"
+  - "Оно закрылось 8 октября того же года"
+unknown: "День недели, когда закрылось колесо обозрения."
+widget:
+  scene:
+    wheel:
+      days:
+        - id: "mon"
+          label: "Понедельник"
+          short: "Пн"
+        - id: "tue"
+          label: "Вторник"
+          short: "Вт"
+        - id: "wed"
+          label: "Среда"
+          short: "Ср"
+        - id: "thu"
+          label: "Четверг"
+          short: "Чт"
+        - id: "fri"
+          label: "Пятница"
+          short: "Пт"
+        - id: "sat"
+          label: "Суббота"
+          short: "Сб"
+        - id: "sun"
+          label: "Воскресенье"
+          short: "Вс"
+      today: "mon"
+      start: "mon"
+      sheets:
+        - at: "mon"
+          tag: "8 сентября"
+    operations:
+      hop:
+        week: true
+    goal:
+      after:
+        days: 30
+items:
+  - answer_slots:
+      - options:
+          - "Понедельник"
+          - "Вторник"
+          - "Среда"
+          - "Пятница"
+          - "Суббота"
+        check:
+          trap_values:
+            - text: "Отсчитай вперёд оставшиеся дни, а не недели."
+            - text: "Сентябрь длиннее четырёх целых недель."
+            - text: "Октябрь идёт после сентября. Считай вперёд."
+            - text: "Проверь ещё раз, сколько дней осталось."
+    simpler_case: "Дев помыл свою собаку во вторник. Через 9 дней он помыл её снова. В какой день недели это было?"
+leading_question: "Сколько дней от 8 сентября до 8 октября?"
+leak_phrases:
+  - "в среду"
+  - "была среда"
+solution:
+  - text: "От 8 сентября до 8 октября 30 дней, ведь в сентябре 30 дней. 4 × 7 = 28, значит, 30 дней — это 4 целые недели и 2 дня. Через 4 недели снова понедельник. Через два дня после понедельника — среда. Колесо закрылось в среду."

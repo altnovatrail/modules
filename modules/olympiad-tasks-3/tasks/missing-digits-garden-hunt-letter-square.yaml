@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-garden-hunt-letter-square
+statement:
+  - text: Yara and Theo hunt for treasure in the garden. A note in code tells them where to look. Each letter is two shapes. The first shape gives the row, and the second shape gives the column. What does the note say?
+  - picture: pictures/missing-digits-garden-hunt-letter-square.png
+    alt: "A code square of 3 rows and 3 columns. The rows are marked yellow moon, red heart and blue star from the top, and the columns yellow moon, red heart and blue star from the left; row yellow moon holds S, T and A; row red heart holds P, E and N; row blue star holds O, I and L. A letter's code is its row's mark, then its column's mark. A message of 4 codes, with gaps between them: red heart, yellow moon; blue star, yellow moon; yellow moon, red heart; yellow moon, yellow moon."
+    width: 296
+    height: 226
+unknown: The word in the note.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - PITS
+          - TAPS
+          - SPOT
+          - TOPS
+          - POTS
+        check:
+          kind: choice
+          key: POTS
+          trap_values:
+            - value: PITS
+              trap: half-checked
+              text: Check the column of the second letter too.
+            - value: TAPS
+              trap: swapped-digits
+              text: Which comes first, the row or column?
+            - value: SPOT
+              trap: swapped-digits
+              text: Right letters. Read them from the left.
+            - value: TOPS
+              trap: half-checked
+              text: The second letter fits. Check the first.
+    simpler_case: Lio writes A and B in the top row, and C and D in the row under it. His code 2-1 means row 2, column 1. Which letter is it?
+leading_question: For the first letter, which shape gives the row?
+techniques:
+  - mark-off
+leak_phrases:
+  - POTS
+  - the note says POTS
+solution:
+  - text: "Read each pair: the row first, then the column. Heart, moon is the heart row and the moon column: P. Star, moon is the star row and the moon column: O. Moon, heart is the moon row and the heart column: T. Moon, moon is the moon row and the moon column: S. The note says POTS."
+skills:
+  primary:
+    - missing-digits
+band: grade-3
+difficulty: 2

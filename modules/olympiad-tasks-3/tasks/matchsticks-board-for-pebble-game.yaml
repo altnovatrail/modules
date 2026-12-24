@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-board-for-pebble-game
+statement:
+  - text: Elif and her cousin lay a board for a game with pebbles. Count its small squares first. Then count the bigger squares, up to the whole board. How many squares are there in all?
+  - picture: pictures/matchsticks-board-for-pebble-game.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 3 matches end to end from (0, 0) to (3, 0); 3 matches end to end from (0, 1) to (3, 1); 3 matches end to end from (0, 2) to (3, 2); 3 matches end to end from (0, 3) to (3, 3). Standing upright: 3 matches end to end from (0, 0) to (0, 3); 3 matches end to end from (1, 0) to (1, 3); 3 matches end to end from (2, 0) to (2, 3); 3 matches end to end from (3, 0) to (3, 3)."
+    width: 190
+    height: 190
+unknown: How many squares of all sizes the board holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "9"
+              trap: only-small
+              text: Small squares together make bigger ones too.
+            - value: "10"
+              trap: missed-case
+              text: There is a size in the middle too.
+            - value: "13"
+              trap: missed-case
+              text: Is the whole board a square too?
+            - value: "18"
+              trap: double-count
+              text: Count each middle-sized square only once.
+    simpler_case: Ren draws a square. With two straight lines he cuts it into 4 small squares, all alike. How many squares are there, small and big?
+leading_question: How many different sizes of squares can you find on the board?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - fourteen
+  - "14 squares"
+  - "9 + 4 + 1"
+solution:
+  - text: "Go by size. The small squares lie in 3 rows of 3, so there are 9. Next come the squares that are 2 small ones wide and 2 tall. One starts in each corner of the board, so there are 4. They lie over each other, and each one counts. Last is the whole board: 1 square, 3 wide and 3 tall. No bigger one fits. 9 + 4 + 1 = 14 squares."
+  - picture: pictures/matchsticks-board-for-pebble-game-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: one match from (2, 0) to (3, 0); 3 matches end to end from (0, 1) to (3, 1); one match from (2, 2) to (3, 2); 3 matches end to end from (0, 3) to (3, 3). Standing upright: one match from (0, 2) to (0, 3); 3 matches end to end from (1, 0) to (1, 3); one match from (2, 2) to (2, 3); 3 matches end to end from (3, 0) to (3, 3). Coloured matches: a blue one from (0, 0) to (1, 0); a blue one from (1, 0) to (2, 0); a blue one from (0, 2) to (1, 2); a blue one from (1, 2) to (2, 2); a blue one from (0, 0) to (0, 1); a blue one from (2, 0) to (2, 1); a blue one from (0, 1) to (0, 2); a blue one from (2, 1) to (2, 2)."
+    width: 190
+    height: 190
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 2

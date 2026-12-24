@@ -1,0 +1,360 @@
+# The lesson of the topic attributes of grade 3, written by hand in the form of grade 2's: the
+# Riddle, the Key and the Fork on two circles of the widget kind cards, the four tasks of On your
+# own, then Recognize over cards of tasks and the Box on the Riddle's circles again. The child taps
+# the part of those outside, picks numbers in the tutor's panel, which the widget writes in the
+# circles, fills the empty parts from a row of numbers, and tries how many are on both lists, of
+# which the widget shows the tries that break the whole; the program judges each step by its
+# expected marks, by the widget's state or by the option picked, at once and with no AI; the pen is
+# the child's own and nothing reads it. The scenes are those of the lesson among the vectors of the
+# kind cards in the release of widgets the module pins, and modules' gate proves each key by the
+# kind solver.
+id: attributes
+title: Two lists, two circles
+skills: [attributes]
+class: find-by-signs
+technique: middle-first
+for_adult:
+  idea: "Two lists can hold more names than there are children: some names are on both. First take off those on no list. What the lists have too many is the middle. From it every other part follows, and a whole circle too."
+  drawing:
+    text: A box, and two circles in it that overlap. Write the number outside first, then the middle, then each circle’s own part. All four together make the whole.
+  ask:
+    - Who is on no list?
+    - How many children stand in the circles?
+    - Why are there more names than children?
+  mistakes:
+    - mistake: Forgets the ones outside
+      say: “Do all the children stand in a circle?”
+    - mistake: Adds the lists as if no name were on both
+      say: “Can one child be on both lists?”
+    - mistake: Gives a circle’s own part for the whole circle
+      say: “Is the middle in this circle too?”
+    - mistake: Stops at the middle
+      say: “Which part does the question ask about?”
+  avoid:
+    - write the numbers into the parts for the child
+    - give a formula, as the picture is enough
+    - sort real people by how they look
+  game: "Everyone at home writes two lists: who likes tea, and who likes juice. Toys may vote too. Count the names on both lists, then the voters. Why are there more names?"
+  praise: The way, not the answer — “You set aside the ones outside first.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            circles:
+              sets:
+                - {label: boats, total: 22}
+                - {label: forest, total: 16}
+              outside: {label: "36 children", total: 36}
+              regions: {in-1: "?", out: 5}
+            options:
+              - {id: option-7, label: "7", number: 7}
+              - {id: option-15, label: "15", number: 15}
+              - {id: option-20, label: "20", number: 20}
+              - {id: option-22, label: "22", number: 22}
+            choose: {}
+            goal: {regions: [in-1]}
+          key: 15
+        key:
+          scene:
+            circles:
+              sets:
+                - {label: ski, total: 24}
+                - {label: skate, total: "?"}
+              outside: {label: "46 children", total: 46}
+              regions: {in-1-2: 10, out: 6}
+              fill: {at: [in-1, in-2], numbers: [14, 16, 22, 24, 30, 34]}
+            goal: {regions: [in-1-2, in-2]}
+          key: 26
+        key_total:
+          scene:
+            circles:
+              sets:
+                - {label: ski, total: 24}
+                - {label: skate, total: "?"}
+              outside: {label: "46 children", total: 46}
+              regions: {in-1-2: 10, out: 6}
+              fill: {at: [in-1, in-2, circle-2], numbers: [10, 14, 16, 26, 32]}
+            goal: {regions: [in-1-2, in-2]}
+          key: 26
+        fork:
+          scene:
+            circles:
+              sets:
+                - {label: painted, total: 28}
+                - {label: clay, total: 18}
+              outside: {label: "40 children", total: 40}
+              regions: {out: 2}
+              suppose:
+                - {in-1: 28, in-1-2: 0, in-2: 18}
+                - {in-1: 22, in-1-2: 6, in-2: 12}
+                - {in-1: 20, in-1-2: 8, in-2: 10}
+            goal: {regions: [in-1, in-2]}
+          key: 30
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "36 children are at a camp. 22 signed up for boats and 16 for the forest. 5 signed up for nothing. How many signed up only for boats?"
+            instruction: Tap your guess under the circles.
+            lines: ["Each circle is a list, and some names are on both! How many are only on the boat list? Just guess — there is no score for this one."]
+            leading_question: Which children are on no list at all?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [out]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "46 children are at a winter camp. 24 of them ski, and 10 of those skate too. 6 children do neither. How many children skate?"
+            instruction: Tap the part where these 6 stand.
+            lines: ["The skate circle has a “?”: that number is what we look for. Start with the 6 who do neither. Where do they stand?"]
+            leading_question: Does a child who does neither stand in a circle?
+            praise: "Yes: these 6 stand outside both circles. Set them aside first."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [circle-1, circle-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [in-1, in-1-2, in-2, out]
+              places:
+                - {place: out, mark: loop}
+              wrong:
+                - {place: in-1, mark: loop, text: These children ski but do not skate. Who does neither?}
+                - {place: in-1-2, mark: loop, text: "These 10 do both. Who does neither?"}
+                - {place: in-2, mark: loop, text: These children skate but do not ski. Who does neither?}
+              otherwise: Find the part that is in no circle.
+          - stage: key
+            role: try
+            statement:
+              - text: "46 children are at a winter camp. 24 of them ski, and 10 of those skate too. 6 children do neither. How many children skate?"
+            instruction: How many children stand in the circles?
+            lines: ["The whole camp is 46, and 6 stand outside. How many children are in the two circles together?"]
+            leading_question: Who is at the camp but in no circle?
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [out]}}
+            fork:
+              options:
+                - text: "22"
+                  feedback: "22 is everyone who does not ski. We want all who stand in a circle."
+                - text: "34"
+                  feedback: "24 + 10 counts the middle twice: those 10 are among the 24."
+                - text: "40"
+                  right: true
+                  feedback: "Yes: 46 − 6 = 40 stand in the circles."
+                - text: "46"
+                  trap: true
+                  feedback: "46 is the whole camp. The 6 outside are in no circle."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "46 children are at a winter camp. 24 of them ski, and 10 of those skate too. 6 children do neither. How many children skate?"
+            instruction: How many children only skate?
+            lines: ["40 stand in the circles. The whole ski circle is 24. How many are left in the part “only skate”?"]
+            leading_question: Which children in the circles do not ski?
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [circle-1]}}
+            fork:
+              options:
+                - text: "16"
+                  move: {fill: {at: in-2, number: 16}}
+                  right: true
+                  feedback: "Yes: 40 − 24 = 16 skate but do not ski."
+                - text: "22"
+                  move: {fill: {at: in-2, number: 22}}
+                  trap: true
+                  feedback: "22 is 46 − 24: the 6 outside are still in it."
+                - text: "30"
+                  move: {fill: {at: in-2, number: 30}}
+                  feedback: "30 is 40 − 10. Take the whole ski circle away, not only its middle."
+          - stage: key
+            role: record
+            statement:
+              - text: "46 children are at a winter camp. 24 of them ski, and 10 of those skate too. 6 children do neither. How many children skate?"
+            instruction: Tap the empty part, then its number.
+            lines: ["One part is still empty: the children who only ski. 24 ski, and 10 of them are in the middle."]
+            leading_question: Who else is in the ski circle, besides those who only ski?
+            praise: "14 + 10 + 16 and 6 outside make 46: every child counted once."
+            view: {scene: key, moves: [{fill: {at: in-2, number: 16}}]}
+            hint: {handle: highlight, arguments: {parts: [in-1-2]}}
+            state:
+              state: {chosen: [], filled: {in-1: 14, in-2: 16}}
+              goal: {regions: [in-1, in-1-2, in-2]}
+              key: 40
+              wrong:
+                - state: {chosen: [], filled: {in-2: 16}}
+                  text: Tap the empty part, then its number in the row under the circles.
+                - state: {chosen: [], filled: {in-1: 24, in-2: 16}}
+                  text: "24 is the whole ski circle, the middle too. Take the 10 away."
+                - state: {chosen: [], filled: {in-1: 34, in-2: 16}}
+                  text: "The 10 are among the 24 already. Take them away, do not add them."
+                - state: {chosen: [], filled: {in-1: 22, in-2: 16}}
+                  text: "22 do not ski at all. Look inside the ski circle."
+                - state: {chosen: [], filled: {in-1: 16, in-2: 16}}
+                  text: "16 only skate. How many only ski?"
+              otherwise: "Take the 10 in the middle away from the 24 who ski. Leave the 16 in its part."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "46 children are at a winter camp. 24 of them ski, and 10 of those skate too. 6 children do neither. How many children skate?"
+            instruction: How many children skate?
+            lines: ["Now every part has its number. How many children are in the whole skate circle?"]
+            leading_question: Which parts lie inside the skate circle?
+            view: {scene: key_total, moves: [{fill: {at: in-1, number: 14}}, {fill: {at: in-2, number: 16}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [circle-2]}}
+            fork:
+              options:
+                - text: "10"
+                  move: {fill: {at: circle-2, number: 10}}
+                  feedback: "10 both ski and skate. Who else skates?"
+                - text: "16"
+                  move: {fill: {at: circle-2, number: 16}}
+                  trap: true
+                  feedback: "16 only skate. The 10 in the middle skate too."
+                - text: "26"
+                  move: {fill: {at: circle-2, number: 26}}
+                  right: true
+                  feedback: "26! 10 + 16: the middle is part of the skate circle."
+                - text: "32"
+                  move: {fill: {at: circle-2, number: 32}}
+                  trap: true
+                  feedback: "32 is 22 + 10: the 6 outside are still in it."
+          - stage: fork
+            statement:
+              - text: "40 children came to a workshop. 28 painted and 18 worked with clay. 2 did neither. How many did just one of the two?"
+            instruction: How many did both? Try a number.
+            lines: ["28 + 18 = 46 names, but only 40 children came! How many did both? Try a number, and the circles show you."]
+            leading_question: "How many children stand in the circles, without the 2 outside?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [out]}}
+            fork:
+              options:
+                - text: "6"
+                  move: {suppose: {in-1: 22, in-1-2: 6, in-2: 12}}
+                  trap: true
+                  feedback: "6 is 46 − 40. But 22 + 6 + 12 and 2 outside make 42: those 2 were forgotten."
+                - text: "8"
+                  move: {suppose: {in-1: 20, in-1-2: 8, in-2: 10}}
+                  right: true
+                  feedback: "Yes: 38 stand in the circles, and 46 − 38 = 8. Now all the parts make 40."
+                - text: nobody
+                  move: {suppose: {in-1: 28, in-1-2: 0, in-2: 18}}
+                  trap: true
+                  feedback: "Then 28 + 18 and 2 outside make 48, not 40. Some names are on both lists."
+          - stage: fork
+            statement:
+              - text: "40 children came to a workshop. 28 painted and 18 worked with clay. 2 did neither. How many did just one of the two?"
+            instruction: How many did just one of the two?
+            lines: ["Now each part has its number: 20, 8 and 10, and 2 outside. Who did just one of the two?"]
+            leading_question: Did the children in the middle do just one?
+            view: {scene: fork, moves: [{suppose: {in-1: 20, in-1-2: 8, in-2: 10}}]}
+            hint: {handle: highlight, arguments: {parts: [in-1-2]}}
+            fork:
+              options:
+                - text: "30"
+                  right: true
+                  feedback: "30: 20 only painted and 10 only worked with clay."
+                - text: "32"
+                  feedback: "32 is 40 − 8: the 2 outside are still in it."
+                - text: "38"
+                  trap: true
+                  feedback: "38 is everyone in the circles. The 8 in the middle did both."
+                - text: "46"
+                  feedback: "46 counts the 8 in the middle twice."
+  - task: attributes-cards-cards-glue-or-paint
+  - task: attributes-cards-coats-hood-pocket
+  - task: attributes-cards-library-van-only-one
+  - task: attributes-cards-farm-lamb-duck-most
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: attributes, label: Signs and circles}, {id: legs-and-ears, label: Two kinds together}, {id: patterns, label: Rows that grow}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "There are 26 cups. 12 have dots, 17 have a handle, and 3 have neither. How many have both?", signs: {class: attributes}}
+                  - {id: th1, text: "Hens and goats are in a yard: 12 heads and 34 legs. How many goats are there?", signs: {class: legs-and-ears}}
+                  - {id: th2, text: "A row goes 3, 7, 11, 15. Which number stands in place 10?", signs: {class: patterns}}
+            choose: {}
+            goal: {signs: {sign: class, is: attributes}}
+          key: [th0]
+        box:
+          scene:
+            circles:
+              sets:
+                - {label: boats, total: 22}
+                - {label: forest, total: 16}
+              outside: {label: "36 children", total: 36}
+              regions: {in-1: "?", out: 5}
+              fill: {at: [in-1, in-1-2], numbers: [2, 7, 9, 15, 20, 22]}
+            goal: {regions: [in-1]}
+          key: 15
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: In which task can one thing be in both groups?
+            praise: Yes! Two groups share some cups, and some cups are in neither.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th0]}
+              wrong:
+                - {state: {chosen: [th1]}, text: "Hens and goats, but none is both. That one counts legs."}
+                - {state: {chosen: [th2]}, text: One row of numbers that grows. That one asks what comes next.}
+              otherwise: "Look again: in which task can one thing be in both groups?"
+          - stage: box
+            statement:
+              - text: "36 children are at a camp. 22 signed up for boats and 16 for the forest. 5 signed up for nothing. How many signed up only for boats?"
+            instruction: Fill the two empty parts.
+            lines: ["The riddle’s circles again! Tap a part, then its number in the row. Start with what the lists share."]
+            leading_question: Which children are in no circle? What do you do with them first?
+            praise: "7 are on both lists, and 22 − 7 = 15 are only on the boat list."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [out]}}
+            state:
+              state: {chosen: [], filled: {in-1: 15, in-1-2: 7}}
+              goal: {regions: [in-1, in-1-2]}
+              key: 22
+              wrong:
+                - state: {chosen: []}
+                  text: Tap the middle, then its number in the row under the circles.
+                - state: {chosen: [], filled: {in-1-2: 7}}
+                  text: The middle is right. Now take it from the boats circle.
+                - state: {chosen: [], filled: {in-1: 20, in-1-2: 2}}
+                  trap: true
+                  text: "The 5 outside are in no circle. Take them off the 36 first."
+                - state: {chosen: [], filled: {in-1-2: 2}}
+                  trap: true
+                  text: "The 5 outside are in no circle. Take them off the 36 first."
+                - state: {chosen: [], filled: {in-1: 22, in-1-2: 7}}
+                  text: "22 is the whole boats circle, the middle too. Take the 7 away."
+                - state: {chosen: [], filled: {in-1: 9, in-1-2: 7}}
+                  text: "9 are only on the forest list. Look at the boats circle."
+                - state: {chosen: [], filled: {in-1: 15}}
+                  text: "15 is right. The middle is still empty: write it too."
+              otherwise: "First the 5 outside, then the middle, then the boats circle without it."
+          - stage: box
+            lines: ["Why 15? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{fill: {at: in-1-2, number: 7}}, {fill: {at: in-1, number: 15}}], hidden: [box]}
+            fork:
+              options:
+                - text: "22: everyone on the boat list"
+                  feedback: "Some of those 22 are on the forest list too."
+                - text: "20: 38 names are 2 more than 36"
+                  trap: true
+                  feedback: "The 5 on no list are still in the 36. Only 31 are in the circles."
+                - text: "38 − 31 = 7 are on both, 22 − 7 = 15"
+                  right: true
+                  feedback: "That’s it: first the ones outside, then what the lists share."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: first the ones outside, then what the lists share."

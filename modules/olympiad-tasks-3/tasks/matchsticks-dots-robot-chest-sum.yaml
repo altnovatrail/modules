@@ -1,0 +1,70 @@
+# A task of On your own of the lesson matchsticks, written by hand on the widget kind dots, the
+# twin of the topic's task matchsticks-robot-chest-sum: the widget lays the sum on the robot's
+# chest, 16 + 4 = 23, whose stick moves inside its own digit, and plays no move. The sums to choose
+# from stand in the scene for the solver alone: on a task the widget leaves them to the buttons
+# beside the sheet. The child may draw on the sticks with the pen for their own work; nothing of it
+# is checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: matchsticks-dots-robot-chest-sum
+statement:
+  - text: Nia's toy robot shows sums on its chest. The sums are made of sticks. Today the robot is mixed up, and its sum is false. One stick must move to a new place inside its own digit. Which true sum can the robot show then?
+unknown: The true sum that one moved stick makes.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    text: "16+4=23"
+    box: [{id: a, sum: "16+7=23"}, {id: b, sum: "10+4=23"}, {id: c, sum: "19+4=23"}, {id: d, sum: "16+4=20"}, {id: e, sum: "16+4=22"}]
+    goal: {move-one: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "16 + 7 = 23"
+          - "10 + 4 = 23"
+          - "19 + 4 = 23"
+          - "16 + 4 = 20"
+          - "16 + 4 = 22"
+        check:
+          kind: choice
+          key: "19 + 4 = 23"
+          option_keys:
+            - {option: "16 + 7 = 23", key: [box-a]}
+            - {option: "10 + 4 = 23", key: [box-b]}
+            - {option: "19 + 4 = 23", key: [box-c]}
+            - {option: "16 + 4 = 20", key: [box-d]}
+            - {option: "16 + 4 = 22", key: [box-e]}
+          trap_values:
+            - value: "16 + 7 = 23"
+              trap: not-one-move
+              text: The four and the seven are not alike.
+            - value: "10 + 4 = 23"
+              trap: half-checked
+              text: The stick moves well. Now add again.
+            - value: "16 + 4 = 20"
+              trap: not-one-move
+              text: Count the sticks of the last digit.
+            - value: "16 + 4 = 22"
+              trap: half-checked
+              text: Add the two numbers on the left again.
+    simpler_case: "Remy laid 6 + 2 = 11 with sticks, but it is false. One stick moves to a new place inside its own digit. Which true sum does he get?"
+leading_question: Is the left side too small or too big, and by how much?
+techniques:
+  - try
+  - list-in-order
+  - act-it-out
+class: lay-the-sticks
+leak_phrases:
+  - "19 + 4"
+  - the 6 becomes a 9
+  - "16 becomes 19"
+solution:
+  - text: "16 and 4 are 20, but the sticks say 23. Could 23 become 20? No: a 3 has 5 sticks and a 0 has 6. So the left side must grow by 3. The 4 cannot be a 7, for a 4 has 4 sticks and a 7 has 3. Can 16 be 19? Yes: the lower left stick of the 6 moves to the upper right, and the 6 is a 9. 19 and 4 are 23. The robot can show 19 + 4 = 23."
+skills:
+  primary:
+    - matchsticks
+band: grade-3
+difficulty: 1

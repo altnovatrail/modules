@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-football-and-robot-fewest-from-purse
+statement:
+  - text: Bilal pays for the football and the robot together. He uses coins from this purse and pays the exact price. What is the smallest number of coins he can use?
+  - picture: pictures/coins-football-and-robot-fewest-from-purse.png
+    alt: "Goods on a shelf, each with a price tag: a football: price 70; a robot: price 130. In a purse: 1 yellow coin of 70, 4 yellow coins of 50 and 5 yellow coins of 10."
+    width: 330
+    height: 336
+unknown: The fewest coins from the purse that pay for both things exactly.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "10"
+              trap: ignored-condition
+              text: All the coins make more than the price.
+            - value: "3"
+              trap: missed-case
+              text: That pays for the robot alone.
+            - value: "8"
+              trap: first-found-not-best
+              text: Swap the small coins for a bigger one.
+            - value: "6"
+              trap: greedy-coin
+              text: Now try without the biggest coin.
+    simpler_case: Nell has one coin of 9, two coins of 7 and five coins of 1. She pays exactly 14 for a kite. What is the smallest number of coins she can use?
+leading_question: How much money must Bilal's coins make in all?
+techniques:
+  - try
+  - list-in-order
+leak_phrases:
+  - four coins
+  - "4 coins"
+  - four coins of 50
+solution:
+  - text: "The football and the robot cost 70 + 130 = 200. With the coin of 70, 130 is left to pay: 50, 50, 10, 10 and 10. That way takes 6 coins. Without the coin of 70, four coins of 50 make 200. That way takes 4 coins. Three coins make at most 70 + 50 + 50 = 170, so fewer than 4 will not do. The smallest number is 4."
+  - picture: pictures/coins-football-and-robot-fewest-from-purse-solution.png
+    alt: "Group 1: 4 yellow coins of 50. Group 2: 1 yellow coin of 70, 2 yellow coins of 50 and 3 yellow coins of 10."
+    width: 570
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-3
+difficulty: 2

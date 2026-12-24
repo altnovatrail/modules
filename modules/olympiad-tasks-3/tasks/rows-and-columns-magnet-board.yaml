@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-magnet-board
+statement:
+  - text: Tess sticks number magnets on a white board. Every row and every column gets the numbers 1 to 4 once. The small number in the dashed frame is the sum of all three places inside. Which magnet goes at the question mark?
+  - picture: pictures/rows-and-columns-magnet-board.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, 1, empty. Row 2 from the left: 3, 2, empty, empty. Row 3 from the left: ?, empty, empty, empty. Row 4 from the left: empty, empty, empty, 2. A dashed cage, its sum in its top left corner: 7 round rows 2 to 4 and column 4."
+    width: 302
+    height: 302
+givens:
+  - Every row has the numbers 1 to 4 once
+  - Every column has the numbers 1 to 4 once
+  - The small number is the sum of the three places
+unknown: The number on the magnet at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: First find both ends of the top row.
+            - value: "3"
+              trap: ignored-condition
+              text: The first column has that number already.
+            - value: "4"
+              trap: wrong-part
+              text: The frame takes that number in this row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: What stands above the frame? Start there.
+    simpler_case: Femi puts the cards 5, 6, 7 and 8 in a column. All four cards add up to 26. The three lower cards add up to 19. Which card is at the top?
+leading_question: Which place of the last column is outside the frame?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - magnet 1 goes
+  - the magnet is 1
+  - it is the 1
+  - number one
+solution:
+  - text: "The four numbers of a column add up to 10. The frame makes 7, so the place above it is 3. The top row has 1 and 3, so it still needs 2 and 4. The second column has a 2, so the 2 of the top row is at its left end. The second row has 3 and 2, so it still needs 1 and 4. The third column has a 1, so the second row ends with 1. The frame now has 1 and 2, and 7 − 1 − 2 = 4, so the third row ends with 4. The first column has 2 and 3, so 1 or 4 is left for the question mark. The third row has its 4 already. So the magnet at the question mark is 1."
+  - picture: pictures/rows-and-columns-magnet-board-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 2, 4, 1, 3. Row 2 from the left: 3, 2, 4, 1. Row 3 from the left: 1, 3, 2, 4. Row 4 from the left: 4, 1, 3, 2. A dashed cage, its sum in its top left corner: 7 round rows 2 to 4 and column 4."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 3

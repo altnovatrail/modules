@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/remainders.reference.json:
+# edit the source and build again, never this file.
+id: remainders-animal-prints-strip
+statement:
+  - text: Rosa prints animals on a very long strip of paper. The picture shows the start of the strip. She keeps to this order all the way. Which animal is print number 228?
+  - picture: pictures/remainders-animal-prints-strip.png
+    alt: "12 things in a row, from left to right: a fox, an owl, a duck, a fox, a bear, a frog, a fox, an owl, a duck, a fox, a bear, a frog."
+    width: 656
+    height: 76
+givens:
+  - the animals keep to the same order all the way
+  - the question is about print number 228
+unknown: The animal of print number 228.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Fox
+          - Duck
+          - Bear
+          - Owl
+          - Frog
+        check:
+          kind: choice
+          key: Frog
+          trap_values:
+            - value: Fox
+              trap: no-rest-is-first
+              text: Does a new part start at this print?
+            - value: Duck
+              trap: wrong-rule
+              text: Look at what comes after each fox.
+            - value: Bear
+              trap: off-by-one
+              text: Count along the last part once more.
+            - value: Owl
+              trap: quotient-for-rest
+              text: Look for prints left over, not whole parts.
+    simpler_case: "Shapes stand in a row: star, moon, star, heart, then the same four again, and so on. Which shape is the 12th?"
+leading_question: Which animal comes after the first fox, and which comes after the second fox?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+  - draw
+leak_phrases:
+  - the frog
+  - ends with a frog
+solution:
+  - text: "After the first fox comes an owl, but after the second fox comes a bear. So the part that repeats is fox, owl, duck, fox, bear, frog: 6 animals. 180 prints are 30 whole parts, and the other 48 prints are 8 whole parts. Nothing is left over, so print 228 is the last one of a part. The last animal of the part is the frog."
+  - picture: pictures/remainders-animal-prints-strip-solution.png
+    alt: "6 things in a row, from left to right: a fox (223), an owl (224), a duck (225), a fox (226), a bear (227), a frog (228)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 3

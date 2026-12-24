@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-elephant-bucket-stairs-of-turns
+statement:
+  - text: It is bath time, and the elephant goes to its bucket. The triangle shows which way it looks. A green arrow takes it one square ahead, and a bent arrow only turns it. It must not step on a rock. Which program ends at the bucket?
+  - picture: pictures/paths-elephant-bucket-stairs-of-turns.png
+    alt: "A board of 6 rows and 7 columns. The elephant stands at row 2, column 4, facing down. The target, a bucket, is at row 6, column 1. Obstacles: rocks at row 4, column 1; row 5, column 3; row 3, column 6."
+    width: 332
+    height: 288
+  - picture: pictures/paths-elephant-bucket-stairs-of-turns-options.png
+    alt: "(A) The elephant runs the program. The program, read from the left: turn right, repeat 3 times (step forward, turn left, step forward, turn right), turn left, step forward. (B) The elephant runs the program. The program, read from the left: repeat 3 times (step forward, turn right, step forward), step forward. (C) The elephant runs the program. The program, read from the left: repeat 3 times (step forward, turn left, step forward, turn right), step forward. (D) The elephant runs the program. The program, read from the left: repeat 3 times (step forward, turn right, step forward, turn left). (E) The elephant runs the program. The program, read from the left: repeat 3 times (step forward, turn right, step forward, turn left), step forward."
+    width: 424
+    height: 295
+unknown: The program that brings the elephant to the bucket and over no rock.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: ignored-condition
+              text: Check every square on the way for rocks.
+            - value: B
+              trap: way-not-turned
+              text: See which way it looks after each run.
+            - value: C
+              trap: wrong-way-turn
+              text: "Turn your sheet: which side is its right?"
+            - value: D
+              trap: skipped-a-step
+              text: Where does it stand after the last command?
+    simpler_case: "A cat looks at a box straight in front of it. A cushion lies just behind the box. Plan One is: step, step. Plan Two is: turn right, step, turn left, step, step, turn left, step. Which plan takes the cat to the cushion and not into the box?"
+leading_question: In each program, which way does the elephant look when the second run of the frame begins?
+techniques:
+  - point
+  - mark-off
+  - work-backwards
+leak_phrases:
+  - program E
+  - E is the program
+solution:
+  - text: At the start the elephant looks down the page, so its right is the left side of the page. Follow E. In one run the elephant goes down 1, turns right, goes left 1 and turns left. Now it looks down again, so each run does the same. After 3 runs it is just above the bucket, and the last step takes it there. It meets no rock. A comes to the bucket too, but over the rock in the first column. B never turns back to look down, and ends in the top row. C goes to the other side of the board. D stops one step too early. The answer is E.
+  - picture: pictures/paths-elephant-bucket-stairs-of-turns-solution.png
+    alt: "A board of 6 rows and 7 columns. The elephant stands at row 2, column 4, facing down. The target, a bucket, is at row 6, column 1. Obstacles: rocks at row 4, column 1; row 5, column 3; row 3, column 6. A red line with an arrow goes from the elephant through row 3, column 4, then row 3, column 3, then row 4, column 3, then row 4, column 2, then row 5, column 2, then row 5, column 1 to row 6, column 1. The program, read from the left: repeat 3 times (step forward, turn right, step forward, turn left), step forward."
+    width: 332
+    height: 368
+skills:
+  primary:
+    - paths
+band: grade-3
+difficulty: 4

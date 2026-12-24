@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/area.tasks.json:
+# edit the source and build again, never this file.
+id: area-tiled-wall-two-gaps
+statement:
+  - text: A wall is being covered with square tiles. Two tiles are still missing. How many squares of all sizes can you find on the tiled part of the wall?
+  - picture: pictures/area-tiled-wall-two-gaps.png
+    alt: A grid of 4 rows and 5 columns, 2 of its places left out of the board (row 1, column 2; row 4, column 4). Every cell is empty.
+    width: 351
+    height: 287
+unknown: How many squares of all sizes the tiled part has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "26"
+              trap: stopped-early
+              text: Look for squares three tiles wide too.
+            - value: "40"
+              trap: judged-by-look
+              text: The gaps break many of the squares.
+            - value: "18"
+              trap: only-small
+              text: Small squares join into bigger ones too.
+            - value: "30"
+              trap: judged-by-look
+              text: The biggest squares run into a gap.
+    simpler_case: A sheet has 2 rows of 4 square stamps. One stamp at a corner is gone. How many squares of all sizes can you find on the sheet?
+leading_question: Is there room on the tiled part for a square that is 4 tiles wide?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "28 squares"
+  - twenty-eight
+solution:
+  - text: "Count one size at a time. There are 4 + 5 + 5 + 4 = 18 small squares. On a full wall there are 3 rows of 4 places for a square of 4 tiles, so 12. Each gap spoils 2 of them, so 12 − 4 = 8 are left. There are 2 rows of 3 places for a square of 9 tiles, so 6. Each gap spoils 2 of them, so 6 − 4 = 2 are left. A square of 16 tiles always runs into a gap. 18 + 8 + 2 = 28 squares."
+  - picture: pictures/area-tiled-wall-two-gaps-solution.png
+    alt: "A grid of 4 rows and 5 columns, 2 of its places left out of the board (row 1, column 2; row 4, column 4). Row 1 from the left: empty, no cell, yellow, yellow, yellow. Row 2 from the left: empty, empty, yellow, yellow, yellow. Row 3 from the left: empty, empty, yellow, yellow, yellow. Row 4 from the left: empty, empty, empty, no cell, empty. Coloured cells: 9 yellow; 9 not coloured."
+    width: 351
+    height: 287
+skills:
+  primary:
+    - area
+band: grade-3
+difficulty: 4

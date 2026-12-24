@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-after-rain
+statement:
+  - text: Yusuf chalks numbers on a wall. On every brick above the bottom row, he writes the sum of the two numbers under it. Then rain washes three numbers away. Which number was on the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-after-rain.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 150, ?, 170. The 2nd row from the bottom: empty, empty. The top brick: 500."
+    width: 264
+    height: 162
+unknown: The number on the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "90"
+          trap_values:
+            - value: "180"
+              trap: shared-once
+              text: The brick asked helps both bricks above it.
+            - value: "320"
+              trap: stopped-early
+              text: Those are the two outer bricks together.
+            - value: "140"
+              trap: missed-carry
+              text: Adding the outer bricks? Check the hundreds.
+            - value: "240"
+              trap: wrong-part
+              text: That brick is one row higher.
+    simpler_case: Cards lie in three rows, and each card is the sum of the two cards under it. The bottom row is 2, a hidden card and 3. The top card is 13. Which number is hidden?
+leading_question: Which bricks of the bottom row make each empty brick above them?
+techniques:
+  - middle-first
+  - work-backwards
+leak_phrases:
+  - ninety
+solution:
+  - text: "The left brick of the middle row is 150 and the brick asked. The right one is 170 and the brick asked. Together they make the top, 500. So 500 is 150, 170 and the brick asked two times. 150 + 170 = 320, and 500 − 320 = 180. Two equal numbers make 180, so each is 90. Check: 150 + 90 = 240, 90 + 170 = 260, and 240 + 260 = 500. The number was 90."
+  - picture: pictures/number-puzzles-wall-after-rain-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 150, 90 on yellow, 170. The 2nd row from the bottom: 240, 260. The top brick: 500."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-3
+difficulty: 3

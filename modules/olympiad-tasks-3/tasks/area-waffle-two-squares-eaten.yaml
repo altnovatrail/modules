@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/area.tasks.json:
+# edit the source and build again, never this file.
+id: area-waffle-two-squares-eaten
+statement:
+  - text: Tariq's waffle is marked in small squares. He broke off two of them and ate them. Here is the rest of the waffle. How many squares of all sizes can you find on it?
+  - picture: pictures/area-waffle-two-squares-eaten.png
+    alt: "A grid of 5 rows and 3 columns, 2 of its places left out of the board (row 1, column 1; row 2, column 1). Row 1 from the left: no cell, yellow, yellow. Row 2 from the left: no cell, yellow, yellow. Row 3 from the left: yellow, yellow, yellow. Row 4 from the left: yellow, yellow, yellow. Row 5 from the left: yellow, yellow, yellow. Coloured cells: 13 yellow."
+    width: 223
+    height: 351
+unknown: How many squares of all sizes the rest of the waffle has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "19"
+              trap: stopped-early
+              text: There is an even bigger square to find.
+            - value: "26"
+              trap: judged-by-look
+              text: No square can reach into the eaten part.
+            - value: "21"
+              trap: off-by-one
+              text: Count the squares of each size again.
+            - value: "13"
+              trap: only-small
+              text: Small squares join into bigger ones.
+    simpler_case: Mila has a strip of squared paper with 5 rows of 2 squares. She cuts off one square at a corner. How many squares of all sizes can you find on the rest of the strip?
+leading_question: How many small squares wide can the biggest square be?
+techniques:
+  - count-in-order
+leak_phrases:
+  - "20 squares"
+  - twenty
+solution:
+  - text: "Count one size at a time. The rows have 2 + 2 + 3 + 3 + 3 = 13 small squares. Next come the squares made of 4 small ones. There is 1 in the top two rows. In rows 2 and 3 there is 1 too, because row 2 is only 2 squares wide. In rows 3 and 4 there are 2, and in rows 4 and 5 there are 2. That makes 1 + 1 + 2 + 2 = 6. A square made of 9 small ones needs three full rows. Only the bottom three rows are full, so there is 1. No square can be bigger, because the waffle is only 3 squares wide. 13 + 6 + 1 = 20, so there are 20 squares."
+  - picture: pictures/area-waffle-two-squares-eaten-solution.png
+    alt: "A grid of 5 rows and 3 columns, 2 of its places left out of the board (row 1, column 1; row 2, column 1). Row 1 from the left: no cell, yellow, yellow. Row 2 from the left: no cell, yellow, yellow. Row 3 from the left: orange, orange, orange. Row 4 from the left: orange, orange, orange. Row 5 from the left: orange, orange, orange. Coloured cells: 4 yellow, 9 orange."
+    width: 223
+    height: 351
+skills:
+  primary:
+    - area
+band: grade-3
+difficulty: 3

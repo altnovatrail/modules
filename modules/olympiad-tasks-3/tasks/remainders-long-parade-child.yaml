@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-long-parade-child
+statement:
+  - text: Hundreds of children walk in a long parade, one behind another. The first child carries a flag and the second a drum. Then come a balloon, a kite, a lantern and an umbrella. The next six children carry the same six things in the same order, and so on. What does child number 644 carry?
+givens:
+  - the order is flag, drum, balloon, kite, lantern, umbrella
+  - every six children carry the same six things
+  - the question is about child number 644
+unknown: What child number 644 carries.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Umbrella
+          - Lantern
+          - Drum
+          - Kite
+          - Flag
+        check:
+          kind: choice
+          key: Drum
+          trap_values:
+            - value: Umbrella
+              trap: stopped-early
+              text: A whole part ends here. Who walks behind?
+            - value: Lantern
+              trap: quotient-for-rest
+              text: Go on by the children left over.
+            - value: Kite
+              trap: wrong-rule
+              text: Count all the things of one part.
+            - value: Flag
+              trap: off-by-one
+              text: Count the children left over once more.
+    simpler_case: "Balls roll by: red, blue, green, white, pink, then the same five again, and so on. What colour is the 14th ball?"
+leading_question: What does the child behind the first umbrella carry?
+techniques:
+  - whole-parts-off
+  - draw
+leak_phrases:
+  - carries a drum
+  - carry a drum
+solution:
+  - text: Six children make one part. 600 children are 100 whole parts and 42 children are 7 whole parts, so child 642 is the last one of a part and carries an umbrella. 2 children are left over. Child 643 carries a flag, like the first child, and child 644 carries a drum, like the second. Child number 644 carries a drum.
+  - picture: pictures/remainders-long-parade-child-solution.png
+    alt: "6 things in a row, from left to right: a flag (643), a drum (644), a balloon (645), a kite (646), a lantern (647), an umbrella (648)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 3

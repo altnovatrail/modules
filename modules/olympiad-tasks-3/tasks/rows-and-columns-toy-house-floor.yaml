@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-toy-house-floor
+statement:
+  - text: Jonas paints numbers on the floor of a toy house. Thick lines divide the floor into four rooms. Each room has the numbers 1 to 4 once. Each row and each column has them once too. Which number does Jonas paint at the question mark?
+  - picture: pictures/rows-and-columns-toy-house-floor.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, 2, empty. Row 2 from the left: empty, 4, empty, 1. Row 3 from the left: 1, empty, empty, 2. Row 4 from the left: empty, empty, empty, ?. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4."
+    width: 302
+    height: 302
+givens:
+  - Each room has the numbers 1 to 4 once
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: It fits the row. Look up the column.
+            - value: "2"
+              trap: ignored-condition
+              text: Its room has that number already.
+            - value: "4"
+              trap: half-checked
+              text: First fill the top of the last column.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start in the room at the top left.
+    simpler_case: Sela writes 6, 7, 8 and 9 once in a column. No row may have the same number twice. The two numbers in the middle of the column are 6 and 7. The row of the top place has an 8 already. Which number does Sela write at the bottom?
+leading_question: Which numbers stand in line with the top left corner?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - Jonas paints 3
+  - Jonas paints a 3
+  - a three
+  - the number is 3
+solution:
+  - text: Start in the room at the top left. It has a 4, its top row has a 2, and its first column has a 1. So the corner place of this room is 3. The last column has 1 and 2, so it still needs 3 and 4. The top row has its 3 already, so the top of the last column is 4. So the number at the question mark is 3.
+  - picture: pictures/rows-and-columns-toy-house-floor-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 1, 2, 4. Row 2 from the left: 2, 4, 3, 1. Row 3 from the left: 1, 3, 4, 2. Row 4 from the left: 4, 2, 1, 3. Thick lines divide the grid into 4 regions: rows 1 to 2 and columns 1 to 2; rows 1 to 2 and columns 3 to 4; rows 3 to 4 and columns 1 to 2; rows 3 to 4 and columns 3 to 4."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 2

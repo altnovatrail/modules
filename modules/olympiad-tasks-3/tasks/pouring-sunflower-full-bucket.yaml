@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-3/topics/pouring.reference.json:
+# edit the source and build again, never this file.
+id: pouring-sunflower-full-bucket
+statement:
+  - text: Kwame has this full bucket of water, this empty jug and a tap. Nothing has marks. In one move he can fill one to the top, or empty one into the sink. Pouring one into the other is one move too. His sunflower needs exactly 2 litres. What is the fewest moves that leave 2 litres in the bucket or the jug?
+  - picture: pictures/pouring-sunflower-full-bucket.png
+    alt: "2 vessels side by side with blue liquid: A, a bucket that holds 12 l; B, a jug that holds 5 l. Now A is full with 12 l and B is empty."
+    width: 248
+    height: 187
+unknown: The fewest moves that leave 2 litres in the bucket or the jug.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: There is no mark to stop at.
+            - value: "2"
+              trap: poured-past-full
+              text: Is there still room in the jug?
+            - value: "4"
+              trap: off-by-one
+              text: Look at the bucket before the first move.
+            - value: "5"
+              trap: number-from-text
+              text: That is what the jug holds.
+    simpler_case: "A tin is full and holds 20 cups of rice. Bruna has an empty 7-cup box with no marks. She may take rice out only by the full box. Which can she leave in the tin: 6, 8 or 10 cups?"
+leading_question: How much stays in the bucket when the jug has been filled from it?
+techniques:
+  - log-moves
+  - act-it-out
+leak_phrases:
+  - "3 moves"
+  - three moves
+  - empty the jug and fill it again
+solution:
+  - text: "The bucket is full at the start, so no move is needed for that. Move 1: pour from the bucket until the jug is full. 12 − 5 = 7 litres stay in the bucket. Move 2: empty the jug into the sink. Move 3: fill the jug from the bucket again. 7 − 5 = 2 litres stay in the bucket. After one or two moves the bucket and the jug can hold only 0, 5, 7 or 12 litres, never 2. So the fewest is 3 moves."
+  - picture: pictures/pouring-sunflower-full-bucket-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a bucket that holds 12 l; B, a jug that holds 5 l; the amount in each is written on it. At the start, A is full with 12 l and B is empty. Step 1: an arrow from A into B; after it, A holds 7 l and B is full with 5 l. Step 2: an arrow from B into the sink; after it, A holds 7 l and B is empty. Step 3: an arrow from A into B; after it, A holds 2 l and B is full with 5 l."
+    width: 263
+    height: 534
+skills:
+  primary:
+    - pouring
+band: grade-3
+difficulty: 2
