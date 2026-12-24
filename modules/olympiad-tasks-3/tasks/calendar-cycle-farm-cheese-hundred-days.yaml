@@ -1,0 +1,77 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-farm-cheese-hundred-days, whose wheel of the days has the sheet of
+# the 5th by Friday. The peg hops a day or a week by the wheel's buttons, the whole weeks in one
+# cell of the strip. Its options stand in the order of the week. The child may draw on the sheet
+# for their own work, and hop the peg once a touch on a task of a choice reaches the widget, spec's
+# Д360 — until then the touch is the pen's; nothing of it is checked, and the answer is an option
+# tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: calendar-cycle-farm-cheese-hundred-days
+statement:
+  - text: A farmer puts a big cheese on a shelf on Friday the 5th. The cheese must rest there. It is ready 100 days after that Friday. On which day of the week is it ready?
+givens:
+  - The cheese goes on the shelf on Friday the 5th
+  - It is ready 100 days after that Friday
+unknown: The day of the week when the cheese is ready.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    wheel:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      today: fri
+      start: fri
+      sheets: [{at: fri, tag: "5"}]
+    operations:
+      hop: {week: true}
+    goal: {after: {days: 100}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Monday, Wednesday, Friday, Saturday, Sunday]
+        check:
+          kind: choice
+          key: Sunday
+          option_keys:
+            - {option: Monday, key: [mon]}
+            - {option: Wednesday, key: [wed]}
+            - {option: Friday, key: [fri]}
+            - {option: Saturday, key: [sat]}
+            - {option: Sunday, key: [sun]}
+          trap_values:
+            - value: Saturday
+              trap: off-by-one
+              text: The first day after Friday is Saturday.
+            - value: Monday
+              trap: off-by-one
+              text: Look again at how many days are left.
+            - value: Friday
+              trap: answered-other-question
+              text: That is the day it was put there.
+            - value: Wednesday
+              trap: reversed-relation
+              text: The cheese is ready later. Count on.
+    simpler_case: Lola got a plant on a Tuesday. It flowered 16 days after that day. On which day of the week did it flower?
+leading_question: Which day of the week is it 70 days after the Friday?
+techniques:
+  - whole-parts-off
+class: count-on-the-calendar
+leak_phrases:
+  - on Sunday
+  - on a Sunday
+solution:
+  - text: "Every 7 days it is Friday again. 10 weeks are 10 × 7 = 70 days, and 100 − 70 = 30. 4 more weeks are 4 × 7 = 28 days, and 30 − 28 = 2. So 100 days are whole weeks and 2 days. After the whole weeks it is Friday again, and two days later it is Sunday. The cheese is ready on Sunday."
+skills:
+  primary:
+    - calendar
+band: grade-3
+difficulty: 2
