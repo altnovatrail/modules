@@ -1,0 +1,81 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-pool-lockers: the widget lays a square
+# of four by four to fill with the numbers 1 to 4, six of them given, and its "?"; the child may
+# fill places by the widget's own taps — a place, then a number —, and draws with the pen, both
+# for their own work, which nothing checks, and taps an answer beside the sheet. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: rows-and-columns-cells-pool-lockers
+statement:
+  - text: The pool has 16 lockers in a square. Each row and each column of lockers has the numbers 1 to 4 once. Some of the numbers have come off. Which number was on the locker with the question mark?
+givens:
+  - Each row has the numbers 1 to 4 once
+  - Each column has the numbers 1 to 4 once
+unknown: The number on the locker with the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      things:
+        one: {card: 1}
+        two: {card: 2}
+        three: {card: 3}
+        four: {card: 4}
+      holds: {B2: two, B3: one, C2: one, C3: four, C4: two, D3: two}
+      asked: B4
+    view: flat
+    operations:
+      fill:
+        box: [one, two, three, four]
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", It cannot be told]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: It fits the column. Look along the row.
+            - value: "2"
+              trap: ignored-condition
+              text: Its row and its column have that number.
+            - value: "4"
+              trap: half-checked
+              text: Fill the row below first.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Start in a row with one empty locker.
+    simpler_case: Hana lays the cards 7, 8 and 9 once in every row and every column of a small square. The bottom row has an empty place, then 7, then 9. The row above it ends with 7. Which card is in the middle of the row above?
+leading_question: Which row has the most numbers in place?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - the locker has 3
+  - "3 is left"
+  - the number is 3
+  - number three
+solution:
+  - text: The third row has 1, 4 and 2, so its first locker is 3. The second row has 2 and 1, so its two empty lockers are 3 and 4. The first column has its 3 already. So the first locker of the second row is 4. The 3 is left for the locker with the question mark.
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 2

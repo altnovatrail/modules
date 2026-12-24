@@ -1,0 +1,84 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind cells
+# seen flat, the twin of the topic's task rows-and-columns-magnet-board: the widget lays a square
+# of four by four to fill with the numbers 1 to 4, four of them given, a dashed frame of three
+# places that makes 7, and its "?"; the child may fill places by the widget's own taps — a place,
+# then a number —, and draws with the pen, both for their own work, which nothing checks, and taps
+# an answer beside the sheet. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: rows-and-columns-cells-magnet-board
+statement:
+  - text: Tess sticks number magnets on a white board. Every row and every column gets the numbers 1 to 4 once. The small number in the dashed frame is the sum of all three places inside. Which magnet goes at the question mark?
+givens:
+  - Every row has the numbers 1 to 4 once
+  - Every column has the numbers 1 to 4 once
+  - The small number is the sum of the three places
+unknown: The number on the magnet at the question mark.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 4
+      cols: 4
+      things:
+        one: {card: 1}
+        two: {card: 2}
+        three: {card: 3}
+        four: {card: 4}
+      holds: {A3: one, B1: three, B2: two, D4: two}
+      asked: C1
+      frames:
+        - {id: f1, cells: [B4, C4, D4], sum: 7}
+    view: flat
+    operations:
+      fill:
+        box: [one, two, three, four]
+    goal:
+      latin: {}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", It cannot be told]
+        check:
+          kind: choice
+          key: "1"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: It cannot be told, key: untold}
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: First find both ends of the top row.
+            - value: "3"
+              trap: ignored-condition
+              text: The first column has that number already.
+            - value: "4"
+              trap: wrong-part
+              text: The frame takes that number in this row.
+            - value: It cannot be told
+              trap: stopped-early
+              text: What stands above the frame? Start there.
+    simpler_case: Femi puts the cards 5, 6, 7 and 8 in a column. All four cards add up to 26. The three lower cards add up to 19. Which card is at the top?
+leading_question: Which place of the last column is outside the frame?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+class: fill-by-rows-and-columns
+leak_phrases:
+  - magnet 1 goes
+  - the magnet is 1
+  - it is the 1
+  - number one
+solution:
+  - text: "The four numbers of a column add up to 10. The frame makes 7, so the place above it is 3. The top row has 1 and 3, so it still needs 2 and 4. The second column has a 2, so the 2 of the top row is at its left end. The second row has 3 and 2, so it still needs 1 and 4. The third column has a 1, so the second row ends with 1. The frame now has 1 and 2, and 7 − 1 − 2 = 4, so the third row ends with 4. The first column has 2 and 3, so 1 or 4 is left for the question mark. The third row has its 4 already. So the magnet at the question mark is 1."
+skills:
+  primary:
+    - rows-and-columns
+band: grade-3
+difficulty: 3
