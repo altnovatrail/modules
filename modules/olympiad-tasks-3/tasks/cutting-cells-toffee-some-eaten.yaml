@@ -1,0 +1,75 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task cutting-toffee-some-eaten: the widget draws what is left of the
+# toffee and the five ways to break it, and the child may cut the sheet by taps on its sides. The
+# child draws with the pen for their own work, which nothing checks, and taps an answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: cutting-cells-toffee-some-eaten
+statement:
+  - text: Some of this toffee has been eaten. Three friends break the rest along the lines, so that each gets one part. The three parts must have the same shape and size. Which way should they break it?
+unknown: Which way gives three parts of the same shape and size.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 5
+      cols: 4
+      holes: [A1, A2, A4, B1, B4, D4, E3, E4]
+    view: flat
+    operations:
+      cut: {sketch: true}
+    options:
+      - {id: a, operations: {cut: {sides: ["h2:2", "h2:3", "h3:1", "h3:2", "h3:3"]}}}
+      - {id: b, operations: {cut: {sides: ["v1:C", "v1:D", "v2:B", "v2:C", "h3:3", "h4:2"]}}}
+      - {id: c, operations: {cut: {sides: ["v1:D", "v2:B", "v2:C", "h3:2", "h3:3", "h4:1"]}}}
+      - {id: d, operations: {cut: {sides: ["v1:C", "h3:2", "h3:3"]}}}
+      - {id: e, operations: {cut: {sides: ["v1:C", "v1:D", "v1:E", "v2:B", "v2:C", "v2:D"]}}}
+    options_tap: false
+    goal:
+      parts_alike: {parts: 3, flip: false}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: B
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: judged-by-look
+              text: Straight breaks. Is every part as big?
+            - value: C
+              trap: half-checked
+              text: Each part is as big. Same shape too?
+            - value: D
+              trap: stopped-early
+              text: Count the friends, then count the parts.
+            - value: E
+              trap: wrong-shape
+              text: Count the squares of each part.
+    simpler_case: Ana and Bo break a bar with 2 rows of 3 squares into two parts of one shape. How many squares does each of them get?
+leading_question: How many squares of toffee are left?
+techniques:
+  - count-in-order
+  - try
+class: cut-into-parts
+leak_phrases:
+  - B is right
+  - way B
+  - as in B
+solution:
+  - text: "The rows have 1, 2, 4, 3 and 2 squares, so 12 squares are left. Three friends share them, and 12 ÷ 3 = 4. In A and E the parts are not all of 4 squares. D has only two parts. In C each part has 4 squares, but the shapes are not the same. In B each part is 3 squares down and 1 more to the right at the bottom. All three lie the same way. They should break it as in B."
+skills:
+  primary:
+    - cutting
+band: grade-3
+difficulty: 2
