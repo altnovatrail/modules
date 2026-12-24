@@ -4,21 +4,21 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 
 - off-by-one: lands one place, step or thing too far or too short: counts the start (today, the start hour, the start square) as a step, gives a gap to every post in a line, or misses or adds one when counting on. Topics: area, calendar, ordering, paths, patterns, pieces, posts-and-gaps, pouring, remainders, sure-to-get, views.
 - ring-as-line: forgets that a ring closes, so the last place stands next to the first: gives a ring one gap fewer than points, stops at the end of a ring, or does not go on from the first place after the last. Topics: posts-and-gaps, remainders.
-- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: cutting, digits, enumeration, lengths, matchsticks, mirror-and-turn, shape-sums, views.
-- only-small: counts the small pieces the lines cut and no figure made of several, such as the whole. Topics: matchsticks.
+- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: coins, cutting, digits, enumeration, legs-and-ears, lengths, matchsticks, mirror-and-turn, shape-sums, views.
+- only-small: counts the small pieces the lines cut and no figure made of several, such as the whole. Topics: area, matchsticks.
 - double-count: counts one thing twice: a shared side, the child in the middle, a figure from another corner, A with B and B with A. Topics: area, attributes, enumeration, matchsticks, views.
-- stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: area, attributes, clocks, coins, compare-groups, cutting, enumeration, equal-groups, fractions, legs-and-ears, lengths, motion, number-puzzles, patterns, posts-and-gaps, pouring, rows-and-columns, rules, shape-sums, sure-to-get, views.
-- first-found-not-best: takes the first way that works, not the fewest coins or the shortest path. Topics: coins, paths, pouring.
-- one-clue-only: answers from one balance, clue, group, card, sign, row or column and ignores the others. Topics: mirror-and-turn, ordering, rows-and-columns, true-and-false, who-has-what.
-- answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: attributes, calendar, compare-groups, fractions, legs-and-ears, motion, patterns, shape-sums, true-and-false, who-has-what.
+- stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: area, attributes, clocks, coins, compare-groups, cutting, enumeration, equal-groups, fractions, legs-and-ears, lengths, mirror-and-turn, missing-digits, motion, nets, number-puzzles, ordering, patterns, pieces, posts-and-gaps, pouring, remainders, rows-and-columns, rules, shape-sums, sure-to-get, views.
+- first-found-not-best: takes the first way that works, not the fewest coins, moves or sticks or the shortest path. Topics: coins, lengths, matchsticks, paths, pouring.
+- one-clue-only: answers from one balance, clue, group, card, sign, row or column and ignores the others. Topics: mirror-and-turn, ordering, rows-and-columns, rules, true-and-false, who-has-what.
+- answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: attributes, calendar, compare-groups, cutting, fractions, legs-and-ears, motion, patterns, pieces, shape-sums, true-and-false, who-has-what.
 - counted-items-not-values: counts things one each instead of their worth: coins, darts, bricks, shapes, towers, the animals for their legs, the letters for their shapes. Topics: coins, legs-and-ears.
 - kind-too-narrow: counts or compares only part of the kind asked: only the fish of "animals", only the squares of "rectangles", only the part of a circle outside the middle. Topics: attributes.
 - wrong-operation: adds where the task takes away, multiplies or shares, or the other way round: 4 + 6 for 4 boxes of 6, 36 × 3 for 36 shared by 3. Topics: coins, enumeration, equal-groups, fractions, lengths, motion, posts-and-gaps, shape-sums.
 - number-from-text: answers with a number the statement or the picture gives, not one worked out. Topics: equal-groups, lengths, number-puzzles, posts-and-gaps, pouring, sure-to-get.
 - reversed-relation: reads a relation the wrong way: heavier as lighter, after as before, upper as lower, most as fewest, the front as the back, left as right, "has" as "has no". Topics: attributes, calendar, clocks, compare-groups, mirror-and-turn, ordering, rows-and-columns, who-has-what.
 - wrong-start: counts from another day or time than the statement names: today for yesterday, the 1st, the next hour. Topics: calendar.
-- ignored-condition: drops a condition of the task: a "not", a wall or a rock, a card used once only, the change the story makes, a place that stays empty. Topics: coins, digits, enumeration, number-puzzles, ordering, paths, rows-and-columns, sure-to-get, who-has-what.
-- half-checked: makes one of two requirements right and not the other: the row but not the column, the turn but not the colour, the count but not the shape, the heads but not the legs. Topics: cutting, legs-and-ears, matchsticks, mirror-and-turn, missing-digits, nets, number-puzzles, pieces, rows-and-columns.
+- ignored-condition: drops a condition of the task: a "not", a wall or a rock, a card used once only, the change the story makes, a place that stays empty. Topics: coins, cutting, digits, enumeration, number-puzzles, ordering, paths, rows-and-columns, sure-to-get, who-has-what.
+- half-checked: makes one of two requirements right and not the other: the row but not the column, the turn but not the colour, the count but not the shape, the heads but not the legs. Topics: attributes, clocks, cutting, enumeration, legs-and-ears, matchsticks, mirror-and-turn, missing-digits, nets, number-puzzles, pieces, rows-and-columns, views.
 - judged-by-look: chooses by a look, not by the rule: the biggest half or coin, a blank half, another colour, the thing nearest the walker. Topics: area, cutting, nets, pieces.
 - wrong-part: uses the part next to the right one: a face not across from the one asked, another line of the figure, the next column or row. Topics: nets, number-puzzles, rows-and-columns.
 - skipped-a-step: leaves out a step in the middle: an arrow of the program, the middle row of a wall, a box of a machine, the first of two steps. Topics: paths, rules.
@@ -30,7 +30,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - guessed-undecided: picks one of the answers that fit when the clues do not decide, instead of "we cannot tell". Topics: missing-digits, ordering, true-and-false, who-has-what.
 - misread-balance: takes the higher pan for the heavier side, a level balance for a tipped one, or a tipped balance for one that tells nothing. Topics: shape-sums.
 - misread-hands: swaps the hands of a clock, reads the short hand alone, or names the next hour at half past. Topics: clocks.
-- past-twelve: goes on to 13 or 14, or stops at 12, instead of going on from 12 to 1. Topics: clocks.
+- past-twelve: goes on to 13 or 14, stops at 12, or takes the smaller hour from the larger, 10 to 3 as 7 hours, instead of going on from 12 to 1. Topics: clocks.
 - counted-only-seen: counts only the cubes in sight and leaves out the cube a cube in the air must rest on, or counts only the faces of a solid that face the reader. Topics: views.
 - points-for-gaps: counts the points (posts, trees, pieces) where the question goes by the gaps or the cuts, or the other way round. Topics: posts-and-gaps.
 - passed-takes-ahead: thinks passing a runner puts you ahead of the runner in front of them too. Topics: ordering.
@@ -45,7 +45,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - past-sixty: goes on past 60 minutes, as 4:75, or crosses the hour and keeps the old hour. Topics: clocks.
 - hour-numbers-only: counts a duration by the hour numbers alone, 10 to 12 as two hours, when the minutes differ. Topics: clocks.
 - smaller-from-larger: takes away digit by digit, the smaller digit from the larger in each place: 72 − 45 gives 33. Topics: coins, missing-digits.
-- swapped-digits: writes or reads a digit in the place of another: 530 for 503, the hundreds for the tens. Topics: digits, missing-digits.
+- swapped-digits: writes or reads a digit, or a letter of a code, in the place of another: 530 for 503, the hundreds for the tens, TOPS for STOP. Topics: digits, missing-digits.
 - leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: digits, enumeration, missing-digits.
 - missed-carry: leaves out a ten or a hundred made in one column or taken from the next: 347 + 85 as 322. Topics: digits, missing-digits, number-puzzles, patterns, rules.
 - groups-for-things: gives the number of groups, or the things in one group, where the question asks for the things in all, or the other way round. Topics: equal-groups.
@@ -80,7 +80,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - pairs-not-halved: adds all the pairs and forgets that each thing stands in two of them, or adds two pairs with the thing they share counted twice. Topics: shape-sums.
 - not-undone: goes back through a rule with the same signs, not the opposite ones: multiplies by 3 again, takes 4 away again. Topics: rules.
 - hour-as-hundred: takes an hour for 100 minutes: 12:10 less 35 minutes as 11:75, 1 hour 20 minutes as 120 minutes. Topics: clocks.
-- month-length: gives every month four whole weeks, or 30 days: 1 May a Friday, so 1 June a Friday. Topics: calendar.
+- month-length: gives a month the wrong number of days: four whole weeks, 30 for 31, the days of the month beside it, or goes on past its last day: 1 May a Friday, so 1 June a Friday. Topics: calendar.
 - quotient-for-rest: counts on by the number of whole weeks or turns, not by what is left over: 31 days are 4 weeks and 3 days, so 4 on. Topics: calendar, remainders.
 - no-rest-is-first: when nothing is left over, gives the first of the part that repeats, not the last: bead 48 of a part of 4 as bead 1. Topics: remainders.
 - rest-taken-as-whole: takes the second part of the whole, not of what is left: a quarter, then a third of the whole pie. Topics: fractions.
@@ -92,7 +92,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - wrong-denial: turns a false sentence into the wrong one: "all are red" is false, so "none is red"; "not in the first" is false, so "in the last". Topics: true-and-false.
 - wrong-worst: takes the smaller group, or one of each, for the unluckiest handful: 5 red and 7 blue, so 5 + 1. Topics: sure-to-get.
 - one-mover-only: lets one walker move and the other stand: 60 metres shared by 6, not by 4 + 6. Topics: motion.
-- chase-as-meeting: adds what both go in a minute where one follows the other, or takes one from the other where they come towards each other. Topics: motion.
+- chase-as-meeting: adds what both go in a minute where one follows the other, or takes one from the other where they come towards each other or go apart. Topics: motion.
 - wrong-jug-emptied: empties the jug that holds what is still needed, or fills the one that should be emptied, and comes back to an earlier state. Topics: pouring.
 - poured-past-full: pours in more than there is room for, or forgets what stays behind in the other jug. Topics: pouring.
 - guessed-half-full: fills a jug to a mark it does not have: half of it, or as many litres as are asked. Topics: pouring.
