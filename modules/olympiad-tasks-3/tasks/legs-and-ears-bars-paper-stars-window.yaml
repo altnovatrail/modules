@@ -1,0 +1,72 @@
+# A task of On your own of the lesson legs-and-ears, written by hand on the widget kind bars, the
+# twin of the topic's task legs-and-ears-paper-stars-window: the widget draws each star as a card
+# with its number of points, all of the kind with fewer at first, and the bar of all the points
+# under them. The answer is an option tapped beside the sheet, and nothing of the child's drawing is
+# checked. The scene writes no key: modules' gate proves the scene by the kind solver and maps the
+# proof to the option whose option key it is.
+id: legs-and-ears-bars-paper-stars-window
+statement:
+  - text: Elif cuts out 10 paper stars for a window. Some stars have 5 points, and the others have 6. The stars have 57 points in all. How many stars have 6 points?
+givens:
+  - There are 10 stars
+  - A star has 5 or 6 points
+  - The stars have 57 points in all
+unknown: How many of the stars have 6 points.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    bars:
+      things:
+        five: {parts: 5}
+        six: {parts: 6}
+      groups:
+        - {id: stars, items: {}, heads: {count: 10, kinds: [five, six]}}
+      whole: 57
+      fill: true
+    operations: {grow: {}}
+    goal: {heads: {in: stars}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "5", "7", "47", "50"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "47", key: 47}
+            - {option: "50", key: 50}
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: Those are the stars with fewer points.
+            - value: "5"
+              trap: half-checked
+              text: The stars fit. Do the points fit too?
+            - value: "47"
+              trap: counted-items-not-values
+              text: Each star has more than one point.
+            - value: "50"
+              trap: stopped-early
+              text: That is points. Now find the stars.
+    simpler_case: Sami has 5 boxes. Some hold 2 pens each, and the others hold 3 pens each. There are 12 pens in all. How many boxes hold 3 pens?
+leading_question: Can every star have 5 points? How can you tell?
+techniques:
+  - suppose-all
+  - draw
+class: count-the-legs
+leak_phrases:
+  - "7 stars"
+  - seven stars
+solution:
+  - text: "Suppose all 10 stars have 5 points: 10 × 5 = 50 points. 57 − 50 = 7 points are missing. A star of the other kind has 6 − 5 = 1 point more. So 7 stars have 6 points, and 10 − 7 = 3 stars have 5. Check: 7 × 6 = 42 and 3 × 5 = 15, and 42 + 15 = 57 points. The answer is 7 stars."
+skills:
+  primary:
+    - legs-and-ears
+band: grade-3
+difficulty: 1
