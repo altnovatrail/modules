@@ -1,0 +1,74 @@
+# A task of On your own of the lesson mirror-and-turn, written by hand on the widget kind cells seen
+# flat, the twin of the topic's task mirror-and-turn-teddy-mat: the widget draws the open sheet with
+# its two fold lines and the five pictures, which take no tap, so the statement says in words which
+# half goes over and which corners go. The child may fold the sheet, snip it and open it again;
+# nothing of it is checked, the letter tapped beside the sheet is. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: mirror-and-turn-cells-teddy-mat
+statement:
+  - text: Suki makes a paper mat for her teddy. She folds a sheet in half, bottom onto top, and then in half again the same way. Then she snips off two corners, the bottom left one and the top right one. Which mat does she get when she opens the sheet?
+unknown: How the mat looks once the sheet is open.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet: {rows: 4, cols: 3}
+    view: flat
+    operations:
+      paper: {lines: [h1, h2], unfold: true, punches: 2}
+    options:
+      - {id: a, sheet: {rows: 4, cols: 3, punches: {A1: {sign: corner, turned: 3}, A3: {sign: corner, turned: 1}, B1: {sign: corner}, B3: {sign: corner, turned: 2}, C1: {sign: corner, turned: 3}, C3: {sign: corner, turned: 1}, D1: {sign: corner}, D3: {sign: corner, turned: 2}}}}
+      - {id: b, sheet: {rows: 4, cols: 3, punches: {A1: {sign: corner, turned: 3}, A3: {sign: corner, turned: 1}, B1: {sign: corner, turned: 3}, B3: {sign: corner, turned: 1}, C1: {sign: corner, turned: 3}, C3: {sign: corner, turned: 1}, D1: {sign: corner, turned: 3}, D3: {sign: corner, turned: 1}}}}
+      - {id: c, sheet: {rows: 4, cols: 3, punches: {A1: {sign: corner, turned: 3}, A3: {sign: corner, turned: 1}, B1: {sign: corner}, B3: {sign: corner, turned: 2}}}}
+      - {id: d, sheet: {rows: 4, cols: 3, punches: {A1: {sign: corner}, A3: {sign: corner, turned: 1}, B1: {sign: corner, turned: 3}, B3: {sign: corner, turned: 2}, C1: {sign: corner}, C3: {sign: corner, turned: 1}, D1: {sign: corner, turned: 3}, D3: {sign: corner, turned: 2}}}}
+      - {id: e, sheet: {rows: 4, cols: 3, punches: {A1: {sign: corner, turned: 3}, B1: {sign: corner}, C1: {sign: corner, turned: 3}, D1: {sign: corner}}}}
+    options_tap: false
+    goal:
+      paper_as: {folds: [{line: h2, lay: bottom}, {line: h1, lay: bottom}], punches: [{cell: A1, sign: corner, turned: 3}, {cell: A3, sign: corner, turned: 1}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: A
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: B
+              trap: turn-for-mirror
+              text: Across a fold, cuts lean the other way.
+            - value: C
+              trap: one-fold-only
+              text: Open the other fold as well.
+            - value: D
+              trap: reversed-relation
+              text: Find the edge where the last fold is.
+            - value: E
+              trap: half-checked
+              text: Follow the other snipped corner too.
+    simpler_case: Bram folds a card in half once, like a book. He snips off the top corner that is not at the fold. How many corners of the card are gone when he opens it?
+leading_question: Along which edge of the folded sheet does the last fold run?
+techniques:
+  - open-fold-by-fold
+  - act-it-out
+class: turn-or-mirror
+leak_phrases:
+  - picture A
+  - mat A
+  - two notches on the left
+  - one notch on the right
+solution:
+  - text: Open the last fold first. The snip at the bottom left lies on this fold, so it opens into a notch on the left side. The snip at the top right comes again at the bottom right. Now open the first fold. All the cuts come again below it, as in a mirror. So there are two notches on the left side. On the right side there is one notch in the middle, and the top and the bottom corner are gone. That is A.
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-3
+difficulty: 3
