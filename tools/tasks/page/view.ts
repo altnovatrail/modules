@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { type Converted, convertTask, optionTexts } from "../convert.ts";
 import { loadPool, type Pool } from "../gates/load.ts";
 import { type Found, type Report, runGates, type TopicRow } from "../gates/run.ts";
-import { AI_GATES, proofOf, resultOf, solverFor } from "../gates/task.ts";
+import { aiGates, proofOf, resultOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
@@ -36,7 +36,7 @@ export type Shown = { url: string; alt: string; width: number; height: number };
 export type ShownOption = { text: string; key: boolean; trap: string | null; says: string | null };
 
 /**
- * A gate AI runs, G10 or G11, as the page shows it for a task: its result on the task's present
+ * A gate AI runs, G10, G11 or G17, as the page shows it for a task: its result on the task's present
  * text, or none, and a result given to another text, which an edit has voided.
  */
 export type AiView = { gate: string; name: string; result: Gate | null; voided: Gate | null };
@@ -208,8 +208,8 @@ function solverOf(task: SourceTask, pool: Pool): TaskView["solver"] {
   return { name: chosen.name, proved: false, answer: null, why: proof.why, reads: proof.reads };
 }
 
-function aiOf(task: SourceTask, valid: boolean): AiView[] {
-  return Object.entries(AI_GATES).map(([gate, name]) => {
+function aiOf(task: SourceTask, valid: boolean, pool: Pool): AiView[] {
+  return aiGates(pool.thresholds).map(([gate, name]) => {
     const result = valid ? (resultOf(task, name) ?? null) : null;
     const held = valid ? (task.gates?.[name] ?? null) : null;
     return { gate, name, result, voided: result ? null : held };
@@ -308,7 +308,7 @@ export function readView(
       units: list(task.units),
       question: task.question ?? null,
       made: task.made ?? null,
-      ai: aiOf(task, valid),
+      ai: aiOf(task, valid, pool),
       findings,
       problems: [],
       raw: valid ? null : task,

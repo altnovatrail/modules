@@ -28,7 +28,7 @@ import {
   sentences,
   words,
 } from "./text.ts";
-import type { Limits } from "./thresholds.ts";
+import type { Limits, Thresholds } from "./thresholds.ts";
 
 /** What G1 checks a task against: its topic's idea, the module's catalogues, the pool's IDs. */
 export type Known = {
@@ -537,7 +537,16 @@ export function options(task: SourceTask, limits: Limits): string[] {
 }
 
 /** The gates AI runs, each by the name the task records its result under. */
-export const AI_GATES = { G10: "blind", G11: "originality" } as const;
+export const AI_GATES = { G10: "blind", G11: "originality", G17: "help" } as const;
+
+/** The gates AI runs on a module's tasks, by its thresholds: G17 only where help_read is true. */
+export function aiGates(
+  thresholds: Pick<Thresholds, "help_read">,
+): [keyof typeof AI_GATES, string][] {
+  return (Object.entries(AI_GATES) as [keyof typeof AI_GATES, string][]).filter(
+    ([gate]) => gate !== "G17" || thresholds.help_read === true,
+  );
+}
 
 /**
  * The result of a gate AI runs that a task records in gates, when it was given on the task's
@@ -550,7 +559,7 @@ export function resultOf(task: SourceTask, name: string): Gate | undefined {
 }
 
 /**
- * G10 or G11: the result of a gate AI runs, which a task records in gates on its present text: a
+ * G10, G11 or G17: the result of a gate AI runs, which a task records in gates on its present text: a
  * failure is found in every task, and a task the author found good has the gate's result, a pass.
  */
 export function recorded(task: SourceTask, name: string, status: Status): string[] {

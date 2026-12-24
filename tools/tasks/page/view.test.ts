@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { topicOfFile } from "../source.ts";
-import { BALANCE_IDEA, gatedSource, MADE, passedAI, sourceTask } from "../testing.ts";
+import { BALANCE_IDEA, gatedSource, heldToHelp, MADE, passedAI, sourceTask } from "../testing.ts";
 import { type Drawings, fingerprint, MEDIA, readView } from "./view.ts";
 
 const scene = (tilt: string) => ({
@@ -240,6 +240,21 @@ test("the gates AI runs are shown with their results on the present text, and a 
     [
       [null, null],
       [null, null],
+    ],
+  );
+});
+
+test("G17 is shown where gates.json holds the module to it", (t) => {
+  const { source, module } = gatedSource(t, { balance: [passedAI(sourceTask())] });
+  heldToHelp(source);
+  assert.deepEqual(
+    readView(source, module)
+      .tasks.get("pear-apple")!
+      .ai.map((a) => [a.gate, a.result?.passed ?? null]),
+    [
+      ["G10", true],
+      ["G11", true],
+      ["G17", null],
     ],
   );
 });

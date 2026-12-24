@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { readAttempts } from "./attempts.ts";
 import { loadPool } from "./gates/load.ts";
 import { runGates } from "./gates/run.ts";
 import { writeLearner } from "./learner.ts";
 import {
   type Blind,
   blindResult,
+  type Help,
+  helpResult,
   main,
   type Originality,
   oneLine,
@@ -16,7 +19,7 @@ import {
 } from "./record.ts";
 import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
-import { gatedSource, sourceTask, temporary } from "./testing.ts";
+import { gatedSource, heldToHelp, sourceTask, temporary } from "./testing.ts";
 
 const DAY = "2026-12-01";
 
@@ -35,6 +38,15 @@ const original = (change: Partial<Originality> = {}): Originality => ({
   known_problem: null,
   tone: "ok",
   note: "A plain balance.",
+  ...change,
+});
+
+const help = (change: Partial<Help> = {}): Help => ({
+  id: 1,
+  simpler_answers: ["the left pan"],
+  simpler_case: [],
+  leading_question: [],
+  solution: [],
   ...change,
 });
 
@@ -136,6 +148,91 @@ test("the originality check's results go by task ID into gates.originality, besi
   });
 });
 
+test("G17 passes a task whose simpler case has one answer, not the task's, and whose texts nothing is found in", () => {
+  const task = sourceTask();
+  assert.deepEqual(helpResult(task, help({ note: "A remark." })), {
+    passed: true,
+    note: "the simpler case's answer: the left pan; A remark.",
+  });
+  assert.deepEqual(helpResult(task, help({ simpler_answers: ["left", "right"] })), {
+    passed: false,
+    note: "the simpler case's answer: left or right; simpler case: it has 2 answers, not one",
+  });
+  assert.deepEqual(
+    helpResult(
+      task,
+      help({
+        simpler_answers: [],
+        simpler_case: [" "],
+        leading_question: ["It names\nthe pear."],
+        solution: ["The pear is up.", "It skips."],
+      }),
+    ),
+    {
+      passed: false,
+      note: "the simpler case's answer: none; simpler case: it has 0 answers, not one; leading question: It names the pear.; solution: The pear is up. | It skips.",
+    },
+  );
+  const same = (change: Partial<SourceTask>, answer: string) =>
+    !helpResult(sourceTask(change), help({ simpler_answers: [answer] })).passed;
+  assert.ok(same({}, "pear."));
+  assert.ok(!same({}, "apple"));
+  assert.ok(same({ key: 3 }, "It can't be told"));
+  assert.ok(!same({}, "It cannot be told"));
+  const numbered = { options: [{ number: 7 }, ...task.options.slice(1)] };
+  assert.ok(same(numbered, "7 pears"));
+  assert.ok(same(numbered, "seven"));
+  assert.ok(!same(numbered, "17"));
+  assert.ok(!same(numbered, "7 or 8"));
+  const thousand = { options: [{ number: 1000 }, ...task.options.slice(1)] };
+  assert.ok(same(thousand, "1,000"));
+  const measured = { options: [{ text: "7 cm" }, ...task.options.slice(1)] };
+  assert.ok(same(measured, "7"));
+  assert.ok(!same(measured, "8 cm"));
+  assert.ok(same({}, "the pear"));
+  assert.ok(same({ key: 3 }, "It can’t be told"));
+  const drawn = { options: [{ scene: { kind: "balance" } }, ...task.options.slice(1)] };
+  assert.ok(!same(drawn, "A"), "a letter of a picture option is no answer of another task");
+});
+
+test("the reading of the texts that help goes into gates.help of a module held to it, and every result into the record", (t) => {
+  const pear = sourceTask();
+  const other = sourceTask({ id: "other", statement: "Which of the fruit is heavier?" });
+  const { source, module } = gatedSource(t, { balance: [pear, other] });
+  const folder = join(temporary(t), "view");
+  writeLearner(source, module, "balance", folder, { whole: true });
+  const path = results(t, [help(), help({ id: 2, solution: ["The apple is heavier."] })]);
+  const args = [source, path, "--agent", "a model", "--map", `${folder}.map.json`];
+  assert.match(main(args, DAY).err, /gates\.json does not hold the module's tasks to G17/);
+  assert.deepEqual(readAttempts(source, "balance"), []);
+  heldToHelp(source);
+  assert.equal(main(args, DAY).out, "gates.help: recorded 2; passed pear-apple; failed other\n");
+  const note = "the simpler case's answer: the left pan; solution: The apple is heavier.";
+  const [first, second] = tasksOf(source);
+  assert.equal(first!.gates!.help!.passed, true);
+  assert.equal(second!.gates!.help!.note, note);
+  assert.deepEqual(
+    runGates(loadPool(source, module))
+      .findings.filter((f) => f.gate === "G17")
+      .map((f) => [f.task, f.message]),
+    [["other", `gates.help: failed by a model on ${DAY}: ${note}`]],
+  );
+  record(source, results(t, [blind({ id: "pear-apple" })]), "another", undefined, DAY);
+  const judged = { what: "judged", agent: "a model", date: DAY };
+  assert.deepEqual(readAttempts(source, "balance"), [
+    { ...judged, task: "pear-apple", digest: digestOf(pear), gate: "G17", passed: true },
+    { ...judged, task: "other", digest: digestOf(other), gate: "G17", passed: false, note },
+    {
+      ...judged,
+      agent: "another",
+      task: "pear-apple",
+      digest: digestOf(pear),
+      gate: "G10",
+      passed: true,
+    },
+  ]);
+});
+
 test("nothing is recorded unless every result can be", (t) => {
   const pear = sourceTask();
   const { source, module } = gatedSource(t, { balance: [pear] });
@@ -152,7 +249,7 @@ test("nothing is recorded unless every result can be", (t) => {
   });
   assert.equal(
     refused([blind()]).err,
-    "001: a number of a learner's view, which only its map, --map, names\n",
+    "001: a number of a view, which only its map, --map, names\n",
   );
   assert.equal(
     refused([original({ id: "missing" })]).err,
@@ -170,7 +267,7 @@ test("nothing is recorded unless every result can be", (t) => {
   );
   assert.equal(
     refused([blind()], map).err,
-    "001 (pear-apple): edited since its learner's view was written; write the view and solve it again\n",
+    "001 (pear-apple): edited since its view was written; write the view and judge it again\n",
   );
   writeFileSync(
     join(source, "topics", "balance.tasks.json"),

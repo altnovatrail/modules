@@ -50,8 +50,11 @@ function readIfThere(file: string): string | null {
   }
 }
 
-/** What module-kit found: the breaches of each task, by its ID, and those of the module. */
-export type FormatFound = { tasks: Map<string, string[]>; module: string[] };
+/**
+ * What module-kit found: the breaches of each task, by its ID, and those of the module; and failed,
+ * why it could not check the module, when it could not.
+ */
+export type FormatFound = { tasks: Map<string, string[]>; module: string[]; failed?: string };
 
 /**
  * The breaches module-kit's check prints for the module in folder, one a line, `<file> <where>:
@@ -153,9 +156,7 @@ export function checkFormat(
     const run = spawnSync(bin, ["check", folder], { encoding: "utf8" });
     const found = breaches(`${run.stdout ?? ""}${run.stderr ?? ""}`, folder, pictures);
     if (run.status !== 0 && run.status !== 1)
-      found.module.push(
-        `module-kit could not check the module: ${run.error?.message ?? `exit ${run.status}`}`,
-      );
+      found.failed = `module-kit could not check the module: ${run.error?.message ?? `exit ${run.status}`}`;
     return found;
   } finally {
     rmSync(root, { recursive: true, force: true });

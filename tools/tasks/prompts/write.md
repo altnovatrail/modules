@@ -5,8 +5,9 @@ the module, the topic, whether you write its reference tasks or its pool, how ma
 MathTrail's ideas lie, if you may read them. Each task is a JSON item of
 `sources/<module>/topics/<topic>.reference.json` (reference tasks) or `<topic>.tasks.json` (the
 pool), valid against `tools/tasks/schema/task-source.schema.json`. A program draws its pictures,
-proves its key and checks it; agents then solve it blind and judge its originality and tone; the
-author reads every task. Write so that the author has nothing to mend.
+proves its key and checks it; agents then solve it blind, judge its originality and tone, and, where
+`gates.json` says `help_read`, read its leading question, simpler case and solution beside the task;
+the author reads every task. Write so that nobody has anything to mend.
 
 ## Read first, whole
 1. The course's rules, `sources/<course>/course.md` — the module's `module.md` names the course.
@@ -43,8 +44,8 @@ kinds each drawn, and the questions read off the picture within the module's sha
 1. Pick the question and the difficulty; pick the trap the task is built to catch, from the idea's
    mistakes.
 2. Write the scene first: only the facts the question needs, every one of which the solver reads.
-   Check it: `just tasks gates <module> --topic <topic>` runs picture-kit's `check` (G2) and the
-   proof (G3).
+   Check it: `just tasks gates <module> --topic <topic> --agent <your model>` runs picture-kit's
+   `check` (G2) and the proof (G3).
 3. Write the statement for a child of the grade reading alone, within `rules.md`'s limits. The
    picture shows the facts and never the key step; the statement does not repeat what it shows.
    With no picture, the statement gives every fact.
@@ -54,16 +55,31 @@ kinds each drawn, and the questions read off the picture within the module's sha
    at. Place the key so that the topic's places stay even.
 5. Write `solution`, `unknown`, `leading_question`, `simpler_case`, `techniques`, `leak_phrases`
    (every phrase that would give the answer away, the key in words included), and `facts` where the
-   statement gives facts to tick.
-   `simpler_case` is a small task of its own, about other people and other things than the task's:
-   "Rumi has 6 leaves" beside a picture of 18 leaves reads as a wrong description of the picture.
-   The platform says before it that a similar, easier task comes first; do not say it again.
+   statement gives facts to tick. An agent who did not write them reads three of these beside the
+   task, gate G17, and refuses what would harm a child who is stuck:
+   - `simpler_case` is a small task of its own, about other people and other things than the task's,
+     solved by the same way of thinking: "Rumi has 6 leaves" beside a picture of 18 leaves reads as a
+     wrong description of the picture, and so do other clues about the task's own boxes. It says all
+     it needs and has exactly one answer, which is not the task's and is none of its options. It is
+     never the task's own clue or next step said again. The platform says before it that a similar,
+     easier task comes first; do not say it again.
+   - `leading_question` points at where to look first. It holds neither the answer nor the step that
+     is the skill, and its own answer is not the task's. It supposes nothing the task does not show,
+     and can be answered from the task.
+   - `solution` goes from what is given to the key with no step left out and none that is not true:
+     check each number, place, name and colour against the scene. "Count them: there are 7" is no
+     solution; say how the 7 is found. Where the task asks for the most, the fewest or how many
+     ways, say why there is no better or no other. End at the key, named.
+   Solve your simpler case, answer your leading question and follow your solution yourself before you
+   go on: most refusals of a finished task are here.
 6. Fill `made` with your model as `agent` and today's date; `just tasks stamp <file>` writes the
    digests of this prompt and of the topic's idea.
-7. Run `just tasks gates <module> --topic <topic>` until no gate but G10, G11 and G14 finds anything
-   in your tasks. Mend the task, never the gate: a figure is an edit of `gates.json`, which is not
-   yours to make. A task the solver cannot prove as you meant it is a task the child would not
-   either: change the task.
+7. Run `just tasks gates <module> --topic <topic> --agent <your model>` until no gate but G10, G11,
+   G14 and G17 finds anything in your tasks. `--agent` records each new text of a task with what
+   refused it in `attempts/<topic>.jsonl` of the source, by which the module learns what a good task
+   costs: always run it so, never without `--agent` to look first, and never edit that file. Mend
+   the task, never the gate: a figure is an edit of `gates.json`, which is not yours to make. A task
+   the solver cannot prove as you meant it is a task the child would not either: change the task.
 
 ## Never
 - A task in another's words: MathTrail's, a contest's — Kangaroo and the like —, a book's or
@@ -73,7 +89,8 @@ kinds each drawn, and the questions read off the picture within the module's sha
 - A real person, brand, place, school, film, game, date or holiday; anything unkind or frightening;
   learners' data of any kind.
 - American words and spelling: the gates list them with the British word.
-- Editing the idea, the rules, the catalogues, `gates.json`, `review/` or another topic's tasks.
+- Editing the idea, the rules, the catalogues, `gates.json`, `review/`, `attempts/` or another
+  topic's tasks.
   What you find wrong in them goes in your report.
 
 ## Report

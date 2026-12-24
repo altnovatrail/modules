@@ -4,7 +4,7 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R61.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R62.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
@@ -1016,3 +1016,18 @@
 - the line 0.6 with a minor release — a reader of 0.10 reads none of the newest packages.
 
 — *Consequence:* `modules/*/manifest.yaml`, `tools/tasks/translation.ts`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the versions of the modules and the course, the `spec` submodule at the tag of format 0.11, and `MODULE_KIT_VERSION` with its sums in `.devcontainer/Dockerfile`.
+
+## The texts that help and the record of attempts
+
+**R61. An agent that did not write a task reads its simpler case, leading question and solution beside the task whole, one agent for the three texts, by `tools/tasks/prompts/help.md`, and its result is a gate that a module's `gates.json` switches on; each text of a task given to the gates, each result of a gate AI runs and what each agent's run spent are a line of the topic's record, `attempts/<topic>.jsonl` of the source.** What the gate looks for and what the lines hold are in [architecture.md](architecture.md).
+
+— *Why:* a review of grade 2 mended the simpler case of 106 tasks that had passed every gate: no gate read the texts a child meets when stuck, and the blind solver, who sees only what the learner sees at first, cannot. The three texts are judged by the same facts — the statement, the pictures and the key —, so one reading serves all three. The switch is the module's, since the released tasks of grades 1 and 2 have no such result, and their texts do not change. The program compares the simpler case's answer with the key itself, as it compares the blind solver's. The task keeps only the last result of each gate, so the price of a good task and what a gate refuses were known of no module.
+
+— *Rejected:*
+- an agent for each text — thrice the reading of the same picture for the same facts;
+- the blind solver asked for the texts too — it would no longer be blind;
+- the attempts kept in the task, beside `gates` — a dropped or rewritten task would take them with it, and the source would grow with every draft;
+- one file of attempts for a module — writers at work on different topics would meet in it at every merge;
+- the tokens of an agent divided among its tasks — a run writes many tasks, and what each took is known to nobody.
+
+— *Consequence:* `tools/tasks/attempts.ts`, `record.ts`, `learner.ts`, `gates/`, `prompts/` and `schema/`; `sources/*/gates.json`; `.gitattributes`; the `justfile` — `tasks`; `.claude/rules/gates.md`; [architecture.md](architecture.md).

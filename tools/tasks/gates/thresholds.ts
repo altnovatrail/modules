@@ -39,6 +39,10 @@ export type Limits = {
 /** The thresholds of a module, as gates.json holds them. */
 export type Thresholds = Limits & {
   picture_share: number;
+  /** Whether the module's tasks are held to G17, the reading of the texts that help. */
+  help_read?: boolean;
+  /** The grade levels of MathTrail's tasks the module's are compared with; MATHTRAIL_GRADES without it. */
+  mathtrail_grades?: string[];
   topics?: Record<string, Partial<Limits>>;
 };
 
@@ -62,7 +66,13 @@ export function readThresholds(folder: string): Thresholds {
 
 /** The thresholds of a topic: the module's, each that the topic sets in its place, and the words of both. */
 export function limitsOf(thresholds: Thresholds, topic: string): Limits {
-  const { picture_share: _share, topics, ...module } = thresholds;
+  const {
+    picture_share: _share,
+    help_read: _help,
+    mathtrail_grades: _grades,
+    topics,
+    ...module
+  } = thresholds;
   const own = topics?.[topic] ?? {};
   return { ...module, ...own, words: [...new Set([...module.words, ...(own.words ?? [])])] };
 }

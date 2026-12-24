@@ -19,6 +19,6 @@ its tasks; read the course's `course.md`, the module's `rules.md` and the topic'
 - The names, things and stories of the topic vary, and the tasks do not lean on one kind of child.
 - The words to the child of each wrong option are kind and point at what to look at.
 
-Answer as JSON, one item a task: `{"id", "original": true or false, "known_problem": null or its
-name and source, "tone": "ok" or what is wrong, "note"}`. The gate passes a task that is original
-and whose tone is `"ok"`; `just tasks record` writes the results into the tasks.
+Answer as JSON, one item a task: `{"id": the task's ID, "original": true or false,
+"known_problem": null or its name and source, "tone": "ok" or what is wrong, "note"}`. The gate
+passes a task that is original and whose tone is `"ok"`; `just tasks record` writes the results into the tasks.

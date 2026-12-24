@@ -1,5 +1,5 @@
 // G8, near duplicates: a task of the source, a reference task or another, is too like another task of
-// the source, a task of another module of this repository or a task of MathTrail for grades 1–2,
+// the source, a task of another module of this repository or a task of MathTrail of the module's grades,
 // by the word trigrams of what the learner reads, by the counts it names in the same order, or by
 // the scene its picture is drawn from; and a task of MathTrail retold — a short task whose words
 // share too little to tell — by the same key with the same numbers, options or figure.
@@ -434,16 +434,19 @@ export function near(a: Compared, b: Compared, likeness: Likeness): string | und
 /**
  * The near duplicates of each task of the source, by its ID: against the others of the source, the
  * reference tasks among them — a pair is found in each of its tasks that is not good, and in both
- * when both are —, and against others.
+ * when both are —, and against others. Given only, a set of IDs, it seeks those of these tasks alone.
  */
 export function duplicates(
   pool: readonly { compared: Compared; good: boolean; likeness: Likeness }[],
   others: readonly Compared[],
+  only?: ReadonlySet<string>,
 ): Map<string, string[]> {
+  const sought = (id: string) => only === undefined || only.has(id);
   const out = new Map<string, string[]>();
   const add = (id: string, message: string) => out.set(id, [...(out.get(id) ?? []), message]);
   pool.forEach((a, i) => {
     for (const b of pool.slice(i + 1)) {
+      if (!sought(a.compared.id) && !sought(b.compared.id)) continue;
       const why = near(a.compared, b.compared, {
         similarity: Math.min(a.likeness.similarity, b.likeness.similarity),
         counts: Math.min(a.likeness.counts, b.likeness.counts),
@@ -452,7 +455,7 @@ export function duplicates(
       if (!a.good || b.good) add(a.compared.id, `${why} as ${b.compared.id} of ${b.compared.from}`);
       if (!b.good || a.good) add(b.compared.id, `${why} as ${a.compared.id} of ${a.compared.from}`);
     }
-    for (const other of others) {
+    for (const other of sought(a.compared.id) ? others : []) {
       const why = near(a.compared, other, a.likeness);
       if (why) add(a.compared.id, `${why} as ${other.id} of ${other.from}`);
     }
@@ -533,15 +536,18 @@ function mathtrailExtra(task: MathTrailTask): Extra {
 /** The source the gates name MathTrail's tasks by. */
 export const MATHTRAIL = "MathTrail";
 
-/** The grade level of MathTrail's tasks that the gates compare with: grades 1 and 2. */
-export const MATHTRAIL_GRADES = "1-2";
+/** The grade levels of MathTrail's tasks that the gates compare with where gates.json names none. */
+export const MATHTRAIL_GRADES: readonly string[] = ["1-2"];
 
 /**
- * MathTrail's tasks of grades 1–2, from the folder of its examples, content/examples/*.json of
+ * MathTrail's tasks of the grade levels, from the folder of its examples, content/examples/*.json of
  * mathtrail-standalone, each an array of tasks with a question, its options by letter, its correct
  * answer's letter and its picture; none when the folder is not there.
  */
-export function mathtrailTasks(folder: string | undefined): Compared[] | undefined {
+export function mathtrailTasks(
+  folder: string | undefined,
+  grades: readonly string[] = MATHTRAIL_GRADES,
+): Compared[] | undefined {
   if (!folder || !existsSync(folder) || !statSync(folder).isDirectory()) return undefined;
   return readdirSync(folder)
     .filter((name) => name.endsWith(".json"))
@@ -550,7 +556,7 @@ export function mathtrailTasks(folder: string | undefined): Compared[] | undefin
       const tasks = json(join(folder, name));
       if (!Array.isArray(tasks)) return [];
       return tasks.flatMap((task: MathTrailTask) =>
-        task?.grade_level === MATHTRAIL_GRADES &&
+        grades.some((grade) => grade === task?.grade_level) &&
         typeof task.id === "string" &&
         typeof task.question === "string"
           ? [compared(MATHTRAIL, task.id, task.question, "", undefined, mathtrailExtra(task))]

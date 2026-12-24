@@ -133,7 +133,8 @@ test("a run says what it wrote, refuses a topic the source lacks and a folder wi
   mkdirSync(join(root, "full"));
   writeFileSync(join(root, "full", "x"), "");
   assert.equal(main([source, module, "--topic", "balance", join(root, "full")]).status, 2);
-  const usage = "usage: learner.ts <source folder> <module folder> --topic <topic> <folder>\n";
+  const usage =
+    "usage: learner.ts <source folder> <module folder> --topic <topic> [--whole] <folder> [<id> ...]\n";
   for (const args of [
     [source, module, join(root, "four")],
     [source, module, "--topic", "balance"],
@@ -141,6 +142,53 @@ test("a run says what it wrote, refuses a topic the source lacks and a folder wi
     [source, module, join(root, "four"), "--topic", "--json"],
   ])
     assert.deepEqual(main(args), { out: "", err: usage, status: 2 });
+});
+
+test("a whole view adds the key, the texts that help and the solution's picture, and IDs choose its tasks", (t) => {
+  const hidden = sourceTask({
+    id: "hidden",
+    statement: "A pear is heavier than an apple. Which fruit is heavier?",
+    show_picture: false,
+    facts: ["The pear is heavier than the apple."],
+  });
+  const { source, module } = gatedSource(t, { balance: [sourceTask(), hidden] });
+  const folder = join(temporary(t), "whole");
+  const ok = main([source, module, "--topic", "balance", "--whole", folder, "hidden"]);
+  assert.match(ok.out, /: the whole view of 1 task of balance; /);
+  assert.deepEqual(JSON.parse(read(mapOf(folder))), {
+    "001": { id: "hidden", digest: digestOf(hidden) },
+  });
+  assert.deepEqual(readdirSync(join(folder, "001")), [
+    "options.txt",
+    "solution.png",
+    "statement.txt",
+    "task.txt",
+  ]);
+  const { pictures: drawn } = convertTask(
+    { task: hidden, file: "topics/balance.tasks.json" },
+    "m",
+    "b",
+  );
+  assert.equal(
+    read(join(folder, "001", "task.txt")),
+    [
+      "ID: hidden",
+      "Key: A, Pear",
+      "It gives: The pear is heavier than the apple.",
+      `It asks: ${hidden.unknown}`,
+      `Leading question: ${hidden.leading_question}`,
+      `Simpler case: ${hidden.simpler_case}`,
+      `Solution: ${hidden.solution}`,
+      `The words of solution.png: ${drawn[0]!.alt}`,
+      "",
+    ].join("\n"),
+  );
+  writeLearner(source, module, "balance", `${folder}-learner`, { ids: ["hidden"] });
+  assert.deepEqual(readdirSync(join(`${folder}-learner`, "001")), ["options.txt", "statement.txt"]);
+  assert.equal(
+    main([source, module, "--topic", "balance", `${folder}-no`, "coin"]).err,
+    "learner: balance has no valid task coin\n",
+  );
 });
 
 test("the folder of a number is three digits", () => {
