@@ -23,9 +23,10 @@ grade are `rules.md` beside this file; the thresholds of its gates are `gates.js
 ## What it holds
 - The module is `modules/olympiad-tasks-3/`: the manifest, the skill graph, the trap catalog and
   the technique catalog, written by hand; `tasks/` and `media/pictures/`, which
-  `just tasks build olympiad-tasks-3` writes from the tasks found good. Their Russian is
-  `translations/ru/` beside this file, which the build copies into the module. Grade 3 has no
-  reading list.
+  `just tasks build olympiad-tasks-3` writes from the tasks found good; the memo, and the lessons
+  with their classes, `classes.yaml`, and their tasks on a widget, `tasks/<topic>-<kind>-*.yaml`,
+  each the twin of a task of the pool, written by hand. Their Russian is `translations/ru/` beside
+  this file, which the build copies into the module. Grade 3 has no reading list.
 - A skill for each topic, by the topic's ID. A topic that carries a topic of a lower grade on keeps
   its ID: the modules' skills are apart, and a learner's progress in one never moves to another. Its
   idea is `topics/<topic>.md`: the header — title, prerequisites, kinds of picture, share of

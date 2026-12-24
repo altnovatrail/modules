@@ -418,7 +418,7 @@ The course `novatrail/olympiad-tasks`, «Olympiad Maths», is `courses/olympiad-
   - the adult's memo, `memo.yaml`; the lessons, below, and `classes.yaml`, a class for each;
   - the rules the writer agents obey are prose beside the source: `sources/olympiad-tasks/course.md` for every grade — the share of pictures, the reading by grade, the tone, British spelling —, and `module.md` and `rules.md` of the grade's source; `just tasks-sources` passes over a folder of `sources/` with no module of its name.
 - **Grade 2**, `novatrail/olympiad-tasks-2`, is written as grade 1, from `sources/olympiad-tasks-2/`: a skill for each of its thirty topics, one carried on from grade 1 under its ID but its own, the area as `skill-graph.yaml` says; the stub's `hello` retired, `hello-world` in `retired.json`; the adult's memo its own, `memo.yaml`, and no reading list; the Russian of its shared parts by hand in the source.
-- **Grade 3**, `novatrail/olympiad-tasks-3`, is written as grade 2, from `sources/olympiad-tasks-3/`: a skill for each of its thirty-three topics, 5 reference tasks and a pool of 16 for each; the stub's `hello` retired, `hello-world` in `retired.json`; no reading list; the Russian of its shared parts by hand in the source.
+- **Grade 3**, `novatrail/olympiad-tasks-3`, is written as grade 2, from `sources/olympiad-tasks-3/`: a skill for each of its thirty-three topics, 5 reference tasks and a pool of 16 for each; the stub's `hello` retired, `hello-world` in `retired.json`; the adult's memo its own, `memo.yaml`, and no reading list; the Russian of its shared parts by hand in the source.
 - **Grades 4 to 6** are stubs, the same but for their grade and their tagline, so that the course can be connected, shown and solved before their tasks are written:
   - the manifest: in English, for every age category — a teenager may take the course as an adult may —, for its one grade, with one band of that grade, a `tagline` of its own, which names what the grade is to teach and the learner's app shows on the grade's tile of the course, and two rung templates: "Which step of your work gave you this answer?" and "Read the task again slowly. Is there anything it says that your work does not use yet?"; neither holds a digit;
   - the skill graph: one skill, `verdict`, with no prerequisite, no anchor skill and no area;
@@ -463,6 +463,10 @@ Each is `lessons/<topic>.yaml`, with a class of its own in `classes.yaml`, on sc
 #### The lessons of grade 2
 
 The lessons on the sheet, `lessons/<topic>.yaml`, one a topic, are written by hand from spec's briefs `draft/lesson-2-<topic>/` in the form of grade 1's, on scenes of the kinds of `widgets`, each with a class of its own in `classes.yaml`, which keeps the class ID of grade 1's lesson of the topic, and with four tasks of On your own, `tasks/<topic>-<kind>-*.yaml`, each the twin of a task of the topic's pool on a scene of the lesson's kind, a `choice` whose key the solver of the kind proves; its scene keeps the row of options, `box` or `options`, which the kind's key reads, and the widget draws none of a row in words or numbers while the task's own buttons say it, so a new task of a choice writes the row in its scene and tells the child to tap beside the sheet; the Russian of a lesson, its tasks and its class is in the source, `translations/ru/`.
+
+#### The lessons of grade 3
+
+They are written as grade 2's are, in the same form and with the same parts, from spec's briefs `draft/lesson-3-<topic>/`: `lessons/<topic>.yaml`, one a topic, its class in `classes.yaml`, under the class ID of the lower grade's lesson of the topic where there is one, and its four tasks of On your own, `tasks/<topic>-<kind>-*.yaml`, twins of the pool's; the Russian is in the source, `translations/ru/`.
 
 ### 3.12. The writer of tasks
 

@@ -4,7 +4,7 @@
 >
 > **Rule:** do not propose again what was rejected without new facts. If a decision has to change, ask the author and rewrite its entry in its place, and every entry the change touches: an entry is its text in force — what was decided, why, what was rejected and what a change of it edits —, git keeps the old text, and the commit says why. An entry's number stands in its heading alone: an entry cites no other entry and no section, says in words what it rests on, and carries no date of who decided it and no amendment; a fact that no run of ours checks cites its one record of [sources.md](sources.md).
 >
-> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R62.
+> The repository was set up 2026-10-19 from the template of `spec` v0.1.0. The tag of `spec` is the submodule's: a move to a tag is its commit and no entry, an entry of such a move written before this rule keeps its number as one sentence and holds no decision, and the moves are `git log -p -- spec`. How it comes to differ from the template — tools in the devcontainer, rules in RUN.md — is recorded here as a decision: the CLI of `module-kit` in the stage `toolchain-core` and the generator of synthetic samples of `canvas` in the stage `toolchain` over it, each a file of a release at an exact tag and sum whose signature CI checks. Next number — R65.
 >
 > Open questions that concern several repositories — О-, П-, Т- — are in the registers of `spec`, in `spec/docs/product.md`, `spec/docs/privacy.md` and `spec/docs/repositories.md`. What is still to decide in the component itself is in [architecture.md](architecture.md).
 
@@ -1031,3 +1031,25 @@
 - the tokens of an agent divided among its tasks — a run writes many tasks, and what each took is known to nobody.
 
 — *Consequence:* `tools/tasks/attempts.ts`, `record.ts`, `learner.ts`, `gates/`, `prompts/` and `schema/`; `sources/*/gates.json`; `.gitattributes`; the `justfile` — `tasks`; `.claude/rules/gates.md`; [architecture.md](architecture.md).
+
+## The lessons of grade 3
+
+**R62. Each of the thirty-three topics of grade 3 gets a lesson on the sheet, written by hand as grade 2's are — its form, its class, its four twins on a widget, its Russian in the source, the files of its kinds from one build of `widgets` —, from spec's brief `draft/lesson-3-<topic>/`. Each teaches the step grade 3 adds to its topic: numbers to 1000, longer chains with × and ÷ among their steps, more conditions at once; a topic new to the course teaches its first step.** What holds for every lesson of the grade and differs from grade 2 stands here, with a bullet for each lesson of the foundations, `equal-groups` to `paths`; a bullet says only what the lesson's file cannot: a choice its brief left open or the lesson made otherwise, why, and what was rejected.
+- **The class.** A topic of a lower grade keeps that lesson's class ID, and a new topic has a new one; the words are grade 3's own, the techniques and traps from its catalogs.
+- **On your own.** The author reads no sample before the release: a twin keeps the statement and the numbers of a task that the gates have passed, an agent that did not write it has solved blind, and the session that led the work has found good. What a twin adds, its scene and its key, the kind's solver proves. The author walks the lessons in the app after the release.
+- **The memo** is the grade's own, for a child who reads alone and writes: the conditions and the steps stand on lines of the sheet, and the adult asks about the lines. There is no reading list.
+
+— *Rejected:*
+- grade 2's lessons again with numbers to 1000 — the pool asks for two or three thoughts one after another, which a larger number does not teach;
+- grade 2's memo carried over — it has the adult ask for each step, where a child of this grade writes the conditions down and goes back to them;
+- the lessons held until the author has read their tasks — the pool enters the module without that reading, and a twin keeps the words of its pool task.
+
+— *Consequence:* `modules/olympiad-tasks-3/` — `memo.yaml`, `classes.yaml`, `lessons/*.yaml`, `tasks/<topic>-<kind>-*.yaml`, `widgets/*` —; `sources/olympiad-tasks-3/translations/ru/` and `module.md`; `tools/widgets/shown.yaml` where a step shows a part on purpose; [architecture.md](architecture.md).
+
+**R63. Grade 3's lessons of the tier of rules, from `nets` to `posts-and-gaps`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-three lessons would pass what an entry may hold.
+
+— *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
+
+**R64. Grade 3's lessons of the tier of hard problems, from `remainders` to `pouring`, are written as those of its foundations, and each gets a bullet here by the same measure.**
+
+— *Consequence:* `modules/olympiad-tasks-3/` and its source, as for the lessons of the foundations.
