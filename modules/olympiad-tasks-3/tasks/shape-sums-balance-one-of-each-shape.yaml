@@ -1,0 +1,70 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-one-of-each-shape: the widget draws its rows, the place of a
+# new row with the button that halves it, and the row of the answer's options, and the child may
+# add the rows into the new row, halve it and take a row off for their own work before tapping the
+# answer beside the sheet, once a touch on a task of a choice reaches the widget, spec's Д360 —
+# until then the touch is the pen's; nothing of it is checked. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: shape-sums-balance-one-of-each-shape
+statement:
+  - text: Nell hides a number behind each kind of shape. What do one square, one circle and one triangle make together?
+unknown: What the square, the circle and the triangle make together.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      square: {shape: square, color: green}
+      circle: {shape: circle, color: blue}
+      triangle: {shape: triangle, color: red}
+    balances:
+      - {left: [{thing: square}, {thing: circle}], right: [{number: 41}], tilt: level}
+      - {left: [{thing: circle}, {thing: triangle}], right: [{number: 52}], tilt: level}
+      - {left: [{thing: triangle}, {thing: square}], right: [{number: 47}], tilt: level}
+    box: [23, 52, 70, 93, 140]
+    join: true
+    goal: {weight: [{thing: square}, {thing: circle}, {thing: triangle}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["23", "52", "70", "93", "140"]
+        check:
+          kind: choice
+          key: "70"
+          option_keys:
+            - {option: "23", key: 23}
+            - {option: "52", key: 52}
+            - {option: "70", key: 70}
+            - {option: "93", key: 93}
+            - {option: "140", key: 140}
+          trap_values:
+            - value: "140"
+              trap: pairs-not-halved
+              text: Count each shape in the rows you added.
+            - value: "93"
+              trap: pairs-not-halved
+              text: The circle is in that sum twice.
+            - value: "52"
+              trap: missed-case
+              text: That row has no square.
+            - value: "23"
+              trap: answered-other-question
+              text: That is the circle alone.
+    simpler_case: Ama and Ben have 8 cards together. Ben and Cal have 10 cards together. Ama and Cal have 6 cards together. How many cards do all three have?
+leading_question: Which shapes does each of the first three rows hold?
+techniques:
+  - add-all-pairs
+class: shapes-stand-for-numbers
+leak_phrases:
+  - make 70
+  - seventy
+solution:
+  - text: "Add the three totals: 41 + 52 + 47 = 140. Each shape stands in two of these rows. So 140 is 2 squares, 2 circles and 2 triangles. That is two equal sets of one square, one circle and one triangle. 140 ÷ 2 = 70. So the three shapes make 70 together."
+skills:
+  primary:
+    - shape-sums
+band: grade-3
+difficulty: 3

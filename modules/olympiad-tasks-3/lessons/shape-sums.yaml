@@ -1,0 +1,358 @@
+# The lesson of the topic shape-sums of grade 3, written by hand in the form of grade 2's: the Riddle
+# on rows of a star, a heart and a moon, two to a row, the Key on a triangle, a circle and a square
+# and the Fork on a diamond, a star and a circle, all of the widget kind balance in its mode of rows
+# of shapes beside the row of number options, the four tasks of On your own, Recognize over cards of
+# the kind cards, then the Box on the Riddle's rows again. No row tells one shape alone, so the child
+# taps the rows into the new row under them, halves it by the widget's button, and taps the row to
+# take off and the number, rung by the program; the program judges each step by the widget's state,
+# by its expected marks or by the picks, at once and with no AI; the pen is the child's own and
+# nothing reads it. The task's rows never change. The Key lays one scene for its four steps: its
+# first two have goals of their own, two of each shape in the new row and one of each, and its third
+# only rings the row, as the new row less it would read the answer. A step hides the button and the
+# numbers that only a later one takes. The Fork's steps open with the three rows added; its option of
+# the whole row plays a number its step hides, so that the row is whole again after a pick that took
+# a row out. The Riddle's scene lays no place for a new row, and the Box's does. The scenes of balance
+# are those of the lesson of shape sums of grade 3 among the vectors of the kind in the release of
+# widgets the module pins, and modules' gate proves the key of each scene by its kind solver.
+id: shape-sums
+title: Three pairs of shapes
+skills: [shape-sums]
+class: shapes-stand-for-numbers
+technique: add-all-pairs
+for_adult:
+  idea: "Three shapes are told in pairs, and no row can be read alone. Add all three rows: every shape is then there twice. Half of that sum is one of each shape. Take off the row that does not have the shape asked, and that shape is left."
+  drawing:
+    text: Write the three rows one under another, add them, and ring two equal sets of shapes — 17 + 13 + 20 = 50 → 50 ÷ 2 = 25 → 25 − 17 = 8.
+  ask:
+    - Is there a row you can read alone?
+    - How many times does each shape stand in the new row?
+    - Which row has no square?
+  mistakes:
+    - mistake: Gives the whole sum, 50
+      say: “How many triangles are in that sum?”
+    - mistake: Takes a row off before taking half
+      say: “Is there one of each shape here, or two?”
+    - mistake: Stops at all three, 25
+      say: “Does the question ask for all three, or for one?”
+    - mistake: Guesses number after number
+      say: “What do all three rows tell together?”
+  avoid:
+    - say that every shape is there twice
+    - name the row to take off
+    - do the adding or the halving for the child
+  game: Hide buttons under three cups. Say how many are under the first and the second together, under the second and the third, and under the first and the third. The child finds how many there are in all, then under each cup. Then swap roles.
+  praise: The way, not the answer — “You looked for a row to read alone, and when there was none, you added them all.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              heart: {shape: heart, color: pink}
+              moon: {shape: moon, color: blue}
+            balances:
+              - {left: [{thing: star}, {thing: heart}], right: [{number: 13}], tilt: level}
+              - {left: [{thing: heart}, {thing: moon}], right: [{number: 11}], tilt: level}
+              - {left: [{thing: star}, {thing: moon}], right: [{number: 16}], tilt: level}
+            box: [4, 7, 9, 20, 29]
+            goal: {weight: [{thing: star}]}
+          key: 9
+        key:
+          scene:
+            things:
+              triangle: {shape: triangle, color: red}
+              circle: {shape: circle, color: blue}
+              square: {shape: square, color: green}
+            balances:
+              - {left: [{thing: triangle}, {thing: circle}], right: [{number: 17}], tilt: level}
+              - {left: [{thing: circle}, {thing: square}], right: [{number: 13}], tilt: level}
+              - {left: [{thing: triangle}, {thing: square}], right: [{number: 20}], tilt: level}
+            box: [5, 8, 12, 25, 33]
+            join: true
+            goal: {weight: [{thing: square}]}
+          key: 8
+        fork:
+          scene:
+            things:
+              diamond: {shape: diamond, color: purple}
+              star: {shape: star, color: yellow}
+              circle: {shape: circle, color: orange}
+            balances:
+              - {left: [{thing: diamond}, {thing: star}], right: [{number: 22}], tilt: level}
+              - {left: [{thing: star}, {thing: circle}], right: [{number: 25}], tilt: level}
+              - {left: [{thing: diamond}, {thing: circle}], right: [{number: 33}], tilt: level}
+            box: [22, 40, 47, 80]
+            join: true
+            goal: {weight: [{thing: diamond}, {thing: star}, {thing: circle}]}
+          key: 40
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Same shape, same number. Which number is the star?
+            instruction: "Guess: tap a number."
+            lines: ["Mia hid a number in each shape. Which number is the star? Just try — there is no score."]
+            leading_question: No row has the star alone. Which number seems right?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-4]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Tap each row to add it.
+            lines: ["No row tells one shape alone. So add the rows: tap them one by one."]
+            leading_question: A row you add goes into the new row below. How many rows are there to add?
+            praise: "Yes! Look at the new row: every shape is there twice. Together they make 50."
+            view: {scene: key, moves: [], hidden: [halve, number-5, number-8, number-12, number-25, number-33]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [1, 2, 3], halves: 0, "off": []}}
+              goal: {joined: [{thing: triangle, count: 2}, {thing: circle, count: 2}, {thing: square, count: 2}]}
+              key: 3
+              wrong:
+                - state: {chosen: null, joined: {rows: [], halves: 0, "off": []}}
+                  text: Tap the rows one after another. Each goes into the new row.
+                - state: {chosen: null, joined: {rows: [1, 2], halves: 0, "off": []}}
+                  text: Here the circle is twice, the others once. Row 3 is not in yet.
+                - state: {chosen: null, joined: {rows: [1, 3], halves: 0, "off": []}}
+                  text: Here the triangle is twice, the others once. Row 2 is not in yet.
+                - state: {chosen: null, joined: {rows: [2, 3], halves: 0, "off": []}}
+                  text: Here the square is twice, the others once. Row 1 is not in yet.
+                - state: {chosen: null, joined: {rows: [1], halves: 0, "off": []}}
+                  text: That is row 1 alone. Add the other two rows to it.
+                - state: {chosen: null, joined: {rows: [2], halves: 0, "off": []}}
+                  text: That is row 2 alone. Add the other two rows to it.
+                - state: {chosen: null, joined: {rows: [3], halves: 0, "off": []}}
+                  text: That is row 3 alone. Add the other two rows to it.
+              otherwise: All three rows go into the new row.
+          - stage: key
+            role: try
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Tap “Half”.
+            lines: ["Two triangles, two circles, two squares: 50. What does one of each make?"]
+            leading_question: Two of each are two equal sets. What is one set, half of 50?
+            praise: "Yes: one triangle, one circle and one square make 25."
+            view: {scene: key, moves: [{join: 1}, {join: 2}, {join: 3}], hidden: [number-5, number-8, number-12, number-25, number-33]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": []}}
+              goal: {joined: [{thing: triangle}, {thing: circle}, {thing: square}]}
+              key: 4
+              wrong:
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 0, "off": []}}
+                  text: The new row still holds two of each. Tap “Half” under it.
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [1]}}
+                  text: "Row 1 is taken off. Tap it again: you need all three shapes now."
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [2]}}
+                  text: "Row 2 is taken off. Tap it again: you need all three shapes now."
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [3]}}
+                  text: "Row 3 is taken off. Tap it again: you need all three shapes now."
+              otherwise: A row is out again. Tap it to put it back, then tap “Half”.
+          - stage: key
+            role: try
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Tap the row to take off.
+            lines: ["One of each makes 25. Which row do you take off so that the square alone is left?"]
+            leading_question: Look in each row for the square. Which row does not have it?
+            praise: "Yes: row 1 has no square. Take it off, and only the square is left."
+            view: {scene: key, moves: [{join: 1}, {join: 2}, {join: 3}, {halve: true}], hidden: [halve, number-5, number-8, number-12, number-25, number-33]}
+            hint: {handle: highlight, arguments: {parts: [row-4]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2, row-3]
+              places:
+                - {place: row-1, mark: loop}
+              wrong:
+                - {place: row-2, mark: loop, text: "Row 2 has the square in it. Without row 2, the triangle is left."}
+                - {place: row-3, mark: loop, text: "Row 3 has the square in it. Without row 3, the circle is left."}
+              otherwise: Find the row with no square in it.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Tap the square’s number.
+            lines: ["All three make 25, and row 1 makes 17 of it. Which number is the square?"]
+            leading_question: Cover the triangle and the circle in the new row. What is left of 25?
+            praise: "8! 25 − 17 = 8. Check: the circle is 5 and the triangle is 12, so every row is true."
+            view: {scene: key, moves: [{join: 1}, {join: 2}, {join: 3}, {halve: true}], hidden: [halve]}
+            hint: {handle: highlight, arguments: {parts: [sum-left-1, sum-left-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-5, number-8, number-12, number-25, number-33]
+              places:
+                - {place: row-1, mark: loop}
+                - {place: number-8, mark: loop}
+              wrong:
+                - {place: number-25, mark: loop, trap: true, text: "25 is all three shapes together. The question asks for the square alone."}
+                - {place: number-33, mark: loop, text: "33 is 50 − 17. But 50 holds every shape twice. Take 17 off the half, 25."}
+                - {place: number-5, mark: loop, text: "5 is the circle. The question asks for the square."}
+                - {place: number-12, mark: loop, text: "12 is the triangle. The question asks for the square."}
+              otherwise: All three make 25. The triangle and the circle make 17 of it.
+          - stage: fork
+            statement:
+              - text: Same shape, same number. What do all three make?
+            instruction: Choose in the tutor’s panel.
+            lines: ["The rows make 80. Get one of each!"]
+            leading_question: How many times does each shape stand in the new row?
+            view: {scene: fork, moves: [{join: 1}, {join: 2}, {join: 3}], hidden: [halve, number-22, number-40, number-47, number-80]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            fork:
+              options:
+                - text: "80: the whole new row"
+                  move: {choose: 80}
+                  trap: true
+                  feedback: "Count the shapes: every one is there twice. 80 is two of each, not one."
+                - text: "47: the new row without row 3"
+                  move: {join: 3}
+                  feedback: One diamond and one circle are gone, but the star is still there twice.
+                - text: "40: half of the new row"
+                  move: {halve: true}
+                  right: true
+                  feedback: "One diamond, one star, one circle: 40."
+          - stage: fork
+            statement:
+              - text: Same shape, same number. What do all three make?
+            instruction: Tap the number for all three.
+            lines: ["The new row makes 80. What do the three shapes make?"]
+            leading_question: The new row holds every shape twice. What is half of it?
+            praise: "40! The new row holds two of each shape, so one of each is half of 80."
+            view: {scene: fork, moves: [{join: 1}, {join: 2}, {join: 3}], hidden: [halve]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-22, number-40, number-47, number-80]
+              places:
+                - {place: number-40, mark: loop}
+              wrong:
+                - {place: number-80, mark: loop, trap: true, text: "80 holds every shape twice. Take half of it."}
+                - {place: number-47, mark: loop, text: "47 is rows 1 and 2 together. The star is there twice."}
+                - {place: number-22, mark: loop, text: "22 is row 1 alone. The circle is not in it."}
+              otherwise: Two of each make 80. What does one of each make?
+  - task: shape-sums-balance-melons-in-kilograms
+  - task: shape-sums-balance-one-of-each-shape
+  - task: shape-sums-balance-secret-code-diamond
+  - task: shape-sums-balance-triangles-and-moons
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: compare-groups, label: How many times as many}, {id: shape-sums, label: Balances and shape numbers}, {id: equal-groups, label: "Groups, times and sharing"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: One crate weighs 3 times as much as another. Together they weigh 24 kg. How much is the light one?, signs: {class: compare-groups}}
+                  - {id: th1, text: "A red and a blue crate weigh 8 kg. Blue and green, 9 kg. Red and green, 11 kg. What do all three weigh?", signs: {class: shape-sums}}
+                  - {id: th2, text: There are 7 crates. Each weighs 4 kg. What do they all weigh?, signs: {class: equal-groups}}
+            choose: {}
+            goal: {signs: {sign: class, is: shape-sums}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for three things and a number for every two of them.
+            praise: Yes! Three things, told two at a time.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: There one crate is 3 times the other — it is How many times as many.}
+                - {state: {chosen: [th2]}, text: "There the crates are all alike — it is Groups, times and sharing."}
+              otherwise: "Look again: where are three things told two at a time?"
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              heart: {shape: heart, color: pink}
+              moon: {shape: moon, color: blue}
+            balances:
+              - {left: [{thing: star}, {thing: heart}], right: [{number: 13}], tilt: level}
+              - {left: [{thing: heart}, {thing: moon}], right: [{number: 11}], tilt: level}
+              - {left: [{thing: star}, {thing: moon}], right: [{number: 16}], tilt: level}
+            box: [4, 7, 9, 20, 29]
+            join: true
+            goal: {weight: [{thing: star}]}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Same shape, same number. Which number is the star?
+            instruction: Add the rows. Take half.
+            lines: ["The riddle’s rows again! Now make one star, one heart and one moon."]
+            leading_question: Tap all three rows. How many times does each shape stand in the new row?
+            praise: "Yes: one star, one heart and one moon make 20."
+            view: {scene: box, moves: [], hidden: [number-4, number-7, number-9, number-20, number-29]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": []}}
+              goal: {joined: [{thing: star}, {thing: heart}, {thing: moon}]}
+              key: 4
+              wrong:
+                - state: {chosen: null, joined: {rows: [], halves: 0, "off": []}}
+                  text: Tap the rows one after another. Then tap “Half”.
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 0, "off": []}}
+                  text: Every shape is there twice, 40 in all. Now take half.
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [1]}}
+                  text: "Row 1 is taken off. Tap it again: you need all three shapes now."
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [2]}}
+                  text: "Row 2 is taken off. Tap it again: you need all three shapes now."
+                - state: {chosen: null, joined: {rows: [1, 2, 3], halves: 1, "off": [3]}}
+                  text: "Row 3 is taken off. Tap it again: you need all three shapes now."
+              otherwise: Not every row is in the new row yet. Which one is still out?
+          - stage: box
+            statement:
+              - text: Same shape, same number. Which number is the star?
+            instruction: Tap the star’s number.
+            lines: ["One of each makes 20. Take off the row with no star. What is left?"]
+            leading_question: The row of the heart and the moon has no star. What is left of 20 without it?
+            praise: "9! All three make 20, and row 2 takes 11 of it: 20 − 11 = 9."
+            view: {scene: box, moves: [{join: 1}, {join: 2}, {join: 3}, {halve: true}], hidden: [halve]}
+            hint: {handle: highlight, arguments: {parts: [row-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-4, number-7, number-9, number-20, number-29]
+              places:
+                - {place: number-9, mark: loop}
+              wrong:
+                - {place: number-20, mark: loop, trap: true, text: "20 is all three shapes together. The question asks for the star alone."}
+                - {place: number-29, mark: loop, text: "29 is 40 − 11. But 40 holds every shape twice. Take 11 off 20."}
+                - {place: number-4, mark: loop, text: "4 is the heart. The question asks for the star."}
+                - {place: number-7, mark: loop, text: "7 is the moon. The question asks for the star."}
+              otherwise: All three make 20. Take off the row with no star.
+          - stage: box
+            lines: [Why 9? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{join: 1}, {join: 2}, {join: 3}, {halve: true}], hidden: [halve]}
+            fork:
+              options:
+                - text: All three rows make 40
+                  feedback: True, but 40 holds every shape twice. What comes next?
+                - text: "13 is more than 11"
+                  feedback: That compares two rows. It does not tell the star.
+                - text: Two of each make 40, one of each 20. The heart and the moon take 11, so 9 is left
+                  right: true
+                  feedback: "That’s it: add all, take half, take a row off."
+                - text: My grown-up knows why now
+                  right: true
+                  feedback: "That’s it: add all, take half, take a row off."
