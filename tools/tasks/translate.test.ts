@@ -304,7 +304,7 @@ test("a topic's terms hold its own files, and none every topic shares", async (t
 
 test("a module with no source is gated by its own translations", needsModuleKit, async (t) => {
   const folder = join(temporary(t), "m");
-  cpSync(join(ROOT, "modules", "olympiad-tasks-3"), folder, { recursive: true });
+  cpSync(join(ROOT, "modules", "olympiad-tasks-4"), folder, { recursive: true });
   const passes = await main([folder, "ru"], { bin: bin! });
   assert.equal(passes.status, 0, passes.err.join("\n"));
   writeFileSync(

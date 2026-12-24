@@ -20,8 +20,9 @@ task and no module.
 - Nobody may take a verdict for the author's own reading of the task. Grade 1's were given by one
   word of the author for all its tasks. Grade 2's tasks were read by agents that had not written
   them, the orchestrator of the epic set good, and the author then walked the grade on the stand.
-  Whether the author reads a sample of a grade's tasks before its release is an open question of
-  `spec`.
+  From grade 3 on the author reads no sample of a grade's tasks before its release: agents that did
+  not write them solve and read every one, the session that leads the work gives the verdicts, and
+  the author walks the grade in the app.
 
 ## Who learns
 - Children of grades 1 to 6, about six to twelve years old, all under 13, and an adult who solves
@@ -54,7 +55,7 @@ task and no module.
 | 6 | 25 | 130 | none | 8 |
 
 - The reading grade is Flesch–Kincaid's, with the words of the topic's list counted as one syllable.
-- Grades 1 and 2 are decided, and the `gates.json` of each holds them. Grades 3 to 6 are a proposal,
+- Grades 1 to 3 are decided, and the `gates.json` of each holds them. Grades 4 to 6 are a proposal,
   which the author confirms or changes when the grade's module is planned; its `gates.json` then
   holds the figures.
 - A topic may raise the largest number for a fact it reads off, as a calendar's dates up to 31, by
