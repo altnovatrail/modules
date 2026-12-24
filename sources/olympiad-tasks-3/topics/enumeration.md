@@ -34,10 +34,10 @@ topic of digits, the fewest coins to coins, and how long a route is to paths: th
 
 ## Harder
 - picks: three groups with no rule (1) → a pair that never goes together (3) → two such pairs that share a thing (5)
-- three-digit numbers: three or four cards with no 0 (1) → three cards with a 0 (2) → four cards with a 0 (3) → a digit may be used twice (3) → a rule on the number, "more than 400", "even" (4)
+- three-digit numbers: three or four cards with no 0 (1) → three cards with a 0 (2) → four cards with a 0 (3) → a digit may be used more than once (3) → a rule on the number, "more than 400", "even" (4)
 - orders of four: one thing not at an end (2) → a rule about two things (3) → two rules that some orders break at once (4) → three rules (5)
 - pairs: seven to nine friends, once in all (2) → five or six, once each way (3)
-- walks: 3 by 2 blocks past a crossing (2) → 3 by 3 blocks with a closed street (3) → past a crossing with a closed street (4)
+- walks: 3 by 2 or 3 by 3 blocks past a crossing (2) → 3 by 3 blocks with a closed street (3) → past a crossing with a closed street (4)
 - paying: two coin numbers, or a price of 10 (3) → three coin numbers, a price up to 30 (4)
 - the things drawn, or the town → all in words
 - a pool: 1 picks, 1 numbers (1); 1 numbers, 1 orders, 1 pairs, 2 walks (2); 1 picks, 2 numbers, 1 walks, 1 paying (3); 1 numbers, 1 walks, 1 paying (4); 1 orders (5)
@@ -166,7 +166,7 @@ branch by itself. When two rules forbid the same way, cross it out once, not twi
 - an answer above 36, or a tree of more than three places but for the orders of four things;
 - two groups with one thing from each, or two-digit numbers with no rule: the step of grade 2;
 - the largest or the smallest number, the fewest coins, the length of a way: other topics ask them;
-- a statement that can be read two ways: it says "a digit may be used twice" or "each card once", "side by side" and which end is first;
+- a statement that can be read two ways: it says "each card once", or "a digit may be used more than once" or "as often as you like", never "twice" where there are three places; "side by side" and which end is first;
 - two things that look alike counted as different, two cards of one digit, or in words a card 6 or 9, which upside down is the other;
 - the word "order" where order does not count; a payment never counts 5 + 2 and 2 + 5 as two;
 - a town of more than 3 by 3 blocks, two things to pick up, a one-way street, a walk that is not shortest;

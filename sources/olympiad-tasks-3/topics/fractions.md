@@ -106,14 +106,17 @@ answer by telling the story again from the start.
   counts its parts; for `whole-from-part` it is hidden, or a bar uncut. For `which-figure-share` five small
   figures stand in a row, labelled A to E, at most 12 parts each, one or two of them cut unequally by
   `sizes`; for `largest-share`, five bars of one length one under another, labelled; with `wholes` they are
-  hidden, since bars of one length would deny the different amounts.
+  hidden, since bars of one length would deny the different amounts. A label has at most 3 characters. Figures
+  of one size are cut alike: a `grid` comes out smaller than a figure in columns, each cut into rows.
 - bars draws at most three bars in equal units with one "?"; the units show the parts the statement names,
   so it is drawn at difficulties 2 and 3, where one part is still to be found and put together; from
   difficulty 4 it is hidden, for it would show that a half is two quarters. A second part of what is
-  left is never drawn in the statement.
+  left is never drawn in the statement. A place on a bar is a letter or two, which the statement names, and the
+  braces of such a bar stand above it.
 - Never drawn: a part taken away, a number on a part that is asked, a part written with a line.
 - A task with no picture gives every number in words or digits; its hidden scene is an uncut bar or bars.
-- The solution's picture is the bar cut, its parts in colours, a name on each part.
+- The solution's picture is the bar cut, its parts in colours, a name on each part of one unit, or on a
+  brace over a longer one.
 - Read-off: none. The words tell each part's colour and how a figure is cut, never which share it is; where
   a figure is a grid, the key is neither its rows nor the parts of a row.
 

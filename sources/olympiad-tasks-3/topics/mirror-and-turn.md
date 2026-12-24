@@ -38,7 +38,7 @@ cards, now both of them moved. A solid that is folded is nets; a piece that must
 ## Harder
 - a pile: lifted second of five (1) → third or fourth of six or seven, uneven shapes (2, 3)
 - a card given a half turn, two colours changing places (1) → a quarter turn back, two colours changing (2)
-- two folds: the middle corner and an open corner snipped off (2) → a snip at the end of a fold, a rectangle, a strip (3) → a snip and a hole at once, or a slanting fold (4) → three folds (5)
+- two folds: the middle corner and an open corner snipped off (2) → a snip at the end of a fold, a rectangle, a strip of 4 rows by 3 folded twice the same way (3) → a snip and a hole at once, or a slanting fold (4) → three folds (5)
 - mirror, then a half turn (2) → then a quarter turn (3) → a mirror above the card, a quarter turn back, two marks (4)
 - clear cards: both flipped, whole squares (2) → one turned, one flipped, whole squares (3) → the same with half squares or shapes (4) → three cards, two of them moved (5)
 - wrong options far apart → wrong options that differ in one cut, one dot or the lean of one triangle
@@ -101,7 +101,7 @@ what you have. The second move starts from your drawing, not from the first card
 the sheet that nothing lies on, take it away in your mind, and look again.
 
 ## Pictures
-- `fold`: the steps of folding and the snipped sheet, then "?"; a sheet of 4 by 4 or 4 by 6 squares with its `grid`; at most two folds up to difficulty 4 and three at 5. An open sheet holds 8 cuts and 8 holes at the most: so one or two parts cut off through two folds, one through three, and the same with holes. A hole goes through a whole square of the folded sheet: after the slanting fold of a sheet of 4 by 4 only the square corner is whole. The options are open sheets of the same size and colour. The kind's words name each fold and each cut, never the open sheet.
+- `fold`: the steps of folding and the snipped sheet, then "?"; a sheet of 4 by 4, 4 by 6 or 4 rows by 3 squares with its `grid`, never 2 rows by 8, which has no room for its steps; at most two folds up to difficulty 4 and three at 5. An open sheet holds 8 cuts and 8 holes at the most: so one or two parts cut off through two folds, one through three, and the same with holes. A hole goes through a whole square of the folded sheet: after the slanting fold of a sheet of 4 by 4 only the square corner is whole. The options are open sheets of the same size and colour. The kind's words name each fold and each cut, never the open sheet.
 - `figure`: one card with `flip` and `turn` at once, the signs of both over the arrow, the mirror above the turn, then "?"; two to four colours and one or two dots, or things with no front. For `turned`, a `turn` and a `swap` of two colours.
 - `overlay`: two or three clear cards of 3 by 3 or 3 by 4 squares, three or four marks on each, the sign of its move under each card, then "?"; the cards' `label` is "1", "2", "3", as the statement names them, for without it the kind letters them A, B, C, like the options.
 - `layers`: five to seven sheets, each of its own colour, in shapes of two or three kinds.

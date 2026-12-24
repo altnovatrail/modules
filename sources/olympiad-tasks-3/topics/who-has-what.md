@@ -42,7 +42,7 @@ thing for each child is ordering's; how many have a sign is attributes'.
 - "who has the rabbit?" (1) → "what does Ben have?" (1, 2) → "which pet lives in the green house?" (2, 3) → both
   things of one child (2 to 4)
 - creatures, always five cards: one clue fits one card alone and opens a chain of four (2) → no clue fits one card
-  alone, but one card fits one child alone (3) → the same, and other cards stay open, not the one asked (4)
+  alone, and the card of the child with no clue is asked, one step (3) → another child's card, found from that one, a second step (4)
 - every clue used → the clues leave two ways, and "It cannot be told" is the key (3, 4; once or twice in 21)
 - pairs of lists, such as pet and house, pet and hat, pet and bike, fruit and cup, instrument and hat, toy and shelf (first, second, third), sport and
   bag, cake and candle colour, flower and pot. No two tasks of 21 have the same pair of lists and the same question.

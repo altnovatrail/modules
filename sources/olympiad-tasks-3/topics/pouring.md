@@ -54,7 +54,7 @@ how many bottles are needed for all the juice is equal-groups'.
   the first full: 9, 5 and 4 for 3 in 4 moves, for 6 in 5, for 2 in 6; 11, 6 and 5 for 7 in 5.
 
 ## Examples
-1. **Difficulty 1.** "The arrows show three moves. A move ends when one is empty or the other is full. How
+1. **Difficulty 1.** "Bucket A is full at the start. The arrows show three moves. A move ends when one is empty or the other is full. How
    many litres are in bucket A at the end?"
    Picture: containers, unit "l", no marks — a bucket A of 10 l and a jug B of 4 l; the start: 10 and 0; row
    1: A into B; row 2: B into the sink; row 3: A into B; after each move both levels "?". Solution: the same
@@ -94,7 +94,7 @@ how many bottles are needed for all the juice is equal-groups'.
    jug, which holds the 6 litres still needed); 8 (stopped-early: pours the small jug into the big one once,
    not twice).
    Given: `{"ask": "cannot-measure"}`, givens `{"tap": true}`; number options.
-5. **Difficulty 5.** "There are no marks and no tap here. All the water must stay in the bucket and the
+5. **Difficulty 5.** "Bucket A is full. There are no marks and no tap here. All the water must stay in the bucket and the
    jugs. Each time you pour, it is one move. What is the fewest moves to get exactly 5 litres in bucket A?"
    Picture: containers, unit "l", no marks — a bucket A of 7 l, full; jugs B of 4 l and C of 3 l, empty.
    Solution: the rows 4, 0, 3; 4, 3, 0; 1, 3, 3; 1, 4, 2; 5, 0, 2.
@@ -136,7 +136,7 @@ shorter? And if every line holds only even numbers, ask yourself whether an odd 
 
 ## Pictures
 - containers draws two or three jugs, buckets or tanks side by side, each with its label, "A", "B" or "C",
-  and its capacity in litres, `unit: "l"`; no marks, so a jug in sight is empty or full. For `fewest-pours`
+  and its capacity in litres, `unit: "l"`; no marks, so a jug in sight is empty or full. The statement calls a vessel that starts full "full", for a drawn one may look short of it. For `fewest-pours`
   only the start is drawn.
 - For `level-after` the rows below the start show the arrows of each move, one move a row, at most five, and
   "?" for every level: the moves are the facts, the amounts are the answer's way. For two tanks, for filling
@@ -147,7 +147,8 @@ shorter? And if every line holds only even numbers, ask yourself whether an odd 
 - The picture's words tell sizes, levels at the start and arrows, never a level after a move. No question is
   read off.
 - The solution picture draws every row of the shortest way with its amounts, at most six rows, which is five
-  moves; a longer way puts two moves in a row.
+  moves; a longer way puts two pours into one vessel in a row, never one in and one out of
+  it, or starts after the first move, which the words tell.
 
 ## Questions
 - `level-after` (containers): how much the vessel `of` holds when all the moves are made; question

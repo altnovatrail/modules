@@ -103,7 +103,7 @@ shape-sums.
 - missed-carry: leaves out a ten or a hundred carried or taken, or carries 1 where 2 go over.
 - smaller-from-larger: takes the smaller digit from the larger in each column, whichever stands on top: 403 − 257 as 254.
 - letter-two-ways: gives one letter two digits, or two letters the same digit.
-- leading-zero: takes 0 for a digit or a letter that starts a number.
+- missed-case: leaves out a way to fill the boxes, or a way to read the note.
 - half-checked: makes one column, or one word of a code, right and does not try the others.
 - swapped-digits: finds the right digits or letters and writes them in another order.
 - stopped-early: gives one hidden digit where the task asks what they add up to, or a letter where it asks the number.

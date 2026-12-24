@@ -98,7 +98,7 @@ net must go the same way. Opposite faces never meet, so you never see both.
 
 ## Pictures
 - `net`: one net in the statement, its six squares each with a colour or a picture (a thing the child can name in one word), never both; or five plain shapes as options, with `maybe`. The squares show the side that ends up outside, and the statement says so.
-- `cubes`: one cube, its top, front and right face each painted; or one white cube for `which-net`. The right side is drawn darkest, and orange looks brown there: orange stands on the top or in front.
+- `cubes`: one cube, its top, front and right face each painted; or one white cube for `which-net`. The right side is drawn darkest, and orange and yellow look brown there: they stand on the top or in front.
 - `die`: one to three dice, `standard`, seen from the front, the right and above.
 - `choices` draws the options (A) to (E), one scene each.
 - Left out: which square is the bottom, which face lands where, an arrow of folding, a dotted cube, the dots of a hidden face, a "7" in the picture. The kind's words name the squares and the faces in sight, never which are opposite.

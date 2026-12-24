@@ -55,10 +55,10 @@ is missing-digits; darts and their totals belong to coins.
    circle with the question mark?"
    Picture: magic — shape triangle, `perSide` 3, clockwise from the top: 45, 30, 25, ?, 35, empty; no
    sums. Solution picture: the bottom middle 40, the left middle 20.
-   Answer: 40 (the right side is 45 + 30 + 25 = 100; 100 − 25 − 35). Options: 20, 40, 60, 75, 100.
+   Answer: 40 (the right side is 45 + 30 + 25 = 100; 100 − 25 − 35). Options: 20, 30, 40, 60, 75.
    Trap: 20 (wrong-part: fills the other empty circle); 60 (stopped-early: adds the two corners and
-   stops); 75 (stopped-early: takes only one corner from 100); 100 (stopped-early: gives the sum of a
-   side).
+   stops); 75 (stopped-early: takes only one corner from 100); 30 (number-from-text: copies the circle
+   across).
    Given: `{"ask": "slot"}`, no givens; number options.
 2. **Difficulty 2.** "Each brick holds the sum of the two bricks under it. Which number goes on top?"
    Picture: pyramid — `rule` "sum", `showRule` true; rows from the top: [?], [empty, 240], [95, empty,

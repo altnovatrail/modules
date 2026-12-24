@@ -4,7 +4,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 
 - off-by-one: lands one place, step or thing too far or too short: counts the start (today, the start hour, the start square) as a step, gives a gap to every post in a line, or misses or adds one when counting on. Topics: area, calendar, ordering, paths, patterns, pieces, posts-and-gaps, pouring, remainders, sure-to-get, views.
 - ring-as-line: forgets that a ring closes, so the last place stands next to the first: gives a ring one gap fewer than points, stops at the end of a ring, or does not go on from the first place after the last. Topics: posts-and-gaps, remainders.
-- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: coins, cutting, digits, enumeration, legs-and-ears, lengths, matchsticks, mirror-and-turn, shape-sums, views.
+- missed-case: leaves out a case: a thing, a kind, a coin, a dart, a cube, a way, a figure, a copy of a shape or a hole in a layer. Topics: coins, cutting, digits, enumeration, legs-and-ears, lengths, matchsticks, mirror-and-turn, missing-digits, shape-sums, views.
 - only-small: counts the small pieces the lines cut and no figure made of several, such as the whole. Topics: area, matchsticks.
 - double-count: counts one thing twice: a shared side, the child in the middle, a figure from another corner, A with B and B with A. Topics: area, attributes, enumeration, matchsticks, views.
 - stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: area, attributes, clocks, coins, compare-groups, cutting, enumeration, equal-groups, fractions, legs-and-ears, lengths, mirror-and-turn, missing-digits, motion, nets, number-puzzles, ordering, patterns, pieces, posts-and-gaps, pouring, remainders, rows-and-columns, rules, shape-sums, sure-to-get, views.
@@ -46,7 +46,7 @@ The one catalogue of mistakes for olympiad-tasks-3: each id has one meaning, and
 - hour-numbers-only: counts a duration by the hour numbers alone, 10 to 12 as two hours, when the minutes differ. Topics: clocks.
 - smaller-from-larger: takes away digit by digit, the smaller digit from the larger in each place: 72 − 45 gives 33. Topics: coins, missing-digits.
 - swapped-digits: writes or reads a digit, or a letter of a code, in the place of another: 530 for 503, the hundreds for the tens, TOPS for STOP. Topics: digits, missing-digits.
-- leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: digits, enumeration, missing-digits.
+- leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: digits, enumeration.
 - missed-carry: leaves out a ten or a hundred made in one column or taken from the next: 347 + 85 as 322. Topics: digits, missing-digits, number-puzzles, patterns, rules.
 - groups-for-things: gives the number of groups, or the things in one group, where the question asks for the things in all, or the other way round. Topics: equal-groups.
 - unequal-parts: takes one of two, three or four parts for a half, a third or a quarter though the parts are not equal. Topics: fractions.

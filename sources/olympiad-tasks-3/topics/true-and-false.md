@@ -119,7 +119,7 @@ only means that at least one is not.
 - signs: `look` boxes, doors, chests or burrows, two to six, each with a `label` 1 to 6, for a letter would read as an option's; or people, three to six, with a name of at
   most three letters and a `thing`, person.girl or person.boy. `layout` row (at most five; five need short sentences), grid with
   `columns` 2 or 3 (at most two rows), or ring with `all`, one sentence for everyone (five or six people; the first stands at the top, and the names at the sides have
-  two letters, for the circles cover the last of three: the second and the last of five, all but the first and the fourth of six).
+  two narrow letters, Cy and not Mo, for the circles cover the last of three: the second and the last of five, all but the first and the fourth of six).
 - `rule` one-true, one-false or all-false with a `prize`; `gold` for chests, where a full chest has a true sign; knights-liars for
   people alone, with or without a prize. The banner writes the rule, and the picture writes every sentence, so the statement repeats
   neither; a count of truth-tellers told by the givens is in the statement.

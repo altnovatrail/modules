@@ -131,7 +131,8 @@ centimetres, change it first.
 - `plane` draws one rectangle or one shape with steps, 4 to 8 corners, sides across and up and down, with
   the known sides marked and "?" on the one side asked. No letters, angle marks or text inside.
 - `map` draws 3 to 6 places and their roads, each marked in metres, with the way highlighted when a road is
-  missing. No arrows and no sea.
+  missing. No arrows and no sea. Every road is a straight line and not to scale, so two roads may be shorter than the one
+  line beside them: the statement never says "straight" or "direct".
 - About one task in four has no picture: a row of squares, a ribbon round a picture, a garden bed. The
   statement gives every length; the hidden scene is the `rects` or `plane` of the story.
 - A change of units stands in the statement: the picture keeps to one unit.

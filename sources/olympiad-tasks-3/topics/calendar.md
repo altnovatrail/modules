@@ -40,7 +40,7 @@ Keep about 6 tasks of weekday-of-date, 4 of weekday-after and weekday-before, 5 
 days-between, 2 of count-weekday and 2 of first-weekday.
 - a number of days on: 45 or 60 (1) → 100 (2) → 200, or from yesterday (3) → 365 (4)
 - the date some days on: over one end of a month (1) → back over it (2) → over two ends, or December to January (3)
-- one month on, the same date (1 and 2) → one month back (2) → one month on, another date (3) → two months on (4) → three months on, where the days left come to a whole week (5)
+- one month on, the same date (1 and 2) → one month back (2) → one month on, another date (3) → two months on (4) → three months on, with 8 days left over past four weeks a month, never just 7, as from April to July or from September to December, where counting four weeks a month comes out right (5)
 - the month's length told (1 and 2) → left to the child (from 2; always from 3)
 - days between two dates: over one end (2) → over two ends, or both ends counted (3)
 - the last Thursday of a month from its 15th (3) → the second Sunday of the month after the page (4)
@@ -115,7 +115,7 @@ with its first day.
   not read, and date-after and count-weekday take a page with none.
 - Never drawn: the asked date or weekday, the page of the asked month, a strip over the month's end in the
   statement, a page for count-weekday or date-after about its own month.
-- Eight or nine tasks show a sheet or a page; the others give one date with its weekday and the question in
+- Eight or nine tasks show a sheet or a page, three of them at least a month page; the others give one date with its weekday and the question in
   words. A date known by its weekday goes into the hidden page as `first`: 15 July a Tuesday is a page of July
   with `first` Tue. A task of first-weekday has no scene, and its solution draws the page.
 - The solution's picture is a strip of at most 14 days over the month's end, a page with the dates found in
@@ -126,7 +126,7 @@ with its first day.
 A month stands by its whole English name; the solver knows its days, February with 28. The months stand in one
 run, March to February of the next year, and no question that names a month goes over the end of February. A
 count in days alone may, since its days are told: its sheet then shows a day and a weekday, and no month.
-- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before today; no members; givens `{"days": n}`, n from 1 to 365, and `is` "today" (when left out), "yesterday" or "tomorrow", which day the sheet is; reads one sheet with a day and a weekday; the answer is a {text}, "Tuesday". From a Tuesday, 100 days on is "Thursday". A second sheet that asks the weekday only where the day counted to is in the same month, so never here.
+- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before today; no members; givens `{"days": n}`, n from 1 to 365, and `is` "today" (when left out), "yesterday" or "tomorrow", which day the sheet is; reads one sheet with a day and a weekday, never a weekday alone, so a task in words names both, "Wednesday the 8th"; the answer is a {text}, "Tuesday". From a Tuesday, 100 days on is "Thursday". A second sheet that asks the weekday only where the day counted to is in the same month, so never here.
 - `weekday-of-date` (calendar): the weekday of a date in another month than the one shown; no members; givens `{"month": "December", "date": 9}`, both; the answer is a {text}.
 - given `month` (calendar): for weekday-of-date, for date-after from a weekday, and for count-weekday, the month the question is about, another than the scene's. The scene is a page that names its `month`, or, for weekday-of-date alone, one sheet with month, day and weekday. The solver lays out the asked month from it and answers as on that month's own page: `date`, `from` and `days` are then of the asked month. `date` is always given, never taken from a mark, and `from` is a weekday and its `nth`, never a date. Refused: a scene with no month, more than one sheet, a page with `ask`, `blots` or `askWeekdays`, a page with another number of days than its month has, a date the asked month does not have, the scene's own month, a month more than three places from it in the run, on or back. Page October, first Thu, `{"month": "December", "date": 9}`: "Wednesday". Page May, first Fri, date-after with `{"month": "June", "days": 7, "from": {"weekday": "Sun", "nth": 1}}`: 14. Page May, first Wed, count-weekday with `{"month": "June", "weekday": "Sat"}`: 5.
 - `date-after` (calendar): on a page, the date some days after the nth of a weekday, within the month: givens `{"days": n, "from": {"weekday": "Thu", "nth": 1}}`; the answer is a {number}.

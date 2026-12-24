@@ -105,7 +105,7 @@ the row and down the column of your answer.
 
 ## Pictures
 - `puzzlegrid`, rule `latin`, 4 by 4, is in every task: `cells` with "", a digit, `{thing}` or `{"ask": true}`; `symbols`, four things that differ at a glance in shape and colour, or none for 1 to 4; `regions`, four blocks of 2 by 2, `["aabb", "aabb", "ccdd", "ccdd"]`; `cages`, at most four frames of two places, or one of three; `signs`, at most five; `seen`, at most five numbers, each side a list with `null` where none stands, `{"left": [4, null, null, 1], "top": [null, 3, null, null]}`.
-- One "?" for `in-cell`, two for `asked-sum`. At most two kinds of clue in one picture, and the statement says each rule in one sentence.
+- One "?" for `in-cell`, two for `asked-sum`. At most two kinds of clue in one picture, and the statement says each rule in one sentence, with "the numbers 1 to 4", for a list "1, 2, 3 and 4" reads as a copy to the gate of duplicates.
 - From difficulty 2 every number, sign, frame and edge number has its use: a step of the solution rests on it, or the square would have two fillings without it. At 1 a few places given may be spare.
 - Never drawn in a statement: small numbers of what a place can take, a place coloured as the one to begin with. The solution draws the square filled.
 - Nothing is read off: the words list the places, the frames, the signs and the edge numbers, never what goes at the "?".

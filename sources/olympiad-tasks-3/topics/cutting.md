@@ -105,7 +105,8 @@ is empty, and look for a part that fills it.
 - cut draws the figure, `cells` of whole squares, at most 8 rows by 8 columns and 36 squares, uncut in
   the statement; `marks`, one kind of thing, as many as the parts or twice as many; a `target`, the
   square, for `makes-target`. Each option of `right-cut` and `makes-target` is the same scene, its
-  `target` left out, with its cut as `parts`, no letters on them.
+  `target` left out, with its cut as `parts`, no letters on them. The picture writes "Figure" and "Target"
+  over the two: the statement says what each is, "the square table top on the right".
 - dotgrid draws one figure on dot paper, at most 9 by 9 points, and in each option the parts shaded in
   two colours; it alone has slanting cuts, for `right-cut` only.
 - grid draws a sheet with no walls, at most 8 by 8, and in each option the same sheet with the walls of

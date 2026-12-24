@@ -72,8 +72,7 @@ with a digit missing to missing-digits.
    Answer: 24 (in the ones 3, 13, 23 and so on to 123, that is 13; in the tens 30 to 39 and 130, that
    is 11). Options: 13, 14, 20, 23, 24.
    Trap: 13 (missed-case: counts only the ones); 14 (missed-case: counts only one 3 in the tens, that of
-   30); 20 (ignored-condition: stops at door 100); 23 (missed-case: counts door 33 once, though it has
-   two).
+   30); 20 (ignored-condition: stops at door 100); 23 (ignored-condition: stops before door 130).
    Given: `{"ask": "times-written"}`, givens `{"from": 1, "to": 130, "digit": 3}`; number options.
 4. **Difficulty 4.** "Emil has four cards: 5, 0, 5 and 1. With three of them he makes the largest
    three-digit number. Then he takes the cards back and makes the smallest one. How much larger is the

@@ -76,7 +76,7 @@ matchsticks'.
    Trap: 15 (only-small: counts the small squares alone); 22 (stopped-early: leaves the squares of nine out);
    25 (off-by-one: counts one square of nine too many); 30 (judged-by-look: counts as if the board were whole).
    Given: solver `countfig`, `{"ask": "count-squares"}`, givens none.
-4. **Difficulty 4.** "A red triangle reaches across a rectangle. The numbers tell how many squares each white corner covers. How many squares does the red triangle cover?"
+4. **Difficulty 4.** "A red triangle reaches across a sheet. The numbers tell the paper in each white corner, measured in squares. How much paper is in the red triangle, measured in squares?"
    Picture: `shade` — `frame` rectangle [12, 4]; point P on A–B at 5/12; regions A, P, D white with label 10,
    P, B, C white with label 14, and P, C, D red with label "?"; no letters. Solution picture: a line from P
    straight down, which cuts the rectangle into two, each halved by a side of the triangle.
@@ -86,7 +86,7 @@ matchsticks'.
    one part of the triangle); 28 (judged-by-look: takes both parts for the big corner); 20 (judged-by-look:
    takes both parts for the small corner).
    Given: solver `shade`, `{"ask": "area"}`, givens none.
-5. **Difficulty 5.** "Shapes A and B lie on squared paper. How many more squares does shape A cover than shape B?"
+5. **Difficulty 5.** "Shapes A and B are cut from squared paper. How much more paper is in shape A than in shape B, measured in squares?"
    Picture: `dotgrid` — `lattice` square, `look` lines, 10 columns and 6 rows of points; A red with corners
    [3, 0], [4, 3], [1, 4], [0, 1]; B blue with corners [6, 1], [8, 1], [8, 3], [6, 3]. Solution picture: a
    green band 4 by 4 squares round A, with A's letter left out, for which the band leaves no room.
@@ -171,5 +171,7 @@ box, and the shape is left. A long shape is not always the bigger one, so count 
 - the way round a shape as the question: that is lengths'; pieces to fit into a hole: that is pieces';
 - triangles or rectangles of all sizes, or squares in a figure of sticks: that is matchsticks';
 - a statement that says two halves make one whole above difficulty 2, or that names the box round the shape;
+- `larger-by`, or `area` of a shape with slanting sides above difficulty 2, asked as "how many squares does it cover": a child
+  may count whole squares alone, or every square touched. Ask for the amount of paper, "measured in squares";
 - `larger-by` at difficulty 1, and `largest-piece` above difficulty 2;
 - two shapes that tie for the largest, or two parts of a sheet that do.

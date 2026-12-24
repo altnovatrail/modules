@@ -37,7 +37,7 @@ shape covers is area.
 
 ## Harder
 - the count alone decides (difficulty 1) → two options have the right count (2) → every option has it (4 and 5)
-- the piece drawn as it lies in the hole (1) → turned a quarter (1 and 2) → turned, its mirror image beside it (3 to 5)
+- the piece drawn as it lies in the hole (1) → turned a quarter (1 and 2) → turned, its mirror image beside it (3 to 5; in a tangram from 2)
 - a hole of 4 squares (1) → of 5 (2 and 3) → of 6 (4)
 - one kind covers a board: 12 squares (1) → 20 squares, a piece of 5 (2) → a board with steps or a hole in the middle (3)
 - two pieces: 8 squares (2) → 10 squares, all five pieces of one size (3 and 4) → 12 squares, six pieces (4)
@@ -110,7 +110,7 @@ covered with nothing bare, you have it.
   turn, never white, which looks like the hole, with a hole of four to six empty places in one piece; choices draws its five options, each a
   `pieces` scene of one piece, all of one colour.
 - tangram draws a figure with one piece `missing` and five pieces `apart`, labelled; the parallelogram
-  may be among them both ways round, for difficulty 2 and 3.
+  may be among them both ways round, for difficulty 2 and 3, and the statement then says that a piece may not be turned over.
 - Never drawn: a piece on the board, a line of the covering, a count of squares, a highlight.
 - The solution's picture lays the pieces on the board as a tiles grid, a colour for a piece; what lies
   outside a board with steps is `empty` there.
@@ -122,7 +122,7 @@ covered with nothing bare, you have it.
 - `how-many-cover` (pieces): how many copies of the one piece cover the `board`; question member `flip`; no givens; reads the piece and the board; answers `{number}`. A board the copies cannot cover has no answer.
 - `which-pair` (pieces): which two labelled pieces together cover the `board`; question member `flip`; no givens; reads every piece and the board; answers `{text}`, the labels in the scene's order, "B and D". None or two pairs prove nothing.
 - `odd-one-out` (pieces): the one labelled piece whose shape is not that of the others, turned any way; here the odd one is the mirror image of the rest. Question members `flip`, never used here, and `anyColor`, where the statement says the colour does not count; no givens; reads every piece; answers `{text}`, a label. More than two shapes, or no single odd one, prove nothing.
-- `left-over` (pieces): the one labelled piece that is not needed, when all the others, each used once, cover the board with no gap and no overlap, turned any way, and turned over only with `flip: true`; question member `flip`; no givens. Reads every piece, three to six, each with its own `label`, and the `board`, by `rows` and `cols` or by `cells`; answers `{text}`, the label. Fewer than three pieces, a missing or repeated label and a scene with no board are refused. When no piece can be left over there is no answer; when two or more can, as two pieces of one shape always can together, there is no proof.
+- `left-over` (pieces): the one labelled piece that is not needed, when all the others, each used once, cover the board with no gap and no overlap, turned any way, and turned over only with `flip: true`; question member `flip`; no givens. Reads every piece, three to six, each with its own `label`, and the `board`, by `rows` and `cols` or by `cells`; answers `{text}`, the label. Fewer than three pieces, a missing or repeated label and a scene with no board are refused. When no piece can be left over there is no answer; when two or more can, as two pieces of one shape always can together, there is no proof. Of six pieces five are options: the one not offered is one the count alone rules out.
 
 ## Not allowed
 - more than six pieces, a piece of more than six squares, a board of more than 24 squares or with a side over 6, or a hole of more than six;

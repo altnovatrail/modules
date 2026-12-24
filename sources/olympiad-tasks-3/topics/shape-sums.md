@@ -135,7 +135,7 @@ off both sides, and only then share what is left among the things that are alike
   two or more. A pan holds up to 8 things: objects, coloured squares for parcels, or weights `{"weight":
   "200 g"}`, whole grams or whole kilograms, at most three weights a pan, 50 g to 1 kg each, or 1 kg to 10
   kg. A picture with weights shows at most two balances, for on three the numbers on the weights get too
-  small: three pairs in grams are told in words.
+  small: three pairs in grams are told in words. Three balances hold at most five things a pan.
 - shapes draws rows only, one to five with the asked one, of at most 10 items, joined by +, − and =; ×
   stands only as "number × shape" or a shape × itself, alone on its side of "=". Each kind of shape has a
   shape and a colour of its own, and the statement names it by its shape. The numbers of rows have no unit:
