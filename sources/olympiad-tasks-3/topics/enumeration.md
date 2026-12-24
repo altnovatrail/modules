@@ -44,8 +44,8 @@ topic of digits, the fewest coins to coins, and how long a route is to paths: th
 
 ## Examples
 1. **Difficulty 1.** "Ola dresses a snowman. She has three hats, four scarves and two brooms. The snowman gets one of each. In how many different ways can she dress it?"
-   No picture: the counts are in the words, and `enumerate` reads no scene. Solution picture: `branches`, growing to the right, the
-   tree of one hat: four scarves, and two brooms from each.
+   No picture: the counts are in the words, and with `counts` there is no scene. Solution picture: `branches`, growing to the right, the
+   tree of one hat: four scarves, and two brooms from each; its boxes hold words, "hat 1", "red", "broom 1".
    Answer: 24 (3 × 4 × 2: a hat goes with 4 scarves, and each of the 12 pairs with 2 brooms).
    Options: 9, 12, 14, 18, 24.
    Trap: 9 (wrong-operation: 3 + 4 + 2); 12 (stopped-early: hats with scarves, and no brooms); 14
@@ -69,10 +69,10 @@ topic of digits, the fewest coins to coins, and how long a route is to paths: th
    Trap: 6 (missed-case: left out every number with a 0); 9 (stopped-early: the first two places only, 3 × 3);
    24 (leading-zero: let the 0 stand first, 4 × 3 × 2); 48 (ignored-condition: used one stamp more than once, 3 × 4 × 4).
    Given: solver `enumerate`, `{"ask": "how-many-numbers"}`, givens `{"digits": [0, 3, 5, 8], "places": 3}`, no
-   scene; number options. It needs `places`.
+   scene; number options.
 4. **Difficulty 4.** "Sami hangs four pictures in a row: a whale, an owl, a snail and a fox. The whale and the snail do not hang side by side. The owl does not hang first on the left. In how many different ways can he hang them?"
-   No picture: `enumerate` reads no scene. Solution picture: `groups`, four groups with no holder, the first two
-   and the last two of the rows in the order of the list.
+   No picture: `how-many-orders` reads no scene. Solution picture: `groups`, four groups with no holder, each with
+   `rows` 1, so that the four stand side by side: the first two and the last two of the rows in the order of the list.
    Answer: 10 (24 rows in all; the whale and the snail are side by side in 12; of the 12 left, the owl is first
    in 2).
    Options: 6, 10, 12, 18, 24.
@@ -83,7 +83,7 @@ topic of digits, the fewest coins to coins, and how long a route is to paths: th
    "rules": [{"who": "whale", "is": "not-next-to", "of": "snail"}, {"who": "owl", "is": "not-at", "place":
    "left-end"}]}`, no scene; number options.
 5. **Difficulty 5.** "Mina puts one thing from each box into a picnic basket. The banana never goes with the cheese. The cheese never goes with the milk. How many different baskets can she fill?"
-   Picture: `groups` — three boxes: an apple, a pear, a banana and grapes; cheese, a biscuit and a cupcake;
+   Picture: `groups` — three boxes: an apple, a pear, a banana and grapes; cheese, a biscuit (`food.cookie`) and a cupcake;
    milk and juice; each thing once. Solution picture: `branches`, the tree of the cheese: juice alone, then the apple, the pear
    and the grapes.
    Answer: 19 (with the cheese only the juice and 3 fruits go, 3 ways; with the biscuit or the cupcake, 2 × 4 × 2 =
@@ -93,7 +93,7 @@ topic of digits, the fewest coins to coins, and how long a route is to paths: th
    the rule of the cheese and the milk, 24 − 4); 22 (half-checked: kept only the rule of the banana and the cheese,
    24 − 2); 24 (ignored-condition: 4 × 3 × 2 with no rule).
    Given: solver `enumerate`, `{"ask": "how-many-picks"}`, givens `{"never": [["fruit.banana", "food.cheese"],
-   ["food.cheese", "food.milk"]]}`; number options. It needs `never`.
+   ["food.cheese", "food.milk"]]}`; number options.
 
 ## Mistakes
 - missed-case: leaves a branch out of the tree: one scarf, every number with a 0, a walk, a way with none of the biggest coins.
@@ -123,7 +123,7 @@ branch by itself. When two rules forbid the same way, cross it out once, not twi
   at most two `closed` streets, and for `count-gathering` one thing lying at a crossing, not at the start or the end, which every
   walk counted must pass. Walks are always shortest ones; no `oneway`, no `missing`, no `route`.
 - `groups` draws the boxes of `how-many-picks`, two or three, each thing once, two to four in a box, all
-  different objects, since colour is on balls and shapes alone; or one group with no holder of three or four
+  different objects, since colour is on balls and shapes alone; or one group with no holder and `rows` 1 of three or four
   digit cards, `{"card": "6"}`, for `how-many-numbers`.
 - `branches` and `coins` stand in the solution alone: `branches` the tree, or the tree of one first choice where the
   whole has over 12 ends; `coins` the ways to pay, a group for each, at most four, the first of the list.
@@ -136,26 +136,24 @@ branch by itself. When two rules forbid the same way, cross it out once, not twi
 - `how-many-picks` (enumerate): the ways to take one thing from each of two or three groups; question members none;
   givens `{"counts": [3, 4, 2]}`, each 1 to 6, with no scene, or none with a scene of groups; reads every item, each with
   count 1 and in one group only; answers `{number}`, at most 36.
-- lacks given `never` (enumerate), of `how-many-picks` with a scene, drawn or hidden: the pairs that never go together, a
-  list of 1 to 3 pairs `[thing, thing]`, the two things of two different groups, no pair twice in either order. A way
-  that holds both things of a pair is not counted; the 36 bounds the ways before the rule. Refused beside `counts`, for a thing
-  no group holds, for two things of one group, where no way is left. Example 5: groups of 4, 3 and 2, two pairs, answers 19.
+  With a scene of groups, drawn or hidden, the given `never` names the pairs that never go together: 1 to 3 pairs
+  `[thing, thing]`, the two things of two different groups. A way that holds both things of a pair is not counted; the
+  36 bounds the ways before that rule. Refused: `never` beside `counts` or with no scene, a thing no group holds, two things
+  of one group, a pair named twice in either order, pairs that leave no way. Example 5: groups of 4, 3 and 2, two pairs, answers 19.
 - `how-many-numbers` (enumerate): the different numbers the digit cards make, a 0 never first; question members none; givens
-  `digits`, two to four different digits, with no scene, or none beside one group of cards; `repeat: true`, when a
-  digit may stand more than once; `keep`, one or two tests every number passes; answers `{number}`.
-- lacks given `places` (enumerate), of `how-many-numbers`: how many digits a number has, 2 or 3, and 2 when it is left out,
-  as now; with 3, every number of three places from the cards is listed, each card once unless `repeat`, a 0 never in the
-  hundreds. Refused: 3 places from two cards without `repeat`. Digits 0, 2 and 5: 4; digits 0, 3, 5 and 8: 18; digits 0, 2 and 5 with `repeat`: 18.
-- lacks range (enumerate): `more-than` and `less-than` of `keep` to 1000, now 100. Digits 2, 4, 7 and 9, `places` 3,
-  `keep` `[{"more-than": 400}]`: 18.
-- lacks test `parity` (enumerate), of `keep`: `{"parity": "even"}` keeps the even numbers, `{"parity": "odd"}` the odd ones. Digits
-  1, 2 and 4, `places` 3, `keep` `[{"parity": "even"}]`: 4. Until it is there, a task says "ends in 4" with `ends-in`.
+  `digits`, two to four different digits, with no scene, or no `digits` beside one group of cards; `places`, how many digits a
+  number has, 2 or 3, 2 when it is left out; `repeat: true`, when a digit may stand more than once; `keep`, one or two tests
+  every number passes: `{"more-than": n}` and `{"less-than": n}`, n 0 to 1000 and not itself included, `{"ends-in": 4}`,
+  `{"has-digit": 4}`, `{"parity": "even"}` or `"odd"`; answers `{number}`. Each card stands once in a number unless `repeat`.
+  Refused: 3 places from two cards without `repeat`. A test that every number passes is not refused: see that it rules some out.
+  With `places` 3: digits 0, 2 and 5 make 4, with `repeat` 18; digits 0, 3, 5 and 8 make 18; digits 2, 4, 7 and 9 with `keep`
+  `[{"more-than": 400}]` make 18; digits 1, 2 and 4 with `[{"parity": "even"}]` make 4.
 - `how-many-orders` (enumerate): the orders of the things that keep every rule; question members none; givens `things`, two to four
   names, and `rules`, up to six, each `{"who", "is": "at" or "not-at", "place": "left-end", "right-end" or a place}` or `{"who",
   "is": "next-to", "not-next-to", "left-of" or "right-of", "of"}`; no scene; answers `{number}`.
 - `how-many-pairs-within` (enumerate): the pairs a group makes, once in all or, with `eachWay: true`, once from each side;
   question members none; givens `{"count": 7}`, 2 to 12; no scene; answers `{number}`.
-- lacks question `ways-to-pay` (enumerate): in how many ways coins make an amount exactly, as many of each as needed, the
+- `ways-to-pay` (enumerate): in how many ways coins make an amount exactly, as many of each as needed, the
   order of the coins not counted; question members none; givens `{"coins": [10, 5, 2], "amount": 20}`, `coins` two to four different
   whole numbers from 1 to 100, `amount` 1 to 200; no scene, a scene is refused; answers `{number}`; no way at all is refused. The
   example: 6 (10 + 10; 10 and 5 + 5; 10 and five 2s; four 5s; two 5s and five 2s; ten 2s).

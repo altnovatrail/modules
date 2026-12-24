@@ -161,9 +161,8 @@ centimetres, change it first.
 - `shortest-length` (map): the length of the shortest way; question members `{"from", "to"}`, places by
   their ids; givens none; reads every road; answers `{number}`. Roads H–A 270 m, A–T 310 m, H–B 180 m,
   B–T 390 m and A–B 60 m give 550 from H to T, by B and A. Refused: a road with no length, two units, over 12 ways.
-- lacks language `ru` (rects): the kind draws and says its scenes in English alone; the tasks are translated,
-  so it needs Russian for the words of its picture ("Perimeter of the figure", "All 5 rectangles are
-  identical", the units) and for its description.
+- Every kind here draws and says its picture in English and in Russian, «Периметр фигуры: 48 см», «Все 5
+  прямоугольников одинаковы.». P stays the letter P in both, "P = 24 см": so both statements call it P.
 
 ## Not allowed
 - a perimeter or a road above 1000, or a side that is no whole number;

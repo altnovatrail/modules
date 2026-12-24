@@ -179,10 +179,12 @@ export const MEASURES: Record<string, Measure> = {
   "line-from-both-ends": {
     what: "the line a place from the front and a place from the back make",
     of: (task) => {
-      const { fromFront, fromBack } = record(task.givens);
-      return typeof fromFront === "number" && typeof fromBack === "number"
-        ? fromFront + fromBack - 1
-        : undefined;
+      const { fromFront, fromBack, between, ahead } = record(task.givens);
+      if (typeof fromFront !== "number" || typeof fromBack !== "number") return undefined;
+      if (typeof between !== "number") return fromFront + fromBack - 1;
+      return ahead === "fromBack"
+        ? fromFront + fromBack - between - 2
+        : fromFront + between + fromBack;
     },
   },
   "in-order": { what: "the children or animals in a line at once", of: inOrder },

@@ -47,7 +47,7 @@ shape covers is area.
 
 ## Examples
 1. **Difficulty 1.** "A jigsaw has one empty place. The last piece may lie turned round. Which piece is it?"
-   Picture: tiles — square tiles in a grid of 5 columns and 5 rows, every tile `fill` gray, but for four empty places: rows 2, 3 and 4 of column 2, and row 4 of column 3. Options: choices of five `pieces` scenes, one blue piece each, no board, by rows from the top: A "##", "#."; B "##", "##"; C "###", ".#."; D "###", "#.."; E "####", "#...". The solution's picture: the jigsaw with the empty place filled in blue.
+   Picture: tiles — 25 square tiles, `layout` grid, 5 `columns`, every tile `fill` gray, but for four `empty` places: rows 2, 3 and 4 of column 2, and row 4 of column 3. Options: choices of five `pieces` scenes, one blue piece each, no board, by rows from the top: A "##", "#."; B "##", "##"; C "###", ".#."; D "###", "#.."; E "####", "#...". The solution's picture: the jigsaw with the empty place filled in blue.
    Answer: D (the hole has 3 + 1 = 4 squares; D is the hole turned a quarter).
    Options: A, B, C, D, E.
    Trap: A (off-by-one: one square too few); E (off-by-one: one square too many); B (half-checked: four squares, but a block); C (half-checked: four squares, but the one below stands in the middle).
@@ -59,7 +59,7 @@ shape covers is area.
    Trap: 2 (stopped-early: covers the top half of the quilt); 3 (off-by-one: leaves the last patch out); 5 (answered-other-question: the squares of one patch); 20 (answered-other-question: the squares of the quilt).
    Given: `{"ask": "how-many-cover"}`, no givens; number options.
 3. **Difficulty 3.** "Wall tiles are shiny on one side, so a piece may be turned round but not turned over. Which piece closes the hole?"
-   Picture: tiles — square tiles in a grid of 5 columns and 5 rows, every tile `fill` gray, but for five empty places: row 2, columns 3 and 4; row 3, columns 2 and 3; row 4, column 3. Options: five `pieces` scenes, one blue piece each: A "##.", ".##", ".#."; B ".#.", ".##", "##."; C "###", ".#.", ".#."; D ".##", "##.", ".##"; E "#..", "##.", ".##". The solution's picture: the floor with B laid in blue.
+   Picture: tiles — 25 square tiles, `layout` grid, 5 `columns`, every tile `fill` gray, but for five `empty` places: row 2, columns 3 and 4; row 3, columns 2 and 3; row 4, column 3. Options: five `pieces` scenes, one blue piece each: A "##.", ".##", ".#."; B ".#.", ".##", "##."; C "###", ".#.", ".#."; D ".##", "##.", ".##"; E "#..", "##.", ".##". The solution's picture: the wall with B laid in blue.
    Answer: B (five squares; B is the hole turned half round).
    Options: A, B, C, D, E.
    Trap: A (turn-for-mirror: the hole's mirror image, which no turn makes); C (half-checked: five squares, another shape); D (off-by-one: one square too many); E (judged-by-look: looks like the hole, but its squares go in steps).
@@ -75,7 +75,7 @@ shape covers is area.
    Answer: B (4 + 5 + 6 + 5 + 5 = 25 squares, the board has 4 × 5 = 20, so the piece left over has 5: B, D or E; only without B do the others fit).
    Options: A, B, C, D, E.
    Trap: A (off-by-one: leaves out four squares, and one too many stays); C (off-by-one: leaves out six squares, and one place stays bare); D (half-checked: the right count, but the others do not fit); E (judged-by-look: the longest piece looks as if it sticks out).
-   Given: `{"ask": "left-over"}`, no givens; options text "A", "B", "C", "D", "E". The question is to be built; the answer was found by trying all four-piece sets on the board, and it is the same if pieces may be turned over.
+   Given: `{"ask": "left-over"}`, no givens; options text "A", "B", "C", "D", "E". The answer is the same with `flip: true`.
 
 ## Mistakes
 - off-by-one: takes a piece, or a set of pieces, with one square too many or too few, or counts one piece short.
@@ -107,21 +107,22 @@ covered with nothing bare, you have it.
   and the board, empty, below them. At most six pieces of at most six squares, and a board of at most 24,
   no side longer than 6, so that the solution's grid can draw it covered.
 - tiles draws a floor or a wall, a grid of at most 6 by 6 plain square tiles, one colour or two in
-  turn, with a hole of four to six empty places in one piece; choices draws its five options, each a
+  turn, never white, which looks like the hole, with a hole of four to six empty places in one piece; choices draws its five options, each a
   `pieces` scene of one piece, all of one colour.
 - tangram draws a figure with one piece `missing` and five pieces `apart`, labelled; the parallelogram
   may be among them both ways round, for difficulty 2 and 3.
 - Never drawn: a piece on the board, a line of the covering, a count of squares, a highlight.
-- The solution's picture lays the pieces on the board as a tiles grid, a colour for a piece.
+- The solution's picture lays the pieces on the board as a tiles grid, a colour for a piece; what lies
+  outside a board with steps is `empty` there.
 - Read-off: none. The picture's words give each piece's squares and the board's, never
   what fits or how many pieces a board takes.
 
 ## Questions
 - `fills-gap` (pieces): which option covers the hole exactly, turned any way, turned over only with `flip: true`; question member `flip`; no givens. On a `tiles` floor it reads every tile and the picture options, and answers `{letter}`; on a `tangram` figure it reads the figure, one piece of it missing, and the pieces `apart`, and answers `{text}`, a label. None or two that fit prove nothing.
-- `how-many-cover` (pieces): how many copies of the one piece cover the `board`; question member `flip`; no givens; reads the piece and the board; answers `{number}`. A board the copies cannot cover is refused.
+- `how-many-cover` (pieces): how many copies of the one piece cover the `board`; question member `flip`; no givens; reads the piece and the board; answers `{number}`. A board the copies cannot cover has no answer.
 - `which-pair` (pieces): which two labelled pieces together cover the `board`; question member `flip`; no givens; reads every piece and the board; answers `{text}`, the labels in the scene's order, "B and D". None or two pairs prove nothing.
 - `odd-one-out` (pieces): the one labelled piece whose shape is not that of the others, turned any way; here the odd one is the mirror image of the rest. Question members `flip`, never used here, and `anyColor`, where the statement says the colour does not count; no givens; reads every piece; answers `{text}`, a label. More than two shapes, or no single odd one, prove nothing.
-- lacks question `left-over` (pieces): the one labelled piece that is not needed, when all the others, each used once, cover the board with no gap and no overlap, turned any way, and turned over only with `flip: true`. Question member `flip`, true or left out; no givens. Reads every piece of a `pieces` scene, three to six, each with its own `label`, and its `board`, by `rows` and `cols` or by `cells`, at most 36 squares. Answers `{text}`, the label. Refused: another kind of scene, fewer than three pieces, a missing or repeated label, no board, a larger board. No answer when no piece can be left over; no proof, with the labels as candidates, when two or more can, two pieces of one shape among them. Example: the scene of the fifth example, pieces of 4, 5, 6, 5 and 5 squares and a board of 4 by 5; the answer is `{"text": "B"}`.
+- `left-over` (pieces): the one labelled piece that is not needed, when all the others, each used once, cover the board with no gap and no overlap, turned any way, and turned over only with `flip: true`; question member `flip`; no givens. Reads every piece, three to six, each with its own `label`, and the `board`, by `rows` and `cols` or by `cells`; answers `{text}`, the label. Fewer than three pieces, a missing or repeated label and a scene with no board are refused. When no piece can be left over there is no answer; when two or more can, as two pieces of one shape always can together, there is no proof.
 
 ## Not allowed
 - more than six pieces, a piece of more than six squares, a board of more than 24 squares or with a side over 6, or a hole of more than six;

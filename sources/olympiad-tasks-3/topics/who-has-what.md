@@ -59,24 +59,24 @@ Of 21 tasks 15 or 16 have two lists, 5 or 6 are creatures.
    that each child has one of the three pets).
    Given: `{"ask": "whose", "of": "animal.rabbit"}`, givens `{"clues": [{"who": "Ana", "has": "animal.cat"}, {"who": "animal.dog", "has": "red"}, {"who": "Ben", "has": "blue"}]}`;
    text options.
-2. **Difficulty 2.** "Ola, Raj, Sue, Tim and Una each have one of these toy creatures. Ola's has horns. Raj's is blue. Sue's has 4 legs. Tim's has no hat. Which creature is Sue's?"
+2. **Difficulty 2.** "Ola, Raj, Suki, Tom and Una each have one of these toy creatures. Ola's has horns. Raj's is blue. Suki's has 4 legs. Tom's has no hat. Which creature is Suki's?"
    Picture: features — five round cards: A blue, 2 horns, a hat, 2 legs; B red, 1 horn, no hat, 2 legs; C blue, no
    horns, a hat, 4 legs; D red, no horns, a hat, 4 legs; E red, no horns, a hat, 2 legs.
-   Answer: D (only B has no hat, so B is Tim's; the other with horns is A, Ola's; the other blue one is C, Raj's; the other with
+   Answer: D (only B has no hat, so B is Tom's; the other with horns is A, Ola's; the other blue one is C, Raj's; the other with
    4 legs is D). Options: A, B, C, D, E.
    Trap: C (one-clue-only: takes the first creature with 4 legs); A (answered-other-question: gives Ola's); B
-   (answered-other-question: gives Tim's); E (ignored-condition: forgets the 4 legs, and gives the one no clue fits).
-   Given: `{"ask": "what-of", "of": "Sue"}`, givens `{"children": ["Ola", "Raj", "Sue", "Tim", "Una"], "clues": [{"who": "Ola", "not": {"feature": "horns", "is": 0}}, {"who": "Raj", "has": {"feature": "color", "is": "blue"}}, {"who": "Sue", "has": {"feature": "legs", "is": 4}}, {"who": "Tim", "has": {"feature": "hat", "is": false}}]}`;
+   (answered-other-question: gives Tom's); E (ignored-condition: forgets the 4 legs, and gives the one no clue fits).
+   Given: `{"ask": "what-of", "of": "Suki"}`, givens `{"children": ["Ola", "Raj", "Suki", "Tom", "Una"], "clues": [{"who": "Ola", "not": {"feature": "horns", "is": 0}}, {"who": "Raj", "has": {"feature": "color", "is": "blue"}}, {"who": "Suki", "has": {"feature": "legs", "is": 4}}, {"who": "Tom", "has": {"feature": "hat", "is": false}}]}`;
    text options "A" to "E".
-3. **Difficulty 3.** "Ada, Kofi and Lin each have one pet and one house. The pets are a parrot, a turtle and a hamster. The houses are red, yellow and green. Ada has no hamster, and her house is not red. The parrot lives in the red house. Lin lives in the yellow house. Which pet lives in the green house?"
-   No picture. Hidden scene: puzzlegrid, rule match — names Ada, Kofi, Lin; items a parrot, a turtle, a hamster; second
+3. **Difficulty 3.** "Ada, Kofi and Lin each have one pet and one house. The pets are a parrot, a turtle and a rabbit. The houses are red, yellow and green. Ada has no rabbit, and her house is not red. The parrot lives in the red house. Lin lives in the yellow house. Which pet lives in the green house?"
+   No picture. Hidden scene: puzzlegrid, rule match — names Ada, Kofi, Lin; items a parrot, a turtle, a rabbit; second
    list red, yellow, green; every place empty. The solution's picture: both tables ticked and crossed.
    Answer: the turtle (Lin's house is yellow and Ada's is not red, so Ada's is green; the parrot is in the red one, and
-   Ada has no hamster). Options: parrot, turtle, hamster, It cannot be told, No pet.
-   Trap: hamster (ignored-condition: drops the "no" of Ada's clue); parrot (answered-other-question: gives the pet of the red
+   Ada has no rabbit). Options: parrot, turtle, rabbit, It cannot be told, No pet.
+   Trap: rabbit (ignored-condition: drops the "no" of Ada's clue); parrot (answered-other-question: gives the pet of the red
    house); It cannot be told (tables-not-joined: finds Ada's house and does not carry it to the pets); No pet
    (ignored-condition: forgets that each child has one pet).
-   Given: `{"ask": "what-of", "of": "green"}`, givens `{"clues": [{"who": "Ada", "not": "animal.hamster"}, {"who": "Ada", "not": "red"}, {"who": "animal.parrot", "has": "red"}, {"who": "Lin", "has": "yellow"}]}`;
+   Given: `{"ask": "what-of", "of": "green"}`, givens `{"clues": [{"who": "Ada", "not": "animal.rabbit"}, {"who": "Ada", "not": "red"}, {"who": "animal.parrot", "has": "red"}, {"who": "Lin", "has": "yellow"}]}`;
    thing options, `{"undecided": true}` and the text "No pet".
 4. **Difficulty 4.** "Ivo, Mia, Ned, Ola and Pia each painted one of these creatures. Ivo's creature has no horns. Mia's has no hat. Ned's is blue. Ola's has 4 legs. Which creature did Mia paint?"
    Picture: features — five round cards: A red, 2 horns, a hat, 2 legs; B red, no horns, a hat, 4 legs; C blue, 2 horns,
@@ -86,16 +86,16 @@ Of 21 tasks 15 or 16 have two lists, 5 or 6 are creatures.
    or E); A (answered-other-question: gives Pia's creature); B (ignored-condition: drops the "no" of Mia's clue).
    Given: `{"ask": "what-of", "of": "Mia"}`, givens `{"children": ["Ivo", "Mia", "Ned", "Ola", "Pia"], "clues": [{"who": "Ivo", "has": {"feature": "horns", "is": 0}}, {"who": "Mia", "has": {"feature": "hat", "is": false}}, {"who": "Ned", "has": {"feature": "color", "is": "blue"}}, {"who": "Ola", "has": {"feature": "legs", "is": 4}}]}`;
    text options "A", "B", "C", "E" and `{"undecided": true}`.
-5. **Difficulty 5.** "Eda, Jon, Mei and Sol each have one pet and one hat. The pets are a cat, a dog, a fish and a duck. The hats are red, blue, green and white. Eda has the blue hat and no duck. The dog's owner has the white hat. The green hat is not the cat owner's or the duck owner's. Which pet does Eda have?"
-   No picture. Hidden scene: puzzlegrid, rule match — names Eda, Jon, Mei, Sol; items a cat, a dog, a fish, a duck; second
+5. **Difficulty 5.** "Ema, Jon, Mei and Sol each have one pet and one hat. The pets are a cat, a dog, a fish and a duck. The hats are red, blue, green and white. Ema has the blue hat and no duck. The dog's owner has the white hat. The green hat is not the cat owner's or the duck owner's. Which pet does Ema have?"
+   No picture. Hidden scene: puzzlegrid, rule match — names Ema, Jon, Mei, Sol; items a cat, a dog, a fish, a duck; second
    list red, blue, green, white; every place empty. The solution's picture: both
-   tables, Eda's row full in each and the crosses the clues give; the places the clues leave open stay empty.
-   Answer: the cat (green is not the cat's, the duck's or the dog's, so it goes with the fish; Eda's hat is blue, so she has no
+   tables, Ema's row full in each and the crosses the clues give; the places the clues leave open stay empty.
+   Answer: the cat (green is not the cat's, the duck's or the dog's, so it goes with the fish; Ema's hat is blue, so she has no
    fish and no dog, and she has no duck). Options: cat, dog, fish, duck, It cannot be told.
    Trap: fish (tables-not-joined: does not see that the fish goes with the green hat); dog (tables-not-joined: does not carry the
-   white hat to Eda's row); duck (ignored-condition: drops the "no" of Eda's clue); It cannot be told (one-clue-only: uses
-   Eda's own clue alone).
-   Given: `{"ask": "what-of", "of": "Eda", "list": 1}`, givens `{"clues": [{"who": "Eda", "has": "blue"}, {"who": "Eda", "not": "animal.duck"}, {"who": "animal.dog", "has": "white"}, {"who": "animal.cat", "not": "green"}, {"who": "animal.duck", "not": "green"}]}`;
+   white hat to Ema's row); duck (ignored-condition: drops the "no" of Ema's clue); It cannot be told (one-clue-only: uses
+   Ema's own clue alone).
+   Given: `{"ask": "what-of", "of": "Ema", "list": 1}`, givens `{"clues": [{"who": "Ema", "has": "blue"}, {"who": "Ema", "not": "animal.duck"}, {"who": "animal.dog", "has": "white"}, {"who": "animal.cat", "not": "green"}, {"who": "animal.duck", "not": "green"}]}`;
    thing options and `{"undecided": true}`.
 
 ## Mistakes
@@ -109,7 +109,7 @@ Of 21 tasks 15 or 16 have two lists, 5 or 6 are creatures.
 ## Ways
 - make-a-table: draws two tables with the same names, ticks each "has", crosses each "no", and crosses the rest of a ticked row and column. The goal for every task with two lists.
 - mark-off: crosses out each card or thing a clue rules out for a child, then looks for the one that only one child can still have. Good for creatures and for "no" clues.
-- chain: joins two clues through the thing they share: the green house is Ada's, Ada has no hamster. Good from difficulty 2.
+- chain: joins two clues through the thing they share: the green house is Ada's, Ada has no rabbit. Good from difficulty 2.
 - try: gives a child one of the two things left and follows every clue; two things in one place cross it out. Good for the last two ways and for "It cannot be told".
 
 ## How to explain
@@ -122,7 +122,7 @@ go back to the joining clue again. With creatures, look for a card that nobody c
 ## Pictures
 - features: five creature cards in a row, `label` A to E, two to four signs that differ — colour, horns, hat, legs,
   spots —, every other sign alike; a hat leaves room for 2 horns. These tasks always show their picture.
-- puzzlegrid, rule `match`, with two lists: the two empty tables side by side with the same names. Shown in three or four tasks
+- puzzlegrid, rule `match`, with two lists, `items` and `second`: the two empty tables side by side, the names once at the left. Shown in three or four tasks
   of difficulty 1 and 2, to teach the form; then the statement does not list the things. In every other task the child
   draws the tables, and the statement lists every thing of both lists.
 - So eight or nine tasks of 21 show a picture. The hidden scene of the others is the empty tables.
@@ -138,25 +138,23 @@ go back to the joining clue again. With creatures, look for a card that nobody c
   {thing} of an object, {text} of a word. Members and givens as below.
 - A clue on cards, one to four in all: `{"who": "Raj", "has": {"feature": "color", "is": "blue"}}`, or with `not`; one
   child may have two clues.
-- lacks member `second` (puzzlegrid, the kind, rule `match`): a second list, things or short words as `items` has them, as many
-  as the names, none of them in `items`; a word is of small letters, seven at most, as now. `cells` then has twice as many columns: the first half under `items`, the second under
-  `second`. Drawn as two tables side by side with a gap, the names once at the left; ticks and crosses keep their rule in each half apart;
-  the alt names both lists. With no `second` nothing changes. Three or four names. A place in a queue is a word: "first", "second", "third".
-- lacks range (puzzlegrid): `clues` one to six where the scene has `second`, now one to four; and `who` of a clue a name or a
-  thing of either list, now a name only. `{"who": "animal.dog", "has": "red"}`: the child with the dog has the red one;
-  `{"who": "animal.cat", "not": "green"}`: the child with the cat has not the green one; `{"who": "Eda", "one-of": ["red", "blue"]}`
-  as now, and with a thing for `who` too. A name starts with a capital and a word does not, so none is both. Refused: `who` and its thing of one list; the things of a `one-of` from two lists or
-  every thing of one; a thing for `who` where there is no `second`. The solver tries every way of giving out the first list with
-  every way of giving out the second, at most 576.
-- lacks member `list` (puzzlegrid): of `what-of`, 1 for `items` or 2 for `second`: which thing of the child `of`. Needed where `of`
-  is a name and the scene has `second`, refused elsewhere, also for `whose`. Where `of` is a thing, the answer is the thing of the other list that goes with it.
-  Example: names Ada, Kofi, Lin, `items` a parrot, a turtle, a hamster, `second` red, yellow, green, the clues of the third example:
-  one way in all, Ada turtle green, Kofi parrot red, Lin hamster yellow. `{"ask": "what-of", "of": "green"}` gives `{"thing": "animal.turtle"}`;
-  `{"ask": "what-of", "of": "Kofi", "list": 2}` gives `{"text": "red"}`; `{"ask": "whose", "of": "yellow"}` gives `{"text": "Lin"}`.
-- lacks question `pair-of` (puzzlegrid): both things of the child `of`, a name, where the scene has `second`; givens and reading as
-  for `what-of`; answers {text}: the word of the first thing, "and", the word of the second, with no article, "parrot and red" for
-  Kofi above. It gives three children five true options, five of the nine pairs. Until it exists those tasks ask `what-of`,
-  with "It cannot be told" and a thing nobody has.
+- The tables of rule `match`: `names`, three or four, each one word of at most 8 letters with a capital; `items` and `second`, a list each,
+  as many as the names, of things or of words of small letters, seven at most; no word stands in both, nor the word "cat" beside the
+  thing `animal.cat`. A place in a queue is a word: "first", "second", "third". `cells` has a row for each name and twice as many
+  columns, the first half under `items`, the second under `second`: every place "" in a statement and a hidden scene, `{"tick": true}` and
+  `{"cross": true}` in the solution's picture, where no row or column of a table is crossed all through.
+- A clue on the tables, one to six in all: `who` is a name or a thing of either list, with one of `has`, `not` and `one-of`.
+  `{"who": "animal.dog", "has": "red"}`: the child with the dog has the red one; `{"who": "animal.cat", "not": "green"}`: the child
+  with the cat has not the green one; `{"who": "Ema", "one-of": ["red", "blue"]}`, and with a thing for `who` too. Refused: `who` and its
+  thing of one list; the things of a `one-of` from two lists, or every thing of one.
+- `list`, a member of `what-of` on the tables: 1 for `items`, 2 for `second`, which thing of the child `of`. Needed where `of` is a name,
+  refused where it is a thing, whose answer is the thing of the other list that goes with it; `whose` never has it.
+  With the names, the lists and the clues of the third example there is one way in all: Ada turtle green, Kofi parrot red, Lin rabbit
+  yellow. `{"ask": "what-of", "of": "green"}` gives `{"thing": "animal.turtle"}`; `{"ask": "what-of", "of": "Kofi", "list": 2}` gives
+  `{"text": "red"}`; `{"ask": "whose", "of": "yellow"}` gives `{"text": "Lin"}`.
+- `pair-of` (puzzlegrid): both things of the child `of`, a name; givens and reading as for `what-of`, no `list`; answers {text}: the word of
+  the thing of `items`, "and", the word of `second`, with no article, "parrot and red" for Kofi above. The five options are five of the nine
+  pairs of three children. Refused where two of `items` have the same word.
 
 ## Not allowed
 - two lists with four children below difficulty 4; creature cards other than five, or below difficulty 2;

@@ -133,6 +133,9 @@ when you have used it. In a wall, go up by adding and down by taking away.
   where the other places can be filled in several ways. The cards stand in order, so their place tells
   nothing. A figure with no cards and a sum above 100 shows a full line and leaves at most four places
   empty, or the solver's search grows too long.
+- magic with `rule` "neighbours", the ring: a square, or a triangle, of `perSide` 3, four or three circles at the
+  corners and a box in the middle of each side; no `sums`, no `pool`. The statement says that each box is the
+  sum of the two circles beside it, and so do the picture's words.
 - pyramid: 3 or 4 rows, `rule` "sum", `showRule` at difficulty 1 and 2; "product" at most twice, with
   products of the times tables, only one empty brick in the bottom row and no 0. A wall of sums leaves at
   most two bottom bricks empty, the asked one among them, and only one where the top passes 600.
@@ -140,13 +143,14 @@ when you have used it. In a wall, go up by adding and down by taking away.
   middle bed belongs to both paths"); the hidden scene is that figure.
 - Never in the statement: a shared place marked or coloured, a sum the child has to find, an arrow, or
   the total of the cards. The picture's words name the numbers, the empty places and the cards.
-- The solution's picture is the figure filled in, the shared place filled with a colour.
+- The solution's picture is the figure filled in, the shared place filled with a colour, as
+  `{"value": 10, "fill": "yellow"}`.
 - No read-off question.
 
 ## Questions
-- `slot` (magic): the number of the asked place, every line adding up to its sum and every card used once; no members; givens `{"sum": n}` when the statement tells the sum of the lines, none when tags or a full line show it; reads the places, the tags and the cards; the answer {number}; not proved when the asked place can hold two numbers. With cards and no sum given, the lines only have to be equal.
+- `slot` (magic): the number of the asked place, every line adding up to its sum and every card used once; no members; givens `{"sum": n}` when the statement tells the sum of the lines, none when tags or a full line show it; reads the places, the tags and the cards; the answer {number}; not proved when the asked place can hold two numbers. With cards and no sum given, the lines only have to be equal. A place shows a number to 999. In a ring it asks a circle or a box, with no givens, as the next line says.
 - `brick` (pyramid): the number of the asked brick, each brick the sum, or with the rule product the product, of the two under it; no members, no givens; reads every row; the answer {number}; not proved when two numbers fit.
-- lacks member `rule` (magic): `"rule": "neighbours"`, one value; without it a figure is as now. It is for the shapes triangle and square with `perSide` 3 and no `centre`, whose slots go round the outline, a corner and the middle of a side in turn. The number in the middle of a side is the sum of the two corners beside it, the ring closing: the last slot's neighbours are the one before it and the first. The kind draws the corners as circles and the middles as boxes whatever `slot` says, and its words add "each box is the sum of the two circles beside it". It refuses `sums`, `pool`, `centre`, another shape and another `perSide`; `facts`, where given, must keep the rule, not equal lines. The solver's `slot` then asks a corner or a middle: whole numbers from 0, no givens, boxes up to 1000 (from one corner the whole ring follows, so there is little to try), a corner never more than a box beside it that shows a number; it refuses an empty corner with no such box, and proves the asked place when every filling gives it one number, though the corners may have many. Examples: square [null, 130, null, 90, null, 110, null, {"ask": true}] gives 150; triangle [35, 80, null, 105, null, {"ask": true}] gives 95; the same square with the first corner asked, not the last box, is not proved.
+- `slot` with the scene's member `"rule": "neighbours"` (magic): the ring; without the member the lines add up as above. It is for the shapes triangle and square with `perSide` 3, whose slots go round the outline from the top, or the top left, corner, a corner and the middle of a side in turn. The number in the middle of a side is the sum of the two corners beside it, the ring closing: the last slot's neighbours are the one before it and the first. Corners are drawn as circles and middles as boxes whatever `slot` says. The numbers are whole, from 0 to 1000. Refused: `sums`, `pool`, a `centre`, another shape or `perSide`, `sum` in the givens, and an empty or asked circle beside no box that shows a number. Proved when every filling gives the asked place one number, though the circles may have many; not proved when it can hold two. Examples: square [null, 130, null, 90, null, 110, null, {"ask": true}] gives 150; triangle [35, 80, null, 105, null, {"ask": true}] gives 95; the same square with the first corner asked, not the last box, is not proved.
 
 ## Not allowed
 - a number above 1000, a wall of more than four rows, a cross of arm 3, a star of 6 points, a grid of more than 3 × 3;

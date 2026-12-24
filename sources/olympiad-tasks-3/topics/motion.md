@@ -51,50 +51,50 @@ whole minutes, or hours, from the start; the time on a clock is clocks', and a r
 - with a picture → told in words, the learner draws the road (2 to 5)
 
 ## Examples
-1. **Difficulty 1.** "Dot and Pip set off from the tent at the same time. They go opposite ways. How many metres apart are they after 6 minutes?"
-   Picture: `motion` — unit m, per min, `rate` each, `open` both; one place, T with a tent; Dot, a turtle, from
-   T left at 4, and Pip, a hedgehog, from T right at 5. Solution picture: places P at 0, T at 4 and Q at 9, marks of
-   both after 1 min, the span P–Q, 9 m.
+1. **Difficulty 1.** "Bop and Pip set off from the tent at the same time. They go opposite ways. How many metres apart are they after 6 minutes?"
+   Picture: `motion` — unit m, per min, `rate` each, `open` both; one place, T with a tent; Bop, a turtle, from
+   T left at 4, and Pip, a duck, from T right at 5. Solution picture: no `open`, places P at 0, T at 4 and Q at 9,
+   marks of Bop at P and Pip at Q, which say "after 1 min", the span P–Q, 9 m.
    Answer: 54 (4 + 5 = 9 each minute, 6 × 9 = 54).
    Options: 54, 24, 9, 6, 63.
-   Trap: 24 (one-mover-only: Dot's 4 × 6 alone); 9 (stopped-early: the gap after one minute); 6
+   Trap: 24 (one-mover-only: Bop's 4 × 6 alone); 9 (stopped-early: the gap after one minute); 6
    (chase-as-meeting: takes 4 from 5, then 6 × 1); 63 (times-slip: 7 × 9 for 6 × 9).
-   Given: solver `motion`, `{"ask": "apart-at", "of": ["Dot", "Pip"], "at": 6}`, givens none.
-2. **Difficulty 2.** "Dot the hedgehog has a letter for Pip. They set off at the same time and walk towards each other. After how many minutes do they meet?"
+   Given: solver `motion`, `{"ask": "apart-at", "of": ["Bop", "Pip"], "at": 6}`, givens none.
+2. **Difficulty 2.** "Bop the duck has a letter for Pip. They set off at the same time and walk towards each other. After how many minutes do they meet?"
    Picture: `motion` — unit m, per min, `rate` each; places A at 0 with a tree and B at 72 with a house; the span
-   A–B, 72 m; Dot, a hedgehog, from A right at 5, and Pip, a turtle, from B left at 3. Solution picture: marks of
-   both where they meet, after 9 min.
+   A–B, 72 m; Bop, a duck, from A right at 5, and Pip, a turtle, from B left at 3. Solution picture: a
+   place C at 45 with marks of both, after 9 min.
    Answer: 9 (5 + 3 = 8 each minute, 72 ÷ 8 = 9).
    Options: 9, 24, 36, 8, 10.
-   Trap: 24 (one-mover-only: 72 ÷ 3, as if Dot stood still); 36 (chase-as-meeting: takes 3 from 5, 72 ÷ 2);
+   Trap: 24 (one-mover-only: 72 ÷ 3, as if Bop stood still); 36 (chase-as-meeting: takes 3 from 5, 72 ÷ 2);
    8 (stopped-early: the metres the gap loses in one minute); 10 (times-slip: 8 × 10 for 8 × 9).
-   Given: solver `motion`, `{"ask": "meet-time", "of": ["Dot", "Pip"]}`, givens none.
-3. **Difficulty 3.** "Ana walks to the park, 40 metres each minute. Ben is 200 metres behind her with her hat. He runs 60 metres each minute. After how many minutes does he catch up with her?"
+   Given: solver `motion`, `{"ask": "meet-time", "of": ["Bop", "Pip"]}`, givens none.
+3. **Difficulty 3.** "A girl walks to the park, 40 metres each minute. A boy is 200 metres behind her with her hat. He runs 60 metres each minute. After how many minutes does he catch up with her?"
    No picture. Hidden scene: `motion`, unit m, per min, `rate` each, `open` right; places B at 0 and A at 200;
-   the span B–A; Ana from A right at 40, Ben from B right at 60. Solution picture: the scene itself.
-   Answer: 10 (Ben gains 60 − 40 = 20 each minute, 200 ÷ 20 = 10).
+   the span B–A; a girl from A right at 40, a boy from B right at 60, no labels. Solution picture: the scene itself.
+   Answer: 10 (he gains 60 − 40 = 20 each minute, 200 ÷ 20 = 10).
    Options: 10, 2, 5, 20, 9.
    Trap: 2 (chase-as-meeting: adds 40 and 60, 200 ÷ 100); 5 (one-mover-only: 200 ÷ 40); 20
-   (stopped-early: the metres Ben gains in one minute); 9 (times-slip: 9 × 20 for 10 × 20).
-   Given: solver `motion`, `{"ask": "meet-time", "of": ["Ben", "Ana"]}`, givens none.
+   (stopped-early: the metres he gains in one minute); 9 (times-slip: 9 × 20 for 10 × 20).
+   Given: solver `motion`, `{"ask": "meet-time", "of": [1, 0]}`, givens none.
 4. **Difficulty 4.** "Lena walks from the house to the castle. Sam walks from the castle to the house. They set off at the same time. How many metres from the house do they meet?"
    Picture: `motion` — unit m, per min, `rate` each; places A at 0 with a house and B at 540 with a castle; the
-   span A–B, 540 m; Lena, a girl, from A right at 50; Sam, a boy, from B left at 40. Solution picture: marks of
-   both after 6 min.
+   span A–B, 540 m; Lena, a girl, from A right at 50; Sam, a boy, from B left at 40. Solution picture: a
+   place C at 300 with marks of both, after 6 min.
    Answer: 300 (50 + 40 = 90, 540 ÷ 90 = 6 minutes, 6 × 50 = 300).
    Options: 300, 6, 240, 270, 350.
    Trap: 6 (stopped-early: gives the minutes); 240 (answered-other-question: the metres from the castle); 270
    (wrong-operation: halves the way, as if both went as far); 350 (times-slip: 7 × 50 for 6 × 50).
    Given: solver `motion`, `{"ask": "meet-place", "of": ["Lena", "Sam"], "from": "A"}`, givens none.
-5. **Difficulty 5.** "Ella walks from the house to a tent 900 metres away. She goes 60 metres each minute. Omar follows her 4 minutes later by bicycle, 100 metres each minute. How many metres from the house does he catch up with her?"
+5. **Difficulty 5.** "A girl walks from the house to a tent 900 metres away. She goes 60 metres each minute. Her brother follows 4 minutes later by bicycle, 100 metres each minute. How many metres from the house does he catch up with her?"
    No picture. Hidden scene: `motion`, unit m, per min, `rate` each; places A at 0 with a house and B at 900
-   with a tent; the span A–B; Ella from A right at 60; Omar from A right at 100, `start` 4. Solution picture:
-   the scene with marks where Omar catches up.
-   Answer: 600 (Ella is 4 × 60 = 240 ahead; the gap loses 40 each minute, 240 ÷ 40 = 6; 6 × 100 = 600).
+   with a tent; the span A–B; a girl from A right at 60; a bicycle from A right at 100, `start` 4, no labels. Solution
+   picture: the scene with a place C at 600 and marks of both, after 10 min.
+   Answer: 600 (she is 4 × 60 = 240 ahead; the gap loses 40 each minute, 240 ÷ 40 = 6; 6 × 100 = 600).
    Options: 600, 240, 360, 400, 700.
-   Trap: 240 (stopped-early: how far Ella is ahead); 360 (stopped-early: Ella's 6 × 60 without her first 4
-   minutes); 400 (answered-other-question: how far Omar goes in 4 minutes); 700 (times-slip: 7 × 100 for 6 × 100).
-   Given: solver `motion`, `{"ask": "meet-place", "of": ["Ella", "Omar"], "from": "A"}`, givens none.
+   Trap: 240 (stopped-early: how far she is ahead); 360 (stopped-early: her 6 × 60 without her first 4
+   minutes); 400 (answered-other-question: how far he goes in 4 minutes); 700 (times-slip: 7 × 100 for 6 × 100).
+   Given: solver `motion`, `{"ask": "meet-place", "of": [0, 1], "from": "A"}`, givens none.
 
 ## Mistakes
 - one-mover-only: lets one of the two move and the other stand still.
@@ -120,18 +120,24 @@ many minutes. If one starts later, first find how far the other has gone by then
 end read the question again: minutes or metres?
 
 ## Pictures
-- `motion` draws a road from left to right, `track` road, with 1 to 5 places and 2 to 4 movers, or a ring round a
+- `motion` draws a road from left to right, `track` road, with 1 to 5 places and 1 to 4 movers, or a ring round a
   lake with one place and two movers, `track` ring. Unit m and per min, or km and h; never seconds, never a river.
-- The picture's words say "a turtle": the statement calls the mover by its name, not "a tortoise".
-- A place has a thing the child knows — a house, a tent, a tree, a castle — and a letter of its own. Each
-  mover has a name of at most 6 letters. Speeds and times are whole numbers.
+  Every scene has `rate` "each", which writes "4 m each minute", "60 km each hour", in Russian «4 м в минуту», in the
+  picture and in its words.
+- The picture's words say "a turtle": the statement calls the mover by its name, not "a tortoise". No hedgehog moves:
+  the kind draws it walking backwards. One who rides is a bicycle.
+- A place has a thing the child knows — a house, a tent, a tree, a castle — and a letter of its own. Each mover has a
+  name of at most 6 letters, or none has one: a girl and a boy, a bus and a lorry. Speeds and times are whole
+  numbers.
 - Every span shown is needed for the answer, and every distance the answer needs has its span. A road that ends far
-  behind the meeting tells its length only where the story does; else it is `open`.
-- The arrows show how far each goes in one minute, never the sum or the difference; no mark shows the meeting,
-  except where the time of the meeting is given and the question goes back from it.
+  behind the meeting tells its length only where the story does; else it is `open`: "left", "right" or "both".
+- The arrows show how far each goes in one minute, never the sum or the difference; no mark shows the meeting, except
+  where the time of the meeting is given and the question goes back from it.
 - Where the statement tells 1 km, the scene is hidden and holds 1000 m, for the picture writes one unit.
-- About two tasks in five have no picture: the statement gives every fact in words and the learner draws the road.
-- The solution's picture is the same scene with marks at the meeting.
+- About two tasks in five have no picture: the statement gives every fact in words and the learner draws the road. It
+  then names every object of the hidden scene, "a girl", "by bicycle", "the house": a name alone fails the gate.
+- The solution's picture is the same scene with a place at the meeting and both marks there. A mark close to where
+  its mover sets off is refused, most of all on an `open` road: the scene then has places at its ends and no `open`.
 - Nothing is read off: the words name every distance and what each goes in a minute, never the answer.
 - `lanes` is no picture of this topic: it draws ladders and sorting lines, not lanes to run in.
 
@@ -158,17 +164,10 @@ end read the question again: minutes or metres?
   mark; question members `{"of"}`; answers `{number}`: 72 m apart, the other goes 3 m each minute, both marks after 9
   min, so 5. The statement says "how many metres each minute", never "speed".
 - None of these takes givens. How far one leads after some minutes is `apart-at`, so no solver of lanes is needed.
-- lacks member `rate` (motion): `rate: "each"` writes what a mover goes as "4 m each minute", "60 km each hour" or
-  "5 m each second" by `unit` and `per`, and "? m each minute" where `ask` hides it, in the picture and in the
-  words, which say "goes right, 4 m each minute" and nowhere "speed" or "/". Left out, the scene keeps "4 m/min" byte
-  for byte. Refused: any other value. It changes no answer.
-- lacks member `open` (motion): `open: "left"`, `"right"` or `"both"`, for `track` road alone: the road runs on past its
-  first place, its last place or both, drawn with its end fading out, and the words say so. A mover does not stop at an
-  open end and may stand at it and go off that way, which is refused now; with `open`, one place is enough. Without it
-  the solver needs a span to a far end that the task does not need. Refused: on a ring or a river, any other value. The
-  first example answers 54 and the third 10.
-- lacks language `ru` (motion): the kind draws and says its scenes in English alone; the tasks are translated, so it
-  needs Russian for its picture and its description, "4 m each minute" as «4 м в минуту».
+- `rate` changes no answer. `open` is a fact the solver reads, for `track` road alone: the road runs on past its first
+  place, its last or both, so a mover does not stop at that end, may stand at it and go off that way, and one place is
+  enough; no span to a far end is needed. The first example answers 54 and the third 10. A road without it stops every
+  mover at its last place, so the meeting stands before it.
 
 ## Not allowed
 - the word "speed", "4 m/min", "km/h" or a formula in a statement, a picture or an option;

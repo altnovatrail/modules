@@ -71,14 +71,14 @@ compare-groups; two sizes of group with two totals are legs-and-ears.
    Trap: 8 (number-from-text: gave the tulips of one basket); 9 (rest-left-out: counted the full pots
    alone); 43 (wrong-operation: took 5 away from 48); 48 (stopped-early: gave all the tulips).
    Given: solver `groups`, `{"ask": "how-many-groups", "size": 5, "round": "up"}`, givens none.
-4. **Difficulty 4.** "Five friends want 7 buns each, and Dad wants 6. Buns come in packs of 10. They
-   open as few packs as they can. How many buns are left over?"
-   No picture. Hidden scene: `groups` — five plates, each with 7 buns, and a plate with 6. Solution's:
+4. **Difficulty 4.** "Five friends want 7 doughnuts each, and Dad wants 6. Doughnuts come in packs of
+   10. They open as few packs as they can. How many doughnuts are left over?"
+   No picture. Hidden scene: `groups` — five plates, each with 7 doughnuts, and a plate with 6. Solution's:
    `bars`, five parts of 10 over a part 41 and a part 9.
    Answer: 9 (5 × 7 + 6 = 41, 5 packs hold 50, 50 − 41 = 9).
    Options: 1, 5, 9, 31, 41.
-   Trap: 1 (rest-left-out: opened 4 packs, which are 1 bun short); 5 (stopped-early: gave the packs);
-   31 (wrong-operation: took one pack of 10 away from 41); 41 (stopped-early: gave the buns they want).
+   Trap: 1 (rest-left-out: opened 4 packs, which are 1 doughnut short); 5 (stopped-early: gave the packs);
+   31 (wrong-operation: took one pack of 10 away from 41); 41 (stopped-early: gave the doughnuts they want).
    Given: solver `groups`, `{"ask": "shared-left", "among": 10, "missing": true}`, givens none.
 5. **Difficulty 5.** "Seven children share a bag of shells. Each child gets 8 shells, and 4 are left
    over. Next time, 6 children share the same bag. How many shells does each child get then?"
@@ -141,14 +141,15 @@ Going back, multiply the share by the children, and do not forget the ones that 
   over with no `round` are refused. It also says how many each of `size` friends gets when some are left
   over, with "down": one thing to each friend is one round of the dealing, so 27 things and 4 friends
   make 6 full rounds, 6 for each.
-- lacks question `shared-left` (groups): what is left when all the things of a selection are shared
+- `shared-left` (groups): what is left when all the things of a selection are shared
   equally `among` so many friends, or packed into full bags of `among`; question members `{"among",
-  "missing"?, "of"?, "not"?, "in"?}`, `among` a whole number from 2 to 30, `missing` true or left out;
+  "missing"?, "of"?, "not"?, "in"?}`, `among` a whole number from 2 to 30, `missing` true or left out, never false;
   givens none, or `moves`, made first; reads every item of its holders, as `in-each` does. Without
   `missing` the answer is the rest, the count less the largest multiple of `among` in it; with
   `missing: true` it is `among` less that rest: how many more things would fill the last bag, or stay
   over when whole packs of `among` are opened. Answers `{number}`. Refused: a rest of 0, with `missing`
-  or without; fewer things than `among` with no `missing`; a fence. Example: 6 baskets of 7 lemons, `among` 8: the rest is 2; with `missing`, 6.
+  or without; fewer things than `among` with no `missing`; a fence. Example: 6 baskets of 7 lemons,
+  `among` 8: the rest is 2; with `missing`, 6.
 - `value` (bars): the number the one "?" of the picture stands for; question members none; givens none;
   reads every number, brace, line and unit; answers `{number}`; a scene whose numbers leave "?" open is
   refused. The scenes this topic needs, each proved by it:
@@ -156,7 +157,7 @@ Going back, multiply the share by the children, and do not forget the ones that 
   parts 60, 60, 60, 60 over a unit "?" and 2 units, a line through both ends (multiply, then share);
   a unit marked 8, 6 units and a part 4 under a brace "?" (back from the shares and the rest);
   4 units and 2 units, a brace 54 over all and "?" over the first 4 (some of the boxes);
-  9 units over 5 units, a brace 28 from the end of the shorter to the end of the longer (from a difference in boxes);
+  9 units over 5 units, a brace 28 from the end of the shorter to the end of the longer, and a brace "?" over the 9 (from a difference in boxes);
   parts 8, 8, 8, 8, 8, a move of 8 away, and after it a unit "?" and 3 units (some given away first).
 
 ## Not allowed

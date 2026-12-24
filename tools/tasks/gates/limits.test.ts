@@ -120,6 +120,9 @@ test("the measures of a building, a chain of gears, a program and a board", () =
 test("the measures of a line, its clues and its clocks", () => {
   assert.equal(of("line-from-both-ends", { givens: { fromFront: 3, fromBack: 4 } }), 6);
   assert.equal(of("line-from-both-ends", { givens: { fromFront: 3 } }), undefined);
+  const two = { fromFront: 6, fromBack: 8, between: 2 };
+  assert.equal(of("line-from-both-ends", { givens: { ...two, ahead: "fromFront" } }), 16);
+  assert.equal(of("line-from-both-ends", { givens: { ...two, ahead: "fromBack" } }), 10);
   assert.equal(
     of("in-order", {
       givens: {

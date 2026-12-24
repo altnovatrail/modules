@@ -49,7 +49,7 @@ of a part is fractions'; two kinds with two totals are legs-and-ears.
 1. **Difficulty 1.** "The bars show the stickers of Ola and Ravi. They have 40 stickers together. How
    many stickers does Ola have?"
    Picture: `bars` — Ola one unit marked "?", Ravi 4 units, a brace at the side over both, 40.
-   Solution's: 8 in each of the 5 units.
+   Solution's: 8 in each of the 5 units, Ravi's as four parts of one unit.
    Answer: 8 (1 + 4 = 5 parts, 40 ÷ 5 = 8).
    Options: 5, 8, 10, 20, 32.
    Trap: 5 (stopped-early: gave how many equal parts there are); 10 (parts-miscounted: shared 40 by
@@ -131,10 +131,10 @@ equal parts.
   mark, and the statement does not say "5 equal parts". A before and an after are never shown.
 - `groups` shows two holders with a label each, at most 24 things in one, for "how many times as many"
   and for "how many must pass over". It shows the things before any move, and gives no step away.
-- A task on ages has no picture; with "times as old" it keeps hidden bars, with the solver `ages` it
-  has no scene.
+- A task on ages has no picture: with the solver `ages` it has no scene, with `bars` it keeps hidden
+  bars.
 - No read-off: the words name the bars, their units and the numbers shown, never the value of a unit.
-- The solution's picture puts the value in every unit, or shows the bars after the gift or the years.
+- The solution's picture puts the value in every unit, each then a part of its own, or shows the bars after the gift or the years.
 
 ## Questions
 - `value` (bars): the number the one "?" stands for; question members none; givens none; reads every
@@ -144,7 +144,7 @@ equal parts.
   to the end of the other; "times and more", a bar of units and a part with its number; a gift, a move
   and the bars after it in units, with "?" on a brace before or on the move; ages some years on, a move
   of the same years to both bars; the years until, the four bars of the last example.
-- lacks question `times-as-many` (groups): how many times as many things one selection holds as
+- `times-as-many` (groups): how many times as many things one selection holds as
   another; question members `{"a", "b"}`, two different selections `{"of"?, "not"?, "in"?}` as
   `difference` takes them, `a` the bigger; givens none, or `moves`, made first; reads every item of the
   holders it selects from and every holder a move touches; answers `{number}`, the count of `a` ÷ the
@@ -152,27 +152,27 @@ equal parts.
   Example: tree A with 24 birds, tree B with 6, `{"a": {"in": "A"}, "b": {"in": "B"}}` answers 4; with
   the move of 4 birds from A to B it answers 2.
 - `to-equal` (groups): how many things pass from one holder to the other for both to hold the same;
-  members `{"a", "b", "of"?, "not"?}`; it is grade 2's, and this topic asks it only with the member
-  below.
-- lacks member `times` (to-equal): `"times": n`, a whole number from 2 to 9: how many things pass from
-  one of the two holders to the other so that `a` then holds n times as many as `b`; the sum of both
-  shares into n + 1 parts, and the answer is how far `a` is from n of them, whichever way the things
-  go. Reads both holders. Refused: a sum that n + 1 does not share, or `a` that holds n times as many
-  already. Example: A 14 things, B 10, `times` 3: 24 is 4 parts of 6, A comes to 18, answers 4.
+  members `{"a", "b", "of"?, "not"?, "times"?}`, `a` and `b` two holders by label or index; givens none,
+  or `moves`, made first; reads both holders; answers `{number}`. Without `times` it is grade 2's, so
+  this topic always gives it. `"times": n`, a whole number from 2 to 9: how many things pass from one of
+  the two holders to the other so that `a` then holds n times as many as `b`; the sum of both shares
+  into n + 1 parts, and the answer is how far `a` is from n of them, whichever way the things go. Not
+  proved: a sum that n + 1 does not share, or `a` that holds n times as many already. Example: A 14 things, B 10, `times` 3: 24 is 4 parts of 6, A comes to 18, answers 4.
 - `age` (ages): how old a person is now, `in` some years or some years `ago`; members `{"who", "in"?,
-  "ago"?}`; givens `{"people", "clues"}`, one to four names and one to three clues: an age, one older than
-  another `by` so many, a sum of ages, or `as-old-as`, each now or at a time; no scene; answers
-  `{number}`; clues that leave two answers are refused.
+  "ago"?}`; givens `{"people", "clues"}`, one to four names and one to three clues: an age `{"who", "age"}`,
+  one older than another `{"who", "older", "by"}`, a sum of ages `{"sum", "is"}`,
+  `{"who", "as-old-as"}`, as old as another is now, or `{"who", "times", "of"}`, `times` times as old as
+  `of` at that same time, `times` from 2 to 9; all but `older` take `in` or `ago`; no scene; answers
+  `{number}`; clues that leave two answers are not proved. Everybody is 1 to 100 now, and at least 1 at every
+  time named. Mum 28 years older than Leo and 5 times as old gives Leo 7.
 - `age-gap` (ages): how many years older `a` is than `b` at the time; the same givens; answers `{number}`.
 - `sum-of-ages` (ages): what the ages of `of`, two to four people, add up to at the time; the same
   givens; answers `{number}` up to 100. "In 5 years four cousins' ages add up to 60" gives 40 now.
-- `years-until`, `years-ago` (ages): in how many years, or how many years ago, `who` is `age`, or the ages
-  of `sum` add up to `is`; the same givens; answers `{number}` from 1.
-- lacks member `times` (ages): a clue `{"who", "times", "of", "in"?, "ago"?}`, who at the time is `times`
-  times as old as `of` at that same time, `times` from 2 to 9; and the question `years-until` or
-  `years-ago` with `{"who", "times", "of"}` in place of an age or a sum. Everybody named is at least 1 at
-  the time. Refused: a time not reached in whole years. Example: Dad 33, Nia 3, `years-until` with
-  `{"who": "Dad", "times": 4, "of": "Nia"}` answers 7. Hidden bars prove the same task without it.
+- `years-until`, `years-ago` (ages): in how many years, or how many years ago, `who` is `age`, the ages
+  of `sum` add up to `is`, or `who` is `times` times as old as `of`, 2 to 9: one of the three forms,
+  never mixed; the same givens; answers `{number}` from 1. Not proved: a time not reached in whole years,
+  or one when `who` would be over 100. Example: Dad 33, Nia 3, `years-until` with
+  `{"who": "Dad", "times": 4, "of": "Nia"}` answers 7, as the hidden bars of the last example do.
 
 ## Not allowed
 - "a third of", "a quarter of" or "half as many": fractions names parts;

@@ -150,18 +150,19 @@ shorter? And if every line holds only even numbers, ask yourself whether an odd 
   moves; a longer way puts two moves in a row.
 
 ## Questions
-- lacks question `level-after` (containers): how much the vessel `of` holds when all the moves are made;
-  question `{"ask": "level-after", "of": "A"}`, `of` a vessel by its label or index. The moves are those of
+- `level-after` (containers): how much the vessel `of` holds when all the moves are made; question
+  `{"ask": "level-after", "of": "A"}`, `of` a vessel by its label or its index from 0. The moves are those of
   the scene's rows after the first, every pour of a row in order, its vessels numbered from 1 as the kind
   numbers them; or, where the scene has one row, givens `{"moves": [{"from": "tap", "to": "B"}, {"from":
   "B", "to": "A"}, {"from": "B", "to": "out"}]}`, 1 to 8 moves, `from` a vessel or "tap", `to` a vessel or
   "out", a vessel named as `of` is, by its label or its index from 0. A move goes on until the first is
   empty or the second is full; a drawn pour with an `amount` moves that much. It reads every vessel, the
-  first row and every pour; the answer {number}. Refused: moves in both places or in none, a move from the
-  tap to "out" or from a vessel to itself, a capacity or a first level asked, the level asked shown in the
-  last row. No proof when a move moves nothing. Example 1 gives 2; jugs A of 9 l and B of 4 l, empty, with
-  the moves tap to B, B to A, tap to B, B to A give 8 in A.
-- lacks question `fewest-pours` (containers): the fewest moves after which some vessel holds exactly the
+  first row and every later row; the answer {number}. Refused: moves in both places or in none, later rows
+  that draw no pour, a move from the tap to "out" or from a vessel to itself, a capacity or a first level
+  asked, the level asked shown in the last row, a drawn `amount` that the arrow's `label` hides, as "?", and a
+  drawn move that moves nothing; a told one that moves nothing leaves no proof. Example 1 gives 2; jugs A of
+  9 l and B of 4 l, empty, with the moves tap to B, B to A, tap to B, B to A give 8 in A.
+- `fewest-pours` (containers): the fewest moves after which some vessel holds exactly the
   amount; question `{"ask": "fewest-pours"}`; givens `{"measure": 3, "tap": true}`, `measure` a whole number
   from 1 to 20, `tap` true or false. With `tap` true a move fills a vessel to the top, empties it or pours
   one into another; with false only pouring is a move. It reads every vessel and its level in the one row,
@@ -170,11 +171,11 @@ shorter? And if every line holds only even numbers, ask yourself whether an odd 
   Refused: more than one row, more or larger vessels, a level or a capacity asked, `measure` above every
   capacity, or held by a vessel at the start. No proof when the amount never comes. Example 3 gives 4,
   example 5 gives 5.
-- lacks question `cannot-measure` (containers): which of the numbers the task offers no vessel can ever
+- `cannot-measure` (containers): which of the numbers the task offers no vessel can ever
   hold; question `{"ask": "cannot-measure"}`; givens `{"tap": true}`; moves, reads and limits as for
-  `fewest-pours`; it answers among the number options, two or more, whole and from 1 to the largest
-  capacity; an amount held at the start counts as held; the answer {number}. No proof when all can be held
-  or when two cannot. Example 4 gives 7.
+  `fewest-pours`; it answers among the number options, two different ones or more, whole and from 1 to the
+  largest capacity; an amount held at the start counts as held; the answer {number}. No proof when all can be held
+  or when two cannot, and "It cannot be told" matches neither. Example 4 gives 7.
 - `pour-to-equal` (containers): how much to pour from `a` into `b` so that both hold the same, the hidden
   scene holding the amounts worked out from the statement; one row, both levels shown; no givens; an odd
   difference or too little room has no answer; the answer {number}.

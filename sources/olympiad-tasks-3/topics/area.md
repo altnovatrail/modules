@@ -70,7 +70,7 @@ matchsticks'.
    Given: solver `dotgrid`, `{"ask": "area"}`, givens none.
 3. **Difficulty 3.** "One square at the edge of the board is missing. How many squares of all sizes can you find on the board?"
    Picture: `grid` — 4 rows of 4 empty cells, the second cell of the first row `null`. Solution picture: the
-   grid three times, one square of each size coloured.
+   same board with one of the two squares of nine coloured.
    Answer: 24 (15 of one small square, 7 of four, 2 of nine).
    Options: 24, 15, 22, 25, 30.
    Trap: 15 (only-small: counts the small squares alone); 22 (stopped-early: leaves the squares of nine out);
@@ -89,7 +89,7 @@ matchsticks'.
 5. **Difficulty 5.** "Shapes A and B lie on squared paper. How many more squares does shape A cover than shape B?"
    Picture: `dotgrid` — `lattice` square, `look` lines, 10 columns and 6 rows of points; A red with corners
    [3, 0], [4, 3], [1, 4], [0, 1]; B blue with corners [6, 1], [8, 1], [8, 3], [6, 3]. Solution picture: a
-   band 4 by 4 squares round A.
+   green band 4 by 4 squares round A, with A's letter left out, for which the band leaves no room.
    Answer: 6 (the box round A has 16 squares; each corner is half of 3 squares, all four make 6; 16 − 6 = 10,
    and 10 − 4 = 6).
    Options: 6, 10, 12, 8, 4.
@@ -130,26 +130,28 @@ box, and the shape is left. A long shape is not always the bigger one, so count 
 - `grid` draws a sheet of at most 6 by 6 empty squares, parted by walls that run right across or join, or a
   board of at most 5 by 5 with one or two squares left out at its edge.
 - Every task shows its picture; the statement never says how many whole squares or halves there are.
-- The solution's picture colours the halves, draws the box as a `band` or shows one square of each size.
+- The solution's picture colours the halves, draws the box as a `band` or colours a square
+  of one bigger size. It is one scene, never two side by side; a shape in a band carries no label.
 - Nothing is read off: the words name the corners of a shape or the walls, never an area that is asked.
 
 ## Questions
-- lacks question `area` (dotgrid): how many small squares a shape covers. Question members
-  `{"shape"?, "outside"?}`: `shape` its index or label, left out when the scene has one; `outside` true asks
-  instead for the squares of the paper that no shape covers, (columns − 1) × (rows − 1) less every shape, and
-  stands without `shape`. Givens none. Reads the shape's corners; with `outside`, every shape, `columns` and
-  `rows`. Answers `{number}`. Refused: a triangular lattice, no shape, an answer that is no whole number,
-  such as 4 and a half, two shapes and neither member, shapes that touch or cross, as for the perimeters. The house of the examples gives 12, and with `outside`,
-  on its paper of 7 by 6 squares, 30.
-- lacks question `largest-area` (dotgrid): the shape that covers the most. Question members none; givens none;
-  reads every shape. Answers `{text}`, its label, as `longest-perimeter` does: the options are five labels, or four and
-  "They all cover the same". An area may end in a half here. Refused: a triangular lattice, fewer than two shapes, a shape
-  with no label or with another's, shapes that touch or cross, a tie for the largest. Shapes with corners A [0, 0], [7, 0], [7, 1], [0, 1];
+- `area` (dotgrid): how many small squares a shape covers. Question members `{"shape"?, "outside"?}`: `shape` its
+  index or label, left out when the scene has one; `outside` true asks instead for the squares of the paper that no
+  shape covers, (columns − 1) × (rows − 1) less every shape, and stands without `shape`. Givens none. Reads the one
+  shape; with `outside`, every shape, `columns` and `rows`. Answers `{number}`. Refused: a triangular lattice, no
+  shape, an answer that is no whole number, such as 4 and a half, two shapes and neither member, shapes that touch,
+  cross or lie one in another. A second shape is a fact the answer does not need, and the gate refuses it: the paper of
+  `area` has one shape, that of `outside` one or more. The house of the examples gives 12, and with `outside`, on its
+  paper of 7 by 6 squares, 30.
+- `largest-area` (dotgrid): the shape that covers the most. Question members none; givens none; reads every shape.
+  Answers `{text}`, its label: the options are five labels, or four and "They all cover the same". An area may end in
+  a half here. Refused: a triangular lattice, fewer than two shapes, a shape with no label or with another's, shapes
+  that touch, cross or lie one in another, a tie for the largest. Shapes with corners A [0, 0], [7, 0], [7, 1], [0, 1];
   B [9, 0], [11, 2], [9, 4], [7, 2]; C [0, 2], [3, 2], [3, 3], [1, 3], [1, 5], [0, 5] cover 7, 8 and 5: the answer is "B".
-- lacks question `larger-by` (dotgrid): how many more squares shape `a` covers than shape `b`. Question members
-  `{"a", "b"}`, two labels or indexes; givens none; reads both shapes, so that a third one stays unread.
-  Answers `{number}`. Refused: a triangular lattice, one shape named twice, `a` not larger than `b`, shapes
-  that touch or cross, a difference that is no whole number. The two shapes of the last example give 6.
+- `larger-by` (dotgrid): how many more squares shape `a` covers than shape `b`. Question members `{"a", "b"}`, two
+  labels or indexes; givens none; reads these two shapes alone, so the paper has two and no third. Answers
+  `{number}`. Refused: a triangular lattice, one shape named twice, `a` not larger than `b`, shapes that touch, cross or
+  lie one in another, a difference that is no whole number. The two shapes of the last example give 6.
 - `area` (shade): the area of the region marked "?", or of `of`; question members `{"of"?}`, a region's index or
   letter; givens none; reads the whole figure and the numbers in it; answers `{number}`. Refused: no number that
   fixes the size. A square with the middles of its sides joined, one corner 8, has 32 in the tilted square.

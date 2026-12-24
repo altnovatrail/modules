@@ -104,7 +104,7 @@ and walk along: count a tower only when it is taller than all before it. In the 
 the row and down the column of your answer.
 
 ## Pictures
-- `puzzlegrid`, rule `latin`, 4 by 4, is in every task: `cells` with "", a digit, `{thing}` or `{"ask": true}`; `symbols`, four things that differ at a glance in shape and colour, or none for 1 to 4; `regions`, four blocks of 2 by 2; `cages`, at most four frames of two places, or one of three; `signs`, at most five; `seen`, at most five numbers.
+- `puzzlegrid`, rule `latin`, 4 by 4, is in every task: `cells` with "", a digit, `{thing}` or `{"ask": true}`; `symbols`, four things that differ at a glance in shape and colour, or none for 1 to 4; `regions`, four blocks of 2 by 2, `["aabb", "aabb", "ccdd", "ccdd"]`; `cages`, at most four frames of two places, or one of three; `signs`, at most five; `seen`, at most five numbers, each side a list with `null` where none stands, `{"left": [4, null, null, 1], "top": [null, 3, null, null]}`.
 - One "?" for `in-cell`, two for `asked-sum`. At most two kinds of clue in one picture, and the statement says each rule in one sentence.
 - From difficulty 2 every number, sign, frame and edge number has its use: a step of the solution rests on it, or the square would have two fillings without it. At 1 a few places given may be spare.
 - Never drawn in a statement: small numbers of what a place can take, a place coloured as the one to begin with. The solution draws the square filled.
@@ -112,7 +112,7 @@ the row and down the column of your answer.
 
 ## Questions
 - `in-cell` (puzzlegrid): what stands at the one "?" in every filling that keeps the rows, the columns and all clues; no question members, no givens; reads every place, `symbols`, `regions`, `cages`, `signs` and `seen`; answers {number} for digits, {thing} for things, {text} for letters; fillings that differ there give no key.
-- lacks question `asked-sum` (puzzlegrid): what the places with "?" add up to. No question members, no givens. It reads a square of rule `latin` whose symbols are numbers, with two or three "?" and every clue that `in-cell` reads, tries every filling, and answers {number} when the sum is the same in all, though each place alone may differ. Where the sums differ those are the candidates; with no filling there is no answer. Refused: one "?" or more than three, things or letters as symbols, a rule other than `latin`. With row 1 3 and three empty places, row 2 and row 3 "?" and three empty places, and row 4 empty, 3, 1, 4, the two "?" are 1 and 4 in either turn, and the answer is 5.
+- `asked-sum` (puzzlegrid): what the places with "?" add up to. No question members, no givens. It reads a square of rule `latin` whose symbols are numbers, with two or three "?" and every clue that `in-cell` reads, tries every filling, and answers {number} when the sum is the same in all, though each place alone may differ. Where the sums differ those are the candidates; with no filling there is no answer. Refused: one "?" or more than three, things or letters as symbols, a rule other than `latin`. With row 1 3 and three empty places, row 2 and row 3 "?" and three empty places, and row 4 empty, 3, 1, 4, the two "?" are 1 and 4 in either turn, and the answer is 5.
 
 ## Not allowed
 - a square of 3 by 3, or one larger than 4 by 4; numbers other than 1 to 4;

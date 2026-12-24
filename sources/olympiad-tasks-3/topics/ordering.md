@@ -18,7 +18,7 @@ is to join the clues into one line through the name they share, whatever way rou
 turn they are told. "Nia is before Sam", "Sam is after Leo", "Leo is before Nia" make Leo, Nia, Sam,
 though the second clue adds nothing new. The olympiad steps are three. A name no clue speaks of
 still has a place, the one that is left. A line may stay open in one spot and yet be sure in
-another: when Igor and Jude can change places, nobody knows who is third, but the fifth is known.
+another: when Ilya and Juno can change places, nobody knows who is third, but the fifth is known.
 And two children tell how long a line is: one 6th from the front and one 8th from the back, two
 others between them, make 16, but only 10 when the two have passed one another. A change comes last,
 after the line is made: one who passes another takes that one's place and no more. Where two orders
@@ -57,29 +57,29 @@ posts and what lies between them to posts-and-gaps.
    Trap: Leo (reversed-relation: reads the second clue as Leo after Nia, so Nia is first and Leo next); Sam (wrong-end: takes the second from the end); Eva (ignored-condition: leaves out that Eva is last); It cannot be told (one-clue-only: does not join the clues through Nia).
    Given: `{"ask": "at-place"}`, givens `{"children": ["Nia", "Sam", "Leo", "Eva"], "place": 2, "clues": [{"who": "Nia", "is": "ahead", "of": "Sam"}, {"who": "Leo", "is": "ahead", "of": "Nia"}, {"who": "Eva", "is": "at", "place": "last"}]}`; text options and `{"undecided": true}`.
 2. **Difficulty 2.** "The flag is at the front of the queue. Ivo, Rae and Tom stand at the question marks. Ivo is right behind Ada. Rae is not next to Ada. Who is third in the queue?"
-   Picture: `line`, style row, things a flag, a boy, "?", "?", a girl, "?", a girl; labels Max, Ada and Liv under the three children. Solution: the row filled, Max, Rae, Tom, Ada, Ivo, Liv.
+   Picture: `line`, style row, things a flag, a boy, `{"ask": true}` twice, a girl, `{"ask": true}`, a girl; labels Max, Ada and Liv under the three children. Solution: the row filled, Max, Rae, Tom, Ada, Ivo, Liv.
    Answer: Tom (Ivo is fifth; Rae cannot be third, next to Ada, so Rae is second).
    Options: Tom, Rae, Ivo, Ada, It cannot be told.
    Trap: Rae (ignored-condition: drops the "not"); Ivo (reversed-relation: puts Ivo right in front of Ada); Ada (wrong-end: counts from the back); It cannot be told (one-clue-only: uses the clue about Ivo alone).
    Given: `{"ask": "at-place"}`, givens `{"marker": true, "fill": ["Ivo", "Rae", "Tom"], "place": 3, "clues": [{"who": "Ivo", "is": "right-behind", "of": "Ada"}, {"who": "Rae", "is": "not-next-to", "of": "Ada"}]}`; text options and `{"undecided": true}`.
 3. **Difficulty 3.** "Una, Bea, Kit, Dan and Raj run a race. Una is first. Bea is right in front of Kit. Dan is ahead of Bea. Kit is not last. Now Raj passes Bea. Who is fourth now?"
-   No picture. Hidden scene: none. Solution: two rows, before the pass Una, Dan, Bea, Kit, Raj, and after it Una, Dan, Raj, Bea, Kit.
+   No picture. Hidden scene: none. Solution: the row after the pass, Una, Dan, Raj, Bea, Kit; its words tell the row before, Una, Dan, Bea, Kit, Raj.
    Answer: Bea (Raj is left for the last place; he takes Bea's third place, and Bea is fourth).
    Options: Bea, Kit, Raj, Dan, It cannot be told.
    Trap: Kit (ignored-condition: the fourth before the pass); Raj (off-by-one: moves Raj up one place only); Dan (wrong-end: the fourth from the back); It cannot be told (one-clue-only: sees that no clue tells the place of Raj, and does not join the others).
    Given: `{"ask": "at-place"}`, givens `{"children": ["Una", "Bea", "Kit", "Dan", "Raj"], "place": 4, "clues": [{"who": "Una", "is": "at", "place": 1}, {"who": "Bea", "is": "right-ahead", "of": "Kit"}, {"who": "Dan", "is": "ahead", "of": "Bea"}, {"who": "Kit", "is": "not-at", "place": "last"}], "events": [{"who": "Raj", "does": "passes", "whom": "Bea"}]}`; text options and `{"undecided": true}`.
-4. **Difficulty 4.** "Omar, Ines, Paul, Lila, Hugo and Nora queue for ice cream. Omar is first. Ines is right behind Paul. Lila is behind Ines, but not last. Hugo is ahead of Paul. How many friends stand between Hugo and Nora?"
-   No picture. Hidden scene: `line`, style row, six question marks and no labels, for the six to fill. Solution: the row with the names Omar, Hugo, Paul, Ines, Lila, Nora.
-   Answer: 3 (Hugo, Paul, Ines, Lila stand in this turn, only Nora can be last: Paul, Ines and Lila are between).
+4. **Difficulty 4.** "Omar, Ines, Pablo, Lila, Kofi and Noor queue for ice cream. Omar is first. Ines is right behind Pablo. Lila is behind Ines, but not last. Kofi is ahead of Pablo. How many friends stand between Kofi and Noor?"
+   No picture. Hidden scene: `line`, style row, six things `{"ask": true}` and no labels, for the six to fill. Solution: the row with the names Omar, Kofi, Pablo, Ines, Lila, Noor.
+   Answer: 3 (Kofi, Pablo, Ines, Lila stand in this turn, only Noor can be last: Pablo, Ines and Lila are between).
    Options: 1, 2, 3, 4, 5.
-   Trap: 1 (reversed-relation: puts Hugo behind Paul and Ines); 2 (ignored-condition: lets Lila stand last, with Nora before her); 4 (off-by-one: counts Nora too, 6 − 2); 5 (off-by-one: counts Hugo and Nora too).
-   Given: `{"ask": "between", "of": ["Hugo", "Nora"], "count": true}`, givens `{"fill": ["Omar", "Ines", "Paul", "Lila", "Hugo", "Nora"], "clues": [{"who": "Omar", "is": "at", "place": 1}, {"who": "Ines", "is": "right-behind", "of": "Paul"}, {"who": "Lila", "is": "behind", "of": "Ines"}, {"who": "Lila", "is": "not-at", "place": "last"}, {"who": "Hugo", "is": "ahead", "of": "Paul"}]}`; number options.
-5. **Difficulty 5.** "Six cousins are all of different ages. Vera is older than Igor and older than Jude. Mona is younger than Igor. Jude is older than Mona. Tess is younger than Mona. Ravi is older than Vera. Who is the second youngest?"
-   No picture. Hidden scene: none, the oldest is the front. Solution: a row Ravi, Vera, Igor, Jude, Mona, Tess, and one with Igor and Jude changed over.
-   Answer: Mona (Igor and Jude can change places, but Mona is younger than both, and only Tess is younger than Mona).
-   Options: Mona, Vera, Tess, Jude, It cannot be told.
-   Trap: Vera (wrong-end: the second oldest); Tess (off-by-one: the youngest); Jude (ignored-condition: leaves out that Jude is older than Mona); It cannot be told (stopped-early: sees two orders, and does not look at the place asked).
-   Given: `{"ask": "at-place"}`, givens `{"children": ["Vera", "Igor", "Jude", "Mona", "Tess", "Ravi"], "place": 5, "clues": [{"who": "Vera", "is": "ahead", "of": "Igor"}, {"who": "Vera", "is": "ahead", "of": "Jude"}, {"who": "Mona", "is": "behind", "of": "Igor"}, {"who": "Jude", "is": "ahead", "of": "Mona"}, {"who": "Tess", "is": "behind", "of": "Mona"}, {"who": "Ravi", "is": "ahead", "of": "Vera"}]}`; text options and `{"undecided": true}`.
+   Trap: 1 (reversed-relation: puts Kofi behind Pablo and Ines); 2 (ignored-condition: lets Lila stand last, with Noor before her); 4 (off-by-one: counts Noor too, 6 − 2); 5 (off-by-one: counts Kofi and Noor too).
+   Given: `{"ask": "between", "of": ["Kofi", "Noor"], "count": true}`, givens `{"fill": ["Omar", "Ines", "Pablo", "Lila", "Kofi", "Noor"], "clues": [{"who": "Omar", "is": "at", "place": 1}, {"who": "Ines", "is": "right-behind", "of": "Pablo"}, {"who": "Lila", "is": "behind", "of": "Ines"}, {"who": "Lila", "is": "not-at", "place": "last"}, {"who": "Kofi", "is": "ahead", "of": "Pablo"}]}`; number options.
+5. **Difficulty 5.** "Six cousins are all of different ages. Zara is older than Ilya and older than Juno. Mina is younger than Ilya. Juno is older than Mina. Tess is younger than Mina. Ravi is older than Zara. Who is the second youngest?"
+   No picture. Hidden scene: none, the oldest is the front. Solution: the row Ravi, Zara, Ilya, Juno, Mina, Tess; its words say that Ilya and Juno can change over.
+   Answer: Mina (Ilya and Juno can change places, but Mina is younger than both, and only Tess is younger than Mina).
+   Options: Mina, Zara, Tess, Juno, It cannot be told.
+   Trap: Zara (wrong-end: the second oldest); Tess (off-by-one: the youngest); Juno (ignored-condition: leaves out that Juno is older than Mina); It cannot be told (stopped-early: sees two orders, and does not look at the place asked).
+   Given: `{"ask": "at-place"}`, givens `{"children": ["Zara", "Ilya", "Juno", "Mina", "Tess", "Ravi"], "place": 5, "clues": [{"who": "Zara", "is": "ahead", "of": "Ilya"}, {"who": "Zara", "is": "ahead", "of": "Juno"}, {"who": "Mina", "is": "behind", "of": "Ilya"}, {"who": "Juno", "is": "ahead", "of": "Mina"}, {"who": "Tess", "is": "behind", "of": "Mina"}, {"who": "Ravi", "is": "ahead", "of": "Zara"}]}`; text options and `{"undecided": true}`.
 
 ## Mistakes
 - one-clue-only: answers from one clue, or from two that share no name, and does not join them all.
@@ -107,10 +107,10 @@ Make the change of the story last of all.
 
 ## Pictures
 - `line`, style row, is the one kind: a queue, a race or a shelf before any change, the front on the left. An object at the left end, such as a flag or an ice cream, marks the front and stands in no place, `marker: true`.
-- A picture shows some of the line and leaves question marks for the rest: one to three known children or animals with their names, two to four places to fill. Six places at most beside the marker. Names have at most five letters under a picture.
+- A picture shows some of the line and leaves question marks for the rest: one to three known children or animals with their names, two to four places to fill, each a thing `{"ask": true}` with an empty label. Six places at most beside the marker. Names have at most five letters under a picture.
 - Out of the picture: the finished row, the changed row, places numbered where the place is asked, children drawn by size, a long line told in numbers.
 - Two of three tasks show nothing, for writing the line is the skill. The solver then reads the clues alone, or a hidden row of question marks for `between`.
-- The solution draws the row the clues make, a second row for a change or for the other order that fits.
+- The solution draws one row: the one the clues make, or after a change the changed one. Its words tell the row before the change, or who can change places in an open line.
 - Nothing is read off: the words of a picture name the children in sight and the question marks.
 
 ## Questions
@@ -122,10 +122,8 @@ stand among the options.
 - `place-of` (order): the place of givens `child` from the front; the other givens as for `first`; answers {number}.
 - `between` (order): with members `of`, two names, and `count: true`, how many stand between them; needs a scene, a row whose question marks the givens `fill` name, shown or hidden; answers {number}. Refused with no scene.
 - `between-places` (order): how many stand between two places of a line; givens `{"length": 40, "places": [{"fromFront": 23}, {"fromBack": 21}]}`; reads no scene; answers {number}, here 2, places 20 and 23 from the front.
-- `line-length` (order): how many stand in a line; givens `fromFront` and `fromBack`, each from 1 to 50; reads no scene; answers {number}. With these two alone they are the places of one child, which the grade before asks; here they are always two children, with the two members below.
-- lacks member `between` (order, the givens of `line-length`): two children, one `fromFront` from the front, another `fromBack` from the back, with `between`, 0 to 20, others between them, and `ahead`, "fromFront" or "fromBack", which of the two stands nearer the front. `{"fromFront": 6, "fromBack": 8, "between": 2, "ahead": "fromFront"}` gives 16, 6 + 2 + 8; the same with `"ahead": "fromBack"` gives 10, 6 + 8 − 2 − 2. Answers {number}. Refused: one of the two members without the other; with "fromBack", a place the line does not have, where `between` + 2 is more than `fromFront` or `fromBack`.
-- lacks clue `apart` (order): `{"who": "Ada", "is": "apart", "of": "Ben", "between": 2}`, exactly so many stand between the two in the start order, on either side; `between` from 1 to 4 and at most the row less two; it works beside every other clue and in every question that takes clues. Ada, Ben, Cleo, Dov and Ema with Cleo first, two between Ada and Ben, Dov right behind Ema and Ada ahead of Ben: Cleo, Ada, Ema, Dov, Ben, so Ema is third.
-- Clues are `{"who", "is", "of"}` with `ahead`, `behind`, `right-ahead`, `right-behind`, `next-to`, `not-next-to`, or `{"who", "is", "place"}` with `at`, `not-at`, a number or "last". Events, after the clues, are `passes`, `swaps`, `leaves`, `joins`; one who passes must be behind the other in every order that fits.
+- `line-length` (order): how many stand in a line; givens `fromFront` and `fromBack`, each from 1 to 50; reads no scene; answers {number}. With these two alone they are the places of one child, which the grade before asks; here they are always two children, with two givens more: `between`, 0 to 20, how many others stand between them, and `ahead`, "fromFront" or "fromBack", which of the two stands nearer the front. `{"fromFront": 6, "fromBack": 8, "between": 2, "ahead": "fromFront"}` gives 16, 6 + 2 + 8; the same with `"ahead": "fromBack"` gives 10, 6 + 8 − 2 − 2. Refused: one of the two without the other; with "fromBack", a place the line does not have, where `between` + 2 is more than `fromFront` or `fromBack`.
+- Clues are `{"who", "is", "of"}` with `ahead`, `behind`, `right-ahead`, `right-behind`, `next-to`, `not-next-to`, or `{"who", "is", "place"}` with `at`, `not-at`, a number or "last", or `{"who": "Ada", "is": "apart", "of": "Ben", "between": 2}`: exactly so many stand between the two in the start order, on either side, `between` from 1 to 4 and at most the row less two, so never in a row of two. Ada, Ben, Cleo, Dan and Ema with Cleo first, two between Ada and Ben, Dan right behind Ema and Ada ahead of Ben: Cleo, Ada, Ema, Dan, Ben, so Ema is third. Events, after the clues, are `passes`, `swaps`, `leaves`, `joins`; one who passes must be behind the other in every order that fits.
 
 ## Not allowed
 - more than six in an order, more than six clues or two changes, a line of more than 60 told in numbers;

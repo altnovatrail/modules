@@ -128,9 +128,11 @@ every pair, not only the first.
 - `machine` draws one or two chains read from the left: `ops`, the boxes, "+n", "-n", "×n" or "÷n";
   `values`, the number in, the numbers between boxes and the number out, `null` for a tile left empty and
   "?" where the question asks. One to three boxes are drawn; a story of rounds may hide up to six. Two
-  chains carry labels, "A" and "B" for two machines, "1" and "2" for one machine used two times.
+  chains carry labels, "A" and "B" for two machines, "1" and "2" for one machine used two times, both then in
+  one `color`, for the second is drawn in another by itself.
 - `states` draws cards of rules in mode "all": one or two cards, each from one bead or shape to two or
-  three, and `word`, the row at the start, one to four things.
+  three, and `word`, the row at the start, one to four things. Where a colour has no card, `kept: true`, so
+  that the picture says the rest of the row stays; without it the picture says every bead changes.
 - The words of the picture tell each box, each number shown and each card, never a number between boxes that
   is not drawn, nor the row after a step. The scene shows a number between two boxes only where the question
   cannot be answered without it, since it gives a step away. No question is read off.
@@ -148,17 +150,19 @@ every pair, not only the first.
   the answer {number}.
 - `value` (machine): the number in the tile "?" in any place of the chain; no givens; the answer {number}.
 - `op` (machine): what the box "?" does; no givens; the answer {text} among the texts offered, as a box
-  writes them, "×7", "-18"; no two offered may fit.
-- lacks member `both` (machine): `both: true` on `op` and on `output`, in place of `chain`, for one machine
-  used two times. The scene has two labelled chains with the same boxes in the same order, one box "?" in
-  the same place of each, and the numbers in and out shown. With `op` the answer is the {text} of the one
-  operation, among the texts offered, that, put in both boxes, makes both chains agree with every number
-  they show. With `output`, givens `{"input": n}`, n from 0 to 99,999, a third number: every operation of
-  the family of `op` that fits both chains is run on n, and the answer is the {number} they all give, so
-  that "×2" and "double" are no two answers. Both chains are read, every box and tile. Refused: `both` with
-  `chain` or `times`, one chain, chains whose boxes differ, no box "?" or two in a chain, a tile "?", an
-  empty tile in or out, `op` with no texts offered. No proof when no operation fits both chains, when two
-  texts offered do, when the operations that fit give n different numbers, or when one of them cannot run n.
+  writes them, "×7", "-18", with the hyphen, for "−18" is read as no box; no two offered may fit.
+- `op` and `output` with `both: true` (machine), in place of `chain` and `times`: one machine used two times.
+  The scene has two labelled chains with the same boxes in the same order, one box "?" in the same place of
+  each, and the numbers in and out shown. `{"ask": "op", "both": true}`, no givens: the answer is the {text}
+  of the one operation, among the texts offered, that, put in both boxes, makes both chains agree with every
+  number they show. `{"ask": "output", "both": true}`, givens `{"input": n}`, n from 0 to 99,999, a third
+  number: every operation a box can write — + and − 1 to 1000, × and ÷ 2 to 100, and the words — that fits
+  both chains is run on n, and the answer is the {number} they all give, so that "×2" and "double" are no two
+  answers. Both chains are read, every box and tile. Refused: `both` with `chain` or `times`, one chain, chains
+  whose boxes differ, no box "?", an empty tile or "?" in or out, `op` with no texts offered; and the picture
+  draws no box "?" that + or − 1 to 100, × or ÷ 2 to 12 and the words do not fit. No proof when no operation
+  fits both chains, when two texts offered do, when those that fit give n different numbers, or when one of
+  them cannot run n; so the two pairs of numbers must differ: 5 to 100 drawn two times fits "+95" and "×20".
   Example: 3 → ? → 21 and 5 → ? → 35, texts "×7", "+18", "+30", "×6", "×5": the answer is "×7"; with
   `{"ask": "output", "both": true}` and `{"input": 8}` it is 56.
 - `same` (machine): the number that goes into both machines and comes out of both the same; two chains, the

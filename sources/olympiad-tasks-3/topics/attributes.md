@@ -122,7 +122,7 @@ whole class again. For "the most" or "the fewest", push the smaller circle right
 out as far as the box lets you. For creatures, say one sign at a time and cross out what does not fit.
 
 ## Pictures
-- venn: two sets with a `label` of one to three words and a `color` each (a set named by a colour has that colour),
+- venn: two sets with a `label` of at most 12 characters and a `color` each (a set named by a colour has that colour),
   `layout` overlap or, where all of one kind are of the other, `inside`; `box: true` in every task that tells the
   whole or speaks of neither. A part holds a `count`, shapes in `things`, numbers in `texts`, or `ask` for the "?".
   The totals of a circle and the whole are words of the statement and givens, never drawn: a number in a part means
@@ -133,7 +133,7 @@ out as far as the box lets you. For creatures, say one sign at a time and cross 
   stand beside the cards for `count-fit` only.
 - choices: five scenes of one creature for `which-ask` and `belongs`, every sign that does not change as on the cards.
 - branches: a tree that grows down, two or three question boxes, lines "yes" and "no", end boxes A to D; one box "?" for
-  `which-question`, with the sorted shapes or number cards under the end boxes.
+  `which-question`, with the sorted shapes or number cards, `{"card": "60"}`, under the end boxes.
 - About six tasks of 21 have no picture, all of them circles told in words: the child draws them. Their hidden scene is
   the two circles, empty, with the box; the statement tells every number, and the solution's picture fills every part.
 - The picture never shows the middle or the number in the circles where they are the step, no part already added, no
@@ -147,11 +147,10 @@ out as far as the box lets you. For creatures, say one sign at a time and cross 
   Givens, each optional: `sets`, the two totals in order, `null` for one not told; `all`, the whole, which needs `box`; `parts`,
   parts the statement tells, `{"in": [], "count": 5}` the neither. Reads the sets, every region and the box; answers {number}.
   Refused: a part told twice, numbers no way agrees with. The solver gives no part more than 100: keep to that.
-- lacks member `exactly` (venn): of `count-in`, a whole number from 1 to the length of `in`: counts the parts inside exactly
-  that many of the sets of `in`, whichever they are; `out`, `bound` and every given as now; answers {number}. Refused with
-  `either`, or with a number above the length of `in`. Example: `{"ask": "count-in", "in": [1, 2], "exactly": 1}` with a box and
-  givens `{"sets": [18, 15], "all": 30, "parts": [{"in": [], "count": 4}]}`: 26 in the circles, 7 in both, so 19. One or two pool
-  tasks, "how many do exactly one of the two?"; until it exists they ask for one circle's own part.
+  With `exactly`, a whole number from 1 to the length of `in`, it counts those inside just so many of the sets of `in`, whichever
+  they are; `out`, `bound` and the givens as before; refused beside `either` or with an empty `in`. "How many do exactly one of the
+  two?" is `{"ask": "count-in", "in": [1, 2], "exactly": 1}`: with a box and givens `{"sets": [18, 15], "all": 30, "parts": [{"in": [], "count": 4}]}`,
+  26 are in the circles, 7 in both, so 19. One or two pool tasks ask it.
 - `misplaced` (venn): the one shape or number in a part its signs do not put it in; no members; givens `tests`, one for each
   set, the set's label the words of its test: "red", "circles", "more than 50", "less than 30", "ends in 5", "has a 4". Reads every
   region's things or texts; answers {thing} or {text} of the number. Numbers go to 100.
@@ -164,7 +163,9 @@ out as far as the box lets you. For creatures, say one sign at a time and cross 
 - `belongs` (features): which creature belongs to the group `yes` and not to `no`, titles of `groups`, among the picture options
   or the group `from`; answers {letter} or {text}. The rule needs two signs together.
 - `rule-of` (features): the rule of two signs that all of `yes` keep and none of `no` does; answers {text} in the words of the
-  rules, "spots and 3 legs"; two rules that fit leave it undecided, which the topic does not ask.
+  rules, the signs in the order body, colour, eyes, mouth, horns, legs, pattern, hat, tail: "3 legs and spots", never "spots and 3
+  legs". Two rules that fit leave it undecided, which the topic does not ask, and "not 2 legs" or "a pattern" is a rule too: `no`
+  holds two other values of each sign, the other sign kept — spots with 2 and with 4 legs, 3 legs with stripes and with no pattern.
 - `count-at` (branches): how many of givens `sort`, two to eight shapes or numbers to 100 the statement lists, reach the end box
   `box`; givens `tests`, the test of each question box by its label; answers {number}.
 - `which-question` (branches): which option, a text of `tests`, put in the "?" box sends each thing under the end boxes to its box;

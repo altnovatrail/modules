@@ -62,7 +62,7 @@ days-between, 2 of count-weekday and 2 of first-weekday.
    Answer: Tuesday (from 4 August to 4 September go the 31 days of August, 4 weeks and 3 days; 3 days back from Friday).
    Options: Tuesday, Wednesday, Friday, Monday, Thursday.
    Trap: Wednesday (month-length: takes the 30 days of September, the month beside it); Friday (month-length: takes a month for four whole weeks); Monday (reversed-relation: goes 3 days on); Thursday (answered-other-question: gives the day before the show).
-   Given: `{"ask": "weekday-before"}`, givens `{"days": 31}`; text options. Once the given `month` is there, a sheet and `{"ask": "weekday-of-date"}` with `{"month": "August", "date": 4}` proves the 31 days too.
+   Given: `{"ask": "weekday-before"}`, givens `{"days": 31}`; text options. The same sheet with `{"ask": "weekday-of-date"}` and `{"month": "August", "date": 4}` proves it too.
 3. **Difficulty 3.** "15 July is a Tuesday. A street market comes on the last Thursday of July. On which date does the market come?"
    No picture. Hidden scene: `calendar`, style `month`, month July, first Tue, days 31; the solution shows it, the Thursdays coloured.
    Answer: 31 (Thursday is 17 July, then 24 and 31, and July has 31 days).
@@ -106,10 +106,13 @@ days on, walk to the last day of the month first, see how many days are still to
 with its first day.
 
 ## Pictures
-- `calendar`, style `sheets`: one torn-off sheet with its month, its day and its weekday, or two sheets for
-  days-between, each a month and a day alone. The statement says what the sheet is: today, yesterday, a feast.
-- `calendar`, style `month`: a page with its `month`, `first` and `days`, `weekStart` Mon; a mark only on the date
-  the question starts from. The question is always about another month than the page's.
+- `calendar`, style `sheets`: one torn-off sheet with its month, its day and its weekday, a month and a day
+  alone for date-after, or two sheets for days-between, each a month and a day alone. The
+  statement says what the sheet is: today, yesterday, a feast.
+- `calendar`, style `month`: a page with its `month`, `first` and `days`, `weekStart` Mon. The question is always
+  about another month than the page's. A mark stands only for weekday-of-date, on the date of the same number
+  as the one asked: the 8th of a page of May where 8 June is asked. Any other mark is a fact the solver does
+  not read, and date-after and count-weekday take a page with none.
 - Never drawn: the asked date or weekday, the page of the asked month, a strip over the month's end in the
   statement, a page for count-weekday or date-after about its own month.
 - Eight or nine tasks show a sheet or a page; the others give one date with its weekday and the question in
@@ -123,15 +126,14 @@ with its first day.
 A month stands by its whole English name; the solver knows its days, February with 28. The months stand in one
 run, March to February of the next year, and no question that names a month goes over the end of February. A
 count in days alone may, since its days are told: its sheet then shows a day and a weekday, and no month.
-- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before today; no members; givens `{"days": n}`, `is` "today", "yesterday" or "tomorrow"; reads one sheet with its weekday; the answer is a {text}, "Tuesday".
-- lacks range (calendar): `days` of weekday-after and weekday-before from 1 to 365, now 31; the sheet as today, with a day and a weekday: from a Tuesday, 100 days on is "Thursday".
-- `weekday-of-date` (calendar): the weekday of a date in another month than the one shown; no members; the answer is a {text}.
-- lacks given `month` (calendar): for weekday-of-date, for date-after from a weekday, and for count-weekday, the month the question is about, another than the scene's. The scene is a page that names its `month`, or, for weekday-of-date alone, one sheet with month, day and weekday. The solver lays out the asked month from it and answers as on that month's own page: `date`, `from` and `days` are then of the asked month. Refused: a scene with no month, a page with another number of days than its month has, a date the asked month does not have, the scene's own month, a month more than three places from it in the run, on or back. Page October, first Thu, `{"month": "December", "date": 9}`: "Wednesday". Page May, first Fri, date-after with `{"month": "June", "days": 7, "from": {"weekday": "Sun", "nth": 1}}`: 14. Page May, first Wed, count-weekday with `{"month": "June", "weekday": "Sat"}`: 5.
+- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before today; no members; givens `{"days": n}`, n from 1 to 365, and `is` "today" (when left out), "yesterday" or "tomorrow", which day the sheet is; reads one sheet with a day and a weekday; the answer is a {text}, "Tuesday". From a Tuesday, 100 days on is "Thursday". A second sheet that asks the weekday only where the day counted to is in the same month, so never here.
+- `weekday-of-date` (calendar): the weekday of a date in another month than the one shown; no members; givens `{"month": "December", "date": 9}`, both; the answer is a {text}.
+- given `month` (calendar): for weekday-of-date, for date-after from a weekday, and for count-weekday, the month the question is about, another than the scene's. The scene is a page that names its `month`, or, for weekday-of-date alone, one sheet with month, day and weekday. The solver lays out the asked month from it and answers as on that month's own page: `date`, `from` and `days` are then of the asked month. `date` is always given, never taken from a mark, and `from` is a weekday and its `nth`, never a date. Refused: a scene with no month, more than one sheet, a page with `ask`, `blots` or `askWeekdays`, a page with another number of days than its month has, a date the asked month does not have, the scene's own month, a month more than three places from it in the run, on or back. Page October, first Thu, `{"month": "December", "date": 9}`: "Wednesday". Page May, first Fri, date-after with `{"month": "June", "days": 7, "from": {"weekday": "Sun", "nth": 1}}`: 14. Page May, first Wed, count-weekday with `{"month": "June", "weekday": "Sat"}`: 5.
 - `date-after` (calendar): on a page, the date some days after the nth of a weekday, within the month: givens `{"days": n, "from": {"weekday": "Thu", "nth": 1}}`; the answer is a {number}.
-- lacks member `across` (calendar): `{"ask": "date-after", "across": true}` on one sheet with a month and a day counts over the ends of months; givens `{"days": n}`, 1 to 100, and `back`, true to count back; the answer is a {text}, the day and the month, "6 May"; refused with no month on the sheet, or over the end of February, on or back. 26 April and 10 days: "6 May"; 10 December and 30 days: "9 January"; 10 June and 21 days back: "20 May".
-- lacks question `days-between` (calendar): how many days from the first sheet to the second; no members; givens none, or `{"both": true}`, which counts the first and the last day too; reads two sheets, each a month and a day; the answer is a {number}; refused when the second is not later in the run, more than 100 days on, or a sheet shows a weekday. 17 April and 5 June: 49, and with `both` 50.
+- `date-after` with `across` (calendar): `{"ask": "date-after", "across": true}` on one sheet with a month and a day, and no weekday, counts over the ends of months; givens `{"days": n}`, 1 to 100, and `back`, true to count back; the answer is a {text}, the day and the month, "6 May"; refused with no month on the sheet, with a weekday or a second sheet, with `is`, or over the end of February, on or back. 26 April and 10 days: "6 May"; 10 December and 30 days: "9 January"; 10 June and 21 days back: "20 May".
+- `days-between` (calendar): how many days from the first sheet to the second; no members; givens none, or `{"both": true}`, which counts the first and the last day too, one more; reads two sheets, each a month and a day; the answer is a {number}; refused when the second is not later in the run, or more than 100 days on, counted without `both`, or when a sheet shows a weekday. 17 April and 5 June: 49, and with `both` 50.
 - `count-weekday` (calendar): how many times a weekday comes in a month; givens `{"weekday": "Fri"}`, and `month`; reads a page with its first weekday and its days; the answer is a {number}, 4 or 5.
-- lacks question `first-weekday` (calendar): the weekday of the 1st from how many times some weekdays come; no members; no scene is read; givens `{"days": n, "counts": {"Sun": 5, "Mon": 4}}`, `days` 30 or 31, one to four weekdays, each 4 or 5; the solver tries all seven; the answer is a {text}, and it is proved only when one of them fits. 30 days, Sunday five times and Monday four: "Saturday".
+- `first-weekday` (calendar): the weekday of the 1st from how many times some weekdays come; no members; a scene is refused, so the task holds none; givens `{"days": n, "counts": {"Sun": 5, "Mon": 4}}`, `days` 30 or 31, one to four weekdays, each 4 or 5; the solver tries all seven; the answer is a {text}, and it is proved only when one of them fits; when two or more do, "It cannot be told" matches. 30 days, Sunday five times and Monday four: "Saturday".
 
 ## Not allowed
 - the end of February passed by a date or a month, February's own length asked, 29 February, a year named, a real holiday, or a birthday of somebody real;

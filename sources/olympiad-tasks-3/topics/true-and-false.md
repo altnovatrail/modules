@@ -38,7 +38,7 @@ who-has-what's; one line, all clues true, is ordering's.
 - opposites and one false sentence (1) → two alike and one true sign (1, 2) → opposites, and two true of four (3, 4)
 - three or four in a row (1, 2) → two rows of two or three with "above", "below", "next to" (2, 3) → five or six children (3 to 5)
   → a ring where all say the same (4, 5)
-- sentences about the prize (1, 2) → one of them about another sentence, "Cem lies" (3, 4) → all about the speakers (2 to 5)
+- sentences about the prize (1, 2) → one of them about another sentence, "Cal lies" (3, 4) → all about the speakers (2 to 5)
 - a chain of three speakers (2) → a chain of four closed by a count (3) → "all my neighbours are liars" (3, 4) → two counts that
   cannot both be true (4)
 - where is the prize (1 to 4) → who tells the truth (2 to 4) → how many lie (3, 4) → the most, the fewest (4, 5)
@@ -51,11 +51,11 @@ Of 21 tasks 11 or 12 ask where the prize is, or which chests are full; 6 or 7 wh
 ## Examples
 1. **Difficulty 1.** "Look for two children whose sentences cannot both be true. Who has the kite?"
    Picture: signs, look people, a row, rule one-false, prize a kite. Ana, a girl: "Ben has the kite." Ben, a boy: "I do
-   not have the kite." Cy, a boy: "I have the kite." Dee, a girl: "I do not have the kite." The banner tells the rule.
-   Answer: Cy (Ana and Ben are opposites, so the one lie is there; Cy tells the truth). Options: Ana, Ben, Cy, Dee, It
+   not have the kite." Cy, a boy: "I have the kite." Di, a girl: "I do not have the kite." The banner tells the rule.
+   Answer: Cy (Ana and Ben are opposites, so the one lie is there; Cy tells the truth). Options: Ana, Ben, Cy, Di, It
    cannot be told.
    Trap: Ben (trusted-a-liar: believes Ana, and then Cy lies too); Ana (one-clue-only: goes by Ben's sentence alone, and then Cy lies too);
-   Dee (rule-unchecked: then Ana, Cy and Dee would all lie); It cannot be told (guessed-undecided: stops at the two opposites).
+   Di (rule-unchecked: then Ana, Cy and Di would all lie); It cannot be told (guessed-undecided: stops at the two opposites).
    Given: `{"ask": "where"}`, no givens; text options and `{"undecided": true}`.
 2. **Difficulty 2.** "Which box hides the ring? Look for two signs that say the same."
    Picture: signs, look boxes, a grid of two columns, rule one-true, prize a ring. Top: 1 "The ring is in the box below.", 2 "The
@@ -75,17 +75,17 @@ Of 21 tasks 11 or 12 ask where the prize is, or which chests are full; 6 or 7 wh
    three); Kim (one-clue-only: goes by Kim's sentence and does not follow the chain); Kim, Leo and Max (wrong-denial: turns "three lie"
    into "three tell the truth").
    Given: `{"ask": "which", "are": "knights"}`, no givens; text options.
-4. **Difficulty 4.** "Ava, Bo, Cem and Dia stand in a row, from left to right. One of them has the medal. Ava says that Cem lies. Bo says that someone to the right of him has the medal. Cem says that Dia has it. Dia says that Bo does not have it. Exactly two of them tell the truth. Who has the medal?"
-   No picture. Hidden scene: signs, look people, a row, rule knights-liars, prize a medal; Ava `{"is": "liar", "of": "Cem"}`, Bo
-   `{"prize": "right"}`, Cem `{"prize": "in", "at": "Dia"}`, Dia `{"prize": "not-in", "at": "Bo"}`. The solution's picture: the same.
-   Answer: Ava (Ava and Cem are opposites, so one of them is right; then just one of Bo and Dia is right; if Cem or Dia had
-   the medal, both would be, and if Bo had it, neither). Options: Ava, Bo, Cem, Dia, It cannot be told.
-   Trap: Dia (trusted-a-liar: believes Cem, and then three are right); Cem (rule-unchecked: three tell the truth, not two); Bo
-   (rule-unchecked: then only Ava tells the truth); It cannot be told (guessed-undecided:
+4. **Difficulty 4.** "Ada, Bo, Cal and Di stand in a row, from left to right. One of them has the medal. Ada says that Cal lies. Bo says that someone to the right of him has the medal. Cal says that Di has it. Di says that Bo does not have it. Exactly two of them tell the truth. Who has the medal?"
+   No picture. Hidden scene: signs, look people, a row, rule knights-liars, prize a medal; Ada `{"is": "liar", "of": "Cal"}`, Bo
+   `{"prize": "right"}`, Cal `{"prize": "in", "at": "Di"}`, Di `{"prize": "not-in", "at": "Bo"}`. The solution's picture: the same.
+   Answer: Ada (Ada and Cal are opposites, so one of them is right; then just one of Bo and Di is right; if Cal or Di had
+   the medal, both would be, and if Bo had it, neither). Options: Ada, Bo, Cal, Di, It cannot be told.
+   Trap: Di (trusted-a-liar: believes Cal, and then three are right); Cal (rule-unchecked: three tell the truth, not two); Bo
+   (rule-unchecked: then only Ada tells the truth); It cannot be told (guessed-undecided:
    stops at the opposites).
    Given: `{"ask": "where"}`, givens `{"knights": 2}`; text options and `{"undecided": true}`.
 5. **Difficulty 5.** "Six children stand in a ring. All six say the same sentence. What is the smallest number of knights there can be?"
-   Picture: signs, look people, a ring of Ann, Bo, Cy, Dan, Eve and Fay, rule knights-liars, `all` "Both my neighbours are liars."
+   Picture: signs, look people, a ring of Ann, Bo, Cy, Dan, Di and Jo, rule knights-liars, `all` "Both my neighbours are liars."
    Answer: 2 (a knight stands between two liars; a liar needs one knight beside him at least; one knight serves himself and
    two neighbours, and 3 + 3 is 6). Options: 0, 1, 2, 3, 4.
    Trap: 3 (wrong-denial: thinks a liar must stand between two knights, so knight and liar take turns); 0 (rule-unchecked: then
@@ -118,12 +118,13 @@ only means that at least one is not.
 ## Pictures
 - signs: `look` boxes, doors, chests or burrows, two to six, each with a `label` 1 to 6, for a letter would read as an option's; or people, three to six, with a name of at
   most three letters and a `thing`, person.girl or person.boy. `layout` row (at most five; five need short sentences), grid with
-  `columns` 2 or 3 (at most two rows), or ring with `all`, one sentence for everyone (five or six people).
+  `columns` 2 or 3 (at most two rows), or ring with `all`, one sentence for everyone (five or six people; the first stands at the top, and the names at the sides have
+  two letters, for the circles cover the last of three: the second and the last of five, all but the first and the fourth of six).
 - `rule` one-true, one-false or all-false with a `prize`; `gold` for chests, where a full chest has a true sign; knights-liars for
   people alone, with or without a prize. The banner writes the rule, and the picture writes every sentence, so the statement repeats
   neither; a count of truth-tellers told by the givens is in the statement.
 - `says`, one sentence each: the prize `here`, `not-here`, `in`, `not-in` with `at`, `left`, `right`, `next`, in a grid `above` and
-  `below`; `{"is": "liar", "of": "Cem"}`, or of `left`, `right`, `above`, `below`, `opposite`; `neighbours` `liars`, `knights`,
+  `below`; `{"is": "liar", "of": "Cal"}`, or of `left`, `right`, `above`, `below`, `opposite`; `neighbours` `liars`, `knights`,
   `a-liar`, `a-knight`, in a ring `mixed`; `{"liars": 3}` or `{"knights": 1}`.
 - About eight tasks of 21 have no picture: three to five children whose sentences the statement tells, "Kim says that Leo lies".
   Their hidden scene is the signs scene, and the solution draws it.

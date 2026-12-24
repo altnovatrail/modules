@@ -140,7 +140,7 @@ words share there.
 
 ## Questions
 - `digit` (column): the digit under the one "?"; no members, no givens; reads every row; the answer {number}; not proved when two digits fit.
-- `letter` (column): the digit of a letter; member `{"letter": "A"}`; no givens; reads every row; refuses a "?"; the answer {number}, or "It cannot be told" as the key where two digits or more fit, at most twice in the topic and never below difficulty 3.
+- `letter` (column): the digit of a letter; member `{"letter": "A"}`; no givens; reads every row; refuses a "?"; two letters are never one digit, but a letter may be a digit the column shows; the answer {number}, or "It cannot be told" as the key where two digits or more fit, at most twice in the topic and never below difficulty 3.
 - `number` (column): the whole number of one row; member `{"row": "result"}` or the operand's index from 0; no givens; reads every row, the asked one with a hidden cell or a letter; the answer {number}.
 - `hidden-sum` (column): what the digits under every box and star add up to; no members, no givens; refuses letters and a "?"; the answer {number}, not proved when it can be two sums.
 - `fillings` (column): in how many ways the boxes can be filled so that the sum holds; no members, no givens; the answer {number}, at most 10. Example: "_7" + "_8" = "_05" has 8.

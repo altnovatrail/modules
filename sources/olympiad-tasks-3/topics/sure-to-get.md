@@ -80,8 +80,7 @@ different handfuls there are belongs to the topic of ways, and nothing here asks
    Trap: 2 (lucky-case: a pair at once); 3 (wrong-worst: a glove of each colour and one more, as if there were no left and
    right); 7 (ignored-condition: thought of the brown gloves alone, 6 + 1); 10 (stopped-early: all the left gloves, and no
    more).
-   Given: solver `pigeonhole`, `{"ask": "sure-pair"}`, givens none; number options. It needs `sure-pair`; with one colour
-   `sure-one-of-each` proves it today: 4 "L" and 4 "R" give 5.
+   Given: solver `pigeonhole`, `{"ask": "sure-pair"}`, givens none; number options.
 5. **Difficulty 5.** "A bag holds 7 red, 5 blue and 4 green beads. Ada takes beads without looking. For a bracelet she needs 2 red beads and 3 blue beads. How many must she take to be sure?"
    No picture. Hidden scene: `groups`, a box with 7 red, 5 blue and 4 green balls. Solution picture: "unlucky" with 7 red, 4
    green and 2 blue balls, "next" with 1 blue ball.
@@ -91,7 +90,7 @@ different handfuls there are belongs to the topic of ways, and nothing here asks
    short, 10 + 1); 12 (ignored-condition: sure of one blue bead, not of three, 7 + 4 + 1); 13 (stopped-early: the
    unluckiest handful, still a blue bead short).
    Given: solver `pigeonhole`, `{"ask": "sure-set"}`, givens `{"want": [{"thing": {"ball": "red"}, "count": 2}, {"thing": {"ball":
-   "blue"}, "count": 3}]}`; number options. It needs `sure-set`.
+   "blue"}, "count": 3}]}`; number options.
 
 ## Mistakes
 - lucky-case: counts a handful in which the wished things come at once.
@@ -135,18 +134,19 @@ end, check: with one thing fewer, could you still be unlucky?
   sure that cannot happen gives the text "never", which this grade does not ask.
 - `sure-one-of-each` (pigeonhole): the fewest things for one of each colour, or of each thing of the givens `of`, 1 to 4 of
   them; question members none; reads as above; answers `{number}`.
-- lacks question `sure-set` (pigeonhole): the fewest things that make it sure to hold every wanted count at once; question members
+- `sure-set` (pigeonhole): the fewest things that make it sure to hold every wanted count at once; question members
   none; givens `want`, a list of 1 to 4 entries `{"thing": …, "count": 1 to 24}`, each thing in the container and named once; reads
   every item of the one group; answers `{number}`: for each wanted thing the handful of all the other things and `count` − 1 of it, the
   largest of these handfuls, and 1; the text "never" where a thing has fewer than its `count`. Example 5: 7 red, 5
   blue, 4 green, 2 red and 3 blue wanted: 14.
-- lacks question `sure-pair` (pigeonhole): the fewest things that make it sure to hold a left and a right one of one colour; question
+- `sure-pair` (pigeonhole): the fewest things that make it sure to hold a left and a right one of one colour; question
   members none; givens none, or `of`, `{"ball": "black"}`, when the pair must be of that colour; reads every item of the one group, each a ball with the
   label "L" or "R", one or two colours, each colour with both labels; answers `{number}`: without `of`, for each colour the larger of its
   two counts, added, and 1; with `of`, all the things of the other colour, the larger count of this one, and 1. Refused: a thing that is no
   ball, another label or none, a colour with one label only. Example 4: 11; the same box with `of` black: 17.
-- lacks question `sure-kinds` (pigeonhole): the fewest things that make it sure to hold things of `kinds` different colours, any of
-  them; question members none; givens `{"kinds": 2}`, 2 to the number of items; reads every item of the one group; answers `{number}`: the
+- `sure-kinds` (pigeonhole): the fewest things that make it sure to hold things of `kinds` different colours, any of
+  them; question members none; givens `{"kinds": 2}`, 2 to the number of items; reads every item of the one group, plain
+  balls, for one colour with two labels counts as two kinds; answers `{number}`: the
   `kinds` − 1 largest counts, added, and 1. A jar of 8 red, 3 blue and 2 green balls, 2 colours wanted: 9; 6, 5, 4 and 2 balls of
   four colours, 3 colours wanted: 12.
 

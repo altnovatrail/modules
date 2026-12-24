@@ -150,18 +150,19 @@ off both sides, and only then share what is left among the things that are alike
 - The solution picture draws the balance reached, or the rows with each number on its shape (`label`).
 
 ## Questions
-- lacks question `weight-of` (balance): what the things of `of` weigh together, in whole grams; question
+- `weight-of` (balance): what the things of `of` weigh together, in whole grams; question
   `{"ask": "weight-of", "of": ["fruit.pineapple"]}`; `of`, 1 to 8 things, repeats counted; `than`, optional,
-  1 to 8 things: then the answer is how many grams `of` weighs more than `than`; both name things on the
-  balances or weights; `unit`, "g" when left out, or "kg": then the answer is in whole kilograms. Givens
-  none. It reads every balance: `{"weight": "200 g"}` and `{"weight": "1 kg"}`, a whole number from 1 to
-  1000, a space and g or kg, as that many grams; each level balance is an equation, solved exactly, things
-  alike weighing the same; each tipped one must agree with the weights found. The answer {number}. No proof
-  when the level balances disagree, leave the sum asked open or make a thing weigh nothing or less, when a
-  tipped balance disagrees or the level ones do not settle it, or when the answer is not whole or not above
-  0. Refused: a weight written another way, or a thing or weight asked that is on no balance. Example 2
-  gives 400, example 3 gives 300; a melon level with 800 g and tipped against 500 g, `{"ask": "weight-of",
-  "of": ["fruit.melon"], "than": [{"weight": "500 g"}]}`, gives 300.
+  1 to 8 things: then the answer is how many grams `of` weighs more than `than`; both name things that are on
+  the balances, a weight as its pan writes it: "1 kg", not "1000 g"; `unit`, "g" when left out, or "kg": then
+  the answer is in whole kilograms. Givens none. It reads every balance: `{"weight": "200 g"}` and
+  `{"weight": "1 kg"}`, a whole number from 1 to 1000, a space and g or kg, as that many grams; each level
+  balance is an equation, solved exactly, things alike weighing the same, and a thing not asked may weigh
+  part of a gram. The answer {number}. No proof, and so no option that matches, "It cannot be told" neither:
+  when no weights above 0 agree with every balance, when the level balances leave the sum asked open or do
+  not settle by how much a tipped one tips, or when the answer is not whole or not above 0. Refused: a weight
+  written another way, an empty place or a second "?" on the pans, or a thing or weight asked that is on no
+  balance. Example 2 gives 400, example 3 gives 300; a melon level with 800 g and tipped against 500 g,
+  `{"ask": "weight-of", "of": ["fruit.melon"], "than": [{"weight": "500 g"}]}`, gives 300.
 - `how-many` (balance): how many of `of` weigh as much as the things of `balance` (1 to 8, repeats counted);
   givens none; reads every balance, none with a weight on it; the answer {number}. It tries weights from 1
   to 12 for up to four different things, so no thing weighs more than 12 of the lightest; a count that is
@@ -171,8 +172,9 @@ off both sides, and only then share what is left among the things that are alike
   "It cannot be told". With three things on the balances the other options are "They weigh the same" and "It
   cannot be told".
 - `value` (shapes): the number of the shape of the asked row, `shape = ?`; no members, no givens; reads
-  every row, and refuses labels, towers, piles and tables; the answer {number}. Rows that leave any shape
-  open prove nothing.
+  every row, and refuses labels, towers, piles and tables; the answer {number}. Rows that leave the
+  asked shape two numbers or more prove no number, and "It cannot be told" matches; rows that leave only
+  another shape open prove nothing.
 - `row-value` (shapes): the total of the asked row of shapes joined by +, `▲ + ● = ?`; the same, the answer
   {number}.
 

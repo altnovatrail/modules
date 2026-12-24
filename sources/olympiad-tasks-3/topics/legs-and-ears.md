@@ -140,28 +140,26 @@ Read the question again: which kind does it ask for? Then check both numbers, th
 
 ## Questions
 - `heads-and-legs` (groups): of two kinds behind the scene's one fence, some of each, how many are of
-  `of`; question members `{"of", "heads", "parts-in-all"}`, `heads` the things, 2 to 24 now, `parts-in-all`
-  to 100 now; givens `{"parts": [{"thing", "count"}]}`, the two kinds with different counts; reads the fence;
-  answers `{number}`; totals that no whole numbers of both make are refused.
-- lacks range (heads-and-legs): `heads` to 100, `parts-in-all` to 1000. Example: 30 tickets of 4 and of 10
-  coins, 180 coins: `{"of": {"card": "10"}, "heads": 30, "parts-in-all": 180}` answers 10.
-- lacks range (heads-and-legs): one of the two counts of `parts` may be below 0, from −20 to −1: points
-  that a thing takes away. `parts-in-all` is the sum of both, at least 1. Example: 20 answers, 3 and −1, 24
-  points in all: 9 of the −1.
-- lacks range (heads-and-legs): things in sight. The scene may show, beside the one fence, one or more groups of
-  things of other kinds, now refused. `heads` and `parts-in-all` then count everything, in sight and
-  behind the fence; `parts` holds one entry for each kind in sight and for the two behind the fence, and the two
-  behind it are the kinds of `parts` that do not stand in sight. The things in sight and their parts come
-  off both totals, then the answer is found as now; every item in sight is read. Refused: kinds of
+  `of`; question members `{"of", "heads", "parts-in-all"}`, `heads` the things, 2 to 100, `parts-in-all` 1 to 1000;
+  givens `{"parts": [{"thing", "count"}]}`, the two kinds with different counts, each 1 to 100; reads the
+  fence; answers `{number}`; totals that no whole numbers of both make are not proved. Example: 30 tickets of
+  4 and of 10 coins, 180 coins: `{"of": {"card": "10"}, "heads": 30, "parts-in-all": 180}` answers 10.
+  Points taken away: one of the two counts, never both, may be from −20 to −1, and `parts-in-all` is the sum
+  of both, at least 1. Example: 20 answers, 3 and −1, 24 points in all: 9 of the −1.
+  Things in sight: the scene may show, beside the one fence, one or more groups of things of other kinds.
+  `heads` and `parts-in-all` then count everything, in sight and behind the fence; `parts` holds one entry
+  for each kind in sight, its count above 0, and for the two behind the fence, which are the kinds of `parts`
+  that do not stand in sight, at most 8 entries. The things in sight and their parts come
+  off both totals, then the answer is found as before; every item in sight is read. Refused: kinds of
   `parts` out of sight that are not exactly two or have as many parts each, a kind in sight that `parts`
   does not name, `of` in sight, fewer than 2 things left behind the fence.
   Example: 3 buses of 6 in sight, cars of 4 and bicycles of 2 behind, 12 things and 46 parts: 5 cars.
-- lacks question `two-kinds` (groups): the scene shows two holders, one of each size; so many holders like
+- `two-kinds` (groups): the scene shows two holders, one of each size; so many holders like
   them hold so many things in all; how many are like `of`; question members `{"of", "groups",
   "things-in-all"}`, `of` one of the two holders by its label or index, `groups` 2 to 100, `things-in-all` 3 to
   1000; givens none; reads both holders' items and labels; answers `{number}`, some of each. Refused: a
-  scene of any other number of holders, a holder with no label, two holders that hold the same
-  number, a fence, totals that no whole numbers of both make. Example: "big" with 5 strawberries, "small" with
+  scene of any other number of holders, a holder with no label, two with one label, two holders that hold the same
+  number, a fence. Totals that no whole numbers of both make are not proved. Example: "big" with 5 strawberries, "small" with
   3, `{"of": "big", "groups": 9, "things-in-all": 35}` answers 4.
 
 ## Not allowed

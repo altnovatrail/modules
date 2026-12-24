@@ -55,7 +55,7 @@ no real currency: a story town has coins of any whole number.
    digit by digit); 183 (stopped-early: the price of both, not what comes back); 433 (wrong-operation: added
    the coins and the price).
    Given: solver `coins`, `{"ask": "change", "buy": [{"good": 0, "count": 1}, {"good": 1, "count": 1}]}`,
-   givens none; number options. It needs the member `buy`; `change` with `price` 183 proves the last step today.
+   givens none; number options.
 2. **Difficulty 2.** "Hana buys the lantern with coins from this purse. No change comes back. She wants to give as few coins as she can. How many coins does she give?"
    Picture: `coins` — a lantern, price 60; a purse with 1 coin of 25, 3 coins of 20 and 4 coins of 5.
    Solution picture: `coins`, two groups with no holder: 20, 20, 20; and 25, 20, 5, 5, 5.
@@ -136,35 +136,35 @@ that comes back. For hidden coins, take away the coins you can see, and share wh
 - No question is read off the picture.
 
 ## Questions
-- `fewest-coins` (coins): the fewest coins that make a price exactly; question members `price` or `good`,
-  never both, `in`, a group, and `any: true` for as many of each number shown as needed, each coin once when it is left
-  out; givens none; reads the coins and the tag; answers `{number}`; a price they cannot make is refused.
-- `change` (coins): what comes back; question members `price` or `good` or, new, `buy`, and `paid`, or the
+- `fewest-coins` (coins): the fewest coins that make a price exactly; question members `price`, `good` or
+  `buy`, exactly one, `in`, a group, and `any: true` for as many of each number shown as needed, each coin once when it is left
+  out; givens none; reads the coins and the tag; answers `{number}`; a price they cannot make is not proved.
+- `change` (coins): what comes back; question members `price`, `good` or `buy`, exactly one, and `paid`, or the
   coins of `in` or of all the groups; givens none; reads the coins and the tags; answers `{number}`; money less
-  than the price is refused.
-- lacks member `buy` (coins), of `change`, `fewest-coins`, `missing-coin` and `cost`: the things bought, in place of `price` (of
+  than the price is not proved.
+- The member `buy` (coins), of `change`, `fewest-coins`, `missing-coin` and `cost`: the things bought, in place of `price` (of
   `total` in `missing-coin`) and `good`, exactly one of the three. A list of 1 to 3 entries `{"good": index or label, "count": 1 to 9}`, no good
   twice; the price is the sum of each tag × its count. It reads the tag of each good named. Refused: a tag that is
   no whole number, a good with `count` over 1 on the shelf (its tag is a pack's), a price above 1000. Example 1:
   tags 145 and 38, one of each, 250 paid, `change` answers 67.
-- lacks question `cost` (coins): what the things bought cost together; question member `buy` alone, as above;
+- `cost` (coins): what the things bought cost together; question member `buy` alone, as above;
   givens none; reads the tags; answers `{number}`; the scene needs goods and no groups. Tags 40 and 25,
   `{"ask": "cost", "buy": [{"good": 0, "count": 3}, {"good": 1, "count": 1}]}`: 145.
 - `missing-coin` (coins): the number on each coin that shows "?", one item of 1 to 5 coins, when the money is worth a
-  total; question members `total` or `good`, and `in`; givens none; reads every coin and the tag; answers
-  `{number}`; a worth that is no whole number is refused.
+  total; question members `total`, `good` or `buy`, exactly one, and `in`; givens none; reads every coin and the
+  tags; answers `{number}`; a worth that is no whole number is not proved.
 - `impossible-total` (target): which of the totals the options offer the darts cannot score, every dart
   hitting; question member `board`, left out for one board; givens `{"darts": 3}`, 1 to 4; reads the rings or
   zones; answers `{number}`; refused where none or two of the options cannot be scored.
-- lacks question `impossible-price` (coins): which of the prices the options offer the money cannot pay exactly;
+- `impossible-price` (coins): which of the prices the options offer the money cannot pay exactly;
   question members `in`, and `any: true`, as in `fewest-coins`; givens none; reads the coins of the group; the options
-  are at least two whole numbers from 1 to 1000; answers `{number}`, the one option that cannot be paid; not proved
+  are at least two different whole numbers from 1 to 1000 and nothing else; answers `{number}`, the one option that cannot be paid; not proved
   where none or two cannot; a coin of "?" is refused. Coins of 7 and 4, `any`, options 15, 17, 18, 22 and 25: 17.
-- lacks question `least-cost` (coins): the least money for exactly so many of one thing, sold one by one and in
+- `least-cost` (coins): the least money for exactly so many of one thing, sold one by one and in
   packs; question member `things`, 2 to 20; givens none; reads two or three goods, all of the same `thing`, each with
-  its own `count` and a tag for all its copies, each bought as many times as wished; answers `{number}`. Refused: goods
-  of two things, two goods of one `count`, a scene with money, a number no packs make, or one where more things cost
-  the same or less. A pencil for 12, 3 for 27, 4 for 35, `{"ask": "least-cost", "things": 6}`: 54, while a pack
+  its own `count` and a tag for all its copies, each bought as many times as wished; packs alone, with no single one, will do; answers `{number}`. Refused: goods
+  of two things, two goods of one `count`, a scene with money. Not proved: a number no packs make, or one where
+  more things cost the same or less. The packs stand close on the shelf, so the statement tells the size of each. A pencil for 12, 3 for 27, 4 for 35, `{"ask": "least-cost", "things": 6}`: 54, while a pack
   of 4 and two single ones cost 59.
 
 ## Not allowed
