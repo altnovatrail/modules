@@ -1,0 +1,77 @@
+# A task of On your own of the lesson remainders, written by hand on the widget kind line, the twin
+# of the topic's task remainders-animal-prints-strip: the widget draws the first twelve prints with no
+# numbers under them and the sign that the strip goes on, and the child draws with the pen for their
+# own count, which nothing checks, and taps an option beside the sheet. The scene proves the place of
+# the part that print 228 is like, and the option key maps the place to the animal; the fox stands
+# twice in the part, and its key is its first place. It writes no key of its scene: modules' gate
+# proves it.
+id: remainders-line-animal-prints
+statement:
+  - text: Rosa prints animals on a very long strip of paper. The picture shows the start of the strip. She keeps to this order all the way. Which animal is print number 228?
+givens:
+  - the animals keep to the same order all the way
+  - the question is about print number 228
+unknown: The animal of print number 228.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 12
+      first: 1
+      numbers: none
+      things:
+        fox: {picture: fox}
+        owl: {picture: owl}
+        duck: {picture: duck}
+        bear: {picture: bear}
+        frog: {picture: frog}
+      holds: [fox, owl, duck, fox, bear, frog, fox, owl, duck, fox, bear, frog]
+    operations: {}
+    goal:
+      pattern: {ask: thing, at: 228}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Bear, Duck, Fox, Frog, Owl]
+        check:
+          kind: choice
+          key: Frog
+          option_keys:
+            - {option: Bear, key: ["5"]}
+            - {option: Duck, key: ["3"]}
+            - {option: Fox, key: ["1"]}
+            - {option: Frog, key: ["6"]}
+            - {option: Owl, key: ["2"]}
+          trap_values:
+            - value: Fox
+              trap: no-rest-is-first
+              text: Does a new part start at this print?
+            - value: Duck
+              trap: wrong-rule
+              text: Look at what comes after each fox.
+            - value: Bear
+              trap: off-by-one
+              text: Count along the last part once more.
+            - value: Owl
+              trap: quotient-for-rest
+              text: Look for prints left over, not whole parts.
+    simpler_case: "Shapes stand in a row: star, moon, star, heart, then the same four again, and so on. Which shape is the 12th?"
+leading_question: Which animal comes after the first fox, and which comes after the second fox?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+  - draw
+class: count-what-is-left
+leak_phrases:
+  - the frog
+  - ends with a frog
+solution:
+  - text: "After the first fox comes an owl, but after the second fox comes a bear. So the part that repeats is fox, owl, duck, fox, bear, frog: 6 animals. 180 prints are 30 whole parts, and the other 48 prints are 8 whole parts. Nothing is left over, so print 228 is the last one of a part. The last animal of the part is the frog."
+skills:
+  primary:
+    - remainders
+band: grade-3
+difficulty: 3
