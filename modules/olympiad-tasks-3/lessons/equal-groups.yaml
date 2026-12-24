@@ -1,0 +1,380 @@
+# The lesson of the topic equal-groups of grade 3, written by hand in the form of grade 2's: the
+# Riddle on Nadia's boxes of crayons, the Key on her trays of buns and the Fork on boxes of pens,
+# all of the widget kind bars in its mode of strips — one bar for all the things, cut into equal
+# parts —, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on
+# the Riddle's crayons again. The child taps a number or a part of the bar, ringed by the program,
+# cuts the bar by the widget's own scissors, and tries in the tutor's panel what to do first; the
+# program judges each step by its expected marks, by the widget's state or by the option picked, at
+# once and with no AI; the pen is the child's own and nothing reads it. The Key and the Box lay two
+# scenes each: a bar of the groups told, then one bar of all the things to cut. A ring stays for its
+# stage, and the one on the number of all the things stands on no part of the second scene, so the
+# steps that ring there ignore the others. The scissors are hidden once the bar is cut. The scenes
+# of bars are those of the lesson among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver; the riddle's has no goal,
+# as its bar shows the crayons and not the jars, and so no key.
+id: equal-groups
+title: Groups in two steps
+skills: [equal-groups]
+class: count-equal-groups
+technique: draw-bars
+for_adult:
+  idea: "Such a task takes two steps. If the same things go into other bags, find how many there are in all first. If there are more or fewer of the same boxes, find what one box holds first. Then read the question again, and decide what the things left over do."
+  drawing:
+    text: "All the things are one bar. Cut it into full bags, and draw a small part at the end: what is left over. 36 = 5 + 5 + 5 + 5 + 5 + 5 + 5 + 1."
+  ask:
+    - What stays the same?
+    - What do you know now? What does the question ask?
+    - What happens to the ones left over?
+  mistakes:
+    - mistake: Adds the groups and the things, 4 and 9
+      say: “How many are on each tray?”
+    - mistake: Adds 4 pens for 4 more boxes
+      say: “How many pens are in one new box?”
+    - mistake: Stops at the first step
+      say: “Read the question once more.”
+    - mistake: Counts the full bags alone
+      say: “Where does the last bun go?”
+    - mistake: Slips in the times table
+      say: “Good way — check your times table.”
+  avoid:
+    - say at once whether to multiply or divide
+    - call what is left over “wrong”
+    - count for the child
+  game: Put pasta on 4 plates, 7 on each. How many cups do you need if a cup takes 5? How many of them are full? Check with your hands.
+  praise: The way, not the answer — “You found how many in all first.”
+segments:
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            strips:
+              bars:
+                - {id: boxes, label: "3 boxes", units: 3}
+              unit: 80
+              options:
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "83", label: "83"}
+                - {id: "240", label: "240"}
+        trays:
+          scene:
+            strips:
+              bars:
+                - {id: trays, label: "4 trays", units: 4}
+              unit: 9
+              braces:
+                - {over: trays, number: "?"}
+              options:
+                - {id: "9", label: "9"}
+                - {id: "13", label: "13"}
+                - {id: "32", label: "32"}
+                - {id: "36", label: "36"}
+            goal: {value: {}}
+          key: 36
+        bags:
+          scene:
+            strips:
+              bars:
+                - {id: buns, label: "36 buns", by: 5}
+              braces:
+                - {over: buns, number: 36}
+              options:
+                - {id: "7", label: "7"}
+                - {id: "8", label: "8"}
+                - {id: "9", label: "9"}
+                - {id: "35", label: "35"}
+            operations: {cut: {}}
+            goal: {pieces: {bar: buns, rest: true}}
+          key: 8
+        fork:
+          scene:
+            strips:
+              bars:
+                - {id: three, label: "3 boxes", units: 3}
+                - {id: seven, label: "7 boxes", units: 7}
+              braces:
+                - {over: three, number: 60}
+                - {over: seven, number: "?"}
+              options:
+                - {id: "20", label: "20"}
+                - {id: "64", label: "64"}
+                - {id: "140", label: "140"}
+                - {id: "420", label: "420"}
+            operations: {suppose: {}}
+            goal: {value: {}}
+          key: 140
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nadia has 3 boxes of crayons, 80 in each. All the crayons go into jars of 50. How many jars does she need?
+            instruction: Tap the number you think is right.
+            lines: [Nadia is getting ready for the school fair. How many jars? Just guess — there is no score.]
+            leading_question: How many crayons are in all 3 boxes?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [boxes]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "4 trays hold 9 buns each. Nadia puts all the buns into bags of 5. How many bags does she need?"
+            instruction: Tap how many buns there are in all.
+            lines: ["The buns only move from trays to bags: their number stays the same. Find it first."]
+            leading_question: There are 9 buns on each tray. How many are on 4 trays?
+            praise: "36 buns: 4 × 9. All of them go into bags."
+            view: {scene: trays, moves: []}
+            hint: {handle: highlight, arguments: {parts: [trays]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-9, option-13, option-32, option-36]
+              places:
+                - {place: option-36, mark: loop}
+              wrong:
+                - {place: option-13, mark: loop, trap: true, text: That is 4 and 9 added. But there are 9 buns on every tray.}
+                - {place: option-9, mark: loop, text: "9 is one tray. There are 4 trays."}
+                - {place: option-32, mark: loop, text: Good way. Check 4 × 9 once more.}
+              otherwise: "9 buns on each of 4 trays: how many in all?"
+          - stage: key
+            role: try
+            statement:
+              - text: "4 trays hold 9 buns each. Nadia puts all the buns into bags of 5. How many bags does she need?"
+            instruction: Tap the scissors once for each full bag.
+            lines: [Now all 36 buns are one bar. Each tap cuts off one bag of 5.]
+            leading_question: Each tap fills one bag. Are 5 buns still left?
+            praise: "7 full bags, 35 buns. And a small part is left."
+            view: {scene: bags, moves: [], hidden: [option-7, option-8, option-9, option-35]}
+            hint: {handle: highlight, arguments: {parts: [cut-buns]}}
+            state:
+              state: {cuts: {buns: 7}, chosen: null}
+              wrong:
+                - state: {cuts: {buns: 0}, chosen: null}
+                  text: "Tap the scissors: each tap cuts off a bag of 5."
+              otherwise: Enough buns for a full bag are still left. Cut on.
+          - stage: key
+            role: notice
+            statement:
+              - text: "4 trays hold 9 buns each. Nadia puts all the buns into bags of 5. How many bags does she need?"
+            instruction: Tap the part that is not a full bag.
+            lines: [Look at the parts. One of them is not like the others.]
+            leading_question: A full bag has 5 buns. Which part is smaller?
+            praise: Yes — 1 bun is left over, and it has no bag yet.
+            view: {scene: bags, moves: [{cut: {bar: buns, count: 7}}], hidden: [cut-buns, option-7, option-8, option-9, option-35]}
+            hint: {handle: highlight, arguments: {parts: [buns]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [buns-1, buns-2, buns-3, buns-4, buns-5, buns-6, buns-7, buns-rest]
+              others: ignored
+              places:
+                - {place: buns-rest, mark: loop}
+              otherwise: "That bag is full: it holds 5. Find the part that is smaller."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "4 trays hold 9 buns each. Nadia puts all the buns into bags of 5. How many bags does she need?"
+            instruction: Tap how many bags Nadia needs.
+            lines: ["Read the question again: all the buns go into bags. Count the bags."]
+            leading_question: Where does the last bun go?
+            praise: "8! 7 full bags, and one more for the last bun."
+            view: {scene: bags, moves: [{cut: {bar: buns, count: 7}}], hidden: [cut-buns]}
+            hint: {handle: highlight, arguments: {parts: [buns-rest]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-7, option-8, option-9, option-35]
+              others: ignored
+              places:
+                - {place: buns-rest, mark: loop}
+                - {place: option-8, mark: loop}
+              wrong:
+                - {place: option-7, mark: loop, trap: true, text: "7 bags are full — but the last bun needs a bag too."}
+                - {place: option-9, mark: loop, text: "9 is the buns on one tray. Count the bags."}
+                - {place: option-35, mark: loop, text: "35 is the buns in the full bags. How many bags?"}
+              otherwise: Count the full bags, then think of the last bun.
+          - stage: fork
+            statement:
+              - text: "3 boxes hold 60 pens, the same number in each. How many pens do 7 such boxes hold?"
+            instruction: Try each way in the tutor’s panel.
+            lines: ["What do you do first? Try a way, and look at the brace under 3 boxes: if it turns red, the way does not fit."]
+            leading_question: All the boxes are the same. What do you know about 3 of them?
+            view: {scene: fork, moves: [], hidden: [option-20, option-64, option-140, option-420]}
+            hint: {handle: highlight, arguments: {parts: [three]}}
+            fork:
+              options:
+                - text: There are 4 more boxes, so add 4
+                  move: {suppose: {asked: 64}}
+                  trap: true
+                  feedback: Then 7 boxes hold 64. But 3 boxes hold 60 already — the red brace does not fit.
+                - text: Find one box, and that is the answer
+                  move: {suppose: {asked: 20}}
+                  feedback: That is only one box. If 7 boxes hold 20, then 3 boxes cannot hold 60.
+                - text: Find one box, then take 7 such boxes
+                  move: {suppose: {unit: 20}}
+                  right: true
+                  feedback: "It fits: 20 in each box makes 60 in 3 boxes. Every box of the 7 is the same."
+          - stage: fork
+            statement:
+              - text: "3 boxes hold 60 pens, the same number in each. How many pens do 7 such boxes hold?"
+            instruction: Tap how many pens 7 boxes hold.
+            lines: ["The boxes are closed again. Find one box, then take 7 of them."]
+            leading_question: "3 boxes share 60 pens equally. How many are in one?"
+            praise: "140! One box holds 60 ÷ 3 = 20 pens, and 7 × 20 = 140."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [three]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-20, option-64, option-140, option-420]
+              places:
+                - {place: option-140, mark: loop}
+              wrong:
+                - {place: option-64, mark: loop, trap: true, text: That adds 4 pens. Add 4 whole boxes of pens instead.}
+                - {place: option-20, mark: loop, text: "20 is one box. How many pens do 7 boxes hold?"}
+                - {place: option-420, mark: loop, text: That takes 60 seven times. But 60 pens are 3 boxes already.}
+              otherwise: Find one box, then take 7 of them.
+  - task: equal-groups-bars-fish-into-big-tanks
+  - task: equal-groups-bars-goats-that-stay
+  - task: equal-groups-bars-camp-minibuses
+  - task: equal-groups-bars-carrots-for-how-many-days
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: compare-groups, label: How many times as many}, {id: equal-groups, label: "Groups, times and sharing"}, {id: legs-and-ears, label: Two kinds together}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Ben has 3 times as many cards as Ana. Together they have 48. How many has Ana?, signs: {class: compare-groups}}
+                  - {id: th1, text: "3 bags hold 8 nuts each. 4 friends share all the nuts equally. How many does each get?", signs: {class: equal-groups}}
+                  - {id: th2, text: Hens and goats have 10 heads and 28 legs. How many goats are there?, signs: {class: legs-and-ears}}
+            choose: {}
+            goal: {signs: {sign: class, is: equal-groups}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for equal groups that are put together and shared again.
+            praise: Yes! Equal bags, put together and shared again.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one says “3 times as many” — it is How many times as many.}
+                - {state: {chosen: [th2]}, text: That one has heads and legs of two animals — it is Two kinds together.}
+              otherwise: "Look again: where are equal groups put together and shared?"
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            strips:
+              bars:
+                - {id: boxes, label: "3 boxes", units: 3}
+              unit: 80
+              braces:
+                - {over: boxes, number: "?"}
+              options:
+                - {id: "83", label: "83"}
+                - {id: "240", label: "240"}
+                - {id: "320", label: "320"}
+            goal: {value: {}}
+          key: 240
+        jars:
+          scene:
+            strips:
+              bars:
+                - {id: crayons, label: "240 crayons", by: 50}
+              braces:
+                - {over: crayons, number: 240}
+              options:
+                - {id: "3", label: "3"}
+                - {id: "4", label: "4"}
+                - {id: "5", label: "5"}
+                - {id: "40", label: "40"}
+            operations: {cut: {}}
+            goal: {pieces: {bar: crayons, rest: true}}
+          key: 5
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Nadia has 3 boxes of crayons, 80 in each. All the crayons go into jars of 50. How many jars does she need?
+            instruction: Tap how many crayons there are in all.
+            lines: [The riddle’s crayons again! What do you find first?]
+            leading_question: There are 80 crayons in each box. How many are in 3 boxes?
+            praise: "240 crayons: 3 × 80. Now the jars."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [boxes]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-83, option-240, option-320]
+              places:
+                - {place: option-240, mark: loop}
+              wrong:
+                - {place: option-83, mark: loop, trap: true, text: That is 3 and 80 added. But there are 80 crayons in every box.}
+                - {place: option-320, mark: loop, text: That is 4 boxes. There are 3.}
+              otherwise: "80 crayons in each of 3 boxes: how many in all?"
+          - stage: box
+            statement:
+              - text: Nadia has 3 boxes of crayons, 80 in each. All the crayons go into jars of 50. How many jars does she need?
+            instruction: Tap the scissors once for each full jar.
+            lines: ["All the crayons are one bar now. Each tap fills a jar: 50, 100, …"]
+            leading_question: Each tap fills one jar. Are 50 crayons still left?
+            praise: "4 full jars: 50, 100, 150, 200. And 40 crayons are left."
+            view: {scene: jars, moves: [], hidden: [option-3, option-4, option-5, option-40]}
+            hint: {handle: highlight, arguments: {parts: [cut-crayons]}}
+            state:
+              state: {cuts: {crayons: 4}, chosen: null}
+              wrong:
+                - state: {cuts: {crayons: 0}, chosen: null}
+                  text: "Tap the scissors: each tap fills a jar of 50."
+              otherwise: Enough crayons for a full jar are still left. Cut on.
+          - stage: box
+            statement:
+              - text: Nadia has 3 boxes of crayons, 80 in each. All the crayons go into jars of 50. How many jars does she need?
+            instruction: Tap how many jars Nadia needs.
+            lines: [All the crayons go into jars. What do the ones left over need?]
+            leading_question: The last part is not a full jar. Do its crayons need a jar?
+            praise: "5! Now every crayon has a jar."
+            view: {scene: jars, moves: [{cut: {bar: crayons, count: 4}}], hidden: [cut-crayons]}
+            hint: {handle: highlight, arguments: {parts: [crayons-rest]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-4, option-5, option-40]
+              others: ignored
+              places:
+                - {place: option-5, mark: loop}
+              wrong:
+                - {place: option-4, mark: loop, trap: true, text: "4 jars are full — but the 40 crayons left need a jar too."}
+                - {place: option-3, mark: loop, text: "3 is the boxes. How many jars?"}
+                - {place: option-40, mark: loop, text: "40 is the crayons left over. How many jars?"}
+              otherwise: Count the full jars, then think of the crayons left.
+          - stage: box
+            lines: [Why 5? Tell your grown-up — or choose the reason.]
+            view: {scene: jars, moves: [{cut: {bar: crayons, count: 4}}], hidden: [cut-crayons]}
+            fork:
+              options:
+                - text: "4: there are 4 full jars"
+                  feedback: "4 jars are full. Where do the 40 crayons left go?"
+                - text: "5: 4 full jars, and one more for the 40 left"
+                  right: true
+                  feedback: "That’s it: find all of them, then share — and ask what is left over."
+                - text: "240: there are 240 crayons"
+                  feedback: "240 is the crayons. The question asks about jars."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: find all of them, then share — and ask what is left over."
