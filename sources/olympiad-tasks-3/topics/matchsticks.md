@@ -110,6 +110,7 @@ squares side by side have one stick between them, so take care that you do not c
 - `matchsticks`, `text`: a sum or a difference of two numbers, digits, +, − and =. A picture has room for
   spaces round the signs only where one number alone has two digits and one of them is a 1, "13 + 7 = 5"; else the
   text is written "17+6=33", and three numbers of two digits need a 1 among them. The options keep their spaces. No `marks` in the statement, for they show the stick that moves.
+  `wide: true` gives every 1 of a text a full cell; it is refused where the text has no 1.
 - `matchsticks`, `sticks` on the square grid: a row of 2 to 4 squares for how-many-matches; a board of at most 3
   by 3, or a figure of squares with steps, for count-squares and fewest-taken. A stick taken away is a `ghost`,
   at most two of them, and the statement says that a dashed line is an empty place.
@@ -134,7 +135,8 @@ squares side by side have one stick between them, so take care that you do not c
 - two sticks moved, a stick added or taken away in a sum, a stick laid across the = or broken;
 - a sum with two true answers by one stick, whether offered or not; numbers over 40 in it; 07 for 7; a simpler case that is a
   stick sum has one true answer too, and no gate looks: a script tries every move, for 5 + 3 = 6 has two;
-- a move that turns a 1 inside a number into a 7, as 31 into 37: its new stick has no clear place beside the digit before it;
+- a move that turns a 1 inside a number into a 7, as 31 into 37, unless the scene has `wide: true`: without it the new stick has no clear place beside the digit
+  before it;
 - an option that one stick also reaches and that is true;
 - "diamond", or a lone stick left in the figure that the statement does not speak of;
 - a shape count over 40, more than 12 small pieces but for a triangle of 4 rows, a board over 3 by 3;
