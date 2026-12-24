@@ -1,0 +1,76 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-block-tower-small-green: the widget lays
+# the four blocks and the tree's root grown with its first column, the bottom of the tower, and
+# keeps the rows of the red one's branch for the pen. It has no option and no move, so a touch on
+# the sheet goes to the pen, and nothing of the child's drawing is checked. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: enumeration-tree-block-tower-small-green
+statement:
+  - text: "Zuri has four blocks: a red, a blue, a yellow and a green one. For each tower she puts all four on top of one another. The green block is too small to stand at the bottom. How many different towers can she build?"
+givens:
+  - The blocks are red, blue, yellow and green.
+  - Every tower uses all four blocks.
+  - The green block never stands at the bottom.
+unknown: How many different towers of the four blocks Zuri can build.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      red: {shape: square, color: red}
+      blue: {shape: square, color: blue}
+      yellow: {shape: square, color: yellow}
+      green: {shape: square, color: green}
+    from: [red, blue, yellow, green]
+    pick: 4
+    ways: lists
+    rules:
+      - {who: green, is: not-at, place: left-end}
+    grows: [red, red.blue, red.blue.yellow, red.blue.green, red.yellow, red.yellow.blue, red.yellow.green, red.green, red.green.blue, red.green.yellow]
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["6", "9", "12", "18", "24"]
+        check:
+          kind: choice
+          key: "18"
+          option_keys:
+            - {option: "6", key: 6}
+            - {option: "9", key: 9}
+            - {option: "12", key: 12}
+            - {option: "18", key: 18}
+            - {option: "24", key: 24}
+          trap_values:
+            - value: "6"
+              trap: stopped-early
+              text: Another block can stand at the bottom too.
+            - value: "9"
+              trap: wrong-operation
+              text: Do not add the choices for each place.
+            - value: "12"
+              trap: missed-case
+              text: Try every other block at the bottom.
+            - value: "24"
+              trap: ignored-condition
+              text: Look again at the green block.
+    simpler_case: Lukas lays an apple, a pear and a plum in a row. The plum never lies first. In how many different orders can he lay the fruit?
+leading_question: Which place in the tower has a rule?
+techniques:
+  - grow-a-tree
+  - act-it-out
+class: count-the-ways
+leak_phrases:
+  - "18 towers"
+  - eighteen towers
+  - "3 × 6"
+solution:
+  - text: "The green block cannot stand at the bottom, so the red, the blue or the yellow one stands there. Put the red one at the bottom. The other three blocks can stand on it in any order: 3 × 2 × 1 = 6 towers. The blue and the yellow one at the bottom give 6 towers each in the same way. 3 × 6 = 18 towers."
+skills:
+  primary:
+    - enumeration
+band: grade-3
+difficulty: 2
