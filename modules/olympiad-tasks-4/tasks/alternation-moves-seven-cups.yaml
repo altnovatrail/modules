@@ -1,0 +1,59 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind moves, the
+# twin of the topic's task alternation-seven-cups-a-move, whose words it keeps: the widget draws
+# eight cups, five of them upright, and a log with the start in it. The log has a line more than the
+# answer asks, so that its length tells nothing. The child draws and writes with the pen, which
+# nothing checks, and taps an answer beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: alternation-moves-seven-cups
+statement:
+  - text: "Some of the cups on Sami's tray are upside down. In one move he has to turn over exactly 7 different cups. He may choose other cups in the next move. He wants all the cups to stand upright. What is the smallest number of moves he needs? If it can never be done, the answer is \"never\"."
+unknown: "The smallest number of moves until all the cups stand upright."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: moves
+  scene_schema: 1
+  scene:
+    things: {look: cup, count: 8, up: [1, 3, 4, 6, 8], turn: 7}
+    moves: [turn]
+    log: 6
+    goal: {up: 8}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4", "3", "5", "7", "never"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "4", key: 4}
+            - {option: "3", key: 3}
+            - {option: "5", key: 5}
+            - {option: "7", key: 7}
+            - {option: "never", key: unreachable}
+          trap_values:
+            - value: "4"
+              trap: odd-for-even
+              text: "How often must an upright cup be turned?"
+            - value: "3"
+              trap: wrong-rule
+              text: "The upright cups are turned over too."
+            - value: "7"
+              trap: first-found-not-best
+              text: "Look for a way with fewer moves."
+            - value: "never"
+              trap: few-tries-enough
+              text: "A few tries do not show that."
+    simpler_case: "Four cards lie on a table, two face up and two face down. In one move you turn over exactly 3 different cards. What is the smallest number of moves until all four lie face up?"
+leading_question: "How many cups does Sami leave alone in one move?"
+techniques: [odd-or-even, act-it-out]
+class: every-other-one
+leak_phrases:
+  - "five moves"
+  - "5 moves"
+solution:
+  - text: "There are 8 cups, so in each move just one cup is left alone. For each cup, the times it is turned and the times it is left alone add up to the number of moves. At the end each of the 5 upright cups must have been turned an even number of times, and each of the 3 others an odd number of times. First try an even number of moves. Then each upside-down cup is left alone an odd number of times, and each upright one an even number of times. 3 odd numbers and 5 even ones add up to an odd number. But one cup is left alone in each move, so they must add up to the number of moves, and that is even. This cannot be. So the number of moves is odd. Then each upright cup is left alone an odd number of times, so at least once. That takes at least 5 moves. And 5 are enough: leave each upright cup alone once. It is turned 4 times and stands upright again. The 3 others are turned 5 times and stand upright too. So he needs 5 moves."
+skills:
+  primary: [alternation]
+band: grade-4
+difficulty: 5

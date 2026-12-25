@@ -1,0 +1,59 @@
+# A task of On your own of the lesson alternation, written by hand on the widget kind moves, the
+# twin of the topic's task alternation-four-lamps-at-a-time, whose words it keeps: the widget draws
+# nine bulbs, the fifth of them lit, and a log with the start in it. Its first sentence alone is
+# another, as the widget draws bulbs and no circles. The child draws and writes with the pen, which
+# nothing checks, and taps an answer beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: alternation-moves-four-lamps
+statement:
+  - text: "Each lamp has a switch of its own. Yellow lamps are on and grey lamps are off. In one move Idris presses exactly 4 different switches, and those 4 lamps change. What is the smallest number of moves until all the lamps are on? If it can never be done, the answer is \"never\"."
+unknown: "The smallest number of moves until all the lamps are on."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: moves
+  scene_schema: 1
+  scene:
+    things: {look: lamp, count: 9, up: [5], turn: 4}
+    moves: [turn]
+    log: 4
+    goal: {up: 9}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "1", "4", "8", "never"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "1", key: 1}
+            - {option: "4", key: 4}
+            - {option: "8", key: 8}
+            - {option: "never", key: unreachable}
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: "Count the grey lamps once more."
+            - value: "4"
+              trap: first-found-not-best
+              text: "Look for a way with fewer moves."
+            - value: "8"
+              trap: wrong-rule
+              text: "One move changes four lamps at once."
+            - value: "never"
+              trap: few-tries-enough
+              text: "Which lamps can stay as they are?"
+    simpler_case: "Seven boxes stand on a shelf. One of them is open, and the others are shut. In one move you open or shut exactly 2 boxes. What is the smallest number of moves until all seven are open?"
+leading_question: "How many lamps are off now?"
+techniques: [draw, act-it-out]
+class: every-other-one
+leak_phrases:
+  - "two moves"
+  - "2 moves"
+solution:
+  - text: "8 lamps are off, and 1 lamp is on already. One move changes only 4 lamps, so 1 move is not enough for 8. In the first move Idris presses the switches of 4 grey lamps. In the second move he presses the switches of the other 4 grey lamps. The lamp that was on is left alone. 4 + 4 = 8, so all the lamps are on after 2 moves."
+skills:
+  primary: [alternation]
+band: grade-4
+difficulty: 2
