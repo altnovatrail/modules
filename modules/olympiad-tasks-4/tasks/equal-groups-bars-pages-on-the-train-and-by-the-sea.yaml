@@ -1,0 +1,72 @@
+# A task of On your own of the lesson equal-groups, written by hand on the widget kind bars, the
+# twin of the topic's task equal-groups-pages-on-the-train-and-by-the-sea: the widget draws the
+# train as three equal parts and the sea as eight, a part for a day, with 225 over what the sea has
+# more and the "?" under the sea. Its bars play no move: the child draws on the sheet for their own
+# work, nothing of it is checked, and the answer is an option tapped beside the sheet, the options
+# in rising order. It writes no key of its scene: modules' gate proves the scene by the kind solver
+# and maps the proof to the option whose option key it is.
+id: equal-groups-bars-pages-on-the-train-and-by-the-sea
+statement:
+  - text: "Eli reads the same number of pages every day of his holiday. First he spends 3 days on a train. Then he spends 8 days by the sea. By the sea he reads 225 pages more than on the train. How many pages does he read by the sea?"
+givens:
+  - "Eli reads the same number of pages every day"
+  - "He is on the train for 3 days"
+  - "He is by the sea for 8 days"
+  - "By the sea he reads 225 pages more"
+unknown: "How many pages Eli reads by the sea."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: train, label: Train, units: 3}
+        - {id: sea, label: Sea, units: 8}
+      braces:
+        - {more: sea, than: train, number: 225}
+        - {over: sea, number: "?"}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["36", "45", "135", "360", "600"]
+        check:
+          kind: choice
+          key: "360"
+          option_keys:
+            - {option: "36", key: 36}
+            - {option: "45", key: 45}
+            - {option: "135", key: 135}
+            - {option: "360", key: 360}
+            - {option: "600", key: 600}
+          trap_values:
+            - value: "36"
+              trap: lost-zero
+              text: "Is that enough for so many days?"
+            - value: "45"
+              trap: stopped-early
+              text: "That is one day by the sea."
+            - value: "135"
+              trap: stopped-early
+              text: "Those are the pages on the train."
+            - value: "600"
+              trap: wrong-operation
+              text: "Which days make the extra pages?"
+    simpler_case: "Tomo plants the same number of trees every day. In 5 days he plants 20 trees more than in 3 days. How many trees does he plant in 5 days?"
+leading_question: "How long is Eli on the train, and how long is he by the sea?"
+techniques:
+  - draw-bars
+  - one-first
+class: count-equal-groups
+leak_phrases:
+  - "360 pages"
+  - "three hundred and sixty"
+solution:
+  - text: "By the sea Eli has 8 − 3 = 5 days more than on the train. In these 5 days he reads the 225 extra pages, so in one day he reads 225 ÷ 5 = 45 pages. By the sea he reads for 8 days: 8 × 45 = 360. He reads 360 pages by the sea."
+skills:
+  primary:
+    - equal-groups
+band: grade-4
+difficulty: 3
