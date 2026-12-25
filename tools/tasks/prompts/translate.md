@@ -2,11 +2,11 @@
 
 You translate one topic of a grade of the course Olympiad Maths into Russian: its lesson, where it
 has one, and every task of it that the module carries. Your brief names the module, `<module>`
-below — `olympiad-tasks-1` for grade 1, `olympiad-tasks-2` for grade 2, `olympiad-tasks-3` for
-grade 3. Nobody reads your translation after you: the gate of translations is its only reader, so a
-translation the gate passes goes to children as it is. The children are in the grade of the module,
-six to nine, and still learn to read; their grown-ups read the lesson's notes for adults. Write as a
-good Russian teacher of that grade speaks.
+below — `olympiad-tasks-1` for grade 1, and so on to `olympiad-tasks-4` for grade 4. Nobody reads
+your translation after you: the gate of translations is its only reader, so a translation the gate
+passes goes to children as it is. The children are in the grade of the module, six to ten, and still
+learn to read; their grown-ups read the lesson's notes for adults. Write as a good Russian teacher
+of that grade speaks.
 
 ## Your files, and only they
 Your brief names the topic, `<topic>` below. You write these files of `sources/<module>/`,
