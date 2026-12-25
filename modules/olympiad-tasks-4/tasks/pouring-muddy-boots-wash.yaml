@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-muddy-boots-wash
+statement:
+  - text: Ilse washes muddy boots. She has a tap, a 7-litre blue jug, a 12-litre red jug and a 16-litre bucket, all empty. She fills the red jug, and then she fills the blue jug from it. She empties the blue jug into the bucket, and the rest of the red jug into the blue one. She fills the red jug again and fills up the bucket from it. Last, she fills up the blue jug from the red one. How many litres are left in the red jug?
+givens:
+  - The blue jug can hold 7 litres, the red jug 12 litres
+  - The bucket can hold 16 litres
+  - All three are empty at first
+unknown: How many litres the red jug holds after the seven moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: The blue jug gets some of that.
+            - value: "5"
+              trap: wrong-jug-emptied
+              text: That went into the blue jug.
+            - value: "9"
+              trap: stopped-early
+              text: That much goes into the bucket.
+            - value: "10"
+              trap: ignored-condition
+              text: The red jug filled up the bucket too.
+    simpler_case: Ivy has a box of 10 marbles. An empty cup has room for 5 marbles, and an empty bag for 3 marbles. She fills the cup from the box, and then she fills the bag from the box. How many marbles are left in the box?
+leading_question: How much is in each jug after the first two moves?
+techniques:
+  - log-moves
+  - draw
+leak_phrases:
+  - "1 litre"
+  - one litre
+  - "3 − 2"
+solution:
+  - text: "Write a line after every move. The red jug is full: 12 litres. It fills the blue jug with 7 litres, and 12 − 7 = 5 litres stay. The blue jug is emptied into the bucket, so the bucket holds 7 litres. The 5 litres go into the blue jug, and the red jug is empty. The red jug is filled again: 12 litres. The bucket has room for 16 − 7 = 9 litres more, so 12 − 9 = 3 litres stay in the red jug. The blue jug has room for 7 − 5 = 2 litres more, so 3 − 2 = 1 litre stays. There is 1 litre left in the red jug."
+  - picture: pictures/pouring-muddy-boots-wash-solution.png
+    alt: "3 vessels side by side with blue liquid: A, a blue jug that holds 7 l; B, a red jug that holds 12 l; C, a bucket that holds 16 l; the amount in each is written on it. At the start, A is empty, B is empty and C is empty. Step 1: an arrow from the tap into B, then an arrow from B into A; after them, A is full with 7 l, B holds 5 l and C is empty. Step 2: an arrow from A into C, then an arrow from B into A; after them, A holds 5 l, B is empty and C holds 7 l. Step 3: an arrow from the tap into B; after it, A holds 5 l, B is full with 12 l and C holds 7 l. Step 4: an arrow from B into C; after it, A holds 5 l, B holds 3 l and C is full with 16 l. Step 5: an arrow from B into A; after it, A is full with 7 l, B holds 1 l and C is full with 16 l."
+    width: 341
+    height: 781
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 3

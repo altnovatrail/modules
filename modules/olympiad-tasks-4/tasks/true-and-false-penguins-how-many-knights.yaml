@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-penguins-how-many-knights
+statement:
+  - text: Four penguins are talking about how many knights there are. Which penguin tells the truth?
+  - picture: pictures/true-and-false-penguins-how-many-knights.png
+    alt: "4 animals in a row, left to right: Zob, a penguin; Tib, a penguin; Gub, a penguin; Bip, a penguin. Each is a knight, who always tells the truth, or a liar, who always lies. Zob says: \"Exactly 2 of us are knights.\" Tib says: \"Exactly 1 of us is a knight.\" Gub says: \"Exactly 3 of us are knights.\" Bip says: \"None of us is a knight.\""
+    width: 424
+    height: 328
+unknown: Which penguin tells the truth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Zob
+          - Tib
+          - Gub
+          - Bip
+          - Nobody
+        check:
+          kind: choice
+          key: Tib
+          trap_values:
+            - value: Zob
+              trap: rule-unchecked
+              text: Then who is the other knight?
+            - value: Gub
+              trap: rule-unchecked
+              text: Would the other knights say the same?
+            - value: Bip
+              trap: trusted-a-liar
+              text: Could a knight say those words?
+            - value: Nobody
+              trap: one-clue-only
+              text: Then look at what Bip says.
+    simpler_case: "Ann and Ben each always tell the truth or always lie. Ann says, \"Neither of us tells the truth.\" Ben says, \"Just one of us tells the truth.\" Who tells the truth?"
+leading_question: Can two of the penguins both be right about the count?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Tib tells the truth
+  - Tib is the knight
+  - Tib is right
+  - the second penguin tells the truth
+solution:
+  - text: "The four penguins name four different counts, so no two of them can be right. There is at most one knight. Could there be no knight at all? Then Bip's words would be true, and Bip would be a knight. That cannot be. So there is exactly 1 knight. Tib says so, and Tib is right. Check the others: Zob says 2, Gub says 3 and Bip says none, and all three are wrong. Tib tells the truth."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 1

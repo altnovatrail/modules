@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-toy-trains-one-astray
+statement:
+  - text: Owen has twelve toy trains, each with a number. He sorts them into the parts of the picture by three signs. One train stands in a part that does not fit its number. Which number is on that train?
+  - picture: pictures/attributes-toy-trains-one-astray.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"odd\", a red circle \"more than 600\" and a green circle \"has a 5\", overlapping so that each two share a part and all three share the middle. In \"odd\" but outside \"more than 600\" and \"has a 5\": 371 and 409. In \"more than 600\" but outside \"odd\" and \"has a 5\": 842 and 704. In \"has a 5\" but outside \"odd\" and \"more than 600\": 352 and 561. In \"odd\" and \"more than 600\" but outside \"has a 5\": 917. In \"odd\" and \"has a 5\" but outside \"more than 600\": 135. In \"more than 600\" and \"has a 5\" but outside \"odd\": 650. In all three circles: 753. Outside every circle, in the box: 600 and 248."
+    width: 404
+    height: 393
+unknown: The number that stands in a part its signs do not fit.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "600"
+          - "352"
+          - "248"
+          - "561"
+          - "917"
+        check:
+          kind: choice
+          key: "561"
+          trap_values:
+            - value: "600"
+              trap: reversed-relation
+              text: No number is more than itself.
+            - value: "352"
+              trap: stopped-early
+              text: Look at every digit of this number.
+            - value: "248"
+              trap: neither-forgotten
+              text: A number may stand outside all the circles.
+            - value: "917"
+              trap: stopped-early
+              text: Check the third sign for this number too.
+    simpler_case: A tin is for numbers that are even and more than 30. Bo puts 48, 36, 24 and 52 in the tin. Which of these numbers must not be there?
+leading_question: Choose one circle. What must be true of every number inside it, and of every number outside it?
+techniques:
+  - mark-off
+leak_phrases:
+  - number 561
+  - "561 is in the wrong part"
+solution:
+  - text: "Check one circle at a time. More than 600: 842, 704, 917, 650 and 753 are inside. No other number is more than 600, and 600 itself is not. Has a 5: 352, 561, 135, 650 and 753 are inside, and no other number has a 5. Odd: 371, 409, 917, 135 and 753 are inside, and all are odd. But 561 is odd too, and it stands outside this circle. It belongs in the part for odd numbers with a 5. So the number on the train is 561."
+  - picture: pictures/attributes-toy-trains-one-astray-solution.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"odd\", a red circle \"more than 600\" and a green circle \"has a 5\", overlapping so that each two share a part and all three share the middle. In \"odd\" but outside \"more than 600\" and \"has a 5\": 371 and 409. In \"more than 600\" but outside \"odd\" and \"has a 5\": 842 and 704. In \"has a 5\" but outside \"odd\" and \"more than 600\": 352. In \"odd\" and \"more than 600\" but outside \"has a 5\": 917. In \"odd\" and \"has a 5\" but outside \"more than 600\": 135 and 561. In \"more than 600\" and \"has a 5\" but outside \"odd\": 650. In all three circles: 753. Outside every circle, in the box: 600 and 248."
+    width: 503
+    height: 497
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 3

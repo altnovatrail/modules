@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.reference.json:
+# edit the source and build again, never this file.
+id: pouring-ines-pets-wild-game
+statement:
+  - text: Ines is taking her three pets to a garden on the right bank of the river. Only Ines can row. Each sign shows two pets that start a wild game when Ines is not with them. They must never be left like that. The big picture shows where everyone stood at first. The list below it shows the two crossings made since then. Ines wants to make as few crossings as possible. Who crosses next?
+  - picture: pictures/pouring-ines-pets-wild-game.png
+    alt: "A river with two banks. On the left bank: Bop (a rabbit) and Mip (a hen). On the right bank: Ines (a girl, with an oar) and Fip (a dog). A boat that holds 2 is at the right bank. Only those with an oar can row, and the boat never crosses empty. The rules, on both banks after every crossing: Bop and Fip may not stay together without Ines. Fip and Mip may not stay together without Ines. The crossings so far: crossing 1 takes Ines to the left bank; crossing 2 takes Ines and Bop to the right bank."
+    width: 424
+    height: 450
+givens:
+  - Only Ines can row
+  - All of them want to be on the right bank
+  - The pets on a sign may not be together without Ines
+unknown: Who goes in the boat on the next crossing.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ines and Fip
+          - Ines
+          - Ines and Bop
+          - Ines and Mip
+          - Fip
+        check:
+          kind: choice
+          key: Ines and Fip
+          trap_values:
+            - value: Ines
+              trap: ignored-condition
+              text: Which pets would she leave together?
+            - value: Ines and Bop
+              trap: first-found-not-best
+              text: Then they stand as they stood before.
+            - value: Ines and Mip
+              trap: nobody-comes-back
+              text: On which bank is the boat now?
+            - value: Fip
+              trap: ignored-condition
+              text: Who can row the boat?
+    simpler_case: Kai has carried a kitten and a duckling into the garden. Now he must go back indoors for his tortoise. The kitten and the duckling may not be left together without him. The duckling has gone to sleep in the garden and must stay there. Which animal goes indoors with Kai?
+leading_question: On which bank is the boat now, and who is there with it?
+techniques:
+  - log-moves
+  - act-it-out
+  - try
+leak_phrases:
+  - Ines and Fip
+  - Fip goes back
+  - takes Fip back
+  - Fip and Ines
+solution:
+  - text: Write down who is on each bank after every crossing. At first Ines and Fip are on the right bank. In crossing 1 Ines rows to the left bank alone. In crossing 2 she brings Bop. Now Ines, Bop and Fip are on the right bank, and Mip is still on the left. Ines must fetch Mip. She cannot go alone, because Bop and Fip would start their game. If she takes Bop back, everyone stands as after crossing 1, and nothing is won. So she takes Fip back, and Bop stays alone on the right bank. Then she leaves Fip on the left bank and brings Mip, who may be with Bop. At the end she fetches Fip. Ines and Fip cross next.
+  - picture: pictures/pouring-ines-pets-wild-game-solution.png
+    alt: "A river with two banks. On the left bank: Bop (a rabbit) and Mip (a hen). On the right bank: Ines (a girl, with an oar) and Fip (a dog). A boat that holds 2 is at the right bank. Only those with an oar can row, and the boat never crosses empty. The rules, on both banks after every crossing: Bop and Fip may not stay together without Ines. Fip and Mip may not stay together without Ines. The crossings so far: crossing 1 takes Ines to the left bank; crossing 2 takes Ines and Bop to the right bank; crossing 3 takes Ines and Fip to the left bank; crossing 4 takes Ines and Mip to the right bank; crossing 5 takes Ines to the left bank; crossing 6 takes Ines and Fip to the right bank."
+    width: 424
+    height: 500
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 3

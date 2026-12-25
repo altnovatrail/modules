@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-team-sweeps-the-park
+statement:
+  - text: A team sweeps the paths of a park. Each helper starts at some point and sweeps one path after another. A helper never jumps to another place and never walks along a path that is swept already. Nobody else does either. At the end every path is clean. What is the smallest number of helpers that can do it?
+  - picture: pictures/paths-team-sweeps-the-park.png
+    alt: "12 points: A, B, C, D, E, F, G, H, I, J, K and L. 16 lines: between A and B; between A and E; between A and F; between B and C; between B and F; between C and D; between C and G; between D and G; between D and H; between E and I; between F and J; between G and K; between H and L; between I and J; between J and K; between K and L."
+    width: 530
+    height: 370
+unknown: The smallest number of helpers who can sweep every path once.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - helper
+            - helpers
+          trap_values:
+            - value: "1"
+              trap: line-twice
+              text: Did somebody walk along a swept path?
+            - value: "2"
+              trap: judged-by-look
+              text: Count the paths at every point.
+            - value: "3"
+              trap: line-twice
+              text: Is every path swept only once?
+            - value: "8"
+              trap: double-count
+              text: Each helper both starts and stops.
+    simpler_case: Yara paints three big letters T side by side. They do not touch each other. She goes over no line twice, and she lifts her brush only when she must. What is the smallest number of strokes she needs?
+leading_question: A helper goes once through a point where three paths meet. Is one of these paths still not swept?
+techniques:
+  - count-the-lines
+  - draw
+leak_phrases:
+  - "4 helpers"
+  - four helpers
+solution:
+  - text: "When a helper goes through a point, two paths there get swept. So where an odd number of paths meet, some helper must start or stop. Name the points from A to L, row by row. Three paths meet at A, B, C, D, F, G, J and K. Two paths meet at E, H, I and L. So there are eight points where a helper starts or stops. Each helper has one start and one stop, so at least 8 ÷ 2 = 4 helpers are needed. Four are enough. The first sweeps A, E, I, J, F, A, B. The second sweeps F, B, C, G. The third sweeps C, D, H, L, K, J. The fourth sweeps D, G, K. Then every path is swept once. The answer is 4."
+  - picture: pictures/paths-team-sweeps-the-park-solution.png
+    alt: "12 points: A, B, C, D, E, F, G, H, I, J, K and L. 16 lines: a blue between A and B; a blue between A and E; a blue between A and F; an orange between B and C; an orange between B and F; a green between C and D; an orange between C and G; a red between D and G; a green between D and H; a blue between E and I; a blue between F and J; a red between G and K; a green between H and L; a blue between I and J; a green between J and K; a green between K and L."
+    width: 554
+    height: 394
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 5

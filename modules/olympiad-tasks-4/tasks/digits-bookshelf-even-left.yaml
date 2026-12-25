@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-bookshelf-even-left
+statement:
+  - text: Seven books stand in a row on a shelf, and each one has one of these cards on its back. Rafi pulls out three books. He pushes the others together in the same order. Their four cards make an even number. What is the largest number they can make?
+  - picture: pictures/digits-bookshelf-even-left.png
+    alt: A row of 7 cards, left to right worth 3, 7, 5, 8, 6, 9 and 1. Every card lies face up.
+    width: 514
+    height: 142
+unknown: The largest even number the four cards left can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7586"
+          trap_values:
+            - value: "3758"
+              trap: missed-case
+              text: Could another even card stand last?
+            - value: "8691"
+              trap: ignored-condition
+              text: Is this number even?
+            - value: "7869"
+              trap: last-place-first
+              text: Do not just drop the smallest cards.
+            - value: "9876"
+              trap: ignored-condition
+              text: Did the books keep their order?
+    simpler_case: Five cups stand in a row with the digits 2, 6, 3, 4 and 7. Two of them are taken away, and the others keep their order. They make an even three-digit number. What is the largest number they can make?
+leading_question: How many cards must stay in front of the last card of the new number?
+techniques:
+  - last-digit-first
+  - first-place-first
+  - try
+leak_phrases:
+  - "7586"
+  - seven thousand five hundred and eighty-six
+  - "7, 5, 8 and 6"
+solution:
+  - text: An even number ends in an even digit, so 8 or 6 is the last card. Three cards must stay in front of it. Try both. In front of 8 there are only 3, 7 and 5, so the number is 3758. In front of 6 there are 3, 7, 5 and 8, and one of them goes. Without the 3 the number starts with 7, and that is 7586. Without any other card it starts with 3. So the largest number is 7586.
+  - picture: pictures/digits-bookshelf-even-left-solution.png
+    alt: A row of 4 cards, left to right worth 7, 5, 8 and 6. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 5

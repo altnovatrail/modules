@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-robot-forward-and-back
+statement:
+  - text: The robot Fip walks along a path of numbered tiles. It starts on tile 0. Its first move is 7 tiles forward, and its second move is 3 tiles back. Then come 7 tiles forward again, 3 tiles back again, and so on. On which tile does Fip stand after 61 moves?
+givens:
+  - Fip starts on tile 0.
+  - first 7 tiles forward, then 3 tiles back, and so on
+  - "61 moves"
+unknown: The tile where Fip stands after 61 moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "127"
+          trap_values:
+            - value: "120"
+              trap: off-by-one
+              text: The robot still has one move to make.
+            - value: "124"
+              trap: off-by-one
+              text: That is where one move more ends.
+            - value: "244"
+              trap: wrong-rule
+              text: How far on do two moves bring it?
+            - value: "427"
+              trap: wrong-rule
+              text: The robot walks back too.
+    simpler_case: An ant climbs up a stick. First it goes 5 cm up, then it slips 1 cm back, then 5 cm up again, 1 cm back again, and so on. How many cm up is it after its 5th move?
+leading_question: Is the 61st move forward or back?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+  - make-a-table
+leak_phrases:
+  - tile 127
+  - one hundred and twenty-seven
+solution:
+  - text: "Take the moves two at a time. 7 forward and 3 back bring Fip 7 − 3 = 4 tiles on. In 60 moves this happens 60 ÷ 2 = 30 times, so Fip stands on tile 30 × 4 = 120. The next move, the 61st, goes forward again, because every odd move does. 120 + 7 = 127, so Fip stands on tile 127."
+  - picture: pictures/patterns-robot-forward-and-back-solution.png
+    alt: "6 things in a row, from left to right: a card \"7\" (1), a card \"4\" (2), a card \"11\" (3), a card \"8\" (4), a card \"15\" (5), a card \"12\" (6)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 4

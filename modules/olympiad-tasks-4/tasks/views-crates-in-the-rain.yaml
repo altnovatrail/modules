@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-crates-in-the-rain
+statement:
+  - text: Crates stand close together in a yard, with no gaps. Rain wets the top and the four sides of the whole stack. The blue sides in the picture are wet. The ground under the stack stays dry, so the bottom is dry too. How many crates have exactly two wet faces?
+  - picture: pictures/views-crates-in-the-rain.png
+    alt: "Blocks on a table; x runs to the right, y toward the front and z up, each block from its back left corner at the bottom. On the table: a blue block 5 wide, 4 deep and 4 high at (0, 0, 0), ruled into cubes of side 1, painted on the top, front, back, left and right, the other faces plain white."
+    width: 428
+    height: 464
+givens:
+  - The top and the four sides are wet
+  - The bottom is dry
+unknown: How many crates have just two wet faces when the bottom is dry.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "22"
+          units:
+            - crate
+            - crates
+          trap_values:
+            - value: "10"
+              trap: stopped-early
+              text: Look down the upright edges too.
+            - value: "18"
+              trap: missed-case
+              text: Look at the lowest corner crates again.
+            - value: "19"
+              trap: counted-only-seen
+              text: The picture hides one upright edge.
+            - value: "28"
+              trap: ignored-condition
+              text: The bottom of the stack is dry.
+    simpler_case: A foam block is 3 small cubes wide, 3 deep and 2 high. Ines paints its top and its four sides green, but not the bottom. Then she cuts it into the small cubes. How many of them have exactly two green faces?
+leading_question: Does a corner crate on the ground get as wet as a corner crate at the top?
+techniques:
+  - sort-by-place
+  - layer-by-layer
+  - point
+leak_phrases:
+  - "22 crates"
+  - twenty-two
+solution:
+  - text: "A crate has two wet faces where two wet sides meet, but not at the top corners, where three meet. Go round the top first. Between the corners there are 3 crates at the front, 3 at the back, 2 on the left and 2 on the right: 3 + 3 + 2 + 2 = 10. Now go down the 4 upright edges. Each is 4 crates high. The top one has three wet faces, so it does not count. The other 3 have two wet faces. The lowest one counts too, since its bottom is dry. That is 4 × 3 = 12. 10 + 12 = 22. So 22 crates have exactly two wet faces."
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 4

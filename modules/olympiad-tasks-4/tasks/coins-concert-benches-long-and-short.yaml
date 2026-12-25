@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-concert-benches-long-and-short
+statement:
+  - text: Kenji puts out benches for a concert. A long bench seats 6 people and a short bench seats 3. He has plenty of both. The concert is for 42 people, and every seat must be taken. Kenji may use one kind of bench or both. It matters only how many benches of each kind he puts out. How many different ways are there?
+givens:
+  - a long bench seats 6 people
+  - a short bench seats 3 people
+  - plenty of both benches
+  - "42 people, and every seat is taken"
+  - one kind of bench or both
+unknown: How many ways there are to seat everyone with no empty seat.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "7"
+              trap: missed-case
+              text: Check the ways with one kind alone.
+            - value: "14"
+              trap: double-count
+              text: It does not matter which bench comes first.
+            - value: "2"
+              trap: stopped-early
+              text: Mix the long and the short benches too.
+            - value: "21"
+              trap: counted-items-not-values
+              text: Count the ways, not the benches.
+    simpler_case: Mira packs 12 buns into big boxes for 4 buns and small boxes for 2 buns. Every box must be full. She may use one kind of box or both. It matters only how many boxes of each kind she uses. How many different ways are there?
+leading_question: If Kenji takes one long bench away, how many people need new seats?
+techniques:
+  - largest-coin-first
+  - make-a-table
+leak_phrases:
+  - eight ways
+  - "8 ways"
+  - eight different
+solution:
+  - text: "Start with as many long benches as you can: 42 ÷ 6 = 7, and nobody is left without a seat. Now take one long bench away. Its 6 people need two short benches, because 3 + 3 = 6. You can do this again and again, until no long bench is left. So there can be 7, 6, 5, 4, 3, 2, 1 or 0 long benches, and the short benches always fill the rest exactly. For each number of long benches only one number of short benches fits, so there are no other ways. The picture shows the first three ways, with 6 for a long bench and 3 for a short one. In all there are 8 ways."
+  - picture: pictures/coins-concert-benches-long-and-short-solution.png
+    alt: "Group 1: 7 yellow coins of 6. Group 2: 6 yellow coins of 6 and 2 yellow coins of 3. Group 3: 5 yellow coins of 6 and 4 yellow coins of 3."
+    width: 466
+    height: 254
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 1

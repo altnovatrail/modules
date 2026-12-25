@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-funny-ticket-machine
+statement:
+  - text: A funny machine gives out tickets with numbers on them. It makes each number from the one before, always in the same way. The cards show the first four tickets. What number is on the sixth ticket?
+  - picture: pictures/patterns-funny-ticket-machine.png
+    alt: "4 things in a row, from left to right: a card \"5\", a card \"15\", a card \"45\", a card \"135\"."
+    width: 286
+    height: 76
+givens:
+  - The cards show the first four tickets.
+  - The machine always works in the same way.
+unknown: The number on the sixth ticket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1215"
+          trap_values:
+            - value: "270"
+              trap: wrong-rule
+              text: How many times as large is each number?
+            - value: "315"
+              trap: wrong-rule
+              text: Look at how the steps change.
+            - value: "405"
+              trap: off-by-one
+              text: That is the ticket just before.
+            - value: "3645"
+              trap: off-by-one
+              text: That is one ticket too far.
+    simpler_case: "Esra writes four numbers in a row: 1, 4, 16, 64. She goes on in the same way. What number does she write next?"
+leading_question: Is the step from one card to the next always the same?
+techniques:
+  - look-for-pattern
+leak_phrases:
+  - one thousand two hundred and fifteen
+  - number 1215
+solution:
+  - text: "From 5 to 15 is 10 more, from 15 to 45 is 30 more and from 45 to 135 is 90 more. The steps get larger and larger, so ask how many times as large each number is. 3 × 5 = 15, 3 × 15 = 45 and 3 × 45 = 135: each number is 3 times the one before. The fifth ticket is 3 × 135 = 405, and the sixth is 3 × 405 = 1215."
+  - picture: pictures/patterns-funny-ticket-machine-solution.png
+    alt: "6 things in a row, from left to right: a card \"5\" (1), a card \"15\" (2), a card \"45\" (3), a card \"135\" (4), a card \"405\" (5), a card \"1215\" (6)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 2

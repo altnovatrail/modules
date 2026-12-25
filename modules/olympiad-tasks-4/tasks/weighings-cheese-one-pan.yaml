@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-cheese-one-pan
+statement:
+  - text: Petra sells cheese at the market. She has only the three weights in the picture, marked in grams. She puts one, two or all three of them on the right pan. Then she puts cheese on the left pan until the pans are level. She never puts a weight next to the cheese. How many different amounts of cheese can she weigh out in one weighing?
+  - picture: pictures/weighings-cheese-one-pan.png
+    alt: "A balance with 3 weights, each marked in grams: on the left pan, nothing; on the right pan, nothing; beside the balance, weights of 30 g, 40 g and 70 g. The pans are level."
+    width: 332
+    height: 258
+givens:
+  - one of each weight
+  - weights stand on the right pan only
+unknown: How many different amounts of cheese she can weigh out.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - amount
+            - amounts
+          trap_values:
+            - value: "7"
+              trap: double-count
+              text: Do two ways give the same amount?
+            - value: "3"
+              trap: stopped-early
+              text: "Go on: put more weights on together."
+            - value: "5"
+              trap: missed-case
+              text: Try all the weights at once too.
+            - value: "4"
+              trap: missed-case
+              text: Try the weights two at a time too.
+    simpler_case: Arjun weighs out rice with two weights, and each of them is 5 kg. He puts one or both of them on the right pan, and rice on the left pan until the pans are level. How many different amounts of rice can he weigh out in one weighing?
+leading_question: How can you go through all the ways to choose the weights and leave none out?
+techniques:
+  - make-a-table
+leak_phrases:
+  - six amounts
+  - "6 amounts"
+  - six
+solution:
+  - text: "List the amounts in order. One weight gives 30, 40 and 70 g. Two weights give 30 + 40 = 70, 30 + 70 = 100 and 40 + 70 = 110 g. All three give 30 + 40 + 70 = 140 g. That makes 7 ways. But 70 g comes two times: from the 70 g weight alone, and from 30 g and 40 g together. The different amounts are 30, 40, 70, 100, 110 and 140 g. There are no other ways to choose the weights. So she can weigh out 6 amounts."
+  - picture: pictures/weighings-cheese-one-pan-solution.png
+    alt: "A balance with 3 weights, each marked in grams: on the left pan, a piece of cheese with a label reading 70 g; on the right pan, weights of 30 g and 40 g; beside the balance, a weight of 70 g. The pans are level."
+    width: 332
+    height: 258
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 3

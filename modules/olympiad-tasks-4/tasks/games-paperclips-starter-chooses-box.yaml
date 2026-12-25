@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.reference.json:
+# edit the source and build again, never this file.
+id: games-paperclips-starter-chooses-box
+statement:
+  - text: Mila and Jonah play with one box of paperclips. In turn, each takes 1 or 2 paperclips out of it. Whoever takes the last paperclip wins, and both play as well as they can. Mila takes first, and she may choose the box. The boxes hold 63, 66, 74, 75 and 84 paperclips. Only one of them lets Mila be sure to win. How many paperclips are in that box?
+givens:
+  - Each turn takes 1 or 2 paperclips
+  - Whoever takes the last paperclip wins
+  - Mila takes first
+  - The boxes hold 63, 66, 74, 75 and 84
+unknown: How many paperclips are in the box that lets Mila be sure to win.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "74"
+          units:
+            - paperclip
+            - paperclips
+          trap_values:
+            - value: "63"
+              trap: own-turn-only
+              text: Jonah answers each move. Think of both.
+            - value: "66"
+              trap: reversed-relation
+              text: Is this box good for Mila or Jonah?
+            - value: "75"
+              trap: reversed-relation
+              text: Mila takes first. Who does this box help?
+            - value: "84"
+              trap: own-turn-only
+              text: Look at what both take, not one player.
+    simpler_case: Ivy and Kai take 1, 2 or 3 nuts from a bowl in turn. Whoever takes the last nut wins. Both play as well as they can. Ivy takes first. She may choose a bowl of 8, 10 or 12 nuts. From which bowl can she be sure to win?
+leading_question: Near the end of the game, from which numbers of paperclips can a player take them all at once?
+techniques:
+  - leave-a-bad-number
+  - look-for-pattern
+  - work-backwards
+leak_phrases:
+  - box with 74
+  - seventy-four
+  - leaves 72
+  - shared equally by 3
+solution:
+  - text: "Begin at the end of the game. If 3 paperclips are left on Jonah's turn, he cannot take them all, and Mila takes whatever he leaves. So 3 is bad for the player whose turn it is. With 6 it is the same: one player takes 1 or 2, the other takes enough to make 3 together, and 3 are left. In this way every number that can be shared equally by 3 is bad for the player whose turn it is. Mila takes first, so such a box is bad for her: 63 = 21 × 3, 66 = 22 × 3, 75 = 25 × 3 and 84 = 28 × 3. But 74 is 72 and 2 more, and 72 = 24 × 3. Mila takes 2 and leaves 72 to Jonah. After that, whatever he takes, she makes it 3 together, and so she takes the last one. The box holds 74 paperclips."
+  - picture: pictures/games-paperclips-starter-chooses-box-solution.png
+    alt: A pile of 3 paperclips. A move takes 1 or 2 paperclips from the pile. Whoever takes the last paperclip wins. Jonah and Mila take turns; Jonah moves first.
+    width: 404
+    height: 183
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 3

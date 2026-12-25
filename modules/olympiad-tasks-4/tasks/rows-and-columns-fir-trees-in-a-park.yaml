@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-fir-trees-in-a-park
+statement:
+  - text: In a park 25 fir trees stand in five rows and five columns. Their heights are whole metres, from 1 to 5. Trees of the same height never stand in the same row or column. A number at the edge tells how many trees of its line you see from there. A tall tree hides all the smaller ones behind it. How tall is the tree at the question mark, in metres?
+  - picture: pictures/rows-and-columns-fir-trees-in-a-park.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: ?, empty, empty, empty, empty. Row 4 from the left: empty, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, empty. Numbers outside the grid: above the columns, from the left, none, 5, none, none, none; on the left of the rows, from the top, none, 4, 3, none, none."
+    width: 401
+    height: 402
+givens:
+  - The trees of a row or a column are 1 to 5 metres tall, all different
+  - A number at the edge tells how many trees you see from there
+  - A tall tree hides all the smaller ones behind it
+unknown: The height of the tree at the question mark in metres.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - metre
+            - metres
+          trap_values:
+            - value: "1"
+              trap: half-checked
+              text: Look at the row just above as well.
+            - value: "3"
+              trap: ignored-condition
+              text: The next tree here is that tall already.
+            - value: "4"
+              trap: one-clue-only
+              text: From there you would see too few trees.
+            - value: "5"
+              trap: reversed-relation
+              text: The tallest in front hides all the others.
+    simpler_case: Four poles are 6, 7, 8 and 9 metres tall and stand in a row. The second pole from the left is 7 metres tall. From the left end you see exactly three poles. How many metres tall is the first pole from the left?
+leading_question: Which number at the edge says that you see a whole line of trees?
+techniques:
+  - start-where-one-fits
+  - chain
+  - try
+leak_phrases:
+  - two metres
+  - "2 metres tall"
+solution:
+  - text: Look down the second column from the top. You see all five trees, so they are 1, 2, 3, 4 and 5 metres tall from the top. So the second tree of the second row is 2 metres tall, and the second tree of the third row is 3 metres tall. In the second row you see four trees from the left. A first tree of 3 metres or more hides the tree of 2 metres, and you see three trees at most. So the first tree there is 1 metre tall. In the third row you see three trees from the left. A first tree of 4 or 5 metres leaves two at most. So the first tree is 1 or 2 metres tall. The first column has its tree of 1 metre in the second row. So the tree at the question mark is 2 metres tall.
+  - picture: pictures/rows-and-columns-fir-trees-in-a-park-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 1, 4, 2, 5. Row 2 from the left: 1, 2, 3, 5, 4. Row 3 from the left: 2, 3, 5, 4, 1. Row 4 from the left: 5, 4, 2, 1, 3. Row 5 from the left: 4, 5, 1, 3, 2. Numbers outside the grid: above the columns, from the left, none, 5, none, none, none; on the left of the rows, from the top, none, 4, 3, none, none."
+    width: 401
+    height: 402
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 4

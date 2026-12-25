@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-bus-with-six-stops
+statement:
+  - text: A bus sets off with 20 people. At the next six stops 14, 11, 8, 5, 3 and 2 people get on or off. At each stop they all get on, or they all get off. The driver has forgotten which it was at each stop. Which of these can be the number of people on the bus now?
+givens:
+  - the bus sets off with 20 people
+  - at the six stops 14, 11, 8, 5, 3 and 2 people get on or off
+  - at each stop they all get on, or they all get off
+unknown: Which number of people can be on the bus now.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "37"
+          units:
+            - person
+            - people
+          trap_values:
+            - value: "24"
+              trap: odd-for-even
+              text: Is the sum odd if everybody gets on?
+            - value: "71"
+              trap: ignored-condition
+              text: Suppose everybody got on. How many is that?
+            - value: "61"
+              trap: wrong-rule
+              text: How much does one changed stop take away?
+            - value: "40"
+              trap: odd-for-even
+              text: Change one stop. Is the number still odd?
+    simpler_case: A lift stands on floor 10. Then it goes 4 floors, 3 floors and 1 floor, each time up or down. After that it stands on floor 11, 13 or 16. On which of these floors is it?
+leading_question: How many people are on the bus if they got on at every stop?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - thirty-seven
+  - "37 people"
+solution:
+  - text: "First let everybody get on: 20 + 14 + 11 + 8 + 5 + 3 + 2 = 63 people. Now change one stop, say the last: 2 people get off, not on. Then those 2 are not added, and 2 more are taken away, so the number falls by 2 × 2 = 4. A changed stop always takes away twice its people, and that is an even number. 63 is odd, so the number stays odd, whatever stops you change. That rules out 24 and 40. 71 is more than 63. The smallest change takes away 4, so after 63 the next number is 59, and 61 cannot be. 37 is 63 − 26, so people with the sum 26 ÷ 2 = 13 must get off, for example at the stops with 8 and 5: 20 + 14 + 11 − 8 − 5 + 3 + 2 = 37. So there can be 37 people on the bus."
+  - picture: pictures/alternation-bus-with-six-stops-solution.png
+    alt: "7 things in a row, from left to right: a card \"20\", a card \"+14\", a card \"+11\", a card \"−8\", a card \"−5\", a card \"+3\", a card \"+2\"."
+    width: 456
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 4

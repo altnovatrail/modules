@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-long-skateboard-ride
+statement:
+  - text: Zane wants to ride his skateboard from A to B, and he is in no hurry. He keeps to the streets and never passes a barrier. He comes to no crossing twice. His ride is the longest one that he can find like that. How many sides of blocks long is it?
+  - picture: pictures/paths-long-skateboard-ride.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 3) and B at (4, 1). The streets between (4, 1) and (4, 2); and between (2, 1) and (3, 1); and between (1, 2) and (2, 2) are closed, with a barrier."
+    width: 256
+    height: 192
+unknown: The length of the longest ride from A to B that comes to no crossing twice.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - side
+            - sides
+          trap_values:
+            - value: "5"
+              trap: ignored-condition
+              text: That is the shortest ride, not the longest.
+            - value: "7"
+              trap: first-found-not-best
+              text: Can the ride have more turns?
+            - value: "9"
+              trap: first-found-not-best
+              text: Which crossings has he not come to?
+            - value: "10"
+              trap: off-by-one
+              text: Count the sides of the blocks again.
+    simpler_case: Seven flat stones lie close together in a pond. A frog sits on one of them. It can hop from any stone to any other, but it comes to no stone twice. What is the largest number of hops it can make?
+leading_question: Each time Zane rides along one side of a block, what does he come to?
+techniques:
+  - mark-off
+  - draw
+leak_phrases:
+  - "11 sides"
+  - eleven sides
+  - every crossing once
+solution:
+  - text: "The streets meet in 3 rows of 4 crossings, so there are 3 × 4 = 12 crossings. Each side of a block brings Zane to a new crossing, because he comes to none twice. He begins at one of the 12, so he can come to at most 11 more. His ride has at most 11 sides. Now look for a ride through every crossing. The barriers leave only one: up 2, right 1, down 2, right 2, up 1, left 1, up 1, right 1. That is 2 + 1 + 2 + 2 + 1 + 1 + 1 + 1 = 11 sides, and no ride can be longer. The answer is 11."
+  - picture: pictures/paths-long-skateboard-ride-solution.png
+    alt: "A grid of streets round 3 by 2 square blocks, 4 crossings across and 3 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 3) and B at (4, 1). The streets between (4, 1) and (4, 2); and between (2, 1) and (3, 1); and between (1, 2) and (2, 2) are closed, with a barrier. A route is drawn along the streets through (1, 3), (1, 2), (1, 1), (2, 1), (2, 2), (2, 3), (3, 3), (4, 3), (4, 2), (3, 2), (3, 1), (4, 1)."
+    width: 256
+    height: 192
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 3

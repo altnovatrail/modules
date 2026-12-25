@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.tasks.json:
+# edit the source and build again, never this file.
+id: working-backwards-tram-two-stops-off-and-on
+statement:
+  - text: A tram leaves the station. At the first stop half of the passengers get off, and then 6 new ones get on. At the second stop half of the passengers in the tram get off, and then 9 new ones get on. Now 30 passengers are in the tram. How many passengers were in it when it left the station?
+givens:
+  - "First stop: half get off, 6 get on"
+  - "Second stop: half get off, 9 get on"
+  - "30 passengers are in the tram now"
+unknown: How many passengers were in the tram when it left the station.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "72"
+          units:
+            - passenger
+            - passengers
+          trap_values:
+            - value: "42"
+              trap: stopped-early
+              text: One more stop is still to undo.
+            - value: "96"
+              trap: half-and-more-swapped
+              text: New passengers got on last. Undo that first.
+            - value: "120"
+              trap: skipped-a-step
+              text: Think of the people who got on too.
+            - value: "168"
+              trap: not-undone
+              text: Before they got on, were there fewer people?
+    simpler_case: Half of the ducks on a pond swim away, and then 3 new ducks come. Later half of the ducks there swim away, and then 3 new ducks come. Now 8 ducks are on the pond. How many ducks were there at first?
+leading_question: "At the second stop, what happened last: people got off or people got on?"
+techniques:
+  - work-backwards
+  - draw
+  - try
+leak_phrases:
+  - "72 passengers"
+  - seventy-two
+solution:
+  - text: "Go back from the second stop. The 9 new passengers got on last, so take them off first: 30 − 9 = 21. That is the half that stayed, so 21 × 2 = 42 passengers came to the second stop. Now the first stop. Take off the 6 new passengers: 42 − 6 = 36. That is the half that stayed there, so 36 × 2 = 72. Check: 72, then 36, then 42, then 21, then 30. When the tram left the station, 72 passengers were in it."
+  - picture: pictures/working-backwards-tram-two-stops-off-and-on-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 72 goes in; first a box that divides by 2 (÷2), and the tile after it shows 36; then a box that adds 6 (+6), and the tile after it shows 42; then a box that divides by 2 (÷2), and the tile after it shows 21; then a box that adds 9 (+9); 30 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 444
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 3

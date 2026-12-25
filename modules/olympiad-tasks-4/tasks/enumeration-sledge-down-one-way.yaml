@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-sledge-down-one-way
+statement:
+  - text: Kofi sledges from the mountain down to the house. Every road on the map goes only one way, and the arrows show which. In how many different ways can he get to the house?
+  - picture: pictures/enumeration-sledge-down-one-way.png
+    alt: "A map with 8 places: M (mountain), a, b, c, T (tree), N (tent), d, H (house). 13 roads: from M to T, one way only; from M to a, one way only; from a to T, one way only; from M to b, one way only; from b to T, one way only; from M to N, one way only; from M to c, one way only; from c to N, one way only; from T to N, one way only; from T to H, one way only; from N to H, one way only; from N to d, one way only; from d to H, one way only."
+    width: 384
+    height: 416
+unknown: How many different ways lead from the mountain to the house.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "10"
+              trap: stopped-early
+              text: The tree has a road to the house.
+            - value: "7"
+              trap: missed-case
+              text: A road joins the tree and the tent.
+            - value: "9"
+              trap: wrong-operation
+              text: Do not just add up the roads.
+            - value: "15"
+              trap: ignored-condition
+              text: Go only the way the arrows point.
+    simpler_case: Two paths lead from the gate to the pond, and one path leads from the gate to the hill. One more path leads from the pond on to the hill. Nils walks from the gate to the hill and never turns back. In how many different ways can he go?
+leading_question: From which places does a road lead to the tent?
+techniques:
+  - draw
+  - grow-a-tree
+leak_phrases:
+  - "13 ways"
+  - thirteen ways
+  - "3 + 10"
+solution:
+  - text: "Count the ways to each place in turn. From the mountain 3 roads lead to the tree, so there are 3 ways to the tree. To the tent 2 roads lead from the mountain. A third road comes from the tree, and 3 ways lead to the tree. That makes 2 + 3 = 5 ways to the tent. To the house 1 road leads from the tree: 3 ways. Another 2 roads lead there from the tent: 5 × 2 = 10 ways. 3 + 10 = 13 ways."
+  - picture: pictures/enumeration-sledge-down-one-way-solution.png
+    alt: "A map with 8 places: M (mountain), a, b, c, T (tree), N (tent), d, H (house). 13 roads: from M to T, one way only; from M to a, one way only; from a to T, one way only; from M to b, one way only; from b to T, one way only; from M to N, one way only; from M to c, one way only; from c to N, one way only; from T to N, one way only; from T to H, one way only; from N to H, one way only; from N to d, one way only; from d to H, one way only. The highlighted way goes M – a – T – N – d – H."
+    width: 384
+    height: 416
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 4

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-ring-chests-two-sentences
+statement:
+  - text: A ring is in one of these chests. Every sign has two sentences, and only one of them is true. Which chest is the ring in?
+  - picture: pictures/true-and-false-ring-chests-two-sentences.png
+    alt: "4 chests in a row, left to right: chest 1; chest 2; chest 3; chest 4. One chest hides the ring. Each sign says two things: one is true, one is false. The sign on chest 1 says: \"The ring is in chest 2. The ring is not in chest 3.\" The sign on chest 2 says: \"The ring is in chest 1. The ring is in chest 3.\" The sign on chest 3 says: \"The ring is not in chest 1. The ring is not in chest 2.\" The sign on chest 4 says: \"The ring is here. The ring is not in chest 2.\""
+    width: 424
+    height: 453
+unknown: Which chest the ring is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: rule-unchecked
+              text: Then check both sentences on the first sign.
+            - value: "3"
+              trap: one-clue-only
+              text: The second sign allows it. Read the first.
+            - value: "4"
+              trap: trusted-a-liar
+              text: Its own sign has a second sentence too.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Put the first two signs together.
+    simpler_case: "A cherry is under a red, a blue or a green cup. A note says two things: the cherry is under the red cup, and the cherry is not under the blue cup. One of the two is true, and the other is false. Where is the cherry?"
+leading_question: Suppose the ring is in chest 2. Are the two sentences on sign 1 true or false then?
+techniques:
+  - make-a-table
+  - mark-off
+  - suppose-and-check
+leak_phrases:
+  - chest 1 holds the ring
+  - in the first chest
+  - that leaves chest 1
+solution:
+  - text: "Sign 2 says that the ring is in chest 1 and that it is in chest 3. One of these is true, so the ring is in chest 1 or in chest 3. Try chest 3 on sign 1. That sign says that the ring is in chest 2, which is false, and that it is not in chest 3, which is false too. No sentence of sign 1 would be true, so the ring is not in chest 3. That leaves chest 1. Check it. Sign 1: \"in chest 2\" is false, and \"not in chest 3\" is true. Sign 2: \"in chest 1\" is true, and \"in chest 3\" is false. Sign 3: \"not in chest 1\" is false, and \"not in chest 2\" is true. Sign 4: \"here\" is false, and \"not in chest 2\" is true. The ring is in chest 1."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 2

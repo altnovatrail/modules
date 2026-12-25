@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-frog-from-stone-to-stone
+statement:
+  - text: Flat stones lie in a row across a wide pond. They have the numbers 1 to 40, in order. A frog sits on stone 14. Each hop takes it to a stone next to its own, forward or back. Later it sits on stone 21. Which of these can be the number of hops it has made?
+givens:
+  - the frog starts on stone 14
+  - each hop takes it to the next stone, forward or back
+  - at the end it sits on stone 21
+unknown: Which number of hops the frog can have made.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - hop
+            - hops
+          trap_values:
+            - value: "8"
+              trap: off-by-one
+              text: The stone it starts from is no hop.
+            - value: "3"
+              trap: ignored-condition
+              text: Can so few hops bring it so far?
+            - value: "12"
+              trap: odd-for-even
+              text: A hop back needs another hop forward too.
+            - value: "10"
+              trap: odd-for-even
+              text: Is each new stone's number odd or even?
+    simpler_case: A toy robot stands on step 2 of the stairs. Each move takes it one step up or one step down. Now it stands on step 5. It has made 4, 5 or 6 moves. How many moves has it made?
+leading_question: How many hops does the shortest way from stone 14 to stone 21 take?
+techniques:
+  - odd-or-even
+  - draw
+leak_phrases:
+  - thirteen
+  - "13 hops"
+solution:
+  - text: "The shortest way from stone 14 to stone 21 is 21 − 14 = 7 hops forward. If the frog hops back once, it needs one more hop forward to make up for it. So the extra hops always come in twos: 7, 9, 11, 13 hops and so on. The number of hops is always odd. That rules out 8, 10 and 12. 3 hops are fewer than 7. 13 can be: 3 hops back to stone 11, and then 10 hops forward to stone 21. So it can have made 13 hops."
+  - picture: pictures/alternation-frog-from-stone-to-stone-solution.png
+    alt: A number line with 13 ticks for the numbers 10 to 22. A jump arrow from 14 to 11, marked 3. A jump arrow from 11 to 21, marked 10.
+    width: 456
+    height: 243
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 2

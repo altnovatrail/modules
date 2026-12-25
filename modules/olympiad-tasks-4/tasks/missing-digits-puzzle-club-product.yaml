@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-puzzle-club-product
+statement:
+  - text: Tala's puzzle club sets one puzzle a week. In this one, each letter stands for a digit. It is the same digit wherever the letter stands, and no two letters share a digit. Which number does ABC stand for?
+  - picture: pictures/missing-digits-puzzle-club-product.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: the letter A, the letter B, the letter C. The 2nd number: 8. The product: the letter C, the letter C, the letter A, the letter A."
+    width: 254
+    height: 192
+unknown: The top number, in digits.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "836"
+          trap_values:
+            - value: "866"
+              trap: missed-carry
+              text: What do the ones carry to the tens?
+            - value: "443"
+              trap: half-checked
+              text: The end fits. How does the answer start?
+            - value: "886"
+              trap: letter-two-ways
+              text: Can A and B be the same digit?
+            - value: "6688"
+              trap: stopped-early
+              text: That is the number under the line.
+    simpler_case: "Jo writes 2G × 6 = 1GG. Here 2G has two digits and 1GG has three, and every G is the same digit. Which digit is G?"
+leading_question: Which letter stands at the front of the top number and at the end of the answer?
+techniques:
+  - last-digit-first
+  - try
+  - work-backwards
+leak_phrases:
+  - "836 × 8"
+  - ABC is 836
+  - C is 6
+solution:
+  - text: "Look at both ends. 8 times C ends in A, so A is even: 2, 4, 6 or 8. A is also the first digit of ABC, and it tells how the answer starts, with C. If A is 2, the answer is from 1600 to 2392, so C is 1 or 2. But 8 × 1 = 8 and 8 × 2 = 16 do not end in 2. If A is 4, the answer is from 3200 to 3992, so C is 3. 8 × 3 = 24 ends in 4, and that fits. If A is 6, the answer is from 4800 to 5592, so C is 4 or 5. But 8 × 4 = 32 and 8 × 5 = 40 do not end in 6. If A is 8, the answer is from 6400 to 7192, so C is 6 or 7. 8 × 6 = 48 ends in 8, but 8 × 7 = 56 does not. So the answer CCAA is 3344 or 6688. 3344 ÷ 8 = 418, and that ends in 8, not in 3. 6688 ÷ 8 = 836 starts with 8 and ends in 6, so it fits. ABC is 836."
+  - picture: pictures/missing-digits-puzzle-club-product-solution.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: 8, 3, 6. The 2nd number: 8. The product: 6, 6, 8, 8."
+    width: 254
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-4
+difficulty: 5

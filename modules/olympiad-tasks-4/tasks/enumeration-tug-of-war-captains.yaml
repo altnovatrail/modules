@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-tug-of-war-captains
+statement:
+  - text: "Some teams have a tug-of-war day. Each team has the name of its captain. Each team pulls once against each of the other teams. The table shows the results so far: W is a win and L is a loss. How many pulls are still to come?"
+  - picture: pictures/enumeration-tug-of-war-captains.png
+    alt: "A round-robin table of six: Bram, Suri, Otto, Dina, Malik and Fern; each plays each of the others once. An empty cell is a game not played yet. Each cell shows how the one named in its row did against the one named in its column: W for a win and L for a loss. Row Bram: L against Suri, W against Otto, empty against Dina, empty against Malik and empty against Fern. Row Suri: W against Bram, empty against Otto, empty against Dina, empty against Malik and W against Fern. Row Otto: L against Bram, empty against Suri, empty against Dina, empty against Malik and empty against Fern. Row Dina: empty against Bram, empty against Suri, empty against Otto, W against Malik and empty against Fern. Row Malik: empty against Bram, empty against Suri, empty against Otto, L against Dina and empty against Fern. Row Fern: empty against Bram, L against Suri, empty against Otto, empty against Dina and empty against Malik."
+    width: 466
+    height: 318
+unknown: How many pulls the teams still have to make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - pull
+            - pulls
+          trap_values:
+            - value: "22"
+              trap: double-count
+              text: Every pull has two cells in the table.
+            - value: "4"
+              trap: stopped-early
+              text: Those pulls are over already.
+            - value: "15"
+              trap: ignored-condition
+              text: Some pulls are over. Take them off.
+            - value: "7"
+              trap: double-count
+              text: Two results in the table are one pull.
+    simpler_case: Five friends play noughts and crosses. Each friend plays one game with each of the others. Four games are over. How many games are still to come?
+leading_question: Look along Bram's row. Which teams has his team not pulled against yet?
+techniques:
+  - halve-the-pairs
+  - mark-off
+leak_phrases:
+  - "11 pulls"
+  - eleven pulls
+  - "15 − 4"
+solution:
+  - text: "First find how many pulls there are in all. Bram's team pulls against 5 teams. Suri's team has 4 new pulls, because its pull with Bram's team is counted already. Then come 3, 2 and 1 new pulls. 5 + 4 + 3 + 2 + 1 = 15 pulls. Now count the pulls that are over. The table shows 8 results, and each pull stands in two cells, so 8 ÷ 2 = 4 pulls are over. 15 − 4 = 11 pulls are still to come."
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 3

@@ -446,7 +446,7 @@ The course `novatrail/olympiad-tasks`, «Olympiad Maths», is `courses/olympiad-
   - the rules the writer agents obey are prose beside the source: `sources/olympiad-tasks/course.md` for every grade — the share of pictures, the reading by grade, the tone, British spelling —, and `module.md` and `rules.md` of the grade's source; `just tasks-sources` passes over a folder of `sources/` with no module of its name.
 - **Grade 2**, `novatrail/olympiad-tasks-2`, is written as grade 1, from `sources/olympiad-tasks-2/`: a skill for each of its thirty topics, one carried on from grade 1 under its ID but its own, the area as `skill-graph.yaml` says; the stub's `hello` retired, `hello-world` in `retired.json`; the adult's memo its own, `memo.yaml`, and no reading list; the Russian of its shared parts by hand in the source.
 - **Grade 3**, `novatrail/olympiad-tasks-3`, is written as grade 2, from `sources/olympiad-tasks-3/`: a skill for each of its thirty-three topics, 5 reference tasks and a pool of 16 for each; the stub's `hello` retired, `hello-world` in `retired.json`; the adult's memo its own, `memo.yaml`, and no reading list; the Russian of its shared parts by hand in the source.
-- **Grade 4**, `novatrail/olympiad-tasks-4`, is written as grade 3, from `sources/olympiad-tasks-4/`: a skill for each of its thirty-six topics, 5 reference tasks and a pool of 21 for each; the stub's `hello` retired, `hello-world` in `retired.json`; no reading list; the Russian of its shared parts by hand in the source.
+- **Grade 4**, `novatrail/olympiad-tasks-4`, is written as grade 3, from `sources/olympiad-tasks-4/`: a skill for each of its thirty-six topics, 5 reference tasks and a pool of 21 for each; the stub's `hello` retired, `hello-world` in `retired.json`; the adult's memo its own, `memo.yaml`, and no reading list; the Russian of its shared parts by hand in the source.
 - **Grades 5 and 6** are stubs, the same but for their grade and their tagline, so that the course can be connected, shown and solved before their tasks are written:
   - the manifest: in English, for every age category — a teenager may take the course as an adult may —, for its one grade, with one band of that grade, a `tagline` of its own, which names what the grade is to teach and the learner's app shows on the grade's tile of the course, and two rung templates: "Which step of your work gave you this answer?" and "Read the task again slowly. Is there anything it says that your work does not use yet?"; neither holds a digit;
   - the skill graph: one skill, `verdict`, with no prerequisite, no anchor skill and no area;
@@ -495,6 +495,10 @@ The lessons on the sheet, `lessons/<topic>.yaml`, one a topic, are written by ha
 #### The lessons of grade 3
 
 They are written as grade 2's are, in the same form and with the same parts, from spec's briefs `draft/lesson-3-<topic>/`: `lessons/<topic>.yaml`, one a topic, its class in `classes.yaml`, under the class ID of the lower grade's lesson of the topic where there is one, and its four tasks of On your own, `tasks/<topic>-<kind>-*.yaml`, twins of the pool's; the Russian is in the source, `translations/ru/`.
+
+#### The lessons of grade 4
+
+They are written as grade 3's are, in the same form and with the same parts, from spec's briefs `draft/lesson-4-<topic>/`, and a task of Recognize goes by the title of its topic's lesson in the grade.
 
 ### 3.12. The writer of tasks
 

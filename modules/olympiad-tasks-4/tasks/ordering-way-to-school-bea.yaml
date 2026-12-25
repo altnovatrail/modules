@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-way-to-school-bea
+statement:
+  - text: "Bea, Yusuf and Zeki come to school, one by scooter, one by bicycle and one by bus. They arrive one after another. Each has one fruit: a banana, a peach or a pear. The child on the bus arrives just before the child with the pear. The second child has the peach. Bea has the banana. Zeki rides the scooter. How does Bea come to school?"
+givens:
+  - The child on the bus arrives just before the child with the pear
+  - The second child has the peach
+  - Bea has the banana
+  - Zeki rides the scooter
+unknown: How Bea comes to school.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bicycle
+          - Scooter
+          - On foot
+          - Bus
+          - It cannot be told
+        check:
+          kind: choice
+          key: Bicycle
+          trap_values:
+            - value: Scooter
+              trap: answered-other-question
+              text: Who rides the scooter?
+            - value: On foot
+              trap: ignored-condition
+              text: The story names three ways to come.
+            - value: Bus
+              trap: tables-not-joined
+              text: Which fruit does the bus child have?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Start with the place of the pear.
+    simpler_case: A black dog, a brown dog and a white dog run home, one after another. One has a ball, one a bone and one a stick. The black dog comes just before the dog with the bone. The second dog has the stick. What does the black dog have?
+leading_question: In which places can the child with the pear arrive?
+techniques:
+  - make-a-table
+  - chain
+leak_phrases:
+  - Bea comes by bicycle
+  - Bea rides the bicycle
+  - the bicycle is Bea's
+solution:
+  - text: The bus child arrives just before the child with the pear, so the pear is not first. The second child has the peach, so the pear is third. Then the bus child is second and has the peach. Bea has the banana, so Bea does not come by bus. Zeki rides the scooter. Only the bicycle is left. Bea comes by bicycle.
+  - picture: pictures/ordering-way-to-school-bea-solution.png
+    alt: "Three tables, each of 3 rows and 3 columns. The rows of each are named on the left, from the top: Bea, Yusuf, Zeki. Above the columns of the first table, from the left: a scooter, a bicycle, a bus. Above the columns of the second table, from the left: first, second, third. Above the columns of the third table, from the left: a banana, a peach, a pear. Bea's row, from the left: in the first table a cross, a tick, a cross; in the second table a tick, a cross, a cross; in the third table a tick, a cross, a cross. Yusuf's row, from the left: in the first table a cross, a cross, a tick; in the second table a cross, a tick, a cross; in the third table a cross, a tick, a cross. Zeki's row, from the left: in the first table a tick, a cross, a cross; in the second table a cross, a cross, a tick; in the third table a cross, a cross, a tick."
+    width: 417
+    height: 437
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 2

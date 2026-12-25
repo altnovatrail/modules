@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-note-under-the-door
+statement:
+  - text: Ruby and Omid write notes in signs. Each sign is always the same letter, and different signs are different letters. The picture shows three words in signs. Below them are the same words in letters, but in another order. The strip at the bottom is Ruby's new note. What does it say?
+  - picture: pictures/missing-digits-note-under-the-door.png
+    alt: "3 words in a secret script, numbered 1 to 3, each glyph standing for one letter: word 1 is red circle, blue square, green triangle, orange pentagon; word 2 is purple star, orange pentagon, blue square, red circle; word 3 is yellow oval, blue square, purple star, red circle. Their meanings, in alphabetical order and not in the order of the words: LAST, SEAT and TAPE. A message of 1 code: green triangle, orange pentagon, red circle, purple star."
+    width: 510
+    height: 190
+unknown: The word on the strip at the bottom.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - PETS
+          - STEP
+          - PEAS
+          - LETS
+          - PEEL
+        check:
+          kind: choice
+          key: PETS
+          trap_values:
+            - value: STEP
+              trap: swapped-digits
+              text: Read the strip from its first sign on.
+            - value: PEAS
+              trap: half-checked
+              text: Look at the third sign of the strip.
+            - value: LETS
+              trap: half-checked
+              text: Look at the first sign of the strip.
+            - value: PEEL
+              trap: letter-two-ways
+              text: Can two different signs be one letter?
+    simpler_case: In Theo's number code each number is always one letter. The codes 5-2-8 and 8-2-6 say PIN and NIB, but perhaps not in this order. What does 6-2-8 say?
+leading_question: Do any of the three words in letters end with the same letter?
+techniques:
+  - mark-off
+  - try
+leak_phrases:
+  - PETS
+  - the note says PETS
+solution:
+  - text: "Words 2 and 3 end with the same sign, the red circle. In letters only SEAT and LAST end with the same letter, T. So word 1 is TAPE, and it does start with the red circle, T. That gives the blue square A, the green triangle P and the orange pentagon E. In word 2 the blue square, A, stands third, so word 2 is SEAT and starts with the purple star, S. Word 3 is LAST. Now read the strip: green triangle P, orange pentagon E, red circle T, purple star S. The note says PETS."
+  - picture: pictures/missing-digits-note-under-the-door-solution.png
+    alt: "A table of 3 words in a code where each glyph stands for one letter: TAPE is red circle, blue square, green triangle, orange pentagon; SEAT is purple star, orange pentagon, blue square, red circle; LAST is yellow oval, blue square, purple star, red circle. A message of 1 code: green triangle, orange pentagon, red circle, purple star."
+    width: 615
+    height: 140
+skills:
+  primary:
+    - missing-digits
+band: grade-4
+difficulty: 2

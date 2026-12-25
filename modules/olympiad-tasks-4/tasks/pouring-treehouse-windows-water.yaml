@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-treehouse-windows-water
+statement:
+  - text: Malik washes the windows of his tree house and wants exactly 9 litres of water. The picture shows how much is in the jug and the bucket now. There is a tap, but there are no marks. In a move he can fill one to the top, empty one, or pour one into the other. He pours until one is empty or the other is full. What is the fewest moves that bring 9 litres into the bucket?
+  - picture: pictures/pouring-treehouse-windows-water.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 8 l; B, a bucket that holds 11 l; the amount in each is written on it. Now A is empty and B holds 3 l."
+    width: 267
+    height: 187
+givens:
+  - The picture shows how much water there is now
+  - To fill, to empty and to pour are one move each
+unknown: The fewest moves that leave 9 litres in the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "6"
+              trap: stopped-early
+              text: The bucket is full then. What comes next?
+            - value: "8"
+              trap: off-by-one
+              text: The start is not a move.
+            - value: "10"
+              trap: first-found-not-best
+              text: Try another first move, and compare.
+            - value: "11"
+              trap: first-found-not-best
+              text: Can the water in the bucket help?
+    simpler_case: Rio has a big sack of rice. His 5-cup mug has 2 cups of rice in it, and his 15-cup pot is empty. In one move he fills one, empties one, or pours one into the other until one is empty or the other is full. What is the fewest moves to have exactly 12 cups in the pot?
+leading_question: What can the jug and the bucket hold after just one move?
+techniques:
+  - log-moves
+  - work-backwards
+  - try
+leak_phrases:
+  - "7 moves"
+  - seven moves
+  - "6 litres in the jug"
+solution:
+  - text: "The bucket must keep 9 of its 11 litres, so the jug must have room for just 2 litres. Then 8 − 2 = 6 litres must be in the jug. Look for 6. Move 1: pour the 3 litres into the jug. It has room for 5 more now. Move 2: fill the bucket. Move 3: fill up the jug from it, and 11 − 5 = 6 litres stay in the bucket. Moves 4 and 5: empty the jug and pour the 6 litres into it. Moves 6 and 7: fill the bucket and fill up the jug from it. The jug takes 2 litres, and 11 − 2 = 9 litres stay. That is 7 moves. With the same first move, only 3, 5, 6, 8 and 11 litres come in six moves. Now try the other first moves: fill the jug, fill the bucket or empty the bucket. Write down every line, and in seven moves only 3, 5, 6, 8 and 11 litres come again. There is no 9 here. If he fills the bucket first, for example, he needs 3 moves to have 3 litres in the bucket and an empty jug again. Then come the 7 moves from above, 10 in all. So the fewest is 7 moves."
+  - picture: pictures/pouring-treehouse-windows-water-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 8 l; B, a bucket that holds 11 l; the amount in each is written on it. At the start, A is empty and B holds 3 l. Step 1: an arrow from B into A, then an arrow from the tap into B; after them, A holds 3 l and B is full with 11 l. Step 2: an arrow from B into A; after it, A is full with 8 l and B holds 6 l. Step 3: an arrow from A into the sink, then an arrow from B into A; after them, A holds 6 l and B is empty. Step 4: an arrow from the tap into B; after it, A holds 6 l and B is full with 11 l. Step 5: an arrow from B into A; after it, A is full with 8 l and B holds 9 l."
+    width: 322
+    height: 837
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 4

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-longest-paper-snake
+statement:
+  - text: Uma's school wants to make the longest paper snake in town. Every child paints one square of its body. The picture shows the first squares behind the head. The colours keep to one order, and the dots keep to another. What does square 247 look like?
+  - picture: pictures/remainders-longest-paper-snake.png
+    alt: "A row of 7 square tiles, apart, from left to right. Tile 1: red, with 2 black dots. Tile 2: green, with 4 black dots. Tile 3: yellow, with 1 black dot. Tile 4: blue, with 2 black dots. Tile 5: red, with 4 black dots. Tile 6: green, with 1 black dot. Tile 7: yellow, with 2 black dots."
+    width: 624
+    height: 96
+  - picture: pictures/remainders-longest-paper-snake-options.png
+    alt: "(A) One square tile: green, with 2 black dots. (B) One square tile: yellow, with 1 black dot. (C) One square tile: yellow, with 2 black dots. (D) One square tile: blue, with 4 black dots. (E) One square tile: red, with 2 black dots."
+    width: 386
+    height: 326
+unknown: The colour of square 247 and how many dots it has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: C
+          trap_values:
+            - value: A
+              trap: half-checked
+              text: The dots fit. Now count the colours alone.
+            - value: B
+              trap: half-checked
+              text: The colour fits. Now count the dots alone.
+            - value: D
+              trap: off-by-one
+              text: This square comes just one place later.
+            - value: E
+              trap: quotient-for-rest
+              text: Count the squares left over, not the fours.
+    simpler_case: Cups stand on a long shelf. Their colours go pink, white, pink, white, and so on. The pictures on them go star, moon, sun, star, moon, sun, and so on. What colour is cup 20, and which picture is on it?
+leading_question: Which starts again sooner on the snake, the colours or the dots?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - yellow with 2 dots
+  - yellow with two dots
+solution:
+  - text: "Look at the colours alone. They start again after 4 squares: red, green, yellow, blue. 244 squares are 61 fours, and 3 squares are left over. So square 247 has the third colour, yellow. Now look at the dots alone. They start again after 3 squares: 2, 4, 1. 246 squares are 82 threes, and 1 square is left over. So square 247 has as many dots as the first one, 2. Square 247 is yellow with 2 dots. The picture shows squares 244 to 247."
+  - picture: pictures/remainders-longest-paper-snake-solution.png
+    alt: "A row of 4 square tiles, apart, from left to right. Tile 244: blue, with 2 black dots. Tile 245: red, with 4 black dots. Tile 246: green, with 1 black dot. Tile 247: yellow, with 2 black dots."
+    width: 444
+    height: 146
+skills:
+  primary:
+    - remainders
+band: grade-4
+difficulty: 3

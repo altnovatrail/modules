@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-cousin-phones-before-visit
+statement:
+  - text: It is a leap year. Teo's cousin comes to stay on the day on the sheet. She phoned 13 days before that day to say that she was coming. On which date did she phone?
+  - picture: pictures/calendar-cousin-phones-before-visit.png
+    alt: "A torn-off calendar sheet: March, 4."
+    width: 164
+    height: 210
+givens:
+  - It is a leap year
+  - The sheet shows the day the cousin comes
+  - She phoned 13 days before that day
+unknown: The date when Teo's cousin phoned.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "16 February"
+          - "19 February"
+          - "21 February"
+          - "20 February"
+          - "17 March"
+        check:
+          kind: choice
+          key: "20 February"
+          trap_values:
+            - value: "16 February"
+              trap: wrong-start
+              text: Start from the day on the sheet.
+            - value: "19 February"
+              trap: leap-day-forgotten
+              text: How long is February this year?
+            - value: "21 February"
+              trap: off-by-one
+              text: Do not count the visit day itself.
+            - value: "17 March"
+              trap: reversed-relation
+              text: She phoned earlier. Count back.
+    simpler_case: In a leap year, Rafe lost his hat on 2 March. He had bought it 5 days before the day he lost it. On which date did he buy it?
+leading_question: Do you leave March before all 13 days are counted back?
+techniques:
+  - draw
+leak_phrases:
+  - "20 February"
+  - "20th of February"
+  - twentieth of February
+solution:
+  - text: "In a leap year February has 29 days. Going back 4 days from 4 March leads to 29 February, the last day of February. So 13 − 4 = 9 days are still to go back. 29 − 9 = 20, so they lead to 20 February. She phoned on 20 February."
+  - picture: pictures/calendar-cousin-phones-before-visit-solution.png
+    alt: "A strip of 14 days in a row, from the left: 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 1, 2, 3, 4. The 4th is coloured yellow. The 20th is coloured green."
+    width: 640
+    height: 80
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 2

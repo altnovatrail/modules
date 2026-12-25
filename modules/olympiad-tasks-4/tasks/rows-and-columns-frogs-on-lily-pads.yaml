@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-frogs-on-lily-pads
+statement:
+  - text: In a pond 25 lily pads lie in five rows and five columns. On every pad sit 1 to 5 frogs. The five pads of a row all have different numbers of frogs. So do the five pads of a column and the five pads inside thick lines. How many frogs sit on the pad with the question mark?
+  - picture: pictures/rows-and-columns-frogs-on-lily-pads.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, ?, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, 4, empty, empty. Row 4 from the left: empty, 2, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, 1. Thick lines divide the grid into 5 regions: (1, 1), (2, 1), (3, 1), (4, 1) and (4, 2); (1, 2), (1, 3), (1, 4), (1, 5) and (2, 4); (2, 2), (2, 3), (3, 2), (3, 3) and (4, 3); (2, 5), (3, 4), (3, 5), (4, 5) and (5, 5); (4, 4), (5, 1), (5, 2), (5, 3) and (5, 4)."
+    width: 370
+    height: 370
+givens:
+  - The pads of a row, a column or a block have different numbers of frogs
+  - Each pad has 1 to 5 frogs
+unknown: The number of frogs on the pad with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "4"
+          - It cannot be told
+          - "5"
+          - "1"
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: wrong-part
+              text: That number goes on the pad just below.
+            - value: "4"
+              trap: ignored-condition
+              text: Its column has that number already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin with the block along the bottom.
+            - value: "5"
+              trap: half-checked
+              text: Its column needs another number right here.
+    simpler_case: Four doors in a row are red, blue, green and white. The first door is green. The last door is white. The blue door is not next to the green one. What colour is the second door?
+leading_question: Which block has four of its pads in the bottom row?
+techniques:
+  - start-where-one-fits
+  - chain
+leak_phrases:
+  - one frog
+  - "1 frog"
+solution:
+  - text: Look at the block with four pads in the bottom row. It needs a 1, but the bottom row has its 1. So the 1 of this block is on its only pad in the fourth row. Next look at the block with the 4. It needs a 2. The second column has a 2, and so has the fourth row. So the 2 of this block is in the second row, in the third column. Now the third column needs a 1. Its second and third pads have 2 and 4. The fourth row and the bottom row have a 1 already. Only the top pad is left, so 1 frog sits at the question mark.
+  - picture: pictures/rows-and-columns-frogs-on-lily-pads-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 4, 5, 1, 3, 2. Row 2 from the left: 5, 1, 2, 4, 3. Row 3 from the left: 1, 3, 4, 2, 5. Row 4 from the left: 3, 2, 5, 1, 4. Row 5 from the left: 2, 4, 3, 5, 1. Thick lines divide the grid into 5 regions: (1, 1), (2, 1), (3, 1), (4, 1) and (4, 2); (1, 2), (1, 3), (1, 4), (1, 5) and (2, 4); (2, 2), (2, 3), (3, 2), (3, 3) and (4, 3); (2, 5), (3, 4), (3, 5), (4, 5) and (5, 5); (4, 4), (5, 1), (5, 2), (5, 3) and (5, 4)."
+    width: 370
+    height: 370
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 3

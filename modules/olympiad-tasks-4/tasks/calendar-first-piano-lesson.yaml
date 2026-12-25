@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-first-piano-lesson
+statement:
+  - text: Mila tore this sheet off her calendar in a leap year, on the day of her first piano concert. Her first piano lesson had been on 22 November of the year before. On which day of the week was that lesson?
+  - picture: pictures/calendar-first-piano-lesson.png
+    alt: "A torn-off calendar sheet: November, 22, Friday."
+    width: 164
+    height: 210
+givens:
+  - The sheet shows the day of the concert
+  - The concert was in a leap year
+  - The lesson was on 22 November of the year before
+unknown: The day of the week of Mila's first piano lesson.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Thursday
+          - Friday
+          - Sunday
+          - Wednesday
+          - Tuesday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Thursday
+              trap: leap-day-forgotten
+              text: Look for the leap day between them.
+            - value: Friday
+              trap: quotient-for-rest
+              text: Is a year only whole weeks?
+            - value: Sunday
+              trap: reversed-relation
+              text: The lesson came first. Go back.
+            - value: Tuesday
+              trap: quotient-for-rest
+              text: Go back by the days left, not weeks.
+    simpler_case: In a leap year, Dov moved house on Sunday 6 March. He had packed his first box on 6 February of the same year. On which day of the week did he pack it?
+leading_question: Which months do you go through on the way back from the concert to the lesson?
+techniques:
+  - whole-parts-off
+  - draw
+leak_phrases:
+  - on Wednesday
+  - on a Wednesday
+  - was a Wednesday
+solution:
+  - text: "Go back from the concert to the lesson. On the way you pass 29 February of the leap year, because it comes before 22 November. So there are 366 days from the lesson to the concert, not 365. 52 × 7 = 364, and 366 − 364 = 2, so that is 52 whole weeks and 2 days. The whole weeks do not change the weekday. Two days back from Friday are Thursday, Wednesday. The lesson was on a Wednesday."
+  - picture: pictures/calendar-first-piano-lesson-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: November, 22, Wednesday. Sheet 2: November, 22, Friday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 3

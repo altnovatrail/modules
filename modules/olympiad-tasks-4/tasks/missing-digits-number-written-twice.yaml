@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-number-written-twice
+statement:
+  - text: Lev thinks of a number of two digits. He writes it twice in a row, so that he has a number of four digits. Then he adds the number he thought of to it. Now he has 6426. What number did Lev think of?
+givens:
+  - the number Lev thinks of has two digits
+  - he writes it twice in a row and gets a number of four digits
+  - he adds the number he thought of and gets 6426
+unknown: The number of two digits that Lev starts with.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "63"
+          trap_values:
+            - value: "6363"
+              trap: stopped-early
+              text: That is the number of four digits.
+            - value: "13"
+              trap: half-checked
+              text: The ones and tens fit. Check the hundreds.
+            - value: "64"
+              trap: missed-carry
+              text: Is anything carried into the hundreds?
+            - value: "68"
+              trap: half-checked
+              text: The ones fit. Now check the tens.
+    simpler_case: Olga thinks of a number from 10 to 19. She adds the number to itself. The answer ends in 6 and is more than 30. What number does she think of?
+leading_question: If you write the sum in a column, which digits of Lev's number stand in the ones?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - "6363 + 63"
+  - thought of 63
+  - sixty-three
+solution:
+  - text: "Write the sum in a column, with Lev's number under the end of the number of four digits. Ones: the last digit stands there twice, and the two together end in 6. So it is 3 or 8. Tens: the first digit stands there twice, and the answer has 2. With 8, the ones carry 1, and twice a digit and 1 more is odd. It cannot end in 2. So the last digit is 3, and nothing is carried. Twice the first digit ends in 2, so it is 1 or 6. Hundreds: 3 stands there alone, but the answer has 4. So the tens carry 1. 1 + 1 = 2 carries nothing, and 6 + 6 = 12 does. So the first digit is 6. Check: 6363 + 63 = 6426. Lev thought of 63."
+  - picture: pictures/missing-digits-number-written-twice-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 6, 3, 6, 3. The 2nd number: 6, 3. The sum: 6, 4, 2, 6. Small carried digits stand above the columns: 1 above the hundreds."
+    width: 254
+    height: 218
+skills:
+  primary:
+    - missing-digits
+band: grade-4
+difficulty: 4

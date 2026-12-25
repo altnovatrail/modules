@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-caps-in-three-boxes
+statement:
+  - text: Yara packs caps in three boxes, as the picture shows. Then she moves 6 caps from box A to box C. After that she wants all three boxes to hold the same number. She moves caps again, from box to box. What is the fewest caps she must move this second time?
+  - picture: pictures/compare-groups-caps-in-three-boxes.png
+    alt: "3 groups in 2 lines, one under another. Line 1 from the top, from left to right: box A with 8 caps; box B with 14 caps. Line 2 from the top, from left to right: box C with 17 caps."
+    width: 538
+    height: 474
+givens:
+  - First 6 caps go from box A to box C.
+  - At the end all three boxes hold the same number.
+unknown: The fewest caps that must move the second time so that all three boxes hold the same number.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - cap
+            - caps
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: The first move changes boxes A and C.
+            - value: "10"
+              trap: stopped-early
+              text: Does only box C have caps to spare?
+            - value: "13"
+              trap: answered-other-question
+              text: That is how many each box ends with.
+            - value: "21"
+              trap: whole-difference
+              text: Then box A would have too many.
+    simpler_case: Kim has 2 stones, Ash has 6 and Bo has 7. Kim gives Bo 1 stone. Now they want to have the same number each, so they pass stones to one another. What is the fewest stones they must pass now?
+leading_question: How does the first move change what the picture shows?
+techniques:
+  - make-a-table
+  - draw-bars
+  - try
+leak_phrases:
+  - "11 caps"
+  - eleven
+  - moves 11
+solution:
+  - text: "After the first move box A holds 8 − 6 = 2 caps and box C holds 17 + 6 = 23. Box B still holds 14. That is 2 + 14 + 23 = 39 caps in all, so at the end each box holds 39 ÷ 3 = 13. Box A is 13 − 2 = 11 caps short, so at least 11 caps must move. Box B has 14 − 13 = 1 cap too many and box C has 23 − 13 = 10 too many. Together that is 1 + 10 = 11, just what box A needs. So 11 is enough, and the fewest she must move is 11 caps."
+  - picture: pictures/compare-groups-caps-in-three-boxes-solution.png
+    alt: A bar model of 3 bars, drawn to scale, one under another, each lying across from the left. The bar A is blue; it is a part marked 2. The bar B is orange; it holds a part marked 13 and a part marked 1, in that order. The bar C is green; it holds a part marked 13 and a part marked 10, in that order.
+    width: 567
+    height: 164
+skills:
+  primary:
+    - compare-groups
+band: grade-4
+difficulty: 3

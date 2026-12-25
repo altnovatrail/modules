@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-toy-shelf-kite-teddy
+statement:
+  - text: Six toys stand in a row on a shelf. A drum, a football, a kite, a teddy bear and a yo-yo stand at the question marks. The kite is just to the right of the robot. The teddy bear is just to the right of the yo-yo. Exactly one toy stands between the football and the teddy bear. How many toys stand between the kite and the teddy bear?
+  - picture: pictures/ordering-toy-shelf-kite-teddy.png
+    alt: "6 things in a row, from left to right: a question mark, a robot, a question mark, a question mark, a question mark, a question mark."
+    width: 420
+    height: 76
+givens:
+  - The kite is just to the right of the robot
+  - The teddy bear is just to the right of the yo-yo
+  - Exactly one toy stands between the football and the teddy bear
+unknown: How many toys stand between the kite and the teddy bear.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: answered-other-question
+              text: Count from the kite, not from the football.
+            - value: "3"
+              trap: ignored-condition
+              text: Count only the toys in between.
+            - value: "4"
+              trap: reversed-relation
+              text: Kite goes to the right of the robot.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Try each place for the teddy bear.
+    simpler_case: Nine books stand on a shelf. The red book is at the left end. Exactly one book stands between the red book and the blue book. The green book is at the right end. How many books stand between the blue book and the green book?
+leading_question: Which toy can you put in its place first?
+techniques:
+  - draw
+  - chain
+  - try
+leak_phrases:
+  - two toys
+  - "2 toys"
+  - the football and the yo-yo stand between
+solution:
+  - text: Count the places from the left. The robot is second, so the kite is third. The yo-yo and the teddy bear stand side by side, so the teddy bear is fifth or sixth. If the teddy bear is fifth, the football is third or seventh. The kite is third, and there is no seventh place. So the teddy bear is sixth, the yo-yo is fifth and the football is fourth. The football and the yo-yo stand between the kite and the teddy bear. That makes 2 toys.
+  - picture: pictures/ordering-toy-shelf-kite-teddy-solution.png
+    alt: "6 things in a row, from left to right: a drum, a robot, a kite, a football, a yo-yo, a teddy bear."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 2

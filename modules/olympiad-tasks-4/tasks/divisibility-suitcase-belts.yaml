@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.reference.json:
+# edit the source and build again, never this file.
+id: divisibility-suitcase-belts
+statement:
+  - text: "A machine reads the number on each suitcase and sends it to the red, the blue or the grey belt. The question \"Shared by 5?\" asks if the number can be shared equally by 5. The suitcases have the numbers 174, 435, 713, 276, 690, 861, 725 and 498. How many suitcases go to the blue belt?"
+  - picture: pictures/divisibility-suitcase-belts.png
+    alt: "A tree diagram growing down from \"Shared by 3?\" at the top; lines join each node to the nodes below it. Below \"Shared by 3?\": \"Shared by 5?\" on the branch \"yes\", \"grey\" (grey) on the branch \"no\". Below \"Shared by 5?\": \"red\" (red) on the branch \"yes\", \"blue\" (blue) on the branch \"no\"."
+    width: 248
+    height: 250
+unknown: How many suitcases go to the blue belt.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - suitcase
+            - suitcases
+          trap_values:
+            - value: "6"
+              trap: half-checked
+              text: Look at the second question as well.
+            - value: "2"
+              trap: ones-digit-decides
+              text: Can the last digit alone answer both questions?
+            - value: "5"
+              trap: half-checked
+              text: Look at the first question as well.
+            - value: "3"
+              trap: missed-case
+              text: Test every number in the list once more.
+    simpler_case: Tia has four cards with the numbers 12, 13, 21 and 30. She keeps a card if its number can be shared equally by 3 but not by 2. Which card does she keep?
+leading_question: Which answer to each question leads to the blue belt?
+techniques:
+  - add-the-digits
+  - mark-off
+leak_phrases:
+  - "4 suitcases"
+  - four suitcases
+  - "174, 276, 861 and 498"
+solution:
+  - text: A suitcase goes to the blue belt when 3 can share its number and 5 cannot. For 3, add the digits. 174 and 435 give 12. 276, 690 and 861 give 15. 498 gives 21. 3 can share all these sums. 713 gives 11 and 725 gives 14, and 3 cannot share these, so the two go to the grey belt. For 5, look at the last digit of the other six. 435 ends in 5 and 690 ends in 0, so 5 can share them, and they go to the red belt. 174, 276, 861 and 498 are left. So 4 suitcases go to the blue belt.
+  - picture: pictures/divisibility-suitcase-belts-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 3\" and a yellow circle \"shared by 5\", overlapping. In \"shared by 3\" but outside \"shared by 5\": 174, 276, 861 and 498. In both \"shared by 3\" and \"shared by 5\": 435 and 690. In \"shared by 5\" but outside \"shared by 3\": 725. Outside every circle, in the box: 713."
+    width: 417
+    height: 274
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 3

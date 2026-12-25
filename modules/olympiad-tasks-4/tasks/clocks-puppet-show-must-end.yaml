@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-puppet-show-must-end
+statement:
+  - text: A puppet show opens with a song of 2 minutes 40 seconds. Then come 5 scenes of 4 minutes 40 seconds each. There are no breaks. The show must end at the time in the picture. At what time must it start?
+  - picture: pictures/clocks-puppet-show-must-end.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 1, the hour hand is between 8 and 9.
+    width: 196
+    height: 202
+givens:
+  - The song lasts 2 minutes 40 seconds
+  - Each of the 5 scenes lasts 4 minutes 40 seconds
+  - There are no breaks
+unknown: The time when the show must start.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7:43"
+          - "7:41"
+          - "8:39"
+          - "8:31"
+          - "7:39"
+        check:
+          kind: choice
+          key: "7:39"
+          trap_values:
+            - value: "7:43"
+              trap: stopped-early
+              text: The seconds make whole minutes too.
+            - value: "7:41"
+              trap: hour-as-hundred
+              text: A minute has sixty seconds, not a hundred.
+            - value: "8:39"
+              trap: past-sixty
+              text: Going back past the hour changes the hour.
+            - value: "8:31"
+              trap: reversed-relation
+              text: It must start before it ends.
+    simpler_case: "A choir sings 3 songs of 2 minutes 20 seconds each, with no breaks. It must end at 6:00. At what time must it start?"
+leading_question: How long do the song and the first scene last together?
+techniques:
+  - work-backwards
+  - through-the-hour
+leak_phrases:
+  - "7:39"
+  - "26 minutes"
+solution:
+  - text: "First find how long the show is. The minutes of the scenes are 5 × 4 = 20, and the song has 2 more, so that is 22 minutes. There are 5 + 1 = 6 parts, and each part has 40 seconds more: 6 × 40 = 240 seconds. 240 ÷ 60 = 4 minutes. So the show lasts 22 + 4 = 26 minutes. It ends at 8:05. 5 minutes before that it is 8:00, and 26 − 5 = 21. 21 minutes before 8:00 is 7:39. The show must start at 7:39."
+  - picture: pictures/clocks-puppet-show-must-end-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock 1: the minute hand points between 7 and 8, at minute 39, the hour hand is between 7 and 8. Clock 2: the minute hand points at 12, the hour hand points at 8. Clock 3: the minute hand points at 1, the hour hand is between 8 and 9."
+    width: 376
+    height: 386
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 3

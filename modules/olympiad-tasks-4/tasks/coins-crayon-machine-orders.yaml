@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-crayon-machine-orders
+statement:
+  - text: A machine packs crayons into full boxes. A big box holds 30 crayons and a small box holds 10. The machine may use one size or both, and it has plenty of boxes. Every order is for 180 crayons. Two orders are alike if they have the same number of big boxes and the same number of small ones. How many orders can the machine pack with no two alike?
+givens:
+  - a big box holds 30 crayons
+  - a small box holds 10 crayons
+  - "180 crayons in every order"
+  - every box is full
+  - one size of box or both
+unknown: How many different orders of 180 crayons there are.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          units:
+            - order
+            - orders
+          trap_values:
+            - value: "12"
+              trap: double-count
+              text: It does not matter which box comes first.
+            - value: "2"
+              trap: stopped-early
+              text: Try both sizes in one order too.
+            - value: "18"
+              trap: counted-items-not-values
+              text: Count the orders, not the boxes.
+            - value: "5"
+              trap: missed-case
+              text: One size of box alone is allowed.
+    simpler_case: Tavi puts 40 shells into bags. A big bag holds 20 shells, a small bag holds 10, and every bag must be full. He may use one size or both. Only the number of bags of each size matters. How many different ways are there?
+leading_question: How many small boxes hold as many crayons as one big box?
+techniques:
+  - largest-coin-first
+  - make-a-table
+leak_phrases:
+  - seven orders
+  - "7 orders"
+  - seven ways
+solution:
+  - text: "Start with big boxes alone: 180 ÷ 30 = 6 big boxes. Now use one big box fewer. Its 30 crayons go into 3 small boxes. This works every time, until no big box is left. So an order can have 6, 5, 4, 3, 2, 1 or 0 big boxes. For each of these, just one number of small boxes holds the rest, so there are no other orders. The picture shows the first three, with 30 for a big box and 10 for a small one. That makes 7 orders."
+  - picture: pictures/coins-crayon-machine-orders-solution.png
+    alt: "Group 1: 6 yellow coins of 30. Group 2: 5 yellow coins of 30 and 3 yellow coins of 10. Group 3: 4 yellow coins of 30 and 6 yellow coins of 10."
+    width: 570
+    height: 254
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 1

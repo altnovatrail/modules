@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-teapot-a-sign-about-a-sign
+statement:
+  - text: "Four boxes stand in two rows, and a teapot is packed in one of them. A sign calls its own box \"here\", and \"the box below\" is in the other row. A sign with \"or\" is true when one part of it is true, or both. Which box do you open?"
+  - picture: pictures/true-and-false-teapot-a-sign-about-a-sign.png
+    alt: "4 boxes in 2 rows of 2. Top row, left to right: box 1; box 2. Bottom row, left to right: box 3; box 4. One box hides the teapot. Exactly one sign is true. The sign on box 1 says: \"The teapot is in the box below this one.\" The sign on box 2 says: \"The sign on box 1 is false, or the teapot is here.\" The sign on box 3 says: \"The teapot is not here and not in box 4.\" The sign on box 4 says: \"The teapot is in box 3.\""
+    width: 384
+    height: 460
+unknown: Which box the teapot is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: rule-unchecked
+              text: Count the true signs with it there.
+            - value: "2"
+              trap: one-clue-only
+              text: One sign allows it. Now check the others.
+            - value: "3"
+              trap: trusted-a-liar
+              text: Two signs say so. Can both be true?
+            - value: It cannot be told
+              trap: wrong-denial
+              text: "What is left if the \"and\" is false?"
+    simpler_case: A coin is under a red, a blue or a green cup. Exactly one of three notes is true. The red cup's note says that the coin is under the blue cup. The blue cup's note says that the coin is here. The green cup's note says that the coin is not here. Where is the coin?
+leading_question: Which box is just below box 1?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - box 4 holds the teapot
+  - open the last box
+  - open box 4
+  - sign 2 is the true one
+solution:
+  - text: "Box 3 is just below box 1, so signs 1 and 4 say the same thing: the teapot is in box 3. If that were true, two signs would be true. Only one sign is true, so signs 1 and 4 are false, and the teapot is not in box 3. Sign 2 says that the sign on box 1 is false, or the teapot is here. The first part is true, so sign 2 is true. It is the one true sign, so sign 3 is false. Sign 3 says that the teapot is not in box 3 and not in box 4. That is false, so the teapot is in box 3 or in box 4. We know that it is not in box 3. So the teapot is in box 4."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 4

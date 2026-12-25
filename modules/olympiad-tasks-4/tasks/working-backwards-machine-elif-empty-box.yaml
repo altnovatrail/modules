@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.reference.json:
+# edit the source and build again, never this file.
+id: working-backwards-machine-elif-empty-box
+statement:
+  - text: Elif is building a machine with five boxes. She still has to write on one of them. The picture shows a number that goes in and the number that must come out for it. What must Elif write on the box with the question mark?
+  - picture: pictures/working-backwards-machine-elif-empty-box.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 40 goes in; first a box that multiplies by 7 (×7); then a box that takes away 30 (−30); then a box with a question mark; then a box that adds 20 (+20); then a box that divides by 3 (÷3); 74 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 362
+    height: 206
+unknown: What the box with the question mark does.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "-28"
+          - "-88"
+          - "-8"
+          - "-78"
+          - "-48"
+        check:
+          kind: choice
+          key: "-48"
+          trap_values:
+            - value: "-28"
+              trap: skipped-a-step
+              text: Look at the box after the question mark.
+            - value: "-88"
+              trap: undid-from-the-start
+              text: Coming back, undo the last box first.
+            - value: "-8"
+              trap: not-undone
+              text: Coming back, undo adding by taking away.
+            - value: "-78"
+              trap: skipped-a-step
+              text: Look at the box before the question mark.
+    simpler_case: A secret rule has three steps. First it multiplies by 5. Then it takes away a hidden number. Last, it adds 10. The rule turns 8 into 45. What is the hidden number?
+leading_question: Which boxes come before the one with the question mark, and which boxes come after it?
+techniques:
+  - work-backwards
+  - try
+leak_phrases:
+  - take away 48
+  - forty-eight
+solution:
+  - text: "Go forwards from the start as far as the box with the question mark: 40 × 7 = 280 and 280 − 30 = 250. So 250 goes into that box. Now go back from the end and undo the last box first: 74 × 3 = 222. Then undo the box that adds 20: 222 − 20 = 202. So 202 must come out of the box with the question mark. It has to turn 250 into 202, and 250 − 202 = 48. Elif must write -48."
+  - picture: pictures/working-backwards-machine-elif-empty-box-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 40 goes in; first a box that multiplies by 7 (×7), and the tile after it shows 280; then a box that takes away 30 (−30), and the tile after it shows 250; then a box that takes away 48 (−48), and the tile after it shows 202; then a box that adds 20 (+20), and the tile after it shows 222; then a box that divides by 3 (÷3); 74 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 538
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 3

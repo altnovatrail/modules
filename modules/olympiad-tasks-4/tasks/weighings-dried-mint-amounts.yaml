@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.reference.json:
+# edit the source and build again, never this file.
+id: weighings-dried-mint-amounts
+statement:
+  - text: Rosa sells dried mint. She has a balance and only the three weights in the picture, marked in grams. She sets out some of them, or all, on one pan or on both. Then she adds mint to the left pan until the pans are level. How many different amounts of mint can she weigh out like this, in one weighing?
+  - picture: pictures/weighings-dried-mint-amounts.png
+    alt: "A balance with 3 weights, each marked in grams: on the left pan, nothing; on the right pan, nothing; beside the balance, weights of 1 g, 4 g and 10 g. The pans are level."
+    width: 332
+    height: 258
+givens:
+  - one of each weight
+  - weights may stand on both pans
+  - mint goes on the left pan
+unknown: How many different amounts of mint she can weigh out.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - amount
+            - amounts
+          trap_values:
+            - value: "13"
+              trap: double-count
+              text: Do two ways give the same amount?
+            - value: "7"
+              trap: missed-case
+              text: Weights may stand next to the mint too.
+            - value: "9"
+              trap: missed-case
+              text: Try all the weights at once too.
+            - value: "6"
+              trap: stopped-early
+              text: "Go on: use more of the weights together."
+    simpler_case: Theo has one weight of 2 g and one of 5 g. He puts one or both on the pans, next to the sand too if he likes, and adds sand until the pans are level. How many different amounts of sand can he weigh out in one weighing?
+leading_question: In which places can one weight be, and how does it change the amount of mint in each of them?
+techniques:
+  - make-a-table
+leak_phrases:
+  - twelve
+  - "12 amounts"
+  - twelve amounts
+solution:
+  - text: "Weights on the right pan count, and weights next to the mint are taken away. First keep all the weights on the right pan. One weight gives 1, 4 and 10 g. Two give 1 + 4 = 5, 1 + 10 = 11 and 4 + 10 = 14 g. All three give 15 g. That is 7 amounts. Now put weights next to the mint. One against one gives 4 − 1 = 3, 10 − 1 = 9 and 10 − 4 = 6 g. One next to the mint and two on the right give 14 − 1 = 13 and 11 − 4 = 7 g. Two next to the mint and one on the right give 10 − 5 = 5 g, which we have already. All other ways make the left pan too heavy without any mint. That is 5 new amounts. So there are 7 + 5 = 12 amounts."
+  - picture: pictures/weighings-dried-mint-amounts-solution.png
+    alt: "A balance with 3 weights, each marked in grams: on the left pan, a leaf with a label reading 7 g and a weight of 4 g; on the right pan, weights of 1 g and 10 g; nothing beside the balance. The pans are level."
+    width: 332
+    height: 186
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 5

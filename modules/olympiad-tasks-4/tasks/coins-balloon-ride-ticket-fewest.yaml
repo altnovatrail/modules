@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-balloon-ride-ticket-fewest
+statement:
+  - text: Zola's purse holds three coins of 100, three coins of 50 and six coins of 20. A ticket for a balloon ride costs 400, and she must pay exactly that. She wants to give as few coins as she can. How many coins does she give?
+givens:
+  - three coins of 100
+  - three coins of 50
+  - six coins of 20
+  - the ticket costs 400
+  - she pays with as few coins as she can
+unknown: The smallest number of coins that pays for the ticket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "8"
+              trap: first-found-not-best
+              text: Can bigger coins pay the last part?
+            - value: "4"
+              trap: ignored-condition
+              text: Count the biggest coins again.
+            - value: "12"
+              trap: counted-items-not-values
+              text: She need not give all her coins.
+            - value: "9"
+              trap: first-found-not-best
+              text: Try it with more of the biggest coins.
+    simpler_case: Ren has one coin of 20, two coins of 10 and six coins of 2. He pays exactly 40 for a kite, with as few coins as he can. How many coins does he give?
+leading_question: Which of the smaller coins can make exactly 100?
+techniques:
+  - largest-coin-first
+  - try
+leak_phrases:
+  - five coins
+  - "5 coins"
+solution:
+  - text: "Zola's 3 coins of 100 make 300, so 100 is left. No single coin of 50 or 20 pays 100. Two coins of 50 do, and that makes 3 + 2 = 5 coins. Five coins of 20 pay it too, but that makes 8 coins. Fewer coins of 100 do not help. For each coin of 100 she keeps, she needs at least two smaller coins. So the fewest is 5 coins."
+  - picture: pictures/coins-balloon-ride-ticket-fewest-solution.png
+    alt: "Group 1: 3 yellow coins of 100 and 2 yellow coins of 50. Group 2: 3 yellow coins of 100 and 5 yellow coins of 20."
+    width: 518
+    height: 130
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 2

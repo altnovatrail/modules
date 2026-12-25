@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-crayons-tidy-one-to-four
+statement:
+  - text: Lola and Kemal make a game of tidying these crayons away. They follow the rule on the card, and both play as well as they can. How many crayons must Lola take first to be sure to win?
+  - picture: pictures/games-crayons-tidy-one-to-four.png
+    alt: A pile of 13 crayons. A move takes 1, 2, 3 or 4 crayons from the pile. Whoever takes the last crayon wins. Lola and Kemal take turns; Lola moves first.
+    width: 405
+    height: 237
+unknown: How many crayons Lola must take on her first turn.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - crayon
+            - crayons
+          trap_values:
+            - value: "1"
+              trap: own-turn-only
+              text: Kemal answers this move. What will he leave?
+            - value: "2"
+              trap: off-by-one
+              text: Kemal can take a single crayon next.
+            - value: "4"
+              trap: greedy-move
+              text: A big move. What does it leave Kemal?
+            - value: "10"
+              trap: answered-other-question
+              text: Is that taken, or still in the pile?
+    simpler_case: Una and Joss take 1 or 2 pins from a heap in turn. Whoever takes the last pin wins. Both play as well as they can. The heap has 7 pins, and Joss starts. How many pins must he leave in the heap to be sure to win?
+leading_question: When only a few crayons are left, which numbers let a player win at once?
+techniques:
+  - leave-a-bad-number
+  - work-backwards
+  - make-a-table
+leak_phrases:
+  - "3 crayons"
+  - three crayons
+  - leave 10
+  - ten crayons
+solution:
+  - text: "If 1, 2, 3 or 4 crayons are left, the player whose turn it is takes them all and wins. From 5 every move leaves 4, 3, 2 or 1, so the other player wins. That makes 5 a bad number to have on your turn. From 10 one player takes 1, 2, 3 or 4, and the other takes enough to make 5 together. Then 5 are left, so 10 is bad too. Lola has 13 crayons and wants to leave 10 to Kemal: 13 − 10 = 3. After any other move Kemal can win. If she takes 1 or 2, he takes 2 or 1 and leaves 10 to her. If she takes 4, he takes 4 of the 9 and leaves 5 to her. Lola must take 3 crayons."
+  - picture: pictures/games-crayons-tidy-one-to-four-solution.png
+    alt: A pile of 10 crayons. A move takes 1, 2, 3 or 4 crayons from the pile. Whoever takes the last crayon wins. Kemal and Lola take turns; Kemal moves first.
+    width: 405
+    height: 237
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 2

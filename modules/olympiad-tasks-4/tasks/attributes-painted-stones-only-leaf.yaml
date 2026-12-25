@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-painted-stones-only-leaf
+statement:
+  - text: Yuna paints pictures on 50 stones. There is no leaf on 17 of the stones. Some stones with a leaf have a sun or a snail as well. The picture shows how many. How many stones have only a leaf?
+  - picture: pictures/attributes-painted-stones-only-leaf.png
+    alt: "A diagram of 3 circles in a box: a green circle \"a leaf\", a yellow circle \"a sun\" and a purple circle \"a snail\", overlapping so that each two share a part and all three share the middle. In \"a leaf\" but outside \"a sun\" and \"a snail\": a question mark. In \"a leaf\" and \"a sun\" but outside \"a snail\": the number 9. In \"a leaf\" and \"a snail\" but outside \"a sun\": the number 5. In all three circles: the number 6. Every other part is empty."
+    width: 381
+    height: 361
+givens:
+  - There are 50 stones.
+  - "17 stones have no leaf."
+unknown: How many stones have a leaf, but no sun and no snail.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - stone
+            - stones
+          trap_values:
+            - value: "33"
+              trap: stopped-early
+              text: Some of those have other pictures too.
+            - value: "19"
+              trap: stopped-early
+              text: The middle part has a leaf too.
+            - value: "30"
+              trap: neither-forgotten
+              text: Some stones have no leaf at all.
+            - value: "7"
+              trap: double-count
+              text: Take the middle part away only once.
+    simpler_case: There are 12 hats on a table. 4 of the hats have no ribbon. 3 of the hats with a ribbon have a button as well. How many hats have a ribbon, but no button?
+leading_question: "Where in the picture are the 17 stones with no leaf: inside or outside the circle of the leaf?"
+techniques:
+  - middle-first
+leak_phrases:
+  - "13 stones"
+  - thirteen stones
+solution:
+  - text: "First find the stones with a leaf: 50 − 17 = 33. They fill the whole circle of the leaf. Three of its parts have a number: 9 stones have a leaf and a sun, 5 have a leaf and a snail, and 6 have all three. 9 + 5 + 6 = 20. The part with the question mark holds the rest: 33 − 20 = 13. So 13 stones have only a leaf."
+  - picture: pictures/attributes-painted-stones-only-leaf-solution.png
+    alt: "A diagram of 3 circles in a box: a green circle \"a leaf\", a yellow circle \"a sun\" and a purple circle \"a snail\", overlapping so that each two share a part and all three share the middle. In \"a leaf\" but outside \"a sun\" and \"a snail\": the number 13. In \"a leaf\" and \"a sun\" but outside \"a snail\": the number 9. In \"a leaf\" and \"a snail\" but outside \"a sun\": the number 5. In all three circles: the number 6. Every other part is empty."
+    width: 381
+    height: 361
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 2

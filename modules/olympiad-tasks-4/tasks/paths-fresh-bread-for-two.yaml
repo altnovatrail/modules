@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-fresh-bread-for-two
+statement:
+  - text: Idris brings fresh bread from the bakery B to the castle C and to the farm F. After that he rides on to the market M. He may go to C first or to F first, and he may use a road twice. How many metres long is his shortest way?
+  - picture: pictures/paths-fresh-bread-for-two.png
+    alt: "A map with 6 places: B, C, F, K, L, M. 7 roads: between B and C (200 m); between B and F (300 m); between F and C (600 m); between F and K (400 m); between K and M (450 m); between C and L (300 m); between L and M (250 m)."
+    width: 510
+    height: 400
+unknown: The length of the shortest way from the bakery to the market that comes to the castle and the farm.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1350"
+          units:
+            - metre
+            - metres
+          trap_values:
+            - value: "750"
+              trap: ignored-condition
+              text: The farm waits for its bread too.
+            - value: "800"
+              trap: stopped-early
+              text: He rides on to the market too.
+            - value: "1150"
+              trap: ignored-condition
+              text: The castle waits for its bread too.
+            - value: "1550"
+              trap: first-found-not-best
+              text: The nearest place first is not always best.
+    simpler_case: Rae stands on a straight path. A tree is 3 metres behind her, and a gate is 5 metres in front of her. She wants to touch both of them, in any order, and then stop. How many metres must she walk at least?
+leading_question: In which orders can Idris go to C and F, and which roads lead from one to the other?
+techniques:
+  - list-in-order
+  - point
+leak_phrases:
+  - "1350 metres"
+  - farm first
+solution:
+  - text: "First find the shortest way between each two places. From B to C it is 200 metres, and from B to F it is 300. The road between C and F is 600 metres long, but past B it is only 200 + 300 = 500. From C to M it is 300 + 250 = 550, past L. From F to M it is 400 + 450 = 850, past K. Now try both orders. With C first it is 200 + 500 + 850 = 1550 metres. With F first it is 300 + 500 + 550 = 1350 metres. There is no third order, so 1350 metres is the shortest way. Idris rides B, F, B, C, L, M."
+  - picture: pictures/paths-fresh-bread-for-two-solution.png
+    alt: "A map with 6 places: B, C, F, K, L, M. 7 roads: between B and C (200 m); between B and F (300 m); between F and C (600 m); between F and K (400 m); between K and M (450 m); between C and L (300 m); between L and M (250 m). The highlighted way goes B – F – B – C – L – M."
+    width: 510
+    height: 400
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 3

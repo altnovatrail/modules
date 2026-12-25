@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-stage-boxes-in-the-hall
+statement:
+  - text: Boxes of the same size stand in the corner of a hall for a play. There are no gaps between them. The back and the left side of the stack touch the walls. Children paint the top, the front and the right side of the stack pink. After the play they take the boxes down. How many boxes have paint on exactly one face?
+  - picture: pictures/views-stage-boxes-in-the-hall.png
+    alt: "The corner of a room: a floor 8 by 6 and its back and left walls 5 high, ruled into squares of side 1; x runs to the right, y toward the front and z up, from the corner on the floor. In the corner: a pink block 6 wide, 4 deep and 4 high at (0, 0, 0), ruled into cubes of side 1, painted on the top, front and right, the other faces plain white."
+    width: 469
+    height: 464
+givens:
+  - The top, the front and the right side are pink
+  - The back, the left side and the bottom have no paint
+unknown: How many boxes have paint on just one face.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "39"
+          units:
+            - box
+            - boxes
+          trap_values:
+            - value: "20"
+              trap: missed-case
+              text: Do boxes next to a wall count too?
+            - value: "40"
+              trap: ignored-condition
+              text: The walls and the floor keep paint away.
+            - value: "51"
+              trap: stopped-early
+              text: Some of those boxes have more paint.
+            - value: "64"
+              trap: edge-with-corners
+              text: Leave out the boxes where painted sides meet.
+    simpler_case: A flat mat of foam cubes lies in the corner of a gym, with no gaps. It is 5 cubes wide, 3 deep and 1 high. Its back and its left side touch the walls. Someone paints its top, its front and its right side white. How many of the cubes have exactly one white face?
+leading_question: Which edges of the top touch a wall?
+techniques:
+  - sort-by-place
+  - draw
+  - layer-by-layer
+leak_phrases:
+  - "39 boxes"
+  - thirty-nine
+solution:
+  - text: "Look at each painted side. Leave out the boxes where it meets another painted side, for they have more paint. The top has 4 rows of 6 boxes. Leave out the front row and the right end of each row: 3 rows of 5 are left, 15 boxes. The front has 4 rows of 6 boxes. Leave out the top row and the right end of each row: 3 rows of 5 again, 15 boxes. The right side has 4 rows of 4 boxes. Leave out the top row and the front box of each row: 3 rows of 3, 9 boxes. The boxes next to a wall or on the floor stay in, since no paint comes from there. 15 + 15 + 9 = 39. So 39 boxes have paint on exactly one face."
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 5

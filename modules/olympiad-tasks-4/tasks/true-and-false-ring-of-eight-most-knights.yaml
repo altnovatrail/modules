@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-ring-of-eight-most-knights
+statement:
+  - text: Eight friends sit in a ring for a game, and all of them say the same words. At most how many of the eight can be knights?
+  - picture: pictures/true-and-false-ring-of-eight-most-knights.png
+    alt: "8 people stand in a ring; clockwise from the top: Ned, a boy; Ida, a girl; Bo, a boy; Fay, a girl; Gus, a boy; Pia, a girl; Jo, a girl; Cal, a boy. Each is a knight, who always tells the truth, or a liar, who always lies. Each one says: \"At least one of my neighbours is a liar.\""
+    width: 440
+    height: 496
+unknown: The largest number of knights there can be in the ring.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - knight
+            - knights
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: Count the knights, not the liars.
+            - value: "4"
+              trap: guessed-undecided
+              text: That can be. Can there be more knights?
+            - value: "6"
+              trap: rule-unchecked
+              text: Then a knight sits between two knights.
+            - value: "8"
+              trap: trusted-a-liar
+              text: Then would the words they say be true?
+    simpler_case: Four robots stand in a ring. Each robot always tells the truth or always lies. Each of them says that at least one of the two robots beside it lies. How many of the four robots tell the truth?
+leading_question: If Ned is a liar, what do you know about the two friends beside him?
+techniques:
+  - suppose-and-check
+leak_phrases:
+  - five knights
+  - "5 knights"
+  - three liars
+  - "3 liars"
+solution:
+  - text: "A knight's words are true, so every knight sits next to a liar. A liar's words are false, so both neighbours of a liar are knights. For the most knights we want the fewest liars. A liar and the two knights beside that liar fill 3 places. So two liars and their knights fill at most 2 × 3 = 6 places. There are 8 places, so some knight would have no liar beside them. Two liars are too few, and one or none is even worse. So there are at least 3 liars, and at most 8 − 3 = 5 knights. This can be done: let Ned, Fay and Jo be the liars. No two of them sit side by side, and each of the other five sits next to one of them. At most 5 of the eight can be knights."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 4

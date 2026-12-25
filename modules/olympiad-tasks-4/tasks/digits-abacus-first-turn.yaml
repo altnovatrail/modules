@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-abacus-first-turn
+statement:
+  - text: Olu and Mina play a game with this abacus. A player takes one bead off a rod and puts it on another rod. Olu has the first turn. What is the largest number he can make with this one move?
+  - picture: pictures/digits-abacus-first-turn.png
+    alt: An abacus of 4 rods, left to right worth 1000, 100, 10 and 1, each value written under its rod; a rod holds up to 9 beads. The rod worth 1000 has 5 beads, the rod worth 100 has 0 beads, the rod worth 10 has 3 beads and the rod worth 1 has 4 beads.
+    width: 288
+    height: 217
+unknown: The largest number after one bead has moved.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6033"
+          trap_values:
+            - value: "5133"
+              trap: missed-case
+              text: Could the bead go to another rod?
+            - value: "6034"
+              trap: ignored-condition
+              text: Did the bead leave another rod?
+            - value: "5043"
+              trap: last-place-first
+              text: Which rod makes a number grow most?
+            - value: "6024"
+              trap: missed-case
+              text: Could the bead come from another rod?
+    simpler_case: Lin has a small abacus of three rods. It has 2 beads on the hundreds rod, 4 on the tens rod and 6 on the ones rod. She moves one bead to another rod. What is the largest number she can make?
+leading_question: On which rod is a bead worth the most?
+techniques:
+  - first-place-first
+  - try
+leak_phrases:
+  - "6033"
+  - six thousand and thirty-three
+  - "6, 0, 3 and 3"
+solution:
+  - text: A bead on the thousands rod is worth the most, so the bead goes there. That rod had 5 beads, and now it has 6. The bead must come from another rod. Taken from the tens it costs 10, and taken from the ones it costs only 1. So it comes from the ones rod, which had 4 beads and now has 3. The hundreds stay 0 and the tens stay 3. The largest number is 6033.
+  - picture: pictures/digits-abacus-first-turn-solution.png
+    alt: An abacus of 4 rods, left to right worth 1000, 100, 10 and 1, each value written under its rod; a rod holds up to 9 beads. The rod worth 1000 has 6 beads, the rod worth 100 has 0 beads, the rod worth 10 has 3 beads and the rod worth 1 has 3 beads.
+    width: 288
+    height: 217
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 1

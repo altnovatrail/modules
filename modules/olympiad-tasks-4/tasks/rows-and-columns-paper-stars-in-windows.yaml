@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.reference.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-paper-stars-in-windows
+statement:
+  - text: Children hang paper stars in the 25 windows of a tall house. Each window gets 1 to 5 stars. Every row and every column has each of these numbers once. The thick lines make five blocks, and every block has each number once too. How many stars hang in the window with the question mark?
+  - picture: pictures/rows-and-columns-paper-stars-in-windows.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty, empty. Row 2 from the left: empty, 2, empty, empty, empty. Row 3 from the left: empty, empty, 4, 1, empty. Row 4 from the left: ?, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, 3. Thick lines divide the grid into 5 regions: (1, 1), (1, 2), (1, 3), (2, 1) and (2, 2); (1, 4), (1, 5), (2, 4), (2, 5) and (3, 5); (2, 3), (3, 2), (3, 3), (3, 4) and (4, 3); (3, 1), (4, 1), (4, 2), (5, 1) and (5, 2); (4, 4), (4, 5), (5, 3), (5, 4) and (5, 5)."
+    width: 370
+    height: 370
+givens:
+  - Every row and every column has the numbers 1 to 5 once
+  - Every block with thick lines has the numbers 1 to 5 once
+unknown: The number of stars in the window with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5"
+          - "1"
+          - "2"
+          - It cannot be told
+          - "3"
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "5"
+              trap: one-clue-only
+              text: Its row and column alone do not decide.
+            - value: "1"
+              trap: wrong-part
+              text: That number belongs one window further right.
+            - value: "2"
+              trap: half-checked
+              text: In this row the middle block needs it.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin with another window, not this one.
+    simpler_case: "Nine mugs stand in three rows of three. Every row and every column has a red, a blue and a green mug once. The red mug of the top row is in the middle. The red mug of the second row is on the right. Where in the bottom row is the red mug: on the left, in the middle or on the right?"
+leading_question: Which numbers does the block in the middle still need?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - three stars
+  - "3 stars"
+solution:
+  - text: The middle block needs a 2. Row 2 and column 2 have a 2 already, so it goes in row 4, just below the 4. The block at the bottom right needs a 2 as well. Row 4 and column 3 have a 2 now, so it goes in row 5, in column 4. Now rows 4 and 5 both have a 2. So the block at the bottom left has its 2 in row 3, in column 1. Row 3 now has 2, 4 and 1, and needs a 3 and a 5. Column 5 has a 3, so the 3 of row 3 is in column 2. The block at the bottom left still needs a 3. Row 5 has a 3, and so has column 2. Only the window with the question mark is left for it. So 3 stars hang there.
+  - picture: pictures/rows-and-columns-paper-stars-in-windows-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 5, 3, 4, 2. Row 2 from the left: 4, 2, 5, 3, 1. Row 3 from the left: 2, 3, 4, 1, 5. Row 4 from the left: 3, 1, 2, 5, 4. Row 5 from the left: 5, 4, 1, 2, 3. Thick lines divide the grid into 5 regions: (1, 1), (1, 2), (1, 3), (2, 1) and (2, 2); (1, 4), (1, 5), (2, 4), (2, 5) and (3, 5); (2, 3), (3, 2), (3, 3), (3, 4) and (4, 3); (3, 1), (4, 1), (4, 2), (5, 1) and (5, 2); (4, 4), (4, 5), (5, 3), (5, 4) and (5, 5)."
+    width: 370
+    height: 370
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 4

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-marble-board-two-gaps
+statement:
+  - text: Omid lays a board for a game with marbles. He has two sticks too few, so two places stay empty. The dashed lines show these places. A square is whole only if none of its sides has an empty place. How many whole squares of any size does the board have?
+  - picture: pictures/matchsticks-marble-board-two-gaps.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 0) to (4, 0); 3 matches end to end from (1, 1) to (4, 1); 4 matches end to end from (0, 2) to (4, 2); 4 matches end to end from (0, 3) to (4, 3); 4 matches end to end from (0, 4) to (4, 4). Standing upright: 4 matches end to end from (0, 0) to (0, 4); 4 matches end to end from (1, 0) to (1, 4); 3 matches end to end from (2, 1) to (2, 4); 4 matches end to end from (3, 0) to (3, 4); 4 matches end to end from (4, 0) to (4, 4). Empty places drawn dashed, with no match in them: from (0, 1) to (1, 1); from (2, 0) to (2, 1)."
+    width: 240
+    height: 240
+givens:
+  - A dashed line is an empty place.
+  - Squares of any size are asked for.
+unknown: How many whole squares of all sizes the board has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "22"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "12"
+              trap: only-small
+              text: Squares made of several count too.
+            - value: "26"
+              trap: missed-case
+              text: Bigger squares can have an empty place too.
+            - value: "19"
+              trap: missed-case
+              text: Is there a size you left out?
+            - value: "24"
+              trap: double-count
+              text: Go size by size, so none comes twice.
+    simpler_case: Rae lays 2 rows of 3 squares with sticks. Then she takes away the top stick of the first square in the top row. How many whole squares of any size are left?
+leading_question: Which sizes of squares fit on this board?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - twenty-two
+  - "22 squares"
+  - "12 + 6 + 3"
+solution:
+  - text: "Count one size after another, first as if no stick were missing. There are 16 small squares, 9 squares of 2 by 2, 4 squares of 3 by 3, and the whole board. Now take off the broken ones. Each empty place lies between two small squares, so 4 small ones are broken: 16 − 4 = 12. Of the squares of 2 by 2, one has the first empty place on its top side. Two more have the second empty place on a side: 9 − 3 = 6. One square of 3 by 3 has the first empty place on its top side: 4 − 1 = 3. The whole board has all its sides. 12 + 6 + 3 + 1 = 22 squares."
+  - picture: pictures/matchsticks-marble-board-two-gaps-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 0) to (4, 0); 4 matches end to end from (0, 2) to (4, 2); 4 matches end to end from (0, 3) to (4, 3); one match from (0, 4) to (1, 4). Standing upright: 4 matches end to end from (0, 0) to (0, 4); one match from (1, 0) to (1, 1); 3 matches end to end from (2, 1) to (2, 4); 4 matches end to end from (3, 0) to (3, 4); one match from (4, 0) to (4, 1). Coloured matches: a green one from (1, 1) to (2, 1); a green one from (2, 1) to (3, 1); a green one from (3, 1) to (4, 1); a green one from (1, 4) to (2, 4); a green one from (2, 4) to (3, 4); a green one from (3, 4) to (4, 4); a green one from (1, 1) to (1, 2); a green one from (4, 1) to (4, 2); a green one from (1, 2) to (1, 3); a green one from (4, 2) to (4, 3); a green one from (1, 3) to (1, 4); a green one from (4, 3) to (4, 4). Empty places drawn dashed, with no match in them: from (0, 1) to (1, 1); from (2, 0) to (2, 1)."
+    width: 240
+    height: 240
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 3

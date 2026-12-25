@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-swimming-pool-wall
+statement:
+  - text: The wall of a swimming pool has 16 big tiles. Hiro paints a crab, a turtle, a dolphin or an octopus on each tile. No animal may come twice in a row or in a column. It may not come twice inside thick lines either. What does Hiro paint on the tile with the question mark?
+  - picture: pictures/rows-and-columns-swimming-pool-wall.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: an octopus, empty, a turtle, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: a crab, empty, ?, a turtle. Row 4 from the left: empty, empty, empty, empty. Thick lines divide the grid into 4 regions: (1, 1), (1, 2), (2, 1) and (3, 1); (1, 3), (1, 4), (2, 3) and (3, 3); (2, 2), (3, 2), (4, 1) and (4, 2); (2, 4), (3, 4), (4, 3) and (4, 4)."
+    width: 302
+    height: 302
+givens:
+  - No animal comes twice in a row or in a column
+  - No animal comes twice in a block with thick lines
+unknown: The animal on the tile with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Octopus
+          - Turtle
+          - Crab
+          - Dolphin
+          - It cannot be told
+        check:
+          kind: choice
+          key: Dolphin
+          trap_values:
+            - value: Octopus
+              trap: one-clue-only
+              text: Look at the second column as well.
+            - value: Turtle
+              trap: ignored-condition
+              text: This row has one of those already.
+            - value: Crab
+              trap: ignored-condition
+              text: That animal is in this row already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin in the top row, not here.
+    simpler_case: "Anouk, Bram and Cleo each have one animal: a hen, a goat or a pig. All three animals are different. Cleo has the hen. Bram does not have the goat. Which animal does Anouk have?"
+leading_question: Which animals does the top row still need?
+techniques:
+  - start-where-one-fits
+  - chain
+leak_phrases:
+  - a dolphin goes
+  - the dolphin of the third row
+solution:
+  - text: Look at the second tile of the top row. The top row has an octopus and a turtle. The block of this tile has a crab in the third row. So the second tile gets a dolphin. Now go to the third row. It still needs a dolphin and an octopus. The second column has its dolphin, so the dolphin of the third row cannot go there. It goes at the question mark.
+  - picture: pictures/rows-and-columns-swimming-pool-wall-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: an octopus, a dolphin, a turtle, a crab. Row 2 from the left: a turtle, a crab, an octopus, a dolphin. Row 3 from the left: a crab, an octopus, a dolphin, a turtle. Row 4 from the left: a dolphin, a turtle, a crab, an octopus. Thick lines divide the grid into 4 regions: (1, 1), (1, 2), (2, 1) and (3, 1); (1, 3), (1, 4), (2, 3) and (3, 3); (2, 2), (3, 2), (4, 1) and (4, 2); (2, 4), (3, 4), (4, 3) and (4, 4)."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 2

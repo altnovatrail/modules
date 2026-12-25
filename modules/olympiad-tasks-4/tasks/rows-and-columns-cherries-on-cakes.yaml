@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-cherries-on-cakes
+statement:
+  - text: A baker sets 16 small cakes in a square box. He puts cherries on each cake, at least 1 and at most 4. Cakes in the same row, column or block with thick lines must have different numbers of cherries. The two cakes in the dashed frame have 5 cherries together. How many cherries does the cake with the question mark get?
+  - picture: pictures/rows-and-columns-cherries-on-cakes.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, 1, empty, empty. Row 4 from the left: empty, empty, empty, ?. Thick lines divide the grid into 4 regions: (1, 1), (2, 1), (2, 2) and (3, 2); (1, 2), (1, 3), (1, 4) and (2, 4); (2, 3), (3, 3), (3, 4) and (4, 4); (3, 1), (4, 1), (4, 2) and (4, 3). A dashed cage, its sum in its top left corner: 5 round rows 3 to 4 and column 1."
+    width: 302
+    height: 302
+givens:
+  - Two cakes of a row, a column or a block never have the same number
+  - The two cakes in the dashed frame have 5 cherries together
+unknown: The number of cherries on the cake with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "4"
+          - "2"
+          - "3"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: wrong-part
+              text: That number goes in the dashed frame.
+            - value: "2"
+              trap: one-clue-only
+              text: The row alone leaves more than one number.
+            - value: "3"
+              trap: half-checked
+              text: That number goes in the block beside it.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin with the frame and the first column.
+    simpler_case: Four cups hold 3, 4, 6 and 7 beans. The red cup and the blue cup have 10 beans together. The red cup has 3 beans. The green cup has more beans than the white cup. How many beans are in the green cup?
+leading_question: Which pairs of numbers from 1 to 4 make 5?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - four cherries
+  - "4 cherries"
+solution:
+  - text: "The first column needs a 1. Its top two cakes are in the block that has a 1 already. The third row has this 1 too. So the 1 is at the bottom of the first column, inside the frame. The other cake in the frame has 5 − 1 = 4 cherries. Now the bottom row needs a 4. Its first cake has 1 cherry. Its second and third cakes are in the block of the frame, and that block has its 4. So the cake with the question mark gets 4 cherries."
+  - picture: pictures/rows-and-columns-cherries-on-cakes-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 2, 4, 1. Row 2 from the left: 2, 4, 1, 3. Row 3 from the left: 4, 1, 3, 2. Row 4 from the left: 1, 3, 2, 4. Thick lines divide the grid into 4 regions: (1, 1), (2, 1), (2, 2) and (3, 2); (1, 2), (1, 3), (1, 4) and (2, 4); (2, 3), (3, 3), (3, 4) and (4, 4); (3, 1), (4, 1), (4, 2) and (4, 3). A dashed cage, its sum in its top left corner: 5 round rows 3 to 4 and column 1."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 3

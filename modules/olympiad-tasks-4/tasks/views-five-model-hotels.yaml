@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-five-model-hotels
+statement:
+  - text: "Five model hotels stand in a window. An arrow shows the front of each one. Kofi has three flat pictures of one hotel: from the front, from the left and from above. The one from above has the front at the bottom, and its empty squares hold no cubes. Which hotel is in Kofi's pictures?"
+  - picture: pictures/views-five-model-hotels.png
+    alt: "Views of a building of cubes: from the front, columns 3, 2 and 2 squares high, from left to right; from the left, columns 3, 2 and 1 squares high, from left to right; from above, 3 rows of squares from the back to the front, from left to right, 1 for a filled square and 0 for an empty one: 1, 1, 1; 0, 1, 1; 0, 1, 0."
+    width: 372
+    height: 126
+  - picture: pictures/views-five-model-hotels-options.png
+    alt: "(A) A building of blue cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 2, 2, 3; 1, 2, 0; 0, 1, 0. (B) A building of blue cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 3, 2, 2; 1, 2, 1; 0, 1, 0. (C) A building of blue cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 3, 2, 2; 0, 1, 1; 0, 1, 0. (D) A building of blue cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 3, 2, 1; 0, 2, 1; 0, 1, 0. (E) A building of blue cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 3, 2, 2; 0, 2, 1; 0, 1, 0."
+    width: 424
+    height: 381
+givens:
+  - An arrow shows the front of each hotel
+  - Empty squares from above hold no cubes
+unknown: The hotel that fits all three pictures.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: E
+          trap_values:
+            - value: A
+              trap: wrong-side-view
+              text: Which side of the front is higher?
+            - value: B
+              trap: missed-case
+              text: Count the filled squares from above again.
+            - value: C
+              trap: stopped-early
+              text: Now check the picture from the left.
+            - value: D
+              trap: missed-case
+              text: Check the last column from the front.
+    simpler_case: Three rows of towers stand on a shelf. The towers of the first row are 2, 1 and 3 blocks high, from left to right. The second row has 3, 1 and 2, and the third row has 3, 2 and 1. Maya draws one of the rows from the front. In her picture the left tower is the highest and the right tower is the lowest. Which row does she draw?
+leading_question: How high is the left column in the picture from the front?
+techniques:
+  - point
+  - draw
+  - count-in-order
+leak_phrases:
+  - E fits
+  - is E
+  - hotel E
+solution:
+  - text: Check one picture after another. From the front, the columns are 3, 2 and 2 cubes high from left to right. In A the left column is only 2 high. In D the right column is only 1 high. So A and D are out. From the left, the rows are 3, 2 and 1 high from the back to the front. In C the middle row is only 1 high, so C is out. From above, the left square of the middle row is empty. B has a cube there, so B is out. E fits all three pictures. The answer is E.
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 3

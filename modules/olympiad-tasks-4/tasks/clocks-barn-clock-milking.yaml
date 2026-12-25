@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-barn-clock-milking
+statement:
+  - text: "The clock in a barn loses 7 minutes each hour. A farmer sets it right at 5:00 in the morning, before she milks her cows. The picture shows the real time when all her work is done, on the same morning. What does the barn clock show then?"
+  - picture: pictures/clocks-barn-clock-milking.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 12, the hour hand points at 11.
+    width: 196
+    height: 202
+givens:
+  - The barn clock loses 7 minutes each hour
+  - "It is set right at 5:00 in the morning"
+  - The picture shows the real time
+unknown: The time on the barn clock when the work is done.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "10:53"
+          - "11:42"
+          - "10:58"
+          - "11:18"
+          - "10:18"
+        check:
+          kind: choice
+          key: "10:18"
+          trap_values:
+            - value: "10:53"
+              trap: drift-once
+              text: It loses minutes in every hour, not once.
+            - value: "11:42"
+              trap: reversed-relation
+              text: A clock that loses is behind.
+            - value: "10:58"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+            - value: "11:18"
+              trap: past-sixty
+              text: Going back past the hour changes the hour.
+    simpler_case: "The clock on a toy train station loses 3 minutes each hour. It is set right at 1:00 in the afternoon. What does it show when it is really 5:00 on the same afternoon?"
+leading_question: "How many minutes slow is the barn clock at 7:00, two hours after it was set right?"
+techniques:
+  - count-in-steps
+  - make-a-table
+leak_phrases:
+  - "10:18"
+  - "42 minutes"
+solution:
+  - text: "The real time in the picture is 11:00. From 5:00 to 11:00 is 6 hours. The barn clock loses 7 minutes in each of these hours: 6 × 7 = 42 minutes. So it is 42 minutes behind the real time. 60 − 42 = 18, so 42 minutes before 11:00 is 10:18. The barn clock shows 10:18."
+  - picture: pictures/clocks-barn-clock-milking-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Real: the minute hand points at 12, the hour hand points at 11. Clock Barn: the minute hand points between 3 and 4, at minute 18, the hour hand is between 10 and 11."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 1

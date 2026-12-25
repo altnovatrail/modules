@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-three-boats-on-the-lake
+statement:
+  - text: Three boats take people across a lake. The red boat goes every Monday, the blue boat every Wednesday and the green boat every Friday. In one month the red boat went just as many times as the blue boat. The green boat went fewer times than the red boat. On which day of the week did that month begin?
+givens:
+  - The red boat goes every Monday
+  - The blue boat goes every Wednesday
+  - The green boat goes every Friday
+  - The red and the blue boat went equally often
+  - The green boat went fewer times
+unknown: The day of the week of the 1st of that month.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Tuesday
+          - Monday
+          - Sunday
+          - Wednesday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Friday
+              trap: reversed-relation
+              text: Which boats went more often?
+            - value: Tuesday
+              trap: off-by-one
+              text: Would there be enough Mondays then?
+            - value: Sunday
+              trap: off-by-one
+              text: Would there be enough Wednesdays then?
+            - value: Wednesday
+              trap: four-of-each
+              text: Which other weekday comes just as often?
+    simpler_case: Nils spends 9 days in a hut. There are two Thursdays and two Fridays in these 9 days. On which day of the week does he come to the hut?
+leading_question: How many times can a boat that goes every Monday go in one month?
+techniques:
+  - whole-parts-off
+  - make-a-table
+leak_phrases:
+  - on a Monday
+  - began on Monday
+  - begins on Monday
+solution:
+  - text: A month is 4 whole weeks and at most 3 days more. So a weekday comes 4 or 5 times in it. The green boat went fewer times than the red boat, so there were 4 Fridays and 5 Mondays. The blue boat went as often as the red boat, so there were 5 Wednesdays too. The days left over after 4 weeks have the same weekdays as the 1st, the 2nd and the 3rd. So at most three weekdays come 5 times, and they come one after another. Three days in a row that hold both a Monday and a Wednesday can only be Monday, Tuesday, Wednesday. So the 1st was a Monday, and the month had 31 days. The month began on a Monday.
+  - picture: pictures/calendar-three-boats-on-the-lake-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Monday, and the dates follow in order, a row for each week, up to the 31st. The 1st is coloured red. The 8th is coloured red. The 15th is coloured red. The 22nd is coloured red. The 29th is coloured red. The 3rd is coloured blue. The 10th is coloured blue. The 17th is coloured blue. The 24th is coloured blue. The 31st is coloured blue. The 5th is coloured green. The 12th is coloured green. The 19th is coloured green. The 26th is coloured green."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 5

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-ship-cabin-apart
+statement:
+  - text: "Two old clocks hang in the cabin of a ship. One gains 8 minutes each hour. The other loses 12 minutes each hour. Kemi sets both of them right at 11:45 in the morning. What is the real time when the two clocks are first 1 hour 20 minutes apart?"
+givens:
+  - One clock gains 8 minutes each hour
+  - The other clock loses 12 minutes each hour
+  - "Both are set right at 11:45"
+unknown: The real time when the clocks are 1 hour 20 minutes apart.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "9:45"
+          - "3:45"
+          - "5:45"
+          - "7:45"
+          - "1:05"
+        check:
+          kind: choice
+          key: "3:45"
+          trap_values:
+            - value: "9:45"
+              trap: stopped-early
+              text: Both clocks go wrong, not just one.
+            - value: "5:45"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+            - value: "7:45"
+              trap: reversed-relation
+              text: One goes ahead, the other falls behind.
+            - value: "1:05"
+              trap: stopped-early
+              text: That is the gap, not the time gone.
+    simpler_case: "Two toy clocks are set right at 1:00. One gains 2 minutes each hour. The other loses 3 minutes each hour. What is the real time when they are first 15 minutes apart?"
+leading_question: Which of the two clocks goes ahead of the real time, and which falls behind it?
+techniques:
+  - make-a-table
+  - count-in-steps
+leak_phrases:
+  - "3:45"
+  - quarter to 4
+  - quarter to four
+  - "4 hours"
+  - four hours
+solution:
+  - text: "In one hour the first clock goes 8 minutes ahead of the real time, and the second falls 12 minutes behind it. So the two clocks move 8 + 12 = 20 minutes apart each hour. 1 hour 20 minutes is 60 + 20 = 80 minutes. 80 ÷ 20 = 4, so it takes 4 hours. 1 hour after 11:45 is 12:45, and 3 more hours make it 3:45. The real time is 3:45."
+  - picture: pictures/clocks-ship-cabin-apart-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 9, the hour hand is between 3 and 4. Clock Fast: the minute hand points between 3 and 4, at minute 17, the hour hand is between 4 and 5. Clock Slow: the minute hand points between 11 and 12, at minute 57, the hour hand is between 2 and 3."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 4

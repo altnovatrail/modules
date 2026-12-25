@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-cherry-ice-lollies
+statement:
+  - text: Taini wants to make ice lollies from exactly 2 litres of cherry juice. All her juice is in bucket A, which is full. Jugs B and C are empty. There are no marks, and she does not want to lose any juice. So each move is a pour from one into another, until the first is empty or the second is full. What is the fewest moves until one of the three holds 2 litres?
+  - picture: pictures/pouring-cherry-ice-lollies.png
+    alt: "3 vessels side by side with red liquid: A, a bucket that holds 14 l; B, a jug that holds 9 l; C, a jug that holds 8 l. Now A is full with 14 l, B is empty and C is empty."
+    width: 392
+    height: 187
+givens:
+  - Bucket A is full, and jugs B and C are empty
+  - Each move is a pour from one into another
+  - No juice may be lost
+unknown: The fewest pours until the bucket or a jug holds 2 litres.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: There is no mark to stop at.
+            - value: "5"
+              trap: stopped-early
+              text: What does jug B hold then?
+            - value: "7"
+              trap: off-by-one
+              text: The start is not a move.
+            - value: "8"
+              trap: first-found-not-best
+              text: What if another jug is filled first?
+    simpler_case: A full jar holds 12 cups of beads. Two empty tins can hold 7 cups and 3 cups. Lev may only pour from one into another, until the first is empty or the second is full. What is the fewest pours until one of the three holds exactly 8 cups?
+leading_question: Which two pours are possible at the very start?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "6 moves"
+  - six moves
+  - jug B first
+  - "4, 2, 8"
+solution:
+  - text: "There are two ways to start: fill jug B first, or jug C. Write down A, B and C after every move. With jug B first: 5, 9, 0. Then B fills C: 5, 1, 8. C goes back into A: 13, 1, 0. The 1 litre goes into C: 13, 0, 1. A fills B: 4, 9, 1. C has room for 8 − 1 = 7 litres, so B gives it 7 and keeps 9 − 7 = 2: 4, 2, 8. That is 6 moves. With jug C first: 6, 0, 8, then 6, 8, 0, then 0, 8, 6, then 0, 9, 5, then 9, 0, 5, then 9, 5, 0. These are 6 moves too, and there is no 2 yet. From 5, 9, 0 she can also go straight to 0, 9, 5. Then two moves more come after 9, 5, 0: 1, 5, 8 and 1, 9, 4. There is no 2 here either. Any other pour leads back to a line from before, or only puts 6 and 8 litres in other places. So the fewest is 6 moves."
+  - picture: pictures/pouring-cherry-ice-lollies-solution.png
+    alt: "3 vessels side by side with red liquid: A, a bucket that holds 14 l; B, a jug that holds 9 l; C, a jug that holds 8 l; the amount in each is written on it. At the start, A is full with 14 l, B is empty and C is empty. Step 1: an arrow from A into B; after it, A holds 5 l, B is full with 9 l and C is empty. Step 2: an arrow from B into C; after it, A holds 5 l, B holds 1 l and C is full with 8 l. Step 3: an arrow from C into A, then an arrow from B into C; after them, A holds 13 l, B is empty and C holds 1 l. Step 4: an arrow from A into B; after it, A holds 4 l, B is full with 9 l and C holds 1 l. Step 5: an arrow from B into C; after it, A holds 4 l, B holds 2 l and C is full with 8 l."
+    width: 276
+    height: 742
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 4

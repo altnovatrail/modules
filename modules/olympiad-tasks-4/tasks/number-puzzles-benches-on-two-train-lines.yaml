@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-benches-on-two-train-lines
+statement:
+  - text: Nine stations lie on two train lines that cross. One station shows how many benches it has. The other eight have as many benches as the cards say, one card for each station. Both lines have the same number of benches. How many benches does each line have?
+  - picture: pictures/number-puzzles-benches-on-two-train-lines.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: empty, empty, 24, empty, empty. The column, from top to bottom: empty, empty, 24, empty, empty. Below are number cards: 11, 13, 14, 16, 17, 19, 20 and 22."
+    width: 414
+    height: 386
+unknown: How many benches each line has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "90"
+          trap_values:
+            - value: "66"
+              trap: stopped-early
+              text: Now add the station with a number.
+            - value: "102"
+              trap: one-clue-only
+              text: Can the other line have as many?
+            - value: "180"
+              trap: stopped-early
+              text: That is both lines together.
+            - value: "78"
+              trap: shared-once
+              text: The middle station is on both lines.
+    simpler_case: Five trees stand on two straight paths that cross, three trees on each path. The tree where they cross has 5 birds. The other trees have 2, 3, 6 and 7 birds. Both paths have the same number of birds. How many birds does each path have?
+leading_question: Which station is on both lines?
+techniques:
+  - all-against-lines
+  - mark-off
+leak_phrases:
+  - ninety
+  - "90 benches"
+solution:
+  - text: "Add the cards by pairs: 11 + 22, 13 + 20, 14 + 19 and 16 + 17 make 33 each, and 4 × 33 = 132. Each of these eight stations is on one line only. So the two lines share the 132 benches equally: 132 ÷ 2 = 66. The middle station is on both lines, so each line has its 24 benches as well: 66 + 24 = 90. Check: 11 + 14 + 24 + 19 + 22 = 90 and 13 + 16 + 24 + 17 + 20 = 90. Each line has 90 benches."
+  - picture: pictures/number-puzzles-benches-on-two-train-lines-solution.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 11, 14, 24 on yellow, 19, 22. The column, from top to bottom: 13, 16, 24 on yellow, 17, 20."
+    width: 314
+    height: 314
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 2

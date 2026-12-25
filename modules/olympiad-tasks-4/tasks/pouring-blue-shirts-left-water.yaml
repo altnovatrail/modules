@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-blue-shirts-left-water
+statement:
+  - text: Priya dyes shirts blue for the school play and needs exactly 4 litres of water. In her 15-litre bucket there are still 3 litres from yesterday. Her 7-litre jug is empty. She has a tap, but no marks. One move is to fill one to the top, to empty one, or to pour one into the other. Each pour goes on until one is empty or the other is full. What is the fewest moves to get 4 litres in the jug or in the bucket?
+givens:
+  - The bucket can hold 15 litres and has 3 litres in it
+  - The jug can hold 7 litres and is empty
+  - To fill, to empty and to pour are one move each
+unknown: The fewest moves that leave 4 litres in the jug or in the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: There is no mark to stop at.
+            - value: "4"
+              trap: stopped-early
+              text: How much does the bucket hold then?
+            - value: "6"
+              trap: off-by-one
+              text: The start is not a move.
+            - value: "8"
+              trap: first-found-not-best
+              text: Can the water from yesterday help?
+    simpler_case: A tin can hold 6 cups of rice, and 2 cups are in it already. A full bag holds 11 cups of rice. Teo fills up the tin from the bag. How many cups of rice stay in the bag?
+leading_question: Which first moves can Priya make, and what does each of them leave?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "5 moves"
+  - five moves
+  - "15 − 4"
+  - pour the 3 litres into the jug
+solution:
+  - text: "Keep the 3 litres and use them. Move 1: pour them into the jug, which then has room for 7 − 3 = 4 litres. Move 2: fill the bucket. Move 3: fill up the jug from the bucket, and 15 − 4 = 11 litres stay. Move 4: empty the jug. Move 5: fill the jug from the bucket, and 11 − 7 = 4 litres stay in the bucket. That is 5 moves. With the same first move, only 3, 7, 15, 11, 8 and 10 litres come in four moves. Now try the other first moves. Fill the jug first, and in five moves the new amounts are 7, 10, 15, 2, 8 and 14 litres. To fill the jug and then empty it only brings back the start, two moves late. Fill the bucket first, and the amounts are 15, 8, 7 and 1. Empty the bucket first, and the 3 litres are gone. Then only 7, 14, 15, 8 and 1 come in five moves. None of them is 4 litres. So the fewest is 5 moves."
+  - picture: pictures/pouring-blue-shirts-left-water-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 7 l; B, a bucket that holds 15 l; the amount in each is written on it. At the start, A is empty and B holds 3 l. Step 1: an arrow from B into A; after it, A holds 3 l and B is empty. Step 2: an arrow from the tap into B; after it, A holds 3 l and B is full with 15 l. Step 3: an arrow from B into A; after it, A is full with 7 l and B holds 11 l. Step 4: an arrow from A into the sink; after it, A is empty and B holds 11 l. Step 5: an arrow from B into A; after it, A is full with 7 l and B holds 4 l."
+    width: 314
+    height: 781
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 3

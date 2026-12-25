@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-balloon-prize-numbers
+statement:
+  - text: Ilse plays a game with these cards. She lays all four cards side by side to make a four-digit number. A number that is more than 5000 wins a balloon. How many different numbers that win can she make?
+  - picture: pictures/enumeration-balloon-prize-numbers.png
+    alt: "A group: 1 card \"3\", 1 card \"8\", 1 card \"1\" and 1 card \"5\", in a row of 4, in that order row by row from the top, each row from the left."
+    width: 208
+    height: 76
+unknown: How many numbers from the four cards are more than 5000.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - number
+            - numbers
+          trap_values:
+            - value: "24"
+              trap: ignored-condition
+              text: Not every number is large enough to win.
+            - value: "6"
+              trap: stopped-early
+              text: More than one card can come first.
+            - value: "8"
+              trap: wrong-operation
+              text: Do not add the choices of the places.
+            - value: "10"
+              trap: missed-case
+              text: Some numbers are missing. List them in order.
+    simpler_case: Lio puts the tiles 1, 4 and 6 side by side to make a three-digit number. It must be more than 400. How many different numbers can he make?
+leading_question: Which place of a number tells you first whether it is more than 5000?
+techniques:
+  - grow-a-tree
+  - draw
+  - list-in-order
+leak_phrases:
+  - "12 numbers"
+  - twelve numbers
+  - "2 × 3 × 2"
+solution:
+  - text: "The first digit tells whether a number is more than 5000. It must be the 5 or the 8: 2 choices. Now 3 cards are left for the second place, 2 cards for the third place and 1 card for the last place. The picture shows the 6 numbers that start with 5. There are 6 more that start with 8. 2 × 3 × 2 × 1 = 12 numbers win."
+  - picture: pictures/enumeration-balloon-prize-numbers-solution.png
+    alt: "A tree diagram growing to the right from \"5\" at the left; lines join each node to the nodes to the right of it. To the right of \"5\": \"1\", \"3\", \"8\". To the right of \"1\" in column 2: \"3\", \"8\". To the right of \"3\" in column 2: \"1\", \"8\". To the right of \"8\" in column 2: \"1\", \"3\". To the right of the first \"3\" from the top in column 3: \"8\". To the right of the first \"8\" from the top in column 3: \"3\". To the right of the first \"1\" from the top in column 3: \"8\". To the right of the second \"8\" from the top in column 3: \"1\". To the right of the second \"1\" from the top in column 3: \"3\". To the right of the second \"3\" from the top in column 3: \"1\"."
+    width: 338
+    height: 288
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 2

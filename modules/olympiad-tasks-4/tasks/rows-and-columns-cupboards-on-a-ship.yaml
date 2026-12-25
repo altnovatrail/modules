@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-cupboards-on-a-ship
+statement:
+  - text: The kitchen of a ship has 25 small cupboards. The cook writes a number from 1 to 5 on every door. Each number is once in every row and once in every column. It is also once in every block with thick lines. A few numbers are still there to see. Which number did the cook write at the question mark?
+  - picture: pictures/rows-and-columns-cupboards-on-a-ship.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, 4, empty. Row 2 from the left: empty, empty, empty, empty, 5. Row 3 from the left: empty, empty, empty, ?, empty. Row 4 from the left: 5, empty, empty, empty, 4. Row 5 from the left: empty, empty, empty, empty, empty. Thick lines divide the grid into 5 regions: (1, 1), (1, 2), (2, 1), (2, 2) and (3, 1); (1, 3), (1, 4), (1, 5), (2, 5) and (3, 5); (2, 3), (2, 4), (3, 2), (3, 3) and (3, 4); (4, 1), (4, 2), (4, 3), (4, 4) and (5, 1); (4, 5), (5, 2), (5, 3), (5, 4) and (5, 5)."
+    width: 370
+    height: 370
+givens:
+  - Each number from 1 to 5 is once in every row and every column
+  - Each number from 1 to 5 is once in every block with thick lines
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "1"
+          - "3"
+          - It cannot be told
+          - "5"
+        check:
+          kind: choice
+          key: "5"
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: Its column has that number at the top.
+            - value: "1"
+              trap: half-checked
+              text: The third row needs another number right here.
+            - value: "3"
+              trap: one-clue-only
+              text: Its column alone allows several numbers here.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin with the top row, not here.
+    simpler_case: Nine flags hang in three rows and three columns. Every row and every column has a red, a white and a green flag. The top left flag is red. The flag in the middle of the second row is white. What colour is the flag at the right end of the second row?
+leading_question: Which numbers does the top row still need?
+techniques:
+  - start-where-one-fits
+  - chain
+  - mark-off
+leak_phrases:
+  - the number is 5
+  - the 5 goes
+solution:
+  - text: The top row needs a 5. The first column has a 5. The third and the last place are in the block that has a 5, and the fourth place has a 4. So the 5 is in the second place. The bottom row needs a 4. All its places but the first are in the block that has a 4. So the 4 is in the first place. The block at the top left needs a 4. The top row has a 4, and so has the first column now. So this 4 is in the second row, in the second column. The third row needs a 4. The first, second, fourth and last columns have a 4 now. So this 4 is in the third place. Last, the third row needs a 5. The first, second and last columns have a 5, and the third place has the 4. Only the question mark is left, so the number is 5.
+  - picture: pictures/rows-and-columns-cupboards-on-a-ship-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 5, 3, 4, 2. Row 2 from the left: 3, 4, 2, 1, 5. Row 3 from the left: 2, 3, 4, 5, 1. Row 4 from the left: 5, 2, 1, 3, 4. Row 5 from the left: 4, 1, 5, 2, 3. Thick lines divide the grid into 5 regions: (1, 1), (1, 2), (2, 1), (2, 2) and (3, 1); (1, 3), (1, 4), (1, 5), (2, 5) and (3, 5); (2, 3), (2, 4), (3, 2), (3, 3) and (3, 4); (4, 1), (4, 2), (4, 3), (4, 4) and (5, 1); (4, 5), (5, 2), (5, 3), (5, 4) and (5, 5)."
+    width: 370
+    height: 370
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 4

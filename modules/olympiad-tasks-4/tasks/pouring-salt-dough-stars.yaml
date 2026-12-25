@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-salt-dough-stars
+statement:
+  - text: Otto makes stars out of salt dough, and he needs exactly 1 litre of water. The jug and the bucket are empty and have no marks, and there is a tap. He counts one move each time he fills one, empties one or pours one into the other. He pours until one is empty or the other is full. What is the smallest number of moves that leaves 1 litre in the jug or in the bucket?
+  - picture: pictures/pouring-salt-dough-stars.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 5 l; B, a bucket that holds 14 l. Now A is empty and B is empty."
+    width: 244
+    height: 187
+givens:
+  - The jug and the bucket are empty at first
+  - There is a tap
+  - To fill, to empty and to pour are one move each
+unknown: The fewest moves that leave 1 litre in the jug or in the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: The jug is full then. What comes next?
+            - value: "7"
+              trap: off-by-one
+              text: The empty start is not a move.
+            - value: "8"
+              trap: first-found-not-best
+              text: Which first move have you not tried yet?
+            - value: "10"
+              trap: first-found-not-best
+              text: Try both ways to start, and compare.
+    simpler_case: Eda plays with dry rice from a big sack. She has an empty 4-cup mug and an empty 7-cup pot without marks. In one move she fills one, empties one, or pours one into the other until one is empty or the other is full. What is the fewest moves to have exactly 1 cup of rice in the mug or in the pot?
+leading_question: What are the two ways to make the first move?
+techniques:
+  - log-moves
+  - try
+leak_phrases:
+  - "6 moves"
+  - six moves
+  - fill the jug first
+  - start with the jug
+  - "3 times"
+solution:
+  - text: "Try both ways to start. Fill the jug first and pour it into the bucket: 5 litres. Do both again: 10 litres. Fill the jug a third time. The bucket has room for only 14 − 10 = 4 litres, so 5 − 4 = 1 litre stays in the jug. That is 3 times 2 moves: 6 moves. Before that, the bucket has held only 5 and 10 litres. Now fill the bucket first: 14 litres. Fill the jug from it, and 9 litres stay. Empty the jug and fill it again, and 4 litres stay. Empty the jug and pour the 4 litres into it. That is 6 moves too, and there is no 1 litre yet. Any other move only brings back amounts that were there before. So the fewest is 6 moves."
+  - picture: pictures/pouring-salt-dough-stars-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 5 l; B, a bucket that holds 14 l; the amount in each is written on it. At the start, A is empty and B is empty. Step 1: an arrow from the tap into A, then an arrow from A into B; after them, A is empty and B holds 5 l. Step 2: an arrow from the tap into A, then an arrow from A into B; after them, A is empty and B holds 10 l. Step 3: an arrow from the tap into A, then an arrow from A into B; after them, A holds 1 l and B is full with 14 l."
+    width: 248
+    height: 565
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 3

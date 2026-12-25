@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-travel-album-two-on-a-page
+statement:
+  - text: A travel album has 38 pages. Each page has a photo, a drawing or a map, or more than one of these. There is a photo on 27 of the pages, a drawing on 25 and a map on 22. The picture shows the pages with just one of the three. How many pages have exactly two of them?
+  - picture: pictures/attributes-travel-album-two-on-a-page.png
+    alt: "A diagram of 3 circles: a blue circle \"a photo\", an orange circle \"a drawing\" and a green circle \"a map\", overlapping so that each two share a part and all three share the middle. In \"a photo\" but outside \"a drawing\" and \"a map\": the number 4. In \"a drawing\" but outside \"a photo\" and \"a map\": the number 6. In \"a map\" but outside \"a photo\" and \"a drawing\": the number 3. Every other part is empty."
+    width: 363
+    height: 321
+givens:
+  - There are 38 pages, and each has at least one of the three.
+  - "27 pages have a photo."
+  - "25 pages have a drawing."
+  - "22 pages have a map."
+unknown: How many pages have two of the things and not the third.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - page
+            - pages
+          trap_values:
+            - value: "25"
+              trap: three-counted-in-two
+              text: Some of those pages have all three.
+            - value: "11"
+              trap: answered-other-question
+              text: Those pages have all three.
+            - value: "36"
+              trap: stopped-early
+              text: A page with all three gives two extra.
+            - value: "23"
+              trap: kind-too-narrow
+              text: Those are only the pages with a photo.
+    simpler_case: Each of 5 cakes has 2 or 3 candles. Together the cakes have 12 candles. How many cakes have just 2 candles?
+leading_question: A page is not counted in the picture. How many of the three things can be on it?
+techniques:
+  - mark-off
+  - draw
+leak_phrases:
+  - "14 pages"
+  - fourteen pages
+solution:
+  - text: "4 + 6 + 3 = 13 pages have just one thing, so 38 − 13 = 25 pages have two or three things. Now add the three counts: 27 + 25 + 22 = 74. The 13 pages with one thing give 13 of these, so the 25 pages give 74 − 13 = 61. If each of the 25 pages had two things, they would give 50. There are 61 − 50 = 11 more, one more for each page with all three. So 11 pages have all three, and 25 − 11 = 14 pages have exactly two."
+  - picture: pictures/attributes-travel-album-two-on-a-page-solution.png
+    alt: "A diagram of 3 circles: a blue circle \"a photo\", an orange circle \"a drawing\" and a green circle \"a map\", overlapping so that each two share a part and all three share the middle. In \"a photo\" but outside \"a drawing\" and \"a map\": the number 4. In \"a drawing\" but outside \"a photo\" and \"a map\": the number 6. In \"a map\" but outside \"a photo\" and \"a drawing\": the number 3. In \"a photo\" and \"a drawing\" but outside \"a map\": the number 6. In \"a photo\" and \"a map\" but outside \"a drawing\": the number 6. In \"a drawing\" and \"a map\" but outside \"a photo\": the number 2. In all three circles: the number 11."
+    width: 363
+    height: 321
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 4

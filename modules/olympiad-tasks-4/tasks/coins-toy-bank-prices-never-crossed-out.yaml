@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-toy-bank-prices-never-crossed-out
+statement:
+  - text: "Dina makes coins for a toy bank. Each coin is worth 5 or 8, and she has plenty of both kinds. Then she thinks of a list of all the prices: 1, 2, 3 and so on, without end. She crosses out every price that her coins can pay exactly, with one kind of coin or both. How many prices will never be crossed out?"
+givens:
+  - coins of 5 and coins of 8
+  - plenty of both kinds
+  - the prices are 1, 2, 3 and so on, without end
+  - a price that the coins pay exactly is crossed out
+unknown: How many whole prices the two kinds of coin can never make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - price
+            - prices
+          trap_values:
+            - value: "13"
+              trap: stopped-early
+              text: Look a little further along the list.
+            - value: "18"
+              trap: missed-case
+              text: The bigger coins can pay alone too.
+            - value: "7"
+              trap: stopped-early
+              text: The list goes on past the small prices.
+            - value: "15"
+              trap: missed-case
+              text: Try every mix of the two coins.
+    simpler_case: A shop sells pencils only in packs of 3 and packs of 5. So nobody can buy exactly 1 pencil there, but 8 pencils are one pack of each. How many numbers of pencils can nobody buy exactly, with the number 1 among them?
+leading_question: Which prices can Dina cross out with coins of 5 alone?
+techniques:
+  - mark-off
+  - count-in-steps
+leak_phrases:
+  - fourteen
+  - "14 prices"
+solution:
+  - text: "Write the prices in five rows, and go up by 5 in each row. One more coin of 5 moves a price one step along its row. So when one price in a row can be paid, all the later ones can too. The row 5, 10, 15 is all crossed out. In any other row, take the coins of 5 away from a price that can be paid. You stay in the row, and only coins of 8 are left. So the first price paid there is the first one made of 8s alone. In the row 3, 8 it is 8, so 1 price stays: 3. In the row 1, 6, 11, 16 it is 16, so 3 prices stay. In the row 4, 9, 14, 19, 24 it is 24, so 4 prices stay. In the row 2, 7, 12, 17, 22, 27, 32 it is 32, so 6 prices stay. 1 + 3 + 4 + 6 = 14 prices are never crossed out."
+  - picture: pictures/coins-toy-bank-prices-never-crossed-out-solution.png
+    alt: "Group 1: 1 yellow coin of 8. Group 2: 2 yellow coins of 8. Group 3: 3 yellow coins of 8. Group 4: 4 yellow coins of 8."
+    width: 618
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 5

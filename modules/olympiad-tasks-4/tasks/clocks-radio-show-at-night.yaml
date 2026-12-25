@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-radio-show-at-night
+statement:
+  - text: "Tess plays music on the radio in our town. Her show starts when the clocks in our town show 11:25 in the evening. Her brother lives in a far town. He hears the whole show at the same moment as we do. The clocks in his town are 2 hours ahead of ours. When the show ends, they show 4:10 the next morning. How long does the show last?"
+givens:
+  - The far town's clocks are 2 hours ahead
+  - "The show starts at 11:25 by our town's clocks"
+  - "It ends at 4:10 by the far town's clocks"
+unknown: How long the show lasts.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3 hours"
+          - "5 hours 15 minutes"
+          - "4 hours 45 minutes"
+          - "2 hours 45 minutes"
+          - "6 hours 45 minutes"
+        check:
+          kind: choice
+          key: "2 hours 45 minutes"
+          trap_values:
+            - value: "3 hours"
+              trap: hour-numbers-only
+              text: Look at the minutes as well.
+            - value: "5 hours 15 minutes"
+              trap: past-twelve
+              text: Count on over midnight, not back.
+            - value: "4 hours 45 minutes"
+              trap: stopped-early
+              text: The two towns have different clocks.
+            - value: "6 hours 45 minutes"
+              trap: reversed-relation
+              text: Clocks that are ahead show a later time.
+    simpler_case: "Hugo phones his gran in a far village. The clocks there are 1 hour ahead of the clocks at Hugo's home. They start to talk when Hugo's clock shows 4:00 in the afternoon. They stop when his gran's clock shows 5:20 on the same afternoon. How long do they talk?"
+leading_question: When it is midnight in our town, what do the clocks in the far town show?
+techniques:
+  - through-the-hour
+  - draw
+leak_phrases:
+  - "2 hours 45 minutes"
+solution:
+  - text: "Both towns hear the show at the same moment, so tell its start and its end by the clocks in our town. The far town's clocks are 2 hours ahead, so when they show 4:10, ours show 2:10. Now go from 11:25 in the evening to 2:10 in the morning. 35 minutes after 11:25 it is midnight. From midnight to 2:10 is 2 hours 10 minutes. 35 + 10 = 45, so the show lasts 2 hours 45 minutes."
+  - picture: pictures/clocks-radio-show-at-night-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Town: the minute hand points at 5, the hour hand is between 11 and 12. Clock Town: the minute hand points at 12, the hour hand points at 12. Clock Town: the minute hand points at 2, the hour hand is between 2 and 3. Clock Far town: the minute hand points at 2, the hour hand is between 4 and 5."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 3

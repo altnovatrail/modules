@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-packets-of-seeds
+statement:
+  - text: Nine packets hold 40, 43, 46 and so on up to 64 seeds. A gardener puts one packet in each part of a square tray. She wants the same number of seeds in every row, in every column and on both diagonals. Two packets are in the tray already. How many seeds are in the packet that goes at the question mark?
+  - picture: pictures/rows-and-columns-packets-of-seeds.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 61, empty, ?. Row 2, from left to right: empty, empty, 58. Row 3, from left to right: empty, empty, empty. Below are number cards: 40, 43, 46, 49, 52, 55 and 64."
+    width: 364
+    height: 270
+givens:
+  - One packet goes in each part of the tray
+  - Every row, every column and both diagonals have the same number of seeds
+unknown: The number of seeds in the packet at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "55"
+          units:
+            - seed
+            - seeds
+          trap_values:
+            - value: "46"
+              trap: half-checked
+              text: The column can work, but not the diagonals.
+            - value: "52"
+              trap: wrong-part
+              text: That packet goes in the middle.
+            - value: "156"
+              trap: stopped-early
+              text: That is a whole line of packets.
+            - value: "43"
+              trap: wrong-part
+              text: That packet goes at the bottom right.
+    simpler_case: Two rows of three boxes hold 36 nuts in all. Both rows hold the same number of nuts. In the top row, three boxes like the middle one would hold as many nuts as the whole row. The left box of the top row has 8 nuts. How many nuts are in the right box of the top row?
+leading_question: Which lines go through the middle of the tray?
+techniques:
+  - mark-off
+  - cross-out-the-same
+  - chain
+leak_phrases:
+  - fifty-five
+  - "156 − 101"
+  - "55 seeds"
+solution:
+  - text: "Add the packets in pairs. 40 + 64 = 104, and 43 + 61, 46 + 58 and 49 + 55 make 104 too. Four pairs make 416. With the 52 that is left, all nine hold 468 seeds. The three rows hold each packet once, so one line has 468 ÷ 3 = 156 seeds. Now take the four lines through the middle. They hold all nine packets once and the middle one three times more. So three middle packets are one line, and the middle one has 156 ÷ 3 = 52 seeds. The diagonal that starts at 61 has 61 + 52 = 113. So 156 − 113 = 43 seeds are at the bottom right. The right column has 58 + 43 = 101. 156 − 101 = 55, so 55 seeds are in the packet."
+  - picture: pictures/rows-and-columns-packets-of-seeds-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 61, 40, 55. Row 2, from left to right: 46, 52, 58. Row 3, from left to right: 49, 64, 43."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 4

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-chalk-cross-for-hopping
+statement:
+  - text: Hana chalks a cross on the yard for a hopping game. She writes the number of one card in each square. All nine numbers make 70 together. The row adds up to 38, and so does the column. Which number does Hana write in the square with the question mark?
+  - picture: pictures/number-puzzles-chalk-cross-for-hopping.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: empty, empty, ?, empty, empty. The column, from top to bottom: empty, empty, ?, empty, empty. Below are number cards: 2, 3, 5, 6, 8, 9, 11, 12 and 14."
+    width: 464
+    height: 386
+unknown: The number in the square with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          trap_values:
+            - value: "9"
+              trap: half-checked
+              text: The row works. Now finish the column too.
+            - value: "5"
+              trap: half-checked
+              text: Try to finish both lines with it.
+            - value: "32"
+              trap: shared-once
+              text: The column holds the middle square too.
+            - value: "8"
+              trap: number-from-text
+              text: Add up the lines before you choose.
+    simpler_case: Five children stand in two straight lines that cross, three children in each line. One child is in both lines. The five children hold 15 balloons in all, and each line holds 9 balloons. How many balloons does the child in both lines hold?
+leading_question: Which square is in the row and in the column too?
+techniques:
+  - all-against-lines
+  - try
+leak_phrases:
+  - writes 6
+  - number six
+  - six in the middle
+solution:
+  - text: "The row and the column make 38 + 38 = 76. All nine numbers make only 70. The middle square is in the row and in the column, so its number was counted twice. Every other number was counted once. So the middle number is what is too many: 76 − 70 = 6. Check: 11 + 2 + 6 + 14 + 5 = 38 and 8 + 12 + 6 + 3 + 9 = 38. Hana writes 6."
+  - picture: pictures/number-puzzles-chalk-cross-for-hopping-solution.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 11, 2, 6 on yellow, 14, 5. The column, from top to bottom: 8, 12, 6 on yellow, 3, 9."
+    width: 314
+    height: 314
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 1

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-pond-water-small-tank
+statement:
+  - text: Samir's little fish move to a smaller tank, and it needs exactly 6 litres of their pond water. Bucket A is full of pond water. Bucket B and jug C are empty. Nothing has marks, and all the pond water must be kept. In one move Samir pours from one into another. He stops only when the first is empty or the second is full. What is the smallest number of moves that gives 6 litres in a bucket?
+  - picture: pictures/pouring-pond-water-small-tank.png
+    alt: "3 vessels side by side with blue liquid: A, a bucket that holds 13 l; B, a bucket that holds 9 l; C, a jug that holds 5 l. Now A is full with 13 l, B is empty and C is empty."
+    width: 356
+    height: 187
+givens:
+  - Bucket A is full, bucket B and jug C are empty
+  - One move is one pour
+  - No water may be lost
+unknown: The fewest pours that leave 6 litres in a bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: There is no mark to stop at.
+            - value: "7"
+              trap: stopped-early
+              text: What does bucket B hold then?
+            - value: "9"
+              trap: off-by-one
+              text: The start is not a move.
+            - value: "10"
+              trap: first-found-not-best
+              text: Try another first pour, and compare.
+    simpler_case: A full box holds 11 cups of buttons. Two empty tins can hold 7 cups and 3 cups. Mina may only pour from one into another. She stops when the first is empty or the second is full. What is the fewest pours until one of the three holds exactly 5 cups?
+leading_question: What do A, B and C hold after each possible first pour?
+techniques:
+  - log-moves
+  - try
+  - work-backwards
+leak_phrases:
+  - "8 moves"
+  - eight moves
+  - start with jug C
+  - "7, 6, 0"
+solution:
+  - text: "Write down A, B and C after every move. Start with jug C. Move 1: 8, 0, 5. Move 2: 8, 5, 0. Move 3: 3, 5, 5. Move 4: B has room for 9 − 5 = 4, so 3, 9, 1. Move 5: 12, 0, 1. Move 6: 12, 1, 0. Move 7: 7, 1, 5. Move 8: 7, 6, 0. Bucket B holds 1 + 5 = 6 litres after 8 moves. Is there a shorter way? After 8, 0, 5 he can also pour all of A into bucket B: 0, 8, 5. Then come 5, 8, 0, then 5, 3, 5, then 10, 3, 0, then 10, 0, 3, then 1, 9, 3, then 1, 7, 5. That is 8 moves with no 6. Now start with bucket B: 4, 9, 0. After it come 0, 9, 4 and 0, 8, 5, a line he has met sooner already. Or 4, 4, 5 comes, then 9, 4, 0, then 9, 0, 4, and then 0, 9, 4 again. Any other pour leads back to an earlier line. So the fewest is 8 moves."
+  - picture: pictures/pouring-pond-water-small-tank-solution.png
+    alt: "3 vessels side by side with blue liquid: A, a bucket that holds 13 l; B, a bucket that holds 9 l; C, a jug that holds 5 l; the amount in each is written on it. At the start, A is full with 13 l, B is empty and C is empty. Step 1: an arrow from A into C, then an arrow from C into B; after them, A holds 8 l, B holds 5 l and C is empty. Step 2: an arrow from A into C, then an arrow from C into B; after them, A holds 3 l, B is full with 9 l and C holds 1 l. Step 3: an arrow from B into A, then an arrow from C into B; after them, A holds 12 l, B holds 1 l and C is empty. Step 4: an arrow from A into C, then an arrow from C into B; after them, A holds 7 l, B holds 6 l and C is empty."
+    width: 250
+    height: 728
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 5

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-threes-in-the-thick-book
+statement:
+  - text: Nur has a very thick book with empty pages. She writes the number 3 on page 1. On every next page she writes a number 3 times as large as the one before. So she writes 9 on page 2, and the numbers soon get very long. What is the last digit of the number on page 600?
+givens:
+  - the number 3 is on page 1
+  - each next number is 3 times as large
+  - page 600 is asked
+unknown: The last digit of the number on page 600.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          trap_values:
+            - value: "3"
+              trap: no-rest-is-first
+              text: Nothing left over means the last of four.
+            - value: "9"
+              trap: quotient-for-rest
+              text: Count the pages left over, not the fours.
+            - value: "0"
+              trap: wrong-rule
+              text: Each number is multiplied, not just added on.
+            - value: "7"
+              trap: off-by-one
+              text: This digit comes just one page earlier.
+    simpler_case: "Vic writes a row of numbers. The first number is 4, and each next number is 4 times as large as the one before: 4, 16, 64 and so on. What is the last digit of the 9th number?"
+leading_question: Does Nur need the whole long number to find the last digit on the next page?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+leak_phrases:
+  - ends in 1
+  - last digit is 1
+  - the digit one
+solution:
+  - text: "The last digit of a number alone decides how the next number ends. So write down only the last digits. Page 1 ends in 3, and page 2 ends in 9. 9 × 3 = 27, so page 3 ends in 7. 7 × 3 = 21, so page 4 ends in 1. 1 × 3 = 3, so page 5 ends in 3 again. From there the same four last digits come again and again: 3, 9, 7, 1. 600 pages are 150 fours, and nothing is left over. So page 600 has the last of the four digits, and that is 1."
+  - picture: pictures/remainders-threes-in-the-thick-book-solution.png
+    alt: "A row of 4 square tiles, apart, from left to right. Tile 3: orange, plain. Tile 9: orange, plain. Tile 7: orange, plain. Tile 1: green, plain."
+    width: 444
+    height: 146
+skills:
+  primary:
+    - remainders
+band: grade-4
+difficulty: 4

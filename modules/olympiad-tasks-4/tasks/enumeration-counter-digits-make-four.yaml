@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-counter-digits-make-four
+statement:
+  - text: A counter at a fair counts the rides on the big wheel. Today it goes from 1000 to 9999, one number at a time. A bell rings each time the four digits on the counter add up to 4. How many times does the bell ring today?
+givens:
+  - The counter shows every number from 1000 to 9999 once.
+  - The bell rings when the four digits add up to 4.
+unknown: How many four-digit numbers have digits that add up to 4.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "10"
+              trap: stopped-early
+              text: The first digit can be larger too.
+            - value: "35"
+              trap: leading-zero
+              text: The counter never starts with a zero.
+            - value: "19"
+              trap: missed-case
+              text: One digit alone can make the sum.
+            - value: "17"
+              trap: missed-case
+              text: Try every digit that can come first.
+    simpler_case: Ola writes down every three-digit number whose digits add up to 2. How many numbers does she write?
+leading_question: What does the counter show when the bell rings for the first time?
+techniques:
+  - list-in-order
+  - grow-a-tree
+leak_phrases:
+  - "20 times"
+  - twenty times
+  - "20 numbers"
+  - "6 + 10"
+solution:
+  - text: "Sort the numbers by their first digit. It can be 4, 3, 2 or 1. With 4 first, the rest is 0: only 4000, 1 number. With 3 first, the other three digits add up to 1. The 1 can stand in 3 places: 3 numbers. With 2 first, the others add up to 2: a 2 in one of 3 places, or two 1s with the 0 in one of 3 places. That is 3 + 3 = 6 numbers, and the picture shows them. With 1 first, the others add up to 3. A 3 and two 0s give 3 numbers, a 2, a 1 and a 0 give 6 numbers, and three 1s give 1 number: 3 + 6 + 1 = 10. In all, 1 + 3 + 6 + 10 = 20. The bell rings 20 times."
+  - picture: pictures/enumeration-counter-digits-make-four-solution.png
+    alt: "A tree diagram growing to the right from \"2\" at the left; lines join each node to the nodes to the right of it. To the right of \"2\" in column 1: \"0\", \"1\", \"2\". To the right of \"0\" in column 2: \"0\", \"1\", \"2\". To the right of \"1\" in column 2: \"0\", \"1\". To the right of \"2\" in column 2: \"0\". To the right of the first \"0\" from the top in column 3: \"2\". To the right of the first \"1\" from the top in column 3: \"1\". To the right of \"2\" in column 3: \"0\". To the right of the second \"0\" from the top in column 3: \"1\". To the right of the second \"1\" from the top in column 3: \"0\". To the right of the third \"0\" from the top in column 3: \"0\"."
+    width: 338
+    height: 288
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 4

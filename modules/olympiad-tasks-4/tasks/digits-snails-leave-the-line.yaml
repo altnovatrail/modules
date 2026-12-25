@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-snails-leave-the-line
+statement:
+  - text: Six snails crawl in a line, and each one carries one of these cards. Two snails leave the line. The others move up and stay in their order. What is the largest number their four cards can show?
+  - picture: pictures/digits-snails-leave-the-line.png
+    alt: A row of 6 cards, left to right worth 2, 5, 3, 6, 1 and 4. Every card lies face up.
+    width: 444
+    height: 142
+unknown: The largest number the four cards left can show.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5614"
+          trap_values:
+            - value: "2564"
+              trap: missed-case
+              text: Could another card stand first?
+            - value: "6543"
+              trap: ignored-condition
+              text: Did the snails keep their order?
+            - value: "614"
+              trap: digits-over-length
+              text: Count the snails that must stay.
+            - value: "5364"
+              trap: last-place-first
+              text: Do not just drop the smallest cards.
+    simpler_case: Five buses stand in a row with the numbers 3, 1, 4, 2 and 5. Two of them drive away, and the others keep their order. What is the largest three-digit number the buses can show?
+leading_question: How many snails must still crawl behind the first one of the new line?
+techniques:
+  - first-place-first
+  - mark-off
+leak_phrases:
+  - "5614"
+  - five thousand six hundred and fourteen
+  - "5, 6, 1 and 4"
+solution:
+  - text: Four cards must stay, so three must come behind the first one. The first card is 2, 5 or 3. Take the largest, 5, and the 2 goes away. Two cards must come behind the next one, so it is 3 or 6. Take the larger one, 6, and the 3 goes away. Now two snails have left, so 1 and 4 stay. The largest number is 5614.
+  - picture: pictures/digits-snails-leave-the-line-solution.png
+    alt: A row of 4 cards, left to right worth 5, 6, 1 and 4. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 3

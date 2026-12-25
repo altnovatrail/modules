@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-library-ten-evenings-month
+statement:
+  - text: A library has a story evening every Thursday and a chess evening every Saturday. One month it had 10 of these evenings in all. On which day of the week did that month begin?
+givens:
+  - Every Thursday there is a story evening
+  - Every Saturday there is a chess evening
+  - There were 10 of these evenings in the month
+unknown: The day of the week of the 1st of that month.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Saturday
+          - Thursday
+          - Sunday
+          - Wednesday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Friday
+              trap: off-by-one
+              text: Would there be enough Thursdays then?
+            - value: Saturday
+              trap: reversed-relation
+              text: Which came first, the Thursday or the Saturday?
+            - value: Sunday
+              trap: four-of-each
+              text: Some weekdays come more than four times.
+            - value: Wednesday
+              trap: off-by-one
+              text: Would there be enough Saturdays then?
+    simpler_case: A sailing trip lasts 10 days. Two of its days are Mondays, and two of its days are Wednesdays. On which day of the week does the trip begin?
+leading_question: How many whole weeks are there in every month, and how many days can be left over?
+techniques:
+  - whole-parts-off
+  - make-a-table
+leak_phrases:
+  - on a Thursday
+  - began on Thursday
+  - begins on Thursday
+solution:
+  - text: "A month is 4 whole weeks and at most 3 days more. So a weekday comes four times or five times in it, never six. To make 10 evenings, both Thursday and Saturday must come five times, for 5 + 5 = 10. The weekdays that come five times are those of the 29th, the 30th and the 31st. They are the same as those of the 1st, the 2nd and the 3rd, three days in a row at most. Three days in a row that hold both a Thursday and a Saturday can only be Thursday, Friday, Saturday. So the 1st was a Thursday, and the month had 31 days. The month began on a Thursday."
+  - picture: pictures/calendar-library-ten-evenings-month-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Thursday, and the dates follow in order, a row for each week, up to the 31st. The 1st is coloured yellow. The 8th is coloured yellow. The 15th is coloured yellow. The 22nd is coloured yellow. The 29th is coloured yellow. The 3rd is coloured blue. The 10th is coloured blue. The 17th is coloured blue. The 24th is coloured blue. The 31st is coloured blue."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 5

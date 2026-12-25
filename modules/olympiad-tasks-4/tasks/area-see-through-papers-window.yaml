@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/area.reference.json:
+# edit the source and build again, never this file.
+id: area-see-through-papers-window
+statement:
+  - text: Yara sticks a yellow and a blue piece of see-through paper on a window. The two pieces overlap. How many square centimetres of the window have paper on them?
+  - picture: pictures/area-see-through-papers-window.png
+    alt: "2 see-through rectangles that may lie over one another, not drawn to scale. Their sides make a grid of 3 columns and 3 rows, which keeps their order and where they touch, not their sizes; columns are counted from the left and rows from the top. A yellow rectangle at columns 1 to 2, rows 1 to 2; a blue rectangle at columns 2 to 3, rows 2 to 3. Brackets mark lengths: along the top edge of row 1, over columns 1 to 2: 8 centimetres; along the left edge of column 1, over rows 1 to 2: 5 centimetres; along the bottom edge of row 3, over columns 2 to 3: 7 centimetres; along the right edge of column 3, over rows 2 to 3: 6 centimetres. Written beneath: the area the rectangles cover is \"?\" and the area of the overlap, covered twice or more, is 6 square centimetres."
+    width: 633
+    height: 519
+unknown: The area of the window under the two pieces together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "76"
+          units:
+            - square centimetre
+            - square centimetres
+          trap_values:
+            - value: "52"
+              trap: perimeter-for-area
+              text: That goes round the pieces, not inside them.
+            - value: "82"
+              trap: double-count
+              text: One place of the window is counted twice.
+            - value: "40"
+              trap: stopped-early
+              text: The blue piece covers some window too.
+            - value: "70"
+              trap: wrong-operation
+              text: The place with two papers still counts once.
+    simpler_case: Two stickers are on a page. A red one covers 10 square centimetres, and a green one covers 12. On 3 square centimetres of the page, one sticker lies over the other. How many square centimetres of the page are covered?
+leading_question: Which place on the window has two papers over it?
+techniques:
+  - length-times-width
+  - draw
+leak_phrases:
+  - "76 square centimetres"
+  - seventy-six
+solution:
+  - text: "The yellow piece covers 8 × 5 = 40 square centimetres. The blue piece covers 7 × 6 = 42 square centimetres. Together that is 40 + 42 = 82, but the place where they overlap is in both numbers. It is 6 square centimetres, and the window has it only once, so take it off once: 82 − 6 = 76. So 76 square centimetres of the window have paper on them."
+  - picture: pictures/area-see-through-papers-window-solution.png
+    alt: "2 see-through rectangles that may lie over one another, not drawn to scale. Their sides make a grid of 3 columns and 3 rows, which keeps their order and where they touch, not their sizes; columns are counted from the left and rows from the top. A yellow rectangle at columns 1 to 2, rows 1 to 2, area 40 square centimetres; a blue rectangle at columns 2 to 3, rows 2 to 3, area 42 square centimetres. Brackets mark lengths: along the top edge of row 1, over columns 1 to 2: 8 centimetres; along the left edge of column 1, over rows 1 to 2: 5 centimetres; along the bottom edge of row 3, over columns 2 to 3: 7 centimetres; along the right edge of column 3, over rows 2 to 3: 6 centimetres. Written beneath: the area the rectangles cover is 76 square centimetres and the area of the overlap, covered twice or more, is 6 square centimetres."
+    width: 633
+    height: 519
+skills:
+  primary:
+    - area
+band: grade-4
+difficulty: 3

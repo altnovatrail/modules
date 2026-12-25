@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-bird-bath-fresh-water
+statement:
+  - text: The bird bath in Dev's garden needs exactly 2 litres of fresh water. He has a tap, this empty jug and this empty bucket, but they have no marks. In one move he fills one of them to the top, empties one, or pours one into the other. A pour ends when one is empty or the other is full. What is the fewest moves that give him 2 litres in the jug or in the bucket?
+  - picture: pictures/pouring-bird-bath-fresh-water.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 9 l; B, a bucket that holds 16 l. Now A is empty and B is empty."
+    width: 258
+    height: 187
+givens:
+  - The jug and the bucket are empty at first
+  - To fill, to empty and to pour are one move each
+unknown: The fewest moves that leave 2 litres in the jug or in the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "1"
+              trap: guessed-half-full
+              text: The jug has no mark to stop at.
+            - value: "3"
+              trap: stopped-early
+              text: What does the jug hold then?
+            - value: "5"
+              trap: off-by-one
+              text: The empty start is not a move.
+            - value: "6"
+              trap: first-found-not-best
+              text: Try another first move, and compare.
+    simpler_case: A pot has room for 12 cups, and 10 cups of oats are in it already. Lena has a full tin of 9 cups of oats. She pours oats from the tin until the pot is full. How many cups of oats stay in the tin?
+leading_question: What can his very first move be?
+techniques:
+  - log-moves
+  - try
+leak_phrases:
+  - "4 moves"
+  - four moves
+  - fill the jug first
+  - start with the jug
+solution:
+  - text: "Try both ways to start. Fill the jug first: 9 litres. Pour it into the bucket, and fill the jug again. Now the bucket has room for only 16 − 9 = 7 litres more. Fill it up from the jug, and 9 − 7 = 2 litres stay in the jug. That is 4 moves. Now fill the bucket first and fill the jug from it. Empty the bucket and pour the jug into it. Fill the jug again, and fill up the bucket from it. That leaves 2 litres in the jug too, but it is 6 moves. Can it be done in 3 moves? Write down every line of three moves. Whichever he fills first, only 7, 9 and 16 litres have come by then. So the fewest is 4 moves."
+  - picture: pictures/pouring-bird-bath-fresh-water-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 9 l; B, a bucket that holds 16 l; the amount in each is written on it. At the start, A is empty and B is empty. Step 1: an arrow from the tap into A; after it, A is full with 9 l and B is empty. Step 2: an arrow from A into B; after it, A is empty and B holds 9 l. Step 3: an arrow from the tap into A; after it, A is full with 9 l and B holds 9 l. Step 4: an arrow from A into B; after it, A holds 2 l and B is full with 16 l."
+    width: 247
+    height: 672
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 2

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.reference.json:
+# edit the source and build again, never this file.
+id: weighings-seven-balls-odd-weight
+statement:
+  - text: Tariq has 7 balls, marked A to G. Six of them weigh the same, and one ball has a different weight. Nobody knows whether it is lighter or heavier than the others. The picture shows three weighings. Which ball is the different one?
+  - picture: pictures/weighings-seven-balls-odd-weight.png
+    alt: "3 balances. Balance 1: on the left pan 1 yellow ball D, 1 yellow ball E and 1 yellow ball G, on the right pan 1 yellow ball A, 1 yellow ball B and 1 yellow ball F; the left pan is lower. Balance 2: on the left pan 1 yellow ball A and 1 yellow ball D, on the right pan 1 yellow ball F and 1 yellow ball G; the pans are level. Balance 3: on the left pan 1 yellow ball C and 1 yellow ball D, on the right pan 1 yellow ball B and 1 yellow ball E; the left pan is lower."
+    width: 401
+    height: 678
+givens:
+  - "7 balls"
+  - one ball has a different weight
+  - it may be lighter or heavier
+unknown: Which ball has a different weight.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Yellow ball B
+          - Yellow ball C
+          - Yellow ball E
+          - Yellow ball F
+          - It cannot be told
+        check:
+          kind: choice
+          key: Yellow ball B
+          trap_values:
+            - value: Yellow ball C
+              trap: stopped-early
+              text: Where was that ball in the first weighing?
+            - value: Yellow ball E
+              trap: misread-balance
+              text: Was its pan lower both times?
+            - value: Yellow ball F
+              trap: misread-balance
+              text: What does the level weighing tell you?
+            - value: It cannot be told
+              trap: stopped-early
+              text: Put all the weighings together.
+    simpler_case: "One of three keys, red, blue or green, has a different weight, and nobody knows whether it is lighter or heavier. The red key against the blue key: the red one goes down. The red key against the green key: the pans are level. Which key is the different one?"
+leading_question: What does each weighing tell you about the balls on the pans, and about those beside them?
+techniques:
+  - mark-off
+leak_phrases:
+  - B is lighter
+  - B is the different
+solution:
+  - text: "The pans of weighing 1 are not level, so the different ball lies on them. It is not C. Either D, E or G is heavier, or A, B or F is lighter. Weighing 2 is level, so A, D, F and G are ordinary balls. Only two cases are left: E is heavier, or B is lighter. In weighing 3, B and E lie together against two ordinary balls, C and D. Their pan is higher, so the ball there is lighter, not heavier. E could only be the heavier one, so it is not E. The different ball is B, and it is lighter."
+  - picture: pictures/weighings-seven-balls-odd-weight-solution.png
+    alt: "A balance: on the left pan 1 yellow ball A, on the right pan 1 yellow ball B; the left pan is lower."
+    width: 212
+    height: 204
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 4

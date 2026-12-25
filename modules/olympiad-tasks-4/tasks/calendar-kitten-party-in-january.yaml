@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-kitten-party-in-january
+statement:
+  - text: Ezra's kitten came to live with him on the day on the sheet. The next year was a leap year. On 19 January of that leap year, Ezra gave a party for the kitten. On which day of the week was the party?
+  - picture: pictures/calendar-kitten-party-in-january.png
+    alt: "A torn-off calendar sheet: January, 19, Sunday."
+    width: 164
+    height: 210
+givens:
+  - The sheet shows the day the kitten came
+  - The party was on 19 January of the next year
+  - The next year was a leap year
+unknown: The day of the week of the kitten's party.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Wednesday
+          - Monday
+          - Tuesday
+          - Saturday
+          - Sunday
+        check:
+          kind: choice
+          key: Monday
+          trap_values:
+            - value: Wednesday
+              trap: quotient-for-rest
+              text: Go on by the days left, not weeks.
+            - value: Tuesday
+              trap: leap-day-forgotten
+              text: Has the leap day come before the party?
+            - value: Saturday
+              trap: reversed-relation
+              text: The party came later. Go on.
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Is a year only whole weeks?
+    simpler_case: In a leap year, Una found a shell on Wednesday 4 February. She gave it to a museum on 26 February of the same year. On which day of the week did she give it to the museum?
+leading_question: Which months go by between the day the kitten came and the party?
+techniques:
+  - whole-parts-off
+  - draw
+leak_phrases:
+  - on Monday
+  - on a Monday
+  - was a Monday
+solution:
+  - text: "The leap day, 29 February, comes only after 19 January of the leap year. So it does not lie between the two days, and there are 365 days from one to the other. 52 × 7 = 364, and 365 − 364 = 1, so 365 days are 52 whole weeks and 1 day. The whole weeks do not change the weekday. One day after a Sunday comes a Monday. The party was on a Monday."
+  - picture: pictures/calendar-kitten-party-in-january-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: January, 19, Sunday. Sheet 2: January, 19, Monday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 3

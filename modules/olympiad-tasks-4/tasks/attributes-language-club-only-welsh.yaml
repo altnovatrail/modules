@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-language-club-only-welsh
+statement:
+  - text: There are 48 children in a language club. 26 of them know Spanish, and 19 know Polish. 11 children know both Spanish and Polish, and some of these 11 may know Welsh too. The picture shows how many children know none of the three languages. How many children know Welsh, but neither Spanish nor Polish?
+  - picture: pictures/attributes-language-club-only-welsh.png
+    alt: "A diagram of 3 circles in a box: an orange circle \"Spanish\", a red circle \"Polish\" and a green circle \"Welsh\", overlapping so that each two share a part and all three share the middle. In \"Welsh\" but outside \"Spanish\" and \"Polish\": a question mark. Outside every circle, in the box: the number 5. Every other part is empty."
+    width: 396
+    height: 361
+givens:
+  - There are 48 children.
+  - "26 children know Spanish."
+  - "19 children know Polish."
+  - "11 children know both Spanish and Polish."
+unknown: How many children know only Welsh.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "14"
+              trap: neither-forgotten
+              text: Some of those know none of the languages.
+            - value: "20"
+              trap: double-count
+              text: Take those with both languages off once.
+            - value: "34"
+              trap: stopped-early
+              text: Those children know Spanish or Polish.
+            - value: "17"
+              trap: kind-too-narrow
+              text: Some of those children know Polish.
+    simpler_case: There are 22 dogs in a park. 10 of them wear a collar and 6 wear a coat, and 4 of these dogs wear both. 3 dogs wear nothing at all. All the other dogs wear only a hat. How many dogs wear only a hat?
+leading_question: Which parts of the picture are outside the circles of both Spanish and Polish?
+techniques:
+  - draw
+  - mark-off
+leak_phrases:
+  - "9 children"
+  - nine children
+  - "14 − 5"
+solution:
+  - text: "First count the children who know Spanish or Polish. 26 + 19 = 45 counts the 11 with both languages twice, so there are 45 − 11 = 34 of them. It does not matter which of them know Welsh too. 48 − 34 = 14 children know neither Spanish nor Polish. 5 of these know none of the three languages. The others know only Welsh: 14 − 5 = 9. So 9 children know Welsh, but neither Spanish nor Polish."
+  - picture: pictures/attributes-language-club-only-welsh-solution.png
+    alt: "A diagram of 3 circles in a box: an orange circle \"Spanish\", a red circle \"Polish\" and a green circle \"Welsh\", overlapping so that each two share a part and all three share the middle. In \"Welsh\" but outside \"Spanish\" and \"Polish\": the number 9. Outside every circle, in the box: the number 5. Every other part is empty."
+    width: 396
+    height: 361
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 4

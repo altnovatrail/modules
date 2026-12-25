@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-sail-with-three-seams
+statement:
+  - text: This is the sail of a toy boat. It is sewn from pieces of cloth, and the straight lines inside it are the seams. A triangle on the sail can have any size, and triangles may lie over each other. How many triangles can you find on the sail?
+  - picture: pictures/matchsticks-sail-with-three-seams.png
+    alt: "A figure of 8 points joined by straight lines. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), B (0, 8), C (12, 8), D (4, 8), E (3, 2), F (6, 4), G (2, 4), H (3, 6). The straight lines: from A to B; from B through D to C; from A through E and F to C; from A through G and H to D; from B through G to E; from B through H to F."
+    width: 507
+    height: 347
+givens:
+  - Triangles can have any size.
+  - Triangles may lie over each other.
+unknown: How many triangles of all sizes the sail holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          units:
+            - triangle
+            - triangles
+          trap_values:
+            - value: "4"
+              trap: only-small
+              text: Join some pieces. Do they make triangles?
+            - value: "9"
+              trap: missed-case
+              text: Some triangles do not reach the top corner.
+            - value: "21"
+              trap: double-count
+              text: Two corners can belong to the same triangle.
+            - value: "12"
+              trap: missed-case
+              text: Go corner by corner and write them down.
+    simpler_case: Kemal draws a triangle. From its top corner he draws three straight lines down to the bottom side. How many triangles of any size are in his drawing?
+leading_question: At which corners of the sail do the seams start?
+techniques:
+  - count-in-order
+  - list-in-order
+leak_phrases:
+  - fifteen
+  - "15 triangles"
+  - "9 + 6"
+solution:
+  - text: "First count the triangles with a corner at the top. Three lines go down from the top corner: the left edge, one seam and the long slanting edge. Two of these three lines can be chosen in 3 ways. The third side lies on one of the two seams from the lower left corner, or on the bottom edge, so 3 ways again. That is 3 × 3 = 9. Now count the triangles that do not reach the top. They all have a corner at the lower left. Two of their sides lie on the two seams from there and the bottom edge, and that gives 3 ways. The third side lies on the seam from the top or on the slanting edge, so 2 ways. That is 3 × 2 = 6. 9 + 6 = 15 triangles."
+  - picture: pictures/matchsticks-sail-with-three-seams-solution.png
+    alt: "A figure of 8 points joined by straight lines. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), B (0, 8), C (12, 8), D (4, 8), E (3, 2), F (6, 4), G (2, 4), H (3, 6). The straight lines: from A to B; from B through D to C; from A through E and F to C; from A through G and H to D; from B through G to E; from B through H to F. The shape with the corners B, F and C is shaded yellow."
+    width: 507
+    height: 347
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 3

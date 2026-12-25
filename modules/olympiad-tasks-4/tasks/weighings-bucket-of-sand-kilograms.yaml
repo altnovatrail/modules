@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-bucket-of-sand-kilograms
+statement:
+  - text: Olu wants to check how heavy a bucket of sand is. The bucket stays on the left pan. The weights in the picture are all he has. He may use both pans for them. How few weights can make the pans level?
+  - picture: pictures/weighings-bucket-of-sand-kilograms.png
+    alt: "A balance with 4 weights, each marked in kilograms: on the left pan, a bucket with a label reading 14 kg; on the right pan, nothing; beside the balance, weights of 1 kg, 2 kg, 5 kg and 20 kg. The left pan is lower."
+    width: 332
+    height: 258
+givens:
+  - one of each weight
+  - weights may stand on both pans
+unknown: The smallest number of weights that makes the pans level.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - weight
+            - weights
+          trap_values:
+            - value: "2"
+              trap: misread-balance
+              text: Add up each pan. Are they really level?
+            - value: "4"
+              trap: first-found-not-best
+              text: Must all the weights be used?
+            - value: "1"
+              trap: stopped-early
+              text: Count the weights next to the bucket too.
+            - value: "5"
+              trap: double-count
+              text: There is only one of each weight.
+    simpler_case: A sack weighs 8 kg. There is one weight of 2 kg, one of 5 kg and one of 10 kg. Weights may stand on both pans, next to the sack too. What is the smallest number of weights that makes the pans level?
+leading_question: Can the small weights alone be as heavy as the bucket?
+techniques:
+  - try
+leak_phrases:
+  - three weights
+  - "3 weights"
+  - three
+solution:
+  - text: "The three small weights make only 1 + 2 + 5 = 8 kg. That is less than 14 kg, so the 20 kg weight must stand on the right pan. It is 20 − 14 = 6 kg too heavy. So 6 kg more must come on the left pan, next to the bucket. No single weight is 6 kg, but 1 + 5 = 6 kg. Now the left pan holds 14 + 1 + 5 = 20 kg, and the pans are level. With only two weights the pans cannot be level, because that needs one weight of 6 kg. So he needs 3 weights."
+  - picture: pictures/weighings-bucket-of-sand-kilograms-solution.png
+    alt: "A balance with 4 weights, each marked in kilograms: on the left pan, a bucket with a label reading 14 kg, and weights of 1 kg and 5 kg; on the right pan, a weight of 20 kg; beside the balance, a weight of 2 kg. The pans are level."
+    width: 424
+    height: 258
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 2

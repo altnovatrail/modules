@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-crane-and-cameras
+statement:
+  - text: "Three cameras take flat pictures of some boxes: from the front, from the left and from above. The picture from above shows which squares hold boxes. At night a crane lifts boxes off the tops of the stacks. In the morning all three pictures look the same as before. How many boxes can the crane take at most?"
+  - picture: pictures/views-crane-and-cameras.png
+    alt: "A building of pink cubes on a floor of 3 rows of 3 squares, seen from the front, the right and above, an arrow marking the front; how many cubes are stacked on each square, from the back row to the front row and from left to right: 3, 4, 4; 3, 3, 2; 0, 2, 2. Beside it, views of it: from the front, columns 3, 4 and 4 squares high, from left to right; from the left, columns 4, 3 and 2 squares high, from left to right; from above, 3 rows of squares from the back to the front, from left to right, 1 for a filled square and 0 for an empty one: 1, 1, 1; 1, 1, 1; 0, 1, 1."
+    width: 372
+    height: 423
+givens:
+  - Boxes come off the tops of the stacks
+  - All three pictures look the same as before
+unknown: The most boxes that can go with all three pictures the same.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - box
+            - boxes
+          trap_values:
+            - value: "7"
+              trap: missed-case
+              text: Look at the front row from the left.
+            - value: "10"
+              trap: ignored-condition
+              text: No filled square from above may become empty.
+            - value: "15"
+              trap: stopped-early
+              text: Some stacks must stay higher than one box.
+            - value: "17"
+              trap: stopped-early
+              text: That is how many boxes must stay.
+    simpler_case: Five piles of books stand one behind another. They are 4, 2, 3, 1 and 2 books high. From the front, Yusuf sees only how high the highest pile is. He takes books off the tops, but each pile keeps at least one book. The view from the front stays the same. How many books can he take at most?
+leading_question: Where do the stacks of 4 boxes stand?
+techniques:
+  - draw
+  - point
+  - act-it-out
+leak_phrases:
+  - "6 boxes"
+  - six boxes
+  - take 6
+solution:
+  - text: "First count all the boxes. Back row: 3 + 4 + 4 = 11. Middle row: 3 + 3 + 2 = 8. Front row: 2 + 2 = 4. 11 + 8 + 4 = 23. Now find how few can stay. The second and the third column must look 4 high from the front. Each has just one stack of 4, so both stay whole: 8 boxes. The first column and the middle row must both look 3 high. The first stack of the middle row does both: 3 boxes. The front row must look 2 high from the left. One of its stacks stays 2 high, and the other keeps 1 box: 3 boxes. Three more stacks keep 1 box each, so that their squares stay filled: 3 boxes. 8 + 3 + 3 + 3 = 17 boxes must stay. 23 − 17 = 6. The crane can take 6 boxes at most."
+  - picture: pictures/views-crane-and-cameras-solution.png
+    alt: "The plan of a building of pink cubes, the front at the bottom: a grid of 3 rows of 3 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 1, 4, 4; 3, 1, 1; 0, 2, 1. Beside it, views of it: from the front, columns 3, 4 and 4 squares high, from left to right; from the left, columns 4, 3 and 2 squares high, from left to right."
+    width: 411
+    height: 197
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 4

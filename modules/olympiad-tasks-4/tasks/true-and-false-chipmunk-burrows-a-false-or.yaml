@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-chipmunk-burrows-a-false-or
+statement:
+  - text: The chipmunk has a new home. Which burrow did it move into?
+  - picture: pictures/true-and-false-chipmunk-burrows-a-false-or.png
+    alt: "4 burrows in a row, left to right: burrow 1; burrow 2; burrow 3; burrow 4. One burrow hides the chipmunk. Every sign is false. The sign on burrow 1 says: \"The chipmunk is in burrow 2 or in burrow 4.\" The sign on burrow 2 says: \"The chipmunk is in burrow 4.\" The sign on burrow 3 says: \"The chipmunk is here.\" The sign on burrow 4 says: \"The chipmunk is in burrow 3.\""
+    width: 424
+    height: 349
+unknown: Which burrow the chipmunk is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "1"
+          trap_values:
+            - value: "2"
+              trap: wrong-denial
+              text: "In a false \"or\", is any part true?"
+            - value: "3"
+              trap: trusted-a-liar
+              text: Some signs say so. Are those signs true?
+            - value: "4"
+              trap: trusted-a-liar
+              text: Does any sign here tell the truth?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Cross out what each sign rules out.
+    simpler_case: A pen is in a red, a blue, a green or a yellow box. There are two notes, and both are false. The first says that the pen is in the red box or in the green box. The second says that the pen is in the yellow box. Where is the pen?
+leading_question: Every sign is false. What does that tell you about sign 3?
+techniques:
+  - mark-off
+leak_phrases:
+  - burrow 1 is the chipmunk's home
+  - in the first burrow
+  - only burrow 1 is left
+solution:
+  - text: "Every sign is false, so each sign tells us where the chipmunk is not. Sign 1 says that it is in burrow 2 or in burrow 4. An \"or\" is false only when both parts are false. So the chipmunk is not in burrow 2 and not in burrow 4. Sign 2 says burrow 4, and that is false too. Signs 3 and 4 both say burrow 3, so it is not in burrow 3. Burrows 2, 3 and 4 are crossed out. Only burrow 1 is left. The chipmunk is in burrow 1."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 1

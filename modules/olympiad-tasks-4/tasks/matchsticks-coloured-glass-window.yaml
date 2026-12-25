@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-coloured-glass-window
+statement:
+  - text: A square window is made of pieces of glass. Four straight lines cross in its middle. Lupe looks for triangles in the window. A triangle can be one piece, or several pieces side by side. How many triangles of any size can she find?
+  - picture: pictures/matchsticks-coloured-glass-window.png
+    alt: "A figure of 9 points joined by straight lines. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), B (4, 0), C (4, 4), D (0, 4), E (2, 0), F (2, 4), G (0, 2), H (4, 2), I (2, 2). The straight lines: from A through E to B; from B through H to C; from D through F to C; from A through G to D; from A through I to C; from D through I to B; from E through I to F; from G through I to H."
+    width: 267
+    height: 267
+givens:
+  - A triangle can be one piece or several.
+unknown: How many triangles of all sizes the window holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - triangle
+            - triangles
+          trap_values:
+            - value: "8"
+              trap: only-small
+              text: Several pieces can make a triangle too.
+            - value: "12"
+              trap: missed-case
+              text: Is there a triangle half the window big?
+            - value: "21"
+              trap: wrong-shape
+              text: A square is a different shape. Count corners.
+            - value: "20"
+              trap: double-count
+              text: Go size by size, so none comes twice.
+    simpler_case: Ivo draws a triangle. From its top corner he draws two straight lines down to the bottom side. How many triangles of any size are in his drawing?
+leading_question: How many pieces can a triangle in this window be made of?
+techniques:
+  - count-in-order
+  - list-in-order
+leak_phrases:
+  - sixteen
+  - "16 triangles"
+  - "8 + 4 + 4"
+solution:
+  - text: "Go by size. There are 8 small pieces, and each one is a triangle. Two pieces side by side can make a triangle whose long side is a whole side of the window. The window has 4 sides, so there are 4 of these. Four pieces side by side can make half of the window, cut from corner to corner. Each of the two slanting lines gives 2 halves, so there are 4 of these too. No other pieces make a triangle. 8 + 4 + 4 = 16 triangles."
+  - picture: pictures/matchsticks-coloured-glass-window-solution.png
+    alt: "A figure of 9 points joined by straight lines. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), B (4, 0), C (4, 4), D (0, 4), E (2, 0), F (2, 4), G (0, 2), H (4, 2), I (2, 2). The straight lines: from A through E to B; from B through H to C; from D through F to C; from A through G to D; from A through I to C; from D through I to B; from E through I to F; from G through I to H. The shape with the corners A, B and C is shaded yellow."
+    width: 267
+    height: 267
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 2

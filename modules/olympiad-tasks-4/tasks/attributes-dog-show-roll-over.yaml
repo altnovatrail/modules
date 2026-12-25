@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.reference.json:
+# edit the source and build again, never this file.
+id: attributes-dog-show-roll-over
+statement:
+  - text: Three tricks can win a ribbon at a dog show. Of the dogs that can roll over, 13 can also spin and 11 can also catch. A dog that can do all three tricks is counted in both of these numbers. The picture shows two more numbers. How many dogs can roll over?
+  - picture: pictures/attributes-dog-show-roll-over.png
+    alt: "A diagram of 3 circles: a blue circle \"roll over\", a green circle \"spin\" and an orange circle \"catch\", overlapping so that each two share a part and all three share the middle. In \"roll over\" but outside \"spin\" and \"catch\": the number 9. In all three circles: the number 5. Every other part is empty."
+    width: 352
+    height: 321
+givens:
+  - "13 dogs can both roll over and spin."
+  - "11 dogs can both roll over and catch."
+unknown: How many dogs can roll over, with or without other tricks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          units:
+            - dog
+            - dogs
+          trap_values:
+            - value: "33"
+              trap: double-count
+              text: The dogs in the middle are counted twice.
+            - value: "19"
+              trap: answered-other-question
+              text: Some dogs can only roll over.
+            - value: "14"
+              trap: stopped-early
+              text: Two more parts belong to this circle.
+            - value: "23"
+              trap: kind-too-narrow
+              text: Dogs with all three tricks count too.
+    simpler_case: At a bus stop, 2 children wear a scarf but no hat and no gloves. 4 children wear a scarf and a hat, and 3 wear a scarf and gloves. 1 child wears all three, and is counted in both the 4 and the 3. How many children wear a scarf?
+leading_question: A dog can roll over and spin. In which parts of the picture can it be?
+techniques:
+  - middle-first
+  - draw
+leak_phrases:
+  - "28 dogs"
+  - twenty-eight dogs
+solution:
+  - text: "Start in the middle: 5 dogs can do all three tricks. They are among the 13 dogs that can roll over and spin, so 13 − 5 = 8 dogs roll over and spin, but cannot catch. They are also among the 11 dogs that can roll over and catch, so 11 − 5 = 6 dogs roll over and catch, but cannot spin. 9 dogs can only roll over. Now add the four parts of the circle: 5 + 8 + 6 + 9 = 28. So 28 dogs can roll over."
+  - picture: pictures/attributes-dog-show-roll-over-solution.png
+    alt: "A diagram of 3 circles: a blue circle \"roll over\", a green circle \"spin\" and an orange circle \"catch\", overlapping so that each two share a part and all three share the middle. In \"roll over\" but outside \"spin\" and \"catch\": the number 9. In \"roll over\" and \"spin\" but outside \"catch\": the number 8. In \"roll over\" and \"catch\" but outside \"spin\": the number 6. In all three circles: the number 5. Every other part is empty."
+    width: 352
+    height: 321
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 3

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-tins-of-screws
+statement:
+  - text: A carpenter keeps screws in nine tins on a board. Every line of three tins has the same number of screws. The lines are the rows, the columns and both diagonals. He has counted only three tins so far. How many screws are in the tin with the question mark?
+  - picture: pictures/rows-and-columns-tins-of-screws.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 58, empty, ?. Row 2, from left to right: empty, empty, 64. Row 3, from left to right: 51, empty, empty."
+    width: 198
+    height: 198
+givens:
+  - Each row, each column and both diagonals have the same number of screws
+unknown: The number of screws in the tin with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "39"
+          units:
+            - screw
+            - screws
+          trap_values:
+            - value: "45"
+              trap: wrong-part
+              text: That is the tin in the middle.
+            - value: "109"
+              trap: stopped-early
+              text: That is two tins of the left column.
+            - value: "32"
+              trap: wrong-part
+              text: That is the tin at the bottom right.
+            - value: "103"
+              trap: stopped-early
+              text: Take one more tin away from this.
+    simpler_case: One shelf has a closed box, 9 books and 4 books. The other shelf has a box with just as many books, 7 books and a red pile. Both shelves have the same number of books. The red pile and a blue pile have 14 books together. How many books are in the blue pile?
+leading_question: Which column shows two numbers, and which tin of it is not counted yet?
+techniques:
+  - cross-out-the-same
+  - chain
+leak_phrases:
+  - thirty-nine
+  - "103 − 64"
+  - "39 screws"
+solution:
+  - text: "The left column and the middle row meet in the first tin of the middle row. Leave it out of both. The column leaves 58 + 51 = 109. The row leaves the middle tin and 64. So the middle tin has 109 − 64 = 45 screws. Now take the diagonal that starts at 58 and the right column. They meet at the bottom right. Leave that tin out of both. The diagonal leaves 58 + 45 = 103. The column leaves the question mark and 64. 103 − 64 = 39, so 39 screws are in the tin."
+  - picture: pictures/rows-and-columns-tins-of-screws-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 58, 38, 39. Row 2, from left to right: 26, 45, 64. Row 3, from left to right: 51, 52, 32."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 2

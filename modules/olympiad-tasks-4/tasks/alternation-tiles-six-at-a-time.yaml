@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-tiles-six-at-a-time
+statement:
+  - text: "Tala lays tiles that are green on one side and purple on the other. In one move she must turn over exactly 6 different tiles. She wants all the tiles to show green. What is the smallest number of moves she needs? If it can never be done, the answer is \"never\"."
+  - picture: pictures/alternation-tiles-six-at-a-time.png
+    alt: "10 things in a row, from left to right: a purple diamond, a purple diamond, a green diamond, a purple diamond, a purple diamond, a green diamond, a purple diamond, a purple diamond, a green diamond, a purple diamond."
+    width: 656
+    height: 76
+unknown: The smallest number of moves until all the tiles show green, or that it can never be done.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "3"
+          - "7"
+          - "4"
+          - never
+        check:
+          kind: choice
+          key: never
+          trap_values:
+            - value: "2"
+              trap: ignored-condition
+              text: Count how many tiles each move turns.
+            - value: "3"
+              trap: odd-for-even
+              text: Write down the green tiles after each move.
+            - value: "7"
+              trap: wrong-rule
+              text: One move turns six tiles, not one.
+            - value: "4"
+              trap: odd-for-even
+              text: How do the green tiles change each time?
+    simpler_case: Nine windows of a doll's house are shut. In one move you open or shut exactly 2 windows. After some moves 5, 7 or 8 windows are open. Which of these numbers is it?
+leading_question: What happens to the number of green tiles if a move turns 4 purple and 2 green ones?
+techniques:
+  - odd-or-even
+  - look-for-pattern
+leak_phrases:
+  - stays odd
+  - always odd
+solution:
+  - text: Look at the number of green tiles. Now it is 3. If a move turns 6 purple tiles, there are 6 more green ones. With 5 purple and 1 green there are 4 more, with 4 and 2 there are 2 more, and with 3 of each the number stays the same. If more green tiles than purple ones are turned, the number falls, again by 2, 4 or 6. So it always changes by an even number or not at all. It starts at 3, so it stays odd for ever. But there are 10 tiles, and 10 is even. So all of them can never show green. The answer is never.
+  - picture: pictures/alternation-tiles-six-at-a-time-solution.png
+    alt: "10 things in a row, from left to right: a green diamond, a green diamond, a green diamond, a green diamond, a green diamond, a green diamond, a green diamond, a purple diamond, a green diamond, a green diamond."
+    width: 656
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 3

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/cutting.reference.json:
+# edit the source and build again, never this file.
+id: cutting-jar-labels-strip
+statement:
+  - text: Bisi cuts this strip of card into single squares to make labels for her jars. Every cut is straight and goes along a line. She may lay pieces on one another and cut through all of them at once. What is the fewest cuts she needs?
+  - picture: pictures/cutting-jar-labels-strip.png
+    alt: A rectangle on squared paper of 12 squares, 1 row of 12, its rows and columns counted from the top left. Cuts may run along the grid lines.
+    width: 420
+    height: 60
+unknown: The smallest number of cuts that leaves only single squares.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - cut
+            - cuts
+          trap_values:
+            - value: "3"
+              trap: missed-case
+              text: Is every piece a single square now?
+            - value: "5"
+              trap: first-found-not-best
+              text: Try to halve the longest pieces each time.
+            - value: "6"
+              trap: first-found-not-best
+              text: Lay the pieces together before every cut.
+            - value: "11"
+              trap: ignored-condition
+              text: One cut may go through many pieces.
+    simpler_case: Sven has a bar of toffee with 2 rows of 2 squares. He wants single squares, and he may lay pieces on one another before he cuts. What is the fewest cuts he needs?
+leading_question: After the first cut there are two pieces. How can the next cut go through both of them?
+techniques:
+  - draw
+  - act-it-out
+leak_phrases:
+  - four cuts
+  - "4 cuts"
+  - cuts four times
+solution:
+  - text: "The strip has 12 squares. The first cut goes through the middle and makes 2 pieces of 6. Lay them on one another, and the second cut makes 4 pieces of 3. Lay these on one another too. The third cut parts each of them into a piece of 2 and a single square. The fourth cut goes through all the pieces of 2, and now every square is single. Could 3 cuts be enough? A cut can at most double the number of pieces: 2 after one cut, 4 after two, 8 after three. Bisi needs 12 pieces, so 3 cuts are too few. The fewest is 4 cuts."
+  - picture: pictures/cutting-jar-labels-strip-solution.png
+    alt: "A rectangle on squared paper of 12 squares, 1 row of 12, its rows and columns counted from the top left. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 1: columns 1 to 6. Part B: row 1: columns 7 to 12."
+    width: 420
+    height: 60
+skills:
+  primary:
+    - cutting
+band: grade-4
+difficulty: 3

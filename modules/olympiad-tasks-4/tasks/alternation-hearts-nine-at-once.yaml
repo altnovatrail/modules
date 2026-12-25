@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-hearts-nine-at-once
+statement:
+  - text: "Ines has paper hearts, pink on one side and blue on the other. In one move she must turn over exactly 9 different hearts. In the next move she may choose others. She wants all of them to show pink. What is the smallest number of moves she needs? If it can never be done, the answer is \"never\"."
+  - picture: pictures/alternation-hearts-nine-at-once.png
+    alt: "11 things in a row, from left to right: a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a pink heart, a blue heart, a blue heart, a blue heart."
+    width: 656
+    height: 76
+unknown: The smallest number of moves until all the hearts show pink.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "6"
+          - "4"
+          - "5"
+          - "10"
+          - never
+        check:
+          kind: choice
+          key: "6"
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: Each move turns nine hearts, not fewer.
+            - value: "5"
+              trap: odd-for-even
+              text: Is the sum of all the turns even?
+            - value: "10"
+              trap: first-found-not-best
+              text: Look for a way with fewer moves.
+            - value: never
+              trap: few-tries-enough
+              text: Which hearts could be left alone each time?
+    simpler_case: Five little flags stand in a row. Three are up and two are down. In one move you must change exactly 4 different flags, from up to down or from down to up. What is the smallest number of moves until all five are up?
+leading_question: How many hearts does one move leave alone?
+techniques:
+  - odd-or-even
+  - look-for-pattern
+leak_phrases:
+  - six moves
+  - "6 moves"
+solution:
+  - text: "10 hearts show blue now, and each of them must be turned an odd number of times. The pink heart must be turned an even number of times. 10 odd numbers and an even one have an even sum, so the number of all the turns is even. One move makes 9 turns, an odd number. So the number of moves must be even. Now look at the hearts that are left alone. There are 11 hearts, so each move leaves 2 alone. In an even number of moves a blue heart is turned an odd number of times, so it is left alone an odd number of times, at least once. For the 10 blue hearts that is at least 10 times. Each move leaves only 2 alone, so at least 5 moves are needed. The number of moves is even, so at least 6 are needed. And 6 are enough. In each of the first 4 moves she leaves 2 blue hearts alone, each time new ones. That makes 8 of the 10. In the fifth move she leaves the ninth blue heart and the pink one alone, and in the sixth the tenth blue heart and the pink one. Then each of the 10 blue hearts is turned 5 times and shows pink. The pink one is turned 4 times and shows pink again. So she needs 6 moves."
+  - picture: pictures/alternation-hearts-nine-at-once-solution.png
+    alt: "11 things in a row, from left to right: a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a blue heart, a pink heart, a blue heart, a blue heart, a pink heart."
+    width: 656
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 5

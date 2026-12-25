@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-picnic-basket-turns
+statement:
+  - text: Four friends take turns with the picnic basket. Each of them tells you one true thing and one false thing. Who has the basket now?
+  - picture: pictures/true-and-false-picnic-basket-turns.png
+    alt: "4 people in a row, left to right: Tom, a boy; Ivy, a girl; Dov, a boy; Lin, a girl. One of them has the basket. Each one says two things: one is true, one is false. Tom says: \"I do not have the basket. Dov does not have the basket.\" Ivy says: \"Dov has the basket. Lin has the basket.\" Dov says: \"I do not have the basket. Ivy does not have the basket.\" Lin says: \"Tom has the basket. Dov has the basket.\""
+    width: 424
+    height: 411
+unknown: Who has the basket now.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tom
+          - Ivy
+          - Dov
+          - Lin
+          - It cannot be told
+        check:
+          kind: choice
+          key: Dov
+          trap_values:
+            - value: Tom
+              trap: one-clue-only
+              text: Tom's words allow it. Now check Ivy's words.
+            - value: Ivy
+              trap: rule-unchecked
+              text: Is anything that Lin says true then?
+            - value: Lin
+              trap: trusted-a-liar
+              text: Ivy says so. Now check what Tom says.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Put the words of Tom and Ivy together.
+    simpler_case: Zoe, Max or Ana has a kite. Zoe and Max each say one true thing and one false thing. Zoe says that she does not have the kite, and that Max does not have it. Max says that Zoe has it, and that Ana has it. Who has the kite?
+leading_question: One of the two things Tom says is false. What does that tell you about the basket?
+techniques:
+  - mark-off
+  - suppose-and-check
+leak_phrases:
+  - Dov is the one with the basket
+  - the basket is with Dov
+  - only Dov is named both times
+solution:
+  - text: Tom says that he does not have the basket and that Dov does not have it. One of these is false, so Tom or Dov has the basket. Ivy says that Dov has it and that Lin has it. One of these is true, so Dov or Lin has it. Only Dov is named both times, so Dov has the basket. Check the other two. Dov says that he does not have it, which is false, and that Ivy does not have it, which is true. Lin says that Tom has it, which is false, and that Dov has it, which is true. Each friend says one true thing and one false thing. Dov has the basket.
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 2

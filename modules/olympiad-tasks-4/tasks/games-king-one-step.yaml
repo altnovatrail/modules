@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-king-one-step
+statement:
+  - text: Uma and Zak share one king on this board. They move it in turn, and both play as well as they can. Uma can be sure to win if her first move is the right one. To which cell must she move the king?
+  - picture: pictures/games-king-one-step.png
+    alt: "A board of 6 rows and 6 columns: the columns a to f from the left, the rows 1 to 6 from the bottom. A king stands on d5, and a star marks a1, the bottom left corner. A move takes the king one cell left, down, or diagonally left and down. Whoever brings it to the star wins. Uma and Zak take turns; Uma moves first."
+    width: 362
+    height: 400
+unknown: The cell to which Uma must move the king first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - b5
+          - c4
+          - d4
+          - c5
+          - c3
+        check:
+          kind: choice
+          key: c5
+          trap_values:
+            - value: b5
+              trap: ignored-condition
+              text: The card tells how far a king moves.
+            - value: c4
+              trap: greedy-move
+              text: Nearer the star, but what can Zak do?
+            - value: d4
+              trap: own-turn-only
+              text: Zak moves next. Try a slanting step.
+            - value: c3
+              trap: ignored-condition
+              text: Can the king get there in one move?
+    simpler_case: A toy stands on step 8 of the stairs. Ama and Jin take turns to bring it 1 or 2 steps down. Whoever brings it to the floor wins, and both play as well as they can. Ama moves first. How many steps down must she bring it to be sure to win?
+leading_question: From which cells can the king step onto the star at once?
+techniques:
+  - work-backwards
+  - make-a-table
+  - leave-a-bad-number
+leak_phrases:
+  - c5
+solution:
+  - text: From a2, b1 and b2 the king reaches the star at once. From a3 it can go only to a2, and from c1 only to b1, so a3 and c1 are bad for the player who must move. From c3 it goes to b3, c2 or b2. The other player answers from b3 with a3, from c2 with c1 and from b2 with the star, so c3 is bad too. From a5 it can go only to a4, and then the other player moves to a3, so a5 is bad. From c5 it goes to b5, c4 or b4. The other player answers from b5 with a5, from c4 with c3 and from b4 with a3. So c5 is bad too. From d5 Uma can move to c5, c4 or d4. From c4 and from d4 Zak would move to c3, and Uma would be on a bad cell. So she must move the king to c5.
+  - picture: pictures/games-king-one-step-solution.png
+    alt: "A board of 6 rows and 6 columns: the columns a to f from the left, the rows 1 to 6 from the bottom. A king stands on c5, and a star marks a1, the bottom left corner. A move takes the king one cell left, down, or diagonally left and down. Whoever brings it to the star wins. Zak and Uma take turns; Zak moves first."
+    width: 362
+    height: 400
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 4

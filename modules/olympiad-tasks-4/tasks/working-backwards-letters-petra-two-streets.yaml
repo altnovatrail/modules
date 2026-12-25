@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.tasks.json:
+# edit the source and build again, never this file.
+id: working-backwards-letters-petra-two-streets
+statement:
+  - text: Petra delivers letters by bicycle. In the first street she delivers a fifth of all her letters, and then 8 more. In the second street she delivers half of the letters she still has, and then 15 more. Now 27 letters are left in her bag. How many letters did she have at first?
+givens:
+  - "First street: a fifth, then 8 more"
+  - "Second street: half of the rest, then 15 more"
+  - "27 letters are left"
+unknown: How many letters Petra had at first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "115"
+          units:
+            - letter
+            - letters
+          trap_values:
+            - value: "105"
+              trap: skipped-a-step
+              text: Look for the extra letters again.
+            - value: "113"
+              trap: half-and-more-swapped
+              text: The extra letters come back before you share.
+            - value: "460"
+              trap: went-for-stayed
+              text: A fifth went. How much stayed?
+            - value: "84"
+              trap: stopped-early
+              text: The first street is still to undo.
+    simpler_case: Una has some marbles. She gives a quarter of them to her brother, and then 3 more. Now she has 12 marbles. How many marbles did she have at first?
+leading_question: "Which letters went last in the second street: the half, or the 15 more?"
+techniques:
+  - work-backwards
+  - draw-bars
+  - try
+leak_phrases:
+  - "115 letters"
+  - one hundred and fifteen
+solution:
+  - text: "Go back from the end. In the second street the 15 letters went last, so they come back first: 27 + 15 = 42. That is the half that stayed, so 42 × 2 = 84 letters came to the second street. In the first street the 8 letters come back first: 84 + 8 = 92. A fifth had gone, so these 92 letters are four fifths. One fifth is 92 ÷ 4 = 23, and five fifths are 23 × 5 = 115. Check: 115 − 23 = 92, 92 − 8 = 84, half of it is 42, and 42 − 15 = 27. Petra had 115 letters at first."
+  - picture: pictures/working-backwards-letters-petra-two-streets-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 115 goes in; first a box that divides by 5 (÷5), and the tile after it shows 23; then a box that multiplies by 4 (×4), and the tile after it shows 92; then a box that takes away 8 (−8), and the tile after it shows 84; then a box that divides by 2 (÷2), and the tile after it shows 42; then a box that takes away 15 (−15); 27 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 536
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 4

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-few-cubes-left
+statement:
+  - text: "Zane has only a few cubes left. He wants to make a building with these three flat pictures: from the front, from the left and from above. The one from above has the front at the bottom. It shows which squares hold cubes. What is the smallest number of cubes he needs?"
+  - picture: pictures/views-few-cubes-left.png
+    alt: "Views of a building of cubes: from the front, columns 2, 3, 1 and 2 squares high, from left to right; from the left, columns 3 and 2 squares high, from left to right; from above, 2 rows of squares from the back to the front, from left to right, 1 for a filled square and 0 for an empty one: 1, 1, 0, 1; 1, 1, 1, 0."
+    width: 387
+    height: 126
+givens:
+  - The picture from above shows which squares hold cubes
+  - He uses as few cubes as he can
+unknown: The fewest cubes that fit all three pictures.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "6"
+              trap: stopped-early
+              text: Some stacks must be higher than one cube.
+            - value: "12"
+              trap: missed-case
+              text: Could any of the stacks be lower?
+            - value: "13"
+              trap: double-count
+              text: One stack can show in two pictures.
+            - value: "15"
+              trap: ignored-condition
+              text: Some squares are empty from above.
+    simpler_case: Una stacks tins on 2 rows of 2 squares. Only the right square of the front row is empty. From the front, the left column looks 2 tins high and the right column 4. From the left, the back row looks 4 tins high and the front row 2. What is the smallest number of tins she can have?
+leading_question: Which row looks higher from the left, the back row or the front row?
+techniques:
+  - draw
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - "10 cubes"
+  - ten cubes
+  - needs 10
+solution:
+  - text: "From above, 6 squares are filled, so put 1 cube on each: 6 cubes. In the picture from the left, the back row comes first. The second column must be 3 high, and so must the back row. One stack where they meet does both: 2 more cubes. The last column must be 2 high. It has a stack only in the back row: 1 more cube. The first column and the front row must both be 2 high. One stack where they meet does both: 1 more cube. The third column is 1 high already. 6 + 2 + 1 + 1 = 10. Each of these cubes is needed. Zane needs 10 cubes."
+  - picture: pictures/views-few-cubes-left-solution.png
+    alt: "The plan of a building of red cubes, the front at the bottom: a grid of 2 rows of 4 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 1, 3, 0, 2; 2, 1, 1, 0. Beside it, views of it: from the front, columns 2, 3, 1 and 2 squares high, from left to right; from the left, columns 3 and 2 squares high, from left to right."
+    width: 263
+    height: 287
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 3

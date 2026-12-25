@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-bead-table-three-in-turn
+statement:
+  - text: Five friends thread beads at a round table. Going clockwise, Tala sits right after Ben. Hugo sits right after Tala, going the same way. Ivy is at the table too. Ben does not sit next to Rosa. Who sits at the question mark?
+  - picture: pictures/ordering-bead-table-three-in-turn.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Rosa, a girl; an empty seat; an empty seat; an empty seat; a question mark."
+    width: 249
+    height: 263
+givens:
+  - Going clockwise, Tala sits right after Ben
+  - Going clockwise, Hugo sits right after Tala
+  - Ben does not sit next to Rosa
+unknown: Who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ben
+          - Hugo
+          - It cannot be told
+          - Ivy
+          - Tala
+        check:
+          kind: choice
+          key: Hugo
+          trap_values:
+            - value: Ben
+              trap: ring-as-line
+              text: That seat is next to Rosa too.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Try the three friends in the empty seats.
+            - value: Ivy
+              trap: ignored-condition
+              text: Read the clue about Ben and Rosa again.
+            - value: Tala
+              trap: one-clue-only
+              text: Who sits right after Tala?
+    simpler_case: A cat, a dog, a hen and a pig sit round a rug. Going clockwise, the hen sits right after the dog. The dog does not sit next to the cat. Who sits right after the cat, going clockwise?
+leading_question: Which two seats are next to Rosa's seat?
+techniques:
+  - draw
+  - chain
+  - try
+leak_phrases:
+  - Hugo sits at the question mark
+  - Hugo sits next to Rosa
+  - Hugo has seat 5
+solution:
+  - text: Number the seats clockwise, with Rosa in seat 1. The question mark is at seat 5. Ben, Tala and Hugo sit one after another, going clockwise. So they take seats 2, 3 and 4, or seats 3, 4 and 5. Seat 2 is next to Rosa, so Ben is not there. Then Ben has seat 3, Tala has seat 4 and Hugo has seat 5. Ivy has seat 2. Hugo sits at the question mark.
+  - picture: pictures/ordering-bead-table-three-in-turn-solution.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Rosa, a girl; Ivy, a girl; Ben, a boy; Tala, a girl; Hugo, a boy."
+    width: 326
+    height: 285
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 2

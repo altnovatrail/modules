@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-beans-in-a-sack
+statement:
+  - text: Siti counts the beans in a sack. The number of beans is even and has four digits. She can show it with four of these cards, each used once. What is the smallest number of beans there can be?
+  - picture: pictures/digits-beans-in-a-sack.png
+    alt: A row of 5 cards, left to right worth 5, 0, 7, 4 and 3. Every card lies face up.
+    width: 374
+    height: 142
+unknown: The smallest number of beans.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3054"
+          units:
+            - bean
+            - beans
+          trap_values:
+            - value: "3045"
+              trap: ignored-condition
+              text: Is this number even?
+            - value: "354"
+              trap: leading-zero
+              text: Which card may not stand first?
+            - value: "3450"
+              trap: missed-case
+              text: Could another card stand last?
+            - value: "3504"
+              trap: swapped-digits
+              text: Look at the hundreds and tens again.
+    simpler_case: Omar has the number tiles 3, 0, 4 and 1. He puts three of them side by side to make an even three-digit number. What is the smallest number he can make?
+leading_question: Which places of the number have a rule of their own?
+techniques:
+  - last-digit-first
+  - try
+leak_phrases:
+  - "3054"
+  - three thousand and fifty-four
+  - "3, 0, 5 and 4"
+solution:
+  - text: An even number ends in an even digit, so 0 or 4 goes last. Try both. With 0 last, the smallest of the other cards in order are 3, 4 and 5, so the number is 3450. With 4 last, the first card may not be 0, so it is 3. Then come 0 and 5, so the number is 3054. 3054 is smaller than 3450, so the smallest number is 3054.
+  - picture: pictures/digits-beans-in-a-sack-solution.png
+    alt: A row of 4 cards, left to right worth 3, 0, 5 and 4. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 3

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-museum-helicopter-fewest
+statement:
+  - text: Captain Sven buys this old helicopter for a museum. He pays the exact price with notes and coins from the purse. There are several ways to do it, and he picks the one with the fewest notes and coins. How many notes and coins does he give altogether?
+  - picture: pictures/coins-museum-helicopter-fewest.png
+    alt: "Goods on a shelf, each with a price tag: a helicopter: price 9000. In a purse: 2 green notes of 3000, 2 green notes of 2000, 2 green notes of 1500 and 3 yellow coins of 500."
+    width: 260
+    height: 446
+unknown: The smallest number of notes and coins that pays for the helicopter.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "5"
+              trap: greedy-coin
+              text: Do not rush to the next biggest note.
+            - value: "6"
+              trap: first-found-not-best
+              text: This pays, but fewer can pay too.
+            - value: "9"
+              trap: counted-items-not-values
+              text: He need not give all the money.
+            - value: "3"
+              trap: ignored-condition
+              text: Count the biggest notes in the purse.
+    simpler_case: Max has one coin of 10, two coins of 8 and three coins of 2. He pays exactly 16 for a book, with as few coins as he can. How many coins does he give?
+leading_question: How much is left to pay after both notes of 3000?
+techniques:
+  - make-a-table
+  - try
+leak_phrases:
+  - four notes
+  - "4 notes"
+  - four in all
+solution:
+  - text: "Two notes of 3000 make 6000, so 3000 is left. A note of 2000 and two coins of 500 pay that: 5 in all. A note of 1500 and three coins of 500 pay it too: 6 in all. But two notes of 1500 also make 3000: 4 in all. No single note or coin pays 3000 now, so with both notes of 3000 it cannot be fewer. With one note of 3000, 6000 is left. The next three biggest notes make only 2000 + 2000 + 1500 = 5500, so he would need at least 5 in all. With no note of 3000, all the rest makes only 8500. So the fewest is 4."
+  - picture: pictures/coins-museum-helicopter-fewest-solution.png
+    alt: "Group 1: 2 green notes of 3000 and 2 green notes of 1500. Group 2: 2 green notes of 3000, 1 green note of 2000 and 2 yellow coins of 500."
+    width: 526
+    height: 134
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 4

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-model-trains-two-circles
+statement:
+  - text: Idris writes the numbers of his model trains in this picture. Each circle is for the numbers that can be shared equally by the number on its label. A number can be shared equally by 9 just when the sum of its digits can. One number stands in the wrong place. Which one is it?
+  - picture: pictures/divisibility-model-trains-two-circles.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 2\" and a yellow circle \"shared by 9\", overlapping. In \"shared by 2\" but outside \"shared by 9\": 276 and 508. In both \"shared by 2\" and \"shared by 9\": 738. In \"shared by 9\" but outside \"shared by 2\": 153. Outside every circle, in the box: 387 and 519."
+    width: 395
+    height: 286
+unknown: The number that stands in the wrong place.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "153"
+          - "276"
+          - "519"
+          - "387"
+          - "738"
+        check:
+          kind: choice
+          key: "387"
+          trap_values:
+            - value: "153"
+              trap: ones-digit-decides
+              text: The last digit alone does not tell you.
+            - value: "276"
+              trap: half-checked
+              text: Can nine share the sum of its digits?
+            - value: "519"
+              trap: ones-digit-decides
+              text: Add all its digits before you decide.
+            - value: "738"
+              trap: half-checked
+              text: Test it for both circles.
+    simpler_case: Arlo draws one circle for the numbers that can be shared equally by 3. He writes 23, 24 and 27 in it. Which of them does not belong there?
+leading_question: Which of the two circles can you test by the last digit alone?
+techniques:
+  - add-the-digits
+  - last-digit-first
+  - mark-off
+leak_phrases:
+  - "387 is wrong"
+  - "387 stands in the wrong place"
+  - "3 + 8 + 7"
+solution:
+  - text: "Test each number for 2 by its last digit, and for 9 by the sum of its digits. 276 and 508 are even, and their sums are 15 and 13. So they belong to 2 alone. 738 is even, and its sum is 18, so it belongs in both circles. 153 is odd, and its sum is 9, so it belongs to 9 alone. 519 is odd, and its sum is 15, so it belongs outside. 387 is odd, but 3 + 8 + 7 = 18, and 9 can share 18. It belongs in the circle of 9, but it stands outside. So the number in the wrong place is 387."
+  - picture: pictures/divisibility-model-trains-two-circles-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 2\" and a yellow circle \"shared by 9\", overlapping. In \"shared by 2\" but outside \"shared by 9\": 276 and 508. In both \"shared by 2\" and \"shared by 9\": 738. In \"shared by 9\" but outside \"shared by 2\": 153 and 387. Outside every circle, in the box: 519."
+    width: 395
+    height: 254
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 2

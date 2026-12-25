@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-lanterns-to-light
+statement:
+  - text: It is the day of the lantern walk. Sami walks along the streets from A to B and takes one of the shortest ways. Nobody can pass the barrier. Sami lights every lantern that he comes to. What is the largest number of lanterns he can light?
+  - picture: pictures/paths-lanterns-to-light.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 1) and B at (5, 4). The street between (2, 4) and (3, 4) is closed, with a barrier. A lantern at (2, 1); a lantern at (5, 1); a lantern at (2, 2); a lantern at (3, 2); a lantern at (2, 3); a lantern at (5, 3); a lantern at (2, 4); a lantern at (3, 4); a lantern at (4, 4)."
+    width: 320
+    height: 256
+unknown: The largest number of lanterns on a shortest way from A to B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - lantern
+            - lanterns
+          trap_values:
+            - value: "3"
+              trap: first-found-not-best
+              text: Try to turn at another crossing.
+            - value: "4"
+              trap: first-found-not-best
+              text: That is a good way. Try others too.
+            - value: "6"
+              trap: ignored-condition
+              text: Which street is closed?
+            - value: "9"
+              trap: ignored-condition
+              text: A shortest way cannot pass them all.
+    simpler_case: Three ways lead from a gate to a pond, and all three are equally long. On the first way lie 7 pine cones, but a fallen tree blocks it. On the second way lies 1 cone, and on the third way lie 2 cones. Kit walks from the gate to the pond once. What is the largest number of cones he can pick up?
+leading_question: In which two directions does Sami walk if he takes a shortest way?
+techniques:
+  - point
+  - list-in-order
+leak_phrases:
+  - "5 lanterns"
+  - five lanterns
+solution:
+  - text: "A shortest way goes only right and down. Look at the second street from the left, where four lanterns hang one below the other. Sami cannot walk down to its last lantern, because he could not go on from there: the street to the right is closed. If he starts along the top and leaves this street one crossing higher, he has lit 3 lanterns on it. After that he can light the two at the bottom, or fewer. That makes 5. If he leaves it one crossing higher still, he has lit 2. The next lantern on the right and the two at the bottom make 5 again. If he does not walk down this street at all, he lights at most 4. If he starts down from A, he misses the lantern at the top and lights at most 4. So the largest number is 5."
+  - picture: pictures/paths-lanterns-to-light-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 1) and B at (5, 4). The street between (2, 4) and (3, 4) is closed, with a barrier. A lantern at (2, 1); a lantern at (5, 1); a lantern at (2, 2); a lantern at (3, 2); a lantern at (2, 3); a lantern at (5, 3); a lantern at (2, 4); a lantern at (3, 4); a lantern at (4, 4). A route is drawn along the streets through (1, 1), (2, 1), (2, 2), (3, 2), (3, 3), (3, 4), (4, 4), (5, 4)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 2

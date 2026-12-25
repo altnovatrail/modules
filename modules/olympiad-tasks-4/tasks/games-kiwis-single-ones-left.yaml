@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-kiwis-single-ones-left
+statement:
+  - text: Read the card to its end, because this game has a twist. Gaby and Ren play with three piles of kiwis, and both play as well as they can. Which first move makes Gaby sure to win?
+  - picture: pictures/games-kiwis-single-ones-left.png
+    alt: "3 piles of kiwis, left to right: pile A has 1, pile B has 7 and pile C has 1. A move takes any number of kiwis from one pile. Whoever takes the last kiwi loses. Gaby and Ren take turns; Gaby moves first."
+    width: 410
+    height: 209
+unknown: The first move that makes Gaby sure to win.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7 from B"
+          - "1 from A"
+          - "5 from B"
+          - "6 from B"
+          - "7 from A"
+        check:
+          kind: choice
+          key: "6 from B"
+          trap_values:
+            - value: "7 from B"
+              trap: reversed-relation
+              text: Who takes the last kiwi after this move?
+            - value: "1 from A"
+              trap: own-turn-only
+              text: What could Ren do with pile B then?
+            - value: "5 from B"
+              trap: off-by-one
+              text: How many kiwis does pile B have now?
+            - value: "7 from A"
+              trap: ignored-condition
+              text: Count the kiwis in pile A again.
+    simpler_case: Two plates hold plums, one 1 and one 5. A turn takes any number of plums from one plate, and whoever takes the last plum loses. Hana and Eli both play as well as they can. Eli starts with the plate of 5. How many plums must he take from it to be sure to win?
+leading_question: What happens to a player who finds only one kiwi left?
+techniques:
+  - try
+  - work-backwards
+  - act-it-out
+leak_phrases:
+  - "6 from B"
+  - six from B
+  - all but one
+solution:
+  - text: "Here the last kiwi loses, so Gaby wants Ren to take it. Piles A and C have 1 kiwi each, and pile B has 7. If Gaby takes 6 from B, every pile has 1 kiwi, 3 in all. Now each turn takes exactly 1 kiwi: Ren takes one, Gaby takes one, and Ren has to take the last one. So 6 from B wins. If she takes all 7 of B, only 2 single kiwis are left: Ren takes one, and Gaby has to take the last. If she leaves 2 or more in pile B, Ren takes all but one of them, and the three single kiwis are hers. If she takes 1 from A or from C, Ren takes all of B, and only 1 kiwi is left for her. Pile A does not have 7 kiwis. Gaby must take 6 from B."
+  - picture: pictures/games-kiwis-single-ones-left-solution.png
+    alt: "3 piles of kiwis, left to right: pile A has 1, pile B has 1 and pile C has 1. A move takes any number of kiwis from one pile. Whoever takes the last kiwi loses. Ren and Gaby take turns; Ren moves first."
+    width: 410
+    height: 182
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 4

@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-toy-wheels-race-gate
+statement:
+  - text: Dina, Joel and Remy race to the gate. The tables show what they ride and their places at the finish. Each child has one ride and one place. The scooter comes in first. Dina rides the bicycle. Joel does not come first. What does Joel ride?
+  - picture: pictures/ordering-toy-wheels-race-gate.png
+    alt: "Two tables side by side, each of 3 rows and 3 columns, every place empty. The rows of both are named on the left, from the top: Dina, Joel, Remy. Above the columns of the left table, from the left: a bicycle, a scooter, a tractor. Above the columns of the right table, from the left: first, second, third."
+    width: 525
+    height: 299
+givens:
+  - The scooter comes in first
+  - Dina rides the bicycle
+  - Joel does not come first
+unknown: What Joel rides.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Scooter
+          - None of the three
+          - Tractor
+          - It cannot be told
+          - Bicycle
+        check:
+          kind: choice
+          key: Tractor
+          trap_values:
+            - value: Scooter
+              trap: tables-not-joined
+              text: In which place does the scooter come in?
+            - value: None of the three
+              trap: ignored-condition
+              text: Each child has one ride.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Cross out every ride Joel cannot have.
+            - value: Bicycle
+              trap: ignored-condition
+              text: Read again who rides the bicycle.
+    simpler_case: "Mo, Tara and Zak each have one pet: a cat, a dog or a rabbit, all different. The cat is the only black pet. Mo's pet is not black. Tara has the dog. Which pet does Mo have?"
+leading_question: Which clue tells you about a ride and a place together?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Joel rides the tractor
+  - the tractor is Joel's
+  - tractor is left
+solution:
+  - text: The scooter comes in first. Joel does not come first, so Joel does not ride the scooter. Dina rides the bicycle, so Joel does not ride the bicycle. Only the tractor is left for Joel. Joel rides the tractor.
+  - picture: pictures/ordering-toy-wheels-race-gate-solution.png
+    alt: "Two tables side by side, each of 3 rows and 3 columns. The rows of both are named on the left, from the top: Dina, Joel, Remy. Above the columns of the left table, from the left: a bicycle, a scooter, a tractor. Above the columns of the right table, from the left: first, second, third. Dina's row, from the left: in the left table a tick, a cross, a cross; in the right table a cross, empty, empty. Joel's row, from the left: in the left table a cross, a cross, a tick; in the right table a cross, empty, empty. Remy's row, from the left: in the left table a cross, a tick, a cross; in the right table a tick, a cross, a cross."
+    width: 525
+    height: 299
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 1

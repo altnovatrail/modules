@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-rocket-countdown-triangle
+statement:
+  - text: "Zak counts down for his toy rocket on a triangle of digits. He puts his finger on the 5 at the top. Then his finger follows the lines down to the bottom row: 5, 4, 3, 2, 1, lift-off! In how many different ways can his finger go?"
+  - picture: pictures/enumeration-rocket-countdown-triangle.png
+    alt: "Letters in 5 rows, a triangle, each letter in a circle and joined to the letters that touch it in the row below. Row 1: 5. Row 2: 4, 4. Row 3: 3, 3, 3. Row 4: 2, 2, 2, 2. Row 5: 1, 1, 1, 1, 1."
+    width: 252
+    height: 260
+unknown: In how many different ways the finger can go from the top to the bottom row.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "8"
+              trap: wrong-operation
+              text: Do not add the choices of each step.
+            - value: "120"
+              trap: ignored-condition
+              text: The finger goes only along the lines.
+            - value: "5"
+              trap: stopped-early
+              text: Different ways can end on the same digit.
+            - value: "12"
+              trap: missed-case
+              text: Two lines lead down from every upper digit.
+    simpler_case: A garden path splits into two paths. Each of these splits into two paths again, and each path ends at a bench of its own. In how many different ways can Tala walk to a bench?
+leading_question: The finger is on one of the 4s. Where can it go next?
+techniques:
+  - grow-a-tree
+  - draw
+leak_phrases:
+  - "16 ways"
+  - sixteen ways
+  - "16 different ways"
+  - "8 × 2"
+solution:
+  - text: "From every digit above the bottom row, two lines go down. So there are 2 ways from the 5 to a 4. Each of them goes on in 2 ways: 2 × 2 = 4 ways to a 3. Then there are 4 × 2 = 8 ways to a 2, and 8 × 2 = 16 ways to a 1. The picture shows the 8 ways on from one of the 4s. From the other 4 there are 8 more. His finger can go in 16 different ways."
+  - picture: pictures/enumeration-rocket-countdown-triangle-solution.png
+    alt: "A tree diagram growing to the right from \"4\" at the left; lines join each node to the nodes to the right of it. To the right of \"4\": \"3\", \"3\". To the right of the first \"3\" from the top in column 2: \"2\", \"2\". To the right of the second \"3\" from the top in column 2: \"2\", \"2\". To the right of the first \"2\" from the top in column 3: \"1\", \"1\". To the right of the second \"2\" from the top in column 3: \"1\", \"1\". To the right of the third \"2\" from the top in column 3: \"1\", \"1\". To the right of the fourth \"2\" from the top in column 3: \"1\", \"1\"."
+    width: 338
+    height: 380
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 1

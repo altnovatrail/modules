@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-marble-run-lost-question
+statement:
+  - text: Eight marbles with numbers roll down a marble run. At each box, the answer to a question sends a marble on. The picture shows where the marbles stop. The question on one box is lost. Which question was it?
+  - picture: pictures/attributes-marble-run-lost-question.png
+    alt: "A tree diagram growing down from \"Even?\" at the top; lines join each node to the nodes below it. Below \"Even?\": \"A\" on the branch \"yes\", ? on the branch \"no\". Below \"A\": card \"64\", card \"18\". Below ?: \"B\" on the branch \"yes\", \"More than 50?\" on the branch \"no\". Below \"B\": card \"35\", card \"73\". Below \"More than 50?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\". Below \"C\": card \"51\", card \"71\". Below \"D\": card \"19\", card \"41\"."
+    width: 476
+    height: 466
+unknown: The question in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Has a 3?
+          - Has a 1?
+          - More than 30?
+          - Ends in 5?
+          - Odd?
+        check:
+          kind: choice
+          key: Has a 3?
+          trap_values:
+            - value: Has a 1?
+              trap: reversed-relation
+              text: That turns yes and no the other way.
+            - value: More than 30?
+              trap: stopped-early
+              text: Try this question at C and D too.
+            - value: Ends in 5?
+              trap: stopped-early
+              text: Try this question on every marble at B.
+            - value: Odd?
+              trap: answered-other-question
+              text: The question at the top tells us that.
+    simpler_case: "Taini puts 24 and 47 in a red box. She puts 35 and 62 in a blue box. She asks one question about each number, and yes means the red box. Is her question \"Is it even?\" or \"Does it have a 4?\""
+leading_question: Where can a marble stop if it passes the box with the question mark?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - Has a 3?
+  - has a 3
+solution:
+  - text: "The marbles at A do not meet the box with the question mark, but the other six do. 35 and 73 went down its yes line to B. 51, 71, 19 and 41 went down its no line, and the next question sent them to C or D. So the lost question must be yes for 35 and 73, and no for 51, 71, 19 and 41. \"Has a 1?\" is just the other way round. \"More than 30?\" is yes for 51 too. \"Ends in 5?\" is no for 73. \"Odd?\" is yes for all six. \"Has a 3?\" is right: 35 and 73 have a 3, and the other four have none. So the lost question is \"Has a 3?\""
+  - picture: pictures/attributes-marble-run-lost-question-solution.png
+    alt: "A tree diagram growing down from \"Even?\" at the top; lines join each node to the nodes below it. Below \"Even?\": \"A\" on the branch \"yes\", \"Has a 3?\" on the branch \"no\". Below \"A\": card \"64\", card \"18\". Below \"Has a 3?\": \"B\" on the branch \"yes\", \"More than 50?\" on the branch \"no\". Below \"B\": card \"35\", card \"73\". Below \"More than 50?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\". Below \"C\": card \"51\", card \"71\". Below \"D\": card \"19\", card \"41\"."
+    width: 476
+    height: 456
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 3

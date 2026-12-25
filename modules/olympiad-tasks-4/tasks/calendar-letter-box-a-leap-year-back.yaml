@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.reference.json:
+# edit the source and build again, never this file.
+id: calendar-letter-box-a-leap-year-back
+statement:
+  - text: In a leap year, a class dug up a box of old letters on Tuesday 14 October. The children had put the box in the ground 366 days before that Tuesday. On which day of the week did they put it in the ground?
+givens:
+  - The class dug up the box on Tuesday 14 October
+  - The box went into the ground 366 days before that Tuesday
+unknown: The day of the week when the box went into the ground.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Saturday
+          - Sunday
+          - Monday
+          - Tuesday
+          - Thursday
+        check:
+          kind: choice
+          key: Sunday
+          trap_values:
+            - value: Saturday
+              trap: quotient-for-rest
+              text: Go back by the days left, not weeks.
+            - value: Monday
+              trap: leap-day-forgotten
+              text: A leap year has one day more.
+            - value: Tuesday
+              trap: quotient-for-rest
+              text: Are any days left after the whole weeks?
+            - value: Thursday
+              trap: reversed-relation
+              text: The box went in earlier. Count back.
+    simpler_case: Femi's cat had kittens on a Friday. The cat had come to live with him 16 days before that Friday. On which day of the week did the cat come?
+leading_question: How many days back from a Tuesday is the Tuesday before it?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Sunday
+  - on a Sunday
+solution:
+  - text: "Every 7 days the weekday is the same again. 52 × 7 = 364, and 366 − 364 = 2, so 366 days are 52 whole weeks and 2 days. After going back the 52 weeks it is a Tuesday again. Then go 2 more days back: Monday, Sunday. The children put the box in the ground on a Sunday."
+  - picture: pictures/calendar-letter-box-a-leap-year-back-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: October, 14, Sunday. Sheet 2: October, 14, Tuesday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 2

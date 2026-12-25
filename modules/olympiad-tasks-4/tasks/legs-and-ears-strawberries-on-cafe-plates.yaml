@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/legs-and-ears.tasks.json:
+# edit the source and build again, never this file.
+id: legs-and-ears-strawberries-on-cafe-plates
+statement:
+  - text: "A café sets out 50 plates of strawberries. Every plate is like plate A, plate B or plate C in the picture. There are as many plates like A as plates like B. All the plates together hold 292 strawberries. How many plates are like plate A?"
+  - picture: pictures/legs-and-ears-strawberries-on-cafe-plates.png
+    alt: "3 groups in 2 lines, one under another. Line 1 from the top, from left to right: plate A with 2 strawberries; plate B with 5 strawberries. Line 2 from the top, from left to right: plate C with 8 strawberries."
+    width: 526
+    height: 387
+givens:
+  - There are 50 plates
+  - Every plate is like A, B or C
+  - There are as many like A as like B
+  - There are 292 strawberries in all
+unknown: How many of the 50 plates are like plate A.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - plate
+            - plates
+          trap_values:
+            - value: "24"
+              trap: answered-other-question
+              text: Those are plates A and B together.
+            - value: "18"
+              trap: missed-case
+              text: The plates like B hold fewer too.
+            - value: "108"
+              trap: stopped-early
+              text: That is strawberries, not plates.
+            - value: "26"
+              trap: answered-other-question
+              text: Those are the plates like C.
+    simpler_case: Juno has 9 bags with 26 nuts in all. A green bag holds 1 nut, a blue bag holds 2 and a red bag holds 4. She has as many green bags as blue bags. How many green bags does she have?
+leading_question: Which two kinds of plate come equally often? What does each hold?
+techniques:
+  - suppose-all
+  - draw
+leak_phrases:
+  - "12 plates"
+  - twelve
+solution:
+  - text: "Plate A holds 2 strawberries, plate B holds 5 and plate C holds 8. Suppose all 50 plates are like C: 50 × 8 = 400 strawberries. That is 400 − 292 = 108 too many. There are as many plates like A as like B, so change two plates at once: one into A and one into B. Two plates like C hold 8 + 8 = 16, and A and B hold 2 + 5 = 7. So each such change makes 16 − 7 = 9 fewer. 108 ÷ 9 = 12, so 12 plates are like A and 12 are like B. Then 50 − 24 = 26 are like C. Check: 12 × 2 = 24, 12 × 5 = 60, 26 × 8 = 208, and 24 + 60 + 208 = 292 strawberries. 12 plates are like plate A."
+  - picture: pictures/legs-and-ears-strawberries-on-cafe-plates-solution.png
+    alt: "2 groups, from left to right: group Before with 2 cards \"8\"; group After with 1 card \"2\" and 1 card \"5\"."
+    width: 234
+    height: 110
+skills:
+  primary:
+    - legs-and-ears
+band: grade-4
+difficulty: 4

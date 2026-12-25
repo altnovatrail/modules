@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-castle-gate-fifth-open
+statement:
+  - text: Six children wait in a line at the castle. Abi, Eda, Ken, Olga and Rafe stand at the question marks. Exactly one child stands between Ken and Lars. Eda and Olga stand next to each other. Abi does not stand next to Lars. Rafe is somewhere in front of Eda. Who is fifth in the line?
+  - picture: pictures/ordering-castle-gate-fifth-open.png
+    alt: "7 things in a row, from left to right: a castle, a question mark, a question mark, a question mark, a boy (Lars), a question mark, a question mark."
+    width: 456
+    height: 108
+givens:
+  - Exactly one child stands between Ken and Lars
+  - Eda and Olga stand next to each other
+  - Abi does not stand next to Lars
+  - Rafe is in front of Eda
+unknown: Who is fifth in the line.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - It cannot be told
+          - Eda
+          - Abi
+          - Olga
+          - Ken
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Eda
+              trap: guessed-undecided
+              text: Can Olga stand there too?
+            - value: Abi
+              trap: ignored-condition
+              text: Which places are next to Lars?
+            - value: Olga
+              trap: guessed-undecided
+              text: Can Eda stand there too?
+            - value: Ken
+              trap: one-clue-only
+              text: How many stand between Ken and Lars then?
+    simpler_case: "Four flags hang in a row: a blue, a green, a red and a yellow one. Counting from the left, the red flag is first. The blue flag is next to the green flag. The yellow flag is not the last one. Which flag is second?"
+leading_question: In which two places can Ken stand?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - cannot be told
+  - Both ways keep every clue
+  - Eda or Olga
+solution:
+  - text: Lars is fourth, so Ken is second or sixth. Try Ken sixth. Eda and Olga then stand in places 1 and 2, or 2 and 3. Rafe is in front of Eda, so Rafe is first, and Eda and Olga are second and third. That leaves the fifth place for Abi, next to Lars. This does not work. So Ken is second. Eda and Olga stand side by side, so they are fifth and sixth. Abi is not next to Lars, so Abi is first and Rafe is third. Eda can be fifth, with Olga sixth. Olga can be fifth, with Eda sixth. Both ways keep every clue, so it cannot be told.
+  - picture: pictures/ordering-castle-gate-fifth-open-solution.png
+    alt: "7 things in a row, from left to right: a castle, a girl (Abi), a boy (Ken), a boy (Rafe), a boy (Lars), a question mark, a question mark."
+    width: 456
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 3

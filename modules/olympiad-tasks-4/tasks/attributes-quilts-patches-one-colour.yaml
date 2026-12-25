@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-quilts-patches-one-colour
+statement:
+  - text: Each of 42 quilts has red, blue or green patches, or more than one of these colours. 10 quilts have both red and blue, 9 have both red and green, and 7 have both blue and green. Quilts with all three colours are in each of these numbers, and the picture shows how many there are. How many quilts have just one of the colours?
+  - picture: pictures/attributes-quilts-patches-one-colour.png
+    alt: "A diagram of 3 circles: a red circle \"red\", a blue circle \"blue\" and a green circle \"green\", overlapping so that each two share a part and all three share the middle. In all three circles: the number 4. Every other part is empty."
+    width: 327
+    height: 321
+givens:
+  - There are 42 quilts.
+  - "10 quilts have both red and blue."
+  - "9 quilts have both red and green."
+  - "7 quilts have both blue and green."
+unknown: How many quilts have one colour and neither of the other two.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "24"
+          units:
+            - quilt
+            - quilts
+          trap_values:
+            - value: "16"
+              trap: double-count
+              text: Take quilts with all three away only once.
+            - value: "12"
+              trap: three-counted-in-two
+              text: The three numbers hold the middle already.
+            - value: "28"
+              trap: stopped-early
+              text: Quilts with all three colours do not count.
+            - value: "18"
+              trap: answered-other-question
+              text: Those quilts have more than one colour.
+    simpler_case: Each of 12 boxes has a lid, a lock or a label, or more than one of these. 3 boxes have both a lid and a lock, and 2 have both a lid and a label. The 1 box with all three things is in both of these numbers. No box has only a lock and a label. How many boxes have just one of the things?
+leading_question: In which part of the picture is a quilt with red and blue, but no green?
+techniques:
+  - middle-first
+  - draw
+leak_phrases:
+  - "24 quilts"
+  - twenty-four quilts
+solution:
+  - text: "Start in the middle: 4 quilts have all three colours. Take them off each of the other numbers. 10 − 4 = 6 quilts have red and blue, but no green. 9 − 4 = 5 have red and green, but no blue. 7 − 4 = 3 have blue and green, but no red. So 4 + 6 + 5 + 3 = 18 quilts have more than one colour. All the others have just one: 42 − 18 = 24. So 24 quilts have just one of the colours."
+  - picture: pictures/attributes-quilts-patches-one-colour-solution.png
+    alt: "A diagram of 3 circles: a red circle \"red\", a blue circle \"blue\" and a green circle \"green\", overlapping so that each two share a part and all three share the middle. In \"red\" and \"blue\" but outside \"green\": the number 6. In \"red\" and \"green\" but outside \"blue\": the number 5. In \"blue\" and \"green\" but outside \"red\": the number 3. In all three circles: the number 4. Every other part is empty."
+    width: 327
+    height: 321
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 3

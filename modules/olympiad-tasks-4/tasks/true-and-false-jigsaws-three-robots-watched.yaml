@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-jigsaws-three-robots-watched
+statement:
+  - text: "Ines, Kemi, Bao and Arlo each did the same jigsaw. They finished one after another. Three robots watched. Each robot says one true thing and one false thing. Pim says, \"Ines was second. Bao was not first.\" Zob says, \"Kemi was second. Arlo was third.\" Fip says, \"Kemi was third. Bao was fourth.\" Who was first?"
+givens:
+  - The four children finished one after another.
+  - Each robot says one true thing and one false thing.
+  - Pim says that Ines was second and that Bao was not first.
+  - Zob says that Kemi was second and that Arlo was third.
+  - Fip says that Kemi was third and that Bao was fourth.
+unknown: Who finished the jigsaw first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ines
+          - Kemi
+          - Bao
+          - Arlo
+          - It cannot be told
+        check:
+          kind: choice
+          key: Arlo
+          trap_values:
+            - value: Ines
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: Kemi
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: Bao
+              trap: rule-unchecked
+              text: Then follow it through Zob's words to Fip's.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use what all three robots say.
+    simpler_case: "A red, a blue and a green balloon landed one after another. Ann and Max each say one true thing and one false thing. Ann says, \"Red was second. Blue was not first.\" Max says, \"Red was third. Blue was second.\" Which balloon was first?"
+leading_question: Suppose Ines was second. What does that tell you about Bao?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Arlo was first
+  - Arlo finished first
+  - Arlo came first
+  - first place was Arlo's
+solution:
+  - text: "Suppose Ines was second. Then Pim's other sentence is false, so Bao was first. Kemi was not second, so Zob's other sentence is true, and Arlo was third. Then Kemi was not third, so Fip's other sentence is true, and Bao was fourth. But Bao cannot be both first and fourth. So Ines was not second, and Pim's other sentence is true: Bao was not first. Now suppose Kemi was third. Then she was not second, so Zob's other sentence would be true, and Arlo would be third as well. That cannot be. So Kemi was not third, and Bao was fourth. Now look at Zob. If Arlo was third, then Kemi was not second. Ines was not second, and Bao was fourth, so nobody would be second. So Arlo was not third, and Kemi was second. The first and the third place are left for Ines and Arlo. Arlo was not third, so he was first. Arlo was first."
+  - picture: pictures/true-and-false-jigsaws-three-robots-watched-solution.png
+    alt: "3 speakers in a row, left to right: Pim, a robot; Zob, a robot; Fip, a robot. Ines, Kemi, Bao and Arlo took places 1 to 4 in some order. Each speaker says two things: one is true, one is false. Pim says: \"Ines was second. Bao was not first.\" Zob says: \"Kemi was second. Arlo was third.\" Fip says: \"Kemi was third. Bao was fourth.\""
+    width: 423
+    height: 325
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 4

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-magic-tricks-fourth
+statement:
+  - text: Emil, Hoa, Juno, Pablo, Sia and Tavi each show one magic trick, one after another. Exactly three tricks come between Hoa's and Tavi's. Emil's trick comes right after Hoa's. Juno's trick comes just before or just after Pablo's. Sia's trick is not right before or right after Tavi's. Juno's trick comes before Sia's. Who shows the fourth trick?
+givens:
+  - Exactly three tricks come between Hoa's and Tavi's
+  - Emil comes right after Hoa
+  - Juno comes just before or just after Pablo
+  - Sia does not come right before or right after Tavi
+  - Juno comes before Sia
+unknown: Who shows the fourth trick.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sia
+          - Emil
+          - Juno
+          - Pablo
+          - It cannot be told
+        check:
+          kind: choice
+          key: Sia
+          trap_values:
+            - value: Emil
+              trap: reversed-relation
+              text: Emil comes after Hoa, not before.
+            - value: Juno
+              trap: wrong-end
+              text: Count the tricks from the first one.
+            - value: Pablo
+              trap: one-clue-only
+              text: Try where Sia can go then.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Two friends can swap. Does it matter?
+    simpler_case: A cow, a dog, a goat and a pig cross a bridge, one after another. Exactly one animal crosses between the cow and the dog. The goat crosses right before the cow. The cow crosses before the dog. Which animal crosses third?
+leading_question: Which pairs of places have exactly three places between them?
+techniques:
+  - draw
+  - try
+  - chain
+leak_phrases:
+  - Sia is fourth
+  - Sia is 4th
+  - Sia shows the fourth trick
+solution:
+  - text: With three tricks between them, Hoa and Tavi have places 1 and 5, or 2 and 6. Emil comes right after Hoa, so Hoa is not sixth. Try Hoa first. Then Emil is second and Tavi is fifth. Juno and Pablo take 3 and 4, and Sia is sixth, right after Tavi. This does not work. Try Hoa second. Then Emil is third and Tavi is sixth. Juno and Pablo take 4 and 5, and Sia is first. But Juno comes before Sia. This does not work. So Hoa is fifth, Emil is sixth and Tavi is first. Sia is not second, right after Tavi. If Sia is third, Juno and Pablo cannot be side by side. So Sia is fourth. Juno and Pablo take 2 and 3, and either order is fine. Sia shows the fourth trick.
+  - picture: pictures/ordering-magic-tricks-fourth-solution.png
+    alt: "6 things in a row, from left to right: a boy (Tavi), a question mark, a question mark, a girl (Sia), a girl (Hoa), a boy (Emil)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 4

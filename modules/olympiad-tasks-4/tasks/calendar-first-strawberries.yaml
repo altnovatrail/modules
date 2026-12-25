@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-first-strawberries
+statement:
+  - text: Kwame picked his first strawberries on the day on the sheet. He had put the little plants into the ground 365 days before that day. On which day of the week did he plant them?
+  - picture: pictures/calendar-first-strawberries.png
+    alt: "A torn-off calendar sheet: June, 15, Saturday."
+    width: 164
+    height: 210
+givens:
+  - The sheet shows the day of the first strawberries
+  - Kwame planted them 365 days before that day
+unknown: The day of the week when Kwame planted the strawberries.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Thursday
+          - Sunday
+          - Saturday
+          - Wednesday
+          - Friday
+        check:
+          kind: choice
+          key: Friday
+          trap_values:
+            - value: Thursday
+              trap: leap-day-forgotten
+              text: Is there really an extra day here?
+            - value: Sunday
+              trap: reversed-relation
+              text: He planted them earlier. Go back.
+            - value: Saturday
+              trap: quotient-for-rest
+              text: Is any day left after the whole weeks?
+            - value: Wednesday
+              trap: quotient-for-rest
+              text: Go back by the days left, not weeks.
+    simpler_case: Lars finished a model boat on a Wednesday. He had begun it 15 days before that Wednesday. On which day of the week did he begin it?
+leading_question: After how many days does the same day of the week come round again?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Friday
+  - on a Friday
+  - was a Friday
+solution:
+  - text: "Every 7 days the weekday is the same again. 52 × 7 = 364, and 365 − 364 = 1, so 365 days are 52 whole weeks and 1 day. After going back the 52 weeks it is a Saturday again. Then go 1 more day back, to a Friday. Kwame planted the strawberries on a Friday."
+  - picture: pictures/calendar-first-strawberries-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: June, 15, Friday. Sheet 2: June, 15, Saturday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 2

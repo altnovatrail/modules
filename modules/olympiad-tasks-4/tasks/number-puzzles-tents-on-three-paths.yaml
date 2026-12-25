@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-tents-on-three-paths
+statement:
+  - text: Seven tents stand in a meadow, one in the middle and six in a ring. Three straight paths go through the middle tent, and each path has three tents. Seven groups of 4, 6, 8, 10, 12, 14 and 16 children take one tent each. Every path must have the same number of children. What is the largest number of children that a path can have?
+givens:
+  - One tent is in the middle, and six are in a ring
+  - Three straight paths go through the middle tent, with three tents each
+  - The groups have 4, 6, 8, 10, 12, 14 and 16 children, one group in each tent
+  - Every path has the same number of children
+unknown: The largest number of children that every path can have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "34"
+          trap_values:
+            - value: "36"
+              trap: ignored-condition
+              text: Each group can sleep in one tent only.
+            - value: "42"
+              trap: one-clue-only
+              text: Can the other paths have as many?
+            - value: "30"
+              trap: stopped-early
+              text: That works. Try another group in the middle.
+            - value: "18"
+              trap: stopped-early
+              text: Now add the group in the middle.
+    simpler_case: Five jars hold 1, 2, 3, 4 and 5 nuts. They must stand in two straight lines that cross, three jars in each line, with one jar in both lines. Both lines must hold the same number of nuts. What is the largest number of nuts that a line can hold?
+leading_question: Which tent counts for every path?
+techniques:
+  - all-against-lines
+  - middle-first
+  - try
+leak_phrases:
+  - thirty-four
+  - "34 children"
+solution:
+  - text: "All the groups make 4 + 6 + 8 + 10 + 12 + 14 + 16 = 70 children. The middle tent is on all three paths. So its group counts three times, two times more than the others. The larger the middle group, the more each path has. The largest group is 16. Then the three paths have 70 + 16 + 16 = 102 children, and each path has 102 ÷ 3 = 34. No path can have more, because no group is larger than 16. And 34 works: 14 + 16 + 4, 12 + 16 + 6 and 10 + 16 + 8 all make 34."
+  - picture: pictures/number-puzzles-tents-on-three-paths-solution.png
+    alt: "A wheel of 7 circles: 1 in the middle and 3 straight lines through it, with 1 circle on each side of the middle on every line. The middle circle, on every line, holds 16 on yellow. The line from the top end, through the middle to the bottom end: 14, 16 on yellow, 4. The line from the upper right end, through the middle to the lower left end: 12, 16 on yellow, 6. The line from the lower right end, through the middle to the upper left end: 10, 16 on yellow, 8."
+    width: 218
+    height: 240
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 3

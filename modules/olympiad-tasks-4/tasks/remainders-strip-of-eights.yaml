@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/remainders.reference.json:
+# edit the source and build again, never this file.
+id: remainders-strip-of-eights
+statement:
+  - text: "Zara and Theo write a very long multiplication on a strip of paper. It goes 8 × 8 × 8 × 8 and so on, with 43 eights in all. The result is a giant number. What is the last digit of this giant number?"
+givens:
+  - only eights are multiplied
+  - there are 43 eights in all
+unknown: The last digit of the giant number.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "6"
+              trap: off-by-one
+              text: This digit comes just one eight later.
+            - value: "4"
+              trap: wrong-rule
+              text: Here the eights are multiplied, not added.
+            - value: "8"
+              trap: wrong-rule
+              text: Multiply two eights first. How does that end?
+            - value: "3"
+              trap: stopped-early
+              text: That many eights are left over. Go on.
+    simpler_case: Kofi has 10 cards, and each card shows the number 3. He multiplies the numbers on all his cards together. What is the last digit of his answer?
+leading_question: When you multiply a number by 8, which of its digits decides the last digit of the answer?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+leak_phrases:
+  - ends in 2
+  - last digit is 2
+  - the digit two
+solution:
+  - text: "The last digit alone decides how the number ends after one more eight. So write down only the last digits. One eight ends in 8. 8 × 8 = 64, so two eights end in 4. 4 × 8 = 32, so three eights end in 2. 2 × 8 = 16, so four eights end in 6. 6 × 8 = 48, so five eights end in 8 again. From there the same four last digits come again and again: 8, 4, 2, 6. 40 eights are 10 whole fours, and 3 of the 43 eights are left over. So the last digit is the third of the four, and that is 2. The giant number ends in 2."
+  - picture: pictures/remainders-strip-of-eights-solution.png
+    alt: "A row of 4 square tiles, apart, from left to right. Tile 8: yellow, plain. Tile 4: yellow, plain. Tile 2: green, plain. Tile 6: yellow, plain."
+    width: 444
+    height: 146
+skills:
+  primary:
+    - remainders
+band: grade-4
+difficulty: 3

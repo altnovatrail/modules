@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-ice-cream-queue-tia-place
+statement:
+  - text: Six friends queue for ice cream. Ayo, Dana, Lev, Tia and Zoe stand at the question marks. Exactly one friend stands between Nur and Zoe. Ayo stands right in front of Tia. Tia is somewhere in front of Zoe. In which place in the queue is Tia?
+  - picture: pictures/ordering-ice-cream-queue-tia-place.png
+    alt: "7 things in a row, from left to right: an ice cream cone, a question mark, a question mark, a girl (Nur), a question mark, a question mark, a question mark."
+    width: 456
+    height: 108
+givens:
+  - Exactly one friend stands between Nur and Zoe
+  - Ayo stands right in front of Tia
+  - Tia is in front of Zoe
+unknown: Tia's place in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "4"
+          - "5"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "2"
+          trap_values:
+            - value: "1"
+              trap: reversed-relation
+              text: Ayo is in front of Tia.
+            - value: "4"
+              trap: one-clue-only
+              text: Where would Ayo stand then?
+            - value: "5"
+              trap: ignored-condition
+              text: Tia stands in front of Zoe.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Try both places for Zoe.
+    simpler_case: Five cars wait in a line at a gate. The white car is second. Exactly one car stands between the white car and the black car. The red car is right in front of the black car. In which place is the red car?
+leading_question: In which two places can Zoe stand?
+techniques:
+  - draw
+  - chain
+  - try
+leak_phrases:
+  - Tia is second
+  - Tia is 2nd
+  - place 2
+solution:
+  - text: Nur is third. Exactly one friend stands between Nur and Zoe, so Zoe is first or fifth. Tia is in front of Zoe, so Zoe is not first. Zoe is fifth. Ayo and Tia stand one behind the other, both in front of Zoe. The third place is Nur's, so Ayo and Tia take the first two places. Ayo is in front, so Ayo is first and Tia is second. Tia is in place 2.
+  - picture: pictures/ordering-ice-cream-queue-tia-place-solution.png
+    alt: "7 things in a row, from left to right: an ice cream cone, a boy (Ayo), a girl (Tia), a girl (Nur), a question mark, a girl (Zoe), a question mark."
+    width: 456
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 2

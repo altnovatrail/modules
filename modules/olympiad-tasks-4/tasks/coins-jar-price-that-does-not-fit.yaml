@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-jar-price-that-does-not-fit
+statement:
+  - text: Elif has one coin of 60, three coins of 25 and two coins of 10 in a jar. She takes out one coin or several, and with them she pays the exact price of a kite. The price is a secret, so five friends try to guess it. Four of the guesses could be right. One guess cannot be right, whichever coins Elif took. Which guess is it?
+givens:
+  - one coin of 60
+  - three coins of 25
+  - two coins of 10
+  - the coins she took make the exact price
+unknown: The guess that cannot be the price of the kite.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "90"
+          trap_values:
+            - value: "75"
+              trap: greedy-coin
+              text: Try it without the biggest coin.
+            - value: "120"
+              trap: stopped-early
+              text: Put one more coin with the others.
+            - value: "45"
+              trap: missed-case
+              text: Try both smaller kinds together.
+            - value: "110"
+              trap: missed-case
+              text: You may use two coins alike.
+    simpler_case: Otto has one coin of 5 and two coins of 2. He thinks of the prices 4, 6, 7 and 9. His coins can make three of them exactly. Which price can they not make?
+leading_question: Take a guess above 60. If the coin of 60 is part of it, how much must the other coins make?
+techniques:
+  - try
+  - mark-off
+leak_phrases:
+  - cannot make 90
+  - "90 cannot"
+solution:
+  - text: "Try each guess. 75 is 25 + 25 + 25. 120 is 60 + 25 + 25 + 10. 45 is 25 + 10 + 10. 110 is 60 + 25 + 25. Now try 90. With the coin of 60, the rest is 30. A coin of 25 leaves 5, and the two coins of 10 make only 20. So it does not come out. Without the coin of 60, three coins of 25 make 75 and leave 15. Two of them leave 40, one leaves 65, and none leaves 90. The two coins of 10 make only 10 or 20, so none of these comes out. The coins cannot make 90, so the guess of 90 cannot be right."
+  - picture: pictures/coins-jar-price-that-does-not-fit-solution.png
+    alt: "Group 1: 3 yellow coins of 25. Group 2: 1 yellow coin of 60, 2 yellow coins of 25 and 1 yellow coin of 10. Group 3: 1 yellow coin of 25 and 2 yellow coins of 10. Group 4: 1 yellow coin of 60 and 2 yellow coins of 25."
+    width: 594
+    height: 150
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 2
