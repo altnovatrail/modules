@@ -53,7 +53,7 @@ squares inside a flat shape are area's.
    Options: 9, 15, 18, 21, 24.
    Trap: 9 (counted-only-seen: counts the faces in sight alone); 15 (missed-case: leaves out the 3 faces under the shape); 21 (missed-case: takes off one face for each join, not both); 24 (double-count: counts the glued faces with the blue ones).
    Given: `{"ask": "surface"}`, givens none.
-2. **Difficulty 2.** "Ilan paints a big cube red on every side. The bottom is red too. Then he saws it into small cubes, as the lines show. How many small cubes have exactly two red faces?"
+2. **Difficulty 2.** "Ilya paints a big cube red on every side. The bottom is red too. Then he saws it into small cubes, as the lines show. How many small cubes have exactly two red faces?"
    Picture: `blocks`, a red block `at` [0, 0, 0], `size` [4, 4, 4], ruled into `cubes`, `painted` on all six faces. Solution: the same cube.
    Answer: 24 (they lie along the edges, between the corners: 12 edges with 2 cubes each).
    Options: 12, 18, 24, 32, 48.

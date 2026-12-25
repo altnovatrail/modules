@@ -155,7 +155,7 @@ the start. Then try another first move. Is that way shorter? If it is not, you c
   rules as signs above. Give a child, and any animal a rule or a question names, a label of at most 6 characters,
   a short name. The list has a child, a boy and a girl but no grown-up, so the big and the small ones are animals: a
   bear and beavers, a horse and goats. Weights stand under them, `limit` on the boat. Up to ten crossings are
-  listed in `log`, and a solution draws the first of them, as many as fit the phone, four or five.
+  listed in `log`, from six on in two columns, so that all ten fit the phone; a solution draws all or the first ones.
 - About a third of the tasks have no picture: the jugs, the animals and the weights are told in words, and every
   thing of the hidden scene stands in the statement by its name.
 - The words of the picture tell capacities, the start, who stands where, the rules and the crossings made, never
@@ -184,19 +184,15 @@ the start. Then try another first move. Is that way shorter? If it is not, you c
 - `bank` (river): who is on the `side` bank, "left" or "right", when the `log` is done; no givens; answers {text} in
   the same way. Give all of them labels.
 - `wrong` (river): the number of the first crossing of the `log` that breaks a rule, or has no rower, or is too
-  heavy; no givens; reads the rules and the log; answers {text}, which a number among the options meets. Three
+  heavy; no givens; reads the rules and the log; answers {number}, or {text} "none" when no crossing does. Three
   pets, "Bop" and "Fip" apart, "Fip" and "Mip" apart without "Tomas": Tomas takes Fip over, comes back, takes
   Bop, comes back: the crossing that breaks the rule is 4.
 - A key of two words or more may not stand in the picture's words: for `next` and `bank` choose a log in which the
   same riders did not cross together, or a key of one name.
-- lacks range (river): the kind speaks English alone and must speak Russian, `languages: ["en", "ru"]`: the
-  words of the picture with the banks, the boat, oars, weights, minutes, the rule `apart`, the rule `more` and
-  the list of crossings, and the words drawn in it, "holds 2", "up to 60 kg", "rows", "without", "min"; names by
-  the table of names.
-- lacks range (river): on a narrow sheet it is drawn as wide as on a wide one, 612 px, so its labels, weights and signs
-  shrink on a phone; with `{"sheet": "narrow"}` it is to be about 424 px wide, a narrower river between two banks of two
-  columns, no word under 9 px once the picture is 358 px wide, as the other kinds are laid out there. The scene
-  and the words stay the same.
+- The picture speaks Russian too, but the solver's texts stay English, as "Tomas and Mip", "2 beavers" and "none":
+  the task's translation words such an option. A name has at most 6 letters in Russian as well, or the scene is
+  refused there; so have all in the table of names.
+- `next` and `fewest` need a log that breaks no rule: only `wrong` and `bank` read one that does.
 
 ## Not allowed
 - a capacity above 16 litres, more than three vessels, more than eight moves as a key, half litres and millilitres;

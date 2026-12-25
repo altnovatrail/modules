@@ -171,24 +171,24 @@ again: which kind does it want?
   `things-in-all` things, how many are like `of`; question members `{"of", "groups", "things-in-all"}`, `groups` 2 to
   10 000, `things-in-all` 3 to 10 000; givens none; reads both holders; the answer {number}. Refused: three holders,
   a fence, two holders with as many things. What stands empty or lies beside is told in words, and the writer takes it
-  off both numbers first. Example: A with 6 tulips, B with 9, 45 vases, 5 of them empty, 285 tulips: `groups` 40, and
+  off both numbers first. Example: A with 6 tulips, B with 9, 45 baskets, 5 of them empty, 285 tulips: `groups` 40, and
   25 are like A.
-- lacks question `kinds-by-fact` (groups): two to four kinds with the total of their parts and at least one fact
-  that ties their numbers; how many there are of one. Question members `{"of", "parts-in-all", "heads"}`: `of` a
-  kind, `parts-in-all` 1 to 10 000, `heads`, optional, all the things together, 2 to 10 000. Givens `{"parts",
-  "facts"}`. The scene is one of two. With one fence, as `heads-and-legs` reads it: the kinds are the things of
-  `parts`, 2 to 4, each with its count, −1000 to 10 000, 0 among them; a kind in sight has the number that is seen,
-  may be worth any count too, and the others are behind the fence. With two or three labelled holders and no fence:
-  the kinds are the holders, named by label, each worth the number of things it shows, and `parts` is left out.
-  `facts`, 1 to 3, each one of `{"of", "than", "more": 0 to 1000}` — so many more of the one than of the other, 0
-  for as many —, `{"of", "than", "times": 2 to 9}` — so many times as many of the one as of the other —, `{"of",
-  "count": 1 to 10 000}`, a number that is told. It reads the fence and all in sight, or every holder. It tries
-  whole numbers, at least 1 of each kind, that keep `parts-in-all`, `heads` and every fact. The answer {number},
-  when `of` has one number in all of them. Not proved: no numbers, or two different ones for `of`, which are then
-  the candidates. Refused: a kind of a fact that is not among the kinds, a fact of a kind and itself, one kind
-  named two times in `parts`, `of` in sight or told by `count`, no fact at all, all parts 0 or below, a kind worth
-  0 or less and no `heads`, a holder with no label. Example 2 answers 10, example 5 answers 19. Three prices, 4, 6
-  and 10 coins, 60 tickets, 450 coins, as many of 4 as of 6: 15 of 4.
+- `kinds-by-fact` (groups): two to four kinds with the total of their parts and one to three facts that tie their
+  numbers; how many there are of one. Question members `{"of", "parts-in-all", "heads"}`: `of` a kind,
+  `parts-in-all` 1 to 10 000, `heads`, optional, all the things together, 2 to 10 000. Givens `{"parts", "facts"}`.
+  The scene is one of two. With one fence the kinds are the things of `parts`, 2 to 4, each with its count, −1000 to
+  10 000, 0 among them; a kind in sight has the number that is seen, and there is 1 at least of each behind the
+  fence. With two or three holders and no fence the kinds are the holders, each with a label of its own, named by it
+  and worth the number of things it shows, and `parts` is left out. `facts`, each one of `{"of", "than", "more": 0 to
+  1000}` — so many more of the one than of the other, 0 for as many —, `{"of", "than", "times": 2 to 9}` — so many
+  times as many of the one as of the other —, `{"of", "count": 1 to 10 000}`, a number that is told. It reads the
+  fence and all in sight, or every holder; the answer {number}, when `of` has one number in all the ways that keep
+  the totals and every fact. Not proved: no whole numbers, or two different ones for `of`, which are then the
+  candidates. Refused: a kind of a fact that is not among the kinds, a fact of a kind and itself, one kind named two
+  times in `parts`, a kind in sight that `parts` does not name, `of` in sight or told by `count`, no kind worth more
+  than 0, a kind behind the fence worth 0 or less and no `heads`, `parts` with no fence. A fact the answer does not
+  need is not refused: leave it out. Example 2 answers 10, example 5 answers 19. Three prices, 4, 6 and 10 coins, 60
+  tickets, 450 coins, as many of 4 as of 6: 15 of 4.
 
 ## Not allowed
 - two kinds that both add up, with both totals told and nothing to take off first: grade 3 asks that;

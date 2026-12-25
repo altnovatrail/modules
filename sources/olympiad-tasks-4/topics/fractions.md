@@ -57,7 +57,7 @@ ratio-sharing's.
 ## Examples
 1. **Difficulty 1.** "Two fifths of a garden path are paved. The picture shows how long the paved part is.
    How long is the whole path, in metres?"
-   Picture: `bars` — one bar of a grey part of 2 units and a white part of 3 units, a brace above the grey
+   Picture: `bars` — one bar of a grey part (`gray`) of 2 units and a white part of 3 units, a brace above the grey
    part with 14, a brace below the whole bar with "?", unit m, facts 14 and 21. Solution: the bar with 7 on
    every unit.
    Answer: 35 (14 m are two of the five parts: 14 ÷ 2 = 7, 5 × 7 = 35). Options: 7, 21, 28, 35, 70.
@@ -101,8 +101,8 @@ ratio-sharing's.
    Given: `{"ask": "value"}`, no givens; number options.
 5. **Difficulty 5.** "A glass jar full of honey weighs 1100 grams. Then two fifths of the honey are used for a
    cake. Now the jar and the rest of the honey weigh 780 grams. How much does the empty jar weigh, in grams?"
-   No picture. Hidden scene: `bars` — a bar "full" of a part "?" and 5 yellow units, a bar "now" of a part
-   with no label and 3 yellow units, a dashed line that joins the ends of the two first parts, a brace over
+   No picture. Hidden scene: `bars` — a bar "full" of a grey part "?" and 5 yellow units, a bar "now" of a grey
+   part with no label and 3 yellow units, a dashed line that joins the ends of the two first parts, a brace over
    the first bar with 1100, one below the second with 780, unit g, facts 300 and 800, 300 and 480. The
    solution draws it.
    Answer: 300 (1100 − 780 = 320 is two fifths of the honey, 320 ÷ 2 = 160 is one; all the honey is
@@ -148,9 +148,11 @@ both of them end on a cut.
 - `fraction` draws figures cut into equal parts, some of them coloured. A `grid` has at most 10 rows of 10;
   keep to 48 parts, so that the squares can be counted on a phone. For `left-after` it is one figure all of
   one colour, and the child counts its parts, or an uncut bar with the amount told in words; for
-  `whole-from-part` an uncut bar, or hidden. For `which-figure-share` it is five small figures labelled "A" to
-  "E", up to 12 parts each, one or two of them cut unequally by `sizes`. A label has at most 3 characters.
-- `bars` draws one to three bars in equal units with one "?". A part has at most 12 units and a bar 20; a name
+  `whole-from-part` an uncut bar, or hidden. For `which-figure-share` it is five figures labelled "A" to
+  "E", up to 12 parts each, one or two bars or circles cut unequally by `sizes`, one under another by `"layout": "column"`: in a
+  row five are too small on a phone. A label has at most 3 characters.
+- `bars` draws one to three bars in equal units with one "?". A part has at most 12 units and a bar 20 units and 8
+  parts, so a number on every unit takes a part for each; a name
   on a bar or a part has at most 8 characters. The units show the parts the statement names, so such a bar
   stands in the statement only at difficulties 1 to 3, where finding one part and putting parts together is
   still to do; at 4 and 5 it is hidden, for it would show how the whole must be cut.
@@ -168,18 +170,15 @@ both of them end on a cut.
   every bar, brace, line and unit; answers {number}. Used where parts of one whole are told at once: several
   parts and the whole, a part and the rest, two parts and their difference, two weights of one jar. No proof
   where the numbers shown leave it open.
-- lacks member `share` as an object (fraction): several parts of any name from a half to a tenth, `{"parts": p,
-  "of": d}`, whole numbers, d from 2 to 10 and p from 1 to d − 1, in the question of `which-figure-share` and
-  `parts-to-colour` and in each step of `takes` of `left-after` and `whole-from-part`. The strings "1/2", "1/3"
-  and "1/4" stay, and `{"parts": 1, "of": 4}` means the same as "1/4". `of` beside `share` in a step stays
-  "whole" or "rest"; the other `of` stands inside `share`. Refused: p or d outside these limits, and p and d
-  that a number above 1 divides both, as 2 and 8. All that each question refuses today stays refused. Example: a
-  figure of 32 equal parts, 5 of them blue, with `{"ask": "parts-to-colour", "share": {"parts": 3, "of": 8},
-  "color": "blue"}` gives 7.
+- `share`, in the question of `which-figure-share` and `parts-to-colour` and in each step of `takes` of
+  `left-after` and `whole-from-part`: "1/2", "1/3" or "1/4", or parts of any name from a half to a tenth,
+  `{"parts": p, "of": d}`, d from 2 to 10 and p from 1 to d − 1; `{"parts": 1, "of": 4}` is "1/4". No other
+  text is taken, so a fifth is `{"parts": 1, "of": 5}`. Refused: p and d that a number above 1 divides both, as 2
+  and 8. The `of` beside `share` in a step is "whole" or "rest"; the other stands inside `share`.
 - `parts-to-colour` (fraction): how many more parts of a figure of equal parts to colour so that the coloured
   ones make `share` of it; members `share`, `color`, and `figure` where there are several; no givens; reads the
   figure; answers {number}. Refused: unequal parts, a share that is no whole number of parts, more coloured
-  than the share.
+  than the share. Example 2 gives 7.
 - `left-after` (fraction): how many are left when parts are taken one after another, or, with `taken`, the
   number of a step from 1, how many that step takes. Givens `takes`, one to three steps
   `{"share": …, "of": "whole" | "rest"}`, `of` left out meaning the rest; and `whole`, 2 to 10 000, only where

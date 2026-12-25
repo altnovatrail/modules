@@ -66,7 +66,7 @@ tables; the tests are new here, and the words factor, prime and divisible stay o
    options, which the solver reads.
 2. **Difficulty 2.** "Three of these cards make a three-digit number. A number can be shared equally by 9 just
    when the sum of its digits can. What is the largest number the cards make that can be shared equally by 9?"
-   Picture: bits — look cards, every card face up: 7, 2, 9, 6. Solution picture: the cards 9, 7, 2.
+   Picture: bits — look cards, each place its `value` alone: 7, 2, 9, 6. Solution picture: the cards 9, 7, 2.
    Answer: 972 (three cards make 9 + 7 + 2 = 18, or 22, 17 and 15; so 9, 7 and 2, the largest first). Options:
    762, 769, 927, 972, 976.
    Trap: 762 (half-checked: its digits add up to 15, which can be shared by 3 and not by 9); 769
@@ -87,8 +87,8 @@ tables; the tests are new here, and the words factor, prime and divisible stay o
 4. **Difficulty 4.** "The hooks on a long wall are numbered from 1 to 60. Ali ties a red ribbon to each hook
    whose number can be shared equally by 4. Zoe ties a blue ribbon to each hook whose number can be shared
    equally by 6. How many hooks have a ribbon?"
-   No picture. No scene: the givens hold the numbers. Solution picture: venn — two sets, "red" and "blue": 10
-   in the first alone, 5 in both, 5 in the second alone.
+   No picture. No scene: the givens hold the numbers. Solution picture: venn — two sets, "red" and "blue", each
+   with its `color`: 10 in the first alone, 5 in both, 5 in the second alone.
    Answer: 20 (15 red ribbons and 10 blue ones; the hooks 12, 24, 36, 48 and 60 have both, so 25 − 5). Options:
    5, 15, 20, 23, 25.
    Trap: 5 (stopped-early: gives the hooks with two ribbons); 15 (stopped-early: gives the red ribbons alone);
@@ -133,13 +133,14 @@ longer row and test each for the shorter one. When you count for two rules, look
 pass both, since you have counted them twice.
 
 ## Pictures
-- bits, look `cards`: three to five cards of one digit, all face up, with no `total` and no `dots`, not
-  in the order of the answer.
+- bits, look `cards`: three to five cards of one digit, each place its `value` alone, for a card with `on`
+  is refused by `form`, and so are a `total` and `dots`; not in the order of the answer.
 - venn: two circles or three, with a `box`, each label the words of its test, "shared by 3", 16
   characters at most; the numbers stand as `texts`, five to eight of them, of two to four digits. The
   statement says what a label means. Every option is a number that stands in the picture.
-- branches: a tree of two or three questions, "Shared by 3?", and end boxes named by a colour or a letter,
-  a label of 16 characters at most; for `which-question` two number cards under each end box, of one or two
+- branches: a tree of two or three questions, "Shared by 3?", and end boxes named by one word or
+  letter, "red" with that `color`, since a key of two words, as "red box", stands in the picture's words and is
+  refused; a label of 16 characters at most; for `which-question` two number cards under each end box, of one or two
   digits, since a card in a tree takes no more. A tree of three questions still fits a phone.
 - Ten or eleven of the 26 tasks show a picture: about four of cards, three of circles, four of trees.
 - The other questions of enumerate read no scene, and go without a picture in the statement.
@@ -149,21 +150,18 @@ pass both, since you have counted them twice.
   never whether a test holds.
 
 ## Questions
-Every test of this topic but those of the last digit waits for the clue `leaves`; so no task can be
-proved before it stands.
-- lacks clue `leaves` (a test of a number, in the list of tests that enumerate, `form`, venn and branches share): `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over; here `left` is always 0. As the label of a circle it reads "shared by 3", as a box of a tree "Shared by 3?", in Russian through the dictionary «делится на 3» and «Делится на 3?»; a circle and a tree refuse a `left` above 0.
-- lacks question `which-keeps` (enumerate): the one option that keeps every clue; no members; givens `{"keep": [one to three clues]}`; the solver reads the numbers from the task's options, as `which-question` of branches reads its own, for a list of the options in the givens is refused by the schema; the answer {number}; reads no scene; refused where an option is no whole number from 1 to 10 000; not proved where two options keep the clues, or none. Of 215, 241, 342, 413 and 529, `{"keep": [{"leaves": {"by": 3, "left": 0}}]}` gives 342. The statement names the five numbers.
+- The clue `leaves`, a test of a number that enumerate, `form`, venn and branches share: `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over; here `left` is always 0. The label of a circle is then "shared by 3", that of a box of a tree "Shared by 3?", letter for letter, in Russian «делится на 3» and «Делится на 3?»; a circle and a tree refuse a `left` above 0.
+- `which-keeps` (enumerate): the one option that keeps every clue; no members; givens `{"keep": [one to three clues]}`; the solver reads the numbers from the task's options, never from the givens; the answer {number}; reads no scene; refused where an option is no whole number from 1 to 10 000, "it cannot be told" among them; not proved where two options keep the clues, or none. Of 215, 241, 342, 413 and 529, `{"keep": [{"leaves": {"by": 3, "left": 0}}]}` gives 342. The statement names the five numbers.
 - `only-number` (enumerate): the one number that keeps every clue; givens `places`, 1 to 4, and `keep`, one to five clues, `leaves` among them, or `{"place": "hundreds", "is": 4}` for a digit that is seen; the answer {number}; reads no scene; not proved where two or more numbers keep them. `{"places": 3, "keep": [{"place": "hundreds", "is": 4}, {"place": "tens", "is": 7}, {"leaves": {"by": 2, "left": 0}}, {"leaves": {"by": 3, "left": 0}}]}` gives 474, and the statement asks for the whole number.
-- lacks givens `from` and `to` (enumerate, in `only-number`, `smallest-number`, `largest-number`, `how-many-numbers`): whole numbers 1 to 10 000, `to` above `from`, both counted, in the place of `places`: the numbers tried are those of the range; a clue of a digit's place is refused with them, and so are a clue every number of the range keeps and two that keep the same. Example: `{"from": 40, "to": 60, "keep": [{"leaves": {"by": 6, "left": 0}}, {"leaves": {"by": 8, "left": 0}}]}` gives 48.
+- The givens `from` and `to` (enumerate, in `only-number`, `smallest-number`, `largest-number`, `how-many-numbers`): whole numbers 1 to 10 000, `to` above `from`, both counted, in the place of `places`: the numbers tried are those of the range; a clue of a digit's place is refused with them, and so are a clue every number of the range keeps and two that keep the same. Example: `{"from": 40, "to": 60, "keep": [{"leaves": {"by": 6, "left": 0}}, {"leaves": {"by": 8, "left": 0}}]}` gives 48.
 - `smallest-number`, `largest-number` (enumerate): the smallest or the largest number that keeps every clue, the same givens. `{"from": 1, "to": 1000, "keep": [...]}` with `leaves` by 4, 6 and 9 gives 36. A bound the statement does not tell must be far above the answer.
 - `how-many-numbers` (enumerate): with `from` and `to`, and no `digits`, `places` or `repeat`: how many of the numbers keep the clues of `keep`, one to three; the answer {number}, which may be 0.
-- lacks given `match` (enumerate, `how-many-numbers` with a range): "all", which it means when left out, "any", "one" or "none": counted are the numbers that keep every clue, at least one, just one, or none; refused with fewer than two clues. From 1 to 60 with `leaves` by 4 and 6: "all" 5, "any" 20, "one" 15, "none" 40.
-- lacks clue `goes-into` (enumerate): `{"goes-into": n}`, n from 2 to 10 000: n things can be parted into so many equal groups, nothing left over. `{"from": 1, "to": 36, "keep": [{"goes-into": 24}, {"goes-into": 36}]}` gives 12 for the largest: the most bags with the same in each. No such task is written until it stands.
-- `form` (bits): the largest or the smallest number from the cards, or the difference of the two; members `to` and `digits`, 1 to 4; no givens; reads every card; the answer {number}.
-- lacks member `keep` (bits, `form`): one or two tests of the whole number in the place of `parity`, `"keep": [{"leaves": {"by": 9, "left": 0}}]`; refused where the cards make no such number. The cards 7, 2, 9, 6 and three digits give 972.
+- The given `match` (enumerate, `how-many-numbers` with a range): "all", which it means when left out, "any", "one" or "none": counted are the numbers that keep every clue, at least one, just one, or none; refused with one clue. From 1 to 60 with `leaves` by 4 and 6: "all" 5, "any" 20, "one" 15, "none" 40.
+- The clue `goes-into` (enumerate alone): `{"goes-into": n}`, n from 2 to 10 000: n things can be parted into so many equal groups, nothing left over. `{"from": 1, "to": 36, "keep": [{"goes-into": 24}, {"goes-into": 36}]}` gives 12 for `largest-number`: the most bags with the same in each.
+- `form` (bits): the largest or the smallest number from the cards, or the difference of the two; members `to`, `digits`, 1 to 4, and `keep`, one or two tests of the whole number in the place of `parity`, `"keep": [{"leaves": {"by": 9, "left": 0}}]`: `leaves`, `parity`, `ends-in`, `has-digit`, `more-than`, `less-than`; no givens; reads every card; the answer {number}. Refused where the cards make no such number. A test that every number of the cards passes is not refused: with three cards and three digits the sum is always the same, so a test of 3 or 9 needs a card too many. The cards 7, 2, 9, 6 and three digits give 972.
 - `misplaced` (venn): the one number that stands in a part its tests do not put it in; no members; givens `{"tests": [the test of each circle, in order]}`; each label must be the words of its test; the answer {text}, the number as it stands; not proved with two numbers wrong, or none.
 - `goes-to` (branches): the end box a number reaches; member `{"thing": {"card": "84"}}`, a card or a whole number; givens `{"tests": {"Shared by 3?": {"leaves": {"by": 3, "left": 0}}}}`, one for each question box by its label; the answer {text}, the label of the box.
-- `count-at` (branches): how many of the numbers reach a box; member `{"box": "red box"}`; givens `tests` and `sort`, two to eight numbers the statement names; the answer {number}.
+- `count-at` (branches): how many of the numbers reach a box; member `{"box": "red"}`, an end box by its label; givens `tests` and `sort`, two to eight numbers the statement names; the answer {number}.
 - `which-question` (branches): the test that belongs in the one "?" box, so that every card reaches the box it stands under; no members; givens `tests`, one for each question box shown and for each option; the answer {text}, an option's label; not proved where two options sort the cards alike: try each option on every card.
 
 ## Not allowed

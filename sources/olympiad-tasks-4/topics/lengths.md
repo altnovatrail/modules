@@ -84,7 +84,7 @@ ski track, a river with three landing places.
    Options: 96, 240, 24, 192, 576.
    Trap: 240 (inner-sides-counted: adds four whole strips); 24 (stopped-early: gives one side of the flag); 192
    (two-sides-only: takes 60 for one long and one short side, so 12 and 48); 576 (area-for-perimeter: 24 × 24 squares inside).
-   Given: solver `rects`, `{"ask": "perimeter", "of": "whole"}`, givens none. Waits for the member `square` of `whole`.
+   Given: solver `rects`, `{"ask": "perimeter", "of": "whole"}`, givens none.
 4. **Difficulty 4.** "A straight road starts at the school. It passes first the mill and then the pond, and it ends at the shop. From the school to the shop is 2500 metres. From the school to the pond is 1400 metres. From the mill to the shop is 1700 metres. How many metres is it from the mill to the pond?"
    No picture. Hidden scene: `bars`, unit m, one bar with `points` A, B, C, D and parts with no label, "?" and no
    label; braces A–D 2500 and A–C 1400 above, B–D 1700 below; facts values [[800, 600, 1100]]. Solution picture:
@@ -134,7 +134,10 @@ together as the floor below them.
   a part wide enough for "P = 60 cm": a part with a label takes a third of the width or more. Equal parts have one
   `twin` and one `fill`, the only parts with that fill, and the words beneath say "The 4 blue rectangles are identical.";
   two equal parts have names, A and B, since without them the words read "All 2 rectangles". A square part is
-  `square`. The statement says what P is.
+  `square`. The statement says what P is. The grid is at most 16 squares across and 12 down, and a part too small for its
+  label is refused: in a rectangle of six squares of five sizes mark a larger square than the smallest.
+- A sheet that is a square has `whole` `{"square": true}`: a tick on each side and "The whole is a square." beneath; two ticks a side where a
+  part is a square too. A pool with a path is `overlap` with a `frame` and one part, the path's width marked at both ends.
 - A `rects` sheet with one of its `folds` in half shows the two stages side by side, each with its perimeter.
 - `plane` draws a stair or a card with a notch, 6 to 12 corners, every side across or up and down. In a notch only
   the floor has a label and the walls have ticks: two labels on the walls run into each other.
@@ -147,15 +150,13 @@ together as the floor below them.
 - The solution's picture marks the short side and the side of the whole. Nothing is read off: the words name the marked lengths.
 
 ## Questions
-- lacks member `square` (rects): `whole` takes `"square": true`, with a `frame` drawn as many squares across as down
-  and no `folds`: the whole rectangle, or the floor of `overlap`, is a square. The facts must make it one, else the scene is refused, as for a part.
-  The picture draws a tick on each side of the outline and writes "The whole is a square." beneath, or "The floor is a square.", in Russian too;
-  the prover takes width = height; the solver reads `whole.square` for every question. Three strips one under
-  another, the first with `perimeter` 24, and `whole` `{"square": true}`: `{"ask": "perimeter", "of": "whole"}` answers
-  36, and `{"ask": "width", "of": "whole"}` 9. Without it nothing says that the sheet is a square, and no proof is found.
 - `perimeter` (rects): the way round a part, by its index or name, or of `"whole"`, the frame; question member `{"of"}`;
   givens none; reads the parts, squares, twins and every number shown; answers `{number}`. Refused: a "?" in the
   picture, a number the answer does not need. Four equal tiles, one lying over three standing, the whole 140: 7 short sides are half of it, and a tile has 80.
+  A pool of perimeter 32 with a path 1 wide all round: 40 for `"whole"`.
+- Every question of `rects` reads `"square": true` of `whole`: the whole, or the floor of `overlap`, is as wide as high. Without it nothing
+  says so, and a square and its strips have no proof. Three strips one under another, the first with `perimeter` 24, make a square of
+  perimeter 36 and width 9. Refused: no `frame`, a frame drawn with more squares one way than the other, `folds`, facts that make no square.
 - `width`, `height` (rects): a side of a part or of `"whole"`; the same members and refusals. Two parts of 70 and 50 side by
   side in a whole of 90 have the height 15. A sheet folded in half, `perimeters` [60, 44], has the width 16.
 - `value` (rects): the number behind the one "?", here the `perimeter` of a part. Four parts from two cuts, 24 and 36

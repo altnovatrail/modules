@@ -117,11 +117,13 @@ two circles is read twice, so take one name off. A child in all three is read th
 the middle, count who is missing from each circle, and let all of them be different children.
 
 ## Pictures
-- venn: three sets, each with a `label` of at most 12 characters, one or two words, and a `color` of its own; `layout` overlap for three
+- venn: three sets, each with a `label` of at most 12 characters, one or two words (a test, "more than 500", may have 13), and a `color` of its own; `layout` overlap for three
   that all meet, chain, inside (two small in the first) or nested (each in the one before) where the story says so; two sets in about
   two tasks. `box: true` where the whole or the "none" is spoken of, and never drawn else: with no box nobody stands outside.
 - A part holds a `count` to 9999, texts or `ask`. Of three circles a part shared by two holds two numbers of three digits on a phone, or one
-  of four. A part whose count the statement or the question leaves open is drawn empty.
+  of four. A part whose count the statement or the question leaves open is drawn empty;
+  where every part is empty, `regions` is left out, for an empty list is refused. In inside and nested a small circle's part names the
+  large one too: roses among flowers are `"in": [1, 2]`.
 - A circle's total, "both" with the middle in it, "exactly two" and the whole are words of the statement and givens, never numbers in the picture.
 - features: six to ten loose cards, all alike but for three signs — horns, spots, legs, a hat —, and no rules beside them.
 - branches: three question boxes, end boxes A to D; at `which-question` the sorted numbers stand as cards under the end boxes, at most two
@@ -137,18 +139,18 @@ the middle, count who is missing from each circle, and let all of them be differ
   one; `{"in": [], "out": [1, 2, 3]}` none; `{"in": [1, 2], "out": [3]}` two and not the third; `{"in": [2]}` a whole circle; `{"in": []}` all. No member says "at
   least two", so no task asks it. Givens, each optional: `sets`, a total for each circle or `null`; `all`, which needs the box; `parts`, single parts the statement tells, not drawn. Reads the sets, the regions
   and the box; answers {number}. Refused: a part told twice, numbers that no way agrees with, `either` beside `exactly`. Ways that differ with no `bound` prove nothing.
-- lacks given `totals` (venn, `count-in`): a list of 1 to 6 totals of several parts together, each `{"in", "out"?, "either"?, "exactly"?, "count"}`, whose members name the parts just as
-  the question's do, and `count`, 0 to 10 000, is what those parts add up to; with no box the outside is none. `{"in": [1, 2], "count": 12}` is "12 both row and climb", the middle in it; `{"in": [1, 2, 3], "exactly": 2, "count": 9}` is
-  "9 have exactly two"; `{"in": [1, 2, 3], "either": true, "count": 38}` is "38 have at least one". It stands beside `sets`, `all` and `parts`. Refused: a total that names no part of the
-  picture's layout, two totals of the same parts (one that repeats a circle of `sets`, or `all`, too), one whose parts are all told, totals no whole numbers agree with. The third and the fourth example give 13 and 7.
-- lacks range (`count-in`, three circles): the search gives up after a million ways: the parts open with totals of 90, 80, 70 of 150 are proved, those of 160, 140, 120 of 300 refused, and so is `bound` with 170, 150, 160 of 200.
-  Until it is there, three circles with no part drawn keep to totals of about 50. Wanted for every total to 10 000, by solving for the parts and not by trying them: 170, 150 and 160 of 200, the least in all three, is 80.
-- `misplaced` (venn): the one number in a part its signs do not put it in; no members; givens `tests`, one for each circle, whose label is the test's words: "even", "odd", "more than 500", "less than
+- The given `totals` of `count-in`: 1 to 6 totals of several parts together, each `{"in", "out"?, "either"?, "exactly"?, "count"}`, whose members name the parts just as
+  the question's do, and `count`, 0 to 10 000, is what those parts add up to. `{"in": [1, 2], "count": 12}` is "12 both row and climb", the middle in it; `{"in": [1, 2, 3], "exactly": 2, "count": 9}` is
+  "9 have exactly two"; `{"in": [1, 2, 3], "either": true, "count": 28}` is "28 have at least one", which tells the whole where no box is drawn. It stands beside `sets`, `all` and `parts`. Refused: a total that names no part of the
+  picture, as the outside with no box; two totals of the same parts, or one that repeats a circle of `sets`, or `all`; one whose parts are all told; totals no whole numbers agree with.
+- Three circles with every part open are proved for totals to 10 000, a bound too: with 170, 150 and 160 of 200 the least in all three is 80.
+- `misplaced` (venn): the one number in a part its signs do not put it in; no members; givens `tests`, one for each circle in order, as `{"parity": "even"}`,
+  `{"more-than": 500}`, `{"less-than": 300}`, `{"ends-in": 5}`, `{"has-digit": 7}`, whose label is the test's words: "even", "odd", "more than 500", "less than
   300", "ends in 5", "has a 7". Reads every part's texts; answers {text} of the number. Refused: a part with a count, a label in other words.
 - `how-many` (features): how many loose cards keep every condition of `with`, one to three `{"feature", "is", "not"?}`; no givens; answers {number}. Three conditions here.
-- lacks member `exactly` (features, `how-many`): a whole number from 1 to the length of `with`; counts the cards that keep just so many of the conditions, whichever they are; refused beside `either`. Of eight
-  creatures, those with exactly two of "2 horns", "spots" and "a hat".
-- `count-at` (branches): how many of givens `sort`, two to eight numbers the statement lists, reach the end box `box`; givens `tests`, the test of each question box by its words, "Even?", "More than 500?",
+  With `exactly`, 1 to the length of `with`, it counts the cards that keep just so many of the conditions, whichever they are; it is refused beside `either` and where `with` holds one condition twice, as "a hat" and not "no hat". Of eight
+  creatures, one for each way to have or lack "2 horns", "spots" and "a hat", three have exactly two.
+- `count-at` (branches): how many of givens `sort`, two to eight numbers the statement lists, reach the end box `box`; givens `tests`, an object with the test of each question box by its words, "Even?", "More than 500?",
   "Has a 7?"; bounds to 10 000; answers {number}.
 - `which-question` (branches): which option, each a label of `tests`, put in the one "?" box sends every number under the end boxes to its box; answers {text}. Refused where a number stands under a box no way
   leads it to; two options that both do it prove nothing, so check all five.

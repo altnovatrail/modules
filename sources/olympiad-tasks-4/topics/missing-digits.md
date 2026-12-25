@@ -127,10 +127,11 @@ times. Write its digit under every copy, and remember that no other letter may h
   places; no row above 10 000. A cell is a digit, "_" a box, "*" a star, "?" the one digit asked, or a capital letter.
   The operands hold at most six letters and hidden cells together; keep to four in all, and to three different letters
   (four at difficulty 5). `masks` may draw a letter as a fruit. No `partials`, and no `carries` in a statement: the
-  carry is the step.
+  carry is the step, and the solver refuses both.
 - codes: a table of three or four words of three or four letters by "letter", `shuffled`, and a `strip` of one word; or a
   table of digits with codes of one and two signs and a strip with no gaps. At most seven signs, told apart by shape as
   well as by colour; short, kind words known to a child of nine.
+  List a `shuffled` table out of the order of the alphabet, or the scene is refused.
 - 15 of the 21 tasks of the pool show the picture: every code, every sum with two letters or more, and most stars. The
   others are told in words, one digit written several times or one digit forgotten; the hidden scene is the column.
 - The solution's picture is the column filled in, with `carries` in a sum, or the table of words in its right order.

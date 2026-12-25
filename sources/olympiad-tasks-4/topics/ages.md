@@ -150,8 +150,8 @@ their own years. Write "now" and "then" beside your numbers, so that they do not
   - two moments: Ivo 1, Lin 2 and Mum 6 units, 5 years to each, 69 in all after, "?" on Mum after gives 41;
   - as old as the children together: "Dad" a part 47 and one unit "?", "Children" a part 23 and 3 units, a line
     through both ends, gives 12 years; hidden, for the unit is the years;
-  - "when I was as old as you", as in the last example. The first parts are joined by a line and only one of them has
-    its number: a number in each would not be read, and the scene refused.
+  - "when I was as old as you", as in the last example. The first parts are joined by a line and one of them has
+    its number. Without the line that number is not read, and the scene is refused.
   The solver does not know that years pass for everybody: the writer gives each move the same number.
 - `age` (ages): how old `who` is now, `in` or `ago` so many years; givens `{"people", "clues"}`, one to four names and one to three clues: `{"who", "age"}`,
   `{"who", "older", "by"}`, `{"sum", "is"}`, `{"who", "times", "of"}`, `{"who", "as-old-as"}`, each but `older`
@@ -161,14 +161,15 @@ their own years. Write "now" and "then" beside your numbers, so that they do not
   with now: "9 years ago Ada was as old as Ben is now", together 41, gives 25. With no number of years told it is
   `value`. A clue the answer holds without is refused, and clues that leave two answers prove nothing.
 - `years-until`, `years-ago` (ages): in how many years, or how many years ago, `who` is `age`, the ages of `sum` add up to
-  `is`, or `who` is `times` times as old as `of`, 2 to 9: one of the three; the same givens; answers
-  `{number}` from 1. Not proved: a time not reached in whole years. Example: 41 and 13, `years-ago` with `times` 5 answers 6.
+  `is`, or `who` is `times` times as old as `of`, 2 to 9: one of the three; the same givens; `is` goes from 2 to 400;
+  answers `{number}` from 1. Not proved: a time not reached in whole years. Example: 41 and 13, `years-ago` with `times` 5 answers 6.
 - `sum-of-ages` (ages): what the ages of `of`, two to four people, add up to now or at another time; the same givens;
-  answers `{number}`.
-- lacks range (ages): the answer of `sum-of-ages`, and `is` of `years-until` and `years-ago`, up to 400, four people of 100, now up to
-  100; a clue's `is` goes to 400 already, and nobody's own age changes its limit. Example: people A, B and C, the clue
-  `{"sum": ["A", "B", "C"], "is": 98}`, `{"ask": "sum-of-ages", "of": ["A", "B", "C"], "in": 5}` answers 113, now refused.
-  Until then these sums stay at 100 or less.
+  answers `{number}` up to 400. Example: people A, B and C, the clue `{"sum": ["A", "B", "C"], "is": 98}`,
+  `{"ask": "sum-of-ages", "of": ["A", "B", "C"], "in": 5}` answers 113.
+- What the sums of `ages` do not prove. Four people known by their sum alone: only while that sum is 85 or less now, for
+  above it the search stops; three people, or four with one age told, have no such limit. A sum of an earlier year asked
+  from the sum now alone, by `sum-of-ages` with `ago` or by `years-ago`: somebody might not have been born; tell each age,
+  or the sum of two and their gap. Ages that put anyone of the sum over 100 at the time asked are left out.
 
 ## Not allowed
 - grade 3's own tasks alone: one age some years on, a sum when every age is told, "times as old" and the gap told for one year and nothing more;

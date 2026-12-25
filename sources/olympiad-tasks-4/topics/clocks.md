@@ -56,12 +56,12 @@ who moves is motion's, weeks and dates are calendar's, and two things that come 
 
 ## Examples
 1. **Difficulty 1.** "An old clock goes more and more wrong, by the same each hour. The picture shows it when it is
-   really 1:00, 2:00 and 3:00. What does it show when it is really 4:00?"
-   Picture: `clock` — three faces with every number, 1:06, 2:12 and 3:18. Solution's: the same with a fourth face, 4:24.
-   Answer: 4:24 (it is 6, 12, then 18 minutes fast, so 24 minutes at 4:00).
-   Options: 4:24, 4:06, 4:18, 5:24, 3:24.
-   Trap: 4:06 (drift-once: adds the 6 minutes of one hour alone); 4:18 (drift-once: keeps the error of 3:00 and adds
-   nothing for the last hour); 5:24 (misread-hands: takes the hour the short hand is coming to); 3:24 (stopped-early: moves
+   really 7:00, 8:00 and 9:00. What does it show when it is really 10:00?"
+   Picture: `clock` — three faces with every number, 7:06, 8:12 and 9:18. Solution's: the same with a fourth face, 10:24.
+   Answer: 10:24 (it is 6, 12, then 18 minutes fast, so 24 minutes at 10:00).
+   Options: 10:24, 10:06, 10:18, 11:24, 9:24.
+   Trap: 10:06 (drift-once: adds the 6 minutes of one hour alone); 10:18 (drift-once: keeps the error of 9:00 and adds
+   nothing for the last hour); 11:24 (misread-hands: takes the hour the short hand is coming to); 9:24 (stopped-early: moves
    the minutes on and not the hour).
    Given: solver `clock`, `{"ask": "next-clock"}`, givens none; text options.
 2. **Difficulty 2.** "A wall clock loses 6 minutes each hour. It was set right at 7:00 this morning. The picture shows the
@@ -126,7 +126,8 @@ numbers go. And always ask at the end: should the answer be earlier or later?
 ## Pictures
 - `clock` shows one to four faces, two in a row on a phone: the clock now, a right clock beside a wrong one, or a row of one clock at
   whole hours. `face` is numbers, quarters from difficulty 3, ticks at 4 and 5. A label has at most 8 characters and stands only where
-  the statement names the clock.
+  the statement names the clock. The statement's picture shows no
+  time whose hands lie one on the other, as 1:06 or 2:12: on a phone the long hand hides the red one.
 - What a clock gains or loses, when it was set right and the part of the day stand in the statement alone. The face asked for is never drawn,
   but as the last "?" of a row.
 - A mirrored face is one clock with `mirror: true`, with numbers or quarters: ticks alone would show another true time. Its `time` is the real one.
@@ -137,25 +138,28 @@ numbers go. And always ask at the end: should the answer be earlier or later?
 - Nothing is read off: the words say where the hands point, never a time; even `read-time` of a mirror turns the face round first.
 
 ## Questions
-- lacks question `drift` (clock): a clock that gains or loses the same each hour. Question members `{"want": "shows" | "true" | "rate", "clock"?, "real"?}`; givens `set`, "H:MM",
+- `drift` (clock): a clock that gains or loses the same each hour. Question members `{"want": "shows" | "true" | "rate", "clock"?, "real"?}`; givens `set`, "H:MM",
   when it was right, and one of `gains` and `loses`, 1 to 59, with `"unit": "seconds"` or left out for minutes; with "rate" neither, for that is asked.
-  Hours are counted from `set` round the face, more than none and under 12. "shows": reads the clock, a real time, and answers what the wrong one shows then, the real time ± hours × rate, a `{text}`
-  "H:MM". "true": reads the clock, what the wrong one shows, whose minutes since `set` are the real minutes × (60 ± rate) ÷ 60, and answers the real
-  time, a `{text}`. "rate": reads two clocks, `clock` the wrong one and `real` the right one, and answers the minutes gained or lost each hour, a `{number}`.
-  Refused: an answer that is no whole minute; a wrong clock an hour or more off with "rate"; the clocks alike. Examples: loses 6, set 7:00, the clock 4:00: "3:06"; gains 4, set 8:00, showing 4:00:
-  "3:30"; set 8:00, real 2:00, wrong 2:30: 5; gains 30 seconds, set 8:00, the clock 6:00: "6:05".
-- lacks question `drift-gap` (clock): one or two wrong clocks set right together. Question members `{"want": "apart" | "hours" | "time"}`; givens `off`, a list of one or
-  two whole numbers −59 to 59 but 0, minutes each hour, below nought for a slow clock, a single one beside a right clock; with "apart" `hours`, 1 to 1000; with "hours" and "time" `apart`, 1 to 720 minutes. The gap is hours × the difference of
-  the two. "apart" and "hours" answer `{number}`, "time" a `{text}`, the scene's time and so many hours on. Reads the scene's faces, one or two, all at the time they were set right. The statement may say "each
-  day" for each hour: the hours are then days. Refused: two alike, hours that are not whole, 12 hours or more with "time". Examples: 6 and −4 after 5 hours: 50; 60 apart: 6, from 9:00 "3:00"; 5
+  Hours are counted from `set` round the face, more than none and under 12.
+  - "shows": reads one clock, a real time, and answers what the wrong one shows then, the real time ± hours × rate, a `{text}` "H:MM". Loses 6, set 7:00, the clock 4:00: "3:06";
+    gains 30 seconds, set 8:00, the clock 6:00: "6:05".
+  - "true": reads one clock, what the wrong one shows, and answers the real time, a `{text}`. Gains 4, set 8:00, showing 4:00: "3:30". Not proved when a fast clock may have gone round once
+    more: it has to show at least as many minutes past `set` as it gains in 12 hours, 48 here, so 8:48 or later. A slow clock has no such bound.
+  - "rate": reads two clocks, `clock` the wrong one and `real` the right one, at least one of them named, and answers the minutes gained or lost each hour, a `{number}` that says not which: the
+    words ask "gain" or "lose". Set 8:00, real 2:00, wrong 2:30: 5. Refused: the two alike, or an hour or more apart.
+  - Not proved: an answer that is no whole minute.
+- `drift-gap` (clock): one or two wrong clocks set right together. Question members `{"want": "apart" | "hours" | "time"}`; givens `off`, a list of one or
+  two whole numbers −59 to 59 but 0, minutes each hour, below nought for a slow clock, a single one beside a right clock; with "apart" `hours`, 1 to 1000, a plain number; with "hours" and "time" `apart`, 1 to 720 minutes. The gap is hours × the difference of
+  the two. "apart" and "hours" answer `{number}`, "time" a `{text}`, the scene's time and so many hours on. Reads the scene's one or two faces, all at the time they were set right. The statement may say "each
+  day" for each hour: the hours are then days. Refused: two that go wrong alike, faces that differ, a "?" or a mirror. Not proved: hours that are not whole, 12 hours or more with "time". Examples: 6 and −4 after 5 hours: 50; 60 apart: 6, from 9:00 "3:00"; 5
   alone, 720 apart: 144.
-- lacks member `mirror` (clock: `read-time`, `time-after`, `time-before`, `duration`, `drift`): a clock with `mirror: true` is read by its `time`, what it shows without the mirror; now it is refused. Example: `time`
-  4:10, which looks like 7:50; `read-time` gives "4:10", 25 minutes after "4:35". With `face` ticks a mirror stays refused.
-- lacks member `seconds` (clock: a step of `time-after` and `time-before`, a stretch of `without`): `{"hours"?, "minutes"?, "seconds"?, "times"?}`, seconds 0 to 59, `times` 2 to 100, so many such
-  steps one after another. All together must be whole minutes, else refused. Example: 4:50 and `{"minutes": 3, "seconds": 36, "times": 5}` give "5:08".
+- A clock with `mirror: true` is read by its `time`, what it shows without the mirror, by `read-time`, `time-after`, `time-before`, `duration` and `drift`; the other questions refuse it, and so does each with `face` ticks.
+  `time` 4:10 looks like 7:50; `read-time` gives "4:10", 25 minutes after "4:35".
+- A step of `time-after` and `time-before`, and a stretch of `without`, is `{"hours"?, "minutes"?, "seconds"?, "times"?}`: minutes and seconds 0 to 59, `times` 2 to 100, so many such
+  steps one after another. All together must be whole minutes, else refused. 4:50 and `{"minutes": 3, "seconds": 36, "times": 5}` give "5:08".
 - `next-clock` (clock): the time after the last of a row that moves on by one step; no members, no givens; reads every face; answers a `{text}`.
 - `duration` (clock): how long from one clock to a later one, under 12 hours, over noon or midnight; members `from` and `to` where there are more than two clocks, and `"in": "minutes"`; givens none, or
-  `without`, one to three stretches that do not count: stops, the hours two towns differ, the errors of two clocks. Answers a `{text}`, or a `{number}` up to 300 with `in`. It takes
+  `without`, one to three stretches that do not count: stops, the hours two towns differ, the errors of two clocks. Answers a `{text}`, or a `{number}` with `in`, refused above 300. It takes
   off alone: with the island ahead the plane flies out to it. A flight home from there, where the 3 hours are added, no question proves.
 - `time-after`, `time-before` (clock): the time one to three steps on or back, all one way: the flight and then the 3 hours give the island's time at landing, and the same steps back the start by the town's clock; `clock`, a label, where more than one shows a time; givens `steps`; answers a `{text}`.
 - `read-time` (clock): the time a clock shows; for a clock in a mirror alone.

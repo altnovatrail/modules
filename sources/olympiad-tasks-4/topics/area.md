@@ -77,7 +77,7 @@ window, a flag with a cross, a tablecloth, a playground, a field with two crossi
    Options: 36, 17, 32, 96, 60.
    Trap: 17 (frame-one-side: adds the path at one end only, 11 × 7 − 60); 32 (perimeter-for-area: goes round the pool,
    10 + 6 + 10 + 6); 96 (stopped-early: gives the pool with its path); 60 (stopped-early: gives the pool).
-   Given: solver `rects`, `{"ask": "covered", "exactly": 0}`, givens none. Waits for one part on a floor.
+   Given: solver `rects`, `{"ask": "covered", "exactly": 0}`, givens none.
 4. **Difficulty 4.** "Ravi has 30 metres of fence for a rabbit run. The run is a rectangle, and he uses all the fence. Each side is a whole number of metres. What is the largest area the run can have, in square metres?"
    No picture. Hidden scene: `rects`, unit m, one green part at [0, 0, 4, 3], no labels; facts widths 2, 2, 2, 2, heights 2, 2, 3.
    Solution picture: the same with the sides marked "8 m" and "7 m".
@@ -85,7 +85,7 @@ window, a flag with a cross, a tablecloth, a playground, a field with two crossi
    Options: 56, 50, 49, 30, 225.
    Trap: 50 (same-perimeter-same-area: takes the first rectangle, as if all were alike); 49 (judged-by-look: takes a square of 7 by
    7, which leaves 2 metres of fence); 30 (perimeter-for-area: gives the fence); 225 (wrong-operation: multiplies 15 by 15).
-   Given: solver `rects`, `{"ask": "largest-by-perimeter"}`, givens `{"perimeter": 30}`. Waits for the question.
+   Given: solver `rects`, `{"ask": "largest-by-perimeter"}`, givens `{"perimeter": 30}`.
 5. **Difficulty 5.** "A garden is a rectangle with two equal beds, A and B. A path 1 metre wide goes all round the beds and between them. What is the area of the path in square metres?"
    Picture: `rects` — unit m, `overlap` true, `frame` [9, 5], two green parts with `twin` "a": A at [1, 1, 3, 3], B at [5, 1, 3, 3];
    marks "17 m" along the bottom, "8 m" on the left, "1 m" three times along the top and twice on the right; facts widths
@@ -125,9 +125,10 @@ very little.
 - `rects` draws parts that make a shape or tile a `frame`, not to scale, with the marked lengths outside and an area
   inside as "48 m²". At most 6 parts and 8 marks. The lines between parts are drawn: where the learner is to
   find the cut, the shape is a `plane`.
-- `rects` with `overlap` draws a floor and see-through things on it; a mark along the floor's edge over the columns of a
+- `rects` with `overlap` and a `frame` draws a floor and see-through things on it, one or more; a mark along the floor's edge over the columns of a
   carpet gives its length. Two equal beds have names, A and B, for without them the words read "All 2 rectangles".
 - `plane` draws one shape of 6 to 8 corners, every side across or up and down, with the marks that fix it, and no more; no letters.
+  Two unmarked sides that go the same way are refused: the two top sides of a notch have one tick each and one of them its length.
 - `dotgrid` draws squared paper, `lattice` square, `look` lines, at most 13 points across and 11 down, with five whole-square
   shapes, a label in each: only for shapes with one way round.
 - Four tasks of 26 at most have no picture: a fence with whole sides, a square made larger, a room told in words. The hidden scene is the `rects` of the story.
@@ -143,20 +144,19 @@ very little.
   two cuts, 12 and 36 above, 20 and "?" below: 60, for the right part is 3 times the left one.
 - `covered` (rects): with `overlap`, the area that lies under exactly `exactly` parts or under `least` of them; 0 is the bare floor;
   reads the marks; answers `{number}`. A garden of 20 by 12 with two crossing paths 2 wide leaves 180 with `{"exactly": 0}`.
+  One part on a floor is enough, a carpet, a pool or a window, if it leaves some of the floor bare; it takes no `overlap` of `whole`. A floor of 8 by 6 with a carpet
+  of 5 by 4 at [1, 1, 5, 4], every fact 1, the marks 8 and 6 along the floor's edge and 5 and 4 over the carpet: 28.
   Two carpets of 48 and 60 with `whole` `{"overlap": 12, "covered": "?"}` are the question `value`, 96.
-- lacks range (rects): `overlap` with a `frame` takes one part, now two at least. The part leaves some of
-  the floor bare; every other rule stays, and "Area of the overlap" is refused with one part. The words are "A floor with 1 rectangle on it", and
-  so in Russian. A floor of 8 by 6 with a carpet of 5 by 4 at [1, 1, 5, 4], every fact 1, with the marks 8 and 6 of the floor
-  and 5 and 4 over the carpet: `{"ask": "covered", "exactly": 0}` answers 28.
-- lacks question `area` (plane): the area inside one shape whose sides all run across or up and down; question member
+- `area` (plane): the area inside one shape whose sides all run across or up and down; question member
   `{"shape"?}`, an index or label, left out when the scene has one; givens none. It reads the sides' labels and ticks,
-  finds each unmarked side by the totals of its pair as `perimeter` does — the sides going right come to those going
-  left, down to up —, one unknown side of a pair at a time, and adds up the area from the corners. Answers `{number}`.
-  Refused: what `perimeter` refuses, a slanting side, a "?" on a side, marks that leave a side the area needs
-  open. A shape going round 10 across, 6 down, 8 across, 8 down, then back along the unmarked bottom and up the unmarked left side: 204.
-- lacks question `largest-by-perimeter` (rects): the largest area of a rectangle whose sides are whole numbers and whose perimeter
-  is given; question members none; givens `{"perimeter"}`, an even whole number from 4 to 10 000. The scene is a figure of one part with no label, mark or
-  `whole`, one of the rectangles of that perimeter by its facts, so that the solver reads its `at` and checks it. Answers `{number}`.
+  finds each unmarked side by the totals of its pair — the sides going right come to those going
+  left, down to up —, one unknown length of a pair at a time, sides with the same ticks being one length, and adds up the
+  area from the corners. Answers `{number}`. Refused: letters, angle marks, two units, a slanting side, a "?" on a side, marks that leave
+  any side open, even one the area could do without, sides that do not close. A shape going round 10 across, 6 down, 8 across, 8 down, then back
+  along the unmarked bottom and up the unmarked left side: 204.
+- `largest-by-perimeter` (rects): the largest area of a rectangle whose sides are whole numbers and whose perimeter
+  is given; question members none; givens `{"perimeter"}`, an even whole number from 4 to 10 000. The scene is a figure of one part with no `frame`, label, mark or
+  `whole`, and not marked `square`, one of the rectangles of that perimeter by its facts, so that the solver reads its `at` and checks it. Answers `{number}`.
   Refused: an odd perimeter, a scene of two parts or with a number, facts of another perimeter. The perimeter 30: 56; the perimeter 36: 81.
 - `largest-area` (dotgrid): the label of the shape that covers the most; question members none; givens none; reads every shape; answers `{text}`, so
   the options are five labels, or four and "They all cover the same". Refused: a tie, shapes that touch. The solver does not check that

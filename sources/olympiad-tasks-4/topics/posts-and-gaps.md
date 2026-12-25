@@ -57,9 +57,9 @@ with cones on both edges, a rectangular paddock, buoys on both sides of a channe
    Options: 36, 18, 42, 39, 12.
    Trap: 18 (one-side-only: gives the bushes of the row in the picture); 42 (points-for-gaps: plants 3 bushes for each of the 14 firs);
    39 (off-by-one: counts 13 gaps, as if the 14 firs stood in one row); 12 (stopped-early: gives the gaps of both sides).
-   Given: `{"ask": "gaps"}`, givens `{"per": 3, "rows": 2}`. Waits for the given `rows`.
+   Given: `{"ask": "gaps"}`, givens `{"per": 3, "rows": 2}`.
 2. **Difficulty 2.** "In fog a ship's bell rings 5 times. From the first ring to the last takes 1 minute. All the waits between rings are the same. Later the bell rings 10 times in the same way. How many seconds pass from the first of these rings to the last?"
-   No picture. Hidden scene: `line`, style `row`, ten `toy.bell`. Solution picture: the same row, every gap "15 s".
+   No picture. Hidden scene: `line`, style `row`, ten `toy.bell`. Solution picture: the first five of them, every gap "15 s".
    Answer: 135 (1 minute is 60 seconds; 5 rings have 4 waits, 60 ÷ 4 = 15; 10 rings have 9 waits, 9 × 15).
    Options: 135, 120, 150, 75, 15.
    Trap: 120 (doubled-the-place: doubles 60 since 10 is twice 5); 150 (off-by-one: counts 10 waits); 75 (stopped-early: counts on for
@@ -71,7 +71,7 @@ with cones on both edges, a rectangular paddock, buoys on both sides of a channe
    Options: 36, 44, 48, 9, 12.
    Trap: 44 (logs-as-one: counts 11 cuts, as in one long log); 48 (points-for-gaps: gives 4 minutes to each piece); 9 (stopped-early: gives
    the cuts); 12 (stopped-early: gives the minutes for one log).
-   Given: `{"ask": "cuts"}`, givens `{"logs": 3, "pieces": 12, "per": 4}`. Waits for the given `logs`.
+   Given: `{"ask": "cuts"}`, givens `{"logs": 3, "pieces": 12, "per": 4}`.
 4. **Difficulty 4.** "A field is a rectangle with a post at each corner. Each long side has 6 posts and each short side has 3, corner posts counted. The gap between two neighbouring posts is always 20 metres. How many metres long is the fence round the field?"
    No picture. Hidden scene: `necklace`, one closed necklace of 14 `thing.post`. Solution picture: the same ring.
    Answer: 280 (a long side has 5 gaps, a short one 2; 5 + 2 + 5 + 2 = 14 gaps, 14 × 20).
@@ -79,14 +79,14 @@ with cones on both edges, a rectangular paddock, buoys on both sides of a channe
    Trap: 360 (points-for-gaps: gives 6 and 3 gaps to the sides, 18 in all); 260 (ring-as-line: leaves out the gap that closes
    the fence); 140 (stopped-early: goes along one long and one short side); 14 (stopped-early: gives the gaps).
    Given: `{"ask": "gaps"}`, givens `{"per": 20}`.
-5. **Difficulty 5.** "The picture shows the trees on one side of a straight road. The other side has the same row. There are 42 trees in all, with trees at both ends of the road. The road is 1 kilometre long, and all the gaps are the same. How many metres is it from the 3rd tree to the 8th on one side?"
-   Picture: `line`, style `row`, ten `nature.fir`, labels "1", "3" and "8" at places 1, 3 and 8, "" at the others, `unseen` 9. Solution picture: the same
-   with "50 m" on the gaps from 3 to 8.
-   Answer: 250 (42 ÷ 2 = 21 trees on a side, 20 gaps, 1000 ÷ 20 = 50; from the 3rd to the 8th are 5 gaps, 5 × 50).
-   Options: 250, 300, 125, 50, 200.
-   Trap: 300 (points-for-gaps: counts the 6 trees from the 3rd to the 8th); 125 (one-side-only: shares the 1000 metres of one side
-   among the 40 gaps of both); 50 (stopped-early: gives one gap); 200 (off-by-one: counts 4 gaps).
-   Given: `{"ask": "gap-worth"}`, givens `{"rows": 2, "points": 42, "from": "row", "worth": 1000, "to": [3, 8]}`. Waits for the given `rows`.
+5. **Difficulty 5.** "The picture shows the trees on one side of a straight road. The other side has the same row. There are 42 trees in all, with trees at both ends of the road. The road is 1 kilometre long, and all the gaps are the same. How many metres is it from the 3rd tree to the 6th on one side?"
+   Picture: `line`, style `row`, seven `nature.fir`, labels "1", "3" and "6" at places 1, 3 and 6, "" at the others, `unseen` 6. Solution picture: the same
+   with "50 m" on the gaps from 3 to 6.
+   Answer: 150 (42 ÷ 2 = 21 trees on a side, 20 gaps, 1000 ÷ 20 = 50; from the 3rd to the 6th are 3 gaps, 3 × 50).
+   Options: 150, 200, 75, 50, 100.
+   Trap: 200 (points-for-gaps: counts the 4 trees from the 3rd to the 6th); 75 (one-side-only: shares the 1000 metres of one side
+   among the 40 gaps of both); 50 (stopped-early: gives one gap); 100 (off-by-one: counts 2 gaps).
+   Given: `{"ask": "gap-worth"}`, givens `{"rows": 2, "points": 42, "from": "row", "worth": 1000, "to": [3, 6]}`.
 
 ## Mistakes
 - points-for-gaps: gives a gap, a bush or a cut to every tree, stroke or piece, or shares by them.
@@ -113,40 +113,40 @@ already one piece before you saw, and every cut adds one more. So count the cuts
 logs. If the task tells you all the trees together, share them between the two sides before you think of gaps.
 
 ## Pictures
-- `line`, style `numbers`: a road seen from its start, with trees on the first two places as `marks`: one row, up to 21 ticks, or 13 where
-  the numbers reach 1000. The ticks stand closer than the trees or go on past the last one, so that they are not
+- `line`, style `numbers`: a road seen from its start, with trees on the first two places as `marks`: one row, at most 13 ticks, or 11 where
+  the numbers reach 1000; with more the numbers are too small on a phone. The ticks stand closer than the trees or go on past the last one, so that they are not
   the count. Its numbers may not be left out or renamed. With no tree at the start, the first mark stands one gap along.
-- `line`, style `row`: trees, posts, flags, bells or cards for floors, at most 12, whole or with an `unseen` middle; a label only at the places
-  the question names. `line`, style `fence`: 2 to 16 posts.
+- `line`, style `row`: trees, posts, flags, bells or cards for floors, at most 12, or 11 with an `unseen` middle. Labels or worths on the gaps are
+  readable on a phone up to 8 things, or 7 with an `unseen` middle; a label only at the places the question names. `line`, style `fence`: 2 to 16 posts, at most 14 with labels.
 - `line`, style `log`, of wood or `of` card for a ribbon: 1 to 12 cut lines, one of several like it. Its words tell the cuts and the
   pieces of that one: it is shown up to difficulty 2, or where the pieces of one log are told anyway, and never where they are the step.
 - `necklace`, closed: at most 16 posts or trees round a pond. A rectangular field is told in words, since the ring shows no corners.
 - One row is drawn, never both: the statement says that the other side is the same. Never drawn: the count of the gaps, the worth of one, the total.
 - No street lamp, buoy, cone or floor is among the objects, and `thing.lantern` is a paper lantern: such a story is told in words, with posts or cards in its hidden scene.
   The statement names the things of a hidden row: "a ship's bell" for a row of bells.
-- About half of the tasks have a picture. The solution's picture writes the worth on the gaps of one row. Nothing is read off: the words name the things and never count gaps.
+- About half of the tasks have a picture. The solution's picture writes the worth on the gaps of one row, or of the first few points of a long one. Nothing is read off: the words name the things and never count gaps.
 
 ## Questions
-- lacks member `rows` (gaps): a given, a whole number from 2 to 10, how many equal rows there are; the scene is one of them, a line that is
+- The given `rows` (gaps), a whole number from 2 to 10: how many equal rows there are; the scene is one of them, a line that is
   no log. With `points`, `gaps` and `gap-worth` alone. In `points` and `gaps` every other given is of one row, and the answer is that of one row times `rows`: a track with trees at 0
-  and 20, `{"to": 120, "rows": 2}`, has 14 points; seven firs, `{"per": 3, "rows": 2}`, have 36 bushes. In `gap-worth` it comes with the given
+  and 20, `{"to": 120, "rows": 2}`, has 14 points; seven firs, `{"per": 3, "rows": 2}`, have 36 bushes. In `gap-worth` it always comes with the given
   `points`, the points of all the rows together, 4 to 10 000, and then `from` or `to`, one of them, may be `"row"`, the whole of one row:
-  its points are `points` shared by `rows`, its gaps one fewer. The road of the last example gives 250; `{"rows": 2, "points": 14, "from": [1, 2], "worth": 20,
+  its points are `points` shared by `rows`, its gaps one fewer. The road of the last example gives 150; `{"rows": 2, "points": 14, "from": [1, 2], "worth": 20,
   "to": "row"}` gives 120, the length of the road. Refused: in `gap-worth`, `points` that `rows` does not share evenly, fewer than 2 points in a row, a
-  line shown whole whose points are not that many, a last label that tells another count, a drawn or named place past the row, `rows` with a necklace or a log, `"row"` without `rows` and `points`.
-- lacks member `logs` (gaps): a given, a whole number from 2 to 10, how many equal logs are sawn alike; the scene is one of them, style `log`.
+  line shown whole whose points are not that many, a line with `unseen` that draws as many as a row has, or more, a last label that tells another count, a place past the row; `rows` with a necklace or a log, `"row"` without `rows` and `points`.
+- The given `logs` (gaps), a whole number from 2 to 10: how many equal logs are sawn alike; the scene is one of them, style `log`.
   With `cuts` and `gap-worth` alone. In `cuts` the answer is the cut lines times `logs`, times `per` where it is told; the given `pieces` is
   then the pieces of all the logs together, up to 130, and is refused unless it is `logs` × (`count` + 1). A log of 3 cut lines, `{"logs": 3, "pieces": 12, "per": 4}`:
   36. In `gap-worth` `from` is one log and the worth of `to` is taken `logs` times: a log of 3 cut lines, `{"from": [1, 4], "worth": 18, "to": [1, 3], "logs": 5}`:
   18 ÷ 3 = 6, 2 × 6 × 5 = 60. Refused: `logs` with any other scene or question, or together with `rows`.
 - `points` (gaps): how many points stand on a line; givens `to`, a number the track's ticks show, for a track with two `marks` of one thing, or `gaps`
-  for a line with `unseen`; reads the ticks and marks; answers `{number}`. No answer where `to` is no whole number of steps. For a road of 120
+  for a line with `unseen`, and `rows`; reads the ticks and marks; answers `{number}`. No answer where `to` is no whole number of steps. For a road of 120
   with no trees at its ends and a gap of 20, the marks are 20 and 40 and `to` is 100, 5 trees: the writer sets the last one a gap before the end, and the words tell it.
-- `gaps` (gaps): the gaps between the points times `per`, 1 to 10 000; givens `per`, and `points` with an `unseen` middle; reads every point of a row, a fence or a closed necklace. Refused: a log, a track.
-- `gap-worth` (gaps): what the gaps from one place to another are worth, when others are told; givens `from`, `worth`, `to`, a pair of places each, or `"round"`
-  for a closed necklace; on a log the places are its pieces. No answer where the share is not whole. Refused: labels that are not their place's own, labelled gaps, `total`.
-- `cuts` (gaps): the cut lines of a log times `per`; givens `per` and `pieces`. Several unlike logs are asked only by their pieces in all, and the answer is the same: the scene takes them alike.
-- `reaches` (gaps): the place that lies `far` from the first place of `from`; givens `from`, `worth`, `far`; never a closed necklace. From `[5, 12]`, worth 280, far 1000: 30. With `from` `[1, 4]`, worth 60, far 180: 10 rings in three minutes.
+- `gaps` (gaps): the gaps between the points times `per`, 1 to 10 000; givens `per`, `rows`, and `points` with an `unseen` middle; reads every point of a row, a fence or a closed necklace. Refused: a log, a track.
+- `gap-worth` (gaps): what the gaps from one place to another are worth, when others are told; givens `from`, `worth`, `to`, a pair of places each, or `to` `"round"`
+  for a closed necklace, and `logs`, or `rows` with `points`; on a log the places are its pieces. No answer where the share is not whole. Refused: labels that are not their place's own, labelled gaps, `total`.
+- `cuts` (gaps): the cut lines of a log times `per`; givens `per`, `pieces` and `logs`. Several unlike logs are asked only by their pieces in all, and the answer is the same: the scene takes them alike.
+- `reaches` (gaps): the place that lies `far` from the first place of `from`; givens `from`, `worth`, `far`, never `rows` or `logs`; never a closed necklace. No answer past the last point of a line shown whole or of a log, so the row has an `unseen` middle and no number on its last thing. From `[5, 12]`, worth 280, far 1000: 30. With `from` `[1, 4]`, worth 60, far 180: 10 rings in three minutes.
 - The solver does not prove a change of units, nor the count of a field's posts from its sides: the statement's words must fix both.
 
 ## Not allowed

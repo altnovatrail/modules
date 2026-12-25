@@ -143,8 +143,10 @@ there before. Then walk forwards. Do you meet the end again?
 ## Pictures
 - `machine` draws one chain: `ops`, one to six boxes, "+n" or "-n" to 10 000, "×n" or "÷n" to 100, written with
   the hyphen; `values`, "?" in the tile in, `null` in the tiles between, which are then not drawn, and the
-  number out. On a phone a chain of more than three boxes turns down and goes on from right to left, which the
-  words of the picture say. A half is written "÷2", a third that goes "÷3" and "×2", "less one" "+1".
+  number out. On a phone two boxes stand in one row; with three or more the chain turns down and goes on from right
+  to left, which the words of the picture say. A filled chain of six boxes is refused as
+  too long when most tiles and boxes hold numbers of four digits. A half is written "÷2", a third that goes "÷3"
+  and "×2", "less one" "+1".
 - `groups` draws two or three boxes with the things the children have NOW, all of one kind: at most 24 in a
   box, two boxes in a row on a phone, the third below; a label has at most 10 characters. The statement says
   "now" and "at first", for the picture shows the end. The solution draws the start, so nobody starts with more
@@ -167,18 +169,18 @@ there before. Then walk forwards. Do you meet the end again?
   no givens; answers {text} among the texts offered, as a box writes them, with the hyphen: "-24". No two
   offered may fit. The hidden box adds or takes away 1 to 100, or multiplies or shares by 2 to 12: the picture
   refuses another. 12 goes in, "×5", "?", "÷4", 9 comes out: "-24", for 12 × 5 = 60 and 9 × 4 = 36.
-- lacks question `before-moves` (groups): what one holder had before all the gifts. Question member `of`, a
-  holder by its label or its index from 0. Givens `moves`, 1 to 6 in the order of the story, each `from` and
-  `to`, two different holders, and exactly one of `count`, a whole number from 1 to 10 000, how many go, and
-  `"double": true`: `from` gives `to` as many as `to` holds just then, so that what `to` holds doubles. The
-  scene shows what every holder has AFTER all the moves; the solver undoes them from the last. Reads every group
-  and its label; answers {number}. Refused: a scene with a fence, with a holder without a label or two with one
-  label, or with two kinds of things; no moves; a move that does not fit the end: a `double` whose `to` holds
+- `before-moves` (groups): what one holder had before all the gifts. Question member `of`, a
+  holder by its label or its index from 0. Givens `moves` and no other, 1 to 6 in the order of the story, each
+  `from` and `to`, two different holders, and exactly one of `count`, a whole number from 1 to 10 000, how many
+  go, and `"double": true`: `from` gives `to` as many as `to` holds just then, so that what `to` holds doubles.
+  A move names no `thing`. The scene shows what every holder has AFTER all the moves; the solver undoes them
+  from the last. Reads every group and its label; answers {number}. Refused: a scene with a fence, with one
+  holder, with a holder without a label or two with one label, or with two kinds of things; no moves; a move that does not fit the end: a `double` whose `to` holds
   nothing or an odd number after it, a `count` above what `to` holds after it. Every other question of `groups`
   keeps its `moves`, told from the picture forwards. Examples: boxes Ada 16 and Ben 16 with the givens of
   example 3 give 20 of Ada and 12 of Ben; Ada 16, Ben 12 and Cy 10 with the six moves of example 5 give 21 of
   Ada, 11 of Ben and 6 of Cy; Ada, Ben and Cy 12 each, Ada to Ben double, then Ben to Cy double, give 21 of Ada;
-  Ada 20 and Ben 26, 12 from Ada to Ben, then 5 from Ben to Ada, give 27 of Ada.
+  Ada 13 and Ben 22, 12 from Ada to Ben, then 5 from Ben to Ada, give 20 of Ada.
 - `value` (bars): the "?" of the bars before, from the numbers of the bars after and the moves; no givens; reads
   every bar, number and move; answers {number}. Only gifts told by a count: a gift of "as many as he had" is
   `before-moves`. The words of the statement tell the order; the solver needs none, since the sums come out alike.

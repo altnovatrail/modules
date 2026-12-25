@@ -48,13 +48,13 @@ the largest is digits'; how long a way is, paths'; in how many ways a sum is pai
 
 ## Examples
 1. **Difficulty 1.** "The table shows the teams of a football day. Each team plays every other team once. No match has been played yet. How many matches will there be?"
-   Picture: `tournament` — `rule` "3-1-0", `show` "results", `teams` Owls, Foxes, Seals, Hares and Wolves, every one of the 5 × 5 `cells` null, no `points`. Solution picture: the same table with every match filled in, each in two cells.
+   Picture: `tournament` — `rule` "3-1-0", `show` "results", `playing` true, `teams` Owls, Foxes, Seals, Hares and Wolves, every one of the 5 × 5 `cells` null, no `points`. Solution picture: the same table with every match filled in, each in two cells.
    Answer: 10 (5 × 4 = 20 counts every match from both sides; 20 ÷ 2 = 10).
    Options: 6, 10, 15, 20, 25.
    Trap: 6 (missed-case: left one team out, 3 + 2 + 1); 15 (with-itself: 5 + 4 + 3 + 2 + 1, each team against itself too); 20 (double-count: each match from both sides); 25 (with-itself: every cell of the table, 5 × 5).
    Given: solver `tournament`, `{"ask": "games"}`, givens none; number options.
 2. **Difficulty 2.** "Zofia makes a scene for her puppet theatre. She takes one thing from each box. The whale goes only with the island, but the other animals go with any place. How many different scenes can she make?"
-   Picture: `groups` — three boxes: a whale, a fox, a bear and an owl; an island, a mountain, a castle and a tent; a sun and a moon. Solution picture: `branches`, the tree of the whale: the island alone, and from it the sun and the moon.
+   Picture: `groups` — three groups with `holder` "box": a whale, a fox, a bear and an owl in 2 `rows`; an island, a mountain, a castle and a tent in 2 `rows`; a sun and a moon in 1. Solution picture: `branches`, the tree of the whale: the island alone, and from it the sun and the moon.
    Answer: 26 (3 × 4 × 2 = 24 scenes with another animal, and 1 × 1 × 2 = 2 with the whale).
    Options: 10, 24, 26, 30, 32.
    Trap: 10 (wrong-operation: 4 + 4 + 2); 24 (stopped-early: only the scenes with no whale); 30 (missed-case: took the whale away from one of the other places, not from all three); 32 (ignored-condition: forgot the rule of the whale, 4 × 4 × 2).
@@ -72,7 +72,7 @@ the largest is digits'; how long a way is, paths'; in how many ways a sum is pai
    Trap: 18 (stopped-early: the ways through the puddle, which are to be taken off); 23 (missed-case: took off only the ways that come to the puddle from the left, 2 × 6); 26 (wrong-operation: took off 3 + 6); 35 (ignored-condition: forgot the puddle).
    Given: solver `streets`, `{"ask": "count-gathering", "from": "A", "to": "B", "count": 0}`, givens none; number options.
 5. **Difficulty 5.** "Omar puts five books in a row: an atlas, a cookbook, a puzzle book and two comics. The two comics are different, and they stand side by side. The atlas stands at neither end. In how many different orders can the books stand?"
-   No picture: `how-many-orders` reads no scene. Solution picture: `branches`, growing to the right, the tree of four places, the comics tied into one, with the atlas second.
+   No picture: `how-many-orders` reads no scene. Solution picture: `branches`, growing to the right from a box "books", the first three places, the comics tied into one, with the atlas second: "comics", "atlas", then "cookbook" or "puzzles", and so on.
    Answer: 24 (tie the comics into one: four things; the atlas has 2 places, the others 3 × 2 × 1, and the comics can change places, 2 × 6 × 2).
    Options: 12, 24, 36, 48, 72.
    Trap: 12 (missed-case: took the two comics in one order only); 36 (missed-case: kept the atlas off one end and not off the other); 48 (ignored-condition: forgot the atlas); 72 (ignored-condition: forgot that the comics stand together).
@@ -104,29 +104,30 @@ number at each crossing: how many ways lead here? It is the sum of the crossings
 
 ## Pictures
 - `tournament` draws a round-robin table of 3 to 6 teams, the kind's most; more players stay in words. `show` is
-  "results", a label has at most 6 characters, in Russian too. For `games` every cell is empty, since a result shown would be a fact not
-  read; for `games-left` some matches are filled in, both cells of each, no `points`, no `goals`, no "?".
+  "results", a label has at most 6 characters, in Russian too. `playing` is always true: then the picture's words say that each team
+  plays each other team once and that an empty cell is a match not played yet; without it they say "played". For `games` every cell is empty, since a result shown would be a fact not
+  read; for `games-left` some matches are filled in, both cells of each; `playing` refuses `points`, `goals`, a "?" and a match filled in one cell alone.
 - `streets` draws a town of 4 or 5 crossings across and 4 down, the start and the end as `places` A and B with a thing each, at
   most two `closed` streets, and one or two things at crossings, for a stop or a puddle, `nature.drop`. In style
   `letters` it draws rows of digits, a triangle or a diamond, at most 7 rows; digits, not letters, so that the Russian text
-  reads them too.
+  reads them too; the picture's words still call them letters, so the statement says what they are.
 - `map` draws 3 or 4 named places as circles and the roads between them. Two places are joined by one road at
-  most, so each road beside it bends through a dot of its own; at most 12 places with the dots.
-- `groups` draws the boxes of `how-many-picks`, two to four different things in each, or one group with `rows` 1 of two to four digit
+  most, so each road beside it bends through a place of its own with `look` "dot"; `labels` false leaves the dots without names, while a circle keeps its own. At most 12 places with the dots.
+- `groups` draws the boxes of `how-many-picks`, two to four different things in each, each group a "box" with `rows` 2 for four things and 1 for two or three, so that the things are large on a phone; or one group with `rows` 1 of two to four digit
   cards, `{"card": "6"}`, for `how-many-numbers`, whose givens then hold no `digits`; a group holds at most 4 kinds of thing, so five cards stay in words.
-- `branches` stands in the solution alone: one branch of the tree, at most 12 ends, 31 boxes and 5 branches from a box.
+- `branches` stands in the solution alone: one branch of the tree, at most 12 ends, 31 boxes, 6 levels and 5 branches from a box. With words in the boxes, four levels are the most a phone shows well, so the last place, which takes what is left, is not drawn.
 - Never drawn in the statement: a tree begun, numbers at crossings, a walk, a list of ways. Orders, pairs in words and teams from
   matches have no scene. About half of the tasks show a picture, and none is read off.
 
 ## Questions
 - `games` (tournament): how many matches a round robin of the drawn teams has; members and givens none; reads `teams` alone, so every cell must be empty; answers `{number}`.
-- lacks question `games-left` (tournament): how many matches of the round robin the table does not show yet. Members and givens none; reads `teams` and every cell that shows a result; the answer is the number of pairs of teams with both cells empty, `{number}`. Refused: a "?" anywhere, `points` or `goals` given, a table with every match or with none shown. Six teams with 6 matches filled in: 9.
-- lacks question `group-from-pairs` (enumerate): how many are in the group when all its pairs are told, the other way round of `how-many-pairs-within`. Members none; givens `{"pairs": 28}`, a whole number 1 to 4950, or to 9900 with `eachWay`, true when each pair is counted twice; no scene; answers `{number}`. Not proved when no whole number fits. 28 pairs: 8; 30 with `eachWay`: 6.
+- `games-left` (tournament): how many matches of the round robin the table does not show yet. Members and givens none; reads `teams` and every cell that shows a result; the answer is the number of pairs of teams with both cells empty, `{number}`. Refused: a "?" anywhere, `points` or `goals` given, a table with every match or with none shown. Six teams with 6 matches filled in: 9.
+- `group-from-pairs` (enumerate): how many are in the group when all its pairs are told, the other way round of `how-many-pairs-within`. Members none; givens `{"pairs": 28}`, a whole number 1 to 4950, or to 9900 with `eachWay`, true when each pair is counted twice; no scene; answers `{number}`. Not proved when no whole number fits. 28 pairs: 8; 30 with `eachWay`: 6.
 - `how-many-pairs-within` (enumerate): the pairs a group makes, or with `eachWay: true` each pair twice; givens `{"count": 10}`, 2 to 100, here 7 to 11; no scene; answers `{number}`.
-- `how-many-numbers` (enumerate): the different numbers that digit cards make, a 0 never first; givens `digits`, two to five, or one drawn group of two to four cards; `places` 2 to 4; `repeat: true` when a digit may stand again; `keep`, one or two tests: `more-than`, `less-than`, `ends-in`, `has-digit`, `parity`; answers `{number}`. Refused: more places than cards without `repeat`. The digits 3 and 7, four places, `repeat`: 16; the cards 1, 2, 5 and 8, more than 5000 and even: 6.
-- lacks member `keep` (enumerate, `how-many-numbers`): `keep` also takes the clues of digits that `only-number` takes — `digit-sum`, `different`, and a digit at a place by `is`, `times` or `more` —, and `digits` may be left out with no scene: every digit from 0 to 9, each as often as wished, `repeat` then refused. Refused too: a clue of a place the number has not. `{"places": 3, "keep": [{"digit-sum": 4}]}`: 10; `{"places": 3, "keep": [{"place": "hundreds", "times": 2, "of": "ones"}]}`: 40.
+- `how-many-numbers` (enumerate): the different numbers that digit cards make, a 0 never first; givens `digits`, two to five, or one drawn group of two to four cards; `places` 2 to 4; `repeat: true` when a digit may stand again; `keep`, one or two clues: `more-than`, `less-than`, `ends-in`, `has-digit`, `parity`, `digit-sum`, `different`, and a digit at a place by `is`, `times` or `more`; answers `{number}`. Refused: more places than cards without `repeat`, a clue of a place the number has not. A clue that every number of the cards keeps is not refused, so see that it forbids some. The digits 3 and 7, four places, `repeat`: 16; the cards 1, 2, 5 and 8, more than 5000 and even: 6.
+- `how-many-numbers` with no cards: `digits` is left out and there is no scene, so every digit from 0 to 9 stands, each as often as wished; `places` must be given and `repeat` is refused. Refused too: a clue that every number keeps, and two that keep the same numbers. `{"places": 3, "keep": [{"digit-sum": 4}]}`: 10; `{"places": 3, "keep": [{"place": "hundreds", "times": 2, "of": "ones"}]}`: 40.
 - `how-many-orders` (enumerate): the orders of two to five things that keep up to six rules, `at`, `not-at`, `next-to`, `not-next-to`, `left-of`, `right-of`; no scene; answers `{number}`. "Anywhere to the left" is what `left-of` means, and the statement says so. Two things that look alike would count as two: the words call them different.
-- `how-many-picks` (enumerate): one thing from each of two or three groups; `counts` in words, or a scene of groups with `never`, one to three pairs of different groups; answers `{number}`. Refused: `never` with no scene, so a task told in words keeps the scene hidden.
+- `how-many-picks` (enumerate): one thing from each of two or three groups; `counts` in words, or a scene of groups with `never`, one to three pairs of different groups; answers `{number}`. Refused: `never` with no scene, so a task told in words keeps the scene hidden, and its statement names every thing of the scene by the picture's word.
 - `how-many-routes` (enumerate): the ways on a `map` from `from` to `to` through `via`, which may be left out, no place twice; reads every place and road; answers `{number}`. Roads 3 and then 3: 9. The words must tell that no place is visited twice.
 - `count-shortest`, `count-gathering` (streets): the shortest walks from `from` to `to`; with `count`, those that come to exactly so many of the things lying there: 0 goes round a puddle, 2 calls at both things; answers `{number}`. In a town of 4 by 3 blocks with things at [1, 2] and [3, 1], both called at: 12. What a drop stands for, the words tell.
 - `count-readings` (streets, style `letters`): in how many ways the rows are read from the top down, each next sign touching the one before; `word` may be left out; answers `{number}`. A triangle of four rows: 8; a diamond of five: 6, of seven: 20.

@@ -95,7 +95,8 @@ legs-and-ears', and anything told in years of age is ages'.
    Then 40 litres run through a pipe from left to right. Now the left tank holds twice as many litres as
    the right one. How many litres did the left tank hold at first?"
    No picture. Hidden scene: `bars` — before, "Right" one unit, "Left" 4 units with a brace "?"; a move of 40
-   from Left to Right; after, "Right" one unit, "Left" 2 units. The solution draws both with small parts.
+   from Left to Right; after, "Right" one unit, "Left" 2 units. The solution's bars are
+   runs of small units with no number: 3 and 12 before, 5 and 10 after.
    Answer: 240 (the sum stays: 5 parts at first, 3 at the end, so cut it into 15 small ones; the left tank has 12,
    then 10; 2 small parts are 40, one is 20; 12 × 20 = 240, and the right tank had 60).
    Options: 60, 80, 160, 200, 240.
@@ -144,11 +145,11 @@ smaller equal pieces until both pictures fit.
   after may be shown from difficulty 3 on, with the move between them and no line that joins them; the
   smaller parts both can be cut into are never drawn. "As many as the two others together", an extra inside
   "times", and what falls short stay in words, since the bars would give the step away.
-- `groups` shows two or three baskets, labelled A, B and C, with 3 to 24 like things in each, before any move. It
-  is for how many pass over, at most 5 of the 26 tasks. No basket may show as many things as the key.
+- `groups` shows two or three baskets, labelled A, B and C, with 3 to 24 like things in each, before any move;
+  on a phone the third stands below the other two. It is for how many pass over, at most 5 of the 26 tasks. No basket may show as many things as the key.
 - No read-off: the words name the bars, their units and the numbers shown, never the value of a unit.
-- The solution's picture puts the value in every unit, each then a part of its own, or shows the bars
-  before and after cut into the same small parts.
+- The solution's picture puts the value in every unit, each then a part of its own, at most 8
+  in a bar, or shows the bars before and after cut into the same small units, up to 12 in a run.
 
 ## Questions
 - `value` (bars): the number the one "?" stands for; question members none; givens none; reads every
@@ -170,8 +171,8 @@ smaller equal pieces until both pictures fit.
   proved: a sum that `times` + 1 does not share, or an `a` that holds so many already. Example: A 16, B 5,
   `times` 2: 21 is 3 parts of 7, A comes to 14, answers 2.
 - `even-out` (groups): the fewest things that pass from basket to basket so that all hold the same;
-  members none; givens none, or `moves`; reads every holder, each with a label; answers `{number}`. Not
-  proved: a sum the holders do not share, or holders that hold the same already. Example: 3, 14 and 10
+  members none; givens none, or `moves`; reads every holder, each with a label; answers `{number}`.
+  Refused: a sum the holders do not share, or holders that hold the same already. Example: 3, 14 and 10
   answers 6, for each comes to 9. With two holders it is grade 2's, so there are always three here.
 
 ## Not allowed

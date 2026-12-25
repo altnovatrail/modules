@@ -67,7 +67,7 @@ other than the week is remainders'; hours and minutes are clocks'.
    Answer: Friday (29 February comes after the 10th, so 365 days lie between, 52 weeks and 1 day).
    Options: Wednesday, Thursday, Friday, Saturday, Sunday.
    Trap: Wednesday (quotient-for-rest: went back by the 52 weeks, 3 days past whole weeks); Thursday (leap-day-forgotten: went two days back, though 29 February does not lie between); Saturday (off-by-one: lost the day left over); Sunday (reversed-relation: went one day on).
-   Given: `{"ask": "weekday-before"}`, givens `{"days": 365}`; text options. With the given `leap`, `{"ask": "weekday-of-date"}` and `{"month": "February", "date": 10, "years": -1, "leap": 0}` prove it from the dates alone.
+   Given: `{"ask": "weekday-before"}`, givens `{"days": 365}`; text options. From the dates alone it is `{"ask": "weekday-of-date"}`, givens `{"month": "February", "date": 10, "years": -1, "leap": 0}`.
 4. **Difficulty 4.** "In a leap year, 5 March is a Monday. On which day of the week was 5 January of the same year?"
    No picture. Hidden scene: `calendar`, style `sheets`, one sheet: March, 5, Mon. Solution picture: three sheets, January 5 Thu, February 5 Sun and March 5 Mon.
    Answer: Thursday (January moves a weekday 3 days, February of a leap year 1 day; 4 days back from Monday).
@@ -113,20 +113,32 @@ weekdays with which the month began. So the days that come most often tell you h
   February with 29 days gives the leap year away: use one only where the words name it.
 - Never drawn: the asked date or weekday, a strip over the end of February, the page of the asked month.
 - Ten or eleven of the tasks show a sheet or a page, no more than two of them a page. `first-weekday` and `weekday-times` have no scene; their solution draws the page.
-- The solution draws a strip of at most 14 days, a page with the dates found in colour, or up to three sheets side by side, which a phone still shows; the kind takes five.
+- The solution draws a strip of 2 to 14 days, a page with the dates found in colour, or up to three sheets side by side, which a phone still shows; the kind takes five.
 - Nothing is read off. A key that is a weekday never stands on the picture; one that is a number of days is never the date of a sheet.
 
 ## Questions
-Months stand by their whole English names. Without the given `leap` the solver keeps its present run, March to February, and refuses to pass the end of February.
-- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before the sheet's; givens `{"days": n}`, 1 to 365, and `is`, "today" when left out, "yesterday" or "tomorrow"; reads one sheet with a day and a weekday; answers `{text}`, "Wednesday". It takes the number of days as told: that a year has 365 the solver does not prove.
-- lacks range (calendar): `days` of `weekday-after` and `weekday-before` 1 to 1000, now 365. Wednesday and 1000 days on: "Tuesday".
-- lacks member `leap` (calendar): a given of `weekday-of-date`, `date-after` with `across`, `days-between` and `count-weekday`: a whole number 0 to 3, how many years after the scene's year the next leap year is, 0 when it is the scene's own; every fourth year before and after it is one too. The scene's year is that of its sheet, its page, or the first of two sheets. With `leap` the months run on from year to year, February with 28 or 29 days, a count may pass the end of February, and `month` may be any other month of the scene's year, not only one three places away. `date-after`: 25 February, 8 days, `leap` 0: "4 March", `leap` 2: "5 March". `days-between`: the second sheet is the first such date after the first one, at most 366 days on: 26 January and 14 March, `leap` 0: 48. `count-weekday`: a page of January, `first` Mon, `{"month": "February", "weekday": "Thu", "leap": 0}`: 5. Refused: a day 29 February in a year that is no leap year, a page of February whose `days` are not the year's.
-- lacks member `years` (calendar): a given of `weekday-of-date`, only beside `leap`: a whole number from −4 to 4, how many calendar years after the scene's the asked date lies, 0 when left out. `month` may then be any month of that year, the scene's own too when `years` is not 0. Reads the sheet or the page as now; answers `{text}`. A sheet of 8 September, Thu, `{"month": "September", "date": 8, "years": 1, "leap": 0}`: "Friday"; 10 February, Sat, `years` −1, `leap` 0: "Friday"; 5 March, Mon, `{"month": "January", "date": 5, "leap": 0}`: "Thursday".
-- `weekday-of-date`, `date-after`, `days-between` (calendar): the weekday of a date in another month, from one sheet or page; with `across` the date some days on or, with `back`, before one sheet, 1 to 100 days; the days from the first of two sheets to the second, with `both` the first and the last too. The answers are `{text}`, `{text}` as "4 March" and `{number}`. A sheet for the last two shows no weekday.
-- `count-weekday` (calendar): how many times a weekday comes in the month of the page or in `month`; answers `{number}`, 4 or 5.
-- `first-weekday` (calendar): the weekday of the 1st from how many times one to four weekdays come; no scene; givens `{"days": 31, "counts": {"Wed": 5, "Tue": 4}}`: "Wednesday"; "more Fridays than Thursdays" is 5 and 4. Proved only when one weekday fits.
-- lacks range (calendar): `days` of `first-weekday` 29 to 31, now 30 or 31, and it may be left out: then every length from 28 to 31 is tried, and it is proved when one weekday alone fits, for one length or for several. 28 stays refused as a given, since each weekday then comes four times whatever the 1st is. 29 days, `{"Sun": 5}`: "Sunday". No `days`, `{"Tue": 5, "Wed": 4, "Sun": 5}`: "Sunday"; `{"Fri": 5, "Thu": 4}`: "Friday".
-- lacks question `weekday-times` (calendar): how many times one weekday comes at the most, or at the least, in so many days in a row, whatever day they begin with. Member `is`, "most" or "fewest"; givens `{"days": n}`, 7 to 366; a scene is refused; answers `{number}`. 31 days: 5 and 4; 75 days: 11 and 10; 365 days: 53 and 52.
+Months stand by their whole English names. The given `leap` is a whole number 0 to 3, how many years after the scene's year the next leap year is, 0 when it is the
+scene's own; every fourth year before and after it is one too. The scene's year is that of its sheet, its page, or the first of two sheets. With `leap` the months run
+on from year to year, February has 28 or 29 days, and a count may pass its end. Without it the months stand in one run, March to February of the next year, and a count
+over the end of February is refused. Refused with it: a day 29 February in a year that is no leap year, a page of February whose `days` are not the year's.
+- `weekday-after`, `weekday-before` (calendar): the weekday some days after or before the sheet's; givens `{"days": n}`, 1 to 1000, and `is`, "today" when left out, "yesterday" or "tomorrow";
+  `leap` is refused; reads one sheet with a day and a weekday; answers `{text}`, "Wednesday". It takes the number of days as told: that a year has 365, or 366, the solver does
+  not prove. Wednesday and 1000 days on: "Tuesday".
+- `weekday-of-date` (calendar): the weekday of a date in another month, from one sheet or page with its month and weekday; givens `month`, `date`, `leap` and `years`; answers `{text}`. With `leap`,
+  `month` is any other month of the scene's own year, so January comes before March; without it, one at most three places away in the run, where January comes after March.
+  `years` stands only beside `leap` and `month`: a whole number from −4 to 4, how many calendar years after the scene's the date lies, 0 when left out; when it is not 0, `month` may be
+  the scene's own. 8 September, Thu, `{"month": "September", "date": 8, "years": 1, "leap": 0}`: "Friday"; 5 March, Mon, `{"month": "January", "date": 5, "leap": 0}`: "Thursday".
+- `date-after` (calendar): with the question's member `"across": true`, the date some days on, or, with the given `back`, before one sheet; givens `days`, 1 to 100, and `leap`; the sheet shows a month and a day alone;
+  answers `{text}`, as "4 March". 25 February, 8 days, `leap` 0: "4 March", `leap` 2: "5 March".
+- `days-between` (calendar): the days from the first of two sheets to the second, with the given `both` the first and the last too; the sheets show a month and a day alone; answers `{number}`. With `leap` the second sheet is the
+  first such date after the first one, at most 366 days on; without it, at most 100. 26 January and 14 March, `leap` 0: 48, with `both` 49.
+- `count-weekday` (calendar): how many times `weekday` comes in the month of the page, or in `month`; `leap` stands only beside `month`, which is then any other month of the page's year;
+  the page marks nothing; answers `{number}`, 4 or 5. A page of January, `first` Mon, `{"month": "February", "weekday": "Thu", "leap": 0}`: 5.
+- `first-weekday` (calendar): the weekday of the 1st from how many times one to four weekdays come; a scene is refused; givens `counts`, each 4 or 5, and `days`, 29 to 31, or left out: then
+  every length from 28 to 31 is tried. Answers `{text}`, proved only when one weekday fits, for one length or for several; "more Fridays than Thursdays" is 5 and 4. 28 is refused, since each weekday then comes
+  four times whatever the 1st is. 29 days, `{"Sun": 5}`: "Sunday"; no `days`, `{"Fri": 5, "Thu": 4}`: "Friday"; no `days` and `{"Sun": 5}` alone is not proved.
+- `weekday-times` (calendar): how many times one weekday comes at the most, or at the least, in so many days in a row, whatever day they begin with. Member `is`, "most" or "fewest"; givens
+  `{"days": n}`, 7 to 366; a scene is refused; answers `{number}`. 31 days: 5 and 4; 75 days: 11 and 10; 365 days: 53 and 52.
 
 ## Not allowed
 - a year named by its number, the rule by which years are leap years, or a real date of the news; a real holiday or anybody's real birthday;

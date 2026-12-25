@@ -89,7 +89,8 @@ compare-groups'; one named part of a whole, "three quarters", is fractions'; the
    in. Now there are 10 brown ducks for every 9 white ones. How many ducks are on the pond now?"
    No picture. Hidden scene: `bars` — before, "White" 3 units, "Brown" 5 units; a move of 24 to "White"
    alone; after, "White" 9 units, "Brown" 10 units and a brace at the side over both, "?". The solution
-   draws both with small parts: "White" 6 and 24, "Brown" 10.
+   draws both with small parts: "White" 6 units, then 6 units and one part marked 24; "Brown" 10 units in both;
+   152 at the side after.
    Answer: 152 (the brown ducks stay: 5 parts are 10 small ones, so the white were 6 small parts and are 9;
    3 small parts are 24, one is 8; 9 × 8 = 72, 10 × 8 = 80, 72 + 80 = 152).
    Options: 8, 76, 80, 128, 152.
@@ -132,19 +133,20 @@ and answer. If something changes, look for the bar that stays as it was.
 - No unit carries a mark, no caption counts the parts, and the statement never says how many parts the
   known number covers. Bars are drawn for one moment: joined sentences, and parts before and after a change, stay in
   words, for the picture would do the joining.
-- `groups` shows ONE lot on a plate or in a basket, 2 to 9 things of each of two or three kinds, "3 apples,
-  4 pears, 2 peaches"; the statement tells how many lots are made. At most 2 of the 26 tasks, of difficulty 1
+- `groups` shows ONE lot on a plate or in a basket, 2 to 9 things of each of two or three kinds, 24 at most
+  in all, "3 apples, 4 pears, 2 peaches"; the statement tells how many lots are made. At most 2 of the 26 tasks, of difficulty 1
   alone: it only multiplies, and the ones that follow ask for a share from a number told. There are things for it with a picture and a word in the library: fruit, tulips, roses, daisies, leaves, shells, balls,
   balloons, sweets; beads it has none.
 - Of the 26 tasks 13 show a picture: all 4 of difficulty 1, 4 or 5 of 2, 4 of 3, one of 4, none of 5.
 - No read-off: the words name the bars, their units and the numbers shown, never the value of a unit.
 - The solution's picture puts the value in every unit, each then a part of its own, or shows before and
-  after with the same small parts.
+  after with the same small parts. A run of two units or more takes no number inside: it stands on a brace over the
+  run, or the run is drawn as one part.
 
 ## Questions
 - `value` (bars): the number the one "?" stands for; question members none; givens none; reads every
-  unit, number, brace, line, move and bar after; answers `{number}`; refused when the numbers leave "?"
-  open or a number shown is not needed. The scenes the topic needs, each proved by it:
+  unit, number, brace, line, move and bar after; answers `{number}`; no proof when the numbers leave "?"
+  open, and a number shown that is not needed fails the task. The scenes the topic needs, each proved by it:
   - the sum, one share or the difference known, two or three bars, any of the others asked;
   - a difference between two bars of three: oats 5, nuts 2, raisins 3 units, from the end of nuts to the end of
     oats 120, gives 400 in all;
@@ -159,7 +161,7 @@ and answer. If something changes, look for the bar that stays as it was.
 - `total-in-groups` (groups): how many of a kind there are in `groups` lots, each like the one drawn; members
   `{"groups", "of"?}`, `of` the kind counted, left out for all things; givens none; the scene has one
   holder; reads every item of it; answers `{number}`. Example: a plate of 3 apples, 4 pears and 2 peaches,
-  `{"groups": 8, "of": pear}` answers 32, and with no `of` 72. The other way round, the number of a kind told and the
+  `{"groups": 8, "of": "fruit.pear"}` answers 32, and with no `of` 72. The other way round, the number of a kind told and the
   whole asked, is `value` on bars.
 
 ## Not allowed

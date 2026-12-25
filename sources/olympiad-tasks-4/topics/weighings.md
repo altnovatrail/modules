@@ -5,7 +5,7 @@ prerequisites: [shape-sums]
 kinds: [balance, bits]
 picture: 70
 solver: [balance, bits]
-questions: [odd-one, suspects, fewest-weighings, first-weighing, most-things, fewest, totals, make]
+questions: [odd-one, suspects, fewest-weighings, first-weighing, most-things, fewest, totals]
 read_off: []
 answer: both
 limits: {balances: 3, "asks:totals": {most: 0, until: 2}, "asks:most-things": {most: 0, until: 2}}
@@ -45,13 +45,13 @@ target of moves with jugs, are other topics'.
   (3, 4) → up to 81 (4)
 - how many on each pan first: 8 or 9 things (2) → 26 or 27 (3)
 - the most things: for two or three weighings (3) → with a level weighing already made (4, 5)
-- weights: the fewest that level a thing, both pans allowed (2, 3) → which weights, the options naming them (3) → how
-  many different masses, the weights on one pan (3) → on both pans (5)
+- weights: the fewest that level a thing, both pans allowed, of three or four weights (2) → of five or six (3, 4);
+  how many different masses, the weights on one pan (3) → on both pans (5)
 - the 26 tasks, about: 6 who is different, 3 how many can still be, 6 how many weighings, 2 how many on a pan, 3
   the most things, 6 of weights. The first two sorts and the weights always have a picture, and so have the
   tasks where a weighing has been made: about 18 in all.
-- stories: marbles, beads, buttons, keys, shells, wooden eggs, boxes with one toy too few, bags of flour one of
-  which is short, tins with one empty, tennis balls, chocolate coins; a baker, a postman, a toy maker.
+- stories: marbles, beads, buttons, keys, shells, wooden eggs, gifts with one toy too few, pots of honey one of
+  which is short, teapots with one empty, tennis balls, chocolate coins; a baker, a postman, a toy maker.
 
 ## Examples
 1. **Difficulty 1.** "Nine balls have the letters A to I. One of them is a little heavier, and the other eight
@@ -98,9 +98,9 @@ target of moves with jugs, are other topics'.
    (first-found-not-best: weighs one against one two times, with one coin left over, 10 + 5).
    Given: `{"ask": "most-things"}`, givens `{"weighings": 2, "odd": "lighter"}`.
 5. **Difficulty 5.** "Hana weighs backpacks before a long walk. Each weighs a whole number of kilograms, and no
-   two weigh the same. She has only the three weights in the picture. She puts a backpack on one pan. Then one, two
-   or all three weights must make the balance level. They may stand on either pan, beside the backpack too. What is
-   the largest number of backpacks she can weigh in this way?"
+   two weigh the same. She has only the three weights in the picture, in kilograms too. She puts a backpack on
+   one pan. Then one, two or all three weights must make the balance level. They may stand on either pan, beside
+   the backpack too. What is the largest number of backpacks she can weigh in this way?"
    Picture: bits, look weights — nothing on the pans; weights of 2, 3 and 8 kg beside the balance. Solution: a
    backpack of 7 kg with 3 kg on the left, 2 kg and 8 kg on the right, level; the list stands
    in words.
@@ -147,11 +147,13 @@ remember that a weight may also stand next to the thing: then it is taken away, 
 - balance draws one to three weighings, each `{left, right, tilt, label}`, labelled "1" to "3" when there are two
   or more. The things are balls `{"ball": "yellow", "label": "A"}` with a letter each, or, for one weighing, coins
   or other objects all alike. A pan holds up to 8; on three balances at most 3, so that the letters stay large on
-  a phone. All things that look alike in one task have one colour.
+  a phone. Only a ball, a shape or a card bears a letter, so an object of the list, a coin or a shell, stands in a
+  single weighing alone. A marble or a bead is a ball. All things that look alike in one task have one colour.
 - What lies beside the balance is not drawn: the statement names it, "ball G was never weighed", or tells how
   many there are.
 - bits draws the weights, look "weights": two to six weights, each at most 3 digits, beside the balance, and the
-  thing with its mass on the left pan, all in g or all in kg. A pan holds at most 4 things, the thing itself one.
+  thing with its mass on the left pan, all in g or all in kg. A pan holds at most 4 things, the thing itself one. A
+  weight shows its number alone: the unit stands on the thing's label, and with no thing drawn the statement says it.
   Where the question is what masses can be weighed, no thing is drawn.
 - The picture's words name each ball on each pan and say which pan is lower; they never say which ball is light.
   They also count the things that look alike on a pan, "5 coins", so with one tilted weighing of things without
@@ -166,32 +168,34 @@ remember that a weight may also stand next to the thing: then it is taken away, 
 The first five read a balance by one rule. All the things weigh the same but one, which is lighter or heavier as
 `odd` of the givens says. A tilted weighing leaves the things of the pan where such a one would be; a level one
 leaves those beside it. A scene is one to three weighings with things alike but for their labels: each with its
-own label, or, in a single weighing only, none labelled. Refused: a weight, an empty place or a "?" on a pan; two
-pans of one weighing with different numbers of things; a labelled thing twice in one weighing; things of two sorts.
+own label, a card what it holds, or, in a single weighing only, none labelled. Refused: a weight, an empty place or
+a "?" on a pan; two pans of one weighing with different numbers of things; a labelled thing twice in one
+weighing; things of two sorts.
 Weighings that no single odd thing explains are not proved, and have no candidates.
-- lacks question `odd-one` (balance): which thing is the different one; no members; givens `{"odd": "lighter" |
+- `odd-one` (balance): which thing is the different one; no members; givens `{"odd": "lighter" |
   "heavier" | "either", "beside": [things]}`, `beside`, optional, 1 to 8 labelled things that the statement says
   were never weighed; "either" when nobody knows which it is. Reads every balance; the things of a scene all
   labelled, 3 to 16 with those beside. The answer {thing}, one thing left even if it could be lighter or heavier.
   Where two or more things can be the one, not proved, each of them a candidate, so that "It cannot be told"
   matches. Refused too: a thing of `beside` that is on a pan. Example 1 answers I. With "either", A and B against C
   and D, the left pan lower, then A and C against B and E, the left pan lower: only a heavier A fits, so A.
-- lacks question `suspects` (balance): how many things can still be the different one after the weighings drawn; no
+- `suspects` (balance): how many things can still be the different one after the weighings drawn; no
   members; givens `{"odd": "lighter" | "heavier", "things": 9}`, `things` all there are, 2 to 100, those on no pan
   lying beside. Reads every balance; the answer {number}, from 1. Refused: `things` fewer than stand on the pans.
   Example: 9 things, A, B, C level with D, E, F: 3.
-- lacks question `fewest-weighings` (balance): the fewest weighings that are sure to find the different one,
+- `fewest-weighings` (balance): the fewest weighings that are sure to find the different one,
   whatever the balance shows; no members; givens `{"things": 8, "odd": "lighter" | "heavier"}`, `things` 2 to
   10 000. With no scene it starts from the beginning: the least w for which 3 taken w times as a factor is at
   least `things`: 2 or 3 things 1, 4 to 9 things 2, 10 to 27 things 3, 28 to 81 things 4. With a scene the
   weighings drawn are made, and it answers how many more are needed, by the same rule for the things `suspects`
   counts. The answer {number}, from 1; refused when only one thing is left. Example: 20 things, 7 against 7 drawn,
   the left pan lower, "heavier": 7 are left, so 2 more.
-- lacks question `first-weighing` (balance): how many things go on each pan in the first weighing, so that the
+- `first-weighing` (balance): how many things go on each pan in the first weighing, so that the
   fewest weighings are sure to be enough; no members; givens as for `fewest-weighings`; no scene; the answer
-  {number}. Refused when more than one number does it, so it serves 2, 3, 8, 9, 26, 27, 80 and 81 things alone.
+  {number}. Refused with a scene, and when more than one number does it, so it serves 2, 3, 8, 9, 26, 27, 80 and
+  81 things alone.
   Example: 26 things, 9 on each pan and 8 beside: 9.
-- lacks question `most-things` (balance): the largest number of things among which so many weighings are sure to
+- `most-things` (balance): the largest number of things among which so many weighings are sure to
   find the different one; no members; givens `{"weighings": 2, "odd": "lighter" | "heavier"}`, `weighings` 1 to 8.
   With no scene 3, 9, 27, 81 and on. With a scene of one level weighing, `weighings` counts those still to come,
   and the answer is the things on both pans and the most that may lie beside; refused: a tilted weighing, two or
@@ -201,12 +205,10 @@ Weighings that no single odd thing explains are not proved, and have no candidat
 - `totals` (bits): how many different whole masses, from 1 up, the weights weigh; `{"ask": "totals", "pans": "one"
   | "both"}`, "one" for weights on the other pan only; no givens; reads the weights; the answer {number}. Refused
   when a thing is drawn. Weights of 2, 3 and 8 give 7 and 11.
-- `make` (bits): which weights level the thing, a text as the words list them, "1, 3 and 9", without the unit; no
-  givens; the answer {text}. It does not say on which pan, and is not proved when two sets of weights do it: with
-  1, 3 and 9 each mass from 1 to 13 has one way.
+- Which weights level the thing is not asked: `make` of bits reads cards, lamps and rods, and refuses weights.
 - What the solver does not prove, the words must tell: that all the others weigh the same, that there are no
-  weights, and for `fewest`, `totals` and `make` whether the thing's own pan may be used. `fewest` and `make`
-  always allow both pans, so the statement says so.
+  weights, and for `fewest` and `totals` whether the thing's own pan may be used. `fewest` always allows both pans,
+  so the statement says so.
 
 ## Not allowed
 - the different thing's kind left open, "lighter or heavier", in a question of how many weighings; two false

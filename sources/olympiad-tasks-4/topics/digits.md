@@ -77,7 +77,7 @@ enumeration's; a column with holes is missing-digits'.
    in 7); 2570 (missed-case: tries only the end 0, never the end 5); 2705 (swapped-digits: changes the hundreds
    and the tens round).
    Given: `{"ask": "form", "to": "smallest", "digits": 4, "keep": [{"leaves": {"by": 5, "left": 0}}]}` (bits),
-   no givens; number options; it needs the member `keep`.
+   no givens; number options.
 3. **Difficulty 3.** "A machine prints four-digit numbers on tickets. On a lucky ticket the digits add up to
    25, and the number is even. What is the smallest number on a lucky ticket?"
    No picture. No scene: the givens hold the clues. Solution picture: the cards 1, 7, 9, 8.
@@ -96,8 +96,7 @@ enumeration's; a column with holes is missing-digits'.
    Trap: 915 (digits-over-length: starts with 9 and has only three cards left); 3895 (last-place-first: takes
    away the two smallest cards, though the first place decides); 8295 (missed-case: keeps the 2 and never looks
    at the 9 behind it); 9853 (ignored-condition: puts the cards in a new order).
-   Given: `{"ask": "largest-left", "strike": 2}` (bits), no givens; number options; it needs the question
-   `largest-left`.
+   Given: `{"ask": "largest-left", "strike": 2}` (bits), no givens; number options.
 5. **Difficulty 5.** "Hugo forgot the four-digit number of his locker. He knows that its digits add up to 21.
    The last digit is twice the second digit. The first digit is 3 more than the third digit. The number is less
    than 8000. What is the number?"
@@ -138,7 +137,8 @@ other places can still hold the rest.
 
 ## Pictures
 - bits, look `cards`: four or five cards of one digit to lay, five to seven in a row to strike out, all
-  face up (`on` left out), with no `total` and no `dots`. Cards to lay never lie from the largest down
+  face up (`on` left out), with no `total` and no `dots`. Two to four cards are left, so of seven at
+  least three go. Cards to lay never lie from the largest down
   or from the smallest up. The scene takes eight cards at most; on a phone seven keep a digit large.
 - bits, look `rods`: four rods worth 1000, 100, 10 and 1, 0 to 9 beads each, every rod showing its beads
   and no `total`. Nine beads fill a rod: the statement says that a rod holds nine beads.
@@ -151,16 +151,16 @@ other places can still hold the rest.
 - No read-off question. The picture's words name the cards or the beads, never the number they make.
 
 ## Questions
-- `form` (bits): the largest or the smallest number of `digits` digits from the cards, or the largest less the smallest; members `{"to": "largest" | "smallest" | "difference", "digits": 1 to 4, "parity"?: "even" | "odd"}`; no givens; reads every card, each used at most once in a number; the answer {number}; refused where the cards make no such number, and for cards with a total, dots or a state.
-- lacks member `keep` (bits, `form`): one or two tests of the whole number, as `how-many-numbers` of enumerate takes them, in the place of `parity`: `"keep": [{"leaves": {"by": 5, "left": 0}}]`; the largest, the smallest and both numbers of the difference pass every test; refused where no number does, and beside `parity`, which may stand among the tests. Example: the cards 5, 0, 7, 2, `{"ask": "form", "to": "smallest", "digits": 4, "keep": [{"leaves": {"by": 5, "left": 0}}]}` gives 2075.
-- lacks clue `leaves` (a test of a number, in the list of tests that enumerate, `form`, venn and branches share): `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over. Here only b 2, 5 and 10 with `left` 0. Refused: an r not below b.
-- lacks question `largest-left` (bits): the largest number left when `strike` cards are taken out of the row and the others keep their order; members `{"strike": 1 to 5, "keep"?: one or two tests}`; no givens; reads digit cards, every one face up, from left to right; two to four cards are left, never a 0 first; the answer {number}; refused for cards above 9, a total, dots or a state, and where no such number is left. Example: the cards 3, 8, 2, 9, 1, 5 and `strike` 2 give 8915.
-- lacks question `smallest-left` (bits): the smallest such number, the same members and refusals; the same cards and `strike` 2 give 2915.
+- `form` (bits): the largest or the smallest number of `digits` digits from the cards, or the largest less the smallest; members `{"to": "largest" | "smallest" | "difference", "digits": 1 to 4, "parity"?: "even" | "odd", "keep"?: [one or two tests]}`; no givens; reads every card, each used at most once in a number, 0 never first; the answer {number}; refused where the cards make no such number, and for cards with a total, dots or a state.
+- `keep` stands in `form`, `largest-left` and `smallest-left`: tests of the whole number, `{"leaves": {"by": 5, "left": 0}}`, `{"parity": "even" | "odd"}`, `{"more-than": n}`, `{"less-than": n}`, `{"ends-in": d}` or `{"has-digit": d}`; a sum of digits and a clue of a place are refused there. The largest, the smallest and both numbers of the difference pass every test. Beside `keep` a `parity` of its own is refused: it stands among the tests. Example: the cards 0, 1, 5, 6 with `leaves` by 5 and left 0 give 6510 for the largest, and 5445 for the difference. A test that every number passes is not refused: the writer sees that it rules something out.
+- `leaves` is a test and a clue: `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over. Here only b 5 and 10 with `left` 0; for 2 take `parity`.
+- `largest-left` (bits): the largest number left when `strike` cards are taken out of the row and the others keep their order; members `{"strike": 1 to 5, "keep"?: [one or two tests]}`; no givens; reads three to eight digit cards, every one face up, from left to right; two to four cards are left, never a 0 first; the answer {number}; refused for cards above 9, a total, dots or a state, where one card or more than four would be left, and where no such number is left. Example: the cards 3, 8, 2, 9, 1, 5 and `strike` 2 give 8915.
+- `smallest-left` (bits): the smallest such number, the same members and refusals; the same cards and `strike` 2 give 2915.
 - `move` (bits): the largest or the smallest number once one bead has moved to another rod, never to a full one; member `{"to": "largest" | "smallest"}`; no givens; reads the beads; the answer {number}. The rods 9, 5, 0, 4 give 9603 for the largest. At most two tasks.
-- `largest-number` (enumerate): the largest number of `places` digits, 0 never first, that keeps every clue; givens `{"places": 1 to 4, "keep": [one to five clues]}`. A clue is `{"digit-sum": 0 to 36}`, `{"different": true}`, `{"parity": "even" | "odd"}`, `{"more-than": n}` or `{"less-than": n}` with n up to 10 000 and not included, `{"has-digit": d}`, `{"ends-in": d}`, `{"place": p, "is": d}`, `{"place": p, "times": 2 to 9, "of": q}`, neither digit 0, or `{"place": p, "more": 0 to 9, "of": q}`; p and q are "thousands", "hundreds", "tens" or "ones". It reads no scene; it refuses a clue every such number keeps and two clues that keep the same numbers. The answer {number}.
+- `largest-number` (enumerate): the largest number of `places` digits, 0 never first, that keeps every clue; givens `{"places": 1 to 4, "keep": [one to five clues]}`. A clue is a test of `keep` above, n of `more-than` and `less-than` up to 10 000 and not included, or `{"digit-sum": 0 to 36}`, `{"different": true}`, `{"place": p, "is": d}`, `{"place": p, "times": 2 to 9, "of": q}`, neither digit 0, `{"place": p, "more": 0 to 9, "of": q}` or `turned`; p and q are "thousands", "hundreds", "tens" or "ones". It reads no scene; it refuses a clue every such number keeps and two clues that keep the same numbers. The answer {number}.
 - `smallest-number` (enumerate): the smallest such number, the same givens and refusals.
 - `only-number` (enumerate): the one number that keeps every clue, the same givens and refusals; not proved where two or more do.
-- lacks clue `turned` (enumerate): `{"turned": {"more": n}}`, n from 1 to 8999: the digits read from the end make a number larger by n; a number that ends in 0 does not keep it. Until it stands, the writer proves "turned round it is 27 more" by `{"place": "ones", "more": 3, "of": "tens"}`, and the solution says why. Example: `{"places": 2, "keep": [{"turned": {"more": 27}}, {"digit-sum": 9}]}` gives 36.
+- `turned` is a clue of enumerate alone, refused in the `keep` of bits: `{"turned": {"more": n}}`, n from 1 to 8999: the digits read from the end make a number larger by n; a number that ends in 0 does not keep it. A number of two digits changes by nines, 9, 18, 27 …, one of three by 99, 198 …; any other n leaves no number and no answer. Example: `{"places": 2, "keep": [{"turned": {"more": 27}}, {"digit-sum": 9}]}` gives 36.
 - `times-written` (enumerate): how many times `digit` is written in all the whole numbers from `from` to `to`, both of them written; with no `digit`, how many digits in all; givens `{"from": 1 to 10 000, "to": from to 10 000, "digit"?: 0 to 9}`; reads no scene; the answer {number}. From 1 to 250 it is 642; the digit 0 from 1 to 1000 is written 192 times.
 - The solver takes a rule and never sees its words: say in the statement that all the cards are used, that each is used once, and that the row keeps its order. To the child 0 is twice 0: see that such a pair makes no second number.
 

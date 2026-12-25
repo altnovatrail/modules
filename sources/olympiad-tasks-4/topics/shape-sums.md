@@ -71,8 +71,8 @@ digit is missing-digits'; two kinds with the number of things told ("20 tickets 
 2. **Difficulty 2.** "Rosa hides a number behind each kind of shape. Shapes that look alike hide the same
    number. Which number does the circle hide?"
    Picture: shapes — row 1: red triangle = blue circle + blue circle + blue circle; row 2: red triangle + red
-   triangle + blue circle = 210; row 3: blue circle = ?. Solution: row 2 as seven circles, 210, and 30 on the
-   circle.
+   triangle + blue circle = 210; row 3: blue circle = ?. Solution: row 1 again, then 7 × blue circle = 210 and
+   blue circle = 30.
    Answer: 30 (3 + 3 + 1 = 7 circles, 210 ÷ 7 = 30).
    Options: 30, 35, 42, 70, 90.
    Trap: 42 (swapped-once: swaps one triangle and counts the other as one circle, 210 ÷ 5); 35 (missed-case:
@@ -106,8 +106,8 @@ digit is missing-digits'; two kinds with the number of things told ("20 tickets 
 5. **Difficulty 5.** "In Tariq's puzzle, shapes that look alike stand for the same number. Which number is the
    circle?"
    Picture: shapes — row 1: red triangle + blue circle + blue circle = 530; row 2: red triangle + red triangle
-   + red triangle + blue circle = 890; row 3: blue circle = ?. Solution: 5 circles = 700, told in words, and
-   the two rows with 250 on each triangle and 140 on each circle.
+   + red triangle + blue circle = 890; row 3: blue circle = ?. Solution: 5 × blue circle = 700, blue
+   circle = 140, red triangle = 250.
    Answer: 140 (3 × 530 = 1590 for 3 triangles and 6 circles, 1590 − 890 = 700 for 5 circles, 700 ÷ 5 = 140).
    Options: 140, 250, 265, 360, 700.
    Trap: 360 (compared-unlike: takes row 1 from row 2, though both shapes differ, and gives the 360 to one
@@ -162,8 +162,9 @@ three times.
   names every thing of it by the picture's word: "pot of honey", "loaf of bread".
 - The picture and its words name what stands on each pan and in each row, never what one thing weighs unless
   it stands alone, never the difference of two totals. No question is read off.
-- The solution's picture draws the balance or the row that is left after crossing out, or each number on its
-  shape (`label`).
+- The solution's picture draws the balance or the row that is left after crossing out, "5 × ● = 700" where the
+  shapes are more than four, or the numbers found. A number on its shape (`label`) has at most two characters;
+  a larger one is a row of its own, "● = 140".
 
 ## Questions
 - `weight-of` (balance): what the things of `of` weigh together, or by how much they weigh more than those of

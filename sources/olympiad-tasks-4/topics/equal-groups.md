@@ -89,7 +89,7 @@ differ by one kind among others are shape-sums'; two who work at different rates
    Given: solver `bars`, `{"ask": "value"}`, givens none.
 5. **Difficulty 5.** "The robots in the picture all work alike. Together they fold 1440 paper boats in 4
    hours. Then 2 more such robots come to help. How many boats do all the robots fold in the next 7 hours?"
-   Picture: `groups` — one group with no holder, 3 robots. Solution's: `bars`, 3 units under a brace 480 over 5 units with a
+   Picture: `groups` — one group with no holder, 3 robots. Solution's: `bars`, 3 units under a brace 360 over 5 units with a
    brace 600, the boats of one hour.
    Answer: 4200 (3 robots fold 1440 ÷ 4 = 360 in an hour, one folds 120, 5 fold 600, and in 7 hours 4200).
    Options: 420, 600, 1445, 2400, 4200.
@@ -124,8 +124,9 @@ many, or the money left in the hand?
 
 ## Pictures
 - `groups` shows one to four groups — no holder, a box, a basket, a plate, a jar — with at most 24 things of one kind in
-  one, in at most 6 rows of at most 8, and 120 in all. What they cost, how many trays like it there are, and what is asked
-  stand in the statement alone. Large amounts are never drawn: one tray is, and the number of trays is told.
+  one and 120 in all; with no holder or in a box they may stand in rows, at most 6 of at most 8. What they cost, how many trays like it there are, and what is asked
+  stand in the statement alone. Large amounts are never drawn: one tray is, and the number of trays is told. The library draws notebooks, books, pencils, candles, robots, cakes, eggs, hens
+  and honey; ribbon, tins, tiles, seeds, plant pots and cable cars it has not, so they stand in words or as bars.
 - `coins` shows a shelf of one to three goods with whole-number tags of at most four digits. A pack on it holds at most 4 things,
   which the kind allows and no more; its tag is the price of the pack. It shows no money. Tags bear a bare number, and the
   statement says "coins".
@@ -137,26 +138,28 @@ many, or the money left in the hand?
 - Nothing is read off: the words name how many things stand there and what a tag says, never a worth that is asked.
 
 ## Questions
-- lacks question `worth-of` (groups): the things of the selection, N of them, are together worth `worth`, each the same; what
-  are others worth, or how many come to a sum. Question members `{"want": "worth" | "count" | "left" | "during", "of"?, "not"?,
-  "in"?, "round"?}`, the selection as in `in-each`. Givens: `worth`, 1 to 10 000, always; `for`, 1 to 100, the hours or days in which N things
-  bring it, and `during`, 1 to 100, those of the question, both or neither but where `during` is asked; `count`, 1 to 1000, how many things; `sum`, 1 to 10 000. With
-  `"want": "worth"`, givens `count` and no `sum`: worth ÷ N × count, with `for` and `during` also ÷ for × during. With
-  `"count"`, givens `sum` and no `count`: how many things bring exactly the sum, or with the member `"round": "down"`, for it alone, how many whole ones the sum buys. With `"left"`, givens `sum` and no `for`: the
-  sum less the price of as many whole things as it buys, from 1. With `"during"`, givens `for`, `count`, `sum` and no `during`: how many hours it takes
-  them. Reads every item of the holders it selects from; answers `{number}`, at most 10 000. Refused: the worth of one, or of one in one
-  hour, that is not whole; an answer that is not whole; with `"count"` and no `round` a sum that things do not make exactly; with `"left"` nothing left, or a sum below the price of
-  one. Examples: 6 notebooks, worth 240: count 9 gives 360; sum 480 gives the count 12, sum 500 with "down" 12 too; sum 500 gives 20 left. 3 robots, worth 1440, for
-  4, count 5, during 7 gives 4200; for 4, count 6, sum 3600 gives during 5.
-- lacks member `groups` (groups: `how-many-groups`, `in-each`, `shared-left`): a whole number 2 to 10 000, so many groups like the
-  one holder, as `total-in-groups` has it; the things counted are the holder's selection × `groups`, at most 10 000, and `in` names the holder where the scene has more than
-  one. Left out, all is as now. Beside `moves` it is refused. Example: a tray of 24 buns, `groups` 30, `size` 90: 8 boxes.
+- `worth-of` (groups): the things of the selection, N of them, are together worth `worth`, each the same; what others like them
+  are worth, how many come to a sum, what is left of it, or how long they need. Question members `{"want": "worth" | "count" | "left" |
+  "during", "round"?, "of"?, "not"?, "in"?}`, the selection as in `in-each`. Givens: `worth`, 1 to 10 000, always; `for`, 1 to 100, the hours or
+  days in which N things bring it, and `during`, 1 to 100, those of the question; `count`, 1 to 1000, how many things; `sum`, 1 to 10 000.
+  With `"want": "worth"`, givens `count` and no `sum`: worth ÷ N × count, and with `for` and `during`, both or neither, also ÷ for × during. With
+  `"count"`, givens `sum` and no `count`, `for` and `during` as before: how many things bring exactly the sum, or with the member `"round":
+  "down"`, for it alone, how many whole ones the sum buys. With `"left"`, givens `sum` alone beside `worth`: the sum less the price of as many
+  whole things as it buys, from 1. With `"during"`, givens `for`, `count`, `sum` and no `during`: how many hours it takes them. Reads every
+  item of the holders it selects from; answers `{number}`, at most 10 000. Refused: any other given, `moves` too; the worth of one, or of one
+  in one hour, that is not whole; an answer that is not whole; with `"count"` and no `round` a sum that things do not make exactly; with
+  `"left"` nothing left, or a sum below the price of one. With "down" such a sum is not refused and gives 0: do not ask it. Examples: 6
+  notebooks, worth 240: count 9 gives 360; sum 480 gives the count 12, sum 500 with "down" 12 too; sum 500 gives 20 left. 3 robots, worth
+  1440, for 4, count 5, during 7 gives 4200; for 4, count 6, sum 3600 gives during 5.
+- The member `groups` of the next three questions: a whole number 2 to 10 000, so many groups like the one holder, as `total-in-groups` has
+  it; the things counted are the holder's selection × `groups`, at most 10 000, and `in` names the holder where the scene has more than
+  one. Beside givens `moves` it is refused. Example: a box of 24 cupcakes, `groups` 30, `size` 90: 8 boxes.
 - `how-many-groups` (groups): how many boxes, buses or trips of `size` the things make, 2 to 100; members `{"size", "round"?, "groups"?, "of"?, "not"?, "in"?}`,
   `round` "up" where all must go in, "down" for full ones alone; givens none; answers `{number}`; things left over with no `round` are refused.
 - `in-each` (groups): how many things each of `into` gets, 2 to 100; members `{"into", "groups"?, "of"?, "not"?, "in"?}`; answers
   `{number}`; a rest is refused.
 - `shared-left` (groups): what is left over in full boxes of `among`, 2 to 100, or with `"missing": true` how many more fill the last;
-  members `{"among", "missing"?, "groups"?, "of"?, "not"?, "in"?}`; answers `{number}`; no rest is refused.
+  members `{"among", "missing"?, "groups"?, "of"?, "not"?, "in"?}`; answers `{number}`; refused: no rest, and without `missing` fewer things than `among`.
 - `value` (bars): what the one "?" stands for, from every number, brace, line and unit; no members, no givens; answers `{number}`; a scene that
   leaves "?" open is refused. Scenes this topic needs: 5 units under 2000 and 8 units over "?"; 9 units over 4 units with a brace 350 from the end of the shorter to
   the end of the longer and "?" over the 4, which gives 280; the two purchases with a parcel of the fourth example; parts 120, 120, 120, a unit "?" and 3 units under 720, which gives 90; eight parts 90,

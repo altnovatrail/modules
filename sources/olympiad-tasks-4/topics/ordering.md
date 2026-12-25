@@ -125,9 +125,10 @@ is next to the first. At the end read every clue again.
   `{"empty": true}`. Five of the six ring tasks show it. No numbers and no arrow: the words say "clockwise".
 - line, style row: a thing that marks the front, with `marker: true`, and at most six places, one or two of them known, with a name of at most five
   letters. Five or six tasks show it.
-- puzzlegrid, rule match: the empty tables, the names at the left once. Shown in two or three tasks of difficulty 1 and 2, with two lists, to teach the form;
-  the statement then does not list the things. A name has at most 8 letters with one capital, a word of a list at most 7 small ones today: "second"
-  fits, "shortest" does not.
+- puzzlegrid, rule match: the empty tables, the names at the left. Shown in two or three tasks of difficulty 1 and 2, with two lists, to teach the form;
+  the statement then does not list the things. A name has at most 8 letters, the first a capital; a word of a list is one word of at most 8 small letters: "shortest"
+  and "youngest" fit. On a phone two tables stand side by side; with three lists of three children the third stands below the first, and with four children all three stand
+  under one another.
 - So 13 tasks of 26 have a picture. The hidden scene of the others is the empty tables, the ring with one friend and the "?", or a row of question marks.
 - The picture never shows a tick, a cross, a finished row or ring, houses with their pets, or children drawn by size. The words name the friends in sight, the things and the
   empty places. The solution's picture is the tables filled, or the row or ring with its names. Nothing is read off.
@@ -138,16 +139,14 @@ An answer is proved only where every way that keeps the clues gives it; else the
   between them, {number}. Givens `marker`, `fill`, the names at the question marks, and `clues`, each `{"who", "is", "of"}` with ahead, behind, right-ahead, right-behind, next-to, not-next-to, or `apart` with `between`
   1 to 4, or `{"who", "is": "at" | "not-at", "place"}`. With no scene `children` names all; `between` needs a scene. Six in the order at most.
 - `who-at` (round): who sits at the "?" of a ring; no members; givens `fill`, the names of all seats with no label, and `clues` with next-to, not-next-to, opposite, not-opposite, clockwise-of, anticlockwise-of. One friend at least has a label, else the ring turns and nothing is decided. `{"who": "Mia", "is": "clockwise-of", "of": "Kim"}`: Mia is the
-  next one after Kim, going clockwise. Answers {text}. Refused: numbers on the ring, more than one "?", opposite with an odd count.
-- `whose` (puzzlegrid): which child has the thing `of`, of any list; {text}. `what-of` (puzzlegrid): the thing of list `list` that the child `of` has, or that goes with the thing `of`; {thing} or {text}. Givens `clues`, each `{"who", "has" | "not" | "one-of"}`, `who` a name or a
-  thing. Reads the names, the lists and the empty cells. With `second` a table has 3 or 4 names and at most 6 clues.
-- lacks member `third` (puzzlegrid, rule match): a third list of things or words by the rules of `second`, no word in two lists; three times as many columns in `cells` as names; clues may join any two lists, 8 clues at most, now 6 with `second`; `list` may be 3, and `what-of` a thing always
-  says which `list` it asks for. The words on a phone: the tables under one another, or one under the other two, letters no smaller than now. Refused: `third` without `second`; `pair-of`. The third example gives Dev, and
-  `{"ask": "what-of", "of": "animal.cat", "list": 3}` gives {text} "first".
-- lacks clue of places (puzzlegrid): `{"who", "is", "of", "by"}`, `is` one of `before`, `right-before`, `next-to`; `by`, 1 to 3, is the list whose things are places in their order, first to last; `who` and `of` are names or things of any list but that one, and the clue compares the places
+  next one after Kim, going clockwise. Answers {text}. Refused: numbers on the ring, more than one "?". With an odd count nobody sits opposite, so a clue "opposite" leaves no seating and no answer.
+- `whose` (puzzlegrid): which child has the thing `of`, of any list; {text}. `what-of` (puzzlegrid): what the child `of` has of the list `list`, or what goes with the thing `of`; {thing}, or {text} for a word. `list` is 1 for `items`, 2 for `second`, 3 for
+  `third`; it is left out for a thing of a table of two lists, and named for a thing of three, never its own list. Reads the names, the lists and the empty cells: a tick or a cross is refused. A table of two or three lists has 3 or 4 names, and no word stands in two lists; `third` needs `second`,
+  and a row of `cells` holds a place for each thing of each list. The third example gives Dev, and `{"ask": "what-of", "of": "animal.cat", "list": 3}` gives {text} "first".
+- Givens of both: `clues`, by the library at most 6 with two lists and 8 with three. A clue of having is `{"who", "has" | "not" | "one-of"}`, `who` a name or a thing; a thing is joined to a thing of another list only, any two lists.
+- A clue of places is `{"who", "is", "of", "by"}`, `is` one of `before`, `right-before`, `next-to`; `by`, 1 to 3, is the list whose things are places, written first to last. `who` and `of` are names or things of any list but that one, and the clue compares the places
   of their owners, who are two different children. `before`: anywhere earlier; `right-before`: the place just before; `next-to`: one place off, either side. Two clues may have two different `by`, so an order by age and one by height stand together: names Ana, Bo, Cy, items tallest, middle,
   shortest, second oldest, second, youngest; `{"who": "Ana", "is": "before", "of": "Bo", "by": 1}` is "Ana is taller than Bo". Refused: `who` or `of` a thing of the list `by`; the same one twice. The fifth example gives Jon.
-- lacks range (puzzlegrid): a word of a list to 8 letters, "shortest", "youngest", now 7. Until then the two orders are heights, "tall", "middle", "short", and places in a race.
 
 ## Not allowed
 - one line of names joined from "before" and "after" alone, a line's length from two children, or two lists of three children above difficulty 1: grade 3 did that; a ring where more than one friend is seated already: grade 2 did that;

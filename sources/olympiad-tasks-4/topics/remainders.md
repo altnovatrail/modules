@@ -63,7 +63,7 @@ over in a story of equal rows is divisibility's.
    Answer: 12 (the ferry leaves at 4, 8, 12, the canoe at 6, 12). Options: 8, 10, 12, 18, 24.
    Trap: 8 (half-checked: only the ferry leaves then); 10 (wrong-rule: adds the two steps, 4 + 6); 18
    (half-checked: only the canoe leaves then); 24 (product-not-least: multiplies, 4 × 6, and misses a meeting).
-   Given: `{"ask": "next-together", "after": 0}` (timeline), no givens; number options; it can be proved today.
+   Given: `{"ask": "next-together", "after": 0}` (timeline), no givens; number options.
 2. **Difficulty 2.** "Sami has more than 20 shells and fewer than 50. When he lays them in rows of 5, 3 shells
    are left over. When he lays them in rows of 6, 2 shells are left over. How many shells has he?"
    No picture. No scene: the givens hold the clues. Solution picture: venn — "by 5, 3 left" with 23, 28, 33, 43
@@ -86,8 +86,7 @@ over in a story of equal rows is divisibility's.
    dots); red with 3 dots (half-checked: has the colour right and stops one short in the dots); blue with 4
    dots (off-by-one: goes one colour too far); yellow with 4 dots (quotient-for-rest: goes on by the 33 whole
    parts, not by the 1 tile left over).
-   Given: `{"ask": "at-place"}` (pattern), givens `{"place": 100}`; options are pictures, a tile each; it can
-   be proved today.
+   Given: `{"ask": "at-place"}` (pattern), givens `{"place": 100}`; options are pictures, a tile each.
 4. **Difficulty 4.** "The picture shows when a ferry and a canoe leave the pier. They go on in the same way all
    day. After how many minutes do they leave together for the first time?"
    Picture: timeline — unit min, 0 to 24, step 2, rows "Ferry", first 6, every 10, and "Canoe", first 8, every
@@ -97,7 +96,7 @@ over in a story of equal rows is divisibility's.
    Trap: 40 (half-checked: only the canoe leaves then); 46 (half-checked: only the ferry leaves then); 80
    (wrong-rule: lets both start at 0, where 10 and 16 first meet at 80); 160 (product-not-least: multiplies, 10
    × 16).
-   Given: `{"ask": "next-together", "after": 0}` (timeline), no givens; number options; it can be proved today.
+   Given: `{"ask": "next-together", "after": 0}` (timeline), no givens; number options.
 5. **Difficulty 5.** "Noa puts her stickers into an album. With 5 on a page, 3 are left over. With 6 on a page,
    4 are left over. With 8 on a page, 6 are left over. What is the smallest number of stickers she can have?"
    No picture. No scene: the givens hold the clues. Solution picture: column — 120 take away 2 is 118.
@@ -147,27 +146,29 @@ dots? Nothing left over means the last one, not the first.
   most, so no part is longer than four. Two marks and no third: the fill and the colour of the quarter
   circle are read as one, and so are the fill and a `thing`.
 - choices: the five options of a row of tiles, one tile each.
-- round: a numbered ring of 14 to 24 places drawn whole, `start`, `way` and the first jump alone, which
-  the picture draws up to half the ring; a longer jump the statement tells, with `way` drawn.
+- round: a ring of 14 to 24 places drawn whole, `numbers` true, with `start`, `way` and the first jump alone,
+  `jumps` with `count` 1 and a `step` of at most half the ring; `showWay` true keeps the arrow of the way
+  beside it. A longer jump the statement tells, with `way` drawn and no `jumps`.
 - Thirteen of the 26 tasks show a picture: about six timelines, four rows of tiles, three rings.
 - venn and column are for the solution alone.
 - Not drawn: the meeting, a second jump, a number under a tile, the part marked off.
 - The solution's picture is the line of time up to the meeting, two circles with a list in each, the
-  last tiles with their numbers, or the ring with all the jumps, six at most.
+  last tiles with their numbers, or the ring with the jumps of its first round, six at most and no `showWay`:
+  jumps that go round more than once are refused, and so is an arrow with no room between them.
 - No read-off question. The picture's words name the first departure and the step, the tiles one by one,
   or the ring and its first jump, never the meeting or the length of a part.
 
 ## Questions
-- lacks clue `leaves` (a test of a number, in the list of tests that enumerate, bits, venn and branches share): `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over; refused where r is not below b. One to five of them stand in `keep`.
-- lacks givens `from` and `to` (enumerate, in `only-number`, `smallest-number`, `largest-number`, `how-many-numbers`): whole numbers 1 to 10 000, `to` above `from`, both counted, in the place of `places`: the numbers tried are those of the range; a clue every one of them keeps is refused. "More than 20 and fewer than 50" is from 21 to 49.
+- The clue `leaves` (enumerate): `{"leaves": {"by": b, "left": r}}`, b from 2 to 100, r from 0 to b − 1: the number, shared equally by b, leaves r over; refused where r is not below b. One to five of them stand in `keep`, in `how-many-numbers` one to three.
+- The givens `from` and `to` (enumerate, in `only-number`, `smallest-number`, `largest-number`, `how-many-numbers`): whole numbers 1 to 10 000, `to` above `from`, both counted, in the place of `places`: the numbers tried are those of the range; a clue every one of them keeps is refused, and so are two that keep the same. "More than 20 and fewer than 50" is from 21 to 49.
 - `only-number` (enumerate): the one number that keeps every clue of `keep`; givens `keep`, one to five, with a range or `places`; reads no scene; the answer {number}; not proved where two or more keep them, so the range must hold one alone.
 - `smallest-number`, `largest-number` (enumerate): the smallest or the largest such number, the same givens; up to 1000, 5 left in eights and 5 left in sixes, the largest is 989. A story of days, "every 4 days and every 6 days", asks `smallest-number` with `left` 0 from 1 on.
 - `how-many-numbers` (enumerate): how many numbers of the range keep one to three clues; the answer {number}. From 1 to 100, 1 left in fours and 2 left in fives: 5.
 - `next-together` (timeline): the first time after `after` when the rows of departures all leave at once; members `{"after": 0, "of"?: [two or more labels]}`; no givens; reads each row's `first` and `every`, and goes on past the line; the answer {number} of minutes; three rows and rows that start at different times are read; "never", a text, where they do not meet, which no task asks. The start itself is not after 0.
 - `count-together` (timeline): how many times they all leave at once; members `{"from": 0, "until": 60}`, both counted; no givens; the answer {number}: every 4 and every 6 from 0 to 60 give 6, the start among them, and the statement says that the start counts.
 - `at-place` (pattern): the tile at a far place; no members; givens `{"place": 100}`, up to 10 000, past the row; reads each tile's fill, dots and turn, each by a rule of its own; the answer {letter}, of options that are scenes of one tile; refused where two options draw the same tile, and with no answer where a part is not shown whole once and again but for its last place.
-- `jumps-until` (round): after how many jumps the jumper first stands at `at`; member `{"at": 1}`, a number of the ring; no givens where the picture draws the way and the first jump, else `step` and `way`; the answer {number}, for the start itself the jumps until it is home; no answer where it never comes there. Twenty pads, jumps of 8 from pad 1, home: 5.
-- lacks question `last-digit` (enumerate): the last digit of a product of equal numbers; no members; givens `{"factor": 2 to 9, "count": 2 to 10 000}`, so many times the factor; reads no scene and refuses one; the answer {number}, 0 to 9. `{"factor": 7, "count": 50}` gives 9. No such task is written until it stands: a row of the last digits would show the child what is to be found.
+- `jumps-until` (round): after how many jumps the jumper first stands at `at`; member `{"at": 1}`, a number of the ring; no givens where the picture draws the way and the first jump, else `step`, and `way` where the ring draws none; the answer {number}, for the start itself the jumps until it is home; no answer where it never comes there. Twenty pads, jumps of 8 from pad 1, home: 5.
+- `last-digit` (enumerate): the last digit of a product of equal numbers; no members; givens `{"factor": 2 to 9, "count": 2 to 10 000}`, so many times the factor; reads no scene and refuses one; the answer {number}, 0 to 9. `{"factor": 7, "count": 50}` gives 9. The row of the last digits is never drawn in the statement: it would show the child what is to be found.
 - The solver takes the times as minutes from 0: the statement says that both go on in the same way.
 
 ## Not allowed

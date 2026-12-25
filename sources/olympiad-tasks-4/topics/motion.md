@@ -69,7 +69,8 @@ are. One worker, or workers all alike, are equal-groups'; a time of day is clock
 3. **Difficulty 3.** "The train in the picture comes to a tunnel, which goes from A to B. How many seconds pass from the moment its front goes in until its last
    carriage is out?"
    Picture: `motion` — unit m, per s, `rate` each, `open` both; places A at 0 and B at 440, the span A–B; one mover, a train with
-   `length` 160, its front at A, right at 20. Solution's: the same road with the train past B.
+   `length` 160, its front at A, right at 20. Solution's: the same road with a place C at 600, the span B–C beside
+   A–B, and the train's front at C.
    Answer: 30 (440 + 160 = 600 metres, 600 ÷ 20 = 30).
    Options: 8, 14, 22, 30, 600.
    Trap: 8 (stopped-early: the train's own length alone, 160 ÷ 20); 14 (wrong-operation: took 160 from 440, 280 ÷ 20); 22
@@ -121,13 +122,18 @@ ring, the faster one is not behind by a few steps: a whole round is the gap.
 ## Pictures
 - `motion` draws a road from left to right with one to four places and one or two movers, or a ring with one place and two movers.
   Unit m, per s or min; km and h only for a bus, a lorry or a ferry. Every scene has `rate` "each", which writes "20 m each second".
-- A train is one mover, `transport.locomotive` with a `length`: the picture draws its carriages behind the engine and writes the length over it. Its front
-  stands at its place, so the road is `open` on the side it comes from. A bridge or a tunnel is the span between two places, and
-  a post is one place. The names in the picture are A and B; the statement says which is the bridge.
+- A train is one mover, `transport.locomotive` with a `length`, 1 to 10 000, on a road, never round a ring. The picture draws
+  its carriages behind the engine and writes the length over it, never shorter than the engine and one carriage, so a train of
+  50 metres on a road of 1000 looks longer than it is. Keep it at most four times as long as the bridge, or the places stand too close. Its front
+  stands at its place; the road is `open` "both", for its body lies behind and it runs on past the last place. A bridge or a tunnel is the
+  span between two places, and a post is one place. The names in the picture are A and B; the statement says which is the bridge. Two trains have a label each.
+- A scene writes one unit of length: 1 kilometre beside metres is a task with no picture.
+- Of two who go the same way round a ring from one place, the outer one's words stand high above it, in its colour.
 - The arrows show what each goes, never the sum, the difference or the way of the front. No mark shows a meeting, but where
   its time is told and the question goes back from it. A label has at most 6 letters, and either all movers have one or none.
 - `bars` in a statement shows a job shared: one bar a worker, one part with a number, what it does each minute or how many hours it needs
-  alone; the statement says which. A label has at most 8 characters, a scene 5 bars. The job itself is told in the statement.
+  alone; the statement says which. Three bars at most, a label of at most 8 characters on each, and the largest number at most 6 times the smallest, or its bar
+  has no room for its number. The job itself is told in the statement.
 - `bars` is also the hidden scene of two times, a unit for a second: at most 12 units in a run and 20 in a bar, so 20 seconds.
 - About one task in three has no picture: the statement gives every fact and the learner draws.
 - A drain has no scene: the statement says all, and the solution's picture is given by itself.
@@ -136,40 +142,37 @@ ring, the faster one is not behind by a few steps: a whole round is the gap.
 - `tanks` stays out: it needs a volume, a later grade's.
 
 ## Questions
-- lacks member `length` (motion): of a mover on a road that is not a ring, a whole number 1 to 10 000 in the scene's unit: it is so long, its front
-  at its place `from`, its body behind it, which may lie off the road's open end. The picture draws carriages behind the engine and writes "160 m"
-  by them; the words say "a locomotive with carriages, 160 m long"; `ask` "movers[0].length" shows "?". Every question there is now refuses a scene with
-  such a mover; the two given next alone read it. A body that lies past an end not `open` is refused.
-- lacks question `pass-time` (motion): how long the mover `of`, which has a `length`, takes to pass something, from the moment its front reaches it
-  until its end leaves it. Question members `{"of", "over" | "past" | "by", "whole"?, "in"?}`, one of the three: `over`, two places in the mover's
-  way, a bridge between them, by the spans: (bridge + length) ÷ speed; `past`, one place, a post: length ÷ speed; `by`, another mover: both lengths — one with
-  none counts as a point — ÷ the sum of the speeds where they go towards each other, ÷ their difference where the faster `of` overtakes. `"whole": "inside"`, with
-  `over` alone: from the end being in until the front comes out, (bridge − length) ÷ speed. Givens none; reads the places, the spans, `open` and the movers it
-  names; answers `{number}` in the scene's unit of time or `in`. Refused: a time that no whole number or decimal writes; a place behind the mover; a train not
-  shorter than the bridge with "inside"; `by` for two that never pass. Examples: 160 m at 20 m each second over 440 m gives 30, past a post 8, inside 14; trains of 160
-  and 200 m at 15 and 25 towards each other give 9.
-- lacks question `pass-length` (motion): the one length the picture shows as "?", the mover's own or the span of the bridge. Question members `{"of", "over" | "past",
-  "in"?}`, as above; givens `{"time"}`, 1 to 10 000 in the scene's unit of time, from the front reaching it until the end leaving it. Answers `{number}`: speed × time less the length
-  known. Refused: no "?" or one elsewhere, an answer below 1. Example: 25 m each second, a bridge of 350 m, 20 seconds: the train is 150 m long.
-- lacks solver `work`: two or three who do one job together, each at a steady rate of its own. It reads no scene, or a scene of `bars` with one bar a worker
-  and one numbered part in each, and then every bar. Its givens name the workers by `rates` or by `times`, a list of two or three whole numbers 1 to 1000, what each does in one unit of time
-  or how many units each needs alone; with a scene the givens hold `"bars": "rates"` or `"bars": "times"` in place of the list, in the order of the bars. A rate may be −1000 to
-  −1 with no scene, a drain: the statement says "lets 10 litres out". Two questions, no other members:
-- lacks question `work-time` (work): how long until the job is done. Givens with rates `job`, 1 to 10 000, and optional `late`, a list as long, 0 to 100, how many units after the start each one
-  begins, 0 for one at least; the answer counts from the start. With times neither: the job is one. Answers `{number}`; refused when not whole, or when the job is never done.
-  Examples: rates 40 and 30, job 560: 8; rates 40 and −10, job 240: 8; rates 30 and 20, late 0 and 2, job 260: 6; times 3 and 6: 2.
-- lacks question `work-alone` (work): what one worker does who stands as "?" in the list; with a scene the bars show the others, and the one asked is not drawn, for `bars` refuses a "?"
-  its numbers leave open. With times, givens `together`: how long it needs alone; with rates, givens `job` and `time`, both 1 to 10 000: how much it does in a unit of time. Answers `{number}`; refused when not whole or not above 0. Examples: times 3 and "?", together 2: 6; rates 30
-  and "?", job 350, time 7: 20.
+- `pass-time` and `pass-length` alone read a train: every other question refuses a scene that holds one. Both count from its
+  front reaching what it passes until its end leaves it, and answer `{number}`. Refused by both: a place, or a mover, that the front has passed at the start; a `start` above 0; a road
+  that ends before the train is past. Not proved, by any question here: a distance no span ties.
+- `pass-time` (motion): how long the mover `of`, a train, takes to pass one thing. Question members `{"of", "over" | "past" | "by", "whole"?, "in"?}`, one of the three: `over`, two
+  places, a bridge between them: (bridge + length) ÷ what it goes; `past`, one place, a post: the length alone; `by`, another mover, its length 0 if it has none: both lengths ÷ the sum of
+  what they go where they come towards each other, ÷ the difference where the faster `of` comes from behind. `"whole": "inside"`, with `over` alone: from the end being in until the front
+  comes out, (bridge − length), and the train must be shorter. Givens none; the scene has no "?". The answer is in the scene's unit of time, or `in` h, min or s; choose numbers that make it whole: a
+  decimal is proved too. Examples: 160 m at 20 m each second over 440 m gives 30, past a post 8, inside 14; trains of 160 and 200 m at 15 and 25 towards each
+  other give 9.
+- `pass-length` (motion): the one length the picture shows as "?", the train's own, `ask` "movers[0].length", or the bridge's, `ask` "spans[0]". Question members `{"of", "over" | "past",
+  "in"?}`, `in` km or m; with the bridge asked, `over` its two places. Givens `{"time"}`, a whole number 1 to 10 000 in the scene's unit. The answer is what it goes in that time less the length known, 1 at
+  least. The scene holds the true number under its "?", or nothing is proved. Example: 25 m each second, a bridge of 350 m, 20 seconds: the train is 150 m long.
+- The solver `work` reads two or three workers, each at a steady rate of its own. With no scene the givens hold `rates`, what each does in one unit of time, or `times`, how many units each needs
+  alone: a list of two or three whole numbers 1 to 1000; a rate may be −1000 to −1, a drain: the statement says "lets 10 litres out". With a scene they hold `"bars": "rates"` or `"bars": "times"` in
+  place of the list. The scene is `bars` with one bar a worker, one part in each with its number, and no brace, total or line. Its two questions have no members, and prove a whole
+  number alone.
+- `work-time` (work): how long until the job is done. Givens with rates `job`, 1 to 10 000, and optional `late`, a list as long, 0 to 100, how many units after the start each one begins, 0 for one
+  at least; the answer counts from the start. With times neither: the job is one. Not proved: a job never done, a drain that opens before there is anything to let out. Examples: rates 40 and 30, job
+  560: 8; rates 40 and −10, job 240: 8; rates 30 and 20, late 0 and 2, job 260: 6; times 3 and 6: 2.
+- `work-alone` (work): what one worker does who stands as "?" in the list; a scene shows the others, one or two bars, and the one asked is not drawn. With times, givens `together`: how long it needs
+  alone; with rates, givens `job` and `time`: how much it does in a unit of time; all three 1 to 10 000. All begin at once: `late` is refused. Not proved: an answer not above 0. Examples: times 3 and
+  "?", together 2: 6; rates 30 and "?", job 350, time 7: 20.
 - `meet-time` (motion): after how long the two movers `of` first come together, on a ring or with a late `start`; `{"of", "in"?}`; round a ring the same way it is
-  the gain of one round. Two who set off together from one place have not met then. Refused: a place no span ties to the others.
+  the gain of one round. Two who set off together from one place have not met then.
 - `apart-at` (motion): how far apart the two `of` are at the time `at`, before or after they meet, short of the end of a road that is not `open`; `{"of", "at", "in"?}`. "Two seconds before they meet" is the meeting less 2, which
   the writer works out: no solver proves that word.
 - `meet-place` (motion): how far from `from` the two `of` meet; `{"of", "from", "in"?}`; never alone, that is grade 3's: on a ring, after a late start, or with 1 kilometre told.
 - `distance` (motion): the span shown as "?", from marks that give the time of the meeting; `{"from", "to", "in"?}`.
 - `speed` (motion): what the mover `of` goes in a unit of time, shown as "?", from a mark; `{"of"}`. The statement says "how many metres each second".
 - `value` (bars): the number behind "?", from every number, brace, line and unit; no members. Only for two times of one train, a second as a unit.
-- All answer `{number}`; those of `motion` and `bars` that exist take no givens.
+- All answer `{number}`; those of `motion` but `pass-length`, and `value`, take no givens.
 - The words must tell what no solver proves: "from the moment its front … until its last carriage …", that all go or work equally fast all the time, that a tank or a
   pool is empty at the start.
 
