@@ -1,0 +1,69 @@
+# A task of On your own of the lesson matchsticks, written by hand on the widget kind dots, the twin
+# of the topic's task matchsticks-puzzle-in-uncles-letter, whose words it keeps: the widget lays its sum,
+# where two digits give a stick each, a sign and a digit take them, and plays no move. The sums to choose from
+# stand in the scene for the solver alone: on a task the widget leaves them to the buttons beside
+# the sheet. The child writes with the pen for their own work, which nothing checks, and taps the
+# answer. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: matchsticks-dots-puzzle-in-uncles-letter
+statement:
+  - text: "Uncle Cem draws a puzzle in every letter to Lucia. She lays today's puzzle with sticks. It is a sum, and it is false. Lucia lifts two sticks and lays both in other places, and then the sum is true. It still has three numbers, each of two digits. Which sum does she get?"
+givens:
+  - "Two sticks move."
+  - "There are still three numbers of two digits."
+unknown: "The true sum that two moved sticks make."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    text: "16-89=94"
+    box: [{id: a, sum: "15+68=94"}, {id: b, sum: "99-15=84"}, {id: c, sum: "16+78=94"}, {id: d, sum: "15+69=84"}, {id: e, sum: "16+65=84"}]
+    goal: {move-two: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "15 + 68 = 94"
+          - "99 − 15 = 84"
+          - "16 + 78 = 94"
+          - "15 + 69 = 84"
+          - "16 + 65 = 84"
+        check:
+          kind: choice
+          key: "15 + 69 = 84"
+          option_keys:
+            - {option: "15 + 68 = 94", key: [box-a]}
+            - {option: "99 − 15 = 84", key: [box-b]}
+            - {option: "16 + 78 = 94", key: [box-c]}
+            - {option: "15 + 69 = 84", key: [box-d]}
+            - {option: "16 + 65 = 84", key: [box-e]}
+          trap_values:
+            - value: "15 + 68 = 94"
+              trap: half-checked
+              text: "The sticks fit. Now add the two numbers."
+            - value: "99 − 15 = 84"
+              trap: sign-forgotten
+              text: "Can the sign take a stick too?"
+            - value: "16 + 78 = 94"
+              trap: wrong-number-moved
+              text: "Count the sticks that changed the second number."
+            - value: "16 + 65 = 84"
+              trap: half-checked
+              text: "Two sticks moved. Now check the last digits."
+    simpler_case: "Ezra laid 7 − 8 = 3 with sticks, but it is false. He moves two sticks to other places, and a sign may change too. It still has three numbers of one digit each. Which true sum does he get?"
+leading_question: "Is the first number big enough to take the second one away from it?"
+techniques: [spare-stick-first, list-in-order, try]
+class: lay-the-sticks
+leak_phrases:
+  - "15 + 69"
+  - "69 = 84"
+  - "the minus becomes a plus"
+  - "89 becomes 69"
+solution:
+  - text: "You cannot take 89 away from 16, so look at the sign first. The − takes one stick and is a +. But 16 + 89 = 105, and the sticks say 94. The two moved sticks come from two digits, or both from one. One goes to the sign, and the other goes to a digit. The 9 of 94 can take a stick and be an 8. Then the sum must make 84, and 105 is 21 too big. Which digits can give a stick and make the numbers smaller by 21? The 6 of 16 is then a 5: that is 1 less. The 8 of 89 is then a 6: that is 20 less. Together that is 21. Two sticks have left and two have come. 15 + 69 = 84 is true."
+skills:
+  primary: [matchsticks]
+band: grade-4
+difficulty: 5
