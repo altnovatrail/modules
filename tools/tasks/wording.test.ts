@@ -247,4 +247,6 @@ test("a string under a member of words is a word, and one under clues is an ID",
   const mark = ["sheet", "node_marks", "v1:h1", "letter"];
   assert.equal(isSceneWord(mark), true, "a letter of a word written on a card of cells");
   assert.equal(isSceneWord(["things", "red", "letter"]), false, "the letter that names a thing");
+  assert.equal(isSceneWord(["alike", "letters", "0"]), true, "a letter written on a thing alike");
+  assert.equal(isSceneWord(["letters", "0"]), false, "letters that are no things alike");
 });

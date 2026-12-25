@@ -264,7 +264,7 @@ export function wordingFindings(
     } else if (place.mark === "strings") {
       for (const id of sceneIds(place.base, place.given))
         out.push(
-          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (one under ${[...SCENE_WORDS].join(", ")}, a node mark's letter, none under ${[...SCENE_IDS].join(", ")} and not ${[...SCENE_VALUES].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
+          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (one under ${[...SCENE_WORDS].join(", ")}, a node mark's letter, the letters of things alike, none under ${[...SCENE_IDS].join(", ")} and not ${[...SCENE_VALUES].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
         );
       for (const leaf of sceneWords(place.base, place.given))
         say(

@@ -112,10 +112,11 @@ the dictionary lacks goes into your topic's `terms`.
   `words`, as `{arrow: Front}` — never one under `clues`, whose strings name things by their
   IDs, `{name: max}`, nor the `unit` of a `road`, `m` or `km`, which the widget words. The letters
   of a word written on a card, `letter` under `node_marks`, spell a Russian word of letters a mirror
-  leaves as they are. Every other string of a scene — an `id`, a colour, a thing's picture, a
-  place, a way, `{arrow: left}`, a group's ID in `{same: {a: guests}}` — is what the widget reads,
-  and stays the base's; the gate refuses a change of it, and plays the lesson in Russian so that its
-  key and its steps hold.
+  leaves as they are, and the `letters` of things `alike` are the Russian alphabet's first — А, Б,
+  В, Г, Д, Е, Ж, З, И —, which the lesson's lines name them by. Every other string of a scene —
+  an `id`, a colour, a thing's picture, a place, a way, `{arrow: left}`, a group's ID in
+  `{same: {a: guests}}` — is what the widget reads, and stays the base's; the gate refuses a change
+  of it, and plays the lesson in Russian so that its key and its steps hold.
 - The options of a task on a widget keep their order and their letters.
 
 ## Ciphers
