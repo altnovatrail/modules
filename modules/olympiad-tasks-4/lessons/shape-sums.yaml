@@ -235,7 +235,7 @@ segments:
             signs:
               - id: class
                 label: class
-                values: [{id: legs-and-ears, label: Two kinds together}, {id: shape-sums, label: Shapes for numbers}, {id: equal-groups, label: Groups and the price of one}]
+                values: [{id: legs-and-ears, label: Gives and takes away}, {id: shape-sums, label: Shapes for numbers}, {id: equal-groups, label: Groups and the price of one}]
             groups:
               - id: tasks
                 cards:
@@ -251,30 +251,21 @@ segments:
           - stage: recognize
             statement:
               - text: Which two tasks are like today’s?
-            instruction: Tap both. Don’t solve them.
-            lines: ["Two of these tasks are like today’s. No need to solve them — just tap both."]
+            instruction: Tap both. No need to solve them.
+            lines: ["Two of these tasks are like today’s. Tap both, then Check. Don’t solve them — just find them."]
             leading_question: Look for two totals, and for a thing that stands in both.
             praise: Yes! Two totals in each, and one thing stands in both the same.
             view: {scene: recognize, moves: []}
-            state:
-              state: {chosen: [th1, th3]}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
               wrong:
-                - {state: {chosen: []}, text: Tap the two tasks that are like today’s.}
-                - {state: {chosen: [th0]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th1]}, text: "That one is like today’s. There is one more: look for two totals."}
-                - {state: {chosen: [th2]}, text: "5 rulers for 60 coins are things of one kind — it is Groups and the price of one."}
-                - {state: {chosen: [th3]}, text: "That one is like today’s. There is one more: look for two totals."}
-                - {state: {chosen: [th0, th1]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th0, th2]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th0, th3]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th1, th2]}, text: "5 rulers for 60 coins are things of one kind — it is Groups and the price of one."}
-                - {state: {chosen: [th2, th3]}, text: "5 rulers for 60 coins are things of one kind — it is Groups and the price of one."}
-                - {state: {chosen: [th0, th1, th2]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th0, th1, th3]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th0, th2, th3]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-                - {state: {chosen: [th1, th2, th3]}, text: "5 rulers for 60 coins are things of one kind — it is Groups and the price of one."}
-                - {state: {chosen: [th0, th1, th2, th3]}, text: "With 12 pens and rulers you know how many things there are — it is Two kinds together."}
-              otherwise: "Look again: where do two totals tell of the same things?"
+                - {place: th0, mark: loop, text: "There you know how many things there are: 12 pens and rulers. It is Gives and takes away."}
+                - {place: th2, mark: loop, text: "5 rulers for 60 coins are things of one kind. It is Groups and the price of one."}
+              otherwise: "One is found! There is one more: look for two totals."
   - interactive:
       kind: balance
       scene_schema: 1
