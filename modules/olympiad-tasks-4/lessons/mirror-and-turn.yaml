@@ -1,0 +1,306 @@
+# The lesson of the topic mirror-and-turn of grade 4, written by hand in the form of grade 3's: the
+# Riddle over a sheet folded once corner onto corner, the Key over a sheet folded along both slanting
+# lines and punched through four layers, the Fork over a hole far from its fold, of the widget kind
+# cells seen flat, the four tasks of On your own, Recognize over cards of the kind cards, then the Box
+# on the Riddle's sheet again. Each step's view lays the sheet folded and punched, with as many folds
+# opened as the steps before have opened. In the Key the child says where the next hole comes and only
+# then opens the fold by the widget's button, so the hole comes inside the ring of the step before; in
+# the Riddle, the Fork and the Box the paper is only shown, as a button there would give the answer
+# away, and a pick of the Fork lays the open sheet it supposes. The program judges each step by its
+# expected marks, or by the widget's state, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key's third and fifth steps stop at one fold open and at both, so each names a
+# goal of its own. The scenes are those of the lesson among the vectors of the kinds cells and cards in
+# the release of widgets the module pins, and modules' gate proves each key by the kind solver.
+id: mirror-and-turn
+title: Slanting folds
+skills: [mirror-and-turn]
+class: turn-or-mirror
+technique: square-by-square
+for_adult:
+  idea: "Across a slanting fold a hole does not stay in its row. Go from the hole along the row to the fold, turn there, and go as many squares again: there is its copy. A sheet folded twice opens one fold at a time, the last fold first, and every hole gets a copy each time."
+  drawing:
+    text: "Draw a square of 6 by 6 squares and a line from corner to corner. Mark a hole, go along its row to the line, turn and go as far again. Mark the copy."
+  ask:
+    - Which fold did she make last?
+    - "How does the fold run: straight or slanting?"
+    - How many squares from the hole to the fold?
+    - Is any part still folded?
+  mistakes:
+    - mistake: Copies the hole along its row, as across an upright fold
+      say: “How does this fold run?”
+    - mistake: Opens one fold and stops
+      say: “Is any part still folded?”
+    - mistake: Turns the sheet round in place of opening it
+      say: “Did she turn the sheet, or fold it?”
+    - mistake: Miscounts by one at the fold
+      say: “Did you count the half square on the fold?”
+  avoid:
+    - unfold the sheet for the child
+    - "say “row and column just change places”: that is true for one of the two slanting lines only"
+    - open both folds at once
+  game: Fold a square of squared paper corner onto corner and prick it with a pencil. Before you open it, each of you marks on another sheet where the second hole will be. Open it and compare.
+  praise: The way, not the answer — “You counted to the fold, turned, and counted again.”
+segments:
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        riddle:
+          scene:
+            sheet: {rows: 4, cols: 4}
+            view: flat
+            operations:
+              paper: {lines: [d1], unfold: true, shown: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 4, punches: {C1: {}, C4: {}}}}
+              - {id: b, sheet: {rows: 4, cols: 4, punches: {A3: {}, C1: {}}}}
+              - {id: c, sheet: {rows: 4, cols: 4, punches: {B1: {}, C1: {}}}}
+            goal: {paper_as: {folds: [{line: d1, lay: top}], punches: [{cell: C1}]}}
+          key: [option-b]
+        key:
+          scene:
+            sheet: {rows: 6, cols: 6}
+            view: flat
+            operations:
+              paper: {lines: [d1, d2], unfold: true}
+            goal: {paper_as: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [{cell: F3}], count: true}}
+          key: 4
+        fork:
+          scene:
+            sheet: {rows: 6, cols: 6}
+            view: flat
+            operations:
+              paper: {lines: [d2], unfold: true, shown: true}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Mira folds a square of paper along a slanting line, corner onto corner. She punches one hole through both layers. What does the open sheet look like?
+            instruction: Tap the picture you think.
+            lines: ["Mira makes a paper shade for a night light. Each hole lets out a ray of light. Just guess — there is no score for this one."]
+            leading_question: "Look at the fold: it slants from corner to corner. Where does the hole go when the top half opens?"
+            view: {scene: riddle, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {punch: {cell: C1}}}]}
+            hint: {handle: highlight, arguments: {parts: [C1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Mira folds a square sheet twice, corner onto corner: first top right onto bottom left, then top left onto bottom right. She punches one hole. Where are the holes on the open sheet?"
+            instruction: Which side of the small triangle is the last fold? Choose in the tutor’s panel.
+            lines: ["The last fold opens first. Last, the top left corner went onto the bottom right one. Which side is that fold?"]
+            leading_question: These two corners met last. The fold runs halfway between them.
+            view: {scene: key, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: F3}}}]}
+            hint: {handle: highlight, arguments: {parts: [A1, F6]}}
+            fork:
+              options:
+                - text: Left
+                  right: true
+                  feedback: "Yes: the top left corner went over this side. The last fold opens first."
+                - text: Bottom
+                  feedback: These are the edges of the sheet. No fold runs along them.
+                - text: Right
+                  feedback: "This is the first fold: the top right corner went over it."
+          - stage: key
+            role: try
+            statement:
+              - text: "Mira folds a square sheet twice, corner onto corner: first top right onto bottom left, then top left onto bottom right. She punches one hole. Where are the holes on the open sheet?"
+            instruction: Where will the second hole come? Tap the square.
+            lines: ["The fold on the left will open. Go from the hole along the row to it and count the squares. Turn there, and go as many squares up."]
+            leading_question: Count the half square on the fold too. Here the way turns up.
+            praise: "Yes: 2 squares along to the fold, a turn, and 2 squares up."
+            view: {scene: key, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: F3}}}]}
+            hint: {handle: highlight, arguments: {parts: [F1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [A1, A2, A3, A4, A5, A6, B1, B2, B3, B4, B5, B6, C1, C2, C3, C4, C5, C6, D1, D2, D3, D4, D5, D6, E1, E2, E3, E4, E5, E6, F1, F2, F4, F5, F6]
+              places:
+                - {place: D1, mark: loop}
+              wrong:
+                - {place: B3, mark: loop, text: "That is straight up the column. This fold slants, so turn at the fold."}
+                - {place: A3, mark: loop, text: "That is straight up the column. This fold slants, so turn at the fold."}
+                - {place: A4, mark: loop, text: "That is across the other side, the first fold. The left side opens now."}
+                - {place: C6, mark: loop, text: "That is across the other side, the first fold. The left side opens now."}
+                - {place: C1, mark: loop, text: "Close! Count the half square on the fold too, then go as many squares up."}
+                - {place: E1, mark: loop, text: "Close! Count the half square on the fold too, then go as many squares up."}
+                - {place: F1, mark: loop, text: "Close! Count the half square on the fold too, then go as many squares up."}
+                - {place: F2, mark: loop, text: Paper lies there already. The copy comes where the paper will open.}
+                - {place: F4, mark: loop, text: Paper lies there already. The copy comes where the paper will open.}
+                - {place: F5, mark: loop, text: Paper lies there already. The copy comes where the paper will open.}
+                - {place: E3, mark: loop, text: Paper lies there already. The copy comes where the paper will open.}
+                - {place: E4, mark: loop, text: Paper lies there already. The copy comes where the paper will open.}
+              otherwise: Start at the hole. Go along its row to the left side, turn there, and go as many squares up.
+          - stage: key
+            role: record
+            statement:
+              - text: "Mira folds a square sheet twice, corner onto corner: first top right onto bottom left, then top left onto bottom right. She punches one hole. Where are the holes on the open sheet?"
+            instruction: "Open only the last fold: tap the button under the sheet."
+            lines: ["Now check it. Does the hole come in your square?"]
+            leading_question: The button under the sheet opens the last fold. One tap is enough.
+            praise: "It does! 2 holes now, just as far from the fold on each side."
+            view: {scene: key, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: F3}}}]}
+            hint: {handle: highlight, arguments: {parts: [unfold]}}
+            state:
+              state: {marks: {}, paper: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [F3], opened: 1}}
+              goal: {paper_as: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [{cell: F3}], opened: 1}}
+              key: 4
+              wrong:
+                - state: {marks: {}, paper: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [F3], opened: 0}}
+                  text: "Tap “Open a fold” under the sheet: the left side opens."
+                - state: {marks: {}, paper: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [F3], opened: 2}}
+                  text: Both folds are open. Tap the arrow beside the button and keep the first fold closed.
+              otherwise: Open the last fold, and only that one.
+          - stage: key
+            role: notice
+            statement:
+              - text: "Mira folds a square sheet twice, corner onto corner: first top right onto bottom left, then top left onto bottom right. She punches one hole. Where are the holes on the open sheet?"
+            instruction: How many holes will the open sheet have? Choose in the tutor’s panel.
+            lines: ["The first fold is still closed. How many holes will there be when it opens too?"]
+            leading_question: Two layers lie under each hole. What does each hole get when the fold opens?
+            view: {scene: key, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: F3}}}, {paper: {unfold: {}}}]}
+            hint: {handle: highlight, arguments: {parts: [D1, F3]}}
+            fork:
+              options:
+                - text: "2"
+                  trap: true
+                  feedback: "2 holes are open now. But one fold is still closed."
+                - text: "3"
+                  feedback: Each of the two holes gets a copy, not just one of them.
+                - text: "4"
+                  right: true
+                  feedback: "Yes: 2 holes now, and each gets a copy across the first fold."
+                - text: "8"
+                  feedback: "8 holes need one more fold. Count the folds again."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Mira folds a square sheet twice, corner onto corner: first top right onto bottom left, then top left onto bottom right. She punches one hole. Where are the holes on the open sheet?"
+            instruction: "Open the first fold too: tap the button under the sheet."
+            lines: ["Open the fold that is left. Watch where each copy comes."]
+            leading_question: The button takes the big triangle apart into a square again.
+            praise: "4 holes! It works each time: along the row to the fold, a turn, and as far again."
+            view: {scene: key, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: F3}}}, {paper: {unfold: {}}}]}
+            hint: {handle: highlight, arguments: {parts: [unfold]}}
+            state:
+              state: {marks: {}, paper: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [F3], opened: 2}}
+              goal: {paper_as: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [{cell: F3}], opened: 2}}
+              key: 5
+              wrong:
+                - state: {marks: {}, paper: {folds: [{line: d1, lay: top}, {line: d2, lay: top}], punches: [F3], opened: 1}}
+                  text: "Tap “Open a fold” under the sheet: the big triangle opens."
+              otherwise: Open the fold that is still closed.
+          - stage: fork
+            statement:
+              - text: Mira folds a new sheet only once, top left corner onto bottom right. She punches a hole in the last square of the fifth row. Where does the second hole come?
+            instruction: "Choose in the tutor’s panel: the sheet shows it."
+            lines: ["Now the hole is far from the fold. Where does it come? Find the square, then choose."]
+            leading_question: Start at the hole and go along its row. Where do you meet the slanting fold?
+            view: {scene: fork, moves: [{paper: {fold: {line: d2, lay: top}}}, {paper: {punch: {cell: E6}}}]}
+            hint: {handle: highlight, arguments: {parts: [E6]}}
+            fork:
+              options:
+                - text: Fifth row, first square
+                  move: {paper: {suppose: {holes: [E1, E6]}}}
+                  trap: true
+                  feedback: Here the hole kept its row. That is right for an upright fold, and this one slants.
+                - text: Top row, second square
+                  move: {paper: {suppose: {holes: [A2, E6]}}}
+                  right: true
+                  feedback: "Yes: 4 squares along to the fold, a turn, and 4 squares up."
+                - text: Second row, first square
+                  move: {paper: {suppose: {holes: [B1, E6]}}}
+                  feedback: "That is a half turn of the sheet. A fold turns nothing round: count to the fold."
+  - task: mirror-and-turn-cells-caterpillar-lid
+  - task: mirror-and-turn-cells-long-bookmark
+  - task: mirror-and-turn-cells-lantern-side
+  - task: mirror-and-turn-cells-blue-snowflake
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: pieces, label: A square from pieces}, {id: mirror-and-turn, label: Slanting folds}, {id: nets, label: The die that rolls}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: Two pieces make a square. One may be flipped over. Which two?, signs: {class: pieces}}
+                  - {id: th1, text: A napkin is folded corner onto corner and punched. How does it look open?, signs: {class: mirror-and-turn}}
+                  - {id: th2, text: A net is folded into a cube. Which face is opposite the red one?, signs: {class: nets}}
+            choose: {}
+            goal: {signs: {sign: class, is: mirror-and-turn}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a sheet that is folded first and opened later.
+            praise: Yes! A sheet folded corner onto corner, then punched. And it asks how it looks when it is open.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: There pieces are put side by side — that is the lesson “A square from pieces”. Here one sheet is folded and opened.}
+                - {state: {chosen: [th2]}, text: A net folds up into a cube — that is the lesson “The die that rolls”. Here a flat sheet is opened again.}
+              otherwise: "Look again: which one has a sheet that is folded and opened?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet: {rows: 4, cols: 4}
+            view: flat
+            operations:
+              paper: {lines: [d1], unfold: true, shown: true}
+            options:
+              - {id: a, sheet: {rows: 4, cols: 4, punches: {C1: {}, C4: {}}}}
+              - {id: b, sheet: {rows: 4, cols: 4, punches: {A3: {}, C1: {}}}}
+              - {id: c, sheet: {rows: 4, cols: 4, punches: {B1: {}, C1: {}}}}
+            options_tap: false
+            goal: {paper_as: {folds: [{line: d1, lay: top}], punches: [{cell: C1}]}}
+          key: [option-b]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Mira folds a square of paper along a slanting line, corner onto corner. She punches one hole through both layers. What does the open sheet look like?
+            instruction: Cross out each picture that does not fit. The one left gets a ring.
+            lines: ["Mira’s sheet from the riddle! Go square by square from the hole, and tap away the pictures that do not fit."]
+            leading_question: From this hole go along its row. Where does the row meet the fold?
+            praise: "Yes: B is left."
+            view: {scene: box, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {punch: {cell: C1}}}]}
+            hint: {handle: highlight, arguments: {parts: [C1]}}
+            marks:
+              tap: cross_out
+              tap_on: [option-a, option-b, option-c]
+              places:
+                - {place: option-a, mark: cross_out}
+                - {place: option-c, mark: cross_out}
+              lays:
+                - {place: option-b, mark: loop}
+              wrong:
+                - {place: option-b, mark: cross_out, text: "Look at B: count from each hole to the slanting line."}
+                - {place: option-a, mark: none, text: In A the hole kept its row. That is right for an upright fold only.}
+                - {place: option-c, mark: none, text: In C the hole kept its column. That is right for a level fold only.}
+              otherwise: Go along the row to the fold, turn, and go as many squares again.
+          - stage: box
+            lines: [Why B? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{paper: {fold: {line: d1, lay: top}}}, {paper: {punch: {cell: C1}}}]}
+            fork:
+              options:
+                - text: The hole keeps its row across a fold
+                  feedback: Across an upright fold it does. How does this fold run?
+                - text: "2 squares along to the fold, a turn, and 2 squares up"
+                  right: true
+                  feedback: "That’s it: across a slanting fold the way turns, and it is just as long."
+                - text: The hole makes a half turn with the sheet
+                  feedback: "Nothing turned round: one half lay down on the other."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: across a slanting fold the way turns, and it is just as long."
