@@ -272,6 +272,9 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
   - **the volunteer** — an adult who writes a sample on the samples page of `canvas` under a signed consent form;
   - **the eval-set organizer** — a maintainer of `modules`. The organizer accepts the form, gets the file, checks it and adds it;
   - **the module's author** adds their own samples themselves, under their own form.
+
+#### The path of a volunteer's sample
+
 - **The path of a volunteer's sample:**
   1. Before the first sample the organizer accepts the signed form (П-18). The form is `volunteer-form` of the text set `eval-set` in force, together with its notice `eval-set-notice`, and the organizer takes them from the legal part of a `spec` release, the file `legal-<version>.tar.gz`. The form lies outside the repositories — in the operator's private Cloud Storage bucket, under a prefix of its own, with the organizer's access, — and agents are not let near it (П-12). The organizer acts for the operator, ALT EdTech LLC, on its instructions: the controller of the samples and the forms is the operator. In the form:
      - the name, the signature, the date and the version of the text set;
@@ -289,6 +292,9 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
   5. The record of the form, outside the repository, gets the SHA-256 digest of the file. Under which form each sample was added the organizer knows, and the repository does not. The form and the record live as long as at least one sample under it is in the repository or in a released version of a module; a form without an added sample is erased 12 months after signing.
   6. The organizer puts the file into the module's `eval/` as `eval/<id>.json`, by the sample's ID, in a branch of the repository itself. The file's name is the sample's ID, and the organizer does not change the content: clause (c) of the DCO holds while the file is byte for byte the one the volunteer certified. The organizer signs off the commit with their own name under clause (c). The commit's author is the organizer too: the DCO check checks the sign-off against the author ([`dco.yml` of `.github` v0.1.15](https://github.com/altnovatrail/.github/blob/v0.1.15/.github/workflows/dco.yml)). Neither `Co-authored-by` nor the volunteer's data are in the commit's message, the branch's name or the pull request's text. If there are samples of several volunteers, they go in one commit, so that a commit does not show which files come from one person.
   7. The pull request passes CI and is merged with a merge commit. It does not change a package and gives no release: `eval/` is neither in the package nor in the release's `paths`. Once the file is added, the organizer erases its copy in the bucket at once: the file is public, and the copy adds nothing. A file not added is erased by the bucket's lifecycle rule 12 months after the upload, so the organizer adds a file while its form still lives.
+
+#### The path of an author's sample
+
 - **The path of an author's sample** — under their own form and without an organizer: the author is their own organizer. The samples page of `canvas` for the purpose «eval-набор» ("eval set") requires declaring that the consent form was signed and accepted by the organizer, and this purpose has no declarations of the author such as the measurement draft has. So the author signs the same form as a volunteer and accepts it themselves:
   1. **The form.** Before the first sample the author signs the volunteer's form of the text set in force (step 1 of the volunteer's path) and puts it where the volunteers' forms lie, with a record of the form (step 5). The form is the same proof of the license and of clause (a) of the DCO as a volunteer's.
   2. **The page.** The author takes the file `samples-page_v<X.Y.Z>.html` from a release of `canvas` in which the purpose «eval-набор» ("eval set") is open, and checks its signature: `just -f spec/justfile release-verify canvas v<X.Y.Z> samples-page_v<X.Y.Z>.html`, with the `SHA256SUMS` and the bundle of the same release beside it. The author opens the page from the file on the computer, in Firefox or Chrome: it does not go to the network. The page offers the tasks of the modules of the release of `modules` that its build names.
@@ -302,6 +308,9 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
   A session of Claude Code in this repository does not open the files of people's samples: `.claude/settings.json` forbids it to read `modules/*/eval/*`, except `synthetic-*.json`. The ban covers its tools for reading files and the Bash commands that name the file — `cat`, `head`, `sed` and others, — but not a program that opens files by itself, so a person's sample is in the working copy only while the author adds it. The session's work is CI's output: how many samples are in which module and whether they passed.
 
   An author without write access adds their samples as a volunteer.
+
+#### Synthetic samples and the checks before the merge
+
 - **Synthetic samples** are drawn by code from a seed: there is no person behind them, and they need no form. They are written by the recipe `just synthetic <module> <task>:<seed>...` in the devcontainer: it builds the module package with `module-kit build` at this commit and calls the generator of `canvas` of the exact version from the `toolchain` stage, and the generator writes `eval/synthetic-<seed>.json` with the source `modules` and the tag of the newest release of `modules`; a task that the generator does not draw the recipe names with the generator's reason. A synthetic sample, like any file that something other than the samples page of `canvas` wrote, writes `canvas_version` `0.0.0` and `text_set_version` `none`, and `sample-check` requires this of synthetic samples. CI draws each synthetic sample again with the same generator, with the tag from the file, and compares it with the whole file, except the version and the digest of the package, which the contracts text does not compare: a change of another task of the module does not touch the synthetic sample, and a change of its task is a refusal until the sample is redrawn. Which samples lie in `eval/` is the author's rule: a sample per pair "the task's primary skill × band", the task is the first by ID in the pair of those that the generator draws, the seeds are 1…N in the order of the pairs, skill, then band. A new sample takes the module's next free seed. It is added by the author or the organizer, like their own sample: by a commit from a branch of the repository, with their own DCO sign-off. Of the table, the rows about the fields, the schema and the PNG apply to it, and the rows about the form and the names do not.
 - **The checks before the merge:**
 
@@ -318,6 +327,9 @@ The CONTRIBUTING of `.github` does not accept volunteers' samples ([`CONTRIBUTIN
 
   - The checks without a key CI runs on any pull request, and from a fork too.
   - By hand — before the push: a sample that got into a branch is already published, and only GitHub Support can remove it from a pull request ([GitHub Docs, Removing sensitive data from a repository](https://github.com/github/docs/blob/e0b0c90/content/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository.md)). Before the check a sample may carry a name, so neither AI nor an agent looks at it (П-12).
+
+#### What leaves the eval set, and the eval runner
+
 - **What the eval set does not accept:**
   - a sample in a pull request from a volunteer or from a fork: such a pull request is not merged and is closed;
   - a sample that failed the check — and one corrected by the organizer too: erased strokes change the sample on which the markup stands;
