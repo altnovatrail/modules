@@ -1,0 +1,75 @@
+# A task of On your own of the lesson divisibility, written by hand on the widget kind sums, the
+# twin of the topic's task divisibility-muddy-kart: the widget draws the 7 and the 4 given between
+# two hidden digits, the tests of sharing by 5 and by 9 and the digits that are left, since all
+# four are different and the kind has no such condition, so 7740 cannot be laid there and one
+# number alone passes; the child may lay the digits for their own work before tapping a number
+# beside the sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until
+# then the touch is the pen's; nothing of it is checked. It writes no key of its scene: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it
+# is.
+id: divisibility-sums-muddy-kart
+statement:
+  - text: Ravi has a kart with a four-digit number on it. All four digits are different. Mud hides the first digit and the last one. The two digits in the middle are 7 and then 4. The whole number can be shared equally by 5. It can also be shared equally by 9. What is the number on the kart?
+givens:
+  - All four digits are different.
+  - The second digit is 7 and the third is 4.
+  - The number can be shared equally by 5.
+  - The number can be shared equally by 9.
+unknown: The number on the kart.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    number: {places: ["?", 7, 4, null], by: [5, 9]}
+    box: [0, 1, 2, 3, 5, 6, 8, 9]
+    goal: {largest: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1740", "2745", "5742", "7740", "9745"]
+        check:
+          kind: choice
+          key: "2745"
+          option_keys:
+            - {option: "1740", key: 1740}
+            - {option: "2745", key: 2745}
+            - {option: "5742", key: 5742}
+            - {option: "7740", key: 7740}
+            - {option: "9745", key: 9745}
+          trap_values:
+            - value: "7740"
+              trap: ignored-condition
+              text: Does any digit stand there twice?
+            - value: "5742"
+              trap: half-checked
+              text: Look at the last digit once more.
+            - value: "9745"
+              trap: stopped-early
+              text: Did you add all four digits?
+            - value: "1740"
+              trap: half-checked
+              text: Can nine share the sum of these digits?
+    simpler_case: A tent has a three-digit number, and its three digits are all different. The middle digit is 8. The number can be shared equally by 5, and it can be shared equally by 9 too. What is the number of the tent?
+leading_question: Which digits can stand at the end of a number that can be shared equally by 5?
+techniques:
+  - last-digit-first
+  - add-the-digits
+  - try
+class: share-with-none-left
+leak_phrases:
+  - "2745"
+  - two thousand seven hundred and forty-five
+  - "2, 7, 4 and 5"
+solution:
+  - text: "5 can share the number, so its last digit is 0 or 5. The middle digits make 7 + 4 = 11. 9 can share the number, so the sum of all four digits is 9, 18, 27 or 36. 9 is less than 11, so it is too small. 27 and 36 are too large, as even 9 + 7 + 4 + 5 is only 25. So the sum is 18, and the two hidden digits add up to 18 − 11 = 7. If the last digit is 0, the first one is 7. That makes 7740, but it has two 7s. If the last digit is 5, the first one is 2. That makes 2745, and all its digits are different. The number is 2745."
+  - picture: pictures/divisibility-muddy-kart-solution.png
+    alt: "An addition in columns, the units lined up on the right: 4 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 2. The 2nd number: 7. The 3rd number: 4. The 4th number: 5. The sum: 1, 8."
+    width: 162
+    height: 296
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 5

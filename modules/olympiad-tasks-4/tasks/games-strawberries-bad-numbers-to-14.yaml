@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.reference.json:
+# edit the source and build again, never this file.
+id: games-strawberries-bad-numbers-to-14
+statement:
+  - text: Idris and Petra play with this heap of strawberries, by the rule on the card. Both play as well as they can. Call a number of strawberries bad if the player whose turn it is cannot be sure to win from it. Which numbers from 1 to 14 are bad?
+  - picture: pictures/games-strawberries-bad-numbers-to-14.png
+    alt: A pile of 14 strawberries. A move takes 1, 2 or 3 strawberries from the pile. Whoever takes the last strawberry wins. Idris and Petra take turns; Idris moves first.
+    width: 413
+    height: 258
+unknown: The numbers of strawberries from which the player whose turn it is cannot be sure to win.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5, 9 and 13"
+          - "3, 6, 9 and 12"
+          - "1, 2 and 3"
+          - "4, 8 and 12"
+          - "4, 7, 10 and 13"
+        check:
+          kind: choice
+          key: "4, 8 and 12"
+          trap_values:
+            - value: "5, 9 and 13"
+              trap: off-by-one
+              text: Check the number just before your first number.
+            - value: "3, 6, 9 and 12"
+              trap: own-turn-only
+              text: Can a player win from your first number?
+            - value: "1, 2 and 3"
+              trap: reversed-relation
+              text: Who wins from these on their own turn?
+            - value: "4, 7, 10 and 13"
+              trap: own-turn-only
+              text: From your second number, try every move.
+    simpler_case: Gita and Tom take 1, 2, 3, 4 or 5 pens from a box in turn. Whoever takes the last pen wins. Both play as well as they can. What is the smallest number of pens from which the player whose turn it is cannot be sure to win?
+leading_question: From which small numbers can a player take everything and win at once?
+techniques:
+  - make-a-table
+  - work-backwards
+  - look-for-pattern
+leak_phrases:
+  - "4, 8 and 12"
+  - four, eight and twelve
+solution:
+  - text: Begin at the end of the game. From 1, 2 or 3 strawberries a player takes them all and wins, so these are good. From 4 every move leaves 3, 2 or 1, and the other player takes them all, so 4 is bad. From 5, 6 or 7 a player can leave 4 to the other, so these are good. From 8 every move leaves 7, 6 or 5, which are good for the other player, so 8 is bad. From 9, 10 or 11 a player can leave 8, so these are good. From 12 every move leaves 11, 10 or 9, so 12 is bad. From 13 or 14 a player can leave 12, so these are good. The bad numbers are 4, 8 and 12.
+  - picture: pictures/games-strawberries-bad-numbers-to-14-solution.png
+    alt: A pile of 4 strawberries. A move takes 1, 2 or 3 strawberries from the pile. Whoever takes the last strawberry wins. Petra and Idris take turns; Petra moves first.
+    width: 413
+    height: 204
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 2

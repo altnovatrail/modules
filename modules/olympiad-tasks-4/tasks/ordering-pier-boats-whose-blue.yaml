@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-pier-boats-whose-blue
+statement:
+  - text: "Four boats are tied in a row at a pier: a green, a yellow, a blue and a red one. Ali, Gita, Milo and Zola have one boat each. The blue boat is just to the left of the red boat. The blue boat is next to the yellow boat too. Gita's boat is somewhere to the right of the red boat. Zola's boat is next to the green boat. Milo's boat is not blue. Whose boat is blue?"
+givens:
+  - The blue boat is just to the left of the red boat
+  - The blue boat is next to the yellow boat
+  - Gita's boat is to the right of the red boat
+  - Zola's boat is next to the green boat
+  - Milo's boat is not blue
+unknown: Whose boat is blue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Milo
+          - Gita
+          - Zola
+          - Ali
+          - It cannot be told
+        check:
+          kind: choice
+          key: Ali
+          trap_values:
+            - value: Milo
+              trap: ignored-condition
+              text: Read the clue about Milo's boat again.
+            - value: Gita
+              trap: reversed-relation
+              text: Gita's boat is to the right of red.
+            - value: Zola
+              trap: one-clue-only
+              text: Which boat is next to the green one?
+            - value: It cannot be told
+              trap: tables-not-joined
+              text: Put the four colours in a row first.
+    simpler_case: "Three tents stand in a row: a green, an orange and a white one. Kim, Lou and Sid have one tent each. The orange tent is just to the left of the green tent. Sid's tent is to the right of the green tent. Kim's tent is not orange. Whose tent is orange?"
+leading_question: Which three boats must stand side by side?
+techniques:
+  - chain
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - the blue boat is Ali's
+  - Ali's boat is blue
+  - Ali has the blue boat
+solution:
+  - text: The blue boat has the red boat just to its right. The yellow boat is also next to the blue one, so it is just to its left. So yellow, blue and red stand together in this order, and green is at one end. Gita's boat is to the right of the red boat, so the red boat is not the last. So the order is yellow, blue, red, green. Gita's boat is the green one. Zola's boat is next to the green boat, so it is red. The blue boat belongs to Ali or Milo. Milo's boat is not blue. The blue boat is Ali's.
+  - picture: pictures/ordering-pier-boats-whose-blue-solution.png
+    alt: "Two tables side by side, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Ali, Gita, Milo, Zola. Above the columns of the left table, from the left: first, second, third, fourth. Above the columns of the right table, from the left: green, yellow, blue, red. Ali's row, from the left: in the left table a cross, a tick, a cross, a cross; in the right table a cross, a cross, a tick, a cross. Gita's row, from the left: in the left table a cross, a cross, a cross, a tick; in the right table a tick, a cross, a cross, a cross. Milo's row, from the left: in the left table a tick, a cross, a cross, a cross; in the right table a cross, a tick, a cross, a cross. Zola's row, from the left: in the left table a cross, a cross, a tick, a cross; in the right table a cross, a cross, a cross, a tick."
+    width: 637
+    height: 352
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 4

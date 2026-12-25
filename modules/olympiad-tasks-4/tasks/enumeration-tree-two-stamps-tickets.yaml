@@ -1,0 +1,73 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-two-stamps-tickets, whose words it keeps:
+# the widget draws the two stamps and the first digits they print, and keeps the rows of the 2's
+# branch for the pen. It has no option and no move, so a touch on the sheet goes to the pen, and
+# nothing of the child's drawing is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-two-stamps-tickets
+statement:
+  - text: "Rafe has only two rubber stamps, a 2 and a 7. On every ticket he stamps a four-digit number. The same digit may stand more than once, even in all four places. No two tickets have the same number. How many tickets can he make?"
+givens:
+  - "The two stamps are 2 and 7."
+  - "A number has four digits."
+  - "A digit may stand more than once."
+  - "No two tickets have the same number."
+unknown: "How many different four-digit numbers the two stamps can make."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      two: {card: 2}
+      seven: {card: 7}
+    from: [two, seven]
+    pick: 4
+    repeat: true
+    ways: lists
+    grows: [two, two.two, two.two.two, two.two.seven, two.seven, two.seven.two, two.seven.seven]
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["8", "6", "4", "16", "14"]
+        check:
+          kind: choice
+          key: "16"
+          option_keys:
+            - {option: "8", key: 8}
+            - {option: "6", key: 6}
+            - {option: "4", key: 4}
+            - {option: "16", key: 16}
+            - {option: "14", key: 14}
+          trap_values:
+            - value: "8"
+              trap: wrong-operation
+              text: "Each choice goes with each. Do not add."
+            - value: "6"
+              trap: ignored-condition
+              text: "One digit may stand more often."
+            - value: "4"
+              trap: stopped-early
+              text: "There are more places to fill."
+            - value: "14"
+              trap: missed-case
+              text: "All the digits may be the same too."
+    simpler_case: "Two flags hang on a pole, one above the other. Each flag is red, blue or green, and both may have the same colour. In how many different ways can the two flags look?"
+leading_question: "The first digit is on the ticket. Which digits can come second?"
+techniques: [grow-a-tree, draw, list-in-order]
+class: count-the-ways
+leak_phrases:
+  - "16 tickets"
+  - "sixteen tickets"
+  - "2 × 2 × 2 × 2"
+solution:
+  - text: "Think of four empty places. In the first place he can stamp a 2 or a 7: 2 choices. In the second place he again has 2 choices, whatever stands first. It is the same in the third and in the fourth place. 2 × 2 × 2 × 2 = 16. The picture shows the 8 numbers that start with 2. Another 8 start with 7. He can make 16 tickets."
+  - picture: pictures/enumeration-two-stamps-tickets-solution.png
+    alt: 'A tree diagram growing to the right from "2" at the left; lines join each node to the nodes to the right of it. To the right of "2" in column 1: "2", "7". To the right of "2" in column 2: "2", "7". To the right of "7" in column 2: "2", "7". To the right of the first "2" from the top in column 3: "2", "7". To the right of the first "7" from the top in column 3: "2", "7". To the right of the second "2" from the top in column 3: "2", "7". To the right of the second "7" from the top in column 3: "2", "7".'
+    width: 338
+    height: 380
+skills: {primary: [enumeration]}
+band: grade-4
+difficulty: 2

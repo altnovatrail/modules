@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.reference.json:
+# edit the source and build again, never this file.
+id: working-backwards-robot-bolts-workshop-day
+statement:
+  - text: A robot has a box of bolts for a workshop. In the morning it hands out half of its bolts, and then 4 more. In the afternoon it hands out a quarter of the bolts still in the box, and then 3 more. In the evening 27 bolts are left in the box. How many bolts were in the box at the start of the day?
+givens:
+  - "Morning: half of the bolts, then 4 more"
+  - "Afternoon: a quarter of the rest, then 3 more"
+  - "27 bolts are left in the evening"
+unknown: How many bolts were in the box at the start of the day.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "88"
+          units:
+            - bolt
+            - bolts
+          trap_values:
+            - value: "248"
+              trap: went-for-stayed
+              text: Which part stayed when a quarter went out?
+            - value: "40"
+              trap: stopped-early
+              text: The robot handed out bolts that morning too.
+            - value: "84"
+              trap: half-and-more-swapped
+              text: The extra bolts come back before you double.
+            - value: "80"
+              trap: skipped-a-step
+              text: Some extra bolts must still come back.
+    simpler_case: Joss has some stamps. He gives a third of them to his sister, and then 2 more. Now he has 10 stamps. How many stamps did he have at first?
+leading_question: Which bolts did the robot hand out last of all?
+techniques:
+  - work-backwards
+  - draw-bars
+  - try
+leak_phrases:
+  - "88 bolts"
+  - eighty-eight
+solution:
+  - text: "Go back from the evening. The 3 bolts went out last, so they come back first: 27 + 3 = 30. A quarter had gone out, so these 30 bolts are three quarters. One quarter is 30 ÷ 3 = 10, and four quarters are 4 × 10 = 40. So 40 bolts were in the box at noon. Now undo the morning. The 4 bolts come back first: 40 + 4 = 44. That is the half that stayed, so double it: 44 × 2 = 88. Check: 88, 44, 40, then 10 go out and 30 stay, then 27. At the start of the day 88 bolts were in the box."
+  - picture: pictures/working-backwards-robot-bolts-workshop-day-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 88 goes in; first a box that divides by 2 (÷2), and the tile after it shows 44; then a box that takes away 4 (−4), and the tile after it shows 40; then a box that divides by 4 (÷4), and the tile after it shows 10; then a box that multiplies by 3 (×3), and the tile after it shows 30; then a box that takes away 3 (−3); 27 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 534
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 4

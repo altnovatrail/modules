@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-actors-long-mirror
+statement:
+  - text: "Some actors dress up in front of a long mirror. The clock on the wall behind them loses 45 seconds each hour. It was set right at 7:00 this morning. Now it is afternoon. The picture shows how the clock looks in the mirror. What is the real time?"
+  - picture: pictures/clocks-actors-long-mirror.png
+    alt: "A clock with only the numbers 12, 3, 6 and 9, seen in a mirror: its numbers are drawn back to front, 12 at the top, 3 on the left, 6 at the bottom and 9 on the right; the minute hand points between 1 and 2, at minute 6, the hour hand is between 9 and 10, the places named as on an ordinary clock."
+    width: 196
+    height: 202
+givens:
+  - The clock loses 45 seconds each hour
+  - "It was set right at 7:00 this morning"
+  - The clock is seen in a mirror
+unknown: The real time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3:12"
+          - "2:54"
+          - "2:48"
+          - "3:00"
+          - "2:57"
+        check:
+          kind: choice
+          key: "3:00"
+          trap_values:
+            - value: "3:12"
+              trap: misread-hands
+              text: Turn the long hand round as well.
+            - value: "2:54"
+              trap: stopped-early
+              text: The clock itself goes wrong as well.
+            - value: "2:48"
+              trap: reversed-relation
+              text: A clock that loses is behind.
+            - value: "2:57"
+              trap: hour-as-hundred
+              text: A minute has sixty seconds, not a hundred.
+    simpler_case: "A clock with no numbers on its face loses 30 seconds each hour. It was set right at 12:00 noon. Later that afternoon it looks like 8:02 in a mirror. What is the real time?"
+leading_question: Is this clock ahead of the real time or behind it?
+techniques:
+  - draw
+  - make-a-table
+leak_phrases:
+  - "3:00"
+  - "3 o'clock"
+  - three o'clock
+  - "6 minutes"
+  - six minutes
+solution:
+  - text: "A mirror swaps left and right, so turn the clock the right way round. Then the short hand is just before the 3, and the long hand is 6 minutes before the 12. So the clock shows 2:54. From 7:00 in the morning to 2:54 is nearly 8 hours. The clock loses less than a minute each hour, so it is only a few minutes slow. In 8 hours it loses 8 × 45 = 360 seconds, and 360 ÷ 60 = 6 minutes. 6 minutes after 2:54 is 3:00, and that is just 8 hours after 7:00. The real time is 3:00."
+  - picture: pictures/clocks-actors-long-mirror-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Clock: the minute hand points between 10 and 11, at minute 54, the hour hand is between 2 and 3. Clock Real: the minute hand points at 12, the hour hand points at 3."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 4

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/equal-groups.reference.json:
+# edit the source and build again, never this file.
+id: equal-groups-bells-for-goats
+statement:
+  - text: Kofi has 19 goats and wants one bell for each goat. The shop sells bells only in these two packs, and no pack may be opened. Kofi buys exactly 19 bells. What is the least number of coins he can pay?
+  - picture: pictures/equal-groups-bells-for-goats.png
+    alt: "Goods on a shelf, each with a price tag: 3 bells together: price 75; 4 bells together: price 120."
+    width: 376
+    height: 138
+givens:
+  - Kofi buys exactly 19 bells
+  - No pack may be opened
+unknown: The least number of coins Kofi can pay for exactly 19 bells.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "495"
+          trap_values:
+            - value: "555"
+              trap: first-found-not-best
+              text: These packs fit. Is there a cheaper way?
+            - value: "475"
+              trap: rest-left-out
+              text: Can cheap packs alone make exactly that many?
+            - value: "25"
+              trap: stopped-early
+              text: That is one bell. He needs many more.
+            - value: "525"
+              trap: rest-left-out
+              text: That buys more bells than there are goats.
+    simpler_case: A baker sells rolls only in closed bags. A bag of 2 rolls costs 20 coins, and a bag of 3 rolls costs 36 coins. Ana wants exactly 9 rolls. What is the least number of coins she can pay?
+leading_question: Does a tag show the price of one bell or of the whole pack?
+techniques:
+  - one-first
+  - try
+  - make-a-table
+leak_phrases:
+  - "495 coins"
+  - four hundred and ninety-five
+solution:
+  - text: "In the pack of 3 one bell costs 75 ÷ 3 = 25 coins. In the pack of 4 one bell costs 120 ÷ 4 = 30 coins. So Kofi wants as few packs of 4 as he can. Packs of 3 alone do not make 19: 6 packs hold 18 bells, and 7 packs hold 21. He needs at least one pack of 4. Then 19 − 4 = 15 bells are left, and 5 packs of 3 hold exactly 15. They cost 5 × 75 = 375 coins, and 375 + 120 = 495. More packs of 4 would only cost more. The least he can pay is 495 coins."
+  - picture: pictures/equal-groups-bells-for-goats-solution.png
+    alt: A bar model of 1 bar, drawn to scale, lying across from the left. The bar holds a yellow part marked 75, a yellow part marked 75, a yellow part marked 75, a yellow part marked 75, a yellow part marked 75 and a blue part marked 120, in that order. A brace above spans the first to the fifth parts of the bar and shows 375. A brace below spans all of the bar and shows 495.
+    width: 544
+    height: 128
+skills:
+  primary:
+    - equal-groups
+band: grade-4
+difficulty: 3

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-bears-in-a-parade-row
+statement:
+  - text: Four bears stand in a row for a parade. Each bear says one true thing and one false thing. Left and right are as you see them in the picture. Which bear has the flag?
+  - picture: pictures/true-and-false-bears-in-a-parade-row.png
+    alt: "4 animals in a row, left to right: Obi, a bear; Pip, a bear; Rok, a bear; Dot, a bear. One of them has the flag. Each one says two things: one is true, one is false. Obi says: \"Rok has the flag. A neighbour of mine has the flag.\" Pip says: \"I have the flag. Someone to the left of me has the flag.\" Rok says: \"Pip has the flag. Someone to the right of me has the flag.\" Dot says: \"Rok has the flag. Someone to the left of me has the flag.\" Left and right are as the picture shows them; \"someone to the left of me\" and \"someone to the right of me\" mean any one on that side in the same row."
+    width: 424
+    height: 432
+unknown: Which bear has the flag.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Obi
+          - Pip
+          - Rok
+          - Dot
+          - It cannot be told
+        check:
+          kind: choice
+          key: Pip
+          trap_values:
+            - value: Obi
+              trap: rule-unchecked
+              text: Is anything that Obi says true then?
+            - value: Rok
+              trap: trusted-a-liar
+              text: Is anything that Dot says false then?
+            - value: Dot
+              trap: one-clue-only
+              text: Rok's words allow it. Now read Obi's words.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Put the words of Obi and Dot together.
+    simpler_case: "Three ducks stand in a row from left to right: Ann, then Ben, then Lev. One of them has a drum. Ben says two things: someone to the left of him has the drum, and a neighbour of his has the drum. One of the two is true, and the other is false. Who has the drum?"
+leading_question: Suppose Rok has the flag. Which of Dot's sentences are true then?
+techniques:
+  - suppose-and-check
+  - mark-off
+leak_phrases:
+  - Pip is the bear with the flag
+  - the flag is with Pip
+  - the second bear has it
+solution:
+  - text: "Start with Obi. He stands at the left end, so his only neighbour is Pip. He says that Rok has the flag and that a neighbour of his has it. One of these is true, so Rok or Pip has the flag. Suppose it is Rok. Then Dot is right twice: Rok has the flag, and Rok stands to the left of Dot. But one of Dot's sentences must be false. So Rok does not have it, and Pip does. Check it. Obi: Rok has it, false; a neighbour has it, true. Pip: \"I have the flag\", true; someone to the left has it, false. Rok: Pip has it, true; someone to the right has it, false. Dot: Rok has it, false; someone to the left has it, true. Pip has the flag."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 3

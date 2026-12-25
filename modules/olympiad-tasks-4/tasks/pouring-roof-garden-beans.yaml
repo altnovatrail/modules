@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-roof-garden-beans
+statement:
+  - text: Siti gets water ready for the beans in her roof garden. At first the jug and the bucket are empty. The arrows show her four moves, one in each row, from the top down. She always pours until one is empty or the other is full. How many litres are in jug A at the end?
+  - picture: pictures/pouring-roof-garden-beans.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 9 l; B, a bucket that holds 14 l. At the start, A is empty and B is empty. Step 1: an arrow from the tap into B; after it, A shows a question mark instead of its level and B shows a question mark instead of its level. Step 2: an arrow from B into A; after it, A shows a question mark instead of its level and B shows a question mark instead of its level. Step 3: an arrow from A into the sink; after it, A shows a question mark instead of its level and B shows a question mark instead of its level. Step 4: an arrow from B into A; after it, A shows a question mark instead of its level and B shows a question mark instead of its level."
+    width: 325
+    height: 673
+givens:
+  - Jug A and bucket B are empty at first
+  - A pour ends when one is empty or the other is full
+unknown: How many litres jug A holds after the four moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "0"
+              trap: wrong-jug-emptied
+              text: That is what bucket B holds then.
+            - value: "7"
+              trap: guessed-half-full
+              text: She never stops halfway. What was left?
+            - value: "9"
+              trap: poured-past-full
+              text: Was that much still in the bucket?
+            - value: "14"
+              trap: ignored-condition
+              text: Can jug A hold that much?
+    simpler_case: Lin has a full box of 12 chalks. She fills an empty tin from the box, and the tin holds 8 chalks. She gives the 8 chalks to her class. Then she puts the rest of the box into the tin. How many chalks are in the tin now?
+leading_question: How much water is in the bucket after the first arrow?
+techniques:
+  - log-moves
+  - draw
+leak_phrases:
+  - "5 litres"
+  - five litres
+  - "14 − 9"
+solution:
+  - text: "Write a line after every move. First, the tap fills bucket B, so it holds 14 litres. Next, jug A is filled from the bucket. It takes 9 litres, and 14 − 9 = 5 litres stay in the bucket. Then jug A is emptied into the sink, and the 5 litres in the bucket do not change. Last, the bucket is poured into jug A. The jug has room for 9 litres, so all 5 litres go in. Jug A holds 5 litres at the end."
+  - picture: pictures/pouring-roof-garden-beans-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 9 l; B, a bucket that holds 14 l; the amount in each is written on it. At the start, A is empty and B is empty. Step 1: an arrow from the tap into B; after it, A is empty and B is full with 14 l. Step 2: an arrow from B into A; after it, A is full with 9 l and B holds 5 l. Step 3: an arrow from A into the sink; after it, A is empty and B holds 5 l. Step 4: an arrow from B into A; after it, A holds 5 l and B is empty."
+    width: 325
+    height: 673
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 1

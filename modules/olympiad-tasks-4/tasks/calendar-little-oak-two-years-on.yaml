@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-little-oak-two-years-on
+statement:
+  - text: Ivy planted a little oak tree on Sunday 21 May. The next year was a leap year, and the year after it was not. Ivy measured the tree on 21 May of that third year. On which day of the week did she measure it?
+givens:
+  - Ivy planted the tree on Sunday 21 May
+  - The next year was a leap year
+  - She measured it on 21 May of the third year
+unknown: The day of the week when Ivy measured the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sunday
+          - Tuesday
+          - Saturday
+          - Thursday
+          - Wednesday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Is a year only whole weeks?
+            - value: Tuesday
+              trap: leap-day-forgotten
+              text: Look for the leap day between them.
+            - value: Saturday
+              trap: quotient-for-rest
+              text: Go on by the days left, not weeks.
+            - value: Thursday
+              trap: reversed-relation
+              text: She measured it later. Go on.
+    simpler_case: Otto got a puppy on Saturday 3 April. The next year was a leap year. On which day of the week was 3 April in that leap year?
+leading_question: How many times did 21 May come round after the day Ivy planted the tree?
+techniques:
+  - whole-parts-off
+  - look-for-pattern
+leak_phrases:
+  - on Wednesday
+  - on a Wednesday
+  - was a Wednesday
+solution:
+  - text: Go one year at a time. From 21 May of the first year to 21 May of the leap year, 29 February goes by. That is 366 days, or 52 whole weeks and 2 days, so the weekday moves 2 days on, from Sunday to Tuesday. From 21 May of the leap year to 21 May of the third year there is no 29 February. That is 365 days, or 52 whole weeks and 1 day, so the weekday moves 1 day on, from Tuesday to Wednesday. Ivy measured the tree on a Wednesday.
+  - picture: pictures/calendar-little-oak-two-years-on-solution.png
+    alt: "3 torn-off calendar sheets in a row. Sheet 1: May, 21, Sunday. Sheet 2: May, 21, Tuesday. Sheet 3: May, 21, Wednesday."
+    width: 480
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 4

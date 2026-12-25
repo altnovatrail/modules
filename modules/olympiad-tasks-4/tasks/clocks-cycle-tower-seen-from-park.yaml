@@ -1,0 +1,72 @@
+# A task of On your own of the lesson clocks, written by hand on the widget kind cycle, the twin of
+# the topic's task clocks-tower-seen-from-park, whose words it keeps: the widget draws the tower's
+# clock at 3:30 on a face of marks alone, behind the real time. The table is the child's own, drawn
+# with the pen, which nothing checks, and the answer is an option tapped beside the sheet. The clock
+# turns by an hour or by five minutes once a touch on a task of a choice reaches the widget. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: clocks-cycle-tower-seen-from-park
+statement:
+  - text: "The clock on a tower loses 8 minutes each hour. Femi climbs up and sets it right at 9:00 in the morning. In the afternoon of the same day, he looks up at it from the park. The picture shows what the tower clock shows then. What is the real time?"
+givens:
+  - "The tower clock loses 8 minutes each hour"
+  - "It is set right at 9:00 in the morning"
+unknown: "The real time when Femi looks up from the park."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: ticks
+      clocks:
+        - {id: A, time: "3:30"}
+      rows: [[A]]
+    operations:
+      hop: {clocks: [A], minutes: [60, 5]}
+    goal: {later: {from: A, minutes: [60]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["4:22", "3:38", "4:30", "4:26", "2:38"]
+        check:
+          kind: choice
+          key: "4:30"
+          option_keys:
+            - {option: "4:22", key: [4, 22]}
+            - {option: "3:38", key: [3, 38]}
+            - {option: "4:30", key: [4, 30]}
+            - {option: "4:26", key: [4, 26]}
+            - {option: "2:38", key: [2, 38]}
+          trap_values:
+            - value: "4:22"
+              trap: stopped-early
+              text: "The tower's hours are not real hours."
+            - value: "3:38"
+              trap: drift-once
+              text: "It loses minutes in every hour, not once."
+            - value: "4:26"
+              trap: stopped-early
+              text: "It goes slow in the last part too."
+            - value: "2:38"
+              trap: reversed-relation
+              text: "A slow clock is behind the real time."
+    simpler_case: "A desk clock loses 10 minutes each hour. Rosa sets it right at 1:00. Now, on the same afternoon, it shows 5:10. What is the real time?"
+leading_question: "What does the tower clock show when it is really 10:00, one hour after it was right?"
+techniques: [make-a-table]
+class: count-on-the-clock
+leak_phrases:
+  - "4:30"
+  - "half past 4"
+  - "half past four"
+solution:
+  - text: "Make a table of the real time and the tower clock. At 4:00, after 7 hours, the tower clock has lost 7 × 8 = 56 minutes, so it shows 3:04. At 5:00 it has lost 8 × 8 = 64 minutes, so it shows 3:56. The picture shows 3:30, so the real time is between 4:00 and 5:00. In one real hour the hands of the tower clock go only 60 − 8 = 52 minutes. From 3:04 to 3:30 is 26 minutes, and that is half of 52. So half an hour has gone since 4:00. The real time is 4:30."
+  - picture: pictures/clocks-tower-seen-from-park-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 12, the hour hand points at 4. Clock Tower: the minute hand points between 12 and 1, at minute 4, the hour hand is between 3 and 4. Clock Real: the minute hand points at 6, the hour hand is halfway between 4 and 5. Clock Tower: the minute hand points at 6, the hour hand is halfway between 3 and 4."
+    width: 376
+    height: 454
+skills:
+  primary: [clocks]
+band: grade-4
+difficulty: 5

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-hourglass-chests-or-one-false
+statement:
+  - text: Somebody hid an hourglass in a chest and put up four signs. Which chest should you open?
+  - picture: pictures/true-and-false-hourglass-chests-or-one-false.png
+    alt: "4 chests in a row, left to right: chest 1; chest 2; chest 3; chest 4. One chest hides the hourglass. Exactly one sign is false. The sign on chest 1 says: \"The hourglass is in chest 2 or in chest 3.\" The sign on chest 2 says: \"The hourglass is not here.\" The sign on chest 3 says: \"The hourglass is here.\" The sign on chest 4 says: \"The hourglass is not in chest 3.\""
+    width: 424
+    height: 349
+unknown: Which chest the hourglass is in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "1"
+              trap: rule-unchecked
+              text: How many signs would be false then?
+            - value: "2"
+              trap: one-clue-only
+              text: "The sign with \"or\" allows it. Read on."
+            - value: "4"
+              trap: rule-unchecked
+              text: Count the false signs with it there.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Two of the signs say opposite things.
+    simpler_case: A lemon is in a red, a blue or a green bag. The red bag's note says that the lemon is in the red bag. The blue bag's note says that the lemon is not in the red bag. The green bag's note says that the lemon is in the green bag. Exactly one note is false. Where is the lemon?
+leading_question: Are there two signs that cannot both be true?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - chest 3 hides the hourglass
+  - open the third chest
+  - open chest 3
+  - sign 4 is the false one
+solution:
+  - text: "Signs 3 and 4 say opposite things. Sign 3 says that the hourglass is in chest 3, and sign 4 says that it is not. So one of them is true and the other is false. Only one sign is false, so signs 1 and 2 must both be true. Sign 1 says that the hourglass is in chest 2 or in chest 3. Sign 2 says that it is not in chest 2. So it is in chest 3. Check it: signs 1, 2 and 3 are true, and only sign 4 is false. The hourglass is in chest 3."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 1

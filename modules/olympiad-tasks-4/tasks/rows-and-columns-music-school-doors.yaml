@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-music-school-doors
+statement:
+  - text: A music school has 16 practice rooms. Every door gets a picture of a drum, a bell, a trumpet or a guitar. Each row and each column of doors has all four pictures. Each block with thick lines has all four too. Which picture goes on the door with the question mark?
+  - picture: pictures/rows-and-columns-music-school-doors.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: a drum, a bell, empty, ?. Row 4 from the left: a guitar, empty, empty, empty. Thick lines divide the grid into 4 regions: (1, 1), (1, 2), (1, 3) and (2, 2); (1, 4), (2, 3), (2, 4) and (3, 4); (2, 1), (3, 1), (3, 2) and (4, 1); (3, 3), (4, 2), (4, 3) and (4, 4)."
+    width: 302
+    height: 302
+givens:
+  - Each row and each column has all four pictures
+  - Each block with thick lines has all four pictures
+unknown: The picture on the door with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Guitar
+          - Drum
+          - It cannot be told
+          - Bell
+          - Trumpet
+        check:
+          kind: choice
+          key: Trumpet
+          trap_values:
+            - value: Guitar
+              trap: half-checked
+              text: The block beside needs that picture itself.
+            - value: Drum
+              trap: ignored-condition
+              text: That picture is in this row already.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Look first at the block along the bottom.
+            - value: Bell
+              trap: ignored-condition
+              text: This row has one of those already.
+    simpler_case: A hat, a scarf, a coat and a bag hang on four pegs, one on each. The bag is on the first peg. The scarf is on the second peg. The coat is not on the third peg. What hangs on the third peg?
+leading_question: Which pictures does the third row still need?
+techniques:
+  - start-where-one-fits
+  - mark-off
+leak_phrases:
+  - the trumpet goes
+  - needs a trumpet
+solution:
+  - text: Look at the block with three doors in the bottom row. It needs a guitar. The bottom row has its guitar on the first door. So the guitar of this block goes on its only door in the third row. That door is just left of the question mark. Now the third row has a drum, a bell and a guitar. It still needs a trumpet, so the trumpet goes at the question mark.
+  - picture: pictures/rows-and-columns-music-school-doors-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: a bell, a guitar, a trumpet, a drum. Row 2 from the left: a trumpet, a drum, a bell, a guitar. Row 3 from the left: a drum, a bell, a guitar, a trumpet. Row 4 from the left: a guitar, a trumpet, a drum, a bell. Thick lines divide the grid into 4 regions: (1, 1), (1, 2), (1, 3) and (2, 2); (1, 4), (2, 3), (2, 4) and (3, 4); (2, 1), (3, 1), (3, 2) and (4, 1); (3, 3), (4, 2), (4, 3) and (4, 4)."
+    width: 302
+    height: 302
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 1

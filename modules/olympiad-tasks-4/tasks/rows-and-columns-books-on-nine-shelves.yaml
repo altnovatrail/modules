@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-books-on-nine-shelves
+statement:
+  - text: "A bookcase has nine shelves, three in each row and three in each column. You can take any row, any column or either diagonal: the three shelves always have equally many books. Bilal has counted three of the shelves. How many books are on the shelf with the question mark?"
+  - picture: pictures/rows-and-columns-books-on-nine-shelves.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 95, empty, empty. Row 2, from left to right: 26, 67, empty. Row 3, from left to right: ?, empty, empty."
+    width: 198
+    height: 198
+givens:
+  - The three shelves of any row, any column and either diagonal have equally many books
+unknown: The number of books on the shelf with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "80"
+          units:
+            - book
+            - books
+          trap_values:
+            - value: "121"
+              trap: stopped-early
+              text: That is the two shelves above it together.
+            - value: "54"
+              trap: wrong-part
+              text: That is the other end of its diagonal.
+            - value: "201"
+              trap: stopped-early
+              text: That is a whole line of shelves.
+            - value: "39"
+              trap: wrong-part
+              text: That is the corner to the far right.
+    simpler_case: Three red bags have 8 nuts each. Together they hold as many nuts as a green bag, a blue bag and a white bag together. The green bag has 5 nuts and the blue bag has 12. How many nuts are in the white bag?
+leading_question: Which lines go through the shelf in the middle?
+techniques:
+  - cross-out-the-same
+  - chain
+leak_phrases:
+  - "201 − 121"
+  - "80 books"
+  - eighty
+solution:
+  - text: "Four lines go through the middle shelf. Together they have all nine shelves once and the middle one three times more. All nine shelves once are three lines. So four lines are as much as three lines and three middle shelves. Take three lines away on both sides. One line is as much as three middle shelves, and 3 × 67 = 201. The left column has 95 + 26 = 121 books on two shelves. 201 − 121 = 80, so 80 books are on the shelf with the question mark."
+  - picture: pictures/rows-and-columns-books-on-nine-shelves-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 95, 52, 54. Row 2, from left to right: 26, 67, 108. Row 3, from left to right: 80, 82, 39."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 4

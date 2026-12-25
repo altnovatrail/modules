@@ -1,0 +1,73 @@
+# A task of On your own of the lesson matchsticks, written by hand on the widget kind dots, the twin
+# of the topic's task matchsticks-puppet-race-points, whose words it keeps: the widget lays its sum,
+# where one stick moves inside each of two digits, and plays no move. The sums to choose from
+# stand in the scene for the solver alone: on a task the widget leaves them to the buttons beside
+# the sheet. The child writes with the pen for their own work, which nothing checks, and taps the
+# answer. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: matchsticks-dots-puppet-race-points
+statement:
+  - text: "At a puppet race the points are laid with sticks. The sum on the board is false. Two of its digits are wrong. In each of these two digits one stick lies in a wrong place. Someone puts both sticks right, and each stays in its own digit. Which true sum is on the board then?"
+givens:
+  - "Two digits are wrong."
+  - "Each stick stays in its own digit."
+unknown: "The true sum after one stick moves inside each of two digits."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    text: "28-10=22"
+    box: [{id: a, sum: "38-19=22"}, {id: b, sum: "38-16=22"}, {id: c, sum: "38-10=28"}, {id: d, sum: "38-10=23"}, {id: e, sum: "28-16=12"}]
+    goal: {move-two: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "38 − 19 = 22"
+          - "38 − 16 = 22"
+          - "38 − 10 = 28"
+          - "38 − 10 = 23"
+          - "28 − 16 = 12"
+        check:
+          kind: choice
+          key: "38 − 16 = 22"
+          option_keys:
+            - {option: "38 − 19 = 22", key: [box-a]}
+            - {option: "38 − 16 = 22", key: [box-b]}
+            - {option: "38 − 10 = 28", key: [box-c]}
+            - {option: "38 − 10 = 23", key: [box-d]}
+            - {option: "28 − 16 = 12", key: [box-e]}
+          trap_values:
+            - value: "38 − 19 = 22"
+              trap: half-checked
+              text: "Two sticks moved. Now work it out."
+            - value: "38 − 10 = 28"
+              trap: wrong-number-moved
+              text: "Count the sticks in the last digit."
+            - value: "38 − 10 = 23"
+              trap: half-checked
+              text: "The sticks fit. Now check the last digits."
+            - value: "28 − 16 = 12"
+              trap: wrong-number-moved
+              text: "Which digit lost sticks, and how many?"
+    simpler_case: "Kian laid 3 + 2 = 2 with sticks, but it is false. He moves two sticks inside one digit, and it is true. Which sum has he now?"
+leading_question: "What is 28 − 10, and how far is it from the number on the right?"
+techniques: [spare-stick-first, list-in-order, try]
+class: lay-the-sticks
+leak_phrases:
+  - "38 − 16"
+  - "38 minus 16"
+  - "10 becomes 16"
+  - "28 becomes 38"
+solution:
+  - text: "28 − 10 = 18, but the sum says 22. That is 4 more. Let one stick move inside the first 2: from the lower left to the lower right. The 2 is then a 3, and 38 − 10 = 28. Now that is 6 more than 22, so the second number must grow by 6. A 0 is a 6 when its upper right stick goes to the middle. So 10 becomes 16. 38 − 16 = 22 is true, and one stick moved in each of two digits."
+  - picture: pictures/matchsticks-puppet-race-points-solution.png
+    alt: "Matches laid out as 38 − 16 = 22, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; 8: top, upper left, upper right, middle, lower left, lower right, bottom; −: one match across; 1: upper right, lower right; 6: top, upper left, middle, lower left, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 2: top, upper right, middle, lower left, bottom. Coloured matches: red at the lower right of the 3, the 1st symbol; red at the middle of the 6, the 5th symbol. Empty places drawn dashed, with no match in them: the lower left of the 3, the 1st symbol; the upper right of the 6, the 5th symbol."
+    width: 600
+    height: 140
+skills:
+  primary: [matchsticks]
+band: grade-4
+difficulty: 2

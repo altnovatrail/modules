@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-soup-table-either-way
+statement:
+  - text: "Six friends eat soup at a round table with six seats: Aiko, Chen, Leila, Olu, Rita and Tariq. Aiko sits opposite Leila. Olu does not sit next to Leila. Chen sits next to Rita. Chen does not sit opposite Olu. Who sits right after Leila, going clockwise?"
+givens:
+  - Aiko sits opposite Leila
+  - Olu does not sit next to Leila
+  - Chen sits next to Rita
+  - Chen does not sit opposite Olu
+unknown: Who sits right after Leila, going clockwise.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Rita
+          - Olu
+          - It cannot be told
+          - Tariq
+          - Chen
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Rita
+              trap: guessed-undecided
+              text: Can Tariq sit there too?
+            - value: Olu
+              trap: ignored-condition
+              text: Read the clue about Olu and Leila again.
+            - value: Tariq
+              trap: guessed-undecided
+              text: Can Rita sit there too?
+            - value: Chen
+              trap: ignored-condition
+              text: Who sits opposite Chen then?
+    simpler_case: "Four cups stand in a ring round a teapot: a blue, a green, a red and a white one. The red cup stands opposite the blue cup. The green cup can stand in two places. Which cup stands opposite the green cup?"
+leading_question: Which friend can you seat as soon as Leila has a seat?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - cannot be told
+  - keeps every clue too
+  - Rita or Tariq
+solution:
+  - text: Number the seats clockwise, with Leila in seat 1. Aiko is opposite, in seat 4. Olu is not next to Leila, so Olu has seat 3 or seat 5. Try seat 3. Chen and Rita sit side by side, so they have seats 5 and 6, and Tariq has seat 2. Chen is not opposite Olu, so Chen has seat 5 and Rita seat 6. This keeps every clue, and Tariq sits right after Leila. Now try seat 5 for Olu. Then Chen and Rita have seats 2 and 3, and Tariq has seat 6. Chen is not opposite Olu, so Chen has seat 3 and Rita has seat 2. This keeps every clue too, and Rita sits right after Leila. So it cannot be told.
+  - picture: pictures/ordering-soup-table-either-way-solution.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Leila, a girl; a question mark; a question mark; Aiko, a girl; a question mark; a question mark."
+    width: 234
+    height: 302
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 4

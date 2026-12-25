@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-coins-with-less-chocolate
+statement:
+  - text: Sela has 25 chocolate coins. One of them has less chocolate inside, so it is a little lighter. The rest all weigh the same. The picture shows her first weighing, and 9 coins lie beside the balance. She must be sure to find the lighter coin, whatever the balance shows next. What is the smallest number of further weighings that is enough?
+  - picture: pictures/weighings-coins-with-less-chocolate.png
+    alt: "A balance: on the left pan 8 coins, on the right pan 8 coins; the left pan is lower."
+    width: 495
+    height: 291
+givens:
+  - "25 coins"
+  - one coin is a little lighter
+  - one weighing is made already
+unknown: The smallest number of further weighings that is sure to find the lighter coin.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - weighing
+            - weighings
+          trap_values:
+            - value: "4"
+              trap: first-found-not-best
+              text: A pan can hold more than one coin.
+            - value: "3"
+              trap: two-heaps-only
+              text: Can some coins stay beside the balance?
+            - value: "8"
+              trap: stopped-early
+              text: Count the weighings, not the coins.
+            - value: "1"
+              trap: lucky-case
+              text: That is enough only with some luck.
+    simpler_case: There are 10 buttons, and one is a little heavier than the others. Three buttons lie on each pan of a balance, and the left pan goes down. There are no weights. What is the smallest number of further weighings that is sure to find the heavier button?
+leading_question: What does a pan that goes up tell you about the coins on it?
+techniques:
+  - three-heaps
+  - worst-case
+leak_phrases:
+  - two weighings
+  - "2 weighings"
+  - two more
+  - "2 more weighings"
+solution:
+  - text: The lighter coin makes its pan go up. The right pan is higher, so the lighter coin is one of the 8 coins there. The 9 coins beside are ordinary ones. Now put 3 of the 8 coins on each pan and leave 2 beside. Whatever the balance shows, at most 3 coins are left. Then weigh one of these against another. If a pan goes up, that is the coin. If the pans are level, it is the third one. So 2 more weighings are enough. One is not sure, because one weighing can find a coin only among 3, and here there are 8. So the smallest number is 2 further weighings.
+  - picture: pictures/weighings-coins-with-less-chocolate-solution.png
+    alt: "A balance: on the left pan 3 coins, on the right pan 3 coins; the pans are level."
+    width: 390
+    height: 169
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 3

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-largest-sum-of-a-card-triangle
+statement:
+  - text: Ivo lays his nine number cards as a triangle, with four cards along each side. All three sides must add up to the same number. Ivo wants that number to be as large as it can be. What does each side add up to then?
+  - picture: pictures/number-puzzles-largest-sum-of-a-card-triangle.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: empty, empty, empty, empty. The bottom side, from the bottom-right corner: empty, empty, empty, empty. The left side, from the bottom-left corner: empty, empty, empty, empty. Below are number cards: 1, 2, 3, 4, 7, 8, 9, 11 and 12."
+    width: 464
+    height: 352
+unknown: The largest number that all three sides can add up to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "29"
+          trap_values:
+            - value: "40"
+              trap: one-clue-only
+              text: What is left for the other two sides?
+            - value: "19"
+              trap: shared-once
+              text: Which cards help two sides at once?
+            - value: "27"
+              trap: stopped-early
+              text: That works. Look for a larger one.
+            - value: "30"
+              trap: stopped-early
+              text: That is the three corner cards together.
+    simpler_case: Five boxes hold 1, 3, 5, 6 and 7 toys. They must stand in two straight lines that cross, three boxes in each line, with one box in both lines. Both lines must hold the same number of toys. What is the largest number of toys that a line can hold?
+leading_question: Where does a large card help the most?
+techniques:
+  - all-against-lines
+  - list-in-order
+  - try
+leak_phrases:
+  - twenty-nine
+solution:
+  - text: "The nine cards make 1 + 2 + 3 + 4 + 7 + 8 + 9 + 11 + 12 = 57. A corner card counts for two sides. So the three sides together make 57 and the corner cards once more. The three largest cards make 12 + 11 + 9 = 32, so the three sides make at most 57 + 32 = 89. Three equal sides must share this number equally. That cannot be done with 89 or 88. It can with 87, and 87 ÷ 3 = 29. So no side can make more than 29. And 29 does work: 12 + 2 + 4 + 11, 11 + 3 + 8 + 7 and 7 + 1 + 9 + 12 all make 29. Each side adds up to 29."
+  - picture: pictures/number-puzzles-largest-sum-of-a-card-triangle-solution.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: 12 on yellow, 2, 4, 11 on yellow. The bottom side, from the bottom-right corner: 11 on yellow, 3, 8, 7 on yellow. The left side, from the bottom-left corner: 7 on yellow, 1, 9, 12 on yellow."
+    width: 312
+    height: 280
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 5

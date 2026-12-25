@@ -1,0 +1,81 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic, the
+# twin of the topic's task true-and-false-uma-speaks-about-herself, whose words it keeps: the widget
+# draws the four children with their words under the rule, the table of the two cases of Uma and the
+# row of the task's options; the rule says what a knight and a liar are, as the solution calls them
+# so. The child puts ticks and crosses in the table with the pen for their own work, which nothing
+# checks, and taps the answer beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: true-and-false-logic-uma-speaks-about-herself
+statement:
+  - text: "In a game, Uma, Kai, Ada and Teo each always tell the truth or always lie. Kai says that Ada lies, or Teo lies, or both of them do. Ada says that Teo tells the truth. Teo says that Uma and Ada both tell the truth. Uma says, \"I lie, or Kai tells the truth, or both.\" Who tells the truth?"
+givens:
+  - "Each of the four always tells the truth or always lies."
+  - "Kai says that Ada lies, or Teo lies, or both of them do."
+  - "Ada says that Teo tells the truth."
+  - "Teo says that Uma and Ada both tell the truth."
+  - "Uma says, \"I lie, or Kai tells the truth, or both.\""
+unknown: "Which of the four friends tell the truth."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: uma, label: Uma, picture: girl, text: "I lie, or Kai tells the truth, or both.", says: {or: [{is: liar, of: uma}, {is: knight, of: kai}]}}
+        - {id: kai, label: Kai, picture: boy, text: "Ada lies, or Teo lies, or both of them do.", says: {or: [{is: liar, of: ada}, {is: liar, of: teo}]}}
+        - {id: ada, label: Ada, picture: girl, text: "Teo tells the truth.", says: {is: knight, of: teo}}
+        - {id: teo, label: Teo, picture: boy, text: "Uma and Ada both tell the truth.", says: {and: [{is: knight, of: uma}, {is: knight, of: ada}]}}
+      rule: {is: knights-liars, text: "A knight always tells the truth. A liar always lies."}
+      sets: [{id: ada-teo, of: [ada, teo], words: "Ada and Teo"}, {id: uma-ada-teo, of: [uma, ada, teo], words: "Uma, Ada and Teo"}, {id: uma-kai, of: [uma, kai], words: "Uma and Kai"}]
+      try: uma
+    table: true
+    box: [uma, kai, ada-teo, uma-ada-teo, uma-kai]
+    goal: {which: knights}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Uma", "Kai", "Ada and Teo", "Uma, Ada and Teo", "Uma and Kai"]
+        check:
+          kind: choice
+          key: "Uma and Kai"
+          option_keys:
+            - {option: "Uma", key: [box-uma]}
+            - {option: "Kai", key: [box-kai]}
+            - {option: "Ada and Teo", key: [box-ada-teo]}
+            - {option: "Uma, Ada and Teo", key: [box-uma-ada-teo]}
+            - {option: "Uma and Kai", key: [box-uma-kai]}
+          trap_values:
+            - value: "Uma"
+              trap: one-clue-only
+              text: "Now read the rest of Uma's sentence too."
+            - value: "Kai"
+              trap: rule-unchecked
+              text: "If Uma lies, are her words false?"
+            - value: "Ada and Teo"
+              trap: answered-other-question
+              text: "Look again at what the last sentence asks."
+            - value: "Uma, Ada and Teo"
+              trap: trusted-a-liar
+              text: "Would Uma's words be true then?"
+    simpler_case: "Ann, Ben and Lev each always tell the truth or always lie. Ann says, \"I lie, or Ben tells the truth, or both.\" Ben says that Lev lies. Lev says nothing. Who lies?"
+leading_question: "Suppose Uma lies. Is her own sentence true or false then?"
+techniques: [sure-first, suppose-and-check]
+class: find-who-tells-the-truth
+leak_phrases:
+  - "Uma and Kai tell the truth"
+  - "Uma and Kai are knights"
+  - "Ada and Teo lie"
+  - "Ada and Teo are liars"
+solution:
+  - text: "The picture calls a child who tells the truth a knight. Suppose Uma lies. Then the first part of her sentence is true, so her \"or\" is true. But a liar cannot say a true thing. So Uma tells the truth. The first part of her sentence is then false, so the second part must be true: Kai tells the truth. Kai says that Ada lies, or Teo lies, or both do. So at least one of them lies. Ada says that Teo tells the truth. If Ada is right, Teo tells the truth too, and neither of the two lies. That cannot be. So Ada lies. Then what she says is false, and Teo lies too. Check Teo: he says that Uma and Ada both tell the truth, and Ada does not, so his words are false. Uma and Kai tell the truth."
+  - picture: pictures/true-and-false-uma-speaks-about-herself-solution.png
+    alt: '4 people in a row, left to right: Uma, a child; Kai, a child; Ada, a child; Teo, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Uma says: "I am a liar, or Kai is a knight." Kai says: "Ada or Teo is a liar." Ada says: "Teo is a knight." Teo says: "Uma and Ada are knights."'
+    width: 424
+    height: 328
+skills:
+  primary: [true-and-false]
+band: grade-4
+difficulty: 4

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-two-drums-no-pause
+statement:
+  - text: Taro plays numbers on two drums. In the picture a big circle is a beat on the big drum. A small circle is a beat on the small drum. The table shows the beats for each digit. The strip shows one of his numbers. He made no pause between the digits. How many different numbers can it be?
+  - picture: pictures/missing-digits-two-drums-no-pause.png
+    alt: "A code table of 4 entries, each a value and its code: 3 is small circle; 8 is big circle; 5 is small circle, big circle; 6 is big circle, small circle. A message of 4 glyphs in a row, with no gaps between the codes: small circle, big circle, big circle, small circle."
+    width: 486
+    height: 140
+unknown: How many numbers the strip can stand for.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "1"
+              trap: stopped-early
+              text: Can the first beats be read another way?
+            - value: "2"
+              trap: stopped-early
+              text: Long and short codes can be mixed.
+            - value: "5"
+              trap: swapped-digits
+              text: Keep the beats in the order he played.
+            - value: "6"
+              trap: half-checked
+              text: Is every beat used just once?
+    simpler_case: In Ida's code one star is 4, and two stars side by side are 7. She draws three stars in a row with no gaps. How many different numbers can it be?
+leading_question: Which digits can the number start with?
+techniques:
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - "4 numbers"
+  - four numbers
+  - four
+  - "3883"
+solution:
+  - text: Go through the ways in order. The first beat is small. It can be a 3 alone, or a 5 together with the big beat after it. If it is a 3, then big, big, small are left. The next beat must be an 8 alone, as no code is two big beats. The last two beats are 8 and 3, or 6. That gives 3883 and 386. If the number starts with 5, then big, small are left. They are 8 and 3, or 6. That gives 583 and 56. There is no other way to start. So there are 4 numbers.
+  - picture: pictures/missing-digits-two-drums-no-pause-solution.png
+    alt: "A code table of 4 entries, each a value and its code: 3 is small circle; 8 is big circle; 5 is small circle, big circle; 6 is big circle, small circle. A message of 2 codes, with gaps between them: small circle, big circle; big circle, small circle."
+    width: 486
+    height: 140
+skills:
+  primary:
+    - missing-digits
+band: grade-4
+difficulty: 3

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-little-paint-robot
+statement:
+  - text: A little robot paints these lines on a playground. Noam puts it down on a point. It rolls along the lines and paints them as it goes. It never rolls along a line that it has painted. When it has to stop, Noam lifts it and puts it down on another point. What is the smallest number of times he must put it down, with the first time counted too?
+  - picture: pictures/paths-little-paint-robot.png
+    alt: "9 points: A, B, C, D, E, F, G, H and I. 15 lines: between A and B; between B and C; between A and D; between D and G; between C and F; between F and I; between G and H; between H and I; between D and B; between D and H; between B and F; between F and H; between B and E; between E and H; between D and E."
+    width: 530
+    height: 370
+unknown: The smallest number of times Noam puts the robot down.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "1"
+              trap: line-twice
+              text: Did it roll along a painted line?
+            - value: "3"
+              trap: first-found-not-best
+              text: Try to start it at another point.
+            - value: "4"
+              trap: double-count
+              text: Each run has a start and an end.
+            - value: "7"
+              trap: judged-by-look
+              text: One run can go round several shapes.
+    simpler_case: Wren draws a snowflake. Ten straight lines go from its middle to ten tips. She goes over no line twice, and lifts her pencil only when she must. What is the smallest number of strokes she needs?
+leading_question: What can happen to the robot at a point where three lines meet?
+techniques:
+  - count-the-lines
+  - draw
+leak_phrases:
+  - "2 times"
+  - two times
+  - two runs
+  - "2 runs"
+solution:
+  - text: When the robot rolls through a point, it uses two lines there. So at a point with an odd number of lines, some run must start or end. Count the lines at each point. Five lines meet at B, at D and at H, and three at E. At every other point there are two or four. That makes four points where a run starts or ends. One run has only two ends, so one run is not enough. Two runs are enough. The first is B, A, D, G, H, I, F, C, B, D, H, F, B, E, H. The second is the line from D to E. Noam must put the robot down 2 times.
+  - picture: pictures/paths-little-paint-robot-solution.png
+    alt: "9 points: A, B, C, D, E, F, G, H and I. 15 lines: a blue between A and B; a blue between B and C; a blue between A and D; a blue between D and G; a blue between C and F; a blue between F and I; a blue between G and H; a blue between H and I; a blue between D and B; a blue between D and H; a blue between B and F; a blue between F and H; a blue between B and E; a blue between E and H; an orange between D and E."
+    width: 554
+    height: 394
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 4

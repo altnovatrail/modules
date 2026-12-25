@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-ida-window-sill
+statement:
+  - text: Ida's flowers stand in pots on the window sill, as in the upper row. She wants the two kinds to take turns, as in the lower row. In one move she swaps two pots that stand side by side. What is the smallest number of moves she needs?
+  - picture: pictures/alternation-ida-window-sill.png
+    alt: "A row of 7 cells, numbered 1 to 7 from the left. Cells 1 to 3 hold a sunflower each, cell 4 holds a tulip, cell 5 holds a sunflower, and cells 6 and 7 hold a tulip each. The goal, drawn below: cell 1 holds a sunflower, cell 2 holds a tulip, cell 3 holds a sunflower, cell 4 holds a tulip, cell 5 holds a sunflower, cell 6 holds a tulip and cell 7 holds a sunflower. A move: two counters next to each other may swap places."
+    width: 402
+    height: 340
+unknown: The smallest number of moves Ida needs.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "2"
+              trap: wrong-rule
+              text: Count the steps each tulip has to go.
+            - value: "7"
+              trap: first-found-not-best
+              text: Look for a way with fewer moves.
+            - value: "1"
+              trap: ignored-condition
+              text: Only pots side by side can be swapped.
+            - value: "4"
+              trap: off-by-one
+              text: Count the steps of every tulip again.
+    simpler_case: "Four balls lie in a row: red, red, blue, blue. In one move two balls side by side change places. The row must become blue, red, blue, red. What is the smallest number of moves?"
+leading_question: In which places do the tulips stand in the lower row?
+techniques:
+  - draw
+  - act-it-out
+leak_phrases:
+  - five moves
+  - "5 moves"
+  - five steps
+solution:
+  - text: "Look only at the tulips. Now they stand in places 4, 6 and 7. In the lower row they stand in places 2, 4 and 6. All the tulips look alike, so no tulip has to pass another. The first one goes from 4 to 2, that is 2 steps. The next goes from 6 to 4, 2 steps. The last goes from 7 to 6, 1 step. Together that is 2 + 2 + 1 = 5 steps. One move takes a tulip only one step on, so fewer than 5 moves are not enough. Moved in this order, each step is one move past a sunflower. So she needs 5 moves."
+  - picture: pictures/alternation-ida-window-sill-solution.png
+    alt: "7 things in a row, from left to right: a sunflower, a tulip, a sunflower, a sunflower, a sunflower, a tulip, a tulip."
+    width: 456
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 3

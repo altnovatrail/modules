@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.reference.json:
+# edit the source and build again, never this file.
+id: patterns-two-children-one-row
+statement:
+  - text: Ada and Bo take turns to lay number cards in one long row. Ada lays the first card. Each child has a rule and keeps to it. The picture shows the first six cards. Which number is on card 12?
+  - picture: pictures/patterns-two-children-one-row.png
+    alt: "6 things in a row, from left to right: a card \"6\", a card \"15\", a card \"10\", a card \"22\", a card \"14\", a card \"29\"."
+    width: 420
+    height: 76
+givens:
+  - Ada and Bo take turns.
+  - Ada lays the first card.
+  - Each child keeps to one rule.
+unknown: The number on card 12.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "50"
+          trap_values:
+            - value: "26"
+              trap: answered-other-question
+              text: That card is Ada's. Who lays this one?
+            - value: "43"
+              trap: off-by-one
+              text: That is one of Bo's cards too early.
+            - value: "57"
+              trap: off-by-one
+              text: That is one of Bo's cards too far.
+            - value: "71"
+              trap: two-rows-as-one
+              text: Remember that Ada lays every other card.
+    simpler_case: Petra and Tess take turns to write numbers in one line. Petra starts. They write 5, 10, 6, 20, 7, 30 and go on in the same way. What is the 8th number?
+leading_question: Which cards in the picture does Ada lay, and which does Bo lay?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+leak_phrases:
+  - fifty
+  - number 50
+solution:
+  - text: "Ada lays cards 1, 3 and 5, and Bo lays cards 2, 4 and 6. Every card in an even place in the row is Bo's, so card 12 is his. His cards are 15, 22 and 29, so his numbers grow by 7. Card 12 is his 6th card, because 12 ÷ 2 = 6. He has laid 3 cards, so there are 3 more steps: 29 + 7 = 36, 36 + 7 = 43 and 43 + 7 = 50. The number on card 12 is 50."
+  - picture: pictures/patterns-two-children-one-row-solution.png
+    alt: "6 things in a row, from left to right: a card \"15\", a card \"22\", a card \"29\", a card \"36\", a card \"43\", a card \"50\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 2

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-little-train-shows-the-town
+statement:
+  - text: A little train on wheels shows visitors the town. It goes along the streets from A to B and never passes a barrier. It comes to no crossing twice. The driver looks for the longest trip of this kind. How many sides of blocks long is it?
+  - picture: pictures/paths-little-train-shows-the-town.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 4) and B at (4, 4). The streets between (1, 1) and (1, 2); and between (3, 3) and (3, 4); and between (3, 4) and (4, 4) are closed, with a barrier."
+    width: 256
+    height: 256
+unknown: The length of the longest trip from A to B that comes to no crossing twice.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - side
+            - sides
+          trap_values:
+            - value: "9"
+              trap: first-found-not-best
+              text: Can the trip have more turns?
+            - value: "11"
+              trap: first-found-not-best
+              text: Which crossings are not on the trip?
+            - value: "12"
+              trap: off-by-one
+              text: Count the sides of the blocks again.
+            - value: "15"
+              trap: ignored-condition
+              text: Can it drive on from every crossing?
+    simpler_case: A rabbit has six rooms in a row, and a tunnel joins each room to the next. One more tunnel goes from the third room to a store, and the store has no other way out. The rabbit runs from the first room to the last one and comes to no room twice. How many tunnels does it run through?
+leading_question: How many open streets meet at the crossing in the top left corner?
+techniques:
+  - mark-off
+  - draw
+leak_phrases:
+  - "13 sides"
+  - thirteen sides
+  - dead end
+  - dead ends
+solution:
+  - text: "There are 4 rows of 4 crossings, 4 × 4 = 16 in all. Each side of a block brings the train to a new crossing. But the train cannot use every crossing. Only one open street leads to the crossing in the top left corner, because the street below it is closed. The train could drive in, but it could not drive on. The same is true of the crossing beside B, on its left: the streets up and to the right are closed. So at most 16 − 2 = 14 crossings are on the trip. A is the first of them, so the trip has at most 13 sides. A trip of 13 sides is right 1, up 1, left 1, up 1, right 1, up 1, right 2, down 1, left 1, down 1, right 1, down 1. So the longest trip is 13 sides long."
+  - picture: pictures/paths-little-train-shows-the-town-solution.png
+    alt: "A grid of streets round 3 by 3 square blocks, 4 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 4) and B at (4, 4). The streets between (1, 1) and (1, 2); and between (3, 3) and (3, 4); and between (3, 4) and (4, 4) are closed, with a barrier. A route is drawn along the streets through (1, 4), (2, 4), (2, 3), (1, 3), (1, 2), (2, 2), (2, 1), (3, 1), (4, 1), (4, 2), (3, 2), (3, 3), (4, 3), (4, 4)."
+    width: 256
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 4

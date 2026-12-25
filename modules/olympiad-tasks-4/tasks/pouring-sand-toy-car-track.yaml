@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-sand-toy-car-track
+statement:
+  - text: Ugo builds a track for toy cars. His full green bucket holds 14 litres of sand. A red bucket for 9 litres and a blue one for 6 litres are empty. He fills the blue bucket from the green one and tips it into the red one. He fills the blue bucket again and pours until the red one is full. He pours the red bucket back into the green one. Last, he empties the blue bucket into the red one. How many litres are in the green bucket now?
+givens:
+  - The green bucket is full, with 14 litres
+  - The empty red bucket can hold 9 litres
+  - The empty blue bucket can hold 6 litres
+unknown: How many litres of sand the green bucket holds after all the moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "2"
+              trap: stopped-early
+              text: The red bucket is poured back after that.
+            - value: "3"
+              trap: wrong-jug-emptied
+              text: That is what the red bucket holds.
+            - value: "8"
+              trap: stopped-early
+              text: He fills the blue bucket once more.
+            - value: "9"
+              trap: ignored-condition
+              text: Was the green bucket empty before that?
+    simpler_case: Emil has a bag of 18 nuts. He fills an empty cup from it, and the cup holds 5 nuts. Then he fills an empty bowl from the bag, and the bowl holds 7 nuts. Last, he tips the whole bowl back into the bag. How many nuts are in the bag now?
+leading_question: How much sand is in the green bucket after the first move?
+techniques:
+  - log-moves
+  - draw
+leak_phrases:
+  - "11 litres"
+  - eleven litres
+  - "2 + 9"
+solution:
+  - text: "Write a line after every move. At first the green bucket holds 14 litres. The blue bucket takes 6 litres from it, so 14 − 6 = 8 litres stay. These 6 litres go into the red bucket. The blue bucket takes 6 litres again, so 8 − 6 = 2 litres stay in the green one. The red bucket has room for only 9 − 6 = 3 litres more. So it is full now, and 6 − 3 = 3 litres stay in the blue one. Then the 9 litres of the red bucket go back into the green one: 2 + 9 = 11. The last move takes the 3 litres from the blue bucket to the red one, and the green one does not change. The green bucket holds 11 litres."
+  - picture: pictures/pouring-sand-toy-car-track-solution.png
+    alt: "3 vessels side by side with yellow liquid: A, a green bucket that holds 14 l; B, a red bucket that holds 9 l; C, a blue bucket that holds 6 l; the amount in each is written on it. At the start, A is full with 14 l, B is empty and C is empty. Step 1: an arrow from A into C, then an arrow from C into B; after them, A holds 8 l, B holds 6 l and C is empty. Step 2: an arrow from A into C, then an arrow from C into B; after them, A holds 2 l, B is full with 9 l and C holds 3 l. Step 3: an arrow from B into A, then an arrow from C into B; after them, A holds 11 l, B holds 3 l and C is empty."
+    width: 237
+    height: 596
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 2

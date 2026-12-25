@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-long-row-of-dominoes
+statement:
+  - text: Ngozi stands dominoes on the lines of this figure. They make one long row that runs along every line exactly once. The row may pass a point again. An odd number of lines meets at the point where the row begins. The same is true where it ends. Which two points are these?
+  - picture: pictures/paths-long-row-of-dominoes.png
+    alt: "7 points: A, B, C, D, E, F and G. 9 lines: between A and C; between A and D; between B and C; between B and E; between C and D; between C and E; between D and G; between E and F; between F and G."
+    width: 520
+    height: 454
+unknown: The two points where the row of dominoes begins and ends.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A and C
+          - B and D
+          - B and G
+          - C and F
+          - D and E
+        check:
+          kind: choice
+          key: D and E
+          trap_values:
+            - value: A and C
+              trap: judged-by-look
+              text: Many lines meet at C. Is that odd?
+            - value: B and D
+              trap: off-by-one
+              text: Count the lines at B again.
+            - value: B and G
+              trap: started-at-even
+              text: A row from there would get stuck.
+            - value: C and F
+              trap: started-at-even
+              text: Count the lines at C and at F.
+    simpler_case: Vic draws a triangle with the corners P, Q and R. From R he draws one more line to a point S outside the triangle. He does not lift his pencil and draws no line twice. At which two of the four points does he start and end?
+leading_question: How many lines meet at the point C, and is that number odd or even?
+techniques:
+  - count-the-lines
+  - point
+leak_phrases:
+  - D and E
+  - E and D
+solution:
+  - text: Go from point to point and count the lines that meet there. At A, B, F and G it is 2, and at C it is 4. These numbers are even, so the row only passes through. At D it is 3, because lines come from A, C and G. At E it is 3 too, because lines come from B, C and F. These are the only two odd points. The row can run D, A, C, D, G, F, E, C, B, E, and then every line has its dominoes once. It begins and ends at D and E.
+  - picture: pictures/paths-long-row-of-dominoes-solution.png
+    alt: "7 points: A, B, C, D (red), E (red), F and G. 9 lines: between A and C; between A and D; between B and C; between B and E; between C and D; between C and E; between D and G; between E and F; between F and G."
+    width: 506
+    height: 434
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 2

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-lacing-cards-nine-holes
+statement:
+  - text: Sana has some cards with nine holes. She pulls one lace along all the lines of a card. The lace may go through a hole more than once, but it may not lie on a line twice. The card in the picture cannot be laced like that. Only one of the cards A to E can. Which one is it?
+  - picture: pictures/paths-lacing-cards-nine-holes.png
+    alt: "9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 12 lines: between 1 and 2; between 1 and 4; between 1 and 5; between 2 and 3; between 2 and 5; between 3 and 5; between 3 and 6; between 4 and 7; between 5 and 8; between 6 and 9; between 7 and 8; between 8 and 9."
+    width: 370
+    height: 370
+  - picture: pictures/paths-lacing-cards-nine-holes-options.png
+    alt: "(A) 9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 12 lines: between 1 and 2; between 1 and 4; between 1 and 5; between 2 and 3; between 3 and 5; between 3 and 6; between 4 and 5; between 4 and 7; between 5 and 6; between 6 and 9; between 7 and 8; between 8 and 9. (B) 9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 12 lines: between 1 and 2; between 1 and 4; between 2 and 3; between 2 and 5; between 3 and 6; between 4 and 7; between 4 and 8; between 5 and 8; between 6 and 8; between 6 and 9; between 7 and 8; between 8 and 9. (C) 9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 13 lines: between 1 and 2; between 1 and 5; between 2 and 3; between 3 and 5; between 4 and 5; between 4 and 7; between 4 and 8; between 5 and 6; between 5 and 8; between 6 and 8; between 6 and 9; between 7 and 8; between 8 and 9. (D) 9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 14 lines: between 1 and 2; between 1 and 4; between 2 and 3; between 2 and 4; between 2 and 5; between 2 and 6; between 3 and 6; between 4 and 5; between 4 and 7; between 5 and 6; between 5 and 8; between 6 and 9; between 7 and 8; between 8 and 9. (E) 9 points: 1, 2, 3, 4, 5, 6, 7, 8 and 9. 11 lines: between 1 and 2; between 1 and 4; between 2 and 3; between 3 and 6; between 4 and 7; between 5 and 7; between 5 and 8; between 5 and 9; between 6 and 9; between 7 and 8; between 8 and 9."
+    width: 424
+    height: 352
+unknown: The card that one lace can cover.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: D
+          trap_values:
+            - value: A
+              trap: off-by-one
+              text: Count the lines at the top corners again.
+            - value: B
+              trap: judged-by-look
+              text: It looks tidy. Count at every hole.
+            - value: C
+              trap: line-twice
+              text: Does the lace lie double somewhere?
+            - value: E
+              trap: judged-by-look
+              text: Fewer lines do not make it work.
+    simpler_case: Ren draws a square and one line from a corner to the opposite corner. Yuki draws a square and joins its middle to all four corners. Whose figure, the one of Ren or the one of Yuki, can be drawn without lifting the pencil or drawing a line twice?
+leading_question: How many lines meet at the hole in the centre of card A?
+techniques:
+  - count-the-lines
+  - mark-off
+leak_phrases:
+  - card D
+  - D has just two
+solution:
+  - text: When the lace goes through a hole, it uses two lines there. So a hole with an odd number of lines must be an end of the lace, and a lace has only two ends. Look for the odd holes on each card. On A they are the left and the right hole of the top row and of the middle row. On B they are the middle holes of all four sides. On C they are all three holes of the middle row and the middle one of the bottom row. On E they are the centre and all three holes of the bottom row. So A, B, C and E have four odd holes each. On D five lines meet at the middle hole of the top row and three at the middle hole of the bottom row. At every other hole it is two or four. So D has just two odd holes. Number the holes from 1 to 9, row by row. The lace can go 8, 9, 6, 5, 8, 7, 4, 5, 2, 6, 3, 2, 4, 1, 2. The answer is D.
+  - picture: pictures/paths-lacing-cards-nine-holes-solution.png
+    alt: "9 points: 1, 2 (red), 3, 4, 5, 6, 7, 8 (red) and 9. 14 lines: between 1 and 2; between 1 and 4; between 2 and 3; between 2 and 4; between 2 and 5; between 2 and 6; between 3 and 6; between 4 and 5; between 4 and 7; between 5 and 6; between 5 and 8; between 6 and 9; between 7 and 8; between 8 and 9."
+    width: 394
+    height: 394
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 4

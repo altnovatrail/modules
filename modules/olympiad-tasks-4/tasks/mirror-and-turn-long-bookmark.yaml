@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/mirror-and-turn.tasks.json:
+# edit the source and build again, never this file.
+id: mirror-and-turn-long-bookmark
+statement:
+  - text: Gita makes a long paper bookmark. She folds the top half down onto the bottom half, and gets a square. She folds the square along a slanting line into a triangle. Then she punches one round hole through all the layers. How does the bookmark look when she opens both folds?
+  - picture: pictures/mirror-and-turn-long-bookmark.png
+    alt: "An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it. It is folded in half twice: first the top half onto the bottom half, then the top-right half onto the bottom-left half, along the slanting line from its top left down to its bottom right. Folded, it is a triangle with its right angle at the bottom left, 4 squares wide and 4 high, with 4 layers of paper. A hole is punched through all the layers, its squares counted from the top left of the folded sheet: a round hole in the square at row 4, column 2. Then the sheet is unfolded again: a question mark stands for what it looks like."
+    width: 640
+    height: 266
+  - picture: pictures/mirror-and-turn-long-bookmark-options.png
+    alt: "(A) An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 4 holes: 4 round holes at row 1, column 2; row 3, column 4; row 6, column 4; row 8, column 2. (B) An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 4 holes: 4 round holes at row 1, column 2; row 4, column 2; row 5, column 2; row 8, column 2. (C) An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 2 holes: 2 round holes at row 6, column 4; row 8, column 2. (D) An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 4 holes: 4 round holes at row 1, column 3; row 3, column 1; row 6, column 4; row 8, column 2. (E) An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 3 holes: 3 round holes at row 1, column 2; row 6, column 4; row 8, column 2."
+    width: 288
+    height: 398
+unknown: Where all the holes are on the open bookmark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: slanted-as-straight
+              text: The second fold line slants. Look at it.
+            - value: C
+              trap: one-fold-only
+              text: There is one more fold to open.
+            - value: D
+              trap: turn-for-mirror
+              text: The top half is a mirror picture.
+            - value: E
+              trap: missed-case
+              text: Every layer has a hole. Count the layers.
+    simpler_case: "Ned has a card with 3 rows of 3 squares. He folds it once, along the line from the top left corner to the bottom right corner. He punches a hole in the middle square of the left column, through both layers. Which square of the top row has a hole when he opens the card: left, middle or right?"
+leading_question: Which fold did Gita make last, and which way does its line run?
+techniques:
+  - open-fold-by-fold
+  - square-by-square
+leak_phrases:
+  - picture A
+  - bookmark A
+  - hole in the top row
+solution:
+  - text: Open the last fold first. Its line runs from the top left corner to the bottom right corner of the small square. The hole is in the bottom row, second from the left. Go 2 squares up to reach the line, then 2 squares right. So there is a copy in the last column, two rows above the bottom row. Now open the first fold. Its line runs straight across the middle of the bookmark. Each hole gets a copy above the line, in the same column and just as far away. One is in the top row, second from the left. The other is in the last column, two rows below the top row. That makes 4 holes. That is A.
+  - picture: pictures/mirror-and-turn-long-bookmark-solution.png
+    alt: "An orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it. It is folded in half twice: first the top half onto the bottom half, then the top-right half onto the bottom-left half, along the slanting line from its top left down to its bottom right. Folded, it is a triangle with its right angle at the bottom left, 4 squares wide and 4 high, with 4 layers of paper. A hole is punched through all the layers, its squares counted from the top left of the folded sheet: a round hole in the square at row 4, column 2. Unfolded again, it is an orange sheet of paper, 4 squares wide and 8 high, with the lines of its squares drawn on it, with 4 holes: 4 round holes at row 1, column 2; row 3, column 4; row 6, column 4; row 8, column 2."
+    width: 640
+    height: 266
+skills:
+  primary:
+    - mirror-and-turn
+band: grade-4
+difficulty: 2

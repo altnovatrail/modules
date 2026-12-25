@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-museum-with-two-doors
+statement:
+  - text: This is the plan of a museum. The circles are the rooms, and the lines are the corridors. The museum has two doors, and they are in two different rooms. Mina comes in through one door. She walks along every corridor exactly once and leaves through the other door. Which two rooms have the doors?
+  - picture: pictures/paths-museum-with-two-doors.png
+    alt: "8 points: A, B, C, D, E, F, G and H. 12 lines: between A and B; between A and C; between A and E; between B and D; between C and D; between C and F; between C and G; between D and F; between D and H; between E and G; between F and G; between G and H."
+    width: 434
+    height: 434
+unknown: The two rooms with the doors.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A and F
+          - A and H
+          - B and G
+          - C and D
+          - E and H
+        check:
+          kind: choice
+          key: A and F
+          trap_values:
+            - value: A and H
+              trap: off-by-one
+              text: Count the corridors at H again.
+            - value: B and G
+              trap: started-at-even
+              text: From there she would get stuck.
+            - value: C and D
+              trap: judged-by-look
+              text: Most corridors need not mean a door.
+            - value: E and H
+              trap: started-at-even
+              text: Two corridors there are enough to pass through.
+    simpler_case: Planks join four stones in a pond. The red, the blue and the green stone are joined like a triangle by three planks. One more plank goes from the green stone to the white stone. A duck walks along every plank exactly once. On which two stones does it start and end?
+leading_question: How many corridors does Mina use when she walks into a room and out again?
+techniques:
+  - count-the-lines
+  - mark-off
+leak_phrases:
+  - A and F
+  - F and A
+solution:
+  - text: "When Mina walks into a room and out again, she uses two corridors. So a room that she only passes through has an even number of corridors. Count them: B, E and H have 2 corridors each, and C, D and G have 4. A has 3, to B, C and E. F has 3, to C, D and G. In these two rooms one corridor has no partner, so Mina must begin or end there. She can walk A, B, D, C, A, E, G, C, F, D, H, G, F. The doors are in A and F."
+  - picture: pictures/paths-museum-with-two-doors-solution.png
+    alt: "8 points: A (red), B, C, D, E, F (red), G and H. 12 lines: between A and B; between A and C; between A and E; between B and D; between C and D; between C and F; between C and G; between D and F; between D and H; between E and G; between F and G; between G and H."
+    width: 434
+    height: 434
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 3

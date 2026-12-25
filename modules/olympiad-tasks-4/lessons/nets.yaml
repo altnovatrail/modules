@@ -1,0 +1,371 @@
+# The lesson of the topic nets of grade 4, written by hand in the form of grade 3's: the Riddle,
+# the Key and the Fork on a die that rolls along numbered squares of the widget kind solids, the
+# four tasks of On your own, then Recognize over cards of tasks and the Box on the Riddle's die
+# again. The child rolls the die once by the button under it and then foretells each roll in the
+# tutor's panel; a pick that turns the die the wrong way, or puts the opposite face on top, lays
+# that die over the real one, faded, with its wrong faces ringed, the other wrong picks are
+# answered in words, and the right one rolls the die there. The program judges each step by the
+# option, by its expected marks or by the widget's state, at once and with no AI; the pen is the
+# child's own and nothing reads it. Every number but the Riddle's stands in the tutor's panel, so
+# the row under the track stays hidden, and so do the buttons but on the step that presses one: a
+# press would show the answer in place of a guess. Each step that asks another number stands on a
+# scene of its own, whose goal is that number. No step rings a face from its start, since a ring
+# lasts the whole stage and the faces under it change with every roll. The scenes are those of the
+# lesson among the vectors of the kind solids in the release of widgets the module pins, and
+# modules' gate proves each key by the kind solver.
+id: nets
+title: The die that rolls
+skills: [nets]
+class: fold-the-net
+technique: faces-in-twos
+for_adult:
+  idea: "When a die rolls over its edge, two faces stay in place and only turn; the other four go round. The side that looks away from the next square comes up on top. The dots on opposite faces make 7, so one face you see tells you one you do not. Follow the die roll by roll and write it anew after each."
+  drawing:
+    text: "Write the die as a cross: the top in the middle, the front below it, the other sides round it. The bottom is 7 less the middle. After every roll draw a new cross beside the old one."
+  ask:
+    - Which two faces stay in place in this roll?
+    - Which side comes up?
+    - You see this face. What is opposite it?
+    - Where does the track turn?
+  mistakes:
+    - mistake: Turns the die the other way
+      say: “Which side looks away from the next square?”
+    - mistake: Puts the opposite face on top after one roll
+      say: “How many rolls bring the bottom up?”
+    - mistake: Stops one roll early
+      say: “On which square does the die stand now?”
+    - mistake: Names the top for the bottom
+      say: “Which face does the question ask about?”
+    - mistake: Counts only the dots in sight
+      say: “Which faces of this die are hidden?”
+  avoid:
+    - roll the die for the child
+    - "teach a table of all the turns: two faces stay, four go round is enough"
+    - hurry past the writing down
+  game: "Draw a road of squares on paper and put a real die on the first one. Before each roll one says what will come up on top; the other rolls and checks. Then swap. When it goes well, say the face underneath too."
+  praise: The way, not the answer — “You saw which two faces stay, and you wrote the die down after every roll.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right]}
+            box: [{number: 3}, {number: 4}, {number: 5}, {number: 6}]
+            goal: {lands: {face: top, square: 2}}
+          key: 4
+        key_rolled:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right, right, back], log: true}
+            faces: [{id: bottom, of: die, face: bottom, label: bottom}]
+            suppose: true
+            box: [{number: 1}, {number: 3}, {number: 4}, {number: 6}]
+            goal: {square: 2}
+          key: 1
+        key:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right, right, back], log: true}
+            faces: [{id: bottom, of: die, face: bottom, label: bottom}]
+            suppose: true
+            box: [{number: 1}, {number: 3}, {number: 4}, {number: 6}]
+            goal: {lands: {face: top, square: 3}}
+          key: 6
+        key_lowest:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right, right, back], log: true}
+            faces: [{id: bottom, of: die, face: bottom, label: bottom}]
+            suppose: true
+            box: [{number: 1}, {number: 3}, {number: 4}, {number: 6}]
+            goal: {lands: {face: bottom, square: 2}}
+          key: 3
+        key_last:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right, right, back], log: true}
+            faces: [{id: bottom, of: die, face: bottom, label: bottom}]
+            suppose: true
+            box: [{number: 1}, {number: 2}, {number: 4}, {number: 5}]
+            goal: {lands: {face: top, square: 4}}
+          key: 2
+        fork_first:
+          scene:
+            dice: [{id: die, top: 6, front: 2, right: 4}]
+            track: {ways: [front, right], log: true}
+            suppose: true
+            box: [{number: 1}, {number: 2}, {number: 5}, {number: 6}]
+            goal: {lands: {face: top, square: 2}}
+          key: 5
+        fork:
+          scene:
+            dice: [{id: die, top: 6, front: 2, right: 4}]
+            track: {ways: [front, right], log: true}
+            suppose: true
+            box: [{number: 2}, {number: 3}, {number: 4}, {number: 6}]
+            goal: {lands: {face: top, square: 3}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Maya’s die shows 1 on top, 2 in front and 3 on the right. The dots on opposite faces add up to 7. The die rolls once to the right, over its edge. Which number is on top then?"
+            instruction: Tap the number you think is right.
+            lines: [The die tips over onto square 2. What comes up on top? Just guess — there is no score.]
+            leading_question: A side you cannot see comes up. Which one is it?
+            view: {scene: riddle, moves: [], hidden: [roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [track-2]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "Maya’s die rolls over its edges and never slides: right, right again, then away from you. The dots on opposite faces add up to 7. Which number is on top at the end?"
+            instruction: "Press “Roll” once, then Check."
+            lines: ["Let’s see. Roll Maya’s die once, to square 2. Watch which faces go and which stay."]
+            leading_question: Which button rolls the die on?
+            praise: "Now 4 is on top. The small dice keep it all: how the die stood on square 1 and how it stands on 2."
+            view: {scene: key_rolled, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [roll]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, supposed: null, square: 2}
+              goal: {square: 2}
+              key: 1
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, supposed: null, square: 1}
+                  text: The die is still on square 1. Press “Roll” under it.
+                - state: {painted: {}, chosen: null, eye: null, supposed: null, square: 3}
+                  text: The die has rolled too far. Press “Roll back” until it stands on square 2.
+                - state: {painted: {}, chosen: null, eye: null, supposed: null, square: 4}
+                  text: The die has rolled too far. Press “Roll back” until it stands on square 2.
+              otherwise: The die has rolled too far. Press “Roll back” until it stands on square 2.
+          - stage: key
+            role: notice
+            statement:
+              - text: "Maya’s die rolls over its edges and never slides: right, right again, then away from you. The dots on opposite faces add up to 7. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: [Compare the two small dice under the track. Which two faces stayed in their places?]
+            leading_question: Which number do you see on the same side of both dice?
+            view: {scene: key, moves: [{roll: 2}], hidden: [box, roll-back, roll]}
+            fork:
+              options:
+                - text: "Left, right"
+                  feedback: "The right side showed 3, and now it shows 1. It has changed."
+                - text: "Front, back"
+                  right: true
+                  feedback: "Yes! 2 is still in front, and the back stayed too. They only turned on the spot. The other four go round."
+                - text: "Top, bottom"
+                  feedback: "The top showed 1, and now it shows 4. It has changed."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Maya’s die rolls over its edges and never slides: right, right again, then away from you. The dots on opposite faces add up to 7. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Four faces go round, so another face lies on the table now. Which number is underneath?"]
+            leading_question: You can see the top. What makes 7 together with it?
+            view: {scene: key_lowest, moves: [{roll: 2}], hidden: [box, roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [die-top]}}
+            fork:
+              options:
+                - text: "1"
+                  feedback: "1 is on the right side now. You can see it there."
+                - text: "3"
+                  move: {suppose: {face: bottom, dots: 3}}
+                  right: true
+                  feedback: "3! On top is 4, and opposite faces make 7: 7 − 4 = 3. The right side went down."
+                - text: "4"
+                  move: {suppose: {face: bottom, dots: 4}}
+                  feedback: "4 is on top. What goes with 4 to make 7?"
+                - text: "6"
+                  move: {suppose: {face: bottom, dots: 6}}
+                  trap: true
+                  feedback: "6 was underneath before the roll. Which side went down since then?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Maya’s die rolls over its edges and never slides: right, right again, then away from you. The dots on opposite faces add up to 7. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["The die rolls to the right once more, to square 3. What will be on top?"]
+            leading_question: The side that looks away from square 3 comes up. What is on it?
+            view: {scene: key, moves: [{roll: 2}], hidden: [box, roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [track-3]}}
+            fork:
+              options:
+                - text: "1"
+                  move: {suppose: {top: 1, front: 2}}
+                  trap: true
+                  feedback: "1 comes up if the die rolls back to the left. Here it rolls to the right."
+                - text: "3"
+                  move: {suppose: {top: 3, front: 2}}
+                  feedback: "3 is underneath now. One roll never brings the lowest face up on top."
+                - text: "4"
+                  feedback: "4 is on top now. The roll takes it down to the right side."
+                - text: "6"
+                  move: {roll: 3}
+                  right: true
+                  feedback: "6! It came up from the left. Two rolls one way, and the top and the bottom have changed places."
+          - stage: key
+            role: record
+            statement:
+              - text: "Maya’s die rolls over its edges and never slides: right, right again, then away from you. The dots on opposite faces add up to 7. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Write it in your notebook: 6 on top, 2 in front, 4 on the right. Now the die rolls away from you, to square 4. What will be on top?"]
+            leading_question: This time two other faces stay in place. Square 4 is behind the die. Which side looks away from it?
+            view: {scene: key_last, moves: [{roll: 2}, {roll: 3}], hidden: [box, roll-back, roll]}
+            fork:
+              options:
+                - text: "1"
+                  move: {suppose: {top: 1, front: 5}}
+                  feedback: "1 is opposite 6, so it is underneath. One roll never brings it up on top."
+                - text: "2"
+                  move: {roll: 4}
+                  right: true
+                  feedback: "2! The front came up. This time the left and the right stayed, and the other four went round."
+                - text: "4"
+                  feedback: "4 is on the right. When the die rolls away, the left and the right only turn on the spot."
+                - text: "5"
+                  move: {suppose: {top: 5, front: 6}}
+                  trap: true
+                  feedback: "5 comes up if the die rolls towards you. Here it rolls away."
+          - stage: fork
+            statement:
+              - text: "Arun’s die shows 6 on top, 2 in front and 4 on the right. The dots on opposite faces add up to 7. The die rolls over its edges and never slides: first towards you, then to the right. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: [Maya’s die went to the right first. Arun’s die rolls towards you first. What will be on top?]
+            leading_question: Which side looks away from square 2? It comes up.
+            view: {scene: fork_first, moves: [], hidden: [box, roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [track-2]}}
+            fork:
+              options:
+                - text: "1"
+                  move: {suppose: {top: 1, front: 5}}
+                  feedback: "1 is opposite 6, so it is underneath. One roll never brings it up on top."
+                - text: "2"
+                  move: {suppose: {top: 2, front: 1}}
+                  trap: true
+                  feedback: "2 comes up if the die rolls away from you. Here it rolls towards you, so the front goes down."
+                - text: "5"
+                  move: {roll: 2}
+                  right: true
+                  feedback: "5! The back came up: 7 − 2 = 5. The left and the right stayed in place."
+                - text: "6"
+                  feedback: "6 is on top now. The roll brings it to the front."
+          - stage: fork
+            statement:
+              - text: "Arun’s die shows 6 on top, 2 in front and 4 on the right. The dots on opposite faces add up to 7. The die rolls over its edges and never slides: first towards you, then to the right. Which number is on top at the end?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Now the track bends: the die rolls to the right, to square 3. What will be on top?"]
+            leading_question: Which side looks away from square 3? What is opposite it?
+            view: {scene: fork, moves: [{roll: 2}], hidden: [box, roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [track-3]}}
+            fork:
+              options:
+                - text: "2"
+                  move: {suppose: {top: 2, front: 6}}
+                  feedback: "2 went underneath in the first roll. One more roll never brings it up on top."
+                - text: "3"
+                  move: {roll: 3}
+                  right: true
+                  feedback: "3! Now the left side came up: 7 − 4 = 3. This time the front and the back stayed."
+                - text: "4"
+                  move: {suppose: {top: 4, front: 6}}
+                  trap: true
+                  feedback: "4 comes up if the die rolls to the left. Here it rolls to the right, to square 3."
+                - text: "6"
+                  feedback: "6 is in front now. When the die rolls to the right, the front only turns on the spot."
+  - task: nets-solids-tower-faces-that-touch
+  - task: nets-solids-foam-die-five-rolls
+  - task: nets-solids-square-of-blue-paint
+  - task: nets-solids-chalk-numbers-on-squares
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: views, label: Where the paint goes}, {id: nets, label: The die that rolls}, {id: mirror-and-turn, label: Slanting folds}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: A block is painted blue outside and then sawn into small cubes. How many cubes have two blue faces?, signs: {class: views}}
+                  - {id: th1, text: "A die rolls to the right, square by square. Which face lies on the last square?", signs: {class: nets}}
+                  - {id: th2, text: Dice stand in a tower. How many dots are on the faces between them?, signs: {class: nets}}
+                  - {id: th3, text: A sheet is folded slantwise and cut. What does it look like when it is opened?, signs: {class: mirror-and-turn}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: nets}}
+          key: [th1, th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: "Tap both, then press Check."
+            lines: [Which two tasks are like today’s? No need to solve them — just find them.]
+            leading_question: Look for a die with faces you cannot see.
+            praise: "Yes, both! Some faces of a die are out of sight, and opposite faces make 7."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th2, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: That one counts the painted faces of small cubes. It is “Where the paint goes”.}
+                - {place: th3, mark: loop, text: That one folds a flat sheet. It is “Slanting folds”.}
+              otherwise: One more task is like today’s. Where else are there faces of a die you cannot see?
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            dice: [{id: die, top: 1, front: 2, right: 3}]
+            track: {ways: [right]}
+            box: [{number: 3}, {number: 4}, {number: 5}, {number: 6}]
+            goal: {lands: {face: top, square: 2}}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Maya’s die again: 1 on top, 2 in front, 3 on the right. Opposite faces make 7. It rolls once to the right. Which number is on top then?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Now you know the way. Which side comes up, and what number is on it?"]
+            leading_question: Here you see 3. What is opposite it?
+            view: {scene: box, moves: [], hidden: [box, roll-back, roll]}
+            hint: {handle: highlight, arguments: {parts: [die-right]}}
+            fork:
+              options:
+                - text: "3"
+                  trap: true
+                  feedback: "3 comes up if the die rolls to the left. Here it rolls to the right."
+                - text: "4"
+                  move: {roll: 2}
+                  right: true
+                  feedback: "4! It came up from the left, where you could not see it."
+                - text: "5"
+                  feedback: "5 is at the back. When the die rolls to the right, the back only turns on the spot."
+                - text: "6"
+                  feedback: "6 is underneath. One roll brings it only as far as the left side."
+          - stage: box
+            statement:
+              - text: "Maya’s die again: 1 on top, 2 in front, 3 on the right. Opposite faces make 7. It rolls once to the right. Which number is on top then?"
+            lines: [Why 4? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{roll: 2}], hidden: [box, roll-back, roll]}
+            fork:
+              options:
+                - text: The top and the bottom change places
+                  feedback: That takes two rolls one way. After one roll 1 is on the right side.
+                - text: "The left comes up: 7 − 3 = 4"
+                  right: true
+                  feedback: "That’s it: 3 was on the right, so 4 was on the left. The left side came up."
+                - text: The right side comes up
+                  feedback: The right side went down. 3 is underneath now.
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: 3 was on the right, so 4 was on the left. The left side came up."

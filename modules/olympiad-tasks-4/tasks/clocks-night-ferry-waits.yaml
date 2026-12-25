@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-night-ferry-waits
+statement:
+  - text: "A ferry leaves a town at 10:40 in the evening. That is the real time. On the way it waits at an island for 35 minutes. It comes to the end of its way when a clock there shows 6:35 the next morning. That clock is 10 minutes fast. How long does the ferry really sail, without the wait?"
+givens:
+  - "The ferry leaves at 10:40 in the evening"
+  - It waits for 35 minutes
+  - "The clock at the end shows 6:35 and is 10 minutes fast"
+unknown: How long the ferry really sails.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7 hours 20 minutes"
+          - "7 hours 10 minutes"
+          - "7 hours 30 minutes"
+          - "7 hours 55 minutes"
+          - "3 hours 20 minutes"
+        check:
+          kind: choice
+          key: "7 hours 10 minutes"
+          trap_values:
+            - value: "7 hours 20 minutes"
+              trap: stopped-early
+              text: Look at the clock at the end again.
+            - value: "7 hours 30 minutes"
+              trap: reversed-relation
+              text: A fast clock shows a time too late.
+            - value: "7 hours 55 minutes"
+              trap: stopped-early
+              text: Think of the wait and the fast clock.
+            - value: "3 hours 20 minutes"
+              trap: past-twelve
+              text: Count on over midnight, not back.
+    simpler_case: "Rae walks to a lake. She leaves at 1:00 by a clock that is right. She rests for 15 minutes on the way. She comes to the lake when a clock there shows 4:00 on the same afternoon. That clock is 5 minutes fast. How long does she walk, without the rest?"
+leading_question: Is the real time at the end earlier or later than the clock there shows?
+techniques:
+  - through-the-hour
+  - draw
+leak_phrases:
+  - "7 hours 10 minutes"
+solution:
+  - text: "The clock at the end is 10 minutes fast, so the real time there is 6:25. From 10:40 in the evening to 11:00 is 20 minutes. From 11:00 to 6:00 in the morning is 7 hours, and 25 more minutes make it 6:25. 20 + 25 = 45, so the ferry is on its way for 7 hours 45 minutes. It waits for 35 of these minutes, and 45 − 35 = 10. The ferry really sails for 7 hours 10 minutes."
+  - picture: pictures/clocks-night-ferry-waits-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Start: the minute hand points at 8, the hour hand is between 10 and 11. Clock Real: the minute hand points at 5, the hour hand is between 6 and 7. Clock End: the minute hand points at 7, the hour hand is between 6 and 7."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 3

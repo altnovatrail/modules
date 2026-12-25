@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-yo-yo-between-two-pans
+statement:
+  - text: A yo-yo lies on the left pan of Taro's balance. Beside the balance are all the weights he has. Each may stand on the right pan, stand with the yo-yo, or not be used. He wants the pans to be level, and he wants to use as few weights as possible. How many weights is that?
+  - picture: pictures/weighings-yo-yo-between-two-pans.png
+    alt: "A balance with 6 weights, each marked in grams: on the left pan, a yo-yo with a label reading 46 g; on the right pan, nothing; beside the balance, weights of 2 g, 3 g, 5 g, 10 g, 20 g and 50 g. The left pan is lower."
+    width: 380
+    height: 258
+givens:
+  - one of each weight
+  - weights may stand on both pans
+unknown: The smallest number of weights that makes the pans level.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - weight
+            - weights
+          trap_values:
+            - value: "5"
+              trap: first-found-not-best
+              text: That works. Look for fewer weights.
+            - value: "2"
+              trap: stopped-early
+              text: Count the weights on both pans.
+            - value: "6"
+              trap: first-found-not-best
+              text: Some weights may stay off the pans.
+            - value: "1"
+              trap: misread-balance
+              text: Nearly level is not level yet.
+    simpler_case: A toy car weighs 17 g. There is one weight of 1 g, one of 2 g and one of 20 g. Weights may stand on both pans, next to the car too. What is the smallest number of weights that makes the pans level?
+leading_question: Which weight must be used, whatever you do with the others?
+techniques:
+  - try
+  - make-a-table
+leak_phrases:
+  - four weights
+  - "4 weights"
+  - four
+solution:
+  - text: "The five smaller weights make only 2 + 3 + 5 + 10 + 20 = 40 g, less than the 46 g of the yo-yo. So the 50 g weight must stand on the right pan. It is 50 − 46 = 4 g too heavy. The other weights must put 4 g more on the left than on the right. No single weight is 4 g. Two weights cannot do it either. No two of them make 4 g together, and no two of them are 4 g apart. Three can: 2 g and 5 g on the left and 3 g on the right. Then the left pan holds 46 + 2 + 5 = 53 g, and the right pan 50 + 3 = 53 g. With the 50 g weight that is 4 weights."
+  - picture: pictures/weighings-yo-yo-between-two-pans-solution.png
+    alt: "A balance with 6 weights, each marked in grams: on the left pan, a yo-yo with a label reading 46 g, and weights of 2 g and 5 g; on the right pan, weights of 3 g and 50 g; beside the balance, weights of 10 g and 20 g. The pans are level."
+    width: 424
+    height: 258
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 4

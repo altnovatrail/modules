@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-bricks-two-piles
+statement:
+  - text: Arlo and Juno clear away two piles of bricks, by the rule on the card. Both play as well as they can. Arlo can be sure to win, but only if he starts with the right move. Which move is it?
+  - picture: pictures/games-bricks-two-piles.png
+    alt: "2 piles of bricks, left to right: pile A has 11 and pile B has 7. A move takes any number of bricks from one pile. Whoever takes the last brick wins. Arlo and Juno take turns; Arlo moves first."
+    width: 418
+    height: 236
+unknown: The first move that makes Arlo sure to win.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7 from B"
+          - "4 from A"
+          - "11 from A"
+          - "4 from B"
+          - "5 from A"
+        check:
+          kind: choice
+          key: "4 from A"
+          trap_values:
+            - value: "7 from B"
+              trap: own-turn-only
+              text: What could Juno do with pile A then?
+            - value: "11 from A"
+              trap: greedy-move
+              text: What could Juno do with pile B then?
+            - value: "4 from B"
+              trap: reversed-relation
+              text: Which pile holds more bricks now?
+            - value: "5 from A"
+              trap: off-by-one
+              text: Count both piles again after this move.
+    simpler_case: Two bowls hold beads, one 2 and one 8. Leni and Max take turns, and a turn takes any number of beads from one bowl. Whoever takes the last bead wins, and both play as well as they can. Max starts with the fuller bowl. How many beads must he take from it to be sure to win?
+leading_question: If only one pile had bricks left, what would the next player do?
+techniques:
+  - leave-a-bad-number
+  - act-it-out
+  - try
+leak_phrases:
+  - "4 from A"
+  - four from A
+  - make them equal
+  - equal piles
+solution:
+  - text: "If only one pile is left, the player whose turn it is takes all of it and wins. So Arlo must not clear a pile: after 11 from A or 7 from B, Juno takes the whole of the other one. Now think of two equal piles. Whatever one player takes from one pile, the other takes as many from the other pile, and the piles are equal again. So the player who has to move from two equal piles never takes the last brick. Pile A holds 11 bricks and pile B holds 7, and 11 − 7 = 4. Arlo takes 4 from A, and both piles hold 7. After any other move the piles are not equal, and Juno can make them equal or take the last pile. So the right move is 4 from A."
+  - picture: pictures/games-bricks-two-piles-solution.png
+    alt: "2 piles of bricks, left to right: pile A has 7 and pile B has 7. A move takes any number of bricks from one pile. Whoever takes the last brick wins. Juno and Arlo take turns; Juno moves first."
+    width: 418
+    height: 209
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 3

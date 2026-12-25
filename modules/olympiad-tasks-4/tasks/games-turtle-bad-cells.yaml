@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-turtle-bad-cells
+statement:
+  - text: Nell and Cem take turns with one turtle on this strip. Both play as well as they can. A cell is bad if the player who must move the turtle from it cannot be sure to win. Which cells before the star are bad?
+  - picture: pictures/games-turtle-bad-cells.png
+    alt: A strip of 14 cells, numbered 1 to 14 from the left. A turtle is on cell 1, and a star marks cell 14, the last. A move takes the turtle 1, 2 or 3 cells to the right. Whoever brings it to the star wins. Nell and Cem take turns; Nell moves first.
+    width: 416
+    height: 218
+unknown: The cells from which the player who must move cannot be sure to win.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4, 8 and 12"
+          - "3, 7 and 11"
+          - "11, 12 and 13"
+          - "2, 5, 8 and 11"
+          - "2, 6 and 10"
+        check:
+          kind: choice
+          key: "2, 6 and 10"
+          trap_values:
+            - value: "4, 8 and 12"
+              trap: answered-other-question
+              text: Are those cells, or steps to the star?
+            - value: "3, 7 and 11"
+              trap: off-by-one
+              text: Count the steps from the star again.
+            - value: "11, 12 and 13"
+              trap: reversed-relation
+              text: Who wins from these cells?
+            - value: "2, 5, 8 and 11"
+              trap: own-turn-only
+              text: Think of what both players move together.
+    simpler_case: A counter moves along the numbers up to 7. Zola and Remy move it 1 or 2 numbers forward in turn, and whoever brings it to 7 wins. Both play as well as they can. What is the largest number below 7 from which the player who must move cannot be sure to win?
+leading_question: Is it easier to begin with the cells near the turtle or with those near the star?
+techniques:
+  - work-backwards
+  - make-a-table
+  - look-for-pattern
+leak_phrases:
+  - "2, 6 and 10"
+  - two, six and ten
+solution:
+  - text: Begin at the star, on cell 14. From cells 11, 12 and 13 a player brings the turtle to the star at once, so these are good. From cell 10 the turtle can go only to 11, 12 or 13, and then the other player wins, so 10 is bad. From 7, 8 or 9 a player can bring it to 10, so these are good. From cell 6 it can go only to 7, 8 or 9, so 6 is bad. From 3, 4 or 5 a player can bring it to 6, so these are good. From cell 2 it can go only to 3, 4 or 5, so 2 is bad. From cell 1 a player can bring it to 2, so 1 is good. The bad cells are 2, 6 and 10.
+  - picture: pictures/games-turtle-bad-cells-solution.png
+    alt: A strip of 14 cells, numbered 1 to 14 from the left. A turtle is on cell 10, and a star marks cell 14, the last. A move takes the turtle 1, 2 or 3 cells to the right. Whoever brings it to the star wins. Cem and Nell take turns; Cem moves first.
+    width: 416
+    height: 218
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 3

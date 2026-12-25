@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-dough-rests-all-night
+statement:
+  - text: "A baker makes dough in the evening and lets it rest all night. She sets the clock beside it right at 9:00. This clock gains 8 minutes each hour. The next morning the dough is ready. The picture shows the real time then. What does the baker's clock show?"
+  - picture: pictures/clocks-dough-rests-all-night.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 12, the hour hand points at 5.
+    width: 196
+    height: 202
+givens:
+  - The baker's clock gains 8 minutes each hour
+  - "It is set right at 9:00 in the evening"
+  - The picture shows the real time the next morning
+unknown: The time on the baker's clock when the dough is ready.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5:08"
+          - "5:32"
+          - "6:04"
+          - "5:04"
+          - "3:56"
+        check:
+          kind: choice
+          key: "6:04"
+          trap_values:
+            - value: "5:08"
+              trap: drift-once
+              text: It gains minutes in every hour, not once.
+            - value: "5:32"
+              trap: past-twelve
+              text: Count the hours on over midnight.
+            - value: "5:04"
+              trap: past-sixty
+              text: "The minutes pass a whole hour: count it."
+            - value: "3:56"
+              trap: reversed-relation
+              text: A clock that gains is ahead.
+    simpler_case: "A toy clock gains 5 minutes each hour. Lena sets it right at 10:00 in the evening. What does it show when it is really 2:00 that night?"
+leading_question: "What does the baker's clock show at 10:00 that evening, by the real time?"
+techniques:
+  - through-the-hour
+  - make-a-table
+leak_phrases:
+  - "6:04"
+  - "64 minutes"
+  - "8 hours"
+  - eight hours
+solution:
+  - text: "The real time in the picture is 5:00 in the morning. From 9:00 in the evening to midnight is 3 hours, and 5 more hours make it 5:00. That is 8 hours. The baker's clock gains 8 minutes in each of them: 8 × 8 = 64 minutes. 64 minutes is 1 hour 4 minutes. 1 hour 4 minutes after 5:00 is 6:04. The baker's clock shows 6:04."
+  - picture: pictures/clocks-dough-rests-all-night-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Real: the minute hand points at 12, the hour hand points at 5. Clock Baker: the minute hand points between 12 and 1, at minute 4, the hour hand is between 6 and 7."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 2

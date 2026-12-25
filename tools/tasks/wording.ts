@@ -240,6 +240,9 @@ function numbersInRun(text: string, lang: string): number[] {
       continue;
     }
     if (run !== undefined && (value === 100 || value === 1000) && run < value) run *= value;
+    // The hundreds after the thousands: in two thousand six hundred only the six is multiplied.
+    else if (run !== undefined && value === 100 && run % 1000 > 0 && run % 1000 < 10)
+      run += (run % 1000) * 99;
     else if (run !== undefined && value < placeOf(run)) run += value;
     else {
       if (run !== undefined) out.push(run);
@@ -465,7 +468,8 @@ export function wordsOf(
 // or says. Every other string of a scene is an ID, a reference or a value the kind reads, which the
 // translation keeps, so that its parts and its key stay the base's. A kind that draws words under
 // another member needs it here before its scene is translated; a letter of a node's mark, one of a
-// word written on a card, is a word too, and any other letter names a thing.
+// word written on a card, and the letters written on balance's things alike, which the kind reads by
+// their places, are words too, and any other letter names a thing.
 export const SCENE_WORDS = new Set([
   "label",
   "name",
@@ -499,8 +503,8 @@ const WORD_MAPS = new Set(["words"]);
  * Whether a string of a scene at its place is a word the kind draws: its member is one of
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
- * node's mark, {node_marks: {"v1:h1": {letter: O}}}, and no member above it is one of SCENE_IDS, nor
- * is it one of SCENE_VALUES.
+ * node's mark, {node_marks: {"v1:h1": {letter: O}}}, or one of the letters of things alike, {alike:
+ * {letters: [A, B, C]}}, and no member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
@@ -510,7 +514,8 @@ export function isSceneWord(at: readonly string[]): boolean {
     !SCENE_VALUES.has(keys.slice(-2).join(".")) &&
     ((member !== undefined && SCENE_WORDS.has(member)) ||
       keys.some((key) => WORD_MAPS.has(key)) ||
-      (member === "letter" && keys.includes("node_marks")))
+      (member === "letter" && keys.includes("node_marks")) ||
+      (member === "letters" && keys.includes("alike")))
   );
 }
 

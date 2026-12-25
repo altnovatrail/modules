@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-bakery-free-buns
+statement:
+  - text: A bakery opened on Monday 3 June and gave everyone a free bun. It will give out free buns again 500 days after that Monday. On which day of the week will that be?
+givens:
+  - The bakery opened on Monday 3 June
+  - There are free buns again 500 days after that Monday
+unknown: The day of the week when there are free buns again.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Monday
+          - Friday
+          - Thursday
+          - Tuesday
+          - Wednesday
+        check:
+          kind: choice
+          key: Thursday
+          trap_values:
+            - value: Monday
+              trap: quotient-for-rest
+              text: Are any days left after the whole weeks?
+            - value: Friday
+              trap: reversed-relation
+              text: It comes later. Go on, not back.
+            - value: Tuesday
+              trap: quotient-for-rest
+              text: Go on by the days left, not weeks.
+            - value: Wednesday
+              trap: off-by-one
+              text: The opening day does not count.
+    simpler_case: Samir wound up an old clock on a Friday. It stopped 30 days after that Friday. On which day of the week did it stop?
+leading_question: How many days after a Monday does the next Monday come?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Thursday
+  - on a Thursday
+  - be a Thursday
+solution:
+  - text: "Take off whole weeks. 70 × 7 = 490, and 500 − 490 = 10. 10 days are 1 more week and 3 days. So 500 days are 71 whole weeks and 3 days. After the whole weeks it is a Monday again. Three days on from Monday are Tuesday, Wednesday, Thursday. The next free buns will be on a Thursday."
+  - picture: pictures/calendar-bakery-free-buns-solution.png
+    alt: "A torn-off calendar sheet: June, 3, Monday."
+    width: 164
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 2

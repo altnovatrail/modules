@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-numbered-ducks-pond
+statement:
+  - text: Seven toy ducks float down a stream. The numbers on them are 4472, 3284, 5872, 4179, 1736, 4576 and 2970. At each fork, a question about the number sends the duck on. The picture shows the questions and the ponds A to D. How many ducks come to pond C?
+  - picture: pictures/attributes-numbered-ducks-pond.png
+    alt: "A tree diagram growing down from \"More than 4500?\" at the top; lines join each node to the nodes below it. Below \"More than 4500?\": \"A\" on the branch \"yes\", \"Has a 7?\" on the branch \"no\". Below \"Has a 7?\": \"B\" on the branch \"no\", \"Even?\" on the branch \"yes\". Below \"Even?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\"."
+    width: 337
+    height: 346
+givens:
+  - The numbers are 4472, 3284, 5872, 4179, 1736, 4576 and 2970.
+unknown: How many of the seven numbers lead to pond C.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - duck
+            - ducks
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: Look at the question at the top too.
+            - value: "4"
+              trap: stopped-early
+              text: There is one more question to answer.
+            - value: "2"
+              trap: answered-other-question
+              text: Those ducks come to another pond.
+            - value: "1"
+              trap: reversed-relation
+              text: Pond C is down the last yes line.
+    simpler_case: Sanna, Tomo, Rae and Lev have the numbers 12, 31, 18 and 35, in this order. Each child with an even number gets a flag. Of the children with a flag, the one with a number more than 15 goes first. Who goes first?
+leading_question: Which question does every duck meet first?
+techniques:
+  - mark-off
+leak_phrases:
+  - "3 ducks"
+  - three ducks
+solution:
+  - text: "Start at the top: more than 4500? 5872 and 4576 are more than 4500, so they come to pond A. 4472 has the same thousands as 4500, but fewer hundreds, so it is less. 4472, 3284, 4179, 1736 and 2970 go down the no line. Now ask these five: has a 7? 3284 has no 7, so it comes to pond B. The other four have a 7. Last, ask these four: even? 4179 is odd, so it comes to pond D. 4472, 1736 and 2970 are even, so they come to pond C. So 3 ducks come to pond C."
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 1

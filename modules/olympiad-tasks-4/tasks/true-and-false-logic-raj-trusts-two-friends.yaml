@@ -1,0 +1,81 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic, the
+# twin of the topic's task true-and-false-raj-trusts-two-friends, whose words it keeps: the widget
+# draws the four children with their words under the rule, the table of the two cases of Raj and the
+# row of the task's options; the rule says what a knight and a liar are, as the solution calls them
+# so. The child puts ticks and crosses in the table with the pen for their own work, which nothing
+# checks, and taps the answer beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: true-and-false-logic-raj-trusts-two-friends
+statement:
+  - text: "In a game, Raj, Tia, Cem and Eda each always tell the truth or always lie. Raj says that Tia and Cem both tell the truth. Tia says that Raj lies, or Eda lies, or both of them do. Cem says that Tia lies. Eda says that Cem lies. Who tells the truth?"
+givens:
+  - "Each child always tells the truth or always lies."
+  - "Raj says that Tia and Cem both tell the truth."
+  - "Tia says that Raj lies, or Eda lies, or both of them do."
+  - "Cem says that Tia lies."
+  - "Eda says that Cem lies."
+unknown: "Which of the four children tell the truth."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: raj, label: Raj, picture: boy, text: "Tia and Cem both tell the truth.", says: {and: [{is: knight, of: tia}, {is: knight, of: cem}]}}
+        - {id: tia, label: Tia, picture: girl, text: "Raj lies, or Eda lies, or both of them do.", says: {or: [{is: liar, of: raj}, {is: liar, of: eda}]}}
+        - {id: cem, label: Cem, picture: boy, text: "Tia lies.", says: {is: liar, of: tia}}
+        - {id: eda, label: Eda, picture: girl, text: "Cem lies.", says: {is: liar, of: cem}}
+      rule: {is: knights-liars, text: "A knight always tells the truth. A liar always lies."}
+      sets: [{id: raj-cem, of: [raj, cem], words: "Raj and Cem"}, {id: raj-tia-cem, of: [raj, tia, cem], words: "Raj, Tia and Cem"}, {id: tia-eda, of: [tia, eda], words: "Tia and Eda"}]
+      try: raj
+    table: true
+    box: [cem, eda, raj-cem, raj-tia-cem, tia-eda]
+    goal: {which: knights}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Cem", "Eda", "Raj and Cem", "Raj, Tia and Cem", "Tia and Eda"]
+        check:
+          kind: choice
+          key: "Tia and Eda"
+          option_keys:
+            - {option: "Cem", key: [box-cem]}
+            - {option: "Eda", key: [box-eda]}
+            - {option: "Raj and Cem", key: [box-raj-cem]}
+            - {option: "Raj, Tia and Cem", key: [box-raj-tia-cem]}
+            - {option: "Tia and Eda", key: [box-tia-eda]}
+          trap_values:
+            - value: "Cem"
+              trap: and-for-or
+              text: "Is one true part enough for Tia's words?"
+            - value: "Eda"
+              trap: wrong-denial
+              text: "If \"both\" is false, must both be liars?"
+            - value: "Raj and Cem"
+              trap: answered-other-question
+              text: "Look again at what the last sentence asks."
+            - value: "Raj, Tia and Cem"
+              trap: trusted-a-liar
+              text: "Can Tia and Cem both tell the truth?"
+    simpler_case: "Ann, Ben and Lev each always tell the truth or always lie. Ann says that Ben and Lev both lie. Ben says that Lev lies. Lev says that Ann lies. Who tells the truth?"
+leading_question: "Raj speaks about two children at once. What does one of those two say about the other?"
+techniques: [sure-first, suppose-and-check]
+class: find-who-tells-the-truth
+leak_phrases:
+  - "Tia and Eda tell the truth"
+  - "Raj and Cem lie"
+  - "Raj and Cem are liars"
+  - "Tia and Eda are knights"
+solution:
+  - text: "The picture calls a child who tells the truth a knight. Suppose Raj tells the truth. Then Tia and Cem both tell the truth. But Cem says that Tia lies, so they cannot both be right. So Raj lies. Tia says that Raj lies, or Eda lies, or both do. One part is enough, and Raj does lie, so Tia tells the truth. Cem says that Tia lies. That is false, so Cem lies. Eda says that Cem lies. That is true, so Eda tells the truth. Check Raj: he says that Tia and Cem both tell the truth, but Cem lies, so Raj's words are false. Tia and Eda tell the truth."
+  - picture: pictures/true-and-false-raj-trusts-two-friends-solution.png
+    alt: '4 people in a row, left to right: Raj, a child; Tia, a child; Cem, a child; Eda, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Raj says: "Tia and Cem are knights." Tia says: "Raj or Eda is a liar." Cem says: "Tia is a liar." Eda says: "Cem is a liar."'
+    width: 424
+    height: 328
+skills:
+  primary: [true-and-false]
+band: grade-4
+difficulty: 3

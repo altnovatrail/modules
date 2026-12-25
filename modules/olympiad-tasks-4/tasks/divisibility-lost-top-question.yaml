@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-lost-top-question
+statement:
+  - text: "A machine in a toy shop sorts boxes by the numbers on them. It asks two questions about each number. Then it puts the box on shelf A, B, C or D. \"Shared by 2?\" asks if the number can be shared equally by 2. The first question is missing. Which question is it?"
+  - picture: pictures/divisibility-lost-top-question.png
+    alt: "A tree diagram growing down from ? at the top; lines join each node to the nodes below it. Below ?: \"Shared by 2?\" on the branch \"yes\", \"Shared by 5?\" on the branch \"no\". Below \"Shared by 2?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"Shared by 5?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\". Below \"A\": card \"36\", card \"42\". Below \"B\": card \"15\", card \"63\". Below \"C\": card \"40\", card \"85\". Below \"D\": card \"28\", card \"73\"."
+    width: 476
+    height: 346
+unknown: The first question of the machine.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Shared by 9?
+          - Shared by 7?
+          - Shared by 3?
+          - Shared by 4?
+          - Shared by 6?
+        check:
+          kind: choice
+          key: Shared by 3?
+          trap_values:
+            - value: Shared by 9?
+              trap: missed-case
+              text: Test every number on shelf A.
+            - value: Shared by 7?
+              trap: half-checked
+              text: Test the numbers on shelf D too.
+            - value: Shared by 4?
+              trap: half-checked
+              text: Test the numbers on every shelf.
+            - value: Shared by 6?
+              trap: missed-case
+              text: Test every number on shelf B.
+    simpler_case: "Ella puts the numbers 30 and 50 in a yes box, and 14 and 26 in a no box. Which question did she ask: \"Shared by 10?\" or \"Shared by 2?\""
+leading_question: Which shelves can a box reach after the answer yes to the first question?
+techniques:
+  - try
+  - add-the-digits
+  - mark-off
+leak_phrases:
+  - Shared by 3?
+  - shared equally by 3
+solution:
+  - text: "The numbers on shelves A and B, 36, 42, 15 and 63, must get the answer yes. The numbers on shelves C and D, 40, 85, 28 and 73, must get the answer no. 9 cannot share 42. 7 cannot share 36. 4 cannot share 42. 6 cannot share 15. 3 can share 36, 42, 15 and 63. Now test the other four for 3: the digits of 40 add up to 4, of 85 to 13, and of 28 and 73 to 10. 3 cannot share any of them. So the first question is \"Shared by 3?\"."
+  - picture: pictures/divisibility-lost-top-question-solution.png
+    alt: "A tree diagram growing down from \"Shared by 3?\" at the top; lines join each node to the nodes below it. Below \"Shared by 3?\": \"Shared by 2?\" on the branch \"yes\", \"Shared by 5?\" on the branch \"no\". Below \"Shared by 2?\": \"A\" on the branch \"yes\", \"B\" on the branch \"no\". Below \"Shared by 5?\": \"C\" on the branch \"yes\", \"D\" on the branch \"no\". Below \"A\": card \"36\", card \"42\". Below \"B\": card \"15\", card \"63\". Below \"C\": card \"40\", card \"85\". Below \"D\": card \"28\", card \"73\"."
+    width: 476
+    height: 336
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 4

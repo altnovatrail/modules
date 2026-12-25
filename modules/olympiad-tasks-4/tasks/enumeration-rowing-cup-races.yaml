@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-rowing-cup-races
+statement:
+  - text: The friends in the table each have a rowing boat. At the rowing cup only two boats race at a time. Each boat races once against each of the other boats. No race has been rowed yet. How many races will there be?
+  - picture: pictures/enumeration-rowing-cup-races.png
+    alt: "A round-robin table of six: Ravi, Noor, Kian, Tess, Lupe and Enzo; each plays each of the others once. An empty cell is a game not played yet. Each cell shows how the one named in its row did against the one named in its column: W for a win and L for a loss. Every cell of the games is empty."
+    width: 412
+    height: 318
+unknown: How many races there will be at the rowing cup.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          units:
+            - race
+            - races
+          trap_values:
+            - value: "30"
+              trap: double-count
+              text: Two boats share one race. Count it once.
+            - value: "36"
+              trap: with-itself
+              text: No boat races against itself.
+            - value: "10"
+              trap: missed-case
+              text: Look again. One boat was left out.
+            - value: "21"
+              trap: with-itself
+              text: Each boat races only against the others.
+    simpler_case: Four penguins say good morning. Each penguin rubs beaks once with each of the others. How many times do two penguins rub beaks?
+leading_question: Look along one row of the table. Which of its cells will never get a result?
+techniques:
+  - halve-the-pairs
+leak_phrases:
+  - "15 races"
+  - fifteen races
+  - "30 ÷ 2"
+solution:
+  - text: "There are 6 boats in the table. Each boat races against the 5 others, and 6 × 5 = 30. But every race has two boats, so each race was counted twice, once for each boat. 30 ÷ 2 = 15. There will be 15 races. The picture shows a full table: W is a win, L is a loss, and each race stands in two cells."
+  - picture: pictures/enumeration-rowing-cup-races-solution.png
+    alt: "A round-robin table of six: Ravi, Noor, Kian, Tess, Lupe and Enzo; each played each of the others once. Each cell shows how the one named in its row did against the one named in its column: W for a win and L for a loss. Row Ravi: W against Noor, L against Kian, W against Tess, L against Lupe and W against Enzo. Row Noor: L against Ravi, W against Kian, L against Tess, W against Lupe and L against Enzo. Row Kian: W against Ravi, L against Noor, W against Tess, W against Lupe and L against Enzo. Row Tess: L against Ravi, W against Noor, L against Kian, W against Lupe and W against Enzo. Row Lupe: W against Ravi, L against Noor, L against Kian, L against Tess and W against Enzo. Row Enzo: L against Ravi, W against Noor, W against Kian, L against Tess and L against Lupe."
+    width: 412
+    height: 318
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 1

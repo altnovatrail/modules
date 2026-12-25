@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-toy-train-one-wagon
+statement:
+  - text: A toy train pulls five wagons, and each wagon carries one of these cards. Nils takes one wagon away. He joins the others again in the same order. What is the largest number the four cards can show?
+  - picture: pictures/digits-toy-train-one-wagon.png
+    alt: A row of 5 cards, left to right worth 6, 4, 7, 3 and 8. Every card lies face up.
+    width: 374
+    height: 142
+unknown: The largest number when one card is taken away.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6738"
+          trap_values:
+            - value: "8764"
+              trap: ignored-condition
+              text: Did the wagons keep their order?
+            - value: "6478"
+              trap: last-place-first
+              text: Do not just drop the smallest card.
+            - value: "4738"
+              trap: missed-case
+              text: Could another card stand first?
+            - value: "738"
+              trap: digits-over-length
+              text: Count the cards that must stay.
+    simpler_case: Four boats sail in a line with the numbers 5, 2, 8 and 3 on their sails. One boat turns back, and the others keep their order. What is the largest three-digit number the sails can show?
+leading_question: How many cards must stay behind the first card of the new number?
+techniques:
+  - first-place-first
+  - mark-off
+leak_phrases:
+  - "6738"
+  - six thousand seven hundred and thirty-eight
+  - "6, 7, 3 and 8"
+solution:
+  - text: Four cards must stay, so three must come behind the first one. Only 6 or 4 can be first. Take the larger one, 6. Two cards must come behind the next one, so it is 4 or 7. Take the larger one, 7, and the 4 goes away. Only one wagon may go, so 3 and 8 stay. The largest number is 6738.
+  - picture: pictures/digits-toy-train-one-wagon-solution.png
+    alt: A row of 4 cards, left to right worth 6, 7, 3 and 8. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 2

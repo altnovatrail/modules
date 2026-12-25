@@ -1,0 +1,66 @@
+# A task of On your own of the lesson games, written by hand on the widget kind games, the twin of
+# the topic's task games-strawberries-bad-numbers-to-14, whose words it keeps but for the rule: the
+# topic's picture has it on a card, and the widget draws no card, so the statement tells it in
+# words. The widget draws the fourteen strawberries and the row of numbers under them, to mark. The
+# child draws on the sheet for their own work, nothing of it is checked, and the answer is an
+# option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene by
+# the kind solver and maps the proof to the option whose option key it is.
+id: games-games-strawberries-bad-numbers-to-14
+statement:
+  - text: "Idris and Petra take strawberries from this heap in turn. One move takes 1, 2 or 3 strawberries. Whoever takes the last strawberry wins. Both play as well as they can. Call a number of strawberries bad if the player whose turn it is cannot be sure to win from it. Which numbers from 1 to 14 are bad?"
+unknown: "The numbers of strawberries from which the player whose turn it is cannot be sure to win."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: games
+  scene_schema: 1
+  scene:
+    heap: 14
+    thing: {picture: strawberry}
+    take: [1, 2, 3]
+    table: 14
+    moves: [mark]
+    goal: {bad: {to: 14}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["5, 9 and 13", "3, 6, 9 and 12", "1, 2 and 3", "4, 8 and 12", "4, 7, 10 and 13"]
+        check:
+          kind: choice
+          key: "4, 8 and 12"
+          option_keys:
+            - {option: "5, 9 and 13", key: [5, 9, 13]}
+            - {option: "3, 6, 9 and 12", key: [3, 6, 9, 12]}
+            - {option: "1, 2 and 3", key: [1, 2, 3]}
+            - {option: "4, 8 and 12", key: [4, 8, 12]}
+            - {option: "4, 7, 10 and 13", key: [4, 7, 10, 13]}
+          trap_values:
+            - value: "5, 9 and 13"
+              trap: off-by-one
+              text: "Check the number just before your first number."
+            - value: "3, 6, 9 and 12"
+              trap: own-turn-only
+              text: "Can a player win from your first number?"
+            - value: "1, 2 and 3"
+              trap: reversed-relation
+              text: "Who wins from these on their own turn?"
+            - value: "4, 7, 10 and 13"
+              trap: own-turn-only
+              text: "From your second number, try every move."
+    simpler_case: "Gita and Tom take 1, 2, 3, 4 or 5 pens from a box in turn. Whoever takes the last pen wins. Both play as well as they can. What is the smallest number of pens from which the player whose turn it is cannot be sure to win?"
+leading_question: "From which small numbers can a player take everything and win at once?"
+techniques: [make-a-table, work-backwards, look-for-pattern]
+class: leave-a-bad-number
+leak_phrases:
+  - "4, 8 and 12"
+  - "four, eight and twelve"
+solution:
+  - text: "Begin at the end of the game. From 1, 2 or 3 strawberries a player takes them all and wins, so these are good. From 4 every move leaves 3, 2 or 1, and the other player takes them all, so 4 is bad. From 5, 6 or 7 a player can leave 4 to the other, so these are good. From 8 every move leaves 7, 6 or 5, which are good for the other player, so 8 is bad. From 9, 10 or 11 a player can leave 8, so these are good. From 12 every move leaves 11, 10 or 9, so 12 is bad. From 13 or 14 a player can leave 12, so these are good. The bad numbers are 4, 8 and 12."
+  - picture: pictures/games-strawberries-bad-numbers-to-14-solution.png
+    alt: A pile of 4 strawberries. A move takes 1, 2 or 3 strawberries from the pile. Whoever takes the last strawberry wins. Petra and Idris take turns; Petra moves first.
+    width: 413
+    height: 204
+skills:
+  primary: [games]
+band: grade-4
+difficulty: 2

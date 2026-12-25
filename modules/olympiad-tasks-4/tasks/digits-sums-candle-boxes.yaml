@@ -1,0 +1,67 @@
+# A task of On your own of the lesson digits, written by hand on the widget kind sums, the twin of
+# the topic's task digits-candle-boxes-of-ten: the widget draws four empty places over four cards,
+# with the test of sharing by 10 written between them, and asks for the smallest number that
+# passes it; the child may lay the cards for their own work before tapping a number beside the
+# sheet, once a touch on a task of a choice reaches the widget, spec's Д360 — until then the touch
+# is the pen's; nothing of it is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: digits-sums-candle-boxes
+statement:
+  - text: A machine packs candles into boxes of 10, and no candle is left over. So the number of candles ends in 0. Sofi shows this number with all four of these cards. What is the smallest number it can be?
+unknown: The smallest number of candles.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    number: {places: 4, by: [10]}
+    box: [8, 0, 3, 7]
+    goal: {smallest: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["378", "3078", "3780", "3870", "8730"]
+        check:
+          kind: choice
+          key: "3780"
+          option_keys:
+            - {option: "378", key: 378}
+            - {option: "3078", key: 3078}
+            - {option: "3780", key: 3780}
+            - {option: "3870", key: 3870}
+            - {option: "8730", key: 8730}
+          trap_values:
+            - value: "3870"
+              trap: swapped-digits
+              text: Look at the hundreds and tens again.
+            - value: "378"
+              trap: leading-zero
+              text: A number cannot start with nought.
+            - value: "3078"
+              trap: ignored-condition
+              text: Can boxes of ten hold these candles exactly?
+            - value: "8730"
+              trap: last-place-first
+              text: The last card is right. Check the front.
+    simpler_case: A baker puts rolls into bags of 10, and no roll is left over. The number of rolls has the digits 6, 0 and 4, each used once. What is the smallest number of rolls there can be?
+leading_question: Which place of the number has a rule of its own?
+techniques:
+  - last-digit-first
+  - first-place-first
+class: count-tens-and-ones
+leak_phrases:
+  - "3780"
+  - three thousand seven hundred and eighty
+  - "3, 7, 8 and 0"
+solution:
+  - text: The number ends in 0, so the card 0 goes last. The cards 8, 3 and 7 are left for the front. The smallest of them, 3, goes in the thousands. The next, 7, goes in the hundreds, and 8 goes in the tens. The smallest number is 3780.
+  - picture: pictures/digits-candle-boxes-of-ten-solution.png
+    alt: A row of 4 cards, left to right worth 3, 7, 8 and 0. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-4
+difficulty: 2

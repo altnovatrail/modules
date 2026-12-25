@@ -1,0 +1,75 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-toy-train-wagons, whose words it keeps: the
+# widget draws the four wagons' digits and the first place they may take, and keeps the rows of the
+# 4's branch for the pen. It has no option and no move, so a touch on the sheet goes to the pen, and
+# nothing of the child's drawing is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-toy-train-wagons
+statement:
+  - text: "Leila has a toy train with four wagons. One wagon has the digit 0 on it, and the others have 4, 6 and 7. She hooks all four wagons behind the engine in a row. From left to right they show a four-digit number, which never starts with 0. How many different numbers can the train show?"
+givens:
+  - "The digits on the wagons are 0, 4, 6 and 7."
+  - "All four wagons are used."
+  - "The number never starts with 0."
+unknown: "How many different four-digit numbers the four wagons can show."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      zero: {card: 0}
+      four: {card: 4}
+      six: {card: 6}
+      seven: {card: 7}
+    from: [zero, four, six, seven]
+    pick: 4
+    ways: lists
+    rules:
+      - {who: zero, is: not-at, place: left-end}
+    grows: [four, four.zero, four.zero.six, four.zero.seven, four.six, four.six.zero, four.six.seven, four.seven, four.seven.zero, four.seven.six]
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["24", "18", "9", "6", "12"]
+        check:
+          kind: choice
+          key: "18"
+          option_keys:
+            - {option: "24", key: 24}
+            - {option: "18", key: 18}
+            - {option: "9", key: 9}
+            - {option: "6", key: 6}
+            - {option: "12", key: 12}
+          trap_values:
+            - value: "24"
+              trap: leading-zero
+              text: "Look at the wagon that cannot come first."
+            - value: "9"
+              trap: wrong-operation
+              text: "Do not add the choices for each place."
+            - value: "6"
+              trap: stopped-early
+              text: "The first wagon can change too."
+            - value: "12"
+              trap: missed-case
+              text: "Count every wagon that can come first."
+    simpler_case: "Mina hangs a green, a blue and a white flag in a row. The white flag never comes first. In how many different orders can the three flags hang?"
+leading_question: "Which place in the row of wagons has a rule of its own?"
+techniques: [grow-a-tree, draw]
+class: count-the-ways
+leak_phrases:
+  - "18 numbers"
+  - "eighteen numbers"
+  - "3 × 3 × 2"
+solution:
+  - text: "Fill the first place first, because it has a rule. The 0 cannot stand there, so 4, 6 or 7 can: 3 choices. Now 3 wagons are left, and the 0 is one of them. Any of them can come second: 3 choices. Then 2 wagons are left for the third place, and the last wagon takes the last place. 3 × 3 × 2 × 1 = 18 numbers."
+  - picture: pictures/enumeration-toy-train-wagons-solution.png
+    alt: 'A tree diagram growing to the right from "4" at the left; lines join each node to the nodes to the right of it. To the right of "4": "0", "6", "7". To the right of "0" in column 2: "6", "7". To the right of "6" in column 2: "0", "7". To the right of "7" in column 2: "0", "6". To the right of the first "6" from the top in column 3: "7". To the right of the first "7" from the top in column 3: "6". To the right of the first "0" from the top in column 3: "7". To the right of the second "7" from the top in column 3: "0". To the right of the second "0" from the top in column 3: "6". To the right of the second "6" from the top in column 3: "0".'
+    width: 338
+    height: 288
+skills: {primary: [enumeration]}
+band: grade-4
+difficulty: 2

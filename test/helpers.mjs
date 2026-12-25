@@ -6,7 +6,7 @@
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -141,8 +141,9 @@ export function check(t, repo, env = {}, published = firstRelease(t)) {
 // module-kit build makes of the modules given, the index that module-kit index builds of them for
 // the tag, with the course files of the folder courses when it is given, and packages/sha256-<hex>/
 // with the three files of each package. A real index, but not a signed one: release-verify is no
-// part of these tests.
-export function published(t, modules, tag = "v0.1.0", courses = null) {
+// part of these tests. With withdrawn, the text of a withdrawn-tasks.yaml, the index is that of the
+// next release, which withdraws those tasks and publishes nothing new.
+export function published(t, modules, tag = "v0.1.0", courses = null, withdrawn = null) {
   const folder = temporaryFolder(t);
   const built = [];
   mkdirSync(join(folder, "built"));
@@ -152,7 +153,15 @@ export function published(t, modules, tag = "v0.1.0", courses = null) {
     built.push(out);
   }
   const course = courses ? ["--courses", courses] : ["--no-courses"];
-  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", "--no-withdrawn-bundles", ...course, "--out", join(folder, "module-index.json"), ...built]);
+  mustRun("module-kit", ["index", "--first", "--tag", tag, "--no-withdrawals", "--no-withdrawn-tasks", "--no-withdrawn-bundles", ...course, "--out", join(folder, "module-index.json"), ...built]);
+  if (withdrawn) {
+    const [previous, list] = [join(folder, "previous.json"), join(folder, "withdrawn-tasks.yaml")];
+    renameSync(join(folder, "module-index.json"), previous);
+    writeFileSync(list, withdrawn);
+    mustRun("module-kit", ["index", "--previous", previous, "--tag", "v0.1.99", "--no-withdrawals", "--withdrawn-tasks", list, "--no-withdrawn-bundles", ...course, "--out", join(folder, "module-index.json"), ...built]);
+    rmSync(previous);
+    rmSync(list);
+  }
   const index = JSON.parse(readFileSync(join(folder, "module-index.json"), "utf8"));
   for (const out of built) {
     const inventory = JSON.parse(readFileSync(join(out, "inventory.json"), "utf8"));

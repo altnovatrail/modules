@@ -1,0 +1,306 @@
+# The lesson of the topic divisibility, new in grade 4, written by hand in the form of the lesson of
+# digits: the Riddle, the Key and the Fork on the number with digits to find of the widget kind sums
+# — the digits given, a "?" for the one asked, the tests the number must pass and, but for the
+# Riddle, the sum of its digits written under it —, the four tasks of On your own, Recognize over
+# cards of the kind cards, then the Box on the Riddle's number again. The child crosses out the
+# digits that fail the test of 2, counts in the tutor's panel what is put aside, rings the digit
+# that passes the test of 3 and fills the number by the widget's own taps — a place, then a digit
+# —; the program judges each step by its expected marks, by the widget's state or by the option
+# picked, at once and with no AI; the pen is the child's own and nothing reads it. The Key lays one
+# scene for its four steps, so its crosses and its ring stay and say all the way which digits are
+# left. The widget adds the digits a child lays and never answers the tests of them: only a digit
+# supposed in the Fork has its test answered. The scenes of the Key, the Fork and the Box take no
+# choice of a digit, so the states a step expects hold none. The Riddle writes no sum, which would
+# tell the thought. The scenes of sums are those of the lesson among the vectors of the kind in the
+# release of widgets the module pins, and modules' gate proves the key of each scene by its kind
+# solver.
+id: divisibility
+title: Divisibility
+skills: [divisibility]
+class: share-with-none-left
+technique: add-the-digits
+for_adult:
+  idea: "To see if a number can be shared equally by 2, 5 or 10, look at its last digit. For 3 and 9 the last digit says nothing: add all the digits and share the sum. It works because 9 of each ten and 99 of each hundred can be given out. Each time 1 is put aside. When there are two rules, start with the last digit: few digits pass it."
+  drawing:
+    text: "Write 5, 3 and an empty square: 2 and 3 can share the number. Under it write the digits 0 to 9 and cross out the odd ones. Add 5 + 3 = 8 to each digit that is left. Only 4 makes a sum that 3 can share."
+  ask:
+    - Which rule looks at the last digit?
+    - What do all the digits make together?
+    - Could another digit stand here?
+  mistakes:
+    - mistake: "Judges 3 or 9 by the last digit: 463, “it ends in 3”"
+      say: “What do its digits make?”
+    - mistake: "Passes one test only: 536 for 2 and 3"
+      say: “And can three children share it?”
+    - mistake: "Adds only some of the digits: takes 6, “3 can share 6”"
+      say: “Did you add the 5 and the 3 too?”
+    - mistake: "Takes a sum that 3 can share for one that 9 can: 453"
+      say: “Can 9 share 12?”
+    - mistake: Leaves out 0
+      say: “Can two children share 10?”
+  avoid:
+    - divide the number for the child
+    - say that there is one digit only before the child has tried them all
+    - say the answer
+  game: "One of you writes a three-digit number that 9 can share and covers one digit with a coin. The other adds the two digits in sight and names the hidden one. Then swap. Sometimes both 0 and 9 fit: say both!"
+  praise: The way, not the answer — “You added all the digits, and then you checked the last one too.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            number: {places: [2, "?", 5], by: [3]}
+            box: [1, 3, 6, 8]
+            goal: {largest: true}
+          key: 285
+        key:
+          scene:
+            number: {places: [5, 3, "?"], by: [2, 3], digit_sum: true}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            choose: false
+            goal: {value: place-1}
+          key: 4
+        fork:
+          scene:
+            number: {places: [4, "?", 3], by: [9], digit_sum: true}
+            box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+            choose: false
+            goal: {value: place-2}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: The number on a jar of buttons is smudged. It starts with 2 and ends in 5. The middle digit is 1, 3, 6 or 8. Three children can share all the buttons equally, with none left over. Which digit is it?
+            instruction: Tap the digit you think it is.
+            lines: ["Wanda sorts old jars of buttons, and some of the labels are smudged. Which digit was here? Just guess — there is no score for this one."]
+            leading_question: Three children can share 12 buttons equally. Can they share 13?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [test-3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Another jar’s number starts with 53. Its last digit is smudged. Two children can share all the buttons equally, with none left over. Three children can too. Which digit is it?
+            instruction: Cross out every digit that can’t stand last.
+            lines: [Two children first. For them the last digit tells it all. Which digits can’t stand last? Cross them all out.]
+            leading_question: Two children can share 8 buttons equally. Can they share 7?
+            praise: "Yes! 0, 2, 4, 6 and 8 are left: two children can share an even number."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [box-0, box-1, box-2, box-3, box-4, box-5, box-6, box-7, box-8, box-9]
+              places:
+                - {place: box-1, mark: cross_out}
+                - {place: box-3, mark: cross_out}
+                - {place: box-5, mark: cross_out}
+                - {place: box-7, mark: cross_out}
+                - {place: box-9, mark: cross_out}
+              wrong:
+                - {place: box-0, mark: cross_out, trap: true, text: "0 is even: two children can share 10 or 20. Tap it again to bring it back."}
+                - {place: box-2, mark: cross_out, text: "This digit is even, so two children can share the number. Tap it again to bring it back."}
+                - {place: box-4, mark: cross_out, text: "This digit is even, so two children can share the number. Tap it again to bring it back."}
+                - {place: box-6, mark: cross_out, text: "This digit is even, so two children can share the number. Tap it again to bring it back."}
+                - {place: box-8, mark: cross_out, text: "This digit is even, so two children can share the number. Tap it again to bring it back."}
+              otherwise: There is still a digit that makes the number odd. Look along all the digits again.
+          - stage: key
+            role: try
+            statement:
+              - text: Another jar’s number starts with 53. Its last digit is smudged. Two children can share all the buttons equally, with none left over. Three children can too. Which digit is it?
+            instruction: Pick the number in the tutor’s panel.
+            lines: [Now three children. Give out 9 of each ten and 99 of each hundred. Every time 1 is put aside. How many are put aside from 5 hundreds and 3 tens?]
+            leading_question: From each hundred 1 is put aside. How many hundreds are there? And how many tens?
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-3, place-2]}}
+            fork:
+              options:
+                - text: "3"
+                  trap: true
+                  feedback: "3 are put aside from the tens. And from the hundreds?"
+                - text: "8"
+                  right: true
+                  feedback: "8! That is 5 + 3, the digits added. When 3 can share the sum of all the digits, it can share the number."
+                - text: "15"
+                  feedback: "1 is put aside from each hundred and 1 from each ten. Count them together: do not multiply."
+          - stage: key
+            role: conclude
+            statement:
+              - text: Another jar’s number starts with 53. Its last digit is smudged. Two children can share all the buttons equally, with none left over. Three children can too. Which digit is it?
+            instruction: Ring every digit that makes a sum 3 can share.
+            lines: ["8 are put aside, and the last digit joins them. Which of the digits left make a sum that 3 can share?"]
+            leading_question: Add 8 to each digit that is left. Is the sum in the 3 times table?
+            praise: "Yes, 4 alone! 8 + 4 = 12, and 3 can share 12."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [digit-sum]}}
+            marks:
+              tap: loop
+              tap_on: [box-0, box-2, box-4, box-6, box-8]
+              places:
+                - {place: box-1, mark: cross_out}
+                - {place: box-3, mark: cross_out}
+                - {place: box-5, mark: cross_out}
+                - {place: box-7, mark: cross_out}
+                - {place: box-9, mark: cross_out}
+                - {place: box-4, mark: loop}
+              wrong:
+                - {place: box-6, mark: loop, trap: true, text: "3 can share 6 alone. But add the 8 too: that makes 14."}
+                - {place: box-0, mark: loop, text: With 0 the sum stays 8. Can 3 share 8?}
+                - {place: box-2, mark: loop, text: "8 + 2 = 10. Can 3 share 10?"}
+                - {place: box-8, mark: loop, text: "8 + 8 = 16. Can 3 share 16?"}
+              otherwise: Add 8 to each digit that is left. Which sum can 3 share?
+          - stage: key
+            role: record
+            statement:
+              - text: Another jar’s number starts with 53. Its last digit is smudged. Two children can share all the buttons equally, with none left over. Three children can too. Which digit is it?
+            instruction: "Fill the number: tap the “?”, then the digit."
+            lines: [One digit has passed both tests. Put it in the number and look at the sum.]
+            leading_question: Which digit is not crossed out and has a ring?
+            praise: "534! It is even, and 5 + 3 + 4 = 12. Both two and three children can share it."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            state:
+              state: {filled: {place-1: 4}, chosen: null}
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: Tap the “?” in the number, then the digit for it.
+                - state: {filled: {place-1: 6}, chosen: null}
+                  trap: true
+                  text: "536 is even, so 2 can share it. But look at the sum: can 3 share 14?"
+                - state: {filled: {place-1: 1}, chosen: null}
+                  trap: true
+                  text: "The sum is right for 3. But this digit is crossed out: the number is odd."
+                - state: {filled: {place-1: 7}, chosen: null}
+                  trap: true
+                  text: "The sum is right for 3. But this digit is crossed out: the number is odd."
+              otherwise: This digit fails a test. Which digit has the ring?
+          - stage: fork
+            statement:
+              - text: A third jar’s number starts with 4 and ends in 3. The middle digit is smudged. Nine children can share all the buttons equally, with none left over. Which digit is it?
+            instruction: Pick the digit in the tutor’s panel.
+            lines: ["9 works like 3: the number can be shared when the sum of its digits can. Which digit goes in the middle?"]
+            leading_question: Add 4 and 3 first. Then think which sums 9 can share.
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [digit-sum]}}
+            fork:
+              options:
+                - text: "5"
+                  move: {suppose: {at: place-2, number: 5}}
+                  trap: true
+                  feedback: The digits make 12. 3 can share 12. But can 9?
+                - text: Any digit
+                  move: {suppose: {at: place-2, number: 6}}
+                  trap: true
+                  feedback: "Look at 463: its digits make 13, and 9 can’t share 13. Here the last digit tells nothing."
+                - text: "2"
+                  move: {suppose: {at: place-2, number: 2}}
+                  right: true
+                  feedback: "423! The digits make 9, and 9 can share 9. The last digit alone could not tell us."
+          - stage: fork
+            statement:
+              - text: A third jar’s number starts with 4 and ends in 3. The middle digit is smudged. Nine children can share all the buttons equally, with none left over. Which digit is it?
+            instruction: Pick the number in the tutor’s panel.
+            lines: ["9 can share 18 too. What would have to stand in the middle to make 18?"]
+            leading_question: "4 and 3 make 7. How much more is needed to make 18?"
+            view: {scene: fork, moves: [{fill: {at: place-2, number: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [place-2]}}
+            fork:
+              options:
+                - text: "7"
+                  feedback: "7 is 4 + 3, the digits in sight. How much is still needed to make 18?"
+                - text: "11"
+                  right: true
+                  feedback: Yes! And there is no digit 11. So 2 is the only one.
+                - text: "9"
+                  feedback: With 9 the digits make 16. That is still not 18.
+  - task: divisibility-sums-balloon-last-digit
+  - task: divisibility-sums-bike-lock-starts-with-five
+  - task: divisibility-sums-six-divers-shells
+  - task: divisibility-sums-muddy-kart
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: remainders, label: A number in two lists}, {id: divisibility, label: Divisibility}, {id: digits, label: "Cards: what goes last"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Packed by 5, 2 eggs are left over. Packed by 3, 1 egg is left over. There are fewer than 20 eggs. How many are there?", signs: {class: remainders}}
+                  - {id: th1, text: "A number starts with 61, and its last digit is hidden. It can be shared equally by 2 and by 9. Which digit is it?", signs: {class: divisibility}}
+                  - {id: th2, text: "All the cards 6, 2, 5 and 3 make one number. What is the smallest odd one?", signs: {class: digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: divisibility}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for a number that is shared equally, with nothing left over.
+            praise: "Yes! Two tests again: one looks at the last digit, the other at the sum."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: There some eggs are left over — it is “A number in two lists”.}
+                - {state: {chosen: [th2]}, text: "There the smallest number is made of cards — it is “Cards: what goes last”."}
+              otherwise: "Look again: which one shares a number with nothing left over?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            number: {places: [2, "?", 5], by: [3], digit_sum: true}
+            box: [1, 3, 6, 8]
+            choose: false
+            goal: {largest: true}
+          key: 285
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: The number on a jar of buttons is smudged. It starts with 2 and ends in 5. The middle digit is 1, 3, 6 or 8. Three children can share all the buttons equally, with none left over. Which digit is it?
+            instruction: Tap the digit that was smudged.
+            lines: [The riddle’s jar again! Now you know the trick. Which digit was in the middle?]
+            leading_question: Add 2 and 5 first. Which digit makes a sum that 3 can share?
+            praise: Yes, 8! Three children can share 285 buttons equally.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [digit-sum]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-1, box-3, box-6, box-8]
+              places:
+                - {place: box-8, mark: loop}
+              wrong:
+                - {place: box-6, mark: loop, trap: true, text: "3 can share 6 alone. But add 2 and 5 to it as well."}
+                - {place: box-3, mark: loop, text: "A 3 in the number does not help. Add all the digits: can 3 share the sum?"}
+              otherwise: Add all three digits. Can 3 share the sum?
+          - stage: box
+            instruction: Why 8? Pick the reason in the panel.
+            lines: [Why 8? Tell your grown-up — or choose the reason.]
+            leading_question: Look at the sum under the number.
+            view: {scene: box, moves: [{fill: {at: place-2, number: 8}}]}
+            hint: {handle: highlight, arguments: {parts: [digit-sum]}}
+            fork:
+              options:
+                - text: "285 ends in 5"
+                  trap: true
+                  feedback: "235 ends in 5 too, but its digits make 10. For 3 the last digit tells nothing."
+                - text: The digits make 15, and 3 can share 15
+                  right: true
+                  feedback: That’s it — add the digits, and share the small sum.
+                - text: I guess
+                  feedback: "A guess is a good start! Then check it: what do the three digits make?"
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: That’s it — add the digits, and share the small sum.

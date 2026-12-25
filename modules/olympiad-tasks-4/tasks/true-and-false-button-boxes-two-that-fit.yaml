@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-button-boxes-two-that-fit
+statement:
+  - text: A button lies in one of these boxes. On every sign one sentence is true and the other is false. Which box is the button in?
+  - picture: pictures/true-and-false-button-boxes-two-that-fit.png
+    alt: "4 boxes in a row, left to right: box 1; box 2; box 3; box 4. One box hides the button. Each sign says two things: one is true, one is false. The sign on box 1 says: \"The button is in box 3. The button is in a box next to this one.\" The sign on box 2 says: \"The button is here. The button is in a box next to this one.\" The sign on box 3 says: \"The button is here. The button is in a box next to this one.\" The sign on box 4 says: \"The button is in box 1. The button is somewhere to the left.\" Left and right are as the picture shows them; \"to the left\" and \"left of me\" mean the next one in the same row, and \"somewhere to the left\" any one before it in the row."
+    width: 424
+    height: 495
+unknown: Which box the button is in, if the signs tell it.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "4"
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: "1"
+              trap: rule-unchecked
+              text: Is anything on its own sign true then?
+            - value: "2"
+              trap: guessed-undecided
+              text: That can be. Does another box fit too?
+            - value: "3"
+              trap: guessed-undecided
+              text: That can be. Does another box fit too?
+            - value: "4"
+              trap: rule-unchecked
+              text: Is anything on the first sign true then?
+    simpler_case: "A pea is under a red, a blue or a green cup. A note says two things: the pea is under the red cup, and the pea is under the blue cup. One of the two is true, and the other is false. Which cup is the pea surely not under?"
+leading_question: Suppose the button is in box 1. Is anything on sign 1 true then?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - box 2 or box 3
+  - box 2 and box 3 both fit
+  - two boxes fit
+  - it cannot be told
+solution:
+  - text: "Try each box. Suppose the button is in box 1. Then both sentences on sign 1 are false, so it is not there. Suppose it is in box 4. Then both sentences on sign 1 are false again, for only box 2 is next to box 1. So it is not in box 4. Suppose it is in box 2. Sign 1: \"in box 3\" is false, \"next to this one\" is true. Sign 2: \"here\" is true, \"next to this one\" is false. Sign 3: \"here\" is false, \"next to this one\" is true. Sign 4: \"in box 1\" is false, \"to the left\" is true. So box 2 fits. Suppose it is in box 3. Sign 1: \"in box 3\" is true, \"next to this one\" is false. Sign 2: \"here\" is false, \"next to this one\" is true. Sign 3: \"here\" is true, \"next to this one\" is false. Sign 4: \"in box 1\" is false, \"to the left\" is true. So box 3 fits too. Both box 2 and box 3 keep the rule, and no sign chooses between them. It cannot be told."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 3

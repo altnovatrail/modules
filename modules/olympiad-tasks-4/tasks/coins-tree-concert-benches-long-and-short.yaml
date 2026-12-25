@@ -1,0 +1,81 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-concert-benches-long-and-short, whose words and whose
+# picture of the solution it keeps: the widget lays a long bench as a 6 and a short one as a 3, and
+# a table of more lines than there are ways. The child fills the table with the pen for their own
+# work, which nothing checks, and taps a number beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: coins-tree-concert-benches-long-and-short
+statement:
+  - text: Kenji puts out benches for a concert. A long bench seats 6 people and a short bench seats 3. He has plenty of both. The concert is for 42 people, and every seat must be taken. Kenji may use one kind of bench or both. It matters only how many benches of each kind he puts out. How many different ways are there?
+givens:
+  - a long bench seats 6 people
+  - a short bench seats 3 people
+  - plenty of both benches
+  - "42 people, and every seat is taken"
+  - one kind of bench or both
+unknown: How many ways there are to seat everyone with no empty seat.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      strip: [6, 3]
+      table: 10
+    options:
+      - {id: "7", label: "7"}
+      - {id: "14", label: "14"}
+      - {id: "2", label: "2"}
+      - {id: "8", label: "8"}
+      - {id: "21", label: "21"}
+    moves: [choose]
+    goal: {coins: {ask: ways, price: 42}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["7", "14", "2", "8", "21"]
+        check:
+          kind: choice
+          key: "8"
+          option_keys:
+            - {option: "7", key: 7}
+            - {option: "14", key: 14}
+            - {option: "2", key: 2}
+            - {option: "8", key: 8}
+            - {option: "21", key: 21}
+          trap_values:
+            - value: "7"
+              trap: missed-case
+              text: Check the ways with one kind alone.
+            - value: "14"
+              trap: double-count
+              text: It does not matter which bench comes first.
+            - value: "2"
+              trap: stopped-early
+              text: Mix the long and the short benches too.
+            - value: "21"
+              trap: counted-items-not-values
+              text: Count the ways, not the benches.
+    simpler_case: Mira packs 12 buns into big boxes for 4 buns and small boxes for 2 buns. Every box must be full. She may use one kind of box or both. It matters only how many boxes of each kind she uses. How many different ways are there?
+leading_question: If Kenji takes one long bench away, how many people need new seats?
+techniques:
+  - largest-coin-first
+  - make-a-table
+class: pay-with-coins
+leak_phrases:
+  - eight ways
+  - "8 ways"
+  - eight different
+solution:
+  - text: "Start with as many long benches as you can: 42 ÷ 6 = 7, and nobody is left without a seat. Now take one long bench away. Its 6 people need two short benches, because 3 + 3 = 6. You can do this again and again, until no long bench is left. So there can be 7, 6, 5, 4, 3, 2, 1 or 0 long benches, and the short benches always fill the rest exactly. For each number of long benches only one number of short benches fits, so there are no other ways. The picture shows the first three ways, with 6 for a long bench and 3 for a short one. In all there are 8 ways."
+  - picture: pictures/coins-concert-benches-long-and-short-solution.png
+    alt: "Group 1: 7 yellow coins of 6. Group 2: 6 yellow coins of 6 and 2 yellow coins of 3. Group 3: 5 yellow coins of 6 and 4 yellow coins of 3."
+    width: 466
+    height: 254
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 1

@@ -1,0 +1,79 @@
+# A task of On your own of the lesson calendar, written by hand on the widget kind cycle, the twin
+# of the topic's task calendar-rabbit-fed-at-weekends, whose page of a month has no 1st: the
+# headings lay it, and the dates follow. The topic's task has no picture and tells no length; the
+# page has 31 days, and the answer is the same at 29 and at 30. Its options stand in the order of
+# the week. The child may draw on the sheet for their own work, and play the widget once a touch on
+# a task of a choice reaches it, spec's Д360 — until then the touch is the pen's; nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: calendar-cycle-rabbit-fed-at-weekends
+statement:
+  - text: "Sami and Leila look after the school rabbit at weekends. Sami feeds it on every Saturday, and Leila feeds it on every Sunday. In one month Leila fed the rabbit more often than Sami. On which day of the week did that month begin?"
+givens:
+  - "Sami feeds the rabbit every Saturday"
+  - "Leila feeds the rabbit every Sunday"
+  - "Leila fed it more often in that month"
+unknown: "The day of the week of the 1st of that month."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    page:
+      days:
+        - {id: mon, label: Monday, short: Mon}
+        - {id: tue, label: Tuesday, short: Tue}
+        - {id: wed, label: Wednesday, short: Wed}
+        - {id: thu, label: Thursday, short: Thu}
+        - {id: fri, label: Friday, short: Fri}
+        - {id: sat, label: Saturday, short: Sat}
+        - {id: sun, label: Sunday, short: Sun}
+      length: 31
+    operations: {begin: {}}
+    goal: {first: {five: [sun], four: [sat]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [Monday, Wednesday, Friday, Saturday, Sunday]
+        check:
+          kind: choice
+          key: Sunday
+          option_keys:
+            - {option: Monday, key: [mon]}
+            - {option: Wednesday, key: [wed]}
+            - {option: Friday, key: [fri]}
+            - {option: Saturday, key: [sat]}
+            - {option: Sunday, key: [sun]}
+          trap_values:
+            - value: Monday
+              trap: off-by-one
+              text: "Would there be enough Sundays then?"
+            - value: Wednesday
+              trap: four-of-each
+              text: "Some weekdays come more than four times."
+            - value: Friday
+              trap: month-length
+              text: "Would Sunday come more often than Saturday then?"
+            - value: Saturday
+              trap: reversed-relation
+              text: "Who fed the rabbit more often?"
+    simpler_case: "A trip lasts 9 days. There are two Tuesdays in it, but only one Monday. On which day of the week does the trip begin?"
+leading_question: "How many times can the same day of the week come in one month?"
+techniques: [whole-parts-off, make-a-table]
+class: count-on-the-calendar
+leak_phrases:
+  - on a Sunday
+  - began on Sunday
+  - begins on Sunday
+solution:
+  - text: "A month is 4 whole weeks and at most 3 days more. So a weekday comes 4 or 5 times in it. Leila fed the rabbit more often, so there were 5 Sundays and only 4 Saturdays. The days left over after 4 weeks have the same weekdays as the first days of the month. So the weekdays that come 5 times are those of the 1st and, in longer months, of the 2nd and the 3rd. That means Sunday was the 1st, the 2nd or the 3rd. If it were the 2nd or the 3rd, Saturday would be just before it, and would come 5 times too. That is not so. The month began on a Sunday."
+  - picture: pictures/calendar-rabbit-fed-at-weekends-solution.png
+    alt: "A calendar page: 30 days in 6 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Sunday, and the dates follow in order, a row for each week, up to the 30th. The 1st is coloured green. The 8th is coloured green. The 15th is coloured green. The 22nd is coloured green. The 29th is coloured green. The 7th is coloured yellow. The 14th is coloured yellow. The 21st is coloured yellow. The 28th is coloured yellow."
+    width: 472
+    height: 388
+skills:
+  primary: [calendar]
+band: grade-4
+difficulty: 4

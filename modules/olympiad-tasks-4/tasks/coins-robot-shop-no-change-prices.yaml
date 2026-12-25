@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.reference.json:
+# edit the source and build again, never this file.
+id: coins-robot-shop-no-change-prices
+statement:
+  - text: A robot runs a toy shop. It never gives change, so every customer must pay the exact price. Freya has only the coins in her hand. For one toy she may pay with one coin, with some of them or with all of them. How many different prices could she pay?
+  - picture: pictures/coins-robot-shop-no-change-prices.png
+    alt: "On an open hand: 1 yellow coin of 500, 1 yellow coin of 70, 1 yellow coin of 40 and 1 yellow coin of 30."
+    width: 202
+    height: 234
+unknown: How many different exact prices the four coins can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - price
+            - prices
+          trap_values:
+            - value: "6"
+              trap: stopped-early
+              text: Now use the biggest coin as well.
+            - value: "15"
+              trap: double-count
+              text: Two ways can make the same price.
+            - value: "4"
+              trap: counted-items-not-values
+              text: Count the prices, not the coins.
+            - value: "12"
+              trap: missed-case
+              text: The biggest coin can pay alone too.
+    simpler_case: Yusuf has two coins of 2 and one coin of 5. He may use one coin, some of them or all of them. How many different prices can he pay exactly?
+leading_question: Which prices could Freya pay with just one coin?
+techniques:
+  - list-in-order
+  - mark-off
+leak_phrases:
+  - thirteen
+  - "13 prices"
+  - "13 different"
+solution:
+  - text: "First leave out the coin of 500. One coin pays 30, 40 or 70. Two coins pay 30 + 40 = 70, 30 + 70 = 100 or 40 + 70 = 110. All three pay 30 + 40 + 70 = 140. The price 70 comes twice, but it is one price. So there are 6 prices: 30, 40, 70, 100, 110 and 140. Now use the coin of 500. It pays 500 alone, or 500 more than each of the 6 prices. That is 1 + 6 = 7 more prices, and all of them are new, because they are 500 or more. Every way to pay is with the coin of 500 or without it, so there are no others. 6 + 7 = 13 prices."
+  - picture: pictures/coins-robot-shop-no-change-prices-solution.png
+    alt: "Group 1: 1 yellow coin of 30 and 1 yellow coin of 40. Group 2: 1 yellow coin of 70. Group 3: 1 yellow coin of 500, 1 yellow coin of 30 and 1 yellow coin of 40. Group 4: 1 yellow coin of 500 and 1 yellow coin of 70."
+    width: 514
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 4

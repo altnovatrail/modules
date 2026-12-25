@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-tins-for-a-throwing-game
+statement:
+  - text: Six tins are stacked for a throwing game. Take any two tins side by side and add their points. The sum is on the tin that stands on them. How many points does the tin with the question mark have?
+  - picture: pictures/number-puzzles-tins-for-a-throwing-game.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: ?, 1200, empty. The 2nd row from the bottom: empty, 2600. The top brick: 6300. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 350
+    height: 162
+unknown: The points of the tin with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2500"
+          trap_values:
+            - value: "1400"
+              trap: wrong-part
+              text: That number goes on another empty tin.
+            - value: "5100"
+              trap: wrong-part
+              text: Which two tins does the top one need?
+            - value: "3700"
+              trap: stopped-early
+              text: That tin is in the middle row.
+            - value: "3500"
+              trap: missed-carry
+              text: Take away again and watch the thousands.
+    simpler_case: "Six cards lie in three rows like a wall: one card, then two, then three. Each card above the bottom row is the sum of the two cards under it. The top card is 20. The right card of the middle row is 8. The middle card of the bottom row is 7. Which number is on the left card of the bottom row?"
+leading_question: Which two tins hold up the top tin?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "2500 points"
+  - two thousand five hundred
+solution:
+  - text: "Go down from the top. The top tin stands on the two tins of the middle row, and one of them has 2600 points. The other one has 6300 − 2600 = 3700 points. That tin stands on the tin with the question mark and on the tin with 1200 points. So the tin with the question mark has 3700 − 1200 = 2500 points."
+  - picture: pictures/number-puzzles-tins-for-a-throwing-game-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 2500 on yellow, 1200, 1400. The 2nd row from the bottom: 3700, 2600. The top brick: 6300."
+    width: 264
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 1

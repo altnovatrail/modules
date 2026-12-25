@@ -20,8 +20,10 @@
 // with the base's texts at their places, where there is none yet: what a translator starts from.
 // --all gates each language every module's manifest names, and each language a source translates
 // that its module's manifest does not name yet in what the source holds of it so far: the files
-// every topic shares, and each topic whose texts it has. The status is 0 when everything passes, 1
-// with each finding, 2 when the gate could not do its work.
+// every topic shares, and each topic whose texts it has. Each runs in a process of its own: the
+// pictures drawn in the language take memory that is given back only as the process ends, some
+// 7 GB for a module of a thousand tasks. The status is 0 when everything passes, 1 with each
+// finding, 2 when the gate could not do its work.
 
 import { spawnSync } from "node:child_process";
 import {
@@ -35,7 +37,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join, relative } from "node:path";
+import { basename, delimiter, dirname, join, relative } from "node:path";
 import { parse, parseDocument, stringify, type YAMLSeq } from "yaml";
 import { checkModule, installedWidgets, readShown, type Widgets } from "../widgets/gate.ts";
 import { bandOf, owned, TRANSLATED_PICTURES, TRANSLATIONS } from "./convert.ts";
@@ -264,7 +266,7 @@ export function wordingFindings(
     } else if (place.mark === "strings") {
       for (const id of sceneIds(place.base, place.given))
         out.push(
-          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (one under ${[...SCENE_WORDS].join(", ")}, a node mark's letter, none under ${[...SCENE_IDS].join(", ")} and not ${[...SCENE_VALUES].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
+          `${file} ${pointer([...place.at, ...id.split("/")])}: translation.scene: changes a string that is no word the kind draws (one under ${[...SCENE_WORDS].join(", ")}, a node mark's letter, the letters of things alike, none under ${[...SCENE_IDS].join(", ")} and not ${[...SCENE_VALUES].join(", ")}): an ID, a reference or a value of the scene stays the base's`,
         );
       for (const leaf of sceneWords(place.base, place.given))
         say(
@@ -516,6 +518,50 @@ const USAGE = [
   "       node tools/tasks/translate.ts --all <modules folder> <sources folder>",
 ];
 
+/** The arguments of each run of --all: a language a manifest names whole, one only staged in parts. */
+function runsOf(modules: string, sources: string): string[][] {
+  return readdirSync(modules)
+    .sort(byCode)
+    .flatMap((name) => {
+      const module = join(modules, name);
+      const source = join(sources, name);
+      const held = existsSync(source);
+      const named = languagesOf(module);
+      const from = held ? ["--source", source] : [];
+      const whole = named.map((lang) => [...from, module, lang]);
+      if (!held) return whole;
+      const parts = stagedLanguages(source)
+        .filter((lang) => !named.includes(lang))
+        .flatMap((lang) => [
+          [...from, "--shared", module, lang],
+          ...startedTopics(source, lang).map((topic) => [...from, "--topic", topic, module, lang]),
+        ]);
+      return [...whole, ...parts];
+    });
+}
+
+/** Each run in a process of its own, one after another, with this module-kit first on its PATH. */
+function apart(runs: readonly string[][], bin: string) {
+  const env = { ...process.env, PATH: `${dirname(bin)}${delimiter}${process.env.PATH ?? ""}` };
+  const lines = (text: string) => text.split("\n").filter((line) => line !== "");
+  const out: string[] = [];
+  const err: string[] = [];
+  let status = 0;
+  for (const args of runs) {
+    const run = spawnSync(process.execPath, [import.meta.filename, ...args], {
+      encoding: "utf8",
+      env,
+      maxBuffer: 2 ** 28,
+    });
+    out.push(...lines(run.stdout ?? ""));
+    err.push(...lines(run.stderr ?? ""));
+    if (run.status !== 0 && run.status !== 1)
+      err.push(`${args.join(" ")}: ${run.error?.message ?? run.signal ?? `exit ${run.status}`}`);
+    status = Math.max(status, run.status ?? 2);
+  }
+  return { out, err, status };
+}
+
 /** The command: its output, its errors and the status it exits with. */
 export async function main(
   args: readonly string[],
@@ -560,48 +606,21 @@ export async function main(
         err: ["module-kit is not on the PATH: the stage toolchain-core installs it"],
         status: 2,
       };
-    const runs: Gated[] = [];
-    if (every) {
-      const [modules, sources] = rest as [string, string];
-      for (const name of readdirSync(modules).sort(byCode)) {
-        const moduleFolder = join(modules, name);
-        const sourceFolder = existsSync(join(sources, name)) ? join(sources, name) : undefined;
-        const named = languagesOf(moduleFolder);
-        for (const lang of named)
-          runs.push({ moduleFolder, lang, sourceFolder, w, bin, widgets: options.widgets });
-        if (sourceFolder === undefined) continue;
-        for (const lang of stagedLanguages(sourceFolder).filter((lang) => !named.includes(lang)))
-          for (const topic of [null, ...startedTopics(sourceFolder, lang)])
-            runs.push({
-              moduleFolder,
-              lang,
-              sourceFolder,
-              topic,
-              w,
-              bin,
-              widgets: options.widgets,
-            });
-      }
-    } else {
-      runs.push({
-        moduleFolder: rest[0]!,
-        lang: rest[1]!,
-        sourceFolder: source,
-        topic,
-        w,
-        bin,
-        widgets: options.widgets,
-      });
-    }
-    const out: string[] = [];
-    const err: string[] = [];
-    for (const run of runs) {
-      const findings = await gate(run);
-      const what = `${run.moduleFolder} ${run.lang}${run.topic === null ? " shared" : run.topic ? ` ${run.topic}` : ""}`;
-      if (findings.length === 0) out.push(`${what}: the translation passes`);
-      else err.push(...findings.map((f) => `${what}: ${f}`));
-    }
-    return { out, err, status: err.length > 0 ? 1 : 0 };
+    if (every) return apart(runsOf(rest[0]!, rest[1]!), bin);
+    const run = {
+      moduleFolder: rest[0]!,
+      lang: rest[1]!,
+      sourceFolder: source,
+      topic,
+      w,
+      bin,
+      widgets: options.widgets,
+    };
+    const findings = await gate(run);
+    const what = `${run.moduleFolder} ${run.lang}${topic === null ? " shared" : topic ? ` ${topic}` : ""}`;
+    if (findings.length === 0)
+      return { out: [`${what}: the translation passes`], err: [], status: 0 };
+    return { out: [], err: findings.map((f) => `${what}: ${f}`), status: 1 };
   } catch (error) {
     if (error instanceof SourceError) return { out: [], err: [...error.problems], status: 2 };
     if (error instanceof TranslationError) return { out: [], err: [error.message], status: 2 };

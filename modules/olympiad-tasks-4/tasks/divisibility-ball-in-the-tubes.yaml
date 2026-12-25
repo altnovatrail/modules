@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-ball-in-the-tubes
+statement:
+  - text: "Omar drops a ball with the number 417 into a toy with many tubes. At each question the ball rolls down the line with the right answer. \"Shared by 3?\" asks if its number can be shared equally by 3. A number can be shared equally by 3 just when the sum of its digits can. Which cup does the ball land in?"
+  - picture: pictures/divisibility-ball-in-the-tubes.png
+    alt: "A tree diagram growing down from \"Shared by 2?\" at the top; lines join each node to the nodes below it. Below \"Shared by 2?\": \"Shared by 5?\" on the branch \"yes\", \"Shared by 3?\" on the branch \"no\". Below \"Shared by 5?\": \"red\" (red) on the branch \"yes\", \"blue\" (blue) on the branch \"no\". Below \"Shared by 3?\": \"green\" (green) on the branch \"yes\", \"orange\" (orange) on the branch \"no\"."
+    width: 349
+    height: 250
+unknown: The cup the ball lands in.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - red
+          - blue
+          - green
+          - orange
+          - None of them
+        check:
+          kind: choice
+          key: green
+          trap_values:
+            - value: red
+              trap: half-checked
+              text: Look at the last digit once more.
+            - value: blue
+              trap: half-checked
+              text: Start again at the top question.
+            - value: orange
+              trap: ones-digit-decides
+              text: The last digit alone does not tell you.
+            - value: None of them
+              trap: missed-case
+              text: Every ball lands in one of the cups.
+    simpler_case: Toy boats sail up a river that parts in two. A boat goes to the pier if its number can be shared equally by 3, and to the beach if not. Where does the boat with the number 52 go?
+leading_question: Which question does the ball meet first?
+techniques:
+  - last-digit-first
+  - add-the-digits
+leak_phrases:
+  - the green cup
+  - lands in green
+  - "417 can be shared equally by 3"
+solution:
+  - text: "The top question asks if 417 can be shared equally by 2. The last digit, 7, is odd, so the answer is no. Down the no line stands \"Shared by 3?\". The digits add up to 4 + 1 + 7 = 12, and 12 can be shared equally by 3. So 417 can too, and the answer is yes. The ball lands in the green cup."
+  - picture: pictures/divisibility-ball-in-the-tubes-solution.png
+    alt: "An addition in columns, the units lined up on the right: 3 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 4. The 2nd number: 1. The 3rd number: 7. The sum: 1, 2."
+    width: 162
+    height: 244
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 1

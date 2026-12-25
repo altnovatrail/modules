@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-evening-round-of-gates
+statement:
+  - text: Dov lives in the house at H. Every evening he shuts three gates, at A, at C and at D. He sets out from his house and ends there. The order of the gates is up to him, and he may walk along a road again. How many metres long is his shortest walk?
+  - picture: pictures/paths-evening-round-of-gates.png
+    alt: "A map with 6 places: H, A, B, C, D, E. 8 roads: between H and A (400 m); between A and B (900 m); between B and C (500 m); between C and D (1000 m); between D and E (800 m); between E and H (500 m); between A and E (700 m); between B and D (300 m)."
+    width: 510
+    height: 290
+unknown: The length of the shortest walk that comes to all three gates and ends at the house.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3900"
+          units:
+            - metre
+            - metres
+          trap_values:
+            - value: "2600"
+              trap: stopped-early
+              text: He must come back to his house too.
+            - value: "2900"
+              trap: ignored-condition
+              text: Does this walk come to every gate?
+            - value: "4100"
+              trap: judged-by-look
+              text: Is every road round the outside short?
+            - value: "4200"
+              trap: first-found-not-best
+              text: The nearest gate next is not always best.
+    simpler_case: There are only three paths. The path from a nest to a bush is 5 metres long. The path from the nest to a pond is 8 metres long. The path from the bush to the pond is 2 metres long. A duck sets out from the nest, visits the bush and the pond, and ends at the nest. It may walk along a path again. How many metres long is its shortest walk?
+leading_question: In which orders can Dov go to the three gates?
+techniques:
+  - list-in-order
+  - draw
+leak_phrases:
+  - "3900 metres"
+  - "3900 m"
+solution:
+  - text: "First find the shortest way between each two places. H to A is 400. H to D, past E, is 500 + 800 = 1300. H to C, past A and B, is 400 + 900 + 500 = 1800. A to D, past B, is 900 + 300 = 1200. A to C, past B, is 900 + 500 = 1400. C to D, past B, is 500 + 300 = 800, shorter than the road of 1000. Now try the orders. A, C, D: 400 + 1400 + 800 + 1300 = 3900. A, D, C: 400 + 1200 + 800 + 1800 = 4200. C, A, D: 1800 + 1400 + 1200 + 1300 = 5700. The other three orders are the same walks the other way round. So the shortest walk is 3900 metres. It goes H, A, B, C, B, D, E, H."
+  - picture: pictures/paths-evening-round-of-gates-solution.png
+    alt: "A map with 6 places: H, A, B, C, D, E. 8 roads: between H and A (400 m); between A and B (900 m); between B and C (500 m); between C and D (1000 m); between D and E (800 m); between E and H (500 m); between A and E (700 m); between B and D (300 m). The highlighted way goes H – A – B – C – B – D – E – H."
+    width: 510
+    height: 290
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 5

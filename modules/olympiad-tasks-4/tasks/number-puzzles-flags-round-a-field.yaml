@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-flags-round-a-field
+statement:
+  - text: Nine flags stand round a field with three sides. The number on a flag is its points. Put each card on a flag that has no number yet. The four flags along every side must make 1000 points together. How many points does the flag with the question mark have?
+  - picture: pictures/number-puzzles-flags-round-a-field.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: 150, empty, empty, ?. The bottom side, from the bottom-right corner: ?, empty, empty, 250. The left side, from the bottom-left corner: 250, empty, empty, 150. Below are number cards: 50, 100, 200, 300, 350, 400 and 450."
+    width: 364
+    height: 352
+unknown: The points of the flag with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "350"
+          trap_values:
+            - value: "450"
+              trap: missed-carry
+              text: Add all the numbers again. Check the hundreds.
+            - value: "300"
+              trap: half-checked
+              text: Two sides work. Now try the third side.
+            - value: "750"
+              trap: stopped-early
+              text: That is all the corner flags together.
+            - value: "400"
+              trap: half-checked
+              text: Try to finish all the sides.
+    simpler_case: Six cups stand round a tray with three sides. One cup is at each corner, and one is in the middle of each side. The six cups hold 30 beans in all. The three cups along each side hold 14 beans together. Two of the corner cups hold 3 and 4 beans. How many beans does the third corner cup hold?
+leading_question: Which flags stand on two sides of the field?
+techniques:
+  - all-against-lines
+  - mark-off
+leak_phrases:
+  - "350 points"
+  - three hundred and fifty
+solution:
+  - text: "The seven cards make 50 + 100 + 200 + 300 + 350 + 400 + 450 = 1850. The two flags with a number make 150 + 250 = 400. So all nine flags make 1850 + 400 = 2250. The three sides make 3 × 1000 = 3000. Each corner flag stands on two sides and is counted twice. So the three corner flags make 3000 − 2250 = 750. Two of them make 400, as we saw, so the third is 750 − 400 = 350. Check: 150 + 50 + 450 + 350, 350 + 100 + 300 + 250 and 250 + 200 + 400 + 150 all make 1000. The flag has 350 points."
+  - picture: pictures/number-puzzles-flags-round-a-field-solution.png
+    alt: "A triangle of 9 circles, 4 on each side; each corner circle is on two sides. The right side, from the top corner: 150 on yellow, 50, 450, 350 on yellow. The bottom side, from the bottom-right corner: 350 on yellow, 100, 300, 250 on yellow. The left side, from the bottom-left corner: 250 on yellow, 200, 400, 150 on yellow."
+    width: 312
+    height: 280
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 3

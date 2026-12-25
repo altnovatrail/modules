@@ -1,0 +1,70 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic, the
+# twin of the topic's task true-and-false-parrots-and-the-spoon, whose words it keeps: the widget
+# draws the four parrots with the two sentences of each, the spoon beside the rule, the table of the
+# four cases and the row of the task's options. The child puts ticks and crosses in the table with
+# the pen for their own work, which nothing checks, and taps the answer beside the sheet. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: true-and-false-logic-parrots-and-the-spoon
+statement:
+  - text: "Four parrots are talking about a spoon. Each parrot says one true thing and one false thing. Which parrot has the spoon?"
+unknown: "Which parrot has the spoon."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: mip, label: Mip, picture: parrot, sentences: [{text: "Bop has the spoon.", says: {prize: in, at: bop}}, {text: "Tup has the spoon.", says: {prize: in, at: tup}}]}
+        - {id: tup, label: Tup, picture: parrot, sentences: [{text: "I do not have the spoon.", says: {prize: not-here}}, {text: "Fip does not have the spoon.", says: {prize: not-in, at: fip}}]}
+        - {id: bop, label: Bop, picture: parrot, sentences: [{text: "Mip has the spoon.", says: {prize: in, at: mip}}, {text: "Tup has the spoon.", says: {prize: in, at: tup}}]}
+        - {id: fip, label: Fip, picture: parrot, sentences: [{text: "Mip has the spoon.", says: {prize: in, at: mip}}, {text: "I do not have the spoon.", says: {prize: not-here}}]}
+      prize: {picture: spoon}
+      rule: {is: half-true, text: "Each says one true and one false thing."}
+    table: true
+    words: {untold: "It cannot be told"}
+    box: [mip, tup, bop, fip, untold]
+    goal: {where: prize}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Mip", "Tup", "Bop", "Fip", "It cannot be told"]
+        check:
+          kind: choice
+          key: "Tup"
+          option_keys:
+            - {option: "Mip", key: [box-mip]}
+            - {option: "Tup", key: [box-tup]}
+            - {option: "Bop", key: [box-bop]}
+            - {option: "Fip", key: [box-fip]}
+            - {option: "It cannot be told", key: untold}
+          trap_values:
+            - value: "Mip"
+              trap: rule-unchecked
+              text: "Then is anything that Mip says true?"
+            - value: "Bop"
+              trap: trusted-a-liar
+              text: "Mip says so. Now check what Bop says."
+            - value: "Fip"
+              trap: one-clue-only
+              text: "Now look at what Mip says too."
+            - value: "It cannot be told"
+              trap: one-clue-only
+              text: "Put what two of the parrots say together."
+    simpler_case: "A coin is under a red, a blue or a green cup. Ann and Ben each say one true thing and one false thing. Ann says it is under the red cup. She also says it is under the blue cup. Ben says it is under the blue cup. He also says it is under the green cup. Where is the coin?"
+leading_question: "One of the two things Mip says is true. Which parrots could have the spoon, then?"
+techniques: [mark-off, suppose-and-check]
+class: find-who-tells-the-truth
+leak_phrases:
+  - "Tup is the one with the spoon"
+  - "the spoon is with Tup"
+  - "the second parrot has it"
+solution:
+  - text: "Mip says that Bop has the spoon and that Tup has it. One of these is true, so Bop or Tup has the spoon. Bop says that Mip has it and that Tup has it. One of these is true, so Mip or Tup has it. Only Tup is named both times, so Tup has the spoon. Check the other two parrots. Tup says that he does not have it, which is false, and that Fip does not have it, which is true. Fip says that Mip has it, which is false, and that he does not have it himself, which is true. Each parrot says one true thing and one false thing. Tup has the spoon."
+skills:
+  primary: [true-and-false]
+band: grade-4
+difficulty: 2

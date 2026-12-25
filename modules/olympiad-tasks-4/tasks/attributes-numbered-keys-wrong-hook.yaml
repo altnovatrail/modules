@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-numbered-keys-wrong-hook
+statement:
+  - text: Kemi hangs numbered keys on a board with three circles. Each key goes inside every circle whose words fit its number, and outside the others. One key hangs in the wrong part. What is the number on that key?
+  - picture: pictures/attributes-numbered-keys-wrong-hook.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"even\", an orange circle \"less than 300\" and a green circle \"has a 4\", overlapping so that each two share a part and all three share the middle. In \"even\" but outside \"less than 300\" and \"has a 4\": 586. In \"less than 300\" but outside \"even\" and \"has a 4\": 175. In \"has a 4\" but outside \"even\" and \"less than 300\": 743. In \"even\" and \"less than 300\" but outside \"has a 4\": 268. In \"even\" and \"has a 4\" but outside \"less than 300\": 614. In \"less than 300\" and \"has a 4\" but outside \"even\": 249. In all three circles: 418. Outside every circle, in the box: 931."
+    width: 409
+    height: 361
+unknown: The number that is in a part its signs do not fit.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "614"
+          - "418"
+          - "743"
+          - "268"
+          - "931"
+        check:
+          kind: choice
+          key: "418"
+          trap_values:
+            - value: "614"
+              trap: reversed-relation
+              text: This key rightly hangs outside the orange circle.
+            - value: "743"
+              trap: stopped-early
+              text: Look at every digit of this number.
+            - value: "268"
+              trap: stopped-early
+              text: Check the third circle for this number too.
+            - value: "931"
+              trap: neither-forgotten
+              text: A number may stand outside all the circles.
+    simpler_case: A red hoop is for odd numbers, and a blue hoop is for numbers more than 20. Dina puts 35, 27 and 16 where both hoops meet. Which of these numbers must not be there?
+leading_question: Take the key with the number 175. Which three things must you check about it?
+techniques:
+  - mark-off
+leak_phrases:
+  - number 418
+  - "418 is in the wrong part"
+solution:
+  - text: Take each number to all three circles. 586 is only even, 175 is only less than 300, and 743 only has a 4. 268 is even and less than 300, but has no 4. 614 is even and has a 4, but is not less than 300. 249 is less than 300 and has a 4, but is not even. 931 fits no circle, so it stands outside. All these are right. 418 is even and has a 4, but it is not less than 300, so it must not be in the middle. The key in the wrong part is number 418.
+  - picture: pictures/attributes-numbered-keys-wrong-hook-solution.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"even\", an orange circle \"less than 300\" and a green circle \"has a 4\", overlapping so that each two share a part and all three share the middle. In \"even\" but outside \"less than 300\" and \"has a 4\": 586. In \"less than 300\" but outside \"even\" and \"has a 4\": 175. In \"has a 4\" but outside \"even\" and \"less than 300\": 743. In \"even\" and \"less than 300\" but outside \"has a 4\": 268. In \"even\" and \"has a 4\" but outside \"less than 300\": 614 and 418. In \"less than 300\" and \"has a 4\" but outside \"even\": 249. Outside every circle, in the box: 931. Every other part is empty."
+    width: 503
+    height: 465
+skills:
+  primary:
+    - attributes
+band: grade-4
+difficulty: 2

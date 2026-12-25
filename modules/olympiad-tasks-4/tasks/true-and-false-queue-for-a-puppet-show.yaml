@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-queue-for-a-puppet-show
+statement:
+  - text: "Sid, Una, Ike and Elif stood in a queue for a puppet show, one behind another. Three of them tell you about it. Each of the three says one true thing and one false thing. Sid says, \"I was fourth. Elif was second.\" Una says, \"I was second. Sid was first.\" Ike says, \"I was fourth. Sid was third.\" Who was third in the queue?"
+givens:
+  - Four children stood in a queue, one behind another.
+  - Sid, Una and Ike each say one true thing and one false thing.
+  - Sid says that he was fourth and that Elif was second.
+  - Una says that she was second and that Sid was first.
+  - Ike says that he was fourth and that Sid was third.
+unknown: Who was third in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Una
+          - Sid
+          - Elif
+          - Ike
+          - It cannot be told
+        check:
+          kind: choice
+          key: Una
+          trap_values:
+            - value: Sid
+              trap: trusted-a-liar
+              text: Ike says so. Is he right about that?
+            - value: Elif
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: Ike
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use what all three children say.
+    simpler_case: "A red, a blue and a green car had a race. No two came in together. Max and Zoe each say one true thing and one false thing. Max says, \"Red was first. Green was second.\" Zoe says, \"Blue was first. Red was second.\" Which car was last?"
+leading_question: Suppose Sid was fourth. Whose words can you check next?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Una was third
+  - Una is third
+  - third place was Una's
+  - Una stood third
+solution:
+  - text: Suppose Sid was fourth. Then Ike was not fourth, so his other sentence is true, and Sid was third. But Sid cannot be both fourth and third. So Sid was not fourth. Then Sid's other sentence is true, and Elif was second. So Una was not second. Then Una's other sentence is true, and Sid was first. So Sid was not third. Then Ike's other sentence is true, and Ike was fourth. Sid was first, Elif was second and Ike was fourth. Only the third place is left, and it is Una's. Una was third.
+  - picture: pictures/true-and-false-queue-for-a-puppet-show-solution.png
+    alt: "3 people in a row, left to right: Sid, a child; Una, a child; Ike, a child. Sid, Una, Ike and Elif took places 1 to 4 in some order. Each speaker says two things: one is true, one is false. Sid says: \"I was fourth. Elif was second.\" Una says: \"I was second. Sid was first.\" Ike says: \"I was fourth. Sid was third.\""
+    width: 423
+    height: 325
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 5

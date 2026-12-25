@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-villages-round-a-lake
+statement:
+  - text: Four villages lie round a lake. A circle tells how many people live in a village. A box between two villages tells how many people the two villages have together. How many people live in the village with the question mark?
+  - picture: pictures/number-puzzles-villages-round-a-lake.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: empty, 5000, ?. The right side, from the top-right corner: ?, 4100, empty. The bottom side, from the bottom-right corner: empty, 5200, 3450. The left side, from the bottom-left corner: 3450, 6100, empty."
+    width: 264
+    height: 264
+unknown: How many people live in the village with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2350"
+          trap_values:
+            - value: "2450"
+              trap: missed-carry
+              text: Take away again and watch the hundreds.
+            - value: "1750"
+              trap: stopped-early
+              text: That village comes just before this one.
+            - value: "2650"
+              trap: stopped-early
+              text: Nearly there. Take one more step round.
+            - value: "650"
+              trap: wrong-part
+              text: Which two villages does that box count?
+    simpler_case: Ana and Bo have 10 pens together. Bo and Cem have 13 pens together. Ana has 4 pens. How many pens does Cem have?
+leading_question: Which boxes with a number are next to the village you know?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "2350 people"
+  - two thousand three hundred and fifty
+solution:
+  - text: "Go round the lake from the village you know. It has 3450 people. The bottom box counts 5200 people, so the village at the bottom right has 5200 − 3450 = 1750 people. The right box counts 4100 people, so the village with the question mark has 4100 − 1750 = 2350 people. Check by going the other way round: 6100 − 3450 = 2650, and 5000 − 2650 = 2350 too. The village has 2350 people."
+  - picture: pictures/number-puzzles-villages-round-a-lake-solution.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: 2650, 5000, 2350 on yellow. The right side, from the top-right corner: 2350 on yellow, 4100, 1750. The bottom side, from the bottom-right corner: 1750, 5200, 3450. The left side, from the bottom-left corner: 3450, 6100, 2650."
+    width: 264
+    height: 264
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 2

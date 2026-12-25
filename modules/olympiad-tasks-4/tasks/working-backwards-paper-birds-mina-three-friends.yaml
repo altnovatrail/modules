@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.tasks.json:
+# edit the source and build again, never this file.
+id: working-backwards-paper-birds-mina-three-friends
+statement:
+  - text: Mina folds paper birds for three friends. She gives the first friend half of her birds, and then 5 more. She gives the second friend half of the birds she still has, and then 5 more. The third friend also gets half of what Mina has by then, and 5 more. In the end Mina has 6 birds left. How many paper birds did she fold?
+givens:
+  - Each friend gets half of the birds then left
+  - Then each friend gets 5 more
+  - Mina has 6 birds in the end
+unknown: How many paper birds Mina folded.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "118"
+          units:
+            - bird
+            - birds
+          trap_values:
+            - value: "48"
+              trap: skipped-a-step
+              text: Each friend got some extra birds too.
+            - value: "54"
+              trap: stopped-early
+              text: The first friend got birds too.
+            - value: "83"
+              trap: half-and-more-swapped
+              text: The extra birds went last. Undo them first.
+            - value: "112"
+              trap: went-for-stayed
+              text: Mina kept some of her birds too.
+    simpler_case: Oz gives a friend half of his pencils, and then 2 more. He gives another friend half of the rest, and then 2 more. Now he has 1 pencil. How many pencils did he have at first?
+leading_question: What are the two parts of each friend's gift, and which part comes last?
+techniques:
+  - work-backwards
+  - draw-bars
+  - make-a-table
+leak_phrases:
+  - "118 paper birds"
+  - "118 birds"
+  - one hundred and eighteen
+solution:
+  - text: "Go back from the end, one friend at a time. For each friend the 5 birds come back first, and then the number is doubled. Third friend: 6 + 5 = 11 and 11 × 2 = 22. Second friend: 22 + 5 = 27 and 27 × 2 = 54. First friend: 54 + 5 = 59 and 59 × 2 = 118. Check: half of 118 is 59 and 59 − 5 = 54. Half of 54 is 27 and 27 − 5 = 22. Half of 22 is 11 and 11 − 5 = 6. Mina folded 118 paper birds."
+  - picture: pictures/working-backwards-paper-birds-mina-three-friends-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 118 goes in; first a box that divides by 2 (÷2), and the tile after it shows 59; then a box that takes away 5 (−5), and the tile after it shows 54; then a box that divides by 2 (÷2), and the tile after it shows 27; then a box that takes away 5 (−5), and the tile after it shows 22; then a box that divides by 2 (÷2), and the tile after it shows 11; then a box that takes away 5 (−5); 6 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 626
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 5

@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-wall-without-its-top-brick
+statement:
+  - text: Enzo paints numbers on a wall. He adds two bricks side by side and paints the sum on the brick above them. Later the top brick comes off, and some paint washes away. Which number was on the brick with the question mark?
+  - picture: pictures/number-puzzles-wall-without-its-top-brick.png
+    alt: "A wall of 9 bricks in 3 rows, from 4 at the bottom to 2 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: ?, 1350, empty, empty. The 2nd row from the bottom: empty, empty, 2400. The top row: 6100, 5300. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 430
+    height: 162
+unknown: The number on the brick with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1850"
+          trap_values:
+            - value: "1550"
+              trap: wrong-part
+              text: That number was on another empty brick.
+            - value: "1050"
+              trap: wrong-part
+              text: Check which bricks rest on this one.
+            - value: "3200"
+              trap: stopped-early
+              text: That brick is one row higher.
+            - value: "1950"
+              trap: missed-carry
+              text: Take away again and watch the hundreds.
+    simpler_case: Five cards lie in two rows, two cards above and three below. Each upper card is the sum of the two cards under it. The upper cards are 9 and 12. The right card below is 7. Which number is on the left card below?
+leading_question: Which brick of the top row rests on a number you can see?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "1850 on it"
+  - one thousand eight hundred and fifty
+solution:
+  - text: "Start with the brick 5300. It rests on two bricks, and one of them is 2400. The other one is 5300 − 2400 = 2900. The brick 6100 rests on that brick too, so the left brick of the middle row is 6100 − 2900 = 3200. It rests on the question mark and on 1350. So the number is 3200 − 1350 = 1850. The brick had 1850 on it."
+  - picture: pictures/number-puzzles-wall-without-its-top-brick-solution.png
+    alt: "A wall of 9 bricks in 3 rows, from 4 at the bottom to 2 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 1850 on yellow, 1350, 1550, 850. The 2nd row from the bottom: 3200, 2900, 2400. The top row: 6100, 5300."
+    width: 344
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 2

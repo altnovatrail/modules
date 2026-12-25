@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/cutting.tasks.json:
+# edit the source and build again, never this file.
+id: cutting-square-game-board
+statement:
+  - text: Tomo has an odd piece of plain wood, the figure in the picture. He wants to make a square board for a game, like the target. He cuts the wood along the lines into two parts and glues them together, with no wood left over. He may turn a part round or turn it over. Which cut works?
+  - picture: pictures/cutting-square-game-board.png
+    alt: "A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. Beside it, the target figure: a rectangle of 16 squares, 4 rows of 4."
+    width: 424
+    height: 201
+  - picture: pictures/cutting-square-game-board-options.png
+    alt: "(A) A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 2: columns 1 and 2; row 3: columns 1 to 4. Part B: row 1: columns 3 to 6; row 2: columns 3 to 6; row 3: columns 5 and 6. (B) A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 2: columns 1 and 2; row 3: columns 1 and 2. Part B: row 1: columns 3 to 6; row 2: columns 3 to 6; row 3: columns 3 to 6. (C) A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 1: columns 3 and 4; row 2: columns 1 to 4; row 3: columns 1 to 4. Part B: row 1: columns 5 and 6; row 2: columns 5 and 6; row 3: columns 5 and 6. (D) A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 1: columns 3 to 6. Part B: row 2: columns 1 to 6; row 3: columns 1 to 6. (E) A figure on squared paper of 16 squares, in 3 rows and 6 columns of squares counted from the top left: row 1: columns 3 to 6; row 2: columns 1 to 6; row 3: columns 1 to 6. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 2: column 1; row 3: columns 1 to 3. Part B: row 1: columns 3 to 6; row 2: columns 2 to 6; row 3: columns 4 to 6."
+    width: 424
+    height: 247
+unknown: Which cut gives two parts that make the square board.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - A
+          - B
+          - C
+          - D
+          - E
+        check:
+          kind: choice
+          key: A
+          trap_values:
+            - value: B
+              trap: judged-by-look
+              text: Is the last row still bare?
+            - value: C
+              trap: half-checked
+              text: One part fits. Does the other one?
+            - value: D
+              trap: squares-not-counted
+              text: Compare the longest row with the board.
+            - value: E
+              trap: squares-not-counted
+              text: How long is a row of the board?
+    simpler_case: Olga has 9 small square cards. She lays all of them close together as one big square. How many cards are in each row?
+leading_question: How many squares are in the longest row of the wood?
+techniques:
+  - find-the-side
+  - try
+leak_phrases:
+  - A is right
+  - cut A
+  - picture A
+solution:
+  - text: "The wood has 4 + 6 + 6 = 16 squares, and 4 × 4 = 16, so each row of the board has 4 squares. In D a part has rows of 6, and in E a part has a row of 5, so both are too long. In B the big part makes 3 rows of 4. The last row needs 4 squares side by side, but the small part is a square of 2 rows of 2. In C the small part is a block of 3 rows of 2. The big part leaves 2 squares bare at one corner and a whole row of 4, and the block cannot cover that. In A the right part has rows of 4, 4 and 2 squares, and the left part has rows of 2 and 4. Slide the left part 2 squares to the right and 1 square down. The rows are now 4, 4, 2 + 2 and 4. The right cut is A."
+  - picture: pictures/cutting-square-game-board-solution.png
+    alt: "A rectangle on squared paper of 16 squares, 4 rows of 4, its rows and columns counted from the top left. Cuts may run along the grid lines. A thick line cuts the figure into 2 parts, A and B. Part A: row 3: columns 1 and 2; row 4: columns 1 to 4. Part B: row 1: columns 1 to 4; row 2: columns 1 to 4; row 3: columns 3 and 4."
+    width: 248
+    height: 251
+skills:
+  primary:
+    - cutting
+band: grade-4
+difficulty: 2

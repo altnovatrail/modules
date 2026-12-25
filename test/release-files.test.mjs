@@ -1,6 +1,6 @@
 // The tests of release-files, the recipe that .github's shared release.yml runs to build
 // a release's files, on made-up repositories with the format's modules and the real module-kit: the
-// first release, a second one that keeps a version, a new version, a withdrawal, an edit without a
+// first release, a second one that keeps a version, a new version, a withdrawal of a version and of a task, an edit without a
 // new version, the archive's layout and bytes, and what the recipe refuses. Each archive goes back
 // through _unpack and module-kit diff, as modules-check reads a published version. Neither the
 // signature nor the shared release itself is tried here: the release signs the files, and its trial
@@ -162,6 +162,31 @@ test("withdrawals.yaml withdraws a version, and a release that only withdraws ho
   assert.deepEqual(files, ["LICENSE", "module-index.json"]);
 });
 
+test("withdrawn-tasks.yaml withdraws a task and leaves its version: the release holds the index and LICENSE, and the next keeps it", (t) => {
+  const { repo } = releasable(t, ["with-tasks"]);
+  const first = release(repo, "v0.1.0");
+  const previous = keep(t, repo);
+  writeFileSync(join(repo, "withdrawn-tasks.yaml"), 'novatrail/with-tasks:\n  "0.1.0":\n    dots-in-rows: wrong_key\n');
+  const { files, index } = release(repo, "v0.1.1", previous);
+  const entry = first.index.modules["novatrail/with-tasks"]["0.1.0"];
+  assert.deepEqual(index.modules["novatrail/with-tasks"], { "0.1.0": { ...entry, withdrawn_tasks: { "dots-in-rows": "wrong_key" } } });
+  assert.deepEqual(files, ["LICENSE", "module-index.json"]);
+  const next = release(repo, "v0.1.2", keep(t, repo));
+  assert.deepEqual(next.index, index);
+});
+
+test("a list of withdrawals that is no regular file is refused before anything is built", (t) => {
+  for (const name of ["withdrawals.yaml", "withdrawn-tasks.yaml"]) {
+    const { repo } = releasable(t, ["smallest"]);
+    const stub = stubModuleKit(t);
+    mkdirSync(join(repo, name));
+    const result = run(repo, "release-files", ["v0.1.0", ""], stub.env);
+    assert.equal(result.status, 2, name);
+    assert.match(result.stderr, new RegExp(`^${name.replace(".", "\\.")} is no regular file$`, "m"));
+    assert.deepEqual(stub.calls(), []);
+  }
+});
+
 test("an edit without a new version is refused by module-index.one-package, and leaves no dist/", (t) => {
   const { repo, modules } = releasable(t);
   release(repo, "v0.1.0");
@@ -260,6 +285,7 @@ test("index is called in the form module-kit documents, and its refusal is the r
   const previous = join(temporaryFolder(t), "module-index.json");
   writeFileSync(previous, "{}");
   writeFileSync(join(repo, "withdrawals.yaml"), 'novatrail/smallest:\n  "0.1.0": wrong_key\n');
+  writeFileSync(join(repo, "withdrawn-tasks.yaml"), 'novatrail/smallest:\n  "0.1.0":\n    a-task: wrong_key\n');
   const later = run(repo, "release-files", ["v0.1.1", previous], { ...stub.env, STUB_INDEX_STATUS: "1" });
   assert.equal(later.status, 1);
   // _modules-check first — check, build and diff --first —, then the release's own build and index.
@@ -269,17 +295,17 @@ test("index is called in the form module-kit documents, and its refusal is the r
   const [build, index] = calls.slice(3);
   assert.deepEqual(build.args.slice(0, 2), ["build", "modules/smallest"]);
   assert.equal(build.existed, false);
-  assert.deepEqual(index.args.slice(0, 9), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml", "--no-withdrawn-bundles", "--no-courses"]);
-  assert.equal(index.args[9], "--out");
-  assert.match(index.args[10], /\/dist\/module-index\.json$/);
-  assert.deepEqual(index.args.slice(11), [build.args[2]]);
+  assert.deepEqual(index.args.slice(0, 11), ["index", "--previous", previous, "--tag", "v0.1.1", "--withdrawals", "withdrawals.yaml", "--withdrawn-tasks", "withdrawn-tasks.yaml", "--no-withdrawn-bundles", "--no-courses"]);
+  assert.equal(index.args[11], "--out");
+  assert.match(index.args[12], /\/dist\/module-index\.json$/);
+  assert.deepEqual(index.args.slice(13), [build.args[2]]);
   assert.equal(existsSync(join(repo, "dist")), false);
 
   const first = stubModuleKit(t);
-  mustRun("rm", [join(repo, "withdrawals.yaml")]);
+  mustRun("rm", [join(repo, "withdrawals.yaml"), join(repo, "withdrawn-tasks.yaml")]);
   const result = run(repo, "release-files", ["v0.1.0", ""], { ...first.env, STUB_INDEX_STATUS: "2" });
   assert.equal(result.status, 2);
-  assert.deepEqual(first.calls()[4].args.slice(0, 7), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals", "--no-withdrawn-bundles", "--no-courses"]);
+  assert.deepEqual(first.calls()[4].args.slice(0, 8), ["index", "--first", "--tag", "v0.1.0", "--no-withdrawals", "--no-withdrawn-tasks", "--no-withdrawn-bundles", "--no-courses"]);
 });
 
 test("a course goes into the index of the release that first publishes it, with no archive, and the next keeps it", (t) => {

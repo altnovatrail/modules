@@ -1,0 +1,335 @@
+# The lesson of the topic clocks of grade 4, written by hand in the form of grade 3's: the Riddle a
+# guess among three clocks on the dial of the widget kind cycle; the Key on the school clock, the
+# Fork on the library's and the Box on the Riddle's, all three on the kind's two clocks that part,
+# a right one and a wrong one that go on by an hour at one tap, with a line of their table for each
+# hour; the four tasks of On your own back on the dial, for each shows one clock at its last moment
+# and asks for the child's own table; and Recognize over cards of the kind cards. The program judges
+# each step by the widget's state or by the option picked, at once and with no AI; the pen is the
+# child's own and nothing reads it. The Key lays one pair of clocks for its five steps, each opened
+# on the hours the step before ended in; its first step expects a state on the way, so its scene has
+# a goal of its own. The clocks come to 4:00 at the last step alone, for the table shows the answer
+# as soon as they are there, and the options of the two steps before play no move. In the Fork a
+# wrong time is the widget's supposition, a right one the hours gone. A line of the table takes no
+# tap: on a phone it is lower than a finger. The scenes of cycle are those of the lesson among the
+# vectors of the kind in the release of widgets the module pins, and modules' gate proves the key of
+# each scene by its kind solver.
+id: clocks
+title: Clocks that go wrong
+skills: [clocks]
+class: count-on-the-clock
+technique: make-a-table
+for_adult:
+  idea: "When a clock gains or loses time, its mistake grows by the same every hour. First find how many hours have gone since the clock was right, then give each hour its minutes."
+  drawing:
+    text: "Draw a table of two columns: the real time on the left, the wrong clock on the right, a line for every hour — 11:00 | 11:00, 12:00 | 12:10, 1:00 | 1:20, 2:00 | 2:30, …"
+  ask:
+    - How far wrong is it after one hour? And after two?
+    - How many hours have gone since it was right?
+    - Is this clock ahead or behind?
+    - Which line of your table fits?
+  mistakes:
+    - mistake: "Adds the minutes once, 4:10"
+      say: “And what about the next hour?”
+    - mistake: "Takes 4 from 11 and gets 7 hours"
+      say: "“Count aloud from 11:00. What comes after 12?”"
+    - mistake: "The clock loses, but the answer is later, 1:30 and not 12:30"
+      say: “Is it ahead or behind?”
+    - mistake: "Knows only what the wrong clock shows and takes its hours for real ones"
+      say: “Which line of the table shows this time?”
+  avoid:
+    - "give the rule “hours times minutes” at once: the table comes first"
+    - move the clocks or write the lines for the child
+    - "go on to 13:00 and the 24-hour clock"
+  game: "“My sly clock.” The adult picks the minutes it gains each hour: “It was right at 3:00, and at 4:00 it shows 4:07. What does it show at 7:00?” The child says it line by line; then swap."
+  praise: The way, not the answer — “You first found how many hours have gone.”
+segments:
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            dial:
+              face: numbers
+              clocks:
+                - {id: p, time: "11:05"}
+                - {id: q, time: "11:15"}
+                - {id: s, time: "10:45"}
+              rows: [[p, q, s]]
+            operations:
+              choose: {among: [p, q, s]}
+            goal: {which: {time: "11:15"}}
+          key: [q]
+        key_hour:
+          scene:
+            drift: {face: numbers, start: "11:00", gains: 10, within: 7}
+            operations: {hop: {}}
+            goal: {wrong-at: {time: "12:00"}}
+          key: [12, 10]
+        key:
+          scene:
+            drift: {face: numbers, start: "11:00", gains: 10, within: 7}
+            operations: {hop: {}}
+            goal: {wrong-at: {time: "4:00"}}
+          key: [4, 50]
+        fork:
+          scene:
+            drift: {face: numbers, start: "7:00", loses: 5, within: 7}
+            operations: {hop: {}, suppose: {}}
+            goal: {wrong-at: {time: "1:00"}}
+          key: [12, 30]
+        back:
+          scene:
+            drift: {face: numbers, start: "7:00", loses: 5, within: 7}
+            operations: {hop: {}, suppose: {}}
+            goal: {right-at: {time: "1:25"}}
+          key: [2, 0]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "The café clock gains 5 minutes each hour. Nils sets it right at 8:00 in the morning. What does it show at 11:00?"
+            instruction: Which one is it? Tap your guess.
+            lines: ["Nils mends old clocks. He sets each one right and watches how wrong it goes. Which picture is the café clock at 11:00? Just guess — there is no score."]
+            leading_question: "What does the café clock show at 9:00? And one hour after that?"
+            view: {scene: riddle, moves: []}
+          - stage: key
+            role: notice
+            statement:
+              - text: "The school clock gains 10 minutes each hour. Nils sets it right at 11:00 in the morning. What does it show at 4:00 in the afternoon?"
+            instruction: "Let one hour go by: tap «1 h ▶» once."
+            lines: ["Nils puts a right clock beside the school clock. The table writes what both show, hour by hour. Let the first hour go by."]
+            leading_question: "What does the right clock show one hour after 11:00?"
+            praise: "12:00 and 12:10! In one hour the school clock went 10 minutes ahead."
+            view: {scene: key_hour, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["on"]}}
+            state:
+              state: {hops: 1}
+              wrong:
+                - state: {hops: 0}
+                  text: "Tap «1 h ▶» once: both clocks go on by one hour."
+                - state: {hops: 2}
+                  text: "That is two hours already. Tap «◀ 1 h» once."
+                - state: {hops: 5}
+                  text: "You went all the way to 4:00! For now only the first hour: go back with «◀ 1 h»."
+              otherwise: "Only one hour for now. The right clock must show 12:00."
+          - stage: key
+            role: try
+            statement:
+              - text: "The school clock gains 10 minutes each hour. Nils sets it right at 11:00 in the morning. What does it show at 4:00 in the afternoon?"
+            instruction: One more hour goes by. How many minutes ahead is it then?
+            lines: ["After one hour the school clock is 10 minutes ahead. Now the next hour. Will it still be 10? Pick a number."]
+            leading_question: What does the school clock do in every hour?
+            view: {scene: key, moves: [{hop: {by: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [line-1]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "2 is how many hours have gone. How many minutes did they bring?"
+                - text: "10"
+                  trap: true
+                  feedback: "10 came in the first hour. The second hour brings 10 more."
+                - text: "20"
+                  move: {hop: {by: 1}}
+                  right: true
+                  feedback: "20! 10 and 10 more. At 1:00 the school clock shows 1:20."
+                - text: "30"
+                  feedback: "30 comes after three hours. Only two have gone."
+          - stage: key
+            role: try
+            statement:
+              - text: "The school clock gains 10 minutes each hour. Nils sets it right at 11:00 in the morning. What does it show at 4:00 in the afternoon?"
+            instruction: "How many hours is it from 11:00 to 4:00?"
+            lines: ["The mistake grows every hour: 10, then 20. So first count how many hours go by. Pick a number."]
+            leading_question: "Lines 1 and 2 are 12:00 and 1:00. Go on line by line, to 4:00."
+            view: {scene: key, moves: [{hop: {by: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [line-2]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "4 counts only from 12:00. One hour went by before that."
+                - text: "5"
+                  right: true
+                  feedback: "5! One hour to 12:00, and 4 more."
+                - text: "6"
+                  feedback: "At 11:00 no hour has gone yet. The first one ends at 12:00."
+                - text: "7"
+                  trap: true
+                  feedback: "7 is 11 take away 4. But after 12 the count starts again: 12, 1, 2, 3, 4."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "The school clock gains 10 minutes each hour. Nils sets it right at 11:00 in the morning. What does it show at 4:00 in the afternoon?"
+            instruction: "What does the school clock show at 4:00?"
+            lines: ["It is 5 hours, and the clock gains 10 minutes in each. Work it out first, then we let the hours go by. Pick a time."]
+            leading_question: "Count the minutes hour by hour: 10, 20, … Stop after 5 hours."
+            view: {scene: key, moves: [{hop: {by: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [line-2]}}
+            fork:
+              options:
+                - text: "4:10"
+                  trap: true
+                  feedback: "That is 10 minutes, for one hour alone. But 5 hours go by."
+                - text: "4:20"
+                  feedback: "20 was after two hours. Three more are still to come."
+                - text: "4:50"
+                  right: true
+                  feedback: "4:50! 5 hours, 10 minutes in each: 50 minutes ahead."
+                - text: "5:10"
+                  feedback: "That is 70 minutes ahead, as if 7 hours had gone. There are 5."
+          - stage: key
+            role: record
+            statement:
+              - text: "The school clock gains 10 minutes each hour. Nils sets it right at 11:00 in the morning. What does it show at 4:00 in the afternoon?"
+            instruction: "Check it: tap «1 h ▶» until the right clock shows 4:00."
+            lines: ["Is it really 4:50? Let the hours go by and look at the table: every hour writes its line."]
+            leading_question: "Look at the right clock, not at the wrong one. When does it show 4:00?"
+            praise: "4:50, as you worked out! The table: 10, 20, 30, 40, 50 minutes ahead."
+            view: {scene: key, moves: [{hop: {by: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [right]}}
+            state:
+              state: {hops: 5}
+              wrong:
+                - state: {hops: 2}
+                  text: "Tap «1 h ▶» until the right clock shows 4:00."
+                - state: {hops: 4}
+                  text: "The right clock shows 3:00. One hour more."
+                - state: {hops: 6}
+                  text: "The right clock shows 5:00: one hour too many. Tap «◀ 1 h»."
+                - state: {hops: 7}
+                  trap: true
+                  text: "7 is 11 take away 4. Go back until the right clock shows 4:00."
+              otherwise: "Look at the right clock: it must show 4:00."
+          - stage: fork
+            statement:
+              - text: "The library clock loses 5 minutes each hour. Nils sets it right at 7:00 in the morning. What does it show at 1:00 in the afternoon?"
+            instruction: "Pick a time in the tutor’s panel: the clocks show it."
+            lines: ["This clock loses time. What does it show when it is really 1:00? Try the times!"]
+            leading_question: "First count the hours from 7:00 to 1:00. Then give each hour its 5 minutes."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [right]}}
+            fork:
+              options:
+                - text: "12:30"
+                  move: {hop: {by: 6}}
+                  right: true
+                  feedback: "12:30! 6 hours, 5 minutes in each: 30 minutes behind. The table says so too."
+                - text: "12:55"
+                  move: {suppose: {by: 6, time: "12:55"}}
+                  trap: true
+                  feedback: "That is 5 minutes, for one hour alone. Look at the table: the clock falls further behind every hour."
+                - text: "1:30"
+                  move: {suppose: {by: 6, time: "1:30"}}
+                  feedback: "1:30 is later than 1:00. A clock that loses time shows an earlier time."
+          - stage: fork
+            statement:
+              - text: "The library clock loses 5 minutes each hour. Nils sets it right at 7:00 in the morning. What does it show at 1:00 in the afternoon?"
+            instruction: "Later the library clock shows 1:25. What is the real time?"
+            lines: ["Now the other way round: you know only what the wrong clock shows. Think of the next line of the table. Pick a time."]
+            leading_question: "One hour after 1:00, what does the right clock show? And the wrong one?"
+            view: {scene: back, moves: [{hop: {by: 6}}]}
+            hint: {handle: highlight, arguments: {parts: [line-7]}}
+            fork:
+              options:
+                - text: "1:30"
+                  trap: true
+                  feedback: "That is 5 minutes, for one hour alone. How far behind is the clock by now?"
+                - text: "1:55"
+                  feedback: "It was 30 minutes behind at 1:00. Since then it has lost 5 more."
+                - text: "2:00"
+                  move: {hop: {by: 1}}
+                  right: true
+                  feedback: "2:00! One more line of the table: now it is 35 minutes behind."
+                - text: "2:25"
+                  feedback: "That is a whole hour after 1:25. Is the clock a whole hour behind?"
+  - task: clocks-cycle-alarm-clock-beach-day
+  - task: clocks-cycle-fox-photo-at-night
+  - task: clocks-cycle-ship-cabin-apart
+  - task: clocks-cycle-tower-seen-from-park
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: clocks, label: Clocks that go wrong}, {id: patterns, label: The sum of a long row}, {id: motion, label: A long train}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The first shelf has 4 books, and each next one has 5 more. How many books are on 10 shelves?", signs: {class: patterns}}
+                  - {id: th1, text: "A train is 120 metres long and goes 40 metres each second. How long does it take to cross a bridge of 280 metres?", signs: {class: motion}}
+                  - {id: th2, text: "The gym clock loses 2 minutes each hour. It was right at 8:00. What does it show at 3:00?", signs: {class: clocks}}
+            choose: {}
+            goal: {signs: {sign: class, is: clocks}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: "Look for something that was right once, and then goes more and more wrong."
+            praise: Yes! A clock that goes a little more wrong every hour.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one adds up a row that grows. It is “The sum of a long row”.}
+                - {state: {chosen: [th1]}, text: "That one goes at one pace too, but nothing goes wrong in it. It is “A long train”."}
+              otherwise: "Look again: which one goes wrong a little more every hour?"
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            drift: {face: numbers, start: "8:00", gains: 5, within: 7}
+            operations: {hop: {}}
+            goal: {wrong-at: {time: "11:00"}}
+          key: [11, 15]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "The café clock gains 5 minutes each hour. Nils sets it right at 8:00 in the morning. What does it show at 11:00?"
+            instruction: "Tap «1 h ▶» until the right clock shows 11:00."
+            lines: ["The riddle again! Now you have a right clock and a table. Go on hour by hour, to 11:00."]
+            leading_question: "The right clock says when to stop. What does it show now?"
+            praise: "11:15!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [right]}}
+            state:
+              state: {hops: 3}
+              wrong:
+                - state: {hops: 0}
+                  text: "Tap «1 h ▶» until the right clock shows 11:00."
+                - state: {hops: 1}
+                  text: "One hour has gone: it is 9:00. Go on to 11:00."
+                - state: {hops: 2}
+                  text: "Two hours have gone: it is 10:00. Go on to 11:00."
+                - state: {hops: 4}
+                  text: "The right clock shows 12:00: one hour too many. Tap «◀ 1 h»."
+              otherwise: "Look at the right clock: it must show 11:00."
+          - stage: box
+            statement:
+              - text: "The café clock gains 5 minutes each hour. Nils sets it right at 8:00 in the morning. What does it show at 11:00?"
+            instruction: "Why does it show 11:15? Choose the reason."
+            lines: ["11:15! Why? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{hop: {by: 3}}]}
+            fork:
+              options:
+                - text: It is always 5 minutes ahead.
+                  trap: true
+                  feedback: "That was after one hour alone, at 9:00. Every hour brings 5 more."
+                - text: "3 hours have gone, 5 minutes in each."
+                  right: true
+                  feedback: "That’s it: count the hours, then give each hour its minutes."
+                - text: It falls 15 minutes behind.
+                  feedback: "11:15 is later than 11:00: the clock is ahead, not behind."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: count the hours, then give each hour its minutes."

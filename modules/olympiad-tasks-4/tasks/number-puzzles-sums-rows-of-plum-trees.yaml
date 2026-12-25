@@ -1,0 +1,68 @@
+# A task of On your own of the lesson number-puzzles, written by hand on the widget kind sums, the
+# twin of the topic's task number-puzzles-rows-of-plum-trees, whose words it keeps: the widget
+# draws a cross of nine empty circles beside the nine trees' cards, and asks for the number of the
+# place with the question mark. The pen is the child's own, nothing of it is checked, and the
+# answer is a tap on a number beside the sheet; a touch on the figure is the pen's too, spec's
+# Д360. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: number-puzzles-sums-rows-of-plum-trees
+statement:
+  - text: "Two straight rows of plum trees cross in a garden. Dan picks the plums. For each tree he writes on a card how many plums it gave. His nine cards make 450 together. Each row gave him 260 plums. How many plums did he pick from the tree with the question mark?"
+unknown: "How many plums came from the tree with the question mark."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    magic:
+      shape: cross
+      arm: 2
+      slots: [null, null, null, null, "?", null, null, null, null]
+      sum: 260
+    box: [10, 20, 30, 40, 50, 60, 70, 80, 90]
+    once: true
+    goal: {value: slot-5}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["190", "50", "70", "520", "80"]
+        check:
+          kind: choice
+          key: "70"
+          option_keys:
+            - {option: "190", key: 190}
+            - {option: "50", key: 50}
+            - {option: "70", key: 70}
+            - {option: "520", key: 520}
+            - {option: "80", key: 80}
+          trap_values:
+            - value: "190"
+              trap: shared-once
+              text: "The other row holds the middle tree too."
+            - value: "50"
+              trap: number-from-text
+              text: "Which rows is the middle tree in?"
+            - value: "520"
+              trap: stopped-early
+              text: "That is what both rows make together."
+            - value: "80"
+              trap: half-checked
+              text: "One row works. Now finish the other row."
+    simpler_case: "Five plates lie in two straight lines that cross. There are three plates in each line, and one plate is in both lines. The five plates hold 20 nuts in all, and each line holds 12 nuts. How many nuts are on the plate that is in both lines?"
+leading_question: "In how many rows does each tree stand?"
+techniques: [all-against-lines, try]
+class: fill-the-figure
+leak_phrases:
+  - "seventy"
+  - "70 plums"
+solution:
+  - text: "The two rows make 260 + 260 = 520. All nine cards make only 450. The middle tree stands in both rows, so its plums were counted twice. Every other tree was counted once. So what is too many is the plums of the middle tree: 520 − 450 = 70. Check: 10 + 40 + 70 + 60 + 80 = 260 and 20 + 30 + 70 + 50 + 90 = 260. Dan picked 70 plums from it."
+  - picture: pictures/number-puzzles-rows-of-plum-trees-solution.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 10, 40, 70 on yellow, 60, 80. The column, from top to bottom: 20, 30, 70 on yellow, 50, 90."
+    width: 314
+    height: 314
+skills:
+  primary: [number-puzzles]
+band: grade-4
+difficulty: 1

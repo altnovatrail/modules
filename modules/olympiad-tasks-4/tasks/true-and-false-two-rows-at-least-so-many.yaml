@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-two-rows-at-least-so-many
+statement:
+  - text: Six friends stand in two rows and count the liars among them. How many of the six are liars?
+  - picture: pictures/true-and-false-two-rows-at-least-so-many.png
+    alt: "6 people in 2 rows of 3. Top row, left to right: Ana, a girl; Vic, a boy; Lea, a girl. Bottom row, left to right: Tam, a boy; Nur, a girl; Efe, a boy. Each is a knight, who always tells the truth, or a liar, who always lies. Ana says: \"At least 5 of us are liars.\" Vic says: \"At least 1 of us is a liar.\" Lea says: \"At least 6 of us are liars.\" Tam says: \"At least 3 of us are liars.\" Nur says: \"At least 6 of us are liars.\" Efe says: \"At least 5 of us are liars.\""
+    width: 423
+    height: 460
+unknown: How many of the six friends are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - liar
+            - liars
+          trap_values:
+            - value: "2"
+              trap: answered-other-question
+              text: Count the liars, not the knights.
+            - value: "3"
+              trap: rule-unchecked
+              text: Count whose words would be false then.
+            - value: "5"
+              trap: trusted-a-liar
+              text: Count whose words would be true then.
+            - value: "6"
+              trap: rule-unchecked
+              text: If all lie, are anybody's words true?
+    simpler_case: Nine robots each always tell the truth or always lie. One of them says that at least one of the nine lies. Each of the other eight says that all nine of them lie. How many of the nine lie?
+leading_question: Can all six of the friends be liars?
+techniques:
+  - suppose-and-check
+  - sure-first
+leak_phrases:
+  - four liars
+  - "4 liars"
+  - only Vic and Tam are knights
+  - two knights
+solution:
+  - text: "Start with the largest count. Suppose all 6 are liars. Then the words of Lea and Nur would be true, but liars cannot say a true thing. So there are fewer than 6 liars, and Lea and Nur are liars. Now suppose there are at least 5 liars. Then Ana and Efe are right, and so are Vic and Tam, for at least 5 is also at least 3 and at least 1. That makes 4 knights, and only 6 − 4 = 2 liars are left. That cannot be. So Ana and Efe are liars too. Now we have Lea, Nur, Ana and Efe: 4 liars already. So the words of Vic and Tam are true, and they are knights. There are 4 liars."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 3

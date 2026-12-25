@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/working-backwards.tasks.json:
+# edit the source and build again, never this file.
+id: working-backwards-machine-six-friends-card-game
+statement:
+  - text: Six friends play a number game. The first friend gets a card with a number, does what the first box says and passes the result on. Each of the others does the same with the next box. The last tile shows the result of the sixth friend. Which number was on the card?
+  - picture: pictures/working-backwards-machine-six-friends-card-game.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. A question mark goes in; first a box that adds 130 (+130); then a box that divides by 5 (÷5); then a box that multiplies by 8 (×8); then a box that takes away 200 (−200); then a box that divides by 7 (÷7); then a box that adds 50 (+50); 138 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 376
+    height: 206
+unknown: The number on the card of the first friend.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "380"
+          trap_values:
+            - value: "130"
+              trap: not-undone
+              text: One friend took away. Undo that by adding.
+            - value: "255"
+              trap: skipped-a-step
+              text: One of the friends was left out.
+            - value: "510"
+              trap: stopped-early
+              text: The first friend is still to undo.
+            - value: "1385"
+              trap: undid-from-the-start
+              text: Ask the sixth friend first.
+    simpler_case: Three people pass a number on. The first adds 10 to it. The second divides the result by 3. The third multiplies by 2 and gets 24. What was the number at the start?
+leading_question: What did the sixth friend do to the number the fifth friend passed on?
+techniques:
+  - work-backwards
+  - make-a-table
+  - try
+leak_phrases:
+  - "380"
+solution:
+  - text: "Go back from the sixth friend to the first. The sixth adds 50: 138 − 50 = 88. The fifth divides by 7: 88 × 7 = 616. The fourth takes away 200: 616 + 200 = 816. The third multiplies by 8: 816 ÷ 8 = 102. The second divides by 5: 102 × 5 = 510. The first adds 130: 510 − 130 = 380. Check: 380 + 130 = 510, 510 ÷ 5 = 102, 102 × 8 = 816, 816 − 200 = 616, 616 ÷ 7 = 88 and 88 + 50 = 138. The number on the card was 380."
+  - picture: pictures/working-backwards-machine-six-friends-card-game-solution.png
+    alt: "A number machine, read from left to right: a number goes in, each box does its operation to the number in turn, and the last number comes out. 380 goes in; first a box that adds 130 (+130), and the tile after it shows 510; then a box that divides by 5 (÷5), and the tile after it shows 102; then a box that multiplies by 8 (×8), and the tile after it shows 816; then a box that takes away 200 (−200), and the tile after it shows 616; then a box that divides by 7 (÷7), and the tile after it shows 88; then a box that adds 50 (+50); 138 comes out. The chain is too long for one row: it turns down at the right and goes on from right to left."
+    width: 645
+    height: 206
+skills:
+  primary:
+    - working-backwards
+band: grade-4
+difficulty: 4

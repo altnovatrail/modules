@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-jars-of-paper-clips
+statement:
+  - text: Nine jars hold 25, 50, 75 and so on up to 225 paper clips. Casper sorts the jars into a magic square. That means every row, every column and both diagonals hold the same number of clips. Two jars are in place. How many clips must the jar at the question mark hold?
+  - picture: pictures/rows-and-columns-jars-of-paper-clips.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: empty, empty, 100. Row 2, from left to right: empty, empty, 75. Row 3, from left to right: empty, empty, ?. Below are number cards: 25, 50, 125, 150, 175, 200 and 225."
+    width: 364
+    height: 270
+givens:
+  - Every row, every column and both diagonals hold the same number of clips
+  - Each jar is used once
+unknown: The number of clips in the jar at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "200"
+          units:
+            - clip
+            - clips
+          trap_values:
+            - value: "375"
+              trap: stopped-early
+              text: That is a whole line of jars.
+            - value: "225"
+              trap: half-checked
+              text: Then the rows cannot all be equal.
+            - value: "125"
+              trap: wrong-part
+              text: That is the jar in the middle.
+            - value: "175"
+              trap: stopped-early
+              text: That is the two jars in the column.
+    simpler_case: Six boxes hold 2, 3, 5, 6, 8 and 10 pens. Juan puts them in two rows of three boxes. Both rows hold the same number of pens. The boxes with 10 pens and 2 pens are in one row. How many pens are in the third box of that row?
+leading_question: Which line already has two of its jars?
+techniques:
+  - mark-off
+  - chain
+leak_phrases:
+  - two hundred
+  - "375 − 175"
+  - "200 clips"
+solution:
+  - text: "The three rows hold all nine jars, each jar once. Add the jars in pairs. 25 + 225 = 250, and 50 + 200, 75 + 175 and 100 + 150 make 250 too. Four pairs make 1000. The jar with 125 is left, so all nine hold 1125 clips. One row holds 1125 ÷ 3 = 375, and so does one column. The right column has 100 + 75 = 175 already. 375 − 175 = 200, so the jar must hold 200 clips."
+  - picture: pictures/rows-and-columns-jars-of-paper-clips-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 50, 225, 100. Row 2, from left to right: 175, 125, 75. Row 3, from left to right: 150, 25, 200."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 3

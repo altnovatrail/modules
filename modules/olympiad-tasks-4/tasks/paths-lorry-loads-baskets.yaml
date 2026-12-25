@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-lorry-loads-baskets
+statement:
+  - text: Rhys drives his little lorry from the farm A to the market B. He takes one of the shortest ways. In a street with an arrow he may drive only the way the arrow points. The street with the barrier is closed. At each crossing with a basket he stops and loads it. What is the largest number of baskets he can load?
+  - picture: pictures/paths-lorry-loads-baskets.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 4) and B at (5, 1). The street between (3, 1) and (4, 1) is closed, with a barrier. One way only, along the arrow: from (5, 1) to (4, 1); from (1, 3) to (1, 4). A basket at (2, 1); a basket at (3, 1); a basket at (4, 1); a basket at (2, 2); a basket at (3, 2); a basket at (3, 3); a basket at (5, 3); a basket at (2, 4); a basket at (3, 4)."
+    width: 320
+    height: 256
+unknown: The largest number of baskets on a shortest way from A to B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - basket
+            - baskets
+          trap_values:
+            - value: "2"
+              trap: first-found-not-best
+              text: Try to turn up at another crossing.
+            - value: "3"
+              trap: first-found-not-best
+              text: Try the ways through the middle too.
+            - value: "5"
+              trap: ignored-condition
+              text: Which way does the arrow near B point?
+            - value: "6"
+              trap: ignored-condition
+              text: Look at the barrier and the arrows.
+    simpler_case: "Ola climbs up to a tree house. First she takes the rope or the net, and then the ladder. Flags hang on them: 1 on the rope, 3 on the net and 5 on the ladder. There are 9 flags on the slide, but nobody can climb up there. Ola takes every flag on her way up. What is the largest number of flags she can take?"
+leading_question: From which side can Rhys drive into B?
+techniques:
+  - work-backwards
+  - list-in-order
+leak_phrases:
+  - "4 baskets"
+  - four baskets
+solution:
+  - text: "A shortest way goes only right and up. The last street to B from the left is one way, and its arrow points away from B. So Rhys must come to B from below, up the street on the far right. He can reach that street in three ways. Along the bottom street he loads 2 baskets, and 1 more on the far right: 3 baskets. Along the second street from the bottom he can first load at most 3, the two at the bottom and the one above them. With the one on the far right that makes 4. Along the third street from the bottom he can load the two at the bottom and the two above them, 4 again, but then he misses the one on the far right. So the largest number is 4."
+  - picture: pictures/paths-lorry-loads-baskets-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 4) and B at (5, 1). The street between (3, 1) and (4, 1) is closed, with a barrier. One way only, along the arrow: from (5, 1) to (4, 1); from (1, 3) to (1, 4). A basket at (2, 1); a basket at (3, 1); a basket at (4, 1); a basket at (2, 2); a basket at (3, 2); a basket at (3, 3); a basket at (5, 3); a basket at (2, 4); a basket at (3, 4). A route is drawn along the streets through (1, 4), (2, 4), (3, 4), (3, 3), (4, 3), (5, 3), (5, 2), (5, 1)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - paths
+band: grade-4
+difficulty: 3

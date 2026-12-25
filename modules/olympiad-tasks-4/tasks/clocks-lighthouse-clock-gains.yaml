@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-lighthouse-clock-gains
+statement:
+  - text: "The clock in a lighthouse gains 15 minutes each hour. Omar sets it right at 5:00 in the morning, and nobody sets it again. The picture shows the lighthouse clock in the afternoon of the same day. What is the real time?"
+  - picture: pictures/clocks-lighthouse-clock-gains.png
+    alt: A clock with marks but no numbers, the minute hand points at 12, the hour hand points at 3.
+    width: 196
+    height: 202
+givens:
+  - The lighthouse clock gains 15 minutes each hour
+  - "It is set right at 5:00 in the morning"
+  - The picture shows it on the same afternoon
+unknown: The real time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:30"
+          - "2:45"
+          - "1:00"
+          - "5:00"
+          - "2:30"
+        check:
+          kind: choice
+          key: "1:00"
+          trap_values:
+            - value: "12:30"
+              trap: stopped-early
+              text: The lighthouse clock's hours are not real hours.
+            - value: "2:45"
+              trap: drift-once
+              text: It gains minutes in every hour, not once.
+            - value: "5:00"
+              trap: reversed-relation
+              text: A clock that gains is ahead.
+            - value: "2:30"
+              trap: past-twelve
+              text: Count the hours on over noon.
+    simpler_case: "A toy clock gains 30 minutes each hour. It is set right at 12:00 noon. Later on the same day the toy clock shows 6:00 in the evening. What is the real time?"
+leading_question: What does the lighthouse clock show one real hour after Omar sets it?
+techniques:
+  - make-a-table
+  - count-in-steps
+leak_phrases:
+  - "1:00"
+  - "1 o'clock"
+  - one o'clock
+  - "8 hours"
+  - eight hours
+solution:
+  - text: "In 4 real hours the lighthouse clock gains 4 × 15 = 60 minutes, and that is 1 hour. So in 4 real hours its hands go 5 hours. The picture shows 3:00. From 5:00 in the morning to 3:00 in the afternoon the hands went 10 hours. That is 5 + 5, so 4 + 4 = 8 real hours went by. 8 hours after 5:00 in the morning is 1:00 in the afternoon. The real time is 1:00."
+  - picture: pictures/clocks-lighthouse-clock-gains-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 12, the hour hand points at 9. Clock Clock: the minute hand points at 12, the hour hand points at 10. Clock Real: the minute hand points at 12, the hour hand points at 1. Clock Clock: the minute hand points at 12, the hour hand points at 3."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 4

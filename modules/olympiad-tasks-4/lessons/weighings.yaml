@@ -1,0 +1,362 @@
+# The lesson of the topic weighings of grade 4, the first of the topic in the course, written by hand
+# in the form of grade 3's: the Riddle a guess among three friends on cards of the kind cards, the
+# Key on nine rings, the Fork on eight and the Box on the Riddle's three, all of the kind balance in
+# its mode of things alike, where the child lays rings on the pans, weighs them and reads the log;
+# the balance answers against the child, by the kind's own rules, so that no weighing finds the
+# ring by luck. The program judges each step by the widget's state, by its marks or by the pick, at
+# once and with no AI; the pen is the child's own and nothing reads it. A step expects one state,
+# compared whole, so the rings are taken by their letters, and every other weighing that finds the
+# ring too has words of its own. The Key lays one scene for its five steps: the first has a goal of
+# its own, three rings on each pan, and hides the button; the crosses of the third are the lesson's
+# marks and stay on their rings. Two tasks of On your own stand on the panel, their log of four
+# lines whatever the task needs; the other two are the topic's own tasks, since the panel lays at
+# most twelve things and no weighings made before. The scenes are those of the lesson of weighings
+# of grade 4 among the vectors of the kinds in the release of widgets the module pins, and modules'
+# gate proves the key of each by its kind solver.
+id: weighings
+title: Three answers of a balance
+skills: [weighings]
+class: follow-the-balances
+technique: three-heaps
+for_adult:
+  idea: "A balance with no weights has three answers: the left pan is lower, the right pan is lower, or they are level. So the things go in three heaps: two on the pans, one beside. Level speaks of the heap beside. “Sure to find it” means even with no luck."
+  drawing:
+    text: "Draw the heaps, and what is left after each answer — 9: 3 | 3 and 3 beside → 3 left; 3: 1 | 1 and 1 beside → 1 left."
+  ask:
+    - What can the balance show?
+    - If it is level, where is the light one?
+    - And with no luck, how many are left?
+  mistakes:
+    - mistake: Lays all the things on the pans, half and half
+      say: “What if one heap stays beside?”
+    - mistake: Hopes to meet the light one at once
+      say: “And if you don’t?”
+    - mistake: Thinks that level told nothing
+      say: “Can the light one lie on a level pan?”
+    - mistake: Lays unequal heaps
+      say: “What would the balance tell you then?”
+  avoid:
+    - say how many go on the pans
+    - count for the child how many are left
+    - take luck for an answer
+  game: "Nine buttons, one with a mark underneath. You are the balance: the child lays two heaps on two sheets of paper, and you peep and say “level” or “this one is up”. How few goes are sure to find the mark? Then swap."
+  praise: "The way, not the answer — “You didn’t forget the heap beside.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: advice
+                values: [{id: two, label: Two}, {id: one, label: One}, {id: three, label: Three}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: otto, text: "Otto: “2. The first one may tell nothing.”", signs: {says: two}}
+                  - {id: ana, text: "Ana: “1 is enough every time.”", signs: {says: one}}
+                  - {id: zoe, text: "Zoe: “3. Every ring against every other.”", signs: {says: three}}
+            choose: {}
+            goal: {signs: {sign: says, is: one}}
+          key: [ana]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "3 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: Tap the friend you agree with.
+            lines: ["A balance has no weights: it only shows which pan is lower. Which friend is right? Just guess — there is no score."]
+            leading_question: What can the balance show when two rings lie on it?
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            alike: {look: {picture: ring}, letters: [A, B, C, D, E, F, G, H, I], odd: lighter, log: 2}
+            goal: {possible: 1}
+          key: 2
+        fork:
+          scene:
+            alike: {look: {picture: ring}, letters: [A, B, C, D, E, F, G, H], odd: lighter, log: 3}
+            goal: {possible: 1}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: "9 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: "Tap by the letters: A, B, C …"
+            lines: ["A balance has three answers: one pan is up, the other is up, or they are level. So make three equal heaps: two on the pans and one beside."]
+            leading_question: A tap lays a ring on the pan with fewer. Are there as many beside as on a pan?
+            praise: "Three equal heaps: 3, 3 and 3 beside. Now the balance will weigh them."
+            view: {scene: key, moves: [], hidden: [weigh]}
+            hint: {handle: highlight, arguments: {parts: [thing-1]}}
+            state:
+              state: {left: [1, 3, 5], right: [2, 4, 6], weighed: false, log: []}
+              goal: {laid: 3}
+              key: 6
+              wrong:
+                - state: {left: [], right: [], weighed: false, log: []}
+                  text: "Tap ring A, then B, then C. Each goes on a pan by itself."
+                - state: {left: [1], right: [2], weighed: false, log: []}
+                  text: "1, 1 and 7 beside: the heaps are not equal yet. Tap the next letter."
+                - state: {left: [1, 3], right: [2, 4], weighed: false, log: []}
+                  text: "2, 2 and 5 beside: the heap beside is still the biggest."
+                - state: {left: [1, 3, 5, 7], right: [2, 4, 6, 8], weighed: false, log: []}
+                  text: "4, 4 and 1 beside: too few beside. Take the last two off with a tap."
+                - state: {left: [1], right: [], weighed: false, log: []}
+                  text: "One pan holds more rings than the other. Go on by the letters."
+                - state: {left: [1, 3], right: [2], weighed: false, log: []}
+                  text: "One pan holds more rings than the other. Go on by the letters."
+                - state: {left: [1, 3, 5], right: [2, 4], weighed: false, log: []}
+                  text: "One pan holds more rings than the other. Go on by the letters."
+                - state: {left: [1, 3, 5, 7], right: [2, 4, 6], weighed: false, log: []}
+                  text: "4 and 3: the pans are not equal. Take the last ring off with a tap."
+              otherwise: "Take the rings by their letters: A, B, C … Stop when the three heaps are equal."
+          - stage: key
+            role: notice
+            statement:
+              - text: "9 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: How many rings are left?
+            lines: ["The pans are level! How many rings can still be the light one? Pick a number."]
+            leading_question: The light ring sends its pan up. Did any pan go up?
+            view: {scene: key, moves: [{weigh: {left: [1, 3, 5], right: [2, 4, 6]}}]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            fork:
+              options:
+                - text: "3"
+                  right: true
+                  feedback: "3! No ring on a level pan is light, so it is one of the rings beside."
+                - text: "6"
+                  feedback: Those are the rings on the pans. If the light one were there, would the pans be level?
+                - text: "9"
+                  trap: true
+                  feedback: Level is an answer too! A light ring on a pan would send that pan up.
+          - stage: key
+            role: record
+            statement:
+              - text: "9 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: Cross out what can’t be light.
+            lines: ["Level tells something too! Tap every ring that cannot be the light one, then Check."]
+            leading_question: The log shows which rings lay on the level pans. Which are they?
+            praise: "6 are out, 3 are left. One weighing did all this!"
+            view: {scene: key, moves: [{weigh: {left: [1, 3, 5], right: [2, 4, 6]}}]}
+            hint: {handle: highlight, arguments: {parts: [log-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [thing-1, thing-2, thing-3, thing-4, thing-5, thing-6, thing-7, thing-8, thing-9]
+              places:
+                - {place: thing-1, mark: cross_out}
+                - {place: thing-2, mark: cross_out}
+                - {place: thing-3, mark: cross_out}
+                - {place: thing-4, mark: cross_out}
+                - {place: thing-5, mark: cross_out}
+                - {place: thing-6, mark: cross_out}
+              wrong:
+                - {place: thing-7, mark: cross_out, text: "This one lay beside. The balance has not cleared it: it may be the light one."}
+                - {place: thing-8, mark: cross_out, text: "This one lay beside. The balance has not cleared it: it may be the light one."}
+                - {place: thing-9, mark: cross_out, text: "This one lay beside. The balance has not cleared it: it may be the light one."}
+              otherwise: Another ring lay on a level pan. Can it be the light one?
+          - stage: key
+            role: try
+            statement:
+              - text: "9 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: Weigh two of the three, by the letters.
+            lines: ["Three rings are left. Lay one against one, in the order of the letters, and keep the last beside. Then tap “Weigh”."]
+            leading_question: Again three heaps, now of one ring each. Which rings have no cross?
+            praise: "Level again, so it is ring I, the one beside. A light ring on a pan would send it up."
+            view: {scene: key, moves: [{weigh: {left: [1, 3, 5], right: [2, 4, 6]}}]}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            state:
+              state: {left: [7], right: [8], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [7], right: [8], tilt: level}]}
+              wrong:
+                - state: {left: [1, 3, 5], right: [2, 4, 6], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}]}
+                  text: "Three rings have no cross. Tap the first of them: the pans clear by themselves."
+                - state: {left: [7], right: [], weighed: false, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}]}
+                  text: "One pan is empty. Which ring can go there?"
+                - state: {left: [7], right: [8], weighed: false, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}]}
+                  text: "They lie on the pans. Now tap “Weigh”."
+                - state: {left: [7, 9], right: [8], weighed: false, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}]}
+                  text: "The pans must hold the same number. Keep one ring beside."
+                - state: {left: [7], right: [9], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [7], right: [9], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then G, H and “Weigh”."
+                - state: {left: [8], right: [7], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [8], right: [7], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then G, H and “Weigh”."
+                - state: {left: [8], right: [9], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [8], right: [9], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then G, H and “Weigh”."
+                - state: {left: [9], right: [7], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [9], right: [7], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then G, H and “Weigh”."
+                - state: {left: [9], right: [8], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: level}, {left: [9], right: [8], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then G, H and “Weigh”."
+              otherwise: Weigh one against one, of the rings with no cross. “Start again” goes back to the first weighing.
+          - stage: key
+            role: conclude
+            statement:
+              - text: "9 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: How many are always enough?
+            lines: ["If a pan had gone up, its 3 rings would be left: 3 again! What is the fewest that is always enough?"]
+            leading_question: Every line of the log is one weighing. How many are there?
+            view: {scene: key, moves: [{weigh: {left: [1, 3, 5], right: [2, 4, 6]}}, {weigh: {left: [7], right: [8]}}]}
+            hint: {handle: highlight, arguments: {parts: [log-1, log-2]}}
+            fork:
+              options:
+                - text: "1"
+                  trap: true
+                  feedback: One is enough only with luck. After your first weighing 3 rings were still left.
+                - text: "2"
+                  right: true
+                  feedback: "2! The first always leaves 3 rings, and the second finds the light one."
+                - text: "3"
+                  feedback: Three are enough, but fewer will do. How many lines does the log have?
+                - text: "8"
+                  feedback: That is one ring against each of the others. A pan can hold more!
+          - stage: fork
+            statement:
+              - text: Now there are 8 rings, and one is a little lighter. Find it in the fewest weighings.
+            instruction: How to begin? Try a way.
+            lines: ["How many rings go on the pans first? The others lie beside. Try a way and see how many are left."]
+            leading_question: Which way leaves the fewest rings when you have no luck?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            fork:
+              options:
+                - text: "4 and 4"
+                  move: {weigh: {left: [1, 2, 3, 4], right: [5, 6, 7, 8]}}
+                  trap: true
+                  feedback: "The right pan went up: 4 rings are left. Can a first weighing leave fewer?"
+                - text: "3 and 3"
+                  move: {weigh: {left: [1, 2, 3], right: [4, 5, 6]}}
+                  right: true
+                  feedback: "The right pan went up: 3 rings are left. And if it is level, only 2 are!"
+                - text: "1 and 1"
+                  move: {weigh: {left: [1], right: [2]}}
+                  feedback: "Level: 6 rings are left. This finds the light one at once only with luck."
+          - stage: fork
+            statement:
+              - text: Now there are 8 rings, and one is a little lighter. Find it in the fewest weighings.
+            instruction: Which two go on the pans now?
+            lines: ["The right pan is up: its 3 rings are left. Which two go on the pans now?"]
+            leading_question: The light ring is on the pan that went up. Which rings lie there?
+            view: {scene: fork, moves: [{weigh: {left: [1, 2, 3], right: [4, 5, 6]}}]}
+            hint: {handle: highlight, arguments: {parts: [b1-right]}}
+            fork:
+              options:
+                - text: D and E
+                  move: {weigh: {left: [4], right: [5]}}
+                  right: true
+                  feedback: "Level, so it is ring F, the one beside. If D or E went up, it would be that one."
+                - text: A and B
+                  move: {weigh: {left: [1], right: [2]}}
+                  feedback: A and B lay on the lower pan. A light ring sends its pan up.
+                - text: G and H
+                  move: {weigh: {left: [7], right: [8]}}
+                  feedback: G and H lay beside. With the light ring beside, the pans would be level.
+  - task: weighings-balance-four-loaves-no-nuts
+  - task: weighings-balance-pots-of-honey-short
+  - task: weighings-sheet-twenty-old-keys
+  - task: weighings-sheet-two-balls-always-together
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: shape-sums, label: "Two rows, two shapes"}, {id: weighings, label: Three answers of a balance}, {id: games, label: A game for two}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "2 plums and 3 figs weigh 130 g. 2 plums and 5 figs weigh 190 g. How much does one fig weigh?", signs: {class: shape-sums}}
+                  - {id: th1, text: "One of 5 buns has no raisins, so it is lighter. How many weighings are sure to find it?", signs: {class: weighings}}
+                  - {id: th2, text: "10 pens look alike, one is heavier. 4 lie on each pan, and the pans are level. Where is the heavy one?", signs: {class: weighings}}
+                  - {id: th3, text: "13 nuts lie in a row. Two friends take 1 or 2 in turn. The last nut wins. How many to take first?", signs: {class: games}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: weighings}}
+          key: [th1, th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: Tap both. No need to solve them.
+            lines: ["Two of the four are like today’s. Tap both, then Check. Don’t solve them — just find them."]
+            leading_question: Where do things look alike, and only one weighs a little less or more?
+            praise: "Yes! Things look alike, one weighs a little less or more, and the balance has three answers."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th2, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There every weight is told, and two rows are compared. It is “Two rows, two shapes”."}
+                - {place: th3, mark: loop, text: "There two play in turn, and nothing is weighed. It is “A game for two”."}
+              otherwise: One is found! One more is like it.
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            alike: {look: {picture: ring}, letters: [A, B, C], odd: lighter, log: 1}
+            goal: {possible: 1}
+          key: 1
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "3 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: Weigh them, by the letters.
+            lines: ["The riddle again! Now the balance is yours, with room for one weighing. Take the rings by their letters."]
+            leading_question: Three heaps again. How many rings are in each?
+            praise: "Level, so it is ring C, the one beside. It took one weighing!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            state:
+              state: {left: [1], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: level}]}
+              wrong:
+                - state: {left: [], right: [], weighed: false, log: []}
+                  text: "Tap the rings by their letters. Which one can stay beside?"
+                - state: {left: [1], right: [], weighed: false, log: []}
+                  text: "One pan is empty. Which ring can go there?"
+                - state: {left: [1], right: [2], weighed: false, log: []}
+                  text: "They lie on the pans. Now tap “Weigh”."
+                - state: {left: [1], right: [3], weighed: true, log: [{left: [1], right: [3], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then A, B and “Weigh”."
+                - state: {left: [2], right: [1], weighed: true, log: [{left: [2], right: [1], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then A, B and “Weigh”."
+                - state: {left: [2], right: [3], weighed: true, log: [{left: [2], right: [3], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then A, B and “Weigh”."
+                - state: {left: [3], right: [1], weighed: true, log: [{left: [3], right: [1], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then A, B and “Weigh”."
+                - state: {left: [3], right: [2], weighed: true, log: [{left: [3], right: [2], tilt: level}]}
+                  text: "That finds it too! Now by the letters: “Start again”, then A, B and “Weigh”."
+              otherwise: Put ring A on one pan and ring B on the other. Then tap “Weigh”.
+          - stage: box
+            statement:
+              - text: "3 rings look alike. One is a little lighter. How few weighings are sure to find it?"
+            instruction: Why is one always enough?
+            lines: ["Why is one always enough? Tell your grown-up — or choose the reason."]
+            leading_question: What would each answer of the balance tell you?
+            view: {scene: box, moves: [{weigh: {left: [1], right: [2]}}]}
+            fork:
+              options:
+                - text: The light ring turns up at once
+                  trap: true
+                  feedback: "That is luck. “Sure” means: whatever the balance shows."
+                - text: Any answer of the balance leaves 1 ring
+                  right: true
+                  feedback: "That’s it! A pan goes up: the ring is on it. Level: it is the one beside."
+                - text: There are fewer than 4 rings
+                  feedback: True, but it is no reason yet. What does each answer of the balance tell?
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it! A pan goes up: the ring is on it. Level: it is the one beside."

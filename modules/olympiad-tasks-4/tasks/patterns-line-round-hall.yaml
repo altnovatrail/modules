@@ -1,0 +1,78 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line, the twin of
+# the topic's task patterns-seats-of-a-round-hall: the widget draws the first three rows of the hall
+# on cards and the sign that the row goes on, and the child draws with the pen for their own count,
+# which nothing checks, and taps a number beside the sheet. It writes no key of its scene: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: patterns-line-round-hall
+statement:
+  - text: "The cards show how many seats there are in the first three rows of a round hall. The numbers of seats go on growing in the same way from row to row. The hall has 11 rows. How many seats are there in the whole hall?"
+givens:
+  - "The cards show the first three rows."
+  - "The rows grow in the same way."
+  - "11 rows"
+unknown: "How many seats the whole hall has."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 3
+      first: 1
+      things:
+        n7: {card: 7}
+        n12: {card: 12}
+        n17: {card: 17}
+      holds: [n7, n12, n17]
+    operations: {}
+    goal: {pattern: {total: true, length: 11}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["57", "295", "320", "352", "384"]
+        check:
+          kind: choice
+          key: "352"
+          option_keys:
+            - {option: "57", key: 57}
+            - {option: "295", key: 295}
+            - {option: "320", key: 320}
+            - {option: "352", key: 352}
+            - {option: "384", key: 384}
+          trap_values:
+            - value: "57"
+              trap: stopped-early
+              text: "That is only the last row."
+            - value: "295"
+              trap: off-by-one
+              text: "One row of seats is still missing."
+            - value: "320"
+              trap: middle-unpaired
+              text: "Which row has no partner?"
+            - value: "384"
+              trap: middle-unpaired
+              text: "Does every row have a partner?"
+    simpler_case: "Elin hangs up 5 strings of bells. The first string has 2 bells, and each string after it has 3 bells more than the one before. How many bells are on all 5 strings together?"
+leading_question: "Which row stands in the middle of the 11 rows?"
+techniques:
+  - pair-the-ends
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - "352 seats"
+  - "three hundred and fifty-two"
+  - "make 352"
+  - "is 352"
+  - "has 352"
+solution:
+  - text: "Each row has 5 seats more than the row before. Row 11 is 10 steps after row 1, so it has 7 + 10 × 5 = 57 seats. Rows 1 and 11 have 7 + 57 = 64 seats together, and so do rows 2 and 10, 3 and 9, 4 and 8, and 5 and 7. That is 5 pairs: 5 × 64 = 320. Row 6 in the middle has no partner. It has 7 + 5 × 5 = 32 seats. In all there are 320 + 32 = 352 seats."
+  - picture: pictures/patterns-seats-of-a-round-hall-solution.png
+    alt: '11 things in a row, from left to right: a card "7" (1), a card "12" (2), a card "17" (3), a card "22" (4), a card "27" (5), a card "32" (6), a card "37" (7), a card "42" (8), a card "47" (9), a card "52" (10), a card "57" (11).'
+    width: 656
+    height: 108
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 3

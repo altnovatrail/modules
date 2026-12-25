@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-lighthouse-windowsill-sum
+statement:
+  - text: Nora's grandfather looks after an old lighthouse. Every morning he leaves a sum of sticks on the windowsill for her. Today's sum is false. She picks up just two sticks and lays them down in two other places. Now the sum is true. It still has three numbers of two digits each. Which sum lies on the windowsill now?
+  - picture: pictures/matchsticks-lighthouse-windowsill-sum.png
+    alt: "Matches laid out as 62 + 84 = 19, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 6: top, upper left, middle, lower left, lower right, bottom; 2: top, upper right, middle, lower left, bottom; +: one match across and one upright through it; 8: top, upper left, upper right, middle, lower left, lower right, bottom; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 1: upper right, lower right; 9: top, upper left, upper right, middle, lower right, bottom."
+    width: 600
+    height: 140
+givens:
+  - Two sticks move.
+  - There are still three numbers of two digits.
+unknown: The true sum that two moved sticks make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "62 + 34 = 96"
+          - "82 − 63 = 19"
+          - "82 − 64 = 18"
+          - "92 − 84 = 18"
+          - "62 − 44 = 18"
+        check:
+          kind: choice
+          key: "82 − 64 = 18"
+          trap_values:
+            - value: "62 + 34 = 96"
+              trap: sign-forgotten
+              text: Do only the digits have sticks to give?
+            - value: "82 − 63 = 19"
+              trap: wrong-number-moved
+              text: Count all the sticks that have moved.
+            - value: "92 − 84 = 18"
+              trap: half-checked
+              text: Two sticks moved. Now work it out.
+            - value: "62 − 44 = 18"
+              trap: wrong-number-moved
+              text: Count the sticks that left the second number.
+    simpler_case: "Tess laid 6 + 6 = 1 with sticks, but it is false. She moves two sticks to other places, and a sign may change too. There are still three numbers of one digit. Which true sum does she get?"
+leading_question: "What is 62 + 84, and can the number on the right be as large as that?"
+techniques:
+  - spare-stick-first
+  - list-in-order
+  - try
+leak_phrases:
+  - "82 − 64"
+  - "64 = 18"
+  - "62 becomes 82"
+  - the plus becomes a minus
+solution:
+  - text: "62 + 84 = 146, but the sum says 19. That is far too much, so look at the sign. The + gives its upright stick and is a −. But 84 cannot be taken from 62. So the first number must grow, or the second must shrink. A 6 with one more stick is an 8: 62 becomes 82. An 8 without its upper right stick is a 6: 84 becomes 64. Now 82 − 64 = 18, and the sum says 19. Two sticks have left, one from the sign and one from the 8. Only one has come, to the 6. The other goes to the 9, and the 9 is an 8. 82 − 64 = 18 is true."
+  - picture: pictures/matchsticks-lighthouse-windowsill-sum-solution.png
+    alt: "Matches laid out as 82 − 64 = 18, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 8: top, upper left, upper right, middle, lower left, lower right, bottom; 2: top, upper right, middle, lower left, bottom; −: one match across; 6: top, upper left, middle, lower left, lower right, bottom; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 1: upper right, lower right; 8: top, upper left, upper right, middle, lower left, lower right, bottom. Coloured matches: red at the upper right of the 8, the 1st symbol; red at the lower left of the 8, the 8th symbol. Empty places drawn dashed, with no match in them: the upright of the −, the 3rd symbol; the upper right of the 6, the 4th symbol."
+    width: 600
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 5

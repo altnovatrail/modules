@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/nets.tasks.json:
+# edit the source and build again, never this file.
+id: nets-blobs-of-glue
+statement:
+  - text: Taro wants to glue these dice into a tower and glue the tower to a board. He puts glue under every die and on top of every die, but not on the very top. He uses one tiny blob for each dot there. The dots on opposite faces of a die add up to 7. How many blobs does he use?
+  - picture: pictures/nets-blobs-of-glue.png
+    alt: "Blocks on a table; x runs to the right, y toward the front and z up, each block from its back left corner at the bottom. On the table: a die at (0, 0, 0) showing 2 in front and 1 on the right; a die at (0, 0, 1) showing 4 in front and 2 on the right; a die at (0, 0, 2) showing 1 in front and 4 on the right; a die at (0, 0, 3) showing 6 on top, 5 in front and 3 on the right."
+    width: 128
+    height: 324
+givens:
+  - There is one blob for each dot.
+  - The very top gets no glue.
+  - The dots on opposite faces add up to 7.
+unknown: How many dots are on the faces that get glue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "22"
+          units:
+            - blob
+            - blobs
+          trap_values:
+            - value: "1"
+              trap: wrong-part
+              text: That is only one of the glued faces.
+            - value: "21"
+              trap: skipped-a-step
+              text: Glue goes under the highest die too.
+            - value: "27"
+              trap: wrong-part
+              text: Which face stays without glue?
+            - value: "28"
+              trap: half-checked
+              text: Does the very top get glue?
+    simpler_case: Gita has three round cards. On each card, the numbers on the two sides add up to 6. She puts them in a pile. On the top of the pile she sees a 1. What do all the other numbers add up to?
+leading_question: Which faces get glue on the lowest die, and which on the highest one?
+techniques:
+  - faces-in-twos
+  - mark-off
+leak_phrases:
+  - "22 blobs"
+  - twenty-two
+solution:
+  - text: "The top and the bottom of one die are opposite faces, so they have 7 dots together. There are four dice, so all the tops and bottoms have 4 × 7 = 28 dots. The very top of the tower gets no glue, and it has 6 dots. 28 − 6 = 22. So Taro uses 22 blobs."
+skills:
+  primary:
+    - nets
+band: grade-4
+difficulty: 2

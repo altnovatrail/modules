@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-snail-short-steps
+statement:
+  - text: One snail is on the garden path, and Ilse and Femi both move it by the rule on the card. Both play as well as they can. Only one first move makes Ilse sure to win. On which cell is the snail after that move?
+  - picture: pictures/games-snail-short-steps.png
+    alt: A strip of 11 cells, numbered 1 to 11 from the left. A snail is on cell 4, and a star marks cell 11, the last. A move takes the snail 1 or 2 cells to the right. Whoever brings it to the star wins. Ilse and Femi take turns; Ilse moves first.
+    width: 420
+    height: 175
+unknown: The cell on which the snail is after Ilse's first move.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "4"
+              trap: off-by-one
+              text: The snail stands there before it moves.
+            - value: "6"
+              trap: greedy-move
+              text: What can Femi do after this long step?
+            - value: "7"
+              trap: ignored-condition
+              text: The card tells the longest move.
+            - value: "8"
+              trap: answered-other-question
+              text: Can the snail get there at once?
+    simpler_case: Dina and Ari start from 0. In turn, each adds 1, 2 or 3 to the number so far. Whoever reaches 9 wins, and both play as well as they can. Dina goes first. What must she add to be sure to win?
+leading_question: Which cells are close enough to the star to win in one move?
+techniques:
+  - work-backwards
+  - leave-a-bad-number
+  - try
+leak_phrases:
+  - cell 5
+  - to 5
+solution:
+  - text: The star is on cell 11. From cells 9 and 10 a player brings the snail to the star at once. From cell 8 the snail can go only to 9 or 10, and then the other player wins. So cell 8 is bad for the player who must move from it. From cell 5 the snail can go only to 6 or 7, and from both the other player can bring it to cell 8. So cell 5 is bad too. The snail starts on cell 4, so Ilse can bring it to 5 or 6. From 6 Femi would bring it to cell 8, and Ilse would lose. So she leaves the snail on cell 5.
+  - picture: pictures/games-snail-short-steps-solution.png
+    alt: A strip of 11 cells, numbered 1 to 11 from the left. A snail is on cell 5, and a star marks cell 11, the last. A move takes the snail 1 or 2 cells to the right. Whoever brings it to the star wins. Femi and Ilse take turns; Femi moves first.
+    width: 420
+    height: 175
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 2

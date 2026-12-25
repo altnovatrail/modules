@@ -1,0 +1,435 @@
+# The lesson of the topic true-and-false of grade 4, written by hand in the form of grade 3's: the
+# Riddle on a teller of two sentences beside two who say nothing, the Key and the Fork on three
+# children who each say one true thing and one false, all of the widget kind logic in its mode of
+# tellers; the four tasks of On your own; Recognize over cards of the kind cards; then the Box on
+# the Riddle's children again, now with the table of its three cases. The child puts ticks and
+# crosses into the cells of a row, crosses out heads of rows, taps an option or a row, and picks a
+# way in the tutor's panel, which the widget plays by a ✓ or ✗ at each sentence with the pair alike
+# ringed; the program judges each step by its expected marks or by the picks, at once and with no
+# AI, and the pen is the child's own and nothing reads it. The ✓ and ✗ go into the table's cells and
+# not beside the sentences, since a mark stays for the whole stage and one sentence is true in one
+# row and false in the next. A row takes no tap past the first pair alike: to stop there is part of
+# the technique. The scene of the Key plays no supposition, as the widget would then write them
+# itself. The Riddle and the Box ask who surely does not have the bell, a question the kind has no
+# goal for, so their scenes name none and the Box's answer is a row of the table by the step's own
+# marks. The Fork's right way is in words alone, as it leaves two cases open. The scenes are the
+# vectors true-and-false-4-* of the kind logic in the release of widgets the module pins, and
+# modules' gate proves the keys of the Key and of the Fork by the kind solver.
+id: true-and-false
+title: "One true, one false"
+skills: [true-and-false]
+class: find-who-tells-the-truth
+technique: suppose-and-check
+for_adult:
+  idea: "Each child says two things: one is true, the other is false, and nobody tells which. So suppose an answer and read the sentences two by two. As soon as one child has two true or two false sentences, that answer is out: stop and suppose the next one. The right answer goes through every pair."
+  drawing:
+    text: "Draw a row for each answer you may suppose, and two cells for each speaker. Go along a row, put ✓ or ✗, and stop at the first pair alike. Cross that name out. Ring the row that goes to the end."
+  ask:
+    - "Suppose that it is with him. Is this sentence true then?"
+    - "What does the rule say about a pair? Is this pair all right?"
+    - "Has every row been checked?"
+  mistakes:
+    - mistake: "Believes both sentences of one child"
+      say: "“How many of them are true by the rule?”"
+    - mistake: "Checks one pair and stops"
+      say: "“And the others’ words? Do they fit too?”"
+    - mistake: "Names one of two who both seem to fit"
+      say: "“Can you show that it is not the other?”"
+    - mistake: "Judges a sentence with “and” by one part"
+      say: "“Is the second part true too?”"
+  avoid:
+    - "say which sentence is the true one"
+    - "make the child finish a row that is broken already"
+    - "take the first answer that seems to fit without checking the rest"
+  game: "Hide a coin under one of three toys. Each toy says two things about the coin: one true, one false. The child supposes a toy and checks the pairs. Then change places: to think up such a pair is harder than to solve it."
+  praise: "The way, not the answer — “You did not guess. You supposed, checked the pairs and stopped in time.”"
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nora, label: Nora, picture: girl, sentences: [{text: "I have the bell.", says: {prize: here}}, {text: "Eli has the bell.", says: {prize: in, at: eli}}]}
+                - {id: eli, label: Eli, picture: boy}
+                - {id: tim, label: Tim, picture: boy}
+              prize: {picture: bell}
+              rule: {is: half-true, text: "Nora: one is true, one is false."}
+            box: [nora, eli, tim]
+        key:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nora, label: Nora, picture: girl, sentences: [{text: "I have the bell.", says: {prize: here}}, {text: "Eli has the bell.", says: {prize: in, at: eli}}]}
+                - {id: eli, label: Eli, picture: boy, sentences: [{text: "I do not have the bell.", says: {prize: not-here}}, {text: "Tim has the bell.", says: {prize: in, at: tim}}]}
+                - {id: tim, label: Tim, picture: boy, sentences: [{text: "Nora does not have the bell.", says: {prize: not-in, at: nora}}, {text: "Eli does not have the bell.", says: {prize: not-in, at: eli}}]}
+              prize: {picture: bell}
+              rule: {is: half-true, text: "Each says one true and one false thing."}
+            table: true
+            words: {untold: "It cannot be told"}
+            box: [nora, eli, tim, untold]
+            goal: {where: prize}
+          key: [box-nora]
+        fork:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: lena, label: Lena, picture: girl, sentences: [{text: "I do not have the medal.", says: {prize: not-here}}, {text: "Finn does not have the medal.", says: {prize: not-in, at: finn}}]}
+                - {id: finn, label: Finn, picture: boy, sentences: [{text: "I have the medal.", says: {prize: here}}, {text: "Tess does not have the medal.", says: {prize: not-in, at: tess}}]}
+                - {id: tess, label: Tess, picture: girl, sentences: [{text: "I have the medal.", says: {prize: here}}, {text: "Lena has the medal.", says: {prize: in, at: lena}}]}
+              prize: {picture: medal}
+              rule: {is: half-true, text: "Each says one true and one false thing."}
+            words: {untold: "It cannot be told"}
+            box: [lena, finn, tess, untold]
+            operations: {suppose: {}}
+            goal: {where: prize}
+          key: [box-lena]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Nora, Eli and Tim play a game, and one of them has a bell. One of Nora’s two sentences is true, the other is false. Who surely does not have the bell?"
+            instruction: "Tap your guess."
+            lines: ["Only Nora speaks, and she is right just once. Is it enough? Just try — there is no score for this one."]
+            leading_question: "Here are Nora’s two sentences. Can both of them be false?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:nora"]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "Now all three speak, and each says one true thing and one false thing. Who has the bell?"
+            instruction: "Fill in four cells of Eli’s row: one tap ✓ true, two taps ✗ false."
+            lines: ["Suppose that Eli has the bell. Go from the left: first Nora’s two sentences, then Eli’s."]
+            leading_question: "Here is Eli’s row: the bell is with him. Is Nora’s first sentence true then?"
+            praise: "Nora has one ✓ and one ✗: that is fine. But Eli has two ✗! The rule is broken, so stop here."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-eli"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-eli:nora:1", "cell:in-eli:nora:2", "cell:in-eli:eli:1", "cell:in-eli:eli:2"]
+              places:
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-eli:eli:1", mark: cross}
+                - {place: "cell:in-eli:eli:2", mark: cross}
+              wrong:
+                - {place: "cell:in-eli:eli:1", mark: tick, trap: true, text: "That is what Eli says. But in this row the bell is with him!"}
+                - {place: "cell:in-eli:eli:2", mark: tick, text: "Eli says that Tim has the bell. Is it so in this row?"}
+                - {place: "cell:in-eli:nora:1", mark: tick, text: "Nora says that she has the bell. Who has it in this row?"}
+                - {place: "cell:in-eli:nora:2", mark: cross, text: "Nora says that Eli has the bell. Is it so in this row?"}
+                - {place: "cell:in-eli:nora:1", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+                - {place: "cell:in-eli:nora:2", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+                - {place: "cell:in-eli:eli:1", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+                - {place: "cell:in-eli:eli:2", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+              otherwise: "In this row the bell is with Eli. Is each sentence true then?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Now all three speak, and each says one true thing and one false thing. Who has the bell?"
+            instruction: "Fill in Nora’s two cells in Tim’s row."
+            lines: ["Now suppose that Tim has the bell. Begin with Nora again: what comes out?"]
+            leading_question: "Here is Tim’s row. Whom does Nora speak about, and does that child have the bell here?"
+            praise: "Two ✗ at once! The rule is broken, so the rest of the row can stay empty."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-tim"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-tim:nora:1", "cell:in-tim:nora:2"]
+              places:
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-eli:eli:1", mark: cross}
+                - {place: "cell:in-eli:eli:2", mark: cross}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+              wrong:
+                - {place: "cell:in-tim:nora:2", mark: tick, trap: true, text: "That is what Nora says. But in this row the bell is with Tim."}
+                - {place: "cell:in-tim:nora:1", mark: tick, text: "Nora says that she has the bell. Who has it in this row?"}
+                - {place: "cell:in-tim:nora:1", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+                - {place: "cell:in-tim:nora:2", mark: none, text: "One cell is still empty. Each sentence has a cell of its own."}
+              otherwise: "In this row the bell is with Tim. Is each sentence true then?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Now all three speak, and each says one true thing and one false thing. Who has the bell?"
+            instruction: "Cross out, in the table, everyone who surely does not have the bell."
+            lines: ["Two rows are checked. Who can we cross out now?"]
+            leading_question: "Here is the rule. In which rows does one child have two ✓ or two ✗?"
+            praise: "Eli and Tim are out. Only Nora is left, but her row must be checked too."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            marks:
+              tap: cross_out
+              tap_on: ["head:in-nora", "head:in-eli", "head:in-tim"]
+              places:
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-eli:eli:1", mark: cross}
+                - {place: "cell:in-eli:eli:2", mark: cross}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+                - {place: "head:in-eli", mark: cross_out}
+                - {place: "head:in-tim", mark: cross_out}
+              wrong:
+                - {place: "head:in-nora", mark: cross_out, trap: true, text: "Nora’s row is still empty: nobody has checked it yet."}
+                - {place: "head:in-tim", mark: none, text: "Look at Tim’s row. Did Nora’s two sentences keep the rule?"}
+                - {place: "head:in-eli", mark: none, text: "Look at Eli’s row. Did his own two sentences keep the rule?"}
+              otherwise: "Look for the rows where one child has two ✓ or two ✗."
+          - stage: key
+            role: try
+            statement:
+              - text: "Now all three speak, and each says one true thing and one false thing. Who has the bell?"
+            instruction: "Fill in the whole of Nora’s row, all six cells."
+            lines: ["One child is left, but that is not yet a proof. Suppose that Nora has the bell, and check everyone’s words."]
+            leading_question: "Here is Nora’s row: the bell is with her. Take the sentences one by one, from the left."
+            praise: "Each child has one ✓ and one ✗. The whole row keeps the rule!"
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-nora"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-nora:nora:1", "cell:in-nora:nora:2", "cell:in-nora:eli:1", "cell:in-nora:eli:2", "cell:in-nora:tim:1", "cell:in-nora:tim:2"]
+              places:
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-eli:eli:1", mark: cross}
+                - {place: "cell:in-eli:eli:2", mark: cross}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+                - {place: "head:in-eli", mark: cross_out}
+                - {place: "head:in-tim", mark: cross_out}
+                - {place: "cell:in-nora:nora:1", mark: tick}
+                - {place: "cell:in-nora:nora:2", mark: cross}
+                - {place: "cell:in-nora:eli:1", mark: tick}
+                - {place: "cell:in-nora:eli:2", mark: cross}
+                - {place: "cell:in-nora:tim:1", mark: cross}
+                - {place: "cell:in-nora:tim:2", mark: tick}
+              wrong:
+                - {place: "cell:in-nora:tim:1", mark: tick, trap: true, text: "Tim says that Nora does not have the bell. But in this row she has it!"}
+                - {place: "cell:in-nora:nora:2", mark: tick, text: "Nora says that Eli has the bell. Who has it in this row?"}
+                - {place: "cell:in-nora:eli:2", mark: tick, text: "Eli says that Tim has the bell. Who has it in this row?"}
+                - {place: "cell:in-nora:nora:1", mark: cross, text: "Nora says that she has the bell. In this row it is so."}
+                - {place: "cell:in-nora:eli:1", mark: cross, text: "Eli says that he does not have the bell. Is it so in this row?"}
+                - {place: "cell:in-nora:tim:2", mark: cross, text: "Tim says that Eli does not have the bell. Is it so in this row?"}
+                - {place: "cell:in-nora:nora:1", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+                - {place: "cell:in-nora:nora:2", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+                - {place: "cell:in-nora:eli:1", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+                - {place: "cell:in-nora:eli:2", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+                - {place: "cell:in-nora:tim:1", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+                - {place: "cell:in-nora:tim:2", mark: none, text: "Nothing is broken here yet, so go to the end of the row."}
+              otherwise: "In this row the bell is with Nora. Is each sentence true then?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Now all three speak, and each says one true thing and one false thing. Who has the bell?"
+            instruction: "Tap the child who has the bell, among the options."
+            lines: ["All three rows are checked. Who has the bell?"]
+            leading_question: "Here is the rule. Which row keeps it from the first pair to the last?"
+            praise: "Nora! We did not guess. We supposed each child in turn, and only her row held to the end."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-nora, box-eli, box-tim, box-untold]
+              places:
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-eli:eli:1", mark: cross}
+                - {place: "cell:in-eli:eli:2", mark: cross}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+                - {place: "head:in-eli", mark: cross_out}
+                - {place: "head:in-tim", mark: cross_out}
+                - {place: "cell:in-nora:nora:1", mark: tick}
+                - {place: "cell:in-nora:nora:2", mark: cross}
+                - {place: "cell:in-nora:eli:1", mark: tick}
+                - {place: "cell:in-nora:eli:2", mark: cross}
+                - {place: "cell:in-nora:tim:1", mark: cross}
+                - {place: "cell:in-nora:tim:2", mark: tick}
+                - {place: box-nora, mark: loop}
+              wrong:
+                - {place: box-eli, mark: loop, trap: true, text: "Nora does say so. But look at Eli’s row: he has two ✗ there."}
+                - {place: box-tim, mark: loop, trap: true, text: "Eli does say so. But look at Tim’s row: Nora has two ✗ there."}
+                - {place: box-untold, mark: loop, text: "You checked three rows, and two of them are crossed out. How many are left?"}
+              otherwise: "Which row keeps the rule to the end?"
+          - stage: fork
+            statement:
+              - text: "Lena, Finn and Tess play too, and one of them has a medal. Who has it?"
+            instruction: "Where do you start? Tap your choice."
+            lines: ["The rule is the same, but now there is no table. Which way is right?"]
+            leading_question: "Here are Lena’s two sentences, and one of them is false. Whom does the false one point to?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["says:lena"]}}
+            fork:
+              options:
+                - text: "Lena says: not me and not Finn. So Tess has it."
+                  move: {suppose: {case: in-tess}}
+                  trap: true
+                  feedback: "That trusts Lena twice! But just one of her two sentences is true."
+                - text: "One of Lena’s two is false. So Lena or Finn has it: check both."
+                  right: true
+                  feedback: "Yes! Her false sentence names the one who has it. Now only two are left to check."
+                - text: "Finn says that he has it. So Finn has it."
+                  move: {suppose: {case: in-finn}}
+                  trap: true
+                  feedback: "Then Finn’s second sentence is true as well: Tess does not have it. Two true ones break the rule."
+          - stage: fork
+            statement:
+              - text: "Lena, Finn and Tess play too, and one of them has a medal. Who has it?"
+            instruction: "Tap the child who has the medal, among the options."
+            lines: ["Lena or Finn? Suppose the one, read the sentences two by two, then suppose the other."]
+            leading_question: "Here are Finn’s two sentences. Suppose that he has the medal: do they keep the rule?"
+            praise: "Lena! With Finn, both of his sentences come out true. With Lena, each child is right just once."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["says:finn"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-lena, box-finn, box-tess, box-untold]
+              places:
+                - {place: box-lena, mark: loop}
+              wrong:
+                - {place: box-finn, mark: loop, trap: true, text: "Suppose that Finn has it. Now read both of his sentences: is one of them false?"}
+                - {place: box-tess, mark: loop, trap: true, text: "If Tess has it, both of Lena’s sentences are true. The rule allows just one."}
+                - {place: box-untold, mark: loop, trap: true, text: "Two children are left, and you can check them. Suppose that Finn has it and read his two sentences."}
+              otherwise: "Suppose, then read the sentences two by two."
+  - task: true-and-false-logic-guitar-doors-one-with-or
+  - task: true-and-false-logic-parrots-and-the-spoon
+  - task: true-and-false-logic-raj-trusts-two-friends
+  - task: true-and-false-logic-uma-speaks-about-herself
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: ordering, label: "Three lists at once"}, {id: alternation, label: "What never changes"}, {id: true-and-false, label: "One true, one false"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Ida, Gus and Emil each have a thing, a cap and a seat. The ticket goes with the red cap, the red cap with seat 1. Ida has seat 2, Gus has seat 3. Who has the ticket?", signs: {class: ordering}}
+                  - {id: th1, text: "A ticket is picture side up. Ida and Gus take turns to turn it over, 15 times in all. Is the picture up now?", signs: {class: alternation}}
+                  - {id: th2, text: "Ida, Gus or Emil has a ticket. Ida: “I have it. Gus has it.” Gus: “I have it. Emil has it.” Each is right just once. Who has it?", signs: {class: true-and-false}}
+            choose: {}
+            goal: {signs: {sign: class, is: true-and-false}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a task where everyone says two things, and a rule tells how many are true."
+            praise: "Yes! Each child says two things there, and just one of them is true."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "Every clue there is true. It is “Three lists at once”. Look for a task where some words are false."}
+                - {state: {chosen: [th1]}, text: "Nobody says anything there, only the turns count. It is “What never changes”."}
+              otherwise: "Look again: where can someone’s words be false?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            truth:
+              look: people
+              tellers:
+                - {id: nora, label: Nora, picture: girl, sentences: [{text: "I have the bell.", says: {prize: here}}, {text: "Eli has the bell.", says: {prize: in, at: eli}}]}
+                - {id: eli, label: Eli, picture: boy}
+                - {id: tim, label: Tim, picture: boy}
+              prize: {picture: bell}
+              rule: {is: half-true, text: "Nora: one is true, one is false."}
+            table: true
+            box: [nora, eli, tim]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Nora, Eli and Tim play a game, and one of them has a bell. One of Nora’s two sentences is true, the other is false. Who surely does not have the bell?"
+            instruction: "Fill in the whole table: one tap ✓ true, two taps ✗ false."
+            lines: ["The riddle again, and now you know the way. Suppose each child in turn and check Nora’s pair."]
+            leading_question: "Here is the first row: the bell is with Nora. Which of her sentences is true then?"
+            praise: "All three rows are checked. Do they all keep the rule?"
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-nora"]}}
+            marks:
+              tap: tick
+              tap_on: ["cell:in-nora:nora:1", "cell:in-nora:nora:2", "cell:in-eli:nora:1", "cell:in-eli:nora:2", "cell:in-tim:nora:1", "cell:in-tim:nora:2"]
+              places:
+                - {place: "cell:in-nora:nora:1", mark: tick}
+                - {place: "cell:in-nora:nora:2", mark: cross}
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+              wrong:
+                - {place: "cell:in-tim:nora:2", mark: tick, trap: true, text: "That is what Nora says. But in the last row the bell is with Tim."}
+                - {place: "cell:in-tim:nora:1", mark: tick, text: "Nora says that she has the bell. Who has it in the last row?"}
+                - {place: "cell:in-eli:nora:1", mark: tick, text: "Nora says that she has the bell. Who has it in the second row?"}
+                - {place: "cell:in-eli:nora:2", mark: cross, text: "Nora says that Eli has the bell. In the second row it is so."}
+                - {place: "cell:in-nora:nora:1", mark: cross, text: "Nora says that she has the bell. In the first row it is so."}
+                - {place: "cell:in-nora:nora:2", mark: tick, text: "Nora says that Eli has the bell. Who has it in the first row?"}
+                - {place: "cell:in-nora:nora:1", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+                - {place: "cell:in-nora:nora:2", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+                - {place: "cell:in-eli:nora:1", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+                - {place: "cell:in-eli:nora:2", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+                - {place: "cell:in-tim:nora:1", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+                - {place: "cell:in-tim:nora:2", mark: none, text: "One cell is still empty. There are three rows: Nora, Eli and Tim."}
+              otherwise: "Look at the start of each row: who has the bell there?"
+          - stage: box
+            statement:
+              - text: "Nora, Eli and Tim play a game, and one of them has a bell. One of Nora’s two sentences is true, the other is false. Who surely does not have the bell?"
+            instruction: "Tap the row of the child who surely does not have the bell."
+            lines: ["Three rows, three suppositions. Which one cannot be?"]
+            leading_question: "Here is the rule. In which row is it broken?"
+            praise: "It is surely not Tim! Nora or Eli? That cannot be told."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [rule]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: ["row:in-nora", "row:in-eli", "row:in-tim"]
+              places:
+                - {place: "cell:in-nora:nora:1", mark: tick}
+                - {place: "cell:in-nora:nora:2", mark: cross}
+                - {place: "cell:in-eli:nora:1", mark: cross}
+                - {place: "cell:in-eli:nora:2", mark: tick}
+                - {place: "cell:in-tim:nora:1", mark: cross}
+                - {place: "cell:in-tim:nora:2", mark: cross}
+                - {place: "row:in-tim", mark: loop}
+              wrong:
+                - {place: "row:in-nora", mark: loop, text: "Here is one ✓ and one ✗: the rule holds, so this can be. Look for a row that cannot."}
+                - {place: "row:in-eli", mark: loop, text: "Here is one ✓ and one ✗: the rule holds, so this can be. Look for a row that cannot."}
+              otherwise: "Look for the row with two ✓ or two ✗."
+          - stage: box
+            statement:
+              - text: "Nora, Eli and Tim play a game, and one of them has a bell. One of Nora’s two sentences is true, the other is false. Who surely does not have the bell?"
+            instruction: "Choose why it is surely not Tim."
+            lines: ["Why surely not Tim? Choose the reason."]
+            leading_question: "Here is Tim’s row. What does the rule say about two ✗?"
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:in-tim"]}}
+            fork:
+              options:
+                - text: "Nobody says a word about him."
+                  feedback: "That is so, but it is no reason. What would Nora’s two sentences be if he had the bell?"
+                - text: "With Tim, both of Nora’s sentences are false."
+                  right: true
+                  feedback: "That’s it: two false sentences at once break the rule, so Tim is out."
+                - text: "Nora says that Eli has the bell."
+                  feedback: "That may be her false sentence. In which row is the rule broken?"
+                - text: "My grown-up already knows why."
+                  right: true
+                  feedback: "That’s it: two false sentences at once break the rule, so Tim is out."

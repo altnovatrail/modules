@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-jars-on-cellar-shelves
+statement:
+  - text: Every shelf in a cellar holds the same number of jars. The number of shelves is a single digit. Write this digit twice in a row, and you have the number of jars on one shelf. The number of jars in all has three digits. It starts with 3 and ends in 6. How many jars are there in all?
+givens:
+  - the number of shelves is a single digit
+  - the number of jars on one shelf is this digit written twice
+  - the number of jars in all has three digits, starts with 3 and ends in 6
+unknown: The number of jars on all the shelves together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "396"
+          units:
+            - jar
+            - jars
+          trap_values:
+            - value: "66"
+              trap: stopped-early
+              text: That many jars are on one shelf.
+            - value: "176"
+              trap: half-checked
+              text: The end fits. How should the number start?
+            - value: "366"
+              trap: missed-carry
+              text: The ones carry something to the tens.
+            - value: "6"
+              trap: stopped-early
+              text: That is the number of shelves.
+    simpler_case: Cem multiplies a digit by itself. The answer has two digits and ends in 9. Which digit does he take?
+leading_question: If there were 2 shelves, how many jars would stand on each of them?
+techniques:
+  - last-digit-first
+  - try
+leak_phrases:
+  - "66 × 6"
+  - "396 jars"
+  - digit is 6
+solution:
+  - text: "The number of jars in all is the number on one shelf times the number of shelves. Both end in the same digit. So this digit times itself ends in 6. 4 × 4 = 16 and 6 × 6 = 36, and no other digit does it. So the digit is 4 or 6. With 4 there are 44 × 4 = 176 jars. That starts with 1, so it does not fit. With 6 there are 66 × 6 = 396 jars. That starts with 3 and ends in 6. There are 396 jars in all."
+  - picture: pictures/missing-digits-jars-on-cellar-shelves-solution.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: 6, 6. The 2nd number: 6. The product: 3, 9, 6."
+    width: 208
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-4
+difficulty: 3

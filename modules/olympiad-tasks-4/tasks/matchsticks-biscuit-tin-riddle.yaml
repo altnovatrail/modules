@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-biscuit-tin-riddle
+statement:
+  - text: "On the lid of a biscuit tin there is a riddle. \"My sum of sticks is false,\" it says. \"Only one of my digits is wrong. Move two sticks inside this digit.\" Bao does it, and the sum has as many digits as before. Which true sum does he get?"
+  - picture: pictures/matchsticks-biscuit-tin-riddle.png
+    alt: "Matches laid out as 32 − 2 = 27, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; 2: top, upper right, middle, lower left, bottom; −: one match across; 2: top, upper right, middle, lower left, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 7: top, upper right, lower right."
+    width: 570
+    height: 140
+givens:
+  - Only one digit is wrong.
+  - Two sticks move inside that digit.
+unknown: The true sum after two sticks move inside one digit.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "29 − 2 = 27"
+          - "33 − 3 = 27"
+          - "32 − 2 = 30"
+          - "32 − 5 = 27"
+          - "35 − 2 = 27"
+        check:
+          kind: choice
+          key: "32 − 5 = 27"
+          trap_values:
+            - value: "29 − 2 = 27"
+              trap: wrong-number-moved
+              text: Count how many digits have changed.
+            - value: "33 − 3 = 27"
+              trap: half-checked
+              text: Two sticks moved. Now work it out.
+            - value: "32 − 2 = 30"
+              trap: wrong-number-moved
+              text: The last number got sticks. From where?
+            - value: "35 − 2 = 27"
+              trap: half-checked
+              text: The digit fits. Now work it out.
+    simpler_case: "Gita laid 6 − 7 = 3 with sticks, but it is false. She moves one stick inside the first digit and one stick inside the last digit. Which true sum does she get?"
+leading_question: "What is 32 − 2, and is the number on the right larger or smaller than that?"
+techniques:
+  - spare-stick-first
+  - list-in-order
+  - try
+leak_phrases:
+  - "32 − 5"
+  - "32 minus 5"
+  - the 2 becomes a 5
+  - "2 into a 5"
+solution:
+  - text: "32 − 2 = 30, but the sum says 27. That is 3 less than 30, so 3 more must be taken away. The number after the minus must be 5, not 2. Can a 2 become a 5? Its upper right stick goes to the upper left. Its lower left stick goes to the lower right. The other three sticks stay, and the digit is a 5. Two sticks moved, both inside this digit. 32 − 5 = 27 is true."
+  - picture: pictures/matchsticks-biscuit-tin-riddle-solution.png
+    alt: "Matches laid out as 32 − 5 = 27, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 3: top, upper right, middle, lower right, bottom; 2: top, upper right, middle, lower left, bottom; −: one match across; 5: top, upper left, middle, lower right, bottom; =: two matches across, one above the other; 2: top, upper right, middle, lower left, bottom; 7: top, upper right, lower right. Coloured matches: red at the upper left of the 5, the 4th symbol; red at the lower right of the 5, the 4th symbol. Empty places drawn dashed, with no match in them: the upper right of the 5, the 4th symbol; the lower left of the 5, the 4th symbol."
+    width: 570
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 2

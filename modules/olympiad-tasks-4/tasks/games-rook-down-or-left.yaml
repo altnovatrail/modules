@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-rook-down-or-left
+statement:
+  - text: One rook stands on the board, and Kemi and Ezra take turns to move it. Both play as well as they can. Kemi wants to be sure that she wins. To which cell must she move the rook first?
+  - picture: pictures/games-rook-down-or-left.png
+    alt: "A board of 6 rows and 6 columns: the columns a to f from the left, the rows 1 to 6 from the bottom. A rook stands on d6, and a star marks a1, the bottom left corner. A move takes the rook any number of cells left or down. Whoever brings it to the star wins. Kemi and Ezra take turns; Kemi moves first."
+    width: 388
+    height: 400
+unknown: The cell to which Kemi must move the rook first.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - a6
+          - d1
+          - d3
+          - c3
+          - d4
+        check:
+          kind: choice
+          key: d4
+          trap_values:
+            - value: a6
+              trap: own-turn-only
+              text: Where can Ezra go along the edge?
+            - value: d1
+              trap: greedy-move
+              text: A long move. Can Ezra reach the star?
+            - value: d3
+              trap: off-by-one
+              text: What if Ezra moves it one cell left?
+            - value: c3
+              trap: ignored-condition
+              text: Can the rook get there in one move?
+    simpler_case: Two trays hold plums, one 5 and one 2. Asha and Ned take turns, and a turn takes any number of plums from one tray. Whoever takes the last plum wins, and both play as well as they can. Asha starts with the fuller tray. How many plums must she take from it to be sure to win?
+leading_question: Where must the rook stand so that a player can bring it to the star at once?
+techniques:
+  - work-backwards
+  - leave-a-bad-number
+  - make-a-table
+leak_phrases:
+  - d4
+  - slanting line
+solution:
+  - text: "From every cell of column a and of row 1 the rook reaches the star in one move. So Kemi must not leave it there. From b2 the rook can go only to a2 or b1, and then the other player reaches the star. So b2 is bad for the player who must move from it. From c3 the rook goes to b3, a3, c2 or c1. From b3 or c2 the other player moves to b2, and from a3 or c1 to the star. So c3 is bad too. In the same way d4 is bad: the rook leaves the slanting line of b2, c3 and d4, and the other player brings it back to the line or to the star. From d6 the rook goes two cells down to d4. After any other first move Ezra can bring it to one of these cells or to the star: from d3, for example, he moves to c3. She must move the rook to d4."
+  - picture: pictures/games-rook-down-or-left-solution.png
+    alt: "A board of 6 rows and 6 columns: the columns a to f from the left, the rows 1 to 6 from the bottom. A rook stands on d4, and a star marks a1, the bottom left corner. A move takes the rook any number of cells left or down. Whoever brings it to the star wins. Ezra and Kemi take turns; Ezra moves first."
+    width: 388
+    height: 400
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 3

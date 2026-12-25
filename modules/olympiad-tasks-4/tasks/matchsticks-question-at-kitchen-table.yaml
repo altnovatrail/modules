@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-question-at-kitchen-table
+statement:
+  - text: "Rafi lays this board on the kitchen table and asks his sister a question. \"You take some sticks away. Then exactly 5 whole squares stay on the table. A whole square may be small or big. A stick that is no longer a side of a whole square may stay there too. What is the fewest sticks you can take?\" What is the right answer?"
+  - picture: pictures/matchsticks-question-at-kitchen-table.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 0) to (4, 0); 4 matches end to end from (0, 1) to (4, 1); 4 matches end to end from (0, 2) to (4, 2). Standing upright: 2 matches end to end from (0, 0) to (0, 2); 2 matches end to end from (1, 0) to (1, 2); 2 matches end to end from (2, 0) to (2, 2); 2 matches end to end from (3, 0) to (3, 2); 2 matches end to end from (4, 0) to (4, 2)."
+    width: 240
+    height: 140
+givens:
+  - Exactly 5 whole squares stay.
+  - A whole square may be small or big.
+unknown: The fewest sticks to take so that 5 whole squares stay.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - stick
+            - sticks
+          trap_values:
+            - value: "1"
+              trap: missed-case
+              text: Count all the squares that are still whole.
+            - value: "3"
+              trap: first-found-not-best
+              text: That can work. Can fewer sticks do it?
+            - value: "6"
+              trap: double-count
+              text: One stick can break several squares.
+            - value: "4"
+              trap: first-found-not-best
+              text: This works. Now look for fewer sticks.
+    simpler_case: Ilya lays 11 squares in a row with sticks. Two squares side by side have one stick between them. He wants exactly 1 whole square to be left. Other sticks may stay too. What is the fewest sticks he can take?
+leading_question: How many squares are on the board, and which sticks are a side of two small ones?
+techniques:
+  - mark-off
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - two sticks
+  - "2 sticks"
+solution:
+  - text: The board has 8 small squares and 3 big ones, each made of 4 small ones. One stick is a side of two small squares at most. So after one stick at least 6 small squares are still whole. That is too many, so one stick is not enough. Now try two. In the bottom row, take the stick between the first and the second square, and the stick between the second and the third. Three small squares are broken, and 5 are whole. Each big square has lost a side too. Exactly 5 squares stay, so the fewest is 2 sticks.
+  - picture: pictures/matchsticks-question-at-kitchen-table-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 0) to (4, 0); 4 matches end to end from (0, 1) to (4, 1); 4 matches end to end from (0, 2) to (4, 2). Standing upright: 2 matches end to end from (0, 0) to (0, 2); one match from (1, 0) to (1, 1); one match from (2, 0) to (2, 1); 2 matches end to end from (3, 0) to (3, 2); 2 matches end to end from (4, 0) to (4, 2). Empty places drawn dashed, with no match in them: from (1, 1) to (1, 2); from (2, 1) to (2, 2)."
+    width: 240
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 2

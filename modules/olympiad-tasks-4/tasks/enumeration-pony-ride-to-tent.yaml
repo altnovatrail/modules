@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-pony-ride-to-tent
+statement:
+  - text: Nuri rides her pony from the mountain to the tent. She keeps to the streets and always takes one of the shortest ways. How many different ways can she choose from?
+  - picture: pictures/enumeration-pony-ride-to-tent.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a mountain labelled A at (5, 4) and a tent labelled B at (1, 1)."
+    width: 320
+    height: 256
+unknown: How many shortest ways lead along the streets from the mountain to the tent.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "35"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "7"
+              trap: wrong-operation
+              text: That is how long one way is.
+            - value: "15"
+              trap: stopped-early
+              text: Another street leads to the tent too.
+            - value: "12"
+              trap: wrong-operation
+              text: Count the ways, not the blocks.
+            - value: "20"
+              trap: missed-case
+              text: She can also reach the tent from below.
+    simpler_case: A beetle crawls along the lines of squared paper. It goes three squares to the right and one square up, in any order. In how many different ways can it crawl?
+leading_question: Which directions can Nuri ride in so that she always comes nearer to the tent?
+techniques:
+  - draw
+  - list-in-order
+leak_phrases:
+  - "35 ways"
+  - thirty-five
+  - "20 + 15"
+  - "15 + 20"
+solution:
+  - text: A shortest way goes only to the left and up. Write at each crossing how many ways lead to it from the mountain. Along the bottom street and up the right-hand street it is 1 way each time. To any other crossing you come from the right or from below, so add those two numbers. From right to left, the next street up gets 1, 2, 3, 4, 5. The street above it gets 1, 3, 6, 10, 15, and the top street 1, 4, 10, 20, 35. The last number stands at the tent, so she has 35 ways.
+  - picture: pictures/enumeration-pony-ride-to-tent-solution.png
+    alt: "A grid of streets round 4 by 3 square blocks, 5 crossings across and 4 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: a mountain labelled A at (5, 4) and a tent labelled B at (1, 1). A route is drawn along the streets through (5, 4), (4, 4), (4, 3), (3, 3), (2, 3), (2, 2), (1, 2), (1, 1)."
+    width: 320
+    height: 256
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 2

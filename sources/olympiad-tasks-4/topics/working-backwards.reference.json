@@ -1,0 +1,727 @@
+[
+  {
+    "id": "working-backwards-machine-rui-wanted-result",
+    "topic": "working-backwards",
+    "difficulty": 1,
+    "statement": "Rui wants his machine to give out exactly the number in the last tile. Which number must he put in?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+1400",
+            "÷4",
+            "-250"
+          ],
+          "values": [
+            "?",
+            null,
+            null,
+            1550
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "input"
+    },
+    "options": [
+      {
+        "number": 850
+      },
+      {
+        "number": 4800
+      },
+      {
+        "number": 5800
+      },
+      {
+        "number": 7200
+      },
+      {
+        "number": 8600
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "undid-from-the-start",
+        "text": "Coming back, undo the last box first."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Look at the last box once more."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "One more box is still to undo."
+      },
+      {
+        "trap": "not-undone",
+        "text": "Do the opposite of what each box does."
+      }
+    ],
+    "solution": "Go back from the end and undo each box, the last one first. The last box takes away 250, so add it: 1550 + 250 = 1800. The box before it divides by 4, so multiply: 1800 × 4 = 7200. The first box adds 1400, so take it away: 7200 − 1400 = 5800. Check: 5800 + 1400 = 7200, 7200 ÷ 4 = 1800 and 1800 − 250 = 1550. Rui must put in 5800.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "+1400",
+            "÷4",
+            "-250"
+          ],
+          "values": [
+            5800,
+            7200,
+            1800,
+            1550
+          ]
+        }
+      ]
+    },
+    "unknown": "The number Rui must put into the machine.",
+    "leading_question": "Which box did its work last, just before the number in the last tile came out?",
+    "simpler_case": "Ola thinks of a number. She adds 30 to it. Then she divides the result by 5 and gets 20. What is her number?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "5800"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "34e3e8a407028943b91fc3467953b4253c1d6d28a5261455f14574ec2aff439e",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "05d3b010192f052fdef81774259390017d50f9e1853759222c6070efac588b78",
+        "note": "the simpler case's answer: 70"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "05d3b010192f052fdef81774259390017d50f9e1853759222c6070efac588b78",
+        "note": "chose C, the key is C: Backwards from 1550: 1550 + 250 = 1800, 1800 x 4 = 7200, 7200 - 1400 = 5800. Check: 5800 + 1400 = 7200, 7200 : 4 = 1800, 1800 - 250 = 1550.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "05d3b010192f052fdef81774259390017d50f9e1853759222c6070efac588b78",
+        "note": "original; tone: ok; a common type, a drawn machine read back; its numbers and boxes are its own, unlike the idea's example and grade 3's machines"
+      }
+    }
+  },
+  {
+    "id": "working-backwards-coats-cloakroom-some-back",
+    "topic": "working-backwards",
+    "difficulty": 2,
+    "statement": "Some coats hang in a cloakroom. When the rain stops, children take half of the coats away. Soon they bring 6 of these coats back and hang them up again. Now 31 coats hang in the cloakroom. How many coats hung there before the rain stopped?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "+6"
+          ],
+          "values": [
+            "?",
+            null,
+            31
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "Half of the coats are taken away",
+      "Then 6 of these coats come back",
+      "31 coats hang there now"
+    ],
+    "options": [
+      {
+        "number": 50
+      },
+      {
+        "number": 74
+      },
+      {
+        "number": 56
+      },
+      {
+        "number": 25
+      },
+      {
+        "number": 62
+      }
+    ],
+    "key": 0,
+    "units": [
+      "coat",
+      "coats"
+    ],
+    "traps": [
+      null,
+      {
+        "trap": "not-undone",
+        "text": "Before they came back, were there fewer coats?"
+      },
+      {
+        "trap": "half-and-more-swapped",
+        "text": "Undo the coats brought back before you double."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is only the half that stayed."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Think of the coats that came back too."
+      }
+    ],
+    "solution": "Go back from the end. The last thing was that 6 coats came back, so take them off again: 31 − 6 = 25 coats. These 25 coats are the half that stayed. The other half was just as big, so double: 25 × 2 = 50. Check: half of 50 is 25, and 25 + 6 = 31. Before the rain stopped, 50 coats hung there.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "+6"
+          ],
+          "values": [
+            50,
+            25,
+            31
+          ]
+        }
+      ]
+    },
+    "unknown": "How many coats hung in the cloakroom before the rain stopped.",
+    "leading_question": "What was the last thing that changed the number of coats in the cloakroom?",
+    "simpler_case": "Half of the books on a shelf are borrowed. Later 3 of these books are put back on the shelf. Now 10 books stand there. How many books stood there at first?",
+    "techniques": [
+      "work-backwards",
+      "draw-bars",
+      "try"
+    ],
+    "leak_phrases": [
+      "50 coats",
+      "fifty"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "34e3e8a407028943b91fc3467953b4253c1d6d28a5261455f14574ec2aff439e",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "66cdbce1e22aeda282e8454a0d978695c04c45c72e4063875343296aa1bc6aaa",
+        "note": "the simpler case's answer: 14"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "66cdbce1e22aeda282e8454a0d978695c04c45c72e4063875343296aa1bc6aaa",
+        "note": "chose A, the key is A: Before the 6 coats came back 31 - 6 = 25 hung there, and that is the half left, so 50 at first. Check: 50, 25, 31.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "66cdbce1e22aeda282e8454a0d978695c04c45c72e4063875343296aa1bc6aaa",
+        "note": "original; tone: ok; a common type, half less some; the cloakroom, the coats brought back and the numbers are its own"
+      }
+    }
+  },
+  {
+    "id": "working-backwards-machine-elif-empty-box",
+    "topic": "working-backwards",
+    "difficulty": 3,
+    "statement": "Elif is building a machine with five boxes. She still has to write on one of them. The picture shows a number that goes in and the number that must come out for it. What must Elif write on the box with the question mark?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "×7",
+            "-30",
+            "?",
+            "+20",
+            "÷3"
+          ],
+          "values": [
+            40,
+            null,
+            null,
+            null,
+            null,
+            74
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "op"
+    },
+    "options": [
+      {
+        "text": "-28"
+      },
+      {
+        "text": "-88"
+      },
+      {
+        "text": "-8"
+      },
+      {
+        "text": "-78"
+      },
+      {
+        "text": "-48"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "skipped-a-step",
+        "text": "Look at the box after the question mark."
+      },
+      {
+        "trap": "undid-from-the-start",
+        "text": "Coming back, undo the last box first."
+      },
+      {
+        "trap": "not-undone",
+        "text": "Coming back, undo adding by taking away."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Look at the box before the question mark."
+      },
+      null
+    ],
+    "solution": "Go forwards from the start as far as the box with the question mark: 40 × 7 = 280 and 280 − 30 = 250. So 250 goes into that box. Now go back from the end and undo the last box first: 74 × 3 = 222. Then undo the box that adds 20: 222 − 20 = 202. So 202 must come out of the box with the question mark. It has to turn 250 into 202, and 250 − 202 = 48. Elif must write -48.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "×7",
+            "-30",
+            "-48",
+            "+20",
+            "÷3"
+          ],
+          "values": [
+            40,
+            280,
+            250,
+            202,
+            222,
+            74
+          ]
+        }
+      ]
+    },
+    "unknown": "What the box with the question mark does.",
+    "leading_question": "Which boxes come before the one with the question mark, and which boxes come after it?",
+    "simpler_case": "A secret rule has three steps. First it multiplies by 5. Then it takes away a hidden number. Last, it adds 10. The rule turns 8 into 45. What is the hidden number?",
+    "techniques": [
+      "work-backwards",
+      "try"
+    ],
+    "leak_phrases": [
+      "take away 48",
+      "forty-eight"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "34e3e8a407028943b91fc3467953b4253c1d6d28a5261455f14574ec2aff439e",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "232af4dd05767b36d3b3edf9cf551dee8f1aa2cfebeac070e932385120c3d410",
+        "note": "the simpler case's answer: 5"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "232af4dd05767b36d3b3edf9cf551dee8f1aa2cfebeac070e932385120c3d410",
+        "note": "chose E, the key is E: Forwards 40 x 7 = 280, 280 - 30 = 250; backwards 74 x 3 = 222, 222 - 20 = 202. The box turns 250 into 202, so it takes away 48.; reading: ok; the options look like the boxes of the picture, so -48 is read as 'take away 48'"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "232af4dd05767b36d3b3edf9cf551dee8f1aa2cfebeac070e932385120c3d410",
+        "note": "original; tone: ok; a common type, a hidden box met from both ends; five boxes and numbers of its own"
+      }
+    }
+  },
+  {
+    "id": "working-backwards-robot-bolts-workshop-day",
+    "topic": "working-backwards",
+    "difficulty": 4,
+    "statement": "A robot has a box of bolts for a workshop. In the morning it hands out half of its bolts, and then 4 more. In the afternoon it hands out a quarter of the bolts still in the box, and then 3 more. In the evening 27 bolts are left in the box. How many bolts were in the box at the start of the day?",
+    "scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "-4",
+            "÷4",
+            "×3",
+            "-3"
+          ],
+          "values": [
+            "?",
+            null,
+            null,
+            null,
+            null,
+            27
+          ]
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "input"
+    },
+    "facts": [
+      "Morning: half of the bolts, then 4 more",
+      "Afternoon: a quarter of the rest, then 3 more",
+      "27 bolts are left in the evening"
+    ],
+    "options": [
+      {
+        "number": 248
+      },
+      {
+        "number": 88
+      },
+      {
+        "number": 40
+      },
+      {
+        "number": 84
+      },
+      {
+        "number": 80
+      }
+    ],
+    "key": 1,
+    "units": [
+      "bolt",
+      "bolts"
+    ],
+    "traps": [
+      {
+        "trap": "went-for-stayed",
+        "text": "Which part stayed when a quarter went out?"
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "The robot handed out bolts that morning too."
+      },
+      {
+        "trap": "half-and-more-swapped",
+        "text": "The extra bolts come back before you double."
+      },
+      {
+        "trap": "skipped-a-step",
+        "text": "Some extra bolts must still come back."
+      }
+    ],
+    "solution": "Go back from the evening. The 3 bolts went out last, so they come back first: 27 + 3 = 30. A quarter had gone out, so these 30 bolts are three quarters. One quarter is 30 ÷ 3 = 10, and four quarters are 4 × 10 = 40. So 40 bolts were in the box at noon. Now undo the morning. The 4 bolts come back first: 40 + 4 = 44. That is the half that stayed, so double it: 44 × 2 = 88. Check: 88, 44, 40, then 10 go out and 30 stay, then 27. At the start of the day 88 bolts were in the box.",
+    "solution_scene": {
+      "kind": "machine",
+      "chains": [
+        {
+          "ops": [
+            "÷2",
+            "-4",
+            "÷4",
+            "×3",
+            "-3"
+          ],
+          "values": [
+            88,
+            44,
+            40,
+            10,
+            30,
+            27
+          ]
+        }
+      ]
+    },
+    "unknown": "How many bolts were in the box at the start of the day.",
+    "leading_question": "Which bolts did the robot hand out last of all?",
+    "simpler_case": "Joss has some stamps. He gives a third of them to his sister, and then 2 more. Now he has 10 stamps. How many stamps did he have at first?",
+    "techniques": [
+      "work-backwards",
+      "draw-bars",
+      "try"
+    ],
+    "leak_phrases": [
+      "88 bolts",
+      "eighty-eight"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "34e3e8a407028943b91fc3467953b4253c1d6d28a5261455f14574ec2aff439e",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "69534c9902d4eacbc0b216bda923406abb1fe79a3840aca598007ba35ac53bf2",
+        "note": "the simpler case's answer: 18"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "69534c9902d4eacbc0b216bda923406abb1fe79a3840aca598007ba35ac53bf2",
+        "note": "chose B, the key is B: 27 + 3 = 30 is three quarters of the bolts at noon, so 40; 40 + 4 = 44 is half, so 88. Check: 88, 44, 40, 30, 27.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "69534c9902d4eacbc0b216bda923406abb1fe79a3840aca598007ba35ac53bf2",
+        "note": "original; tone: ok; a common type, a part and some more twice; the order, half then a quarter, and the story differ from the idea's pears"
+      }
+    }
+  },
+  {
+    "id": "working-backwards-chestnuts-three-friends-gifts",
+    "topic": "working-backwards",
+    "difficulty": 5,
+    "statement": "Three friends make animals out of chestnuts and help each other. The picture shows the chestnuts they have now. The friend who got a gift always got as many chestnuts as he or she already had. First Sol gave a gift to Ida and a gift to Fay. Then Ida gave a gift to Sol and a gift to Fay. Last, Fay gave a gift to Sol and a gift to Ida. How many chestnuts did Sol have at first?",
+    "scene": {
+      "kind": "groups",
+      "groups": [
+        {
+          "holder": "box",
+          "label": "Sol",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "holder": "box",
+          "label": "Ida",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "holder": "box",
+          "label": "Fay",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 14
+            }
+          ]
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "before-moves",
+      "of": "Sol"
+    },
+    "givens": {
+      "moves": [
+        {
+          "from": "Sol",
+          "to": "Ida",
+          "double": true
+        },
+        {
+          "from": "Sol",
+          "to": "Fay",
+          "double": true
+        },
+        {
+          "from": "Ida",
+          "to": "Sol",
+          "double": true
+        },
+        {
+          "from": "Ida",
+          "to": "Fay",
+          "double": true
+        },
+        {
+          "from": "Fay",
+          "to": "Sol",
+          "double": true
+        },
+        {
+          "from": "Fay",
+          "to": "Ida",
+          "double": true
+        }
+      ]
+    },
+    "options": [
+      {
+        "number": 13
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 22
+      },
+      {
+        "number": 23
+      }
+    ],
+    "key": 3,
+    "units": [
+      "chestnut",
+      "chestnuts"
+    ],
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "That is what Ida had at first."
+      },
+      {
+        "trap": "one-side-undone",
+        "text": "Sol gave gifts too. They come back."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Only the last gifts are undone here."
+      },
+      null,
+      {
+        "trap": "skipped-a-step",
+        "text": "Undo the gifts that Ida gave too."
+      }
+    ],
+    "solution": "Each gift doubled what the friend had. So going back, whoever got a gift goes back to half, and the giver gets both gifts back. Fay gave last. Before that Sol had 8 ÷ 2 = 4, Ida had 20 ÷ 2 = 10, and Fay had 14 + 4 + 10 = 28. Ida gave before Fay. Before that Sol had 4 ÷ 2 = 2, Fay had 28 ÷ 2 = 14, and Ida had 10 + 2 + 14 = 26. Sol gave first. Before that Ida had 26 ÷ 2 = 13, Fay had 14 ÷ 2 = 7, and Sol had 2 + 13 + 7 = 22. Check: the friends have 42 chestnuts together each time. At first Sol had 22 chestnuts.",
+    "solution_scene": {
+      "kind": "groups",
+      "groups": [
+        {
+          "holder": "box",
+          "label": "Sol",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 22
+            }
+          ]
+        },
+        {
+          "holder": "box",
+          "label": "Ida",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 13
+            }
+          ]
+        },
+        {
+          "holder": "box",
+          "label": "Fay",
+          "items": [
+            {
+              "thing": "veg.chestnut",
+              "count": 7
+            }
+          ]
+        }
+      ]
+    },
+    "unknown": "How many chestnuts Sol had at first.",
+    "leading_question": "Who gave the last two gifts, and whose chestnuts did those gifts change?",
+    "simpler_case": "Nia and Bo swap marbles. First Nia gives Bo as many marbles as he has. Then Bo gives Nia as many as she has by then. Now Nia has 12 marbles and Bo has 14. How many marbles did Nia have at first?",
+    "techniques": [
+      "work-backwards",
+      "log-moves",
+      "make-a-table"
+    ],
+    "leak_phrases": [
+      "22 chestnuts",
+      "twenty-two"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "34e3e8a407028943b91fc3467953b4253c1d6d28a5261455f14574ec2aff439e",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "dd661d22cd811ffe36fbe4686a171c259a4aaa58aa10e11af1dcab9f8c0bf7d9",
+        "note": "the simpler case's answer: 16"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "dd661d22cd811ffe36fbe4686a171c259a4aaa58aa10e11af1dcab9f8c0bf7d9",
+        "note": "chose D, the key is D: Now Sol 8, Ida 20, Fay 14. Before Fay's gifts 4, 10, 28; before Ida's gifts 2, 26, 14; before Sol's gifts 22, 13, 7. The sum stays 42.; reading: ok; the sentence 'always got as many chestnuts as he or she already had' needs a slow second read"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "dd661d22cd811ffe36fbe4686a171c259a4aaa58aa10e11af1dcab9f8c0bf7d9",
+        "note": "original; tone: ok; the type of the old puzzle of three who double one another's things and end with equal numbers; here the ends are unequal, 8, 20 and 14, and the story is its own; the moves are those of the idea's example 5, as a reference task's may be, with other numbers and words"
+      }
+    }
+  }
+]

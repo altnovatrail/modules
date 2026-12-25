@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-paper-stars-by-fives
+statement:
+  - text: "Aiko has cut stars out of paper. Each star is yellow on one side and blue on the other. In one move she turns over exactly 5 different stars. What is the smallest number of moves until all the stars show yellow? If it can never be done, the answer is \"never\"."
+  - picture: pictures/alternation-paper-stars-by-fives.png
+    alt: "9 things in a row, from left to right: a blue star, a blue star, a yellow star, a blue star, a blue star, a blue star, a yellow star, a blue star, a blue star."
+    width: 656
+    height: 76
+unknown: The smallest number of moves until all the stars show yellow.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "7"
+          - "5"
+          - "3"
+          - never
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "2"
+              trap: odd-for-even
+              text: How often must each blue star be turned?
+            - value: "7"
+              trap: wrong-rule
+              text: One move turns five stars, not one.
+            - value: "5"
+              trap: first-found-not-best
+              text: Look for a way with fewer moves.
+            - value: never
+              trap: few-tries-enough
+              text: A few tries do not show that.
+    simpler_case: Four cards lie face down. Zeki turns over one card at a time, and he may turn the same card more than once. In the end all four lie face up. He has made 5, 6 or 7 turns. How many turns has he made?
+leading_question: What does a blue star show after it has been turned twice?
+techniques:
+  - odd-or-even
+  - act-it-out
+leak_phrases:
+  - three moves
+  - "3 moves"
+solution:
+  - text: "Count how often the stars are turned. Each of the 7 blue stars must be turned an odd number of times, and each of the 2 yellow ones an even number of times. 7 odd numbers and 2 even ones have an odd sum. So all the turns together are an odd number. One move is 5 turns, and that is too few for 7 blue stars. 2 moves are 10 turns, an even number, so 2 moves cannot do it. 3 moves are 15 turns, an odd number, and 3 moves are enough. First turn 4 blue stars and 1 yellow one: now 5 are yellow and 4 are blue. Then turn 2 blue ones and 3 yellow ones: now 4 are yellow and 5 are blue. Last turn these 5 blue ones. So she needs 3 moves."
+  - picture: pictures/alternation-paper-stars-by-fives-solution.png
+    alt: "9 things in a row, from left to right: a yellow star, a blue star, a yellow star, a blue star, a yellow star, a blue star, a blue star, a yellow star, a blue star."
+    width: 656
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-4
+difficulty: 3

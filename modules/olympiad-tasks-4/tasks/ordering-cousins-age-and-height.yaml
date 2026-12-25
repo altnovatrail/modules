@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-cousins-age-and-height
+statement:
+  - text: Bo, Kemi, Tara and Theo are cousins. One is seven years old, one is eight, one is nine and one is ten. Their heights are all different. Kemi is taller than Tara, and Tara is taller than Theo. Bo is taller than the child of seven. The child of seven is the third tallest. Bo is exactly one year older than the tallest child. Kemi is older than Theo. How old is the shortest child?
+givens:
+  - Kemi is taller than Tara
+  - Tara is taller than Theo
+  - Bo is taller than the child of seven
+  - The child of seven is the third tallest
+  - Bo is one year older than the tallest child
+  - Kemi is older than Theo
+unknown: The age of the shortest child.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - ten
+          - nine
+          - eight
+          - seven
+          - It cannot be told
+        check:
+          kind: choice
+          key: eight
+          trap_values:
+            - value: ten
+              trap: reversed-relation
+              text: Is Kemi older or younger than Theo?
+            - value: nine
+              trap: answered-other-question
+              text: Find the shortest child, not the tallest.
+            - value: seven
+              trap: one-clue-only
+              text: How many children are shorter than that child?
+            - value: It cannot be told
+              trap: tables-not-joined
+              text: Put the heights in order first.
+    simpler_case: Kim, Lou and Sid are four, five and six years old, one of each age. Kim is taller than Lou, and Lou is taller than Sid. The tallest child is five. Sid is older than Lou. How old is the shortest child?
+leading_question: How many children are taller than the child of seven?
+techniques:
+  - chain
+  - make-a-table
+leak_phrases:
+  - Theo is eight
+  - the shortest child is eight
+  - Theo, is eight
+solution:
+  - text: Start with the heights. Kemi, Tara and Theo stand in this order, from tall to short. The child of seven is third, and Bo is taller, so Bo is first or second. Then Tara is third and Theo is the shortest. So Tara is seven. Bo is older than the tallest child, so Bo is not the tallest. The tallest is Kemi. Now the ages. Eight, nine and ten are left for Bo, Kemi and Theo. Bo is one year older than Kemi, and Kemi is older than Theo. So Theo is eight, Kemi is nine and Bo is ten. The shortest child, Theo, is eight.
+  - picture: pictures/ordering-cousins-age-and-height-solution.png
+    alt: "Two tables side by side, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Bo, Kemi, Tara, Theo. Above the columns of the left table, from the left: tallest, second, third, shortest. Above the columns of the right table, from the left: ten, nine, eight, seven. Bo's row, from the left: in the left table a cross, a tick, a cross, a cross; in the right table a tick, a cross, a cross, a cross. Kemi's row, from the left: in the left table a tick, a cross, a cross, a cross; in the right table a cross, a tick, a cross, a cross. Tara's row, from the left: in the left table a cross, a cross, a tick, a cross; in the right table a cross, a cross, a cross, a tick. Theo's row, from the left: in the left table a cross, a cross, a cross, a tick; in the right table a cross, a cross, a tick, a cross."
+    width: 637
+    height: 352
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 4

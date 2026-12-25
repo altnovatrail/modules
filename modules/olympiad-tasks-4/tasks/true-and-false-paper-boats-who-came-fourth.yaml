@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-paper-boats-who-came-fourth
+statement:
+  - text: "Four paper boats, Ruby, Ivy, Fern and Wren, had a race. No two came in together. Three children each say one true thing and one false thing. Ken says, \"Fern was first. Ruby was second.\" Lia says, \"Fern was second. Ruby was not third.\" Max says, \"Ivy was second. Fern was first.\" Which boat was fourth?"
+givens:
+  - Four boats had a race, and no two came in together.
+  - Each child says one true thing and one false thing.
+  - Ken says that Fern was first and that Ruby was second.
+  - Lia says that Fern was second and that Ruby was not third.
+  - Max says that Ivy was second and that Fern was first.
+unknown: Which boat came in fourth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ruby
+          - Ivy
+          - Fern
+          - Wren
+          - It cannot be told
+        check:
+          kind: choice
+          key: Ruby
+          trap_values:
+            - value: Ivy
+              trap: rule-unchecked
+              text: Then check what Lia says about Ruby.
+            - value: Fern
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: Wren
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use what all three children say.
+    simpler_case: "A red, a blue and a green kite came down one after another. Zoe and Tom each say one true thing and one false thing. Zoe says, \"Red was first. Blue was second.\" Tom says, \"Red was first. Green was third.\" Which kite was second?"
+leading_question: Which sentence do two of the children both say?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Ruby was fourth
+  - Ruby came fourth
+  - Ruby was last
+  - Ruby came in last
+solution:
+  - text: "Ken and Max both say that Fern was first. Suppose that is false. Then their other sentences are true, so Ruby was second and Ivy was second. Two boats cannot both be second. So Fern was first. Then the other sentences of Ken and Max are false: Ruby was not second, and Ivy was not second. Fern was not second either, so only Wren is left for the second place. Lia says that Fern was second. That is false, so her other sentence is true, and Ruby was not third. The third and the fourth place are left, so Ivy was third and Ruby was fourth. Ruby was fourth."
+  - picture: pictures/true-and-false-paper-boats-who-came-fourth-solution.png
+    alt: "3 people in a row, left to right: Ken, a child; Lia, a child; Max, a child. Ruby, Ivy, Fern and Wren took places 1 to 4 in some order. Each speaker says two things: one is true, one is false. Ken says: \"Fern was first. Ruby was second.\" Lia says: \"Fern was second. Ruby was not third.\" Max says: \"Ivy was second. Fern was first.\""
+    width: 423
+    height: 325
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 3

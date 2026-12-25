@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-chess-bell
+statement:
+  - text: "Six friends spend an afternoon playing chess. Each of them plays one game against each of the others. Elin does not play. She rings a bell at the start of every game. The table shows all the games so far: W is a win and L is a loss. How many more times will Elin ring the bell?"
+  - picture: pictures/enumeration-chess-bell.png
+    alt: "A round-robin table of six: Omar, Bea, Taro, Rosa, Juno and Hugo; each plays each of the others once. An empty cell is a game not played yet. Each cell shows how the one named in its row did against the one named in its column: W for a win and L for a loss. Row Omar: W against Bea, L against Taro, empty against Rosa, W against Juno and empty against Hugo. Row Bea: L against Omar, W against Taro, L against Rosa, empty against Juno and empty against Hugo. Row Taro: W against Omar, L against Bea, empty against Rosa, empty against Juno and L against Hugo. Row Rosa: empty against Omar, W against Bea, empty against Taro, L against Juno and L against Hugo. Row Juno: L against Omar, empty against Bea, empty against Taro, W against Rosa and empty against Hugo. Row Hugo: empty against Omar, empty against Bea, W against Taro, W against Rosa and empty against Juno."
+    width: 412
+    height: 318
+unknown: How many games are still to come.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "15"
+              trap: ignored-condition
+              text: Some games are over already. Take them off.
+            - value: "8"
+              trap: stopped-early
+              text: Those games are over. Which are to come?
+            - value: "14"
+              trap: double-count
+              text: Each game has two cells in the table.
+            - value: "10"
+              trap: with-itself
+              text: Nobody plays a game against themselves.
+    simpler_case: Four teams play football. Each team plays one match against each of the others. Two matches are over. How many matches are still to come?
+leading_question: Find Omar's row and Hugo's column. What does the empty cell there tell you?
+techniques:
+  - halve-the-pairs
+  - mark-off
+leak_phrases:
+  - "7 games"
+  - seven games
+  - "7 more times"
+  - seven more times
+  - "15 − 8"
+solution:
+  - text: "First find how many games there are in all. Each of the 6 friends plays 5 games, and 6 × 5 = 30. That counts every game twice, once for each of its two players, so there are 30 ÷ 2 = 15 games. Now count the games that are over. The table shows 16 results, and every game stands in two cells, so 16 ÷ 2 = 8 games are over. 15 − 8 = 7 games are still to come. Elin will ring the bell 7 more times."
+skills:
+  primary:
+    - enumeration
+band: grade-4
+difficulty: 3

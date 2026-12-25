@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-five-seats-two-apart
+statement:
+  - text: "Five friends plant seeds in cups at a round table: Ana, Jun, Mira, Oskar and Wren. Going clockwise, Oskar sits right after Wren. Jun does not sit next to Oskar. Jun does not sit next to Mira. Who sits at the question mark?"
+  - picture: pictures/ordering-five-seats-two-apart.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Oskar, a boy; an empty seat; an empty seat; a question mark; an empty seat."
+    width: 249
+    height: 263
+givens:
+  - Going clockwise, Oskar sits right after Wren
+  - Jun does not sit next to Oskar
+  - Jun does not sit next to Mira
+unknown: Who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ana
+          - It cannot be told
+          - Mira
+          - Wren
+          - Jun
+        check:
+          kind: choice
+          key: Jun
+          trap_values:
+            - value: Ana
+              trap: one-clue-only
+              text: Then where can Jun and Mira sit?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Seat Wren first, then try Jun.
+            - value: Mira
+              trap: ignored-condition
+              text: Read both clues about Jun again.
+            - value: Wren
+              trap: ring-as-line
+              text: The ring closes. Who sits beside Oskar?
+    simpler_case: A cat, a dog, a duck, a hen and a pig sit in a ring round a pond. The cat does not sit next to the dog. The cat does not sit next to the hen. The pig sits on one side of the cat. Who sits on the other side of the cat?
+leading_question: Which friend can you seat first, once you see Oskar?
+techniques:
+  - draw
+  - try
+  - mark-off
+leak_phrases:
+  - Jun sits at the question mark
+  - Jun has seat 4
+  - Jun sits next to Wren
+solution:
+  - text: Number the seats clockwise, with Oskar in seat 1. The question mark is at seat 4. Oskar sits right after Wren, so Wren has seat 5. Jun is not next to Oskar, so Jun does not have seat 2. Jun has seat 3 or seat 4. If Jun has seat 3, Mira has seat 2 or seat 4, and both are next to Jun. This does not work. So Jun has seat 4. Mira then has seat 2, and Ana has seat 3. Jun sits at the question mark.
+  - picture: pictures/ordering-five-seats-two-apart-solution.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Oskar, a boy; Mira, a girl; Ana, a girl; Jun, a boy; Wren, a girl."
+    width: 335
+    height: 283
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 3

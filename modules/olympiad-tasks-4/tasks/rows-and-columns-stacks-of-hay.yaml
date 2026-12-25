@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/rows-and-columns.tasks.json:
+# edit the source and build again, never this file.
+id: rows-and-columns-stacks-of-hay
+statement:
+  - text: A farmer makes 16 stacks with 1 to 4 hay bales in each. All the stacks of a row have different heights. So do all the stacks of a column. An outside number tells how many stacks of that line you see from there. A stack hides every lower stack behind it. How many bales has the stack at the question mark?
+  - picture: pictures/rows-and-columns-stacks-of-hay.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty. Row 3 from the left: empty, ?, empty, empty. Row 4 from the left: empty, empty, empty, empty. Numbers outside the grid: below the columns, from the left, 3, none, 3, none; on the right of the rows, from the top, none, none, 2, none."
+    width: 333
+    height: 334
+givens:
+  - Every row and every column has stacks of 1 to 4 hay bales, all different
+  - An outside number tells how many stacks you see from there
+  - A stack hides every lower stack behind it
+unknown: The number of bales in the stack at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - It cannot be told
+          - "3"
+          - "4"
+          - "1"
+        check:
+          kind: choice
+          key: "4"
+          trap_values:
+            - value: "2"
+              trap: reversed-relation
+              text: Count from the side where the number stands.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Begin with the highest stack of this row.
+            - value: "3"
+              trap: half-checked
+              text: Look at the number beside this row too.
+            - value: "1"
+              trap: one-clue-only
+              text: Use both numbers below the square.
+    simpler_case: Three houses stand in a row. They are 5, 6 and 7 metres high, but not in this order. A high house hides every lower house behind it. From the left end of the row you see two houses. From the right end you see two houses as well. How many metres high is the house in the middle?
+leading_question: Which outside numbers tell you something about the stacks of the third row?
+techniques:
+  - start-where-one-fits
+  - mark-off
+leak_phrases:
+  - four bales
+  - "4 bales"
+solution:
+  - text: "Find the stack of 4 bales in the third row. Start at the number 3 below the first column and look up. You see three stacks. The stack in the third row is the second one from there. If it had 4 bales, it would hide the two stacks behind it. Then you would see two stacks at most. So it does not have 4 bales. The third column has a 3 below it as well, so its stack in the third row does not have 4 bales either. Now look along the third row from the number 2 on the right. You see two stacks. If the nearest stack had 4 bales, it would hide all the others, and you would see only one. So the last stack of the row does not have 4 bales. Only one place is left for them: the stack at the question mark has 4 bales."
+  - picture: pictures/rows-and-columns-stacks-of-hay-solution.png
+    alt: "A puzzle grid of 4 rows and 4 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 3, 1, 4, 2. Row 2 from the left: 4, 2, 3, 1. Row 3 from the left: 2, 4, 1, 3. Row 4 from the left: 1, 3, 2, 4. Numbers outside the grid: below the columns, from the left, 3, none, 3, none; on the right of the rows, from the top, none, none, 2, none."
+    width: 333
+    height: 334
+skills:
+  primary:
+    - rows-and-columns
+band: grade-4
+difficulty: 3

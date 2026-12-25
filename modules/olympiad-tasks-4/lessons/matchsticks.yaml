@@ -1,0 +1,321 @@
+# The lesson of the topic matchsticks of grade 4, written by hand in the form of grade 3's, where one
+# stick went from symbol to symbol; here two move at once, so the child looks for the stick to
+# spare first, often a sign's, and only then for its place. The Riddle, the Key and the Fork are
+# three sums laid with sticks of the widget kind dots, then come the four tasks of On your own,
+# Recognize over cards of the kind cards, and the Box on the Riddle's sum again. The child rings
+# what gives a stick and the digit that takes it, picks the last digit in the tutor's panel, moves
+# both sticks by the widget's own taps, tries a sum in the tutor's panel, which the widget lays as
+# the sticks it moves, and taps a sum of the row; the program judges each step by its expected marks,
+# by the widget's state or by the pick, at once and with no AI, and the pen is the child's own and
+# nothing reads it. The Key lays one scene for its four steps, with no row, so the rings stay where
+# they were put and the sticks lie as given until the last step moves them. That step's state counts
+# the moves, as 9 − 4 = 5 made in three or four meets the goal too. The Fork and the Box hide the
+# row while it would tell which symbol gives a stick. The Box plays no move, so its scene is the
+# Riddle's with no operation. The scenes of dots are the vectors matchsticks-4-* of the kind in the
+# release of widgets the module pins, and modules' gate proves each key by the kind solver.
+id: matchsticks
+title: "Two sticks at once"
+skills: [matchsticks]
+class: lay-the-sticks
+technique: spare-stick-first
+for_adult:
+  idea: "Two sticks move at once, so trying every place takes too long. First work out which side is too large, and by how much. Then ask which digit or sign can give a stick away and still make sense: often it is a sign. Only then look for its place. What one gives, another takes."
+  drawing:
+    text: "Write the digits as on a digital clock. Cross out the two sticks that leave and draw them thick in their new places. Then work out the new sum. So 3 + 4 = 3 turns into 9 − 4 = 5."
+  ask:
+    - "Which side is too large, and by how much?"
+    - "Which digit or sign can give a stick away?"
+    - "Which digit is waiting for a stick?"
+    - "How many sticks have left, and how many have come?"
+  mistakes:
+    - mistake: "Moves sticks only in the digits"
+      say: "“What are the plus and the minus made of?”"
+    - mistake: "Moves one stick, or three"
+      say: "“How many places are empty now?”"
+    - mistake: "Finds a true sum with a stick too many"
+      say: "“Where does this stick come from?”"
+    - mistake: "Moves two sticks and stops"
+      say: "“Is the sum true now?”"
+  avoid:
+    - "move the sticks for the child"
+    - "say which sign gives a stick"
+    - "say the new sum"
+  game: "Lay a true sum of one-digit numbers with cotton buds or pencils. The child shuts their eyes, you move two of them, and the child mends the sum. Then swap."
+  praise: "The way, not the answer — “You looked for the stick to spare before you moved anything.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            text: "1+1=0"
+            box: [{id: eight, sum: "7+1=8"}, {id: nine, sum: "7-1=9"}, {id: seven, sum: "7-1=6"}, {id: one, sum: "1-1=0"}]
+            operations: {choose: {}}
+            goal: {move-two: {}}
+          key: [box-seven]
+        key:
+          scene:
+            text: "3+4=3"
+            operations: {move: {across: true}}
+            goal: {move-two: {}}
+          key: 2
+        fork:
+          scene:
+            text: "3+3=2"
+            box: [{id: six, sum: "3+3=6"}, {id: zero, sum: "3-3=0"}, {id: five, sum: "3+3=5"}]
+            operations: {suppose: {}, choose: {}}
+            goal: {move-two: {}}
+          key: [box-zero]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Ada lays a false sum of sticks for Leif. He moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap the sum you think Leif gets."
+            lines: ["Two sticks move now, not one. Which sum does Leif get? Just guess — there is no score for this one."]
+            leading_question: "Look at the first 1. It has only two sticks. Can it give one away?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Ada lays another sum, and it is false too. Leif moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap what can give one stick away."
+            lines: ["3 + 4 is 7, but the right side says 3. Two sticks must move, so first find one to spare. What can give a stick away and still be a digit or a sign?"]
+            leading_question: "Cover one stick of the 3 with a finger. Is it still a digit? Try the rest the same way."
+            praise: "Yes! Without its upright stick the plus is a minus."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [s1, s2, s3, s4, s5]
+              places:
+                - {place: s2, mark: loop}
+              wrong:
+                - {place: s1, mark: loop, trap: true, text: "Take any one stick from the 3. What is left is no digit. But signs are made of sticks too!"}
+                - {place: s3, mark: loop, trap: true, text: "Take any one stick from the 4. What is left is no digit. But signs are made of sticks too!"}
+                - {place: s5, mark: loop, trap: true, text: "Take any one stick from the 3. What is left is no digit. But signs are made of sticks too!"}
+                - {place: s4, mark: loop, text: "The equals sign keeps both its sticks. Look for another sign."}
+              otherwise: "Which sign can give one stick away?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Ada lays another sum, and it is false too. Leif moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap the digit that takes the stick."
+            lines: ["The plus gives its stick, so there will be a minus. Now find a place for this stick. Which digit needs it?"]
+            leading_question: "With a minus the left side is 3 − 4. Is 3 large enough to take 4 away?"
+            praise: "A 3 with one more stick is a 9. Now we can take 4 away."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [s1, s3, s4, s5]
+              places:
+                - {place: s2, mark: loop}
+                - {place: s1, mark: loop}
+              wrong:
+                - {place: s5, mark: loop, text: "This 3 can be a 9 too. But then the left side is 3 − 4, and 3 is too small."}
+                - {place: s3, mark: loop, text: "A 4 with one more stick is no digit."}
+                - {place: s4, mark: loop, text: "The equals sign takes no stick. A digit needs it."}
+              otherwise: "Which digit can take one more stick?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Ada lays another sum, and it is false too. Leif moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Choose what the last 3 must be."
+            lines: ["So the left side will be 9 − 4. What must the last 3 become?"]
+            leading_question: "Work out the new left side. What must stand on the right?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            fork:
+              options:
+                - text: "3"
+                  feedback: "A 3 stands there now. But is 9 − 4 equal to 3?"
+                - text: "5"
+                  right: true
+                  feedback: "9 − 4 = 5. The second stick must turn the last 3 into a 5."
+                - text: "7"
+                  feedback: "7 is 3 + 4. But the first digit and the sign have changed."
+                - text: "13"
+                  trap: true
+                  feedback: "That is 9 + 4. But the plus has given a stick, so there is a minus now."
+          - stage: key
+            role: record
+            statement:
+              - text: "Ada lays another sum, and it is false too. Leif moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap a stick, then its new place."
+            lines: ["Now move the two sticks yourself: first the spare one, then one inside the last 3."]
+            leading_question: "Think of a 5. Which stick of the last 3 does a 5 not have?"
+            praise: "True! Two sticks have left their places, and two places have taken them."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            state:
+              state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-left]}, moves: 2}
+              wrong:
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-right]}, moves: 0}
+                  text: "Tap the plus to lift its stick, then tap an empty place of the first 3."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-right]}, moves: 1}
+                  text: "The first stick is in its place. Now make the last 3 a 5 with one more stick."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across, upright], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-left]}, moves: 1}
+                  trap: true
+                  text: "The 5 is right. But 3 + 4 is not 5: the plus still has a stick to spare."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-left, middle, top, upper-right]}, moves: 2}
+                  text: "Now the sticks say 9 − 4 = 2. Tap “Start again” and move another stick of the last 3."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-left, upper-right]}, moves: 1}
+                  text: "Now the left side is 3 − 4, and 3 is too small. Tap “Undo”: the first 3 needs this stick."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-left]}, moves: 3}
+                  text: "The sum is right, but it took more than two moves. Tap “Start again” and do it in two."
+                - state: {symbols: {s1: [bottom, lower-right, middle, top, upper-left, upper-right], s2: [across], s3: [lower-right, middle, upper-left, upper-right], s4: [lower, upper], s5: [bottom, lower-right, middle, top, upper-left]}, moves: 4}
+                  text: "The sum is right, but it took more than two moves. Tap “Start again” and do it in two."
+              otherwise: "Move two sticks: the spare one from the plus, and one inside the last 3. Tap “Start again”."
+          - stage: fork
+            statement:
+              - text: "Now Leif lays a sum for Ada, and it is false. Ada moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does she get?"
+            instruction: "Tap a sum in the tutor’s panel, and see its sticks move."
+            lines: ["Which sum does Ada get? Choose one and watch the sticks. Did two of them move? Is the sum true?"]
+            leading_question: "Look for a stick to spare first. What can give one away here?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [s2]}}
+            fork:
+              options:
+                - text: "3 + 3 = 6"
+                  move: {suppose: {sticks: [{from: "s5:upper-right", to: "s5:upper-left"}, {to: "s5:lower-right"}]}}
+                  feedback: "3 + 3 = 6 is true! But only one stick moved. The other one came from nowhere."
+                - text: "3 − 3 = 0"
+                  move: {suppose: {sticks: [{from: "s2:upright", to: "s5:upper-left"}, {from: "s5:middle", to: "s5:lower-right"}]}}
+                  right: true
+                  feedback: "3 − 3 = 0. It is true, and two sticks moved: the spare one from the plus, and one inside the 2."
+                - text: "3 + 3 = 5"
+                  move: {suppose: {sticks: [{from: "s5:upper-right", to: "s5:upper-left"}, {from: "s5:lower-left", to: "s5:lower-right"}]}}
+                  trap: true
+                  feedback: "Two sticks moved, but only inside the last digit. 3 + 3 is 6, not 5. Look at the plus too!"
+          - stage: fork
+            statement:
+              - text: "Now Leif lays a sum for Ada, and it is false. Ada moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does she get?"
+            instruction: "Tap the sum that is true but cannot be made from these sticks."
+            lines: ["One more sum here is true, but these sticks cannot make it. Which one?"]
+            leading_question: "In which sums is the plus still a plus? Count the sticks in their last digits."
+            praise: "Yes. A 6 has one stick more than a 2. Only the plus can give it, and then it is a plus no more."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-six, box-zero, box-five]
+              places:
+                - {place: box-six, mark: loop}
+              wrong:
+                - {place: box-zero, mark: loop, text: "These sticks can make it: this is Ada’s sum. Look for the other true sum."}
+                - {place: box-five, mark: loop, trap: true, text: "3 + 3 is 6, not 5. This sum is not true."}
+              otherwise: "First find the true sums. Then count the sticks."
+  - task: matchsticks-dots-puppet-race-points
+  - task: matchsticks-dots-toy-crane-at-work
+  - task: matchsticks-dots-card-under-flowerpot
+  - task: matchsticks-dots-puzzle-in-uncles-letter
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: missing-digits, label: "Check both ends"}, {id: matchsticks, label: "Two sticks at once"}, {id: digits, label: "Cards: what goes last"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Two numbers are added in a column, and two letters hide two digits. Which digits are they?", signs: {class: missing-digits}}
+                  - {id: th1, text: "Sticks show 5 + 3 = 2. It is false. Two sticks move. Which true sum comes out?", signs: {class: matchsticks}}
+                  - {id: th2, text: "Lay the cards 3, 4, 7 and 9 in a row. What is the smallest even number you can make?", signs: {class: digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: matchsticks}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a sum that is false. What must move to mend it?"
+            praise: "Yes! A false sum of sticks, and sticks move to make it true."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one hides digits behind letters — it is “Check both ends”."}
+                - {state: {chosen: [th2]}, text: "That one lays a number from cards — it is “Cards: what goes last”."}
+              otherwise: "Look again: which one has a false sum of sticks, and sticks to move?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            text: "1+1=0"
+            box: [{id: eight, sum: "7+1=8"}, {id: nine, sum: "7-1=9"}, {id: seven, sum: "7-1=6"}, {id: one, sum: "1-1=0"}]
+            goal: {move-two: {}}
+          key: [box-seven]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Ada lays a false sum of sticks for Leif. He moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap what can give one stick away."
+            lines: ["Ada’s first sum again! First question: what has a stick to spare?"]
+            leading_question: "Cover one stick of the 1, then one stick of the 0. Is it still a digit?"
+            praise: "The plus has one to spare: without it, it is a minus. Now find a place for the stick!"
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [s1, s2, s3, s4, s5]
+              places:
+                - {place: s2, mark: loop}
+              wrong:
+                - {place: s1, mark: loop, trap: true, text: "A 1 has just two sticks. With one of them gone it is no digit."}
+                - {place: s3, mark: loop, trap: true, text: "A 1 has just two sticks. With one of them gone it is no digit."}
+                - {place: s5, mark: loop, trap: true, text: "A stick can move inside the 0. But if one leaves, it is no digit any more."}
+                - {place: s4, mark: loop, text: "The equals sign keeps both its sticks. Look for another sign."}
+              otherwise: "Which sign can give one stick away?"
+          - stage: box
+            statement:
+              - text: "Ada lays a false sum of sticks for Leif. He moves two sticks to other places, and then it is true. It still has three numbers of one digit. Which sum does he get?"
+            instruction: "Tap the sum that Leif gets."
+            lines: ["The plus gives its stick, and one more stick moves. Which sum does Leif get?"]
+            leading_question: "What can the 0 be when one stick moves inside it?"
+            praise: "7 − 1 = 6. The first 1 took the stick, and one more moved inside the 0."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [s5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-eight, box-nine, box-seven, box-one]
+              places:
+                - {place: s2, mark: loop}
+                - {place: box-seven, mark: loop}
+              wrong:
+                - {place: box-eight, mark: loop, trap: true, text: "7 + 1 = 8 is true. But the plus is still a plus, so two new sticks came from nowhere."}
+                - {place: box-nine, mark: loop, text: "Two moved sticks can make it. But 7 − 1 is 6, not 9."}
+                - {place: box-one, mark: loop, text: "1 − 1 = 0 is true. But the plus gave a stick, and it lies nowhere now."}
+              otherwise: "Is the sum true? Did just two sticks move?"
+          - stage: box
+            lines: ["Why 7 − 1 = 6? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "It is a true sum."
+                  feedback: "7 + 1 = 8 is true too. But its two new sticks come from nowhere."
+                - text: "The plus has a stick to spare. Then we find its place."
+                  right: true
+                  feedback: "That’s it — first the stick to spare, and only then its place."
+                - text: "Only the digits change."
+                  feedback: "Look at the sign: there was a plus, and now there is a minus."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it — first the stick to spare, and only then its place."

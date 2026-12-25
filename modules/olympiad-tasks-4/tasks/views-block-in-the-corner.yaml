@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.tasks.json:
+# edit the source and build again, never this file.
+id: views-block-in-the-corner
+statement:
+  - text: "A wooden block stands on the floor in the corner of a room. Its back and its left side touch the walls. Otto paints three sides red: the top, the front and the right side. The bottom stays plain. Then he saws the block into small cubes along the lines. How many small cubes have exactly two red faces?"
+  - picture: pictures/views-block-in-the-corner.png
+    alt: "The corner of a room: a floor 7 by 6 and its back and left walls 4 high, ruled into squares of side 1; x runs to the right, y toward the front and z up, from the corner on the floor. In the corner: a red block 5 wide, 4 deep and 3 high at (0, 0, 0), ruled into cubes of side 1, painted on the top, front and right, the other faces plain white."
+    width: 496
+    height: 464
+givens:
+  - The top, the front and the right side are red
+  - The back, the left side and the bottom are plain
+unknown: How many small cubes have paint on just two faces.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "6"
+              trap: missed-case
+              text: Do cubes next to a wall count too?
+            - value: "10"
+              trap: edge-with-corners
+              text: Leave out the cube at the front corner.
+            - value: "12"
+              trap: edge-with-corners
+              text: All three edges share one corner cube.
+            - value: "24"
+              trap: ignored-condition
+              text: The walls and the floor keep paint away.
+    simpler_case: A flat board lies in the corner of a shelf. It is 4 small cubes wide, 3 deep and 1 high. Its back and its left side touch the walls. Sela paints the top, the front and the right side green. Then she saws the board into the small cubes. How many of them have exactly two green faces?
+leading_question: How many small cubes have paint on three faces?
+techniques:
+  - sort-by-place
+  - point
+  - draw
+leak_phrases:
+  - "9 small"
+  - "9 cubes"
+  - nine
+solution:
+  - text: "A cube has two red faces where two red sides meet. There are three such edges, and they all start at the same corner. The cube at that corner has three red faces, so it does not count. The edge between the top and the front has 5 cubes: 4 without the corner. The edge between the top and the right side has 4 cubes: 3 without the corner. The edge between the front and the right side has 3 cubes: 2 without the corner. At their other ends the edges meet a wall or the floor, where there is no paint, so those cubes count. 4 + 3 + 2 = 9. So 9 small cubes have exactly two red faces."
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 4

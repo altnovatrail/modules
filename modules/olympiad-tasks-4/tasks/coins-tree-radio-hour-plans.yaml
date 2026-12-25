@@ -1,0 +1,82 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-radio-hour-plans, whose words and whose picture of the
+# solution it keeps: the widget lays a play as a 12, a story as an 8 and a song as a 5, and a table
+# of more lines than there are plans. The child fills the table with the pen for their own work,
+# which nothing checks, and taps a number beside the sheet. It writes no key of its scene: modules'
+# gate proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: coins-tree-radio-hour-plans
+statement:
+  - text: Cleo plans a radio show that lasts exactly 60 minutes. She can fill it with plays of 12 minutes, stories of 8 minutes and songs of 5 minutes. She has plenty of each, and there are no breaks between them. She need not use every kind. A plan says only how many plays, stories and songs there are. How many different plans can Cleo make?
+givens:
+  - the show lasts 60 minutes
+  - a play lasts 12 minutes
+  - a story lasts 8 minutes
+  - a song lasts 5 minutes
+  - no breaks
+  - not every kind must be used
+unknown: How many plans fill the 60 minutes exactly.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      strip: [12, 8, 5]
+      table: 9
+    options:
+      - {id: "12", label: "12"}
+      - {id: "6", label: "6"}
+      - {id: "27", label: "27"}
+      - {id: "7", label: "7"}
+      - {id: "3", label: "3"}
+    moves: [choose]
+    goal: {coins: {ask: ways, price: 60}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["12", "6", "27", "7", "3"]
+        check:
+          kind: choice
+          key: "7"
+          option_keys:
+            - {option: "12", key: 12}
+            - {option: "6", key: 6}
+            - {option: "27", key: 27}
+            - {option: "7", key: 7}
+            - {option: "3", key: 3}
+          trap_values:
+            - value: "12"
+              trap: counted-items-not-values
+              text: Count the plans, not the songs.
+            - value: "6"
+              trap: missed-case
+              text: Songs alone can fill the show.
+            - value: "27"
+              trap: ignored-condition
+              text: The time must come out exactly.
+            - value: "3"
+              trap: missed-case
+              text: Add songs to some of the plans.
+    simpler_case: Obi's music box plays for exactly 10 minutes. It has long tunes of 5 minutes, middle tunes of 3 minutes and short tunes of 2 minutes. A tune may come more than once, and not every kind must be used. Only the number of tunes of each kind matters. How many different ways are there to fill the time?
+leading_question: Which numbers of minutes can songs alone fill?
+techniques:
+  - largest-coin-first
+  - make-a-table
+class: pay-with-coins
+leak_phrases:
+  - seven plans
+  - "7 plans"
+  - seven ways
+  - "7 ways"
+solution:
+  - text: "Go by the number of plays. What the songs fill must be 5, 10, 15 minutes and so on, so it ends in 0 or 5. 5 plays fill the 60 minutes: 1 plan. 4 plays leave 12 minutes, and no stories and songs fill them. 3 plays leave 24: 3 stories. 2 plays leave 36: 2 stories and 4 songs. 1 play leaves 48: 6 stories, or 1 story and 8 songs. No play leaves 60: 5 stories and 4 songs, or 12 songs. Any other number of stories leaves a time that does not end in 0 or 5. That is 1 + 1 + 1 + 2 + 2 = 7 plans."
+  - picture: pictures/coins-radio-hour-plans-solution.png
+    alt: "Group 1: 5 yellow coins of 12. Group 2: 3 yellow coins of 12 and 3 yellow coins of 8. Group 3: 2 yellow coins of 12, 2 yellow coins of 8 and 4 yellow coins of 5. Group 4: 1 yellow coin of 12 and 6 yellow coins of 8."
+    width: 622
+    height: 202
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 3

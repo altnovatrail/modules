@@ -1,0 +1,653 @@
+[
+  {
+    "id": "digits-robot-beeps-odd",
+    "topic": "digits",
+    "difficulty": 1,
+    "statement": "A toy robot beeps only when it reads an odd number. Kofi lays all four of these cards side by side, and the robot beeps. What is the smallest number the cards can show?",
+    "scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 8
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 2
+        },
+        {
+          "value": 6
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "form",
+      "to": "smallest",
+      "digits": 4,
+      "parity": "odd"
+    },
+    "options": [
+      {
+        "number": 2568
+      },
+      {
+        "number": 8625
+      },
+      {
+        "number": 2865
+      },
+      {
+        "number": 2685
+      },
+      {
+        "number": 6285
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Would the robot beep at this number?"
+      },
+      {
+        "trap": "last-place-first",
+        "text": "Which place should get the smallest card?"
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Look at the hundreds and tens again."
+      },
+      null,
+      {
+        "trap": "swapped-digits",
+        "text": "Look at the thousands and hundreds again."
+      }
+    ],
+    "solution": "An odd number ends in an odd digit. The only odd card is 5, so 5 goes last. Now fill the other places from the front with 8, 2 and 6. The smallest is 2, so 2 goes in the thousands. Of 8 and 6 the smaller is 6, so 6 goes in the hundreds. Then 8 goes in the tens. The smallest number is 2685.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 2
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 8
+        },
+        {
+          "value": 5
+        }
+      ]
+    },
+    "unknown": "The smallest odd number from all four cards.",
+    "leading_question": "Which place of a number shows whether it is odd?",
+    "simpler_case": "Nia has the cards 3, 8 and 4. She uses all three to make a three-digit number that is odd. What is the smallest number she can make?",
+    "techniques": [
+      "last-digit-first",
+      "first-place-first"
+    ],
+    "leak_phrases": [
+      "2685",
+      "two thousand six hundred and eighty-five",
+      "2, 6, 8 and 5"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "87c6bed5f0c6d8ac5fdb26b343c596b3beb5cc533c726e1b73fe77141b9b4512",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a33edf36dc48f99d090f39f5e45e6e6689afe6654f79fa9568bb41142c96282b",
+        "note": "the simpler case's answer: 483"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a33edf36dc48f99d090f39f5e45e6e6689afe6654f79fa9568bb41142c96282b",
+        "note": "chose D, the key is D: An odd number must end in 5, the only odd card. The other three from the smallest up are 2, 6, 8, so 2685.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a33edf36dc48f99d090f39f5e45e6e6689afe6654f79fa9568bb41142c96282b",
+        "note": "original; tone: ok; the common type of the smallest odd number from given cards; the beeping robot, the cards and the numbers are its own; the idea's example asks the largest even one from other cards"
+      }
+    }
+  },
+  {
+    "id": "digits-chalk-steps",
+    "topic": "digits",
+    "difficulty": 2,
+    "statement": "A stone path up a hill has 170 steps. Tariq chalks a number on every step. He starts with 1 at the bottom and ends with 170 at the top. How many digits does he write?",
+    "show_picture": false,
+    "question": {
+      "ask": "times-written"
+    },
+    "givens": {
+      "from": 1,
+      "to": 170
+    },
+    "facts": [
+      "The first step gets the number 1.",
+      "The last step gets the number 170.",
+      "Every step gets a number."
+    ],
+    "options": [
+      {
+        "number": 312
+      },
+      {
+        "number": 402
+      },
+      {
+        "number": 393
+      },
+      {
+        "number": 170
+      },
+      {
+        "number": 399
+      }
+    ],
+    "key": 1,
+    "units": [
+      "digit",
+      "digits"
+    ],
+    "traps": [
+      {
+        "trap": "digit-for-value",
+        "text": "Count digits, not numbers, for every step."
+      },
+      null,
+      {
+        "trap": "missed-case",
+        "text": "The lowest steps need digits too."
+      },
+      {
+        "trap": "digit-for-value",
+        "text": "That is how many steps there are."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Count both ends of the three-digit numbers."
+      }
+    ],
+    "solution": "Sort the numbers by how many digits they have. The numbers 1 to 9 have one digit each: 9 digits. From 10 to 99 there are 99 − 9 = 90 numbers with two digits each: 90 × 2 = 180 digits. From 100 to 170 there are 170 − 99 = 71 numbers with three digits each: 71 × 3 = 213 digits. 9 + 180 + 213 = 402, so Tariq writes 402 digits.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        9,
+        180,
+        213
+      ],
+      "result": 402
+    },
+    "unknown": "How many digits Tariq writes on all the steps.",
+    "leading_question": "Does every step need the same number of digits?",
+    "simpler_case": "Zola has 14 jars. She numbers them from 1 to 14. How many digits does she write?",
+    "techniques": [
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "402",
+      "four hundred and two",
+      "9, 180 and 213"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "87c6bed5f0c6d8ac5fdb26b343c596b3beb5cc533c726e1b73fe77141b9b4512",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "ff58dc3cd7edc14c872308c4a1a5d097050627060e07d71064094be5b557c6b1",
+        "note": "the simpler case's answer: 19"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "ff58dc3cd7edc14c872308c4a1a5d097050627060e07d71064094be5b557c6b1",
+        "note": "chose B, the key is B: 9 numbers of one digit, 90 of two and 71 of three (100 to 170): 9 + 180 + 213 = 402.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "ff58dc3cd7edc14c872308c4a1a5d097050627060e07d71064094be5b557c6b1",
+        "note": "original; tone: ok; the common type of counting the digits that number the pages of a book; the story and the range are its own; grade 3's cloakroom hooks go only to 129"
+      }
+    }
+  },
+  {
+    "id": "digits-kite-shared-by-five",
+    "topic": "digits",
+    "difficulty": 3,
+    "statement": "Noor has five cards with the digits 3, 0, 8, 6 and 5. She copies four of them onto her kite, each card once. They make a four-digit number that can be shared equally by 5. What is the largest number the kite can have?",
+    "scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 3
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 8
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 5
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "form",
+      "to": "largest",
+      "digits": 4,
+      "keep": [
+        {
+          "leaves": {
+            "by": 5,
+            "left": 0
+          }
+        }
+      ]
+    },
+    "facts": [
+      "The cards are 3, 0, 8, 6 and 5.",
+      "Noor uses four of the cards, each once.",
+      "The number can be shared equally by 5."
+    ],
+    "options": [
+      {
+        "number": 8653
+      },
+      {
+        "number": 5680
+      },
+      {
+        "number": 8635
+      },
+      {
+        "number": 8560
+      },
+      {
+        "number": 8650
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Can this number be shared equally by five?"
+      },
+      {
+        "trap": "last-place-first",
+        "text": "Which place should get the largest digit?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "Try the other digit that may stand last."
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Look at the hundreds and tens again."
+      },
+      null
+    ],
+    "solution": "A number that can be shared equally by 5 ends in 0 or 5. Try both. With 0 last, 8, 6, 5 and 3 are left for the front. The largest three in order are 8, 6 and 5, so the number is 8650. With 5 last, 8, 6, 3 and 0 are left. The largest three in order are 8, 6 and 3, so the number is 8635. 8650 is larger than 8635, so the largest number is 8650.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 8
+        },
+        {
+          "value": 6
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 0
+        }
+      ]
+    },
+    "unknown": "The largest number the kite can have.",
+    "leading_question": "Is there only one digit that can stand last?",
+    "simpler_case": "Milo has the cards 4, 5 and 0. He uses all three to make a three-digit number that can be shared equally by 5. What is the largest number he can make?",
+    "techniques": [
+      "last-digit-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "8650",
+      "eight thousand six hundred and fifty",
+      "8, 6, 5 and 0"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "87c6bed5f0c6d8ac5fdb26b343c596b3beb5cc533c726e1b73fe77141b9b4512",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "96887fd4e7e17d17a140929567c61db11a5b51da5c60aa993d8617afdc805803",
+        "note": "the simpler case's answer: 540"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "96887fd4e7e17d17a140929567c61db11a5b51da5c60aa993d8617afdc805803",
+        "note": "chose E, the key is E: The number must end in 0 or 5. Ending in 0 leaves 8, 6, 5 in front: 8650; the best ending in 5 is 8635, which is smaller.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "96887fd4e7e17d17a140929567c61db11a5b51da5c60aa993d8617afdc805803",
+        "note": "original; tone: ok; the common type of the largest number shared equally by 5; four of five cards and other digits than the idea's example, a story of its own"
+      }
+    }
+  },
+  {
+    "id": "digits-wind-takes-cards",
+    "topic": "digits",
+    "difficulty": 4,
+    "statement": "Seven cards hang in a row on a string. The wind blows three of them away. The other four slide together, but they stay in the same order. They make a number that does not start with 0. What is the smallest number they can make?",
+    "scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 6
+        },
+        {
+          "value": 3
+        },
+        {
+          "value": 8
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 1
+        },
+        {
+          "value": 7
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "smallest-left",
+      "strike": 3
+    },
+    "options": [
+      {
+        "number": 3017
+      },
+      {
+        "number": 1035
+      },
+      {
+        "number": 517
+      },
+      {
+        "number": 3051
+      },
+      {
+        "number": 3517
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "Do these cards hang in that order?"
+      },
+      {
+        "trap": "leading-zero",
+        "text": "Which card may not stand first?"
+      },
+      {
+        "trap": "last-place-first",
+        "text": "Do not just drop the largest cards."
+      },
+      {
+        "trap": "missed-case",
+        "text": "The nought may stand in another place."
+      }
+    ],
+    "solution": "Four cards stay, so three must hang behind the first one. The first card can be 6, 3, 8 or 0. It may not be 0, so take the smallest of the others, 3. Two cards must hang behind the next one, so it is 8, 0 or 5. Take the smallest, 0. One card must hang behind the third one, so it is 5 or 1. Take the smaller, 1. Only 7 is left for the end. The smallest number is 3017.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 3
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 1
+        },
+        {
+          "value": 7
+        }
+      ]
+    },
+    "unknown": "The smallest number the four cards left can make.",
+    "leading_question": "How many cards must still hang behind the first card of the new number?",
+    "simpler_case": "Five number tiles stand in a row on a shelf: 4, 2, 0, 3 and 1. Suki takes away two and keeps the others in order. They make a number that does not start with 0. What is the smallest number she can leave?",
+    "techniques": [
+      "first-place-first",
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "3017",
+      "three thousand and seventeen",
+      "3, 0, 1 and 7"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "87c6bed5f0c6d8ac5fdb26b343c596b3beb5cc533c726e1b73fe77141b9b4512",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "3e54efa7630c63264572dfbbf1e6552636296e27c5e68eb85156db536abcd700",
+        "note": "the simpler case's answer: 201"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "3e54efa7630c63264572dfbbf1e6552636296e27c5e68eb85156db536abcd700",
+        "note": "chose A, the key is A: Only 6, 3, 8 or 0 can come first with three cards after it, and 0 may not, so 3 is first; then 0, then the smallest pair in order from 5, 1, 7 is 1, 7: 3017.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "3e54efa7630c63264572dfbbf1e6552636296e27c5e68eb85156db536abcd700",
+        "note": "original; tone: ok; the common contest type of striking digits out of a row for the smallest number; the row, the 0 that may not lead and the story are its own"
+      }
+    }
+  },
+  {
+    "id": "digits-old-sledge-clues",
+    "topic": "digits",
+    "difficulty": 5,
+    "statement": "An old sledge has a four-digit number on its side. All four digits are different, and they add up to 19. The third digit is three times the first digit. The last digit is 1 more than the second digit. What is the number on the sledge?",
+    "show_picture": false,
+    "question": {
+      "ask": "only-number"
+    },
+    "givens": {
+      "places": 4,
+      "keep": [
+        {
+          "different": true
+        },
+        {
+          "digit-sum": 19
+        },
+        {
+          "place": "tens",
+          "times": 3,
+          "of": "thousands"
+        },
+        {
+          "place": "ones",
+          "more": 1,
+          "of": "hundreds"
+        }
+      ]
+    },
+    "facts": [
+      "All four digits are different.",
+      "The digits add up to 19.",
+      "The third digit is three times the first.",
+      "The last digit is 1 more than the second."
+    ],
+    "options": [
+      {
+        "number": 2566
+      },
+      {
+        "number": 1837
+      },
+      {
+        "number": 1738
+      },
+      {
+        "number": 3718
+      },
+      {
+        "number": 3394
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Are all the digits different?"
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Compare the last digit with the second."
+      },
+      null,
+      {
+        "trap": "swapped-digits",
+        "text": "Which is larger, the first or the third?"
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Does any digit stand there twice?"
+      }
+    ],
+    "solution": "List the first and the third digit: 1 and 3, 2 and 6, or 3 and 9. A first digit of 4 would need 12, and that is no digit. The first and the third add up to 4, 8 or 12. All four add up to 19, so the second and the last add up to 15, 11 or 7. The last is 1 more, so they are 7 and 8, 5 and 6, or 3 and 4. The numbers are 1738, 2566 and 3394. 2566 has two 6s and 3394 has two 3s. Only 1738 has four different digits, so it is on the sledge.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 1
+        },
+        {
+          "value": 7
+        },
+        {
+          "value": 3
+        },
+        {
+          "value": 8
+        }
+      ]
+    },
+    "unknown": "The number on the sledge.",
+    "leading_question": "The third digit is three times the first. Which digits can the first one be?",
+    "simpler_case": "A boat has a three-digit number. Its digits add up to 11. The last digit is twice the first digit. The second digit is 1 more than the last digit. What is the number of the boat?",
+    "techniques": [
+      "list-in-order",
+      "try"
+    ],
+    "leak_phrases": [
+      "1738",
+      "one thousand seven hundred and thirty-eight",
+      "1, 7, 3 and 8"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "87c6bed5f0c6d8ac5fdb26b343c596b3beb5cc533c726e1b73fe77141b9b4512",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "b6a67a94badd96ca211e4d37897c67ebdbd178f8e7abce335f00aa73dfc43b9e",
+        "note": "the simpler case's answer: 254"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "b6a67a94badd96ca211e4d37897c67ebdbd178f8e7abce335f00aa73dfc43b9e",
+        "note": "chose C, the key is C: The first digit is 1, 2 or 3. With 1 the third is 3 and the others add to 15 as 7 and 8: 1738. With 2 it is 2566 and with 3 it is 3394, both repeat a digit.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "b6a67a94badd96ca211e4d37897c67ebdbd178f8e7abce335f00aa73dfc43b9e",
+        "note": "original; tone: ok; the common type of one number from clues on its digits; the clues, the sum and the story differ from the idea's locker"
+      }
+    }
+  }
+]

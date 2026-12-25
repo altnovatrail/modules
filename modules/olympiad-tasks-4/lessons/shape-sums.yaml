@@ -1,0 +1,342 @@
+# The lesson of the topic shape-sums of grade 4, written by hand in the form of grade 3's: the
+# Riddle on rows of a star and a square, the Key on a triangle and a circle and the Fork on a
+# diamond and a heart, all of the widget kind balance in its mode of rows of shapes beside the row
+# of number options, the four tasks of On your own, Recognize over cards of the kind cards, then the
+# Box on the Riddle's rows again. Both rows hold the same two shapes and no row tells one of them
+# alone, so the child taps the long row into the new row under them, taps the other to take it off,
+# shares what is left by the widget's button, and taps the number, rung by the program; the program
+# judges each step by the widget's state, by its expected marks or by the picks, at once and with no
+# AI; the pen is the child's own and nothing reads it. The task's rows never change. The Key lays
+# one scene for its four steps, and the ring its first step puts stays on the short row: the row the
+# next step takes off and the last goes back to. Its second and third steps have goals of their own,
+# four circles in the new row and one of them, and so has the Box's first, two squares; there the
+# button stays hidden, as a share would read the next step's answer. A step hides the button and the
+# numbers that only a later one takes. The Fork's right option plays a number its step hides, so
+# that the rows are clean again after a pick that supposed the diamond's number. The scenes of
+# balance are the vectors shape-sums-4-* of the kind in the release of widgets the module pins, and
+# modules' gate proves the key of each scene by its kind solver.
+id: shape-sums
+title: Two rows, two shapes
+skills: [shape-sums]
+class: shapes-stand-for-numbers
+technique: cross-out-the-same
+for_adult:
+  idea: Two rows hold the same two shapes, and no row tells one of them alone. Put one row under the other and cross out what stands in both. What is left makes the whole difference of the two numbers. If the shapes left are alike, share the difference among them. Then go back to the first row for the other shape.
+  drawing:
+    text: Write the rows one under the other, shape under shape, and cross out what stands in both — 144 − 96 = 48 → 48 ÷ 4 = 12 → 3 × 12 = 36 → 96 − 36 = 60 → 60 ÷ 2 = 30.
+  ask:
+    - What stands in both rows?
+    - What does the long row have more of?
+    - Are the shapes that are left alike?
+  mistakes:
+    - mistake: Gives the whole difference to one shape, though two different ones are left
+      say: “What does this row have more of?”
+    - mistake: Shares a row’s number among all its shapes
+      say: “Are these shapes alike?”
+    - mistake: Stops at 48 or at 60
+      say: “How many shapes make this number?”
+    - mistake: Gives the number of the other shape
+      say: “Which shape does the question ask for?”
+  avoid:
+    - say what to cross out
+    - say how many shapes will be left
+    - take away or share for the child
+  game: Think of a price for an apple and a price for a pear. Say what 1 apple and 2 pears cost together, and then 1 apple and 5 pears. The child finds both prices. Then change roles.
+  praise: The way, not the answer — “First you looked for what is the same, and only then you counted.”
+segments:
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              square: {shape: square, color: green}
+            balances:
+              - {left: [{thing: star}, {thing: square}], right: [{number: 20}], tilt: level}
+              - {left: [{thing: star}, {thing: square, count: 3}], right: [{number: 36}], tilt: level}
+            box: [8, 10, 12, 16]
+            goal: {weight: [{thing: square}]}
+          key: 8
+        key:
+          scene:
+            things:
+              triangle: {shape: triangle, color: red}
+              circle: {shape: circle, color: blue}
+            balances:
+              - {left: [{thing: triangle, count: 2}, {thing: circle, count: 3}], right: [{number: 96}], tilt: level}
+              - {left: [{thing: triangle, count: 2}, {thing: circle, count: 7}], right: [{number: 144}], tilt: level}
+            box: [12, 24, 30, 36, 60]
+            join: less
+            goal: {weight: [{thing: triangle}]}
+          key: 30
+        fork:
+          scene:
+            things:
+              diamond: {shape: diamond, color: purple}
+              heart: {shape: heart, color: pink}
+            balances:
+              - {left: [{thing: diamond, count: 2}, {thing: heart}], right: [{number: 50}], tilt: level}
+              - {left: [{thing: diamond, count: 3}, {thing: heart, count: 2}], right: [{number: 80}], tilt: level}
+            box: [10, 15, 20, 30]
+            suppose: number
+            goal: {weight: [{thing: diamond}]}
+          key: 20
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: "Guess: tap a number."
+            lines: ["Omar hid a number in each shape. Which number is the square? Just try — there is no score."]
+            leading_question: No row has the square alone. Which number seems right?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-3]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Same shape, same number. Which number is the triangle?
+            instruction: Tap the row inside the other.
+            lines: ["No row tells one shape alone. Compare them: which row stands whole inside the other?"]
+            leading_question: Count the triangles and circles in each row. Which row has nothing extra?
+            praise: "Yes! Two triangles and three circles stand in both rows."
+            view: {scene: key, moves: [], hidden: [share, number-12, number-24, number-30, number-36, number-60]}
+            hint: {handle: highlight, arguments: {parts: [row-1-left, row-2-left]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [row-1, row-2]
+              places:
+                - {place: row-1, mark: loop}
+              wrong:
+                - {place: row-2, mark: loop, text: "Row 2 has seven circles, and row 1 has only three. Row 2 does not fit in it."}
+              otherwise: Find the row whose shapes all stand in the other one too.
+          - stage: key
+            role: try
+            statement:
+              - text: Same shape, same number. Which number is the triangle?
+            instruction: Take one row off the other.
+            lines: ["Cross out what stands in both. Tap the long row: it goes into the new row. Then tap the other: it comes off."]
+            leading_question: Row 1 stands whole inside row 2. Which of them goes into the new row first?
+            praise: "The triangles stood in both rows, and they are gone. Four circles are left: 144 − 96 = 48."
+            view: {scene: key, moves: [], hidden: [share, number-12, number-24, number-30, number-36, number-60]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [2], "off": [1], shared: 1}}
+              goal: {joined: [{thing: circle, count: 4}]}
+              key: 2
+              wrong:
+                - state: {chosen: null, joined: {rows: [], "off": [], shared: 1}}
+                  text: "Tap the long row: it goes into the new row."
+                - state: {chosen: null, joined: {rows: [1], "off": [], shared: 1}}
+                  text: A long row does not come off a short one. Tap row 1 again, then start with row 2.
+                - state: {chosen: null, joined: {rows: [2], "off": [], shared: 1}}
+                  text: Row 2 is in the new row now. Tap row 1 to take it off.
+              otherwise: Leave in the new row only what row 2 has more of.
+          - stage: key
+            role: try
+            statement:
+              - text: Same shape, same number. Which number is the triangle?
+            instruction: Tap “Share”.
+            lines: ["Four circles make 48, and they are all alike. What does one make? Tap “Share”."]
+            leading_question: Four circles are four equal parts of 48. What is one part?
+            praise: "48 ÷ 4 = 12, so one circle is 12."
+            view: {scene: key, moves: [{join: 2}, {join: 1}], hidden: [number-12, number-24, number-30, number-36, number-60]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [2], "off": [1], shared: 4}}
+              goal: {joined: [{thing: circle}]}
+              key: 3
+              wrong:
+                - state: {chosen: null, joined: {rows: [2], "off": [1], shared: 1}}
+                  text: The new row still holds four circles. Tap “Share”.
+                - state: {chosen: null, joined: {rows: [2], "off": [], shared: 1}}
+                  text: The triangles are back. Tap row 1 to take it off, then tap “Share”.
+                - state: {chosen: null, joined: {rows: [], "off": [], shared: 1}}
+                  text: The new row is empty. Tap row 2, then row 1, then “Share”.
+                - state: {chosen: null, joined: {rows: [1], "off": [], shared: 1}}
+                  text: A long row does not come off a short one. Tap row 1 again, then start with row 2.
+              otherwise: Leave the four circles in the new row, then tap “Share”.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Same shape, same number. Which number is the triangle?
+            instruction: Tap the triangle’s number.
+            lines: ["Go back to row 1: it makes 96, and a circle is 12. Which number is one triangle?"]
+            leading_question: Three circles make 36. What is left of 96 for the two triangles?
+            praise: "30! Three circles are 36, and 96 − 36 = 60 is two triangles. One triangle is half of 60."
+            view: {scene: key, moves: [{join: 2}, {join: 1}, {share: true}], hidden: [share]}
+            hint: {handle: highlight, arguments: {parts: [row-1-left-1, row-1-left-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-12, number-24, number-30, number-36, number-60]
+              places:
+                - {place: row-1, mark: loop}
+                - {place: number-30, mark: loop}
+              wrong:
+                - {place: number-60, mark: loop, trap: true, text: "60 is two triangles together. The question asks for one."}
+                - {place: number-24, mark: loop, text: "24 is half of 48. But 48 is four circles, not two triangles."}
+                - {place: number-36, mark: loop, text: "36 is the three circles of row 1. What do the triangles make?"}
+                - {place: number-12, mark: loop, text: "12 is the circle. The question asks for the triangle."}
+              otherwise: Row 1 is two triangles and three circles, 96 in all.
+          - stage: fork
+            statement:
+              - text: Same shape, same number. Which number is the diamond?
+            instruction: Choose in the tutor’s panel.
+            lines: ["Row 2 makes 30 more than row 1. What makes the 30?"]
+            leading_question: Count the diamonds in each row, and then the hearts. What does row 2 have more of?
+            view: {scene: fork, moves: [], hidden: [number-10, number-15, number-20, number-30]}
+            hint: {handle: highlight, arguments: {parts: [row-1-left, row-2-left]}}
+            fork:
+              options:
+                - text: "30 is one diamond"
+                  move: {suppose: {shape: diamond, number: 30}}
+                  trap: true
+                  feedback: "Then the diamonds alone make 60 and 90: too many for both rows."
+                - text: "30 is a diamond and a heart together"
+                  move: {choose: 30}
+                  right: true
+                  feedback: "Cross out the same: row 2 has one diamond and one heart more."
+                - text: A diamond and a heart are 15 each
+                  move: {suppose: {shape: diamond, number: 15}}
+                  feedback: Then the rows make 45 and 75, not 50 and 80. The two shapes are not equal.
+          - stage: fork
+            statement:
+              - text: Same shape, same number. Which number is the diamond?
+            instruction: Tap the diamond’s number.
+            lines: ["A diamond and a heart together are 30. Which number is one diamond?"]
+            leading_question: "Cross out a diamond and a heart in row 1: they are 30 of the 50. What is left?"
+            praise: "20! Row 1 has one diamond more than that: 50 − 30 = 20. The heart is 10, and both rows are true."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [row-1-left-2, row-1-left-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-10, number-15, number-20, number-30]
+              places:
+                - {place: number-20, mark: loop}
+              wrong:
+                - {place: number-30, mark: loop, trap: true, text: "30 is a diamond and a heart together. The question asks for one diamond."}
+                - {place: number-15, mark: loop, text: "15 is half of 30. But a diamond and a heart are not the same number."}
+                - {place: number-10, mark: loop, text: "10 is the heart. The question asks for the diamond."}
+              otherwise: A diamond and a heart are 30, and row 1 is one diamond more.
+  - task: shape-sums-balance-picnic-basket-pear
+  - task: shape-sums-balance-chalk-diamond-minus-heart
+  - task: shape-sums-balance-lanterns-for-evening-walk
+  - task: shape-sums-balance-toy-safe-number
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: legs-and-ears, label: Gives and takes away}, {id: shape-sums, label: "Two rows, two shapes"}, {id: equal-groups, label: Groups and the price of one}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Rita buys 12 pens and rulers. A pen costs 5 coins, a ruler costs 3. She pays 48 coins. How many pens?", signs: {class: legs-and-ears}}
+                  - {id: th1, text: "2 pens and 3 rulers cost 64 coins. 2 pens and 5 rulers cost 84 coins. How much is a ruler?", signs: {class: shape-sums}}
+                  - {id: th2, text: "5 rulers cost 60 coins. How much do 8 rulers cost?", signs: {class: equal-groups}}
+                  - {id: th3, text: A bus and 2 cars in a line take 20 metres. The bus and 5 cars take 32 metres. How long is a car?, signs: {class: shape-sums}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: shape-sums}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: Tap both. No need to solve them.
+            lines: ["Two of these tasks are like today’s. Tap both, then Check. Don’t solve them — just find them."]
+            leading_question: Look for two totals, and for a thing that stands in both.
+            praise: Yes! Two totals in each, and one thing stands in both the same.
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There you know how many things there are: 12 pens and rulers. It is “Gives and takes away”."}
+                - {place: th2, mark: loop, text: "5 rulers for 60 coins are things of one kind. It is “Groups and the price of one”."}
+              otherwise: "One is found! There is one more: look for two totals."
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              star: {shape: star, color: yellow}
+              square: {shape: square, color: green}
+            balances:
+              - {left: [{thing: star}, {thing: square}], right: [{number: 20}], tilt: level}
+              - {left: [{thing: star}, {thing: square, count: 3}], right: [{number: 36}], tilt: level}
+            box: [8, 10, 12, 16]
+            join: less
+            goal: {weight: [{thing: square}]}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Take one row off the other.
+            lines: ["The riddle’s rows again! Cross out what stands in both."]
+            leading_question: Find in row 2 all that stands in row 1. Which row goes into the new row first?
+            praise: "The star is gone, and only squares are left: 36 − 20 = 16."
+            view: {scene: box, moves: [], hidden: [share, number-8, number-10, number-12, number-16]}
+            hint: {handle: highlight, arguments: {parts: [sum]}}
+            state:
+              state: {chosen: null, joined: {rows: [2], "off": [1], shared: 1}}
+              goal: {joined: [{thing: square, count: 2}]}
+              key: 2
+              wrong:
+                - state: {chosen: null, joined: {rows: [], "off": [], shared: 1}}
+                  text: "Tap the long row: it goes into the new row."
+                - state: {chosen: null, joined: {rows: [1], "off": [], shared: 1}}
+                  text: A long row does not come off a short one. Tap row 1 again, then start with row 2.
+                - state: {chosen: null, joined: {rows: [2], "off": [], shared: 1}}
+                  text: Row 2 is in the new row now. Tap row 1 to take it off.
+              otherwise: Leave in the new row only what row 2 has more of.
+          - stage: box
+            statement:
+              - text: Same shape, same number. Which number is the square?
+            instruction: Tap the square’s number.
+            lines: ["The squares that are left make 16. Which number is one square?"]
+            leading_question: Count the squares in the new row. They are alike, so what is each one’s part of 16?
+            praise: "8! The squares are alike: 16 ÷ 2 = 8. The star is 12, and both rows are true."
+            view: {scene: box, moves: [{join: 2}, {join: 1}], hidden: [share]}
+            hint: {handle: highlight, arguments: {parts: [sum-left-1, sum-left-2]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [number-8, number-10, number-12, number-16]
+              places:
+                - {place: number-8, mark: loop}
+              wrong:
+                - {place: number-16, mark: loop, trap: true, text: "16 is all the squares that are left. The question asks for one."}
+                - {place: number-10, mark: loop, text: "10 is half of 20. But a star and a square are not the same number."}
+                - {place: number-12, mark: loop, text: "12 is the star. The question asks for the square."}
+              otherwise: Count the squares in the new row, and share 16 among them.
+          - stage: box
+            lines: [Why 8? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{join: 2}, {join: 1}], hidden: [share]}
+            fork:
+              options:
+                - text: Row 2 makes 16 more than row 1
+                  feedback: True. But which shapes make the 16?
+                - text: Without the same shapes, two squares are left for the 16
+                  right: true
+                  feedback: "That’s it: cross out the same, then share what is left."
+                - text: A star and a square make 20
+                  feedback: True, but this row does not tell the square alone.
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: cross out the same, then share what is left."

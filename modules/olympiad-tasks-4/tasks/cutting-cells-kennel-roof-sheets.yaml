@@ -1,0 +1,73 @@
+# A task of On your own of the lesson cutting, written by hand on the widget kind cells seen flat,
+# the twin of the topic's task cutting-kennel-roof-sheets, whose every text it keeps: the widget
+# draws the roof and the five sheets, and the solver proves which one the other four leave over. The
+# child draws with the pen for their own work, which nothing checks, and taps an answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: cutting-cells-kennel-roof-sheets
+statement:
+  - text: "Theo mends the roof of a dog kennel with thin sheets of tin. Four of these five sheets cover the whole roof. They do not overlap, and they leave no gap. The tin is alike on both sides, so a sheet may be turned round or turned over. Which sheet is left over?"
+unknown: "Which sheet is not needed when the other four cover the roof."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet: {rows: 6, cols: 4, holes: [A1, A2, B1, F1]}
+    view: flat
+    operations: {}
+    options:
+      - {id: a, operations: {polyomino: {shapes: [[A1, A4, B1, B2, B3, B4]]}}}
+      - {id: b, operations: {polyomino: {shapes: [[A1, A2, B2, B3]]}}}
+      - {id: c, operations: {polyomino: {shapes: [[A1, B1, B2, B3]]}}}
+      - {id: d, operations: {polyomino: {shapes: [[A2, A3, A4, B1, B2, B3]]}}}
+      - {id: e, operations: {polyomino: {shapes: [[A1, A2, B1, B2]]}}}
+    goal: {shape_left: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: [A, B, C, D, E]
+        check:
+          kind: choice
+          key: C
+          option_keys:
+            - {option: A, key: [option-a]}
+            - {option: B, key: [option-b]}
+            - {option: C, key: [option-c]}
+            - {option: D, key: [option-d]}
+            - {option: E, key: [option-e]}
+          trap_values:
+            - value: A
+              trap: squares-not-counted
+              text: "Count the roof, then all the sheets."
+            - value: B
+              trap: half-checked
+              text: "The count fits. Can the others cover it?"
+            - value: D
+              trap: turned-is-different
+              text: "Try this sheet turned over, too."
+            - value: E
+              trap: half-checked
+              text: "Look at the narrow top of the roof."
+    simpler_case: "Juno has three strips of cloth. They are 2, 3 and 4 squares long. Two of them, end to end, make a strip of 5 squares. How long is the strip that is left over?"
+leading_question: "How many squares does the roof have?"
+techniques:
+  - mark-off
+  - try
+class: cut-into-parts
+leak_phrases:
+  - "C is left"
+  - "C is not needed"
+  - "sheet C"
+solution:
+  - text: "The roof has 2 + 3 + 4 + 4 + 4 + 3 = 20 squares. The sheets have 6 + 4 + 4 + 6 + 4 = 24 squares. That is 24 − 20 = 4 too many, so the sheet left over has 4 squares. It is B, C or E. Begin at the narrow top, 2 squares wide. E fits there. D is turned over and goes down the left side, beside E. A stands on its end at the right, with its hollow to the left. B fills the hollow of A and the last places at the bottom. Now the roof is covered without C. The sheet left over is C."
+  - picture: pictures/cutting-kennel-roof-sheets-solution.png
+    alt: "A grid of 24 square tiles, touching, 6 rows of up to 4, row by row from the top left. Row 1, tile 1: an empty place. Row 1, tile 2: an empty place. Row 1, tile 3: orange, plain. Row 1, tile 4: orange, plain. Row 2, tile 1: an empty place. Row 2, tile 2: blue, plain. Row 2, tile 3: orange, plain. Row 2, tile 4: orange, plain. Row 3, tile 1: blue, plain. Row 3, tile 2: blue, plain. Row 3, tile 3: purple, plain. Row 3, tile 4: purple, plain. Row 4, tile 1: blue, plain. Row 4, tile 2: blue, plain. Row 4, tile 3: green, plain. Row 4, tile 4: purple, plain. Row 5, tile 1: blue, plain. Row 5, tile 2: green, plain. Row 5, tile 3: green, plain. Row 5, tile 4: purple, plain. Row 6, tile 1: an empty place. Row 6, tile 2: green, plain. Row 6, tile 3: purple, plain. Row 6, tile 4: purple, plain."
+    width: 368
+    height: 540
+skills:
+  primary:
+    - cutting
+band: grade-4
+difficulty: 3

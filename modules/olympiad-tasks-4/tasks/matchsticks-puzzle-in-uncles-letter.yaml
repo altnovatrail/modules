@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.reference.json:
+# edit the source and build again, never this file.
+id: matchsticks-puzzle-in-uncles-letter
+statement:
+  - text: Uncle Cem draws a puzzle in every letter to Lucia. She lays today's puzzle with sticks. It is a sum, and it is false. Lucia lifts two sticks and lays both in other places, and then the sum is true. It still has three numbers, each of two digits. Which sum does she get?
+  - picture: pictures/matchsticks-puzzle-in-uncles-letter.png
+    alt: "Matches laid out as 16 − 89 = 94, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 1: upper right, lower right; 6: top, upper left, middle, lower left, lower right, bottom; −: one match across; 8: top, upper left, upper right, middle, lower left, lower right, bottom; 9: top, upper left, upper right, middle, lower right, bottom; =: two matches across, one above the other; 9: top, upper left, upper right, middle, lower right, bottom; 4: upper left, upper right, middle, lower right."
+    width: 600
+    height: 140
+givens:
+  - Two sticks move.
+  - There are still three numbers of two digits.
+unknown: The true sum that two moved sticks make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "15 + 68 = 94"
+          - "99 − 15 = 84"
+          - "16 + 78 = 94"
+          - "15 + 69 = 84"
+          - "16 + 65 = 84"
+        check:
+          kind: choice
+          key: "15 + 69 = 84"
+          trap_values:
+            - value: "15 + 68 = 94"
+              trap: half-checked
+              text: The sticks fit. Now add the two numbers.
+            - value: "99 − 15 = 84"
+              trap: sign-forgotten
+              text: Can the sign take a stick too?
+            - value: "16 + 78 = 94"
+              trap: wrong-number-moved
+              text: Count the sticks that changed the second number.
+            - value: "16 + 65 = 84"
+              trap: half-checked
+              text: Two sticks moved. Now check the last digits.
+    simpler_case: "Ezra laid 7 − 8 = 3 with sticks, but it is false. He moves two sticks to other places, and a sign may change too. It still has three numbers of one digit each. Which true sum does he get?"
+leading_question: Is the first number big enough to take the second one away from it?
+techniques:
+  - spare-stick-first
+  - list-in-order
+  - try
+leak_phrases:
+  - "15 + 69"
+  - "69 = 84"
+  - the minus becomes a plus
+  - "89 becomes 69"
+solution:
+  - text: "You cannot take 89 away from 16, so look at the sign first. The − takes one stick and is a +. But 16 + 89 = 105, and the sticks say 94. The two moved sticks come from two digits, or both from one. One goes to the sign, and the other goes to a digit. The 9 of 94 can take a stick and be an 8. Then the sum must make 84, and 105 is 21 too big. Which digits can give a stick and make the numbers smaller by 21? The 6 of 16 is then a 5: that is 1 less. The 8 of 89 is then a 6: that is 20 less. Together that is 21. Two sticks have left and two have come. 15 + 69 = 84 is true."
+  - picture: pictures/matchsticks-puzzle-in-uncles-letter-solution.png
+    alt: "Matches laid out as 15 + 69 = 84, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 1: upper right, lower right; 5: top, upper left, middle, lower right, bottom; +: one match across and one upright through it; 6: top, upper left, middle, lower left, lower right, bottom; 9: top, upper left, upper right, middle, lower right, bottom; =: two matches across, one above the other; 8: top, upper left, upper right, middle, lower left, lower right, bottom; 4: upper left, upper right, middle, lower right. Coloured matches: red at the upright of the +, the 3rd symbol; red at the lower left of the 8, the 7th symbol. Empty places drawn dashed, with no match in them: the lower left of the 5, the 2nd symbol; the upper right of the 6, the 4th symbol."
+    width: 600
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 5

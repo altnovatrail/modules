@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-goat-queue-two-between
+statement:
+  - text: Five friends queue to feed the goat. Lea, Sami, Omar and Ines stand at the question marks. Exactly two friends stand between Lea and Sami. Lea is behind Kofi. Who is the fourth friend in the queue?
+  - picture: pictures/ordering-goat-queue-two-between.png
+    alt: "6 things in a row, from left to right: a goat, a question mark, a boy (Kofi), a question mark, a question mark, a question mark."
+    width: 420
+    height: 108
+givens:
+  - Exactly two friends stand between Lea and Sami
+  - Lea is behind Kofi
+unknown: Who is fourth in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sami
+          - Kofi
+          - Omar
+          - Lea
+          - It cannot be told
+        check:
+          kind: choice
+          key: Lea
+          trap_values:
+            - value: Sami
+              trap: reversed-relation
+              text: Behind Kofi is farther from the goat.
+            - value: Kofi
+              trap: wrong-end
+              text: Start with the friend next to the goat.
+            - value: Omar
+              trap: ignored-condition
+              text: How many friends stand between Lea and Sami?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Use the picture and both clues together.
+    simpler_case: Four toys stand in a row. The drum is second from the left. Exactly one toy stands between the kite and the robot. The kite is to the right of the drum. Counting from the left, in which place is the kite?
+leading_question: Which places in the queue are still free for Lea and Sami?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Lea is fourth
+  - Lea is 4th
+  - Sami is first
+solution:
+  - text: Two friends stand between Lea and Sami. So these two are first and fourth, or second and fifth. Kofi is second, so Lea and Sami are first and fourth. Lea is behind Kofi, so Lea cannot be first. Sami is first and Lea is fourth. Omar and Ines take the third and fifth places. We cannot tell which of them is third, but we do not need it.
+  - picture: pictures/ordering-goat-queue-two-between-solution.png
+    alt: "6 things in a row, from left to right: a goat, a boy (Sami), a boy (Kofi), a question mark, a girl (Lea), a question mark."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 1

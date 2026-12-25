@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/calendar.tasks.json:
+# edit the source and build again, never this file.
+id: calendar-footbridge-party
+statement:
+  - text: A new footbridge over a stream was opened on Thursday 5 June. The next year was a leap year. There was a party on the bridge on 5 June of that leap year, 366 days after the opening. On which day of the week was the party?
+givens:
+  - The bridge was opened on Thursday 5 June
+  - The next year was a leap year
+  - The party was 366 days after the opening
+unknown: The day of the week of the party.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tuesday
+          - Saturday
+          - Sunday
+          - Thursday
+          - Friday
+        check:
+          kind: choice
+          key: Saturday
+          trap_values:
+            - value: Tuesday
+              trap: reversed-relation
+              text: The party came later. Go on, not back.
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Go on by the days left, not weeks.
+            - value: Thursday
+              trap: quotient-for-rest
+              text: Are any days left after the whole weeks?
+            - value: Friday
+              trap: leap-day-forgotten
+              text: There is one day more in between.
+    simpler_case: Mae began to read a long book on a Monday. She finished it 16 days after that Monday. On which day of the week did she finish it?
+leading_question: Which day of the week is it just one week after a Thursday?
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - on Saturday
+  - on a Saturday
+  - was a Saturday
+solution:
+  - text: "52 × 7 = 364, and 366 − 364 = 2, so 366 days are 52 whole weeks and 2 days. The whole weeks do not change the weekday, so after them it is a Thursday again. Two days after a Thursday comes a Saturday. The party was on a Saturday."
+  - picture: pictures/calendar-footbridge-party-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: June, 5, Thursday. Sheet 2: June, 5, Saturday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - calendar
+band: grade-4
+difficulty: 2

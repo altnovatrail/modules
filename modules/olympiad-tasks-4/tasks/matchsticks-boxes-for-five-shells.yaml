@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-boxes-for-five-shells
+statement:
+  - text: Hugo has 5 shells from the beach. Each shell gets a square box of its own, and each side of a box is one stick. The picture shows the boxes in a row. Hugo wants to lay them in another shape and save sticks. Boxes side by side share a stick. How many sticks do the 5 boxes need at the least?
+  - picture: pictures/matchsticks-boxes-for-five-shells.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 5 matches end to end from (0, 0) to (5, 0); 5 matches end to end from (0, 1) to (5, 1). Standing upright: one match from (0, 0) to (0, 1); one match from (1, 0) to (1, 1); one match from (2, 0) to (2, 1); one match from (3, 0) to (3, 1); one match from (4, 0) to (4, 1); one match from (5, 0) to (5, 1)."
+    width: 290
+    height: 90
+givens:
+  - There are 5 square boxes.
+  - Boxes side by side share a stick.
+unknown: The fewest sticks that make 5 square boxes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          units:
+            - stick
+            - sticks
+          trap_values:
+            - value: "16"
+              trap: first-found-not-best
+              text: Can more boxes share a stick?
+            - value: "20"
+              trap: double-count
+              text: Neighbours can share the stick between them.
+            - value: "14"
+              trap: missed-case
+              text: Has every box all four of its sides?
+            - value: "18"
+              trap: double-count
+              text: Boxes above each other share a stick too.
+    simpler_case: Dana lays 4 square cards in a row and frames them with sticks. That takes 13 sticks. Now she lays them in 2 rows of 2. Cards side by side share a stick. How many sticks does she need now?
+leading_question: In the row, how many boxes does each box touch? Could it touch more?
+techniques:
+  - mark-off
+  - act-it-out
+  - try
+leak_phrases:
+  - fifteen
+  - "15 sticks"
+  - "3 boxes and 2 boxes"
+  - two rows
+solution:
+  - text: "5 boxes with no shared stick need 5 × 4 = 20 sticks. In the row 4 sticks are shared: 20 − 4 = 16. Now lay 3 boxes in one row and 2 boxes under them. The rows share 2 + 1 = 3 sticks inside, and 2 more lie between the rows. That is 5 shared sticks, and 20 − 5 = 15. Can it be fewer? With 8 sticks around them, boxes fit in a row of 3 or in 2 rows of 2, so 4 boxes at most. The number of sticks around is always even, so 5 boxes need at least 10. Of the 20 sides at most 10 are left to share, two on one stick. So 5 sticks saved is the most, and 15 sticks is the fewest."
+  - picture: pictures/matchsticks-boxes-for-five-shells-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 3 matches end to end from (0, 0) to (3, 0); one match from (2, 1) to (3, 1); 2 matches end to end from (0, 2) to (2, 2). Standing upright: 2 matches end to end from (0, 0) to (0, 2); one match from (2, 1) to (2, 2); one match from (3, 0) to (3, 1). Coloured matches: a green one from (0, 1) to (1, 1); a green one from (1, 1) to (2, 1); a green one from (1, 0) to (1, 1); a green one from (2, 0) to (2, 1); a green one from (1, 1) to (1, 2)."
+    width: 190
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 2

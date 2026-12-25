@@ -1,0 +1,630 @@
+[
+  {
+    "id": "clocks-alarm-clock-beach-day",
+    "topic": "clocks",
+    "difficulty": 1,
+    "statement": "Sol has an old alarm clock. It gains 9 minutes each hour. He sets it right at 1:00 in the afternoon and goes to the beach. The picture shows his watch when he comes back in the evening. The watch is always right. What does the alarm clock show then?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:00"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "drift",
+      "want": "shows"
+    },
+    "givens": {
+      "gains": 9,
+      "set": "1:00"
+    },
+    "facts": [
+      "The alarm clock gains 9 minutes each hour",
+      "It is set right at 1:00",
+      "The watch is always right"
+    ],
+    "options": [
+      {
+        "text": "6:09"
+      },
+      {
+        "text": "5:15"
+      },
+      {
+        "text": "6:36"
+      },
+      {
+        "text": "6:45"
+      },
+      {
+        "text": "1:45"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "drift-once",
+        "text": "It gains minutes in every hour, not once."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "A clock that gains is ahead."
+      },
+      {
+        "trap": "drift-once",
+        "text": "Count the last hour as well."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "Start from the time on the watch."
+      }
+    ],
+    "solution": "The watch shows 6:00. From 1:00 to 6:00 is 5 hours. The alarm clock gains 9 minutes in each of these hours: 5 × 9 = 45 minutes. So it is 45 minutes ahead of the watch. 45 minutes after 6:00 is 6:45. The alarm clock shows 6:45.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:00",
+          "label": "Watch"
+        },
+        {
+          "time": "6:45",
+          "label": "Alarm"
+        }
+      ]
+    },
+    "unknown": "The time on the alarm clock when Sol comes back.",
+    "leading_question": "What does the alarm clock show at 2:00, one hour after Sol sets it?",
+    "simpler_case": "A toy clock gains 3 minutes each hour. Ivy sets it right at 4:00. What does the toy clock show when the real time is 8:00?",
+    "techniques": [
+      "count-in-steps",
+      "make-a-table"
+    ],
+    "leak_phrases": [
+      "6:45",
+      "quarter to 7",
+      "quarter to seven",
+      "45 minutes"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "18c05f396543baed1140f6c1510b3f2e849b64549473be58dce0ed4e0265e0f4",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "900ea5e014a256c88cab12088dcacf6c279f3e76064c09d0a038fb6c93ebe843",
+        "note": "the simpler case's answer: 8:12"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "900ea5e014a256c88cab12088dcacf6c279f3e76064c09d0a038fb6c93ebe843",
+        "note": "chose D, the key is D: The watch shows 6:00, five hours after 1:00. The alarm clock gains 5 x 9 = 45 minutes, so it shows 6:45.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "900ea5e014a256c88cab12088dcacf6c279f3e76064c09d0a038fb6c93ebe843",
+        "note": "original; tone: ok; The common type of a clock that gains the same each hour; the watch in the picture, the numbers and the beach are its own. Not the idea's wall clock, which loses and crosses noon."
+      }
+    }
+  },
+  {
+    "id": "clocks-haircut-in-mirror",
+    "topic": "clocks",
+    "difficulty": 2,
+    "statement": "Lupe is having her hair cut. She looks into the big mirror and sees the clock that hangs behind her. The picture shows this clock in the mirror. Her haircut will be done in 35 minutes. At what time will it be done?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "3:40",
+          "mirror": true
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "time-after"
+    },
+    "givens": {
+      "steps": [
+        {
+          "minutes": 35
+        }
+      ]
+    },
+    "facts": [
+      "The clock is seen in a mirror",
+      "The haircut will be done in 35 minutes"
+    ],
+    "options": [
+      {
+        "text": "4:15"
+      },
+      {
+        "text": "8:55"
+      },
+      {
+        "text": "3:15"
+      },
+      {
+        "text": "3:05"
+      },
+      {
+        "text": "3:40"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "misread-hands",
+        "text": "A mirror swaps left and right."
+      },
+      {
+        "trap": "past-sixty",
+        "text": "The long hand passes twelve: a new hour."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "The haircut ends later, not earlier."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The haircut still takes some minutes."
+      }
+    ],
+    "solution": "A mirror swaps left and right, so turn the clock the right way round. The long hand points at the 8. The short hand is between the 3 and the 4. So the time now is 3:40. 20 minutes later it is 4:00, and 35 − 20 = 15. 15 minutes after 4:00 is 4:15. The haircut will be done at 4:15.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "3:40"
+        },
+        {
+          "time": "4:00"
+        },
+        {
+          "time": "4:15"
+        }
+      ]
+    },
+    "unknown": "The time when the haircut is done.",
+    "leading_question": "On which side of a real clock is the 3, and on which side is it in the mirror?",
+    "simpler_case": "A toy clock has no numbers on its face. In a mirror it looks like 10:00. What will the real toy clock show 20 minutes from now?",
+    "techniques": [
+      "draw",
+      "through-the-hour"
+    ],
+    "leak_phrases": [
+      "4:15",
+      "quarter past 4",
+      "quarter past four"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "18c05f396543baed1140f6c1510b3f2e849b64549473be58dce0ed4e0265e0f4",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "0e4c1076b0cd9d4582b366a4a3884658398537112e344f56fe8cdff990fec6d2",
+        "note": "the simpler case's answer: 2:20"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "0e4c1076b0cd9d4582b366a4a3884658398537112e344f56fe8cdff990fec6d2",
+        "note": "chose A, the key is A: The digits are mirrored: the long hand is on the 8 and the short hand is between 3 and 4, so it is 3:40. 35 minutes later it is 4:15.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "0e4c1076b0cd9d4582b366a4a3884658398537112e344f56fe8cdff990fec6d2",
+        "note": "original; tone: ok; The common type of a clock in a mirror; the time on over the hour, the numbers and the story are its own. The idea names the hairdresser's mirror as a story, no example uses it."
+      }
+    }
+  },
+  {
+    "id": "clocks-panda-flies-to-zoo",
+    "topic": "clocks",
+    "difficulty": 3,
+    "statement": "A plane takes a baby panda from our town to a zoo in a far town. The clocks there are 4 hours ahead of the clocks here. The plane leaves at 9:35 in the morning by the clocks here. The flight takes 5 hours 50 minutes. What do the clocks in the far town show when the plane lands?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:35"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "time-after"
+    },
+    "givens": {
+      "steps": [
+        {
+          "hours": 5,
+          "minutes": 50
+        },
+        {
+          "hours": 4
+        }
+      ]
+    },
+    "facts": [
+      "The clocks in the far town are 4 hours ahead",
+      "The plane leaves at 9:35 by the clocks here",
+      "The flight takes 5 hours 50 minutes"
+    ],
+    "options": [
+      {
+        "text": "3:25"
+      },
+      {
+        "text": "11:25"
+      },
+      {
+        "text": "6:25"
+      },
+      {
+        "text": "1:35"
+      },
+      {
+        "text": "7:25"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Now find what the far town's clocks show."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Clocks that are ahead show a later time."
+      },
+      {
+        "trap": "past-sixty",
+        "text": "The minutes pass a whole hour: count it."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The flight itself takes time as well."
+      },
+      null
+    ],
+    "solution": "First use only the clocks here. 5 hours after 9:35 is 2:35. 25 minutes later it is 3:00, and 50 − 25 = 25. So the plane lands at 3:25 by the clocks here. The clocks in the far town are 4 hours ahead, so they show a later time. 4 hours after 3:25 is 7:25. They show 7:25.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:35"
+        },
+        {
+          "time": "2:35"
+        },
+        {
+          "time": "3:25"
+        },
+        {
+          "time": "7:25"
+        }
+      ]
+    },
+    "unknown": "The time in the far town when the plane lands.",
+    "leading_question": "When the clocks here show 12:00, what do the clocks in the far town show?",
+    "simpler_case": "A boat sails from a village to an island. The clocks on the island are 1 hour ahead of the clocks in the village. The boat leaves at 7:20 by the village clocks and sails for 2 hours 10 minutes. What do the island clocks show when it comes in?",
+    "techniques": [
+      "through-the-hour",
+      "draw"
+    ],
+    "leak_phrases": [
+      "7:25"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "18c05f396543baed1140f6c1510b3f2e849b64549473be58dce0ed4e0265e0f4",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "65adfc0910a84ebdd7b0f3f4d08ed62e12b4403495f6aa8f374aa3b380becb5a",
+        "note": "the simpler case's answer: 10:30"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "65adfc0910a84ebdd7b0f3f4d08ed62e12b4403495f6aa8f374aa3b380becb5a",
+        "note": "chose E, the key is E: 9:35 and 5 h 50 min is 3:25 in the afternoon here; 4 hours ahead is 7:25.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "65adfc0910a84ebdd7b0f3f4d08ed62e12b4403495f6aa8f374aa3b380becb5a",
+        "note": "original; tone: ok; The common type of two towns whose clocks differ; the idea's example asks how long the flight is, this asks the time at landing, with other numbers."
+      }
+    }
+  },
+  {
+    "id": "clocks-ship-cabin-apart",
+    "topic": "clocks",
+    "difficulty": 4,
+    "statement": "Two old clocks hang in the cabin of a ship. One gains 8 minutes each hour. The other loses 12 minutes each hour. Kemi sets both of them right at 11:45 in the morning. What is the real time when the two clocks are first 1 hour 20 minutes apart?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "11:45"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "drift-gap",
+      "want": "time"
+    },
+    "givens": {
+      "off": [
+        8,
+        -12
+      ],
+      "apart": 80
+    },
+    "facts": [
+      "One clock gains 8 minutes each hour",
+      "The other clock loses 12 minutes each hour",
+      "Both are set right at 11:45"
+    ],
+    "options": [
+      {
+        "text": "9:45"
+      },
+      {
+        "text": "3:45"
+      },
+      {
+        "text": "5:45"
+      },
+      {
+        "text": "7:45"
+      },
+      {
+        "text": "1:05"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Both clocks go wrong, not just one."
+      },
+      null,
+      {
+        "trap": "hour-as-hundred",
+        "text": "An hour has sixty minutes, not a hundred."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "One goes ahead, the other falls behind."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is the gap, not the time gone."
+      }
+    ],
+    "solution": "In one hour the first clock goes 8 minutes ahead of the real time, and the second falls 12 minutes behind it. So the two clocks move 8 + 12 = 20 minutes apart each hour. 1 hour 20 minutes is 60 + 20 = 80 minutes. 80 ÷ 20 = 4, so it takes 4 hours. 1 hour after 11:45 is 12:45, and 3 more hours make it 3:45. The real time is 3:45.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "3:45",
+          "label": "Real"
+        },
+        {
+          "time": "4:17",
+          "label": "Fast"
+        },
+        {
+          "time": "2:57",
+          "label": "Slow"
+        }
+      ]
+    },
+    "unknown": "The real time when the clocks are 1 hour 20 minutes apart.",
+    "leading_question": "Which of the two clocks goes ahead of the real time, and which falls behind it?",
+    "simpler_case": "Two toy clocks are set right at 1:00. One gains 2 minutes each hour. The other loses 3 minutes each hour. What is the real time when they are first 15 minutes apart?",
+    "techniques": [
+      "make-a-table",
+      "count-in-steps"
+    ],
+    "leak_phrases": [
+      "3:45",
+      "quarter to 4",
+      "quarter to four",
+      "4 hours",
+      "four hours"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "18c05f396543baed1140f6c1510b3f2e849b64549473be58dce0ed4e0265e0f4",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a3483aa4a02c4f7f5c7a832d9187998147588e7c1d596a19f71f15acaf77c334",
+        "note": "the simpler case's answer: 4:00"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a3483aa4a02c4f7f5c7a832d9187998147588e7c1d596a19f71f15acaf77c334",
+        "note": "chose B, the key is B: The clocks move apart by 8 + 12 = 20 minutes each hour; 80 minutes take 4 hours, and 11:45 and 4 hours is 3:45.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "a3483aa4a02c4f7f5c7a832d9187998147588e7c1d596a19f71f15acaf77c334",
+        "note": "original; tone: ok; The common textbook type of a fast and a slow clock drifting apart; other rates and another gap than the idea's text, and it asks the time over noon."
+      }
+    }
+  },
+  {
+    "id": "clocks-tower-seen-from-park",
+    "topic": "clocks",
+    "difficulty": 5,
+    "statement": "The clock on a tower loses 8 minutes each hour. Femi climbs up and sets it right at 9:00 in the morning. In the afternoon of the same day, he looks up at it from the park. The picture shows what the tower clock shows then. What is the real time?",
+    "scene": {
+      "kind": "clock",
+      "face": "ticks",
+      "clocks": [
+        {
+          "time": "3:30"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "drift",
+      "want": "true"
+    },
+    "givens": {
+      "loses": 8,
+      "set": "9:00"
+    },
+    "facts": [
+      "The tower clock loses 8 minutes each hour",
+      "It is set right at 9:00 in the morning"
+    ],
+    "options": [
+      {
+        "text": "4:22"
+      },
+      {
+        "text": "3:38"
+      },
+      {
+        "text": "4:30"
+      },
+      {
+        "text": "4:26"
+      },
+      {
+        "text": "2:38"
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "The tower's hours are not real hours."
+      },
+      {
+        "trap": "drift-once",
+        "text": "It loses minutes in every hour, not once."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "It goes slow in the last part too."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "A slow clock is behind the real time."
+      }
+    ],
+    "solution": "Make a table of the real time and the tower clock. At 4:00, after 7 hours, the tower clock has lost 7 × 8 = 56 minutes, so it shows 3:04. At 5:00 it has lost 8 × 8 = 64 minutes, so it shows 3:56. The picture shows 3:30, so the real time is between 4:00 and 5:00. In one real hour the hands of the tower clock go only 60 − 8 = 52 minutes. From 3:04 to 3:30 is 26 minutes, and that is half of 52. So half an hour has gone since 4:00. The real time is 4:30.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "4:00",
+          "label": "Real"
+        },
+        {
+          "time": "3:04",
+          "label": "Tower"
+        },
+        {
+          "time": "4:30",
+          "label": "Real"
+        },
+        {
+          "time": "3:30",
+          "label": "Tower"
+        }
+      ]
+    },
+    "unknown": "The real time when Femi looks up from the park.",
+    "leading_question": "What does the tower clock show when it is really 10:00, one hour after it was right?",
+    "simpler_case": "A desk clock loses 10 minutes each hour. Rosa sets it right at 1:00. Now, on the same afternoon, it shows 5:10. What is the real time?",
+    "techniques": [
+      "make-a-table"
+    ],
+    "leak_phrases": [
+      "4:30",
+      "half past 4",
+      "half past four"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "18c05f396543baed1140f6c1510b3f2e849b64549473be58dce0ed4e0265e0f4",
+      "date": "2026-12-25"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "9003a2cfb58c8042a163d3f5bc6bfc05f690d84c5576bca9abd3613b1cd8c12c",
+        "note": "the simpler case's answer: 6:00"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "9003a2cfb58c8042a163d3f5bc6bfc05f690d84c5576bca9abd3613b1cd8c12c",
+        "note": "chose C, the key is C: The tower clock shows 3:30, so it went 6 h 30 min = 390 minutes. It goes 52 minutes in each real hour: 7 hours give 364, and the 26 left are half an hour. 9:00 and 7 h 30 min is 4:30.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-25",
+        "digest": "9003a2cfb58c8042a163d3f5bc6bfc05f690d84c5576bca9abd3613b1cd8c12c",
+        "note": "original; tone: ok; Near in type to the idea's kitchen clock, as a reference task may be: also a half hour back from a face of marks, but the clock loses, so the step goes the other way, and the numbers and the story differ."
+      }
+    }
+  }
+]

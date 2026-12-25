@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-cake-with-three-layers
+statement:
+  - text: There is a cake of sticks on the birthday table, and it has three layers. First count the small squares. Then count the bigger squares, each made of 4 small ones. They may lie over each other. How many squares does the cake have altogether?
+  - picture: pictures/matchsticks-cake-with-three-layers.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 2 matches end to end from (1, 0) to (3, 0); 4 matches end to end from (0, 1) to (4, 1); 4 matches end to end from (0, 2) to (4, 2); 4 matches end to end from (0, 3) to (4, 3). Standing upright: 2 matches end to end from (0, 1) to (0, 3); 3 matches end to end from (1, 0) to (1, 3); 3 matches end to end from (2, 0) to (2, 3); 3 matches end to end from (3, 0) to (3, 3); 2 matches end to end from (4, 1) to (4, 3)."
+    width: 240
+    height: 190
+givens:
+  - Bigger squares are made of 4 small ones.
+  - Squares may lie over each other.
+unknown: How many squares of both sizes the cake holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "10"
+              trap: only-small
+              text: Now add the squares made of several.
+            - value: "13"
+              trap: missed-case
+              text: Can a bigger square reach the top layer?
+            - value: "15"
+              trap: wrong-shape
+              text: Does every bigger shape have four equal sides?
+            - value: "18"
+              trap: double-count
+              text: Start each bigger square at another corner.
+    simpler_case: A small window has 2 rows of 2 square panes. A big square made of all the panes counts too. How many squares are there altogether?
+leading_question: Which layers can a square made of 4 small ones lie in?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - fourteen
+  - "14 squares"
+  - "10 + 4"
+solution:
+  - text: "The top layer has 2 small squares, and the two layers under it have 4 each: 2 + 4 + 4 = 10. Now the squares made of 4 small ones. In the two lower layers such a square has 3 places from left to right. One more stands in the middle: its upper half is the top layer. That is 3 + 1 = 4. A square made of 9 small ones does not fit, for the top layer is only 2 squares wide. 10 + 4 = 14 squares."
+  - picture: pictures/matchsticks-cake-with-three-layers-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 4 matches end to end from (0, 1) to (4, 1); one match from (0, 2) to (1, 2); one match from (3, 2) to (4, 2); 4 matches end to end from (0, 3) to (4, 3). Standing upright: 2 matches end to end from (0, 1) to (0, 3); one match from (1, 2) to (1, 3); 3 matches end to end from (2, 0) to (2, 3); one match from (3, 2) to (3, 3); 2 matches end to end from (4, 1) to (4, 3). Coloured matches: a green one from (1, 0) to (2, 0); a green one from (2, 0) to (3, 0); a green one from (1, 2) to (2, 2); a green one from (2, 2) to (3, 2); a green one from (1, 0) to (1, 1); a green one from (3, 0) to (3, 1); a green one from (1, 1) to (1, 2); a green one from (3, 1) to (3, 2)."
+    width: 240
+    height: 190
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 1

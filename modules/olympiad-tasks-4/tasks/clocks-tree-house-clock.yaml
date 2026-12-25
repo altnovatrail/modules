@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-tree-house-clock
+statement:
+  - text: "At 9:00 in the morning, Kofi hangs a clock in his tree house. It is right then, but it gains 10 minutes each hour. Now it is the afternoon of the same day. The picture shows what this clock says now. What is the real time?"
+  - picture: pictures/clocks-tree-house-clock.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 2, the hour hand is between 5 and 6.
+    width: 196
+    height: 202
+givens:
+  - "The clock is right at 9:00 in the morning"
+  - It gains 10 minutes each hour
+  - It is the afternoon of the same day
+unknown: The real time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4:00"
+          - "3:50"
+          - "5:00"
+          - "6:20"
+          - "4:40"
+        check:
+          kind: choice
+          key: "4:00"
+          trap_values:
+            - value: "3:50"
+              trap: stopped-early
+              text: This clock's own hours are not real hours.
+            - value: "5:00"
+              trap: drift-once
+              text: It gains minutes in every hour, not once.
+            - value: "6:20"
+              trap: reversed-relation
+              text: A clock that gains is ahead.
+            - value: "4:40"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+    simpler_case: "The clock inside a robot gains 20 minutes each hour. It is right at 1:00 in the afternoon. Later, on the same evening, the robot's clock shows 9:00. What is the real time?"
+leading_question: "When this clock shows 10:10 in the morning, what is the real time?"
+techniques:
+  - make-a-table
+leak_phrases:
+  - "real time is 4:00"
+  - "4 o'clock"
+  - "7 hours"
+  - seven hours
+solution:
+  - text: "Make a table of the real time and what this clock shows. At 12:00, after 3 hours, it is 3 × 10 = 30 minutes fast and shows 12:30. At 3:00, after 6 hours, it is 60 minutes fast and shows 4:00. At 4:00, after 7 hours, it is 70 minutes fast. 70 minutes is 1 hour 10 minutes, so it shows 5:10. That is the time in the picture. The real time is 4:00."
+  - picture: pictures/clocks-tree-house-clock-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 12, the hour hand points at 3. Clock Tree: the minute hand points at 12, the hour hand points at 4. Clock Real: the minute hand points at 12, the hour hand points at 4. Clock Tree: the minute hand points at 2, the hour hand is between 5 and 6."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 3

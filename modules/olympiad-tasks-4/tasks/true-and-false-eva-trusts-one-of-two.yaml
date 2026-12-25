@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-eva-trusts-one-of-two
+statement:
+  - text: Eva, Olu and Nia play a game. Each of them always tells the truth or always lies. Eva says that Olu tells the truth, or Nia does, or both of them do. Olu says that Eva tells the truth. Nia says that Olu lies. Who tells the truth?
+givens:
+  - Each child always tells the truth or always lies.
+  - Eva says that Olu tells the truth, or Nia does, or both.
+  - Olu says that Eva tells the truth.
+  - Nia says that Olu lies.
+unknown: Which of the three children tell the truth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Eva
+          - Nia
+          - Olu and Nia
+          - Nobody
+          - Eva and Olu
+        check:
+          kind: choice
+          key: Eva and Olu
+          trap_values:
+            - value: Eva
+              trap: one-clue-only
+              text: Now look at what Olu says about Eva.
+            - value: Nia
+              trap: and-for-or
+              text: "Would Eva's sentence with \"or\" be false then?"
+            - value: Olu and Nia
+              trap: trusted-a-liar
+              text: Can Olu and Nia both be right?
+            - value: Nobody
+              trap: rule-unchecked
+              text: Then would Nia's words be false?
+    simpler_case: Max and Leo each always tell the truth or always lie. Max says that he lies, or Leo lies, or both of them do. Leo says nothing. Who tells the truth?
+leading_question: Suppose Olu lies. What do you know about Eva then?
+techniques:
+  - suppose-and-check
+leak_phrases:
+  - Eva and Olu tell the truth
+  - Eva and Olu are knights
+  - only Nia lies
+  - Nia is the liar
+solution:
+  - text: "The picture calls a child who tells the truth a knight. Olu says that Eva tells the truth. If Olu is right, both of them tell the truth. If Olu lies, Eva lies too. Suppose they both lie. Then Nia says a true thing about Olu, so Nia tells the truth. But Eva says that Olu or Nia tells the truth, and one part is enough. So Eva's words would be true, and a liar cannot say them. So Eva and Olu do not lie. Nia says that Olu lies, and that is false, so Nia lies. Check Eva's words: Olu tells the truth, so her \"or\" is true. Eva and Olu tell the truth."
+  - picture: pictures/true-and-false-eva-trusts-one-of-two-solution.png
+    alt: "3 people in a row, left to right: Eva, a child; Olu, a child; Nia, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Eva says: \"Olu or Nia is a knight.\" Olu says: \"Eva is a knight.\" Nia says: \"Olu is a liar.\""
+    width: 423
+    height: 252
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 2

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-game-level-above-thousand
+statement:
+  - text: The cards show how many points you get for each of the first four levels of a game. The levels go on in the same way. How many points do you get for the first level that gives more than 1000 points?
+  - picture: pictures/patterns-game-level-above-thousand.png
+    alt: "4 things in a row, from left to right: a card \"7\", a card \"14\", a card \"28\", a card \"56\"."
+    width: 286
+    height: 76
+givens:
+  - The cards show the first four levels.
+  - The levels go on in the same way.
+  - one level gives more than 1000 points
+unknown: The points for the first level above 1000 points.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1792"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "9"
+              trap: answered-other-question
+              text: That is which level, not its points.
+            - value: "896"
+              trap: off-by-one
+              text: Is that level really above the number?
+            - value: "1008"
+              trap: wrong-rule
+              text: Do the points grow by equal steps?
+            - value: "3584"
+              trap: off-by-one
+              text: Is there an earlier level that fits?
+    simpler_case: Rio writes 1, 3, 9, 27 and goes on in the same way. What is the first number above 100 that he writes?
+leading_question: How many points more does each card show than the card before it?
+techniques:
+  - make-a-table
+  - look-for-pattern
+leak_phrases:
+  - "1792 points"
+  - one thousand seven hundred and ninety-two
+solution:
+  - text: "7 + 7 = 14, 14 + 14 = 28 and 28 + 28 = 56, so each level gives twice as many points as the one before. Go on: level 5 gives 2 × 56 = 112, level 6 gives 224, level 7 gives 448 and level 8 gives 2 × 448 = 896 points. That is still less than 1000. Level 9 gives 2 × 896 = 1792 points. It is the first level above 1000."
+  - picture: pictures/patterns-game-level-above-thousand-solution.png
+    alt: "7 things in a row, from left to right: a card \"28\" (3), a card \"56\" (4), a card \"112\" (5), a card \"224\" (6), a card \"448\" (7), a card \"896\" (8), a card \"1792\" (9)."
+    width: 456
+    height: 108
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 3

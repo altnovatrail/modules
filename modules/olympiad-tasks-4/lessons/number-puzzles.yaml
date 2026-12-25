@@ -1,0 +1,349 @@
+# The lesson of the topic number-puzzles of grade 4, written by hand in the form of grade 3's: the
+# Riddle on a cross of five circles whose lines make unlike sums, the Key and the Fork on a triangle
+# of six circles, all of the widget kind sums, the four tasks of On your own, Recognize over cards
+# of the kind cards, then the Box on the Riddle's cross again. The child picks a number in the
+# tutor's panel, rings circles and cards by taps, sees a card tried on the triangle, and fills four
+# circles by the widget's own taps — a circle, then a card —; the program judges each step by its
+# expected marks, by the widget's state or by the option picked, at once and with no AI; the pen is
+# the child's own and nothing reads it. The Key lays one scene for its five steps, so the rings of
+# its third step stay on the corners; its scene takes no choice of a card, so a tap on a card with
+# no circle chosen plays nothing there and the state its last step expects holds none. The empty
+# triangle has six fillings, all with the same three cards in its corners: the last step's view lays
+# the cards of two middles, as the scene's goal tries them, and one filling is left. The first two
+# steps of the Key show the cards though the fourth rings them: the child adds them up. The scenes
+# of sums are those of the lesson among the vectors of the kind in the release of widgets the module
+# pins, and modules' gate proves the key of each scene by its kind solver.
+id: number-puzzles
+title: "Numbers against lines"
+skills: [number-puzzles]
+class: fill-the-figure
+technique: all-against-lines
+for_adult:
+  idea: "Add up all the cards: each one is counted once. Add up all the sides: a corner is on two sides, so its card is counted twice. What the sides have too much is the corners together. Then find cards that make this much, and see that the others fit."
+  drawing:
+    text: "Draw a triangle of six circles and ring its corners. The cards 2, 4, 6, 8, 10 and 12 make 42. Three sides of 24 make 72. 72 − 42 = 30: the corners are 8, 10 and 12."
+  ask:
+    - "How much do all the cards make? And all the sides?"
+    - "Which places are on two lines?"
+    - "Do the cards that are left fit?"
+  mistakes:
+    - mistake: "Shares the cards by the sides: 33 ÷ 3 = 11"
+      say: "“On how many sides is a corner?”"
+    - mistake: "Makes one side right and stops: 3, 8 and 4 make 15, but the bottom side needs 4 again"
+      say: "“And the other sides?”"
+    - mistake: "Fills one side as it comes: 2, 12 and 10, with the 2 in a corner"
+      say: "“And the other side with the 2?”"
+    - mistake: "Stops half-way, at 72 for the sides or 30 for the corners"
+      say: "“What does the question ask?”"
+    - mistake: "Loses a ten: 24 + 24 + 24 as 62"
+      say: "“How much do the ones make?”"
+  avoid:
+    - "lay a card for the child"
+    - "say that the corners are counted twice"
+    - "say the answer"
+  game: "Write the numbers 1 to 6 on scraps of paper. Lay a triangle with three on each side, so that each side makes 9. Then try 10, 11 and 12: other numbers come to the corners each time."
+  praise: "The way, not the answer — “You added everything up before you laid a card.”"
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              sums: {row: 16, column: 18}
+            box: [2, 4, 6, 8, 10]
+            once: true
+            goal: {value: slot-3}
+          key: 4
+        key:
+          scene:
+            magic:
+              shape: triangle
+              side: 3
+              slots: [null, null, null, null, null, null]
+              sum: 24
+            box: [2, 4, 6, 8, 10, 12]
+            once: true
+            choose: false
+            goal: {fill: {slot-2: 2, slot-4: 4}}
+          key: [10, 2, 12, 4, 8, 6]
+        fork:
+          scene:
+            magic:
+              shape: triangle
+              side: 3
+              slots: ["?", 8, null, 7, null, null]
+              sum: 15
+            box: [3, 4, 5, 6]
+            once: true
+            goal: {value: slot-1}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Maya lays five cards on a cross, one in each circle. The row makes 16, and the column 18. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card you think goes in the circle with the question mark."
+            lines: ["Maya’s cross is still empty. The row must make 16, and the column 18. Which card goes in the middle? Just guess — there is no score for this one."]
+            leading_question: "Which lines go through the question mark?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-3]}}
+          - stage: key
+            role: record
+            statement:
+              - text: "Maya puts cards 2, 4, 6, 8, 10 and 12 in six circles. Each side makes 24. Which cards go in the corners?"
+            instruction: "Add up all six cards. Pick the number in the tutor’s panel."
+            lines: ["Every card goes in one circle. How much do all six cards make together?"]
+            leading_question: "Add them in pairs: 2 and 12, 4 and 10, 6 and 8. How much is each pair?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            fork:
+              options:
+                - text: "24"
+                  feedback: "24 is one side, and a side has three cards. Here add all six."
+                - text: "32"
+                  feedback: "That is ten too few. 2 and 12 make 14, and there are three such pairs."
+                - text: "42"
+                  right: true
+                  feedback: "42! 2 and 12, 4 and 10, 6 and 8 — three pairs of 14."
+                - text: "52"
+                  feedback: "That is ten too many. There are three pairs of 14. Count again."
+          - stage: key
+            role: record
+            statement:
+              - text: "Maya puts cards 2, 4, 6, 8, 10 and 12 in six circles. Each side makes 24. Which cards go in the corners?"
+            instruction: "Add up the three sides. Pick the number in the tutor’s panel."
+            lines: ["Now the sides. There are three, and each makes 24. How much do the three sides make together?"]
+            leading_question: "One side is 24, and two sides are 48."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-right, line-bottom, line-left]}}
+            fork:
+              options:
+                - text: "42"
+                  trap: true
+                  feedback: "42 is the cards, each counted once. Here count by the sides: 24, another 24 and another 24."
+                - text: "48"
+                  feedback: "48 is two sides. The triangle has three."
+                - text: "72"
+                  right: true
+                  feedback: "72! But the cards make only 42. So the sides count some cards more than once."
+                - text: "96"
+                  feedback: "96 is four sides. Count the sides of the triangle."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Maya puts cards 2, 4, 6, 8, 10 and 12 in six circles. Each side makes 24. Which cards go in the corners?"
+            instruction: "Tap every circle that is on two sides."
+            lines: ["72 is more than 42, so some circles are counted twice. Which circles are on two sides at once?"]
+            leading_question: "Trace the right side, then the bottom side. Which circle do you meet twice?"
+            praise: "Yes — the three corners. Each corner is on two sides, so its card is counted twice."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-right]}}
+            marks:
+              tap: loop
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5, slot-6]
+              places:
+                - {place: slot-1, mark: loop}
+                - {place: slot-3, mark: loop}
+                - {place: slot-5, mark: loop}
+              wrong:
+                - {place: slot-2, mark: loop, text: "That circle is only on the right side. Which circles are on two sides?"}
+                - {place: slot-4, mark: loop, text: "That circle is only on the bottom side. Which circles are on two sides?"}
+                - {place: slot-6, mark: loop, text: "That circle is only on the left side. Which circles are on two sides?"}
+              otherwise: "There are more circles like that. Where do two sides meet?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Maya puts cards 2, 4, 6, 8, 10 and 12 in six circles. Each side makes 24. Which cards go in the corners?"
+            instruction: "Tap the three cards that go in the corners."
+            lines: ["The sides make 72, and the cards make 42. The extra comes from the three corner cards. Which cards are they?"]
+            leading_question: "How much more is 72 than 42? Which three cards make that much together?"
+            praise: "8, 10 and 12! They make 30 — just the extra that the sides have."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            marks:
+              tap: loop
+              tap_on: [box-2, box-4, box-6, box-8, box-10, box-12]
+              places:
+                - {place: slot-1, mark: loop}
+                - {place: slot-3, mark: loop}
+                - {place: slot-5, mark: loop}
+                - {place: box-8, mark: loop}
+                - {place: box-10, mark: loop}
+                - {place: box-12, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, text: "2 with the two largest cards, 10 and 12, makes only 24. How much do the corners need?"}
+                - {place: box-4, mark: loop, text: "4 with the two largest cards, 10 and 12, makes only 26. How much do the corners need?"}
+                - {place: box-6, mark: loop, text: "6 with the two largest cards, 10 and 12, makes only 28. How much do the corners need?"}
+              otherwise: "You need three cards, one for each corner. How much more is 72 than 42?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Maya puts cards 2, 4, 6, 8, 10 and 12 in six circles. Each side makes 24. Which cards go in the corners?"
+            instruction: "Fill the empty circles: tap a circle, then a card."
+            lines: ["The corner cards are 8, 10 and 12. The 2 and the 4 are in their places. Fill the rest, so that each side makes 24."]
+            leading_question: "The right side has 2 already. Which two corner cards make the other 22?"
+            praise: "It all adds up! 10, 2, 12 make 24. 12, 4, 8 make 24. And 8, 6, 10 make 24."
+            view: {scene: key, moves: [{fill: {at: slot-2, number: 2}}, {fill: {at: slot-4, number: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [line-right]}}
+            state:
+              state: {filled: {slot-1: 10, slot-2: 2, slot-3: 12, slot-4: 4, slot-5: 8, slot-6: 6}, chosen: null}
+              wrong:
+                - state: {filled: {slot-2: 2, slot-4: 4}, chosen: null}
+                  text: "Tap an empty circle, then a card under the triangle."
+                - state: {filled: {slot-1: 10, slot-2: 2, slot-3: 12, slot-4: 4}, chosen: null}
+                  text: "The right side is ready: 10, 2 and 12. Now the bottom side: 12, 4 and how much more?"
+                - state: {filled: {slot-1: 10, slot-2: 2, slot-3: 12, slot-4: 4, slot-5: 8}, chosen: null}
+                  text: "Two sides are ready. The left one is waiting: 10, 8 and which card?"
+                - state: {filled: {slot-1: 12, slot-2: 2, slot-3: 10, slot-4: 4}, chosen: null}
+                  text: "The right side makes 24, but the bottom one does not: 10 and 4 need 10 more. Swap 10 and 12."
+                - state: {filled: {slot-1: 12, slot-2: 2, slot-3: 10, slot-4: 4, slot-5: 8}, chosen: null}
+                  text: "The right side makes 24, but the bottom one does not: 10 and 4 need 10 more. Swap 10 and 12."
+                - state: {filled: {slot-1: 12, slot-2: 2, slot-3: 10, slot-4: 4, slot-5: 8, slot-6: 6}, chosen: null}
+                  text: "The right side makes 24, but the bottom one does not: 10 and 4 need 10 more. Swap 10 and 12."
+                - state: {filled: {slot-1: 10, slot-2: 2, slot-3: 12, slot-4: 4, slot-5: 6, slot-6: 8}, chosen: null}
+                  text: "The bottom side makes 22: 12, 4 and 6. Swap 6 and 8."
+              otherwise: "Keep the 2 and the 4 in their places. Begin with the right side: 2 and two corner cards. To empty a circle, tap it, then tap the same number again."
+          - stage: fork
+            statement:
+              - text: "Now the cards are 3 to 8. Each side makes 15. The 7 and the 8 are in place. Which card is at the top?"
+            instruction: "Try the cards in the tutor’s panel."
+            lines: ["Pick a card for the top circle. It goes in, and the other circles are filled after it. Does every side make 15?"]
+            leading_question: "The right side has 8 already. How much is left for its two corners?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-right]}}
+            fork:
+              options:
+                - text: "3"
+                  move: {suppose: {at: slot-1, number: 3}}
+                  trap: true
+                  feedback: "With 3, the right side works: 3, 8 and 4. But the bottom side needs 4 again, and there is only one 4."
+                - text: "4"
+                  move: {suppose: {at: slot-1, number: 4}}
+                  right: true
+                  feedback: "With 4, every side makes 15! On the right 4, 8, 3, at the bottom 3, 7, 5, on the left 5, 6, 4."
+                - text: "5"
+                  move: {suppose: {at: slot-1, number: 5}}
+                  feedback: "5 and 8 make 13 already. The right side needs a 2, and there is no such card."
+          - stage: fork
+            statement:
+              - text: "Now the cards are 3 to 8. Each side makes 15. The 7 and the 8 are in place. Which card is at the top?"
+            instruction: "Add up the corners without trying. Choose in the tutor’s panel."
+            lines: ["4 fits. Now without trying: the cards make 33, and the three sides make 45. How much do the three corners make together?"]
+            leading_question: "The sides count each corner twice, and every other card once."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-1, slot-3, slot-5]}}
+            fork:
+              options:
+                - text: "11"
+                  trap: true
+                  feedback: "33 ÷ 3 = 11 puts every card on one side only. But a corner is on two sides."
+                - text: "12"
+                  right: true
+                  feedback: "12! The bottom side has 7, so its two corners make 8. That leaves 4 for the top — with no trying at all."
+                - text: "15"
+                  feedback: "15 is one side. Compare all three sides with all the cards."
+  - task: number-puzzles-sums-rows-of-plum-trees
+  - task: number-puzzles-sums-goats-on-two-paths
+  - task: number-puzzles-sums-flags-round-a-field
+  - task: number-puzzles-sums-ten-boxes-of-buttons
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values:
+                  - {id: number-puzzles, label: "Numbers against lines"}
+                  - {id: rows-and-columns, label: "Magic squares"}
+                  - {id: shape-sums, label: "Two rows, two shapes"}
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "In a magic square, one corner is 8 and the middle is 11. Which number is in the opposite corner?", signs: {class: rows-and-columns}}
+                  - {id: th1, text: "The cards 2 to 9 go round a square, three on each side. Every side makes 16. How much do the four corners make?", signs: {class: number-puzzles}}
+                  - {id: th2, text: "Two circles and a star make 26. Two circles and three stars make 42. What is a star?", signs: {class: shape-sums}}
+            choose: {}
+            goal: {signs: {sign: class, is: number-puzzles}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a figure where all the numbers are told, and so is what every side makes."
+            praise: "Yes! All the numbers are told, so are the sides, and each corner is on two sides."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - state: {chosen: [th0]}
+                  text: "Nobody tells all the numbers there, nor what a line makes. It is from the lesson “Magic squares”."
+                - state: {chosen: [th2]}
+                  text: "The shapes hide numbers there, and one row is taken off the other. It is from the lesson “Two rows, two shapes”."
+              otherwise: "Look again: which one tells all the numbers and what each side makes?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              sums: {row: 16, column: 18}
+            box: [2, 4, 6, 8, 10]
+            once: true
+            goal: {value: slot-3}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Maya lays five cards on a cross, one in each circle. The row makes 16, and the column 18. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card that goes in the circle with the question mark."
+            lines: ["The riddle’s cross again! Now no guessing: put all the cards against both lines. Which card is in the middle?"]
+            leading_question: "The five cards make 30. How much do the row and the column make together?"
+            praise: "4! The row is 2, 4 and 10, and the column is 6, 4 and 8."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-row, line-column]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-2, box-4, box-6, box-8, box-10]
+              places:
+                - {place: box-4, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, trap: true, text: "With 2 in the middle, 4 and 10 finish the row. But 6 and 8 make only 16 in the column."}
+                - {place: box-6, mark: loop, trap: true, text: "With 6 in the middle, 2 and 8 finish the row. But 4 and 10 make 20 in the column."}
+                - {place: box-8, mark: loop, trap: true, text: "With 8 in the middle, 2 and 6 finish the row. But 4 and 10 make 22 in the column."}
+                - {place: box-10, mark: loop, trap: true, text: "With 10 in the middle, 2 and 4 finish the row. But 6 and 8 make 24 in the column."}
+              otherwise: "Take what the cards make away from what the two lines make."
+          - stage: box
+            statement:
+              - text: "Maya lays five cards on a cross, one in each circle. The row makes 16, and the column 18. Which card goes in the circle with the question mark?"
+            instruction: "Choose the reason in the tutor’s panel."
+            lines: ["Why 4? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "30 ÷ 2 = 15: each line gets 15"
+                  trap: true
+                  feedback: "15 counts every card once. But the middle card is in the row and in the column."
+                - text: "34 − 30 = 4: the middle is counted twice"
+                  right: true
+                  feedback: "That’s it: the lines make 34, the cards 30. The extra is the card they share."
+                - text: "With 4 the row makes 16"
+                  trap: true
+                  feedback: "With 6 the row makes 16 too, but the column does not fit. One line is not enough."
+                - text: "My grown-up already knows why"
+                  right: true
+                  feedback: "That’s it: the lines make 34, the cards 30. The extra is the card they share."

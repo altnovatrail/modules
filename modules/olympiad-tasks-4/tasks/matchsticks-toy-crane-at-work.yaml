@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-toy-crane-at-work
+statement:
+  - text: Ravi drives a toy crane that can lift sticks. In front of it lies a false sum, laid with sticks. The crane lifts two of them and sets both down in other places. Now the sum is true, and it still has three numbers of two digits each. Which sum has the crane made?
+  - picture: pictures/matchsticks-toy-crane-at-work.png
+    alt: "Matches laid out as 51 − 44 = 37, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 5: top, upper left, middle, lower right, bottom; 1: upper right, lower right; −: one match across; 4: upper left, upper right, middle, lower right; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 3: top, upper right, middle, lower right, bottom; 7: top, upper right, lower right."
+    width: 600
+    height: 140
+givens:
+  - Two sticks move.
+  - There are still three numbers of two digits.
+unknown: The true sum that two moved sticks make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "91 − 44 = 47"
+          - "81 − 44 = 37"
+          - "91 − 44 = 51"
+          - "51 − 14 = 37"
+          - "61 − 44 = 21"
+        check:
+          kind: choice
+          key: "91 − 44 = 47"
+          trap_values:
+            - value: "81 − 44 = 37"
+              trap: wrong-number-moved
+              text: The first digit got sticks. From where?
+            - value: "91 − 44 = 51"
+              trap: half-checked
+              text: Two sticks moved. Is the sum true now?
+            - value: "51 − 14 = 37"
+              trap: wrong-number-moved
+              text: Two sticks left. Where do they lie now?
+            - value: "61 − 44 = 21"
+              trap: half-checked
+              text: The sticks fit. Now work it out.
+    simpler_case: "Una laid 2 − 6 = 1 with sticks, but it is false. She moves two sticks to other places. The signs stay, and there are still three numbers of one digit. Which true sum does she get?"
+leading_question: "What is 51 − 44, and is the number on the right larger or smaller than that?"
+techniques:
+  - spare-stick-first
+  - list-in-order
+  - try
+leak_phrases:
+  - "91 − 44"
+  - "44 = 47"
+  - "51 becomes 91"
+  - "37 becomes 47"
+solution:
+  - text: "51 − 44 = 7, but the sum says 37. The left side is far too small, so make the first number larger. A 5 with one more stick, at the upper right, is a 9. Then 91 − 44 = 47. So the number on the right must be 47, not 37. A 3 has five sticks and a 4 has four. The bottom stick of the 3 goes to the 5. Its top stick moves to the upper left, and the 3 is a 4. That is two sticks. 91 − 44 = 47 is true."
+  - picture: pictures/matchsticks-toy-crane-at-work-solution.png
+    alt: "Matches laid out as 91 − 44 = 47, each digit made of matches as on a digital clock. The matches of each symbol, from the left — 9: top, upper left, upper right, middle, lower right, bottom; 1: upper right, lower right; −: one match across; 4: upper left, upper right, middle, lower right; 4: upper left, upper right, middle, lower right; =: two matches across, one above the other; 4: upper left, upper right, middle, lower right; 7: top, upper right, lower right. Coloured matches: red at the upper right of the 9, the 1st symbol; red at the upper left of the 4, the 7th symbol. Empty places drawn dashed, with no match in them: the top of the 4, the 7th symbol; the bottom of the 4, the 7th symbol."
+    width: 600
+    height: 140
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 3

@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/games.tasks.json:
+# edit the source and build again, never this file.
+id: games-gems-box-of-58
+statement:
+  - text: A toy treasure box holds 58 gems. Esme and Tariq take gems out of it in turn, 1, 2 or 3 at a time. Whoever takes the last gem wins. Esme starts, and both play as well as they can. How many gems must she take on her first turn to be sure to win?
+givens:
+  - The box holds 58 gems
+  - Each turn takes 1, 2 or 3 gems
+  - Whoever takes the last gem wins
+  - Esme starts
+unknown: How many gems Esme must take on her first turn.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - gem
+            - gems
+          trap_values:
+            - value: "1"
+              trap: own-turn-only
+              text: Think of what both take, not one player.
+            - value: "3"
+              trap: greedy-move
+              text: What can Tariq do with the rest?
+            - value: "4"
+              trap: ignored-condition
+              text: How many gems may one turn take?
+            - value: "56"
+              trap: answered-other-question
+              text: Is that taken, or left in the box?
+    simpler_case: Vic and Suri take 1 or 2 pegs from a bag in turn. Whoever takes the last peg wins, and both play as well as they can. The bag holds 13 pegs, and Vic starts. How many pegs must he leave in the bag to be sure to win?
+leading_question: "Think of the end of the game: with how many gems left can a player win in one turn?"
+techniques:
+  - leave-a-bad-number
+  - look-for-pattern
+  - work-backwards
+leak_phrases:
+  - "2 gems"
+  - two gems
+  - leave 56
+  - shared equally by 4
+solution:
+  - text: "Begin at the end of the game. If 1, 2 or 3 gems are left, the player whose turn it is takes them all. From 4 every move leaves 3, 2 or 1, so 4 is a bad number to have on your turn. Whatever one player takes, the other can take enough to make 4 together. So 8, 12, 16 and every other number that can be shared equally by 4 are bad too. The largest such number below 58 is 56, because 56 ÷ 4 = 14. Esme takes 58 − 56 = 2 gems and leaves 56 to Tariq. Then she makes it 4 together in every round, and so she takes the last gem. If she takes 1 or 3 first, Tariq can take 1 or 3 and leave 56 or 52 to her. Esme must take 2 gems."
+  - picture: pictures/games-gems-box-of-58-solution.png
+    alt: A pile of 4 gems. A move takes 1, 2 or 3 gems from the pile. Whoever takes the last gem wins. Tariq and Esme take turns; Tariq moves first.
+    width: 404
+    height: 183
+skills:
+  primary:
+    - games
+band: grade-4
+difficulty: 3

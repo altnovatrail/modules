@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/views.reference.json:
+# edit the source and build again, never this file.
+id: views-puzzle-card-fewest
+statement:
+  - text: A puzzle card shows one building of cubes from the front, from the left and from above. In the picture from above, the front is at the bottom. The filled squares hold cubes, and the other squares are empty. Every cube lies on the table or on another cube. Anouk wants to build it with as few cubes as she can. How many cubes does she need?
+  - picture: pictures/views-puzzle-card-fewest.png
+    alt: "Views of a building of cubes: from the front, columns 2, 4, 3 and 1 squares high, from left to right; from the left, columns 3, 4 and 2 squares high, from left to right; from above, 3 rows of squares from the back to the front, from left to right, 1 for a filled square and 0 for an empty one: 0, 1, 0, 1; 1, 1, 1, 0; 1, 0, 1, 1."
+    width: 387
+    height: 150
+givens:
+  - The filled squares from above hold cubes
+  - The other squares are empty
+  - Every cube lies on the table or on a cube
+  - She uses as few cubes as she can
+unknown: The fewest cubes that fit all three pictures.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          units:
+            - cube
+            - cubes
+          trap_values:
+            - value: "8"
+              trap: stopped-early
+              text: Some of the stacks must be higher.
+            - value: "14"
+              trap: missed-case
+              text: Now check the picture from the left.
+            - value: "15"
+              trap: wrong-side-view
+              text: In the left picture, the back comes first.
+            - value: "20"
+              trap: double-count
+              text: One stack can serve two pictures at once.
+    simpler_case: Lior stacks boxes on 2 rows of 2 squares, and no square is empty. From the front, the left column looks 3 boxes high and the right one 2. From the left, the back row looks 3 boxes high and the front row 2. What is the smallest number of boxes he can use?
+leading_question: On which filled square can the highest stack stand?
+techniques:
+  - draw
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - "16 cubes"
+  - sixteen cubes
+  - needs 16
+solution:
+  - text: "The front picture says how high the columns are, from left to right: 2, 4, 3 and 1. The left picture says how high the rows are, from the back to the front: 3, 4 and 2. From above, 8 squares are filled, so put 1 cube on each: 8 cubes. The second column and the middle row must both be 4 high. One stack where they meet does both: 3 more cubes. The back row must be 3 high. It has cubes only in the second and the fourth column, and the fourth column is just 1 high. So its stack of 3 is in the second column: 2 more. The third column must be 3 high. Its square in the back row is empty, and the front row is just 2 high. So its stack of 3 is in the middle row: 2 more. The first column and the front row must both be 2 high. One stack where they meet does both: 1 more. 8 + 3 + 2 + 2 + 1 = 16. Each of these cubes is needed, so fewer cannot do. Anouk needs 16 cubes."
+  - picture: pictures/views-puzzle-card-fewest-solution.png
+    alt: "The plan of a building of purple cubes, the front at the bottom: a grid of 3 rows of 4 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 0, 3, 0, 1; 1, 4, 3, 0; 2, 0, 1, 1. Beside it, views of it: from the front, columns 2, 4, 3 and 1 squares high, from left to right; from the left, columns 3, 4 and 2 squares high, from left to right."
+    width: 263
+    height: 351
+skills:
+  primary:
+    - views
+band: grade-4
+difficulty: 5

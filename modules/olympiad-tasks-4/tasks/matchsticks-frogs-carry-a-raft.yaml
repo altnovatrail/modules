@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/matchsticks.tasks.json:
+# edit the source and build again, never this file.
+id: matchsticks-frogs-carry-a-raft
+statement:
+  - text: Esme's paper frogs have a raft of sticks, and one corner of it is missing. The frogs want to build a hut, so they carry sticks away from the raft. Exactly 2 whole squares, small or big, must be left at the end. The frogs want to carry as few sticks as they can. How many sticks do they carry away?
+  - picture: pictures/matchsticks-frogs-carry-a-raft.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 2 matches end to end from (0, 0) to (2, 0); 3 matches end to end from (0, 1) to (3, 1); 3 matches end to end from (0, 2) to (3, 2); 3 matches end to end from (0, 3) to (3, 3). Standing upright: 3 matches end to end from (0, 0) to (0, 3); 3 matches end to end from (1, 0) to (1, 3); 3 matches end to end from (2, 0) to (2, 3); 2 matches end to end from (3, 1) to (3, 3)."
+    width: 190
+    height: 190
+givens:
+  - Exactly 2 whole squares are left.
+  - The squares may be small or big.
+unknown: The fewest sticks to take so that 2 whole squares are left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - stick
+            - sticks
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: Which squares still have all their sides?
+            - value: "9"
+              trap: double-count
+              text: One stick can break more than one square.
+            - value: "4"
+              trap: first-found-not-best
+              text: This works. Can they carry fewer?
+            - value: "6"
+              trap: double-count
+              text: Two small squares can share one stick.
+    simpler_case: Kit lays a row of 16 squares with sticks. Two squares side by side have one stick between them. He wants exactly 2 whole squares to be left. What is the fewest sticks he can take?
+leading_question: How many small squares does the raft have, and how many of them must go?
+techniques:
+  - mark-off
+  - count-in-order
+  - act-it-out
+leak_phrases:
+  - three sticks
+  - "3 sticks"
+solution:
+  - text: The raft has 8 small squares and 3 big ones, each made of 4 small ones. One stick is a side of two small squares at most. Two sticks break 4 small squares at most, and 4 are still whole. That is too many, so the frogs need 3 sticks or more. To leave only 2 small squares, 3 sticks must break two each. First they take the stick between the left square of the top row and the square under it. Next they take the stick between the middle square and the right square of the middle row. Last they take the stick between the left square and the middle square of the bottom row. That breaks 6 small squares, and every big square has lost a side. 2 small squares are left, so they carry away 3 sticks.
+  - picture: pictures/matchsticks-frogs-carry-a-raft-solution.png
+    alt: "Matches on a square grid of points, each match one step long between two neighbouring points. Places are (across, down), in steps from the top left point. Lying across: 2 matches end to end from (0, 0) to (2, 0); 2 matches end to end from (1, 1) to (3, 1); 3 matches end to end from (0, 2) to (3, 2); 3 matches end to end from (0, 3) to (3, 3). Standing upright: 3 matches end to end from (0, 0) to (0, 3); 2 matches end to end from (1, 0) to (1, 2); one match from (2, 0) to (2, 1); one match from (2, 2) to (2, 3); 2 matches end to end from (3, 1) to (3, 3). Empty places drawn dashed, with no match in them: from (0, 1) to (1, 1); from (2, 1) to (2, 2); from (1, 2) to (1, 3)."
+    width: 190
+    height: 190
+skills:
+  primary:
+    - matchsticks
+band: grade-4
+difficulty: 3

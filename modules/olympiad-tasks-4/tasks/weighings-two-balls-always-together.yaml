@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-two-balls-always-together
+statement:
+  - text: Hugo's box holds 9 balls, marked A to I. One ball is a little lighter, and the other eight weigh the same. Hugo has used the balance two times. The picture shows what he saw. Which ball is the lighter one?
+  - picture: pictures/weighings-two-balls-always-together.png
+    alt: "2 balances. Balance 1: on the left pan 1 purple ball B, 1 purple ball E and 1 purple ball F, on the right pan 1 purple ball A, 1 purple ball C and 1 purple ball D; the left pan is lower. Balance 2: on the left pan 1 purple ball A, 1 purple ball B and 1 purple ball G, on the right pan 1 purple ball C, 1 purple ball D and 1 purple ball H; the left pan is lower."
+    width: 401
+    height: 456
+givens:
+  - "9 balls, A to I"
+  - one ball is a little lighter
+  - the other eight weigh the same
+unknown: Whether the two weighings show which ball is the lighter one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Purple ball C
+          - Purple ball D
+          - It cannot be told
+          - Purple ball A
+          - Purple ball H
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Purple ball C
+              trap: missed-case
+              text: Could another ball do just the same?
+            - value: Purple ball D
+              trap: missed-case
+              text: Did any ball always lie beside it?
+            - value: Purple ball A
+              trap: misread-balance
+              text: Is its pan the higher one both times?
+            - value: Purple ball H
+              trap: stopped-early
+              text: Where is that ball in the first weighing?
+    simpler_case: One of four pencils is a little heavier than the others. The red and the blue pencil lie on the lower pan, and the green and the white one on the higher pan. Mae has seen only this weighing. Which two pencils can still be the heavier one?
+leading_question: Which balls lie on the higher pan in the first weighing, and which in the second?
+techniques:
+  - mark-off
+leak_phrases:
+  - C or D
+  - C and D
+  - nothing tells them apart
+solution:
+  - text: The lighter ball makes its pan go up. In weighing 1 the right pan is higher, so the lighter ball is A, C or D. In weighing 2 the right pan is higher again, so it is C, D or H. Both C and D are there both times. They always lay on the same pan, so nothing tells them apart. It can be C, and it can be D. To find out, Hugo would have to weigh C against D. The picture shows one way that could come out. For now it cannot be told.
+  - picture: pictures/weighings-two-balls-always-together-solution.png
+    alt: "A balance: on the left pan 1 purple ball C, on the right pan 1 purple ball D; the left pan is lower."
+    width: 212
+    height: 204
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 3

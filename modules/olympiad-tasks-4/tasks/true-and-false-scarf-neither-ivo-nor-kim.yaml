@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-scarf-neither-ivo-nor-kim
+statement:
+  - text: Four friends dress up for a play. Who has the scarf?
+  - picture: pictures/true-and-false-scarf-neither-ivo-nor-kim.png
+    alt: "4 people in a row, left to right: Mae, a girl; Ivo, a boy; Kim, a girl; Lou, a boy. One of them has the scarf. Exactly one of them tells the truth. Mae says: \"Neither Ivo nor Kim has the scarf.\" Ivo says: \"Lou has the scarf.\" Kim says: \"I have the scarf.\" Lou says: \"I do not have the scarf.\""
+    width: 424
+    height: 328
+unknown: Who has the scarf.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Mae
+          - Ivo
+          - Kim
+          - Lou
+          - It cannot be told
+        check:
+          kind: choice
+          key: Ivo
+          trap_values:
+            - value: Mae
+              trap: rule-unchecked
+              text: Then Mae and Lou would both be right.
+            - value: Kim
+              trap: trusted-a-liar
+              text: Kim says so. Now listen to Lou too.
+            - value: Lou
+              trap: rule-unchecked
+              text: Then Mae and Ivo would both be right.
+            - value: It cannot be told
+              trap: wrong-denial
+              text: "If \"neither\" is false, who can have it?"
+    simpler_case: Zoe, Max or Ana has a ball. Only one of the three tells the truth. Zoe says that Max has the ball. Max says that he does not have it. Ana says that she does not have it. Who has the ball?
+leading_question: Ivo and Lou both talk about Lou. Can they both be right?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Ivo has the scarf
+  - the scarf is with Ivo
+  - only Lou tells the truth
+solution:
+  - text: "Ivo says that Lou has the scarf, and Lou says that he does not have it. These are opposite things, so one of these two boys tells the truth. Only one of the four tells the truth, so Mae and Kim are lying. Mae says that neither Ivo nor Kim has the scarf. That is false, so Ivo or Kim has it. Kim says that she has it. That is false too, so Kim does not have it. So Ivo has the scarf. Check it: Ivo's words about Lou are false, and only Lou tells the truth. Ivo has the scarf."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 2

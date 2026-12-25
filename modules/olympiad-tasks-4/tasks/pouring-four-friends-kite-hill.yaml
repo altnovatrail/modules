@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-four-friends-kite-hill
+statement:
+  - text: Four friends want to fly kites on a hill across the river, and each of them can row. The big picture shows where they stood at first. The list below it shows the four crossings they have made since then. Who is on the left bank now?
+  - picture: pictures/pouring-four-friends-kite-hill.png
+    alt: "A river with two banks. On the left bank: Rosa (a girl), Olu (a boy), Wren (a girl) and Cem (a boy). Nobody is on the right bank. A boat that holds 2 is at the left bank. Anyone can row, and the boat never crosses empty. The crossings so far: crossing 1 takes Rosa and Olu to the right bank; crossing 2 takes Rosa to the left bank; crossing 3 takes Rosa and Wren to the right bank; crossing 4 takes Olu to the left bank."
+    width: 424
+    height: 428
+givens:
+  - The picture shows where the friends stood at first
+  - The list shows the crossings made since then
+unknown: Who is on the left bank after the four crossings.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Olu and Cem
+          - Cem
+          - Rosa and Wren
+          - Wren and Cem
+          - Olu
+        check:
+          kind: choice
+          key: Olu and Cem
+          trap_values:
+            - value: Cem
+              trap: stopped-early
+              text: One more crossing comes after that.
+            - value: Rosa and Wren
+              trap: ignored-condition
+              text: Which bank does the question ask about?
+            - value: Wren and Cem
+              trap: stopped-early
+              text: That was after the first crossing only.
+            - value: Olu
+              trap: ignored-condition
+              text: Has everybody been in the boat yet?
+    simpler_case: Kit, Mae, Ned and Jo are in the kitchen. Kit and Mae go to the garden. Then Kit comes back to the kitchen. Then Ned goes to the garden. Who is in the kitchen now?
+leading_question: In which direction does the boat go in each crossing of the list?
+techniques:
+  - log-moves
+  - act-it-out
+leak_phrases:
+  - Olu and Cem
+  - Cem and Olu
+  - Olu is back
+solution:
+  - text: Write down who is on the left bank after every crossing. At first all four are there. In crossing 1 Rosa and Olu go over, so Wren and Cem are on the left bank. In crossing 2 Rosa comes back, so Rosa, Wren and Cem are there. In crossing 3 Rosa and Wren go over, and only Cem is left. In crossing 4 Olu comes back to him. So Olu and Cem are on the left bank now.
+  - picture: pictures/pouring-four-friends-kite-hill-solution.png
+    alt: "A river with two banks. On the left bank: Olu (a boy) and Cem (a boy). On the right bank: Rosa (a girl) and Wren (a girl). A boat that holds 2 is at the left bank. Anyone can row, and the boat never crosses empty."
+    width: 424
+    height: 202
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 1

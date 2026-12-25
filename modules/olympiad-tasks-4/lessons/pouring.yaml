@@ -1,0 +1,355 @@
+# The lesson of the topic pouring of grade 4, written by hand in the form of grade 3's: the Riddle on
+# three friends and a boat for two, told on the widget kind cards, for no tap on a river chooses a
+# number; the Key on a bear and three rabbits and the Fork on five friends and a boat for three, both
+# of the widget kind moves in its mode of a boat; the four tasks of On your own, then Recognize over
+# cards of tasks and the Box on the Riddle's river. The step it adds is that a boat does not come back
+# by itself: before anybody leaves, the child asks who will row it back, and counts the way back as a
+# crossing. The program judges the river by the widget's state at Check, by how many of each sort are
+# over there and where the boat is, never by the way that led there or by which rabbit went; and the
+# other steps by the option picked in the tutor's panel, with no AI; the pen is the child's own and
+# nothing reads it. The Key's steps each open on the crossings of the steps before, so a child who
+# wandered still counts the shortest way in the last of them, by the numbers of the lines, for the log
+# shows its last lines alone. The Fork tells its two ways whole, and a pick lays one into its own log;
+# it has no goal, as it takes no move. The scenes are those of the lesson among the vectors of the
+# kinds moves and cards in the release of widgets the module pins, and modules' gate proves each key by
+# the kind solver.
+id: pouring
+title: Who brings the boat back?
+skills: [pouring]
+class: pour-and-measure
+technique: log-moves
+for_adult:
+  idea: "A boat does not come back by itself, and a way back is a crossing too. So those go first who leave somebody light over there to row it back. After every crossing write who is on each bank and where the boat is. If a line comes twice, those crossings gained nothing."
+  drawing:
+    text: "Draw two banks with a wave between them for the river, and write an entry for every crossing. Three friends and a boat for two: 3 ~ 0 → 1 ~ 2 → 2 ~ 1 → 0 ~ 3. The first entry is the start and is no crossing."
+  ask:
+    - "Who will bring the boat back?"
+    - "Who is over there now?"
+    - "Has this line been there before?"
+    - "Is every seat taken?"
+  mistakes:
+    - mistake: "Counts only the trips over"
+      say: "“How did the boat get here again?”"
+    - mistake: "Sends the heavy one first"
+      say: "“Who is over there to row it back?”"
+    - mistake: "Stops while somebody still waits"
+      say: "“Who is on this bank?”"
+    - mistake: "Counts the start as a crossing"
+      say: "“Who was in the boat in this line?”"
+    - mistake: "Takes the first way that works"
+      say: "“What if others go first?”"
+  avoid:
+    - "say who goes first"
+    - "count the lines for the child"
+    - "hurry the child: a wasted crossing is a line of the log too"
+  game: "Draw a river and take a small box for a boat. A big toy crosses alone, small ones two at a time. Bring them all over, moving the boat only with somebody in it. Then add one more small toy and guess how many crossings it adds."
+  praise: "The thought, not the answer — “You first looked for who would row back.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - {id: says, label: guess, values: [{id: two, label: "2 times"}, {id: three, label: "3 times"}, {id: four, label: "4 times"}]}
+            groups:
+              - id: times
+                cards:
+                  - {id: two, text: "2 times", signs: {says: two}}
+                  - {id: three, text: "3 times", signs: {says: three}}
+                  - {id: four, text: "4 times", signs: {says: four}}
+            choose: {}
+            goal: {signs: {sign: says, is: three}}
+          key: [three]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Three friends want to cross a river, and their boat holds two. They can all row. How many times must the boat cross the river?"
+            instruction: "Tap your guess."
+            lines: ["There is music over the river, and one small boat on this side. How many times will it cross? Just guess — there is no score."]
+            leading_question: "Try it with three buttons and a matchbox. What happens to the boat after the first trip?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            boat:
+              seats: 2
+              riders:
+                - {id: bear, picture: bear, takes: 2}
+                - {id: rabbit, picture: rabbit, count: 3}
+            moves: [cross]
+            log: 4
+            goal: {across: true}
+          key: 7
+        fork:
+          scene:
+            boat:
+              seats: 3
+              riders:
+                - {id: friend, picture: [girl, boy], count: 5}
+            ways:
+              - {id: alone, label: "Three go, then two", moves: [{cross: {friend: 3}}, {cross: {}}, {cross: {friend: 2}}]}
+              - {id: back, label: "One comes back", moves: [{cross: {friend: 3}}, {cross: {friend: 1}}, {cross: {friend: 3}}]}
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "Who goes first? Pick in the tutor’s panel."
+            lines: ["The bear would like to go first. Is that a good start? Pick, and look at the river."]
+            leading_question: "Look at the far bank after the first crossing. The others need the boat too."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [far]}}
+            fork:
+              options:
+                - text: "The bear"
+                  move: {cross: {bear: 1}}
+                  trap: true
+                  feedback: "Only the bear is over there, so the bear has to row back. Then nothing has changed."
+                - text: "One rabbit"
+                  move: {cross: {rabbit: 1}}
+                  feedback: "It can row the boat back. But then nobody is left over there."
+                - text: "Two rabbits"
+                  right: true
+                  feedback: "Yes! One can row back, and the other stays over there."
+          - stage: key
+            role: record
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "Take two rabbits over: tap them, then “Cross”."
+            lines: ["Two rabbits go first. Tap them, then “Cross”: each crossing writes a line in the log."]
+            leading_question: "A tap puts a rabbit in the boat. How many of them does it hold?"
+            praise: "Two rabbits are over there. And where is the boat now?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [rider-rabbit-1, rider-rabbit-2, rider-rabbit-3]}}
+            state:
+              goal: {stands: {far: {rabbit: 2}, boat: far}}
+              key: 1
+              state: {far: {bear: 0, rabbit: 2}, boat: far}
+              wrong:
+                - {state: {far: {bear: 0, rabbit: 0}, boat: near}, text: "Tap a rabbit, and it sits in the boat. Tap one more, then “Cross”."}
+                - {state: {far: {bear: 0, rabbit: 1}, boat: far}, text: "Only one rabbit is over there. Tap “Start again” and take two at once."}
+                - {state: {far: {bear: 1, rabbit: 0}, boat: far}, text: "The bear is over there alone and has to row back. Tap “Start again”."}
+                - {state: {far: {bear: 0, rabbit: 1}, boat: near}, text: "You are ahead: the boat is back already! Tap “Start again” and make one crossing."}
+              otherwise: "Tap “Start again”. Take two rabbits over in one crossing."
+          - stage: key
+            role: notice
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "The boat is over there. Get it back here for the bear."
+            lines: ["The bear is waiting, and a boat does not come back by itself. Who rows it back? Tap, then “Cross”."]
+            leading_question: "Who is over there now, and can row?"
+            praise: "The boat is back, and one rabbit stayed over there. We will need it!"
+            view: {scene: key, moves: [{cross: {rabbit: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [far]}}
+            state:
+              goal: {stands: {far: {rabbit: 1}, boat: near}}
+              key: 2
+              state: {far: {bear: 0, rabbit: 1}, boat: near}
+              wrong:
+                - {state: {far: {bear: 0, rabbit: 2}, boat: far}, text: "The boat is still over there. Tap who rows back, then “Cross”."}
+                - {state: {far: {bear: 0, rabbit: 0}, boat: near}, text: "Both came back, and all is as in line 0. Tap “Start again” and send one."}
+                - {state: {far: {bear: 1, rabbit: 1}, boat: far}, text: "You are ahead! Tap “Undo” until the bear is on the near bank again."}
+              otherwise: "Tap “Start again”. One rabbit rows back, and that is all for now."
+          - stage: key
+            role: try
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "Now take the bear over, and get the boat back here."
+            lines: ["Take the bear over: this time it stays there. And who rows the boat back to the rabbits?"]
+            leading_question: "The bear needs the whole boat. And who has been over there since the first crossing?"
+            praise: "The bear is over there, and the boat is here again. So are all the rabbits!"
+            view: {scene: key, moves: [{cross: {rabbit: 2}}, {cross: {rabbit: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [rider-bear-1]}}
+            state:
+              goal: {stands: {far: {bear: 1}, boat: near}}
+              key: 4
+              state: {far: {bear: 1, rabbit: 0}, boat: near}
+              wrong:
+                - {state: {far: {bear: 0, rabbit: 1}, boat: near}, text: "The bear must be over there, and the boat here. Take the bear over first."}
+                - {state: {far: {bear: 1, rabbit: 1}, boat: far}, text: "The bear is over there! But the boat is there too. Who can row it back?"}
+                - {state: {far: {bear: 0, rabbit: 0}, boat: near}, text: "Now nobody is over there to row back. Tap “Start again”: the bear goes now."}
+                - {state: {far: {bear: 1, rabbit: 2}, boat: far}, text: "The rabbits cross in the next step. Tap “Start again”: the bear goes, a rabbit rows back."}
+                - {state: {far: {bear: 1, rabbit: 1}, boat: near}, text: "The rabbits cross in the next step. Tap “Start again”: the bear goes, a rabbit rows back."}
+                - {state: {far: {bear: 1, rabbit: 2}, boat: near}, text: "The rabbits cross in the next step. Tap “Start again”: the bear goes, a rabbit rows back."}
+                - {state: {far: {bear: 1, rabbit: 3}, boat: far}, text: "All are over there: that is the next step! Tap “Start again”: the bear goes, a rabbit rows back."}
+              otherwise: "Tap “Start again”. The bear goes over, then the rabbit from over there rows back."
+          - stage: key
+            role: record
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "Now take all three rabbits over."
+            lines: ["Three rabbits are here, and the boat holds two. Take them all over: you know what to do!"]
+            leading_question: "Send two. Then somebody must come for the last one."
+            praise: "Everybody is over there, and there was a rower every time!"
+            view: {scene: key, moves: [{cross: {rabbit: 2}}, {cross: {rabbit: 1}}, {cross: {bear: 1}}, {cross: {rabbit: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [near]}}
+            state:
+              state: {far: {bear: 1, rabbit: 3}, boat: far}
+              wrong:
+                - {state: {far: {bear: 1, rabbit: 0}, boat: near}, text: "Three rabbits are here with the boat. Tap two of them, then “Cross”."}
+                - {state: {far: {bear: 1, rabbit: 2}, boat: far}, text: "One rabbit is still here, and the boat is over there. Who brings it back?"}
+                - {state: {far: {bear: 1, rabbit: 1}, boat: near}, text: "Two rabbits are here with the boat. Both fit in."}
+                - {state: {far: {bear: 1, rabbit: 1}, boat: far}, text: "One rabbit went alone. Tap “Start again” and send two at once."}
+                - {state: {far: {bear: 0, rabbit: 0}, boat: near}, text: "The bear is here again, and all is as at the start. Tap “Start again”: only rabbits row now."}
+                - {state: {far: {bear: 1, rabbit: 2}, boat: near}, text: "All were over there, and one rabbit came back. Tap “Undo” once."}
+              otherwise: "Look at the near bank: who is still there? Everybody must be over there."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A bear and three rabbits want to cross a river. The boat holds the bear alone, or one or two rabbits. They can all row. What is the fewest crossings, there and back?"
+            instruction: "How many crossings is that in all? Pick in the tutor’s panel."
+            lines: ["All four are over there. How many times did the boat cross the river?"]
+            leading_question: "The log shows its last lines, and each is one crossing, there or back. Look at their numbers."
+            view: {scene: key, moves: [{cross: {rabbit: 2}}, {cross: {rabbit: 1}}, {cross: {bear: 1}}, {cross: {rabbit: 1}}, {cross: {rabbit: 2}}, {cross: {rabbit: 1}}, {cross: {rabbit: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [log]}}
+            fork:
+              options:
+                - text: "4"
+                  trap: true
+                  feedback: "That is only the trips over there. A trip back is a crossing too."
+                - text: "6"
+                  feedback: "Two rabbits crossed at the very end, in the last line. What is its number?"
+                - text: "7"
+                  right: true
+                  feedback: "7! Four lines to get the bear over, and three more for the rabbits."
+                - text: "8"
+                  feedback: "The start is no crossing: nobody had crossed yet. What number does the last line have?"
+          - stage: fork
+            statement:
+              - text: "Now five friends want to cross, and their boat holds three. They can all row. What is the fewest crossings?"
+            instruction: "Which way has the fewest crossings? Pick in the tutor’s panel."
+            lines: ["Pick a way, and it writes its log. Read every line: which way has the fewest crossings?"]
+            leading_question: "After the first trip, three are over there and two are here. Where is the boat?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [boat]}}
+            fork:
+              options:
+                - text: "Three go, then the other two"
+                  move: {lay: alone}
+                  trap: true
+                  feedback: "Look at the red line: nobody is in the boat! A boat does not come back by itself."
+                - text: "Three go, one comes back, three go"
+                  move: {lay: back}
+                  right: true
+                  feedback: "All five are over, and there was a rower every time. Now compare the logs."
+                - text: "Two go, one comes back, and so on"
+                  feedback: "That works, but on each trip over a seat stays empty. Is there a shorter way?"
+          - stage: fork
+            statement:
+              - text: "Now five friends want to cross, and their boat holds three. They can all row. What is the fewest crossings?"
+            instruction: "What is the fewest crossings? Pick in the tutor’s panel."
+            lines: ["Two logs, side by side. What is the fewest crossings that can really happen?"]
+            leading_question: "Somebody must row on every crossing. Is there a rower in every line?"
+            view: {scene: fork, moves: [{lay: alone}, {lay: back}]}
+            hint: {handle: highlight, arguments: {parts: [way-alone, way-back]}}
+            fork:
+              options:
+                - text: "2"
+                  trap: true
+                  feedback: "In that log the boat comes back with nobody in it. Who rows it?"
+                - text: "3"
+                  right: true
+                  feedback: "3! Three go, one comes back, three go. The way back is a crossing too."
+                - text: "4"
+                  feedback: "Line 0 is the start: nobody has crossed yet. Count from line 1."
+                - text: "5"
+                  feedback: "5 is how many friends there are. Count the crossings in the log."
+  - task: pouring-moves-penguin-raft
+  - task: pouring-moves-camel-sheep
+  - task: pouring-moves-cows-pigs
+  - task: pouring-moves-panda-monkey
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - {id: class, label: class, values: [{id: alternation, label: "What never changes"}, {id: pouring, label: "Who brings the boat back?"}, {id: working-backwards, label: "Back from the end"}]}
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A boat starts at the left bank and crosses a river 15 times. On which bank is it now?", signs: {class: alternation}}
+                  - {id: th1, text: "Six foxes have a boat for two, and they can all row. What is the fewest crossings for them all?", signs: {class: pouring}}
+                  - {id: th2, text: "At each of two stops half of the people got off a boat. Then 4 were left. How many were there at first?", signs: {class: working-backwards}}
+            choose: {}
+            goal: {signs: {sign: class, is: pouring}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "There is a boat in all three. In which one must somebody row it back for the others?"
+            praise: "Yes! The boat is too small for all of them, and somebody must row it back."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "Only odd or even matters there. It is “What never changes”."}
+                - {state: {chosen: [th2]}, text: "That one starts from what is left. It is “Back from the end”."}
+              otherwise: "Look again: where must somebody row the boat back?"
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            boat:
+              seats: 2
+              riders:
+                - {id: friend, picture: [girl, boy], count: 3}
+            moves: [cross]
+            log: 3
+            goal: {across: true}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Three friends want to cross a river, and their boat holds two. They can all row. A trip back is a crossing too."
+            instruction: "Take all three over."
+            lines: ["The riddle again, and now the boat is yours! Take everybody over, and look at the log."]
+            leading_question: "How many can go first? And who comes for the last one?"
+            praise: "All three are over there!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [boat]}}
+            state:
+              state: {far: {friend: 3}, boat: far}
+              wrong:
+                - {state: {far: {friend: 0}, boat: near}, text: "Tap two friends, and they sit in the boat. Then tap “Cross”."}
+                - {state: {far: {friend: 2}, boat: far}, text: "One friend is still here, and the boat is over there. Who brings it back?"}
+                - {state: {far: {friend: 1}, boat: near}, text: "Two friends are here with the boat. Both fit in."}
+                - {state: {far: {friend: 1}, boat: far}, text: "One went alone and has to row back. Tap “Start again” and send two at once."}
+                - {state: {far: {friend: 2}, boat: near}, text: "All were over there, and one came back. Tap “Undo” once."}
+              otherwise: "Look at the near bank: who is still there?"
+          - stage: box
+            statement:
+              - text: "Three friends want to cross a river, and their boat holds two. They can all row. A trip back is a crossing too."
+            instruction: "Choose why in the tutor’s panel."
+            lines: ["All three are over: 3 crossings. Why can’t it be 2? Tell your grown-up — or choose the reason."]
+            leading_question: "How many can go first? And who comes for the last one?"
+            view: {scene: box, moves: [{cross: {friend: 2}}, {cross: {friend: 1}}, {cross: {friend: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [boat]}}
+            fork:
+              options:
+                - text: "Somebody has to row back for the last one"
+                  right: true
+                  feedback: "That’s it: a boat does not come back by itself, and the way back is a crossing too."
+                - text: "It can: two go, and then the last one"
+                  trap: true
+                  feedback: "The boat is over there with the two. How does the last one get it?"
+                - text: "Three friends, so three crossings"
+                  feedback: "Five friends with a boat for three needed 3 as well. It is not the number of friends."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: a boat does not come back by itself, and the way back is a crossing too."

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-numbered-stepping-stones
+statement:
+  - text: A garden path has a number on each stepping stone. The cards show the first six stones. The numbers make two rows in one, and the two rows take turns. Each row goes on in its own way. What number is on the 11th stone?
+  - picture: pictures/patterns-numbered-stepping-stones.png
+    alt: "6 things in a row, from left to right: a card \"10\", a card \"3\", a card \"16\", a card \"12\", a card \"22\", a card \"21\"."
+    width: 420
+    height: 76
+givens:
+  - The cards show the first six stones.
+  - Two rows take turns.
+  - Each row goes on in its own way.
+unknown: The number on the 11th stone.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "40"
+          trap_values:
+            - value: "34"
+              trap: off-by-one
+              text: That row has one more step to go.
+            - value: "46"
+              trap: off-by-one
+              text: That goes one step too far.
+            - value: "51"
+              trap: two-rows-as-one
+              text: Which row does the last card belong to?
+            - value: "70"
+              trap: two-rows-as-one
+              text: Only every second stone is in that row.
+    simpler_case: Ola writes 1, 50, 3, 60, 5, 70 and goes on in the same way. These are two rows that take turns. What is the 9th number she writes?
+leading_question: Is the 11th stone in the same row as the 1st stone or the 2nd stone?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+leak_phrases:
+  - number 40
+  - forty
+solution:
+  - text: "Stones 1, 3 and 5 make one row: 10, 16, 22. Stones 2, 4 and 6 make the other row: 3, 12, 21. Stone 11 has an odd place, so it is in the row of stones 1, 3 and 5. That row grows by 6 each time. Stone 7 has 22 + 6 = 28, stone 9 has 28 + 6 = 34, and stone 11 has 34 + 6 = 40."
+  - picture: pictures/patterns-numbered-stepping-stones-solution.png
+    alt: "6 things in a row, from left to right: a card \"10\" (1), a card \"16\" (3), a card \"22\" (5), a card \"28\" (7), a card \"34\" (9), a card \"40\" (11)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 2

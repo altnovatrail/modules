@@ -1,0 +1,77 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of ways, the twin of the topic's task enumeration-red-toy-car-plates, whose words it keeps:
+# the widget draws the four tiles and the first place they may take, and keeps the rows of the 4's
+# branch for the pen. It has no option and no move, so a touch on the sheet goes to the pen, and
+# nothing of the child's drawing is checked. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-red-toy-car-plates
+statement:
+  - text: "Tara makes number plates for her toy cars. Red cars get odd numbers and blue cars get even numbers. She has the digit tiles 0, 3, 4 and 7. For every plate she lays all four tiles side by side to make a four-digit number. How many different numbers can she make for the red cars?"
+givens:
+  - "The tiles are 0, 3, 4 and 7."
+  - "All four tiles make a four-digit number."
+  - "Red cars get odd numbers."
+unknown: "How many odd four-digit numbers the four tiles make."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      zero: {card: 0}
+      three: {card: 3}
+      four: {card: 4}
+      seven: {card: 7}
+    from: [zero, three, four, seven]
+    pick: 4
+    ways: lists
+    rules:
+      - {who: zero, is: not-at, place: left-end}
+      - {who: zero, is: not-at, place: right-end}
+      - {who: four, is: not-at, place: right-end}
+    grows: [four, four.zero, four.zero.three, four.zero.seven, four.three, four.three.zero, four.three.seven, four.seven, four.seven.zero, four.seven.three]
+    goal: {ways: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["12", "4", "18", "8", "6"]
+        check:
+          kind: choice
+          key: "8"
+          option_keys:
+            - {option: "12", key: 12}
+            - {option: "4", key: 4}
+            - {option: "18", key: 18}
+            - {option: "8", key: 8}
+            - {option: "6", key: 6}
+          trap_values:
+            - value: "12"
+              trap: leading-zero
+              text: "Which tile cannot stand first?"
+            - value: "4"
+              trap: stopped-early
+              text: "Another digit can stand last too."
+            - value: "18"
+              trap: ignored-condition
+              text: "Red cars get only odd numbers."
+            - value: "6"
+              trap: missed-case
+              text: "Some numbers are missing. List them in order."
+    simpler_case: "Lin puts the cards 0, 1 and 4 in a row to make a three-digit number. The number must be even. How many different numbers can she make?"
+leading_question: "Which places in the number have a rule?"
+techniques: [grow-a-tree, draw, list-in-order]
+class: count-the-ways
+leak_phrases:
+  - "8 numbers"
+  - "eight numbers"
+  - "4 + 4"
+solution:
+  - text: "An odd number from these tiles ends in 3 or in 7. First put the 3 last. The 0 cannot come first, so the 4 or the 7 comes first: 2 choices. The other two tiles fill the middle in 2 orders. That makes 2 × 2 = 4 numbers, and the picture shows them. Now put the 7 last. The 4 or the 3 comes first, and the middle again has 2 orders: 4 more numbers. 4 + 4 = 8 numbers for the red cars."
+  - picture: pictures/enumeration-red-toy-car-plates-solution.png
+    alt: 'A tree diagram growing to the left from "3" at the right; lines join each node to the nodes to the left of it. To the left of "3": "0", "4", "7". To the left of "0" in column 2: "4", "7". To the left of "4" in column 2: "0". To the left of "7" in column 2: "0". To the left of "4" in column 3: "7". To the left of "7" in column 3: "4". To the left of the first "0" from the top in column 3: "7". To the left of the second "0" from the top in column 3: "4".'
+    width: 338
+    height: 196
+skills: {primary: [enumeration]}
+band: grade-4
+difficulty: 3

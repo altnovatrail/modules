@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-four-towers-of-a-castle
+statement:
+  - text: A castle has a tower at each corner and four walls between the towers. The number on a wall tells how many bricks the two towers at its ends have together. The builder forgot to write down the bricks of each single tower. What number should the wall with the question mark have?
+  - picture: pictures/number-puzzles-four-towers-of-a-castle.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: empty, 4500, empty. The right side, from the top-right corner: empty, 4100, empty. The bottom side, from the bottom-right corner: empty, ?, empty. The left side, from the bottom-left corner: empty, 5000, empty."
+    width: 264
+    height: 264
+unknown: The number on the wall with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4600"
+          trap_values:
+            - value: "3600"
+              trap: wrong-part
+              text: Which towers did you count twice?
+            - value: "5600"
+              trap: missed-carry
+              text: Take away again and watch the thousands.
+            - value: "9100"
+              trap: stopped-early
+              text: That is all four towers together.
+            - value: "5400"
+              trap: wrong-part
+              text: Which two towers does each wall join?
+    simpler_case: Ada and Ben have 8 shells together. Cy and Di have 9 shells together. Ben and Cy have 7 shells together. How many shells do Ada and Di have together?
+leading_question: Which two towers stand at the ends of the wall with the question mark?
+techniques:
+  - all-against-lines
+leak_phrases:
+  - "4600"
+  - four thousand six hundred
+solution:
+  - text: "The left wall and the right wall join different towers. Together they count each of the four towers once: 5000 + 4100 = 9100 bricks. The top wall and the bottom wall also count each of the four towers once, so they make 9100 too. The top wall has 4500. So the bottom wall has 9100 − 4500 = 4600. The number on the wall with the question mark is 4600."
+  - picture: pictures/number-puzzles-four-towers-of-a-castle-solution.png
+    alt: "A square of 4 circles at its corners and 4 boxes in the middles of its sides; each box is the sum of the two circles beside it. The top side, from the top-left corner: empty, 4500, empty. The right side, from the top-right corner: empty, 4100, empty. The bottom side, from the bottom-right corner: empty, 4600 on yellow, empty. The left side, from the bottom-left corner: empty, 5000, empty."
+    width: 264
+    height: 264
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 3

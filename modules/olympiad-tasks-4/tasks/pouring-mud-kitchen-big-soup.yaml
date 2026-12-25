@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-mud-kitchen-big-soup
+statement:
+  - text: Yara cooks a lot of mud soup in her play kitchen in the garden. She wants exactly 11 litres of water. By the tap stand a 4-litre jug, a 9-litre jug and a 16-litre bucket. They are empty and have no marks. A move is to fill one to the top, to empty one, or to pour one into another. She pours until one is empty or the other is full. What is the fewest moves to have 11 litres in one of them?
+givens:
+  - The jugs can hold 4 litres and 9 litres
+  - The bucket can hold 16 litres
+  - To fill, to empty and to pour are one move each
+unknown: The fewest moves that leave 11 litres in one of the three.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - move
+            - moves
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: What does the bucket hold then?
+            - value: "5"
+              trap: off-by-one
+              text: The empty start is not a move.
+            - value: "6"
+              trap: first-found-not-best
+              text: Try another first move, and compare.
+            - value: "7"
+              trap: first-found-not-best
+              text: Is there a move you do not need?
+    simpler_case: A box is full and holds 15 pencils. Tom takes pencils from it and fills an empty tin with room for 8 pencils. Then he finds 3 more pencils and puts them into the box. How many pencils are in the box now?
+leading_question: Which of the three has room for 11 litres?
+techniques:
+  - log-moves
+  - try
+leak_phrases:
+  - "4 moves"
+  - four moves
+  - "16 − 9"
+  - "7 + 4"
+  - fill the bucket first
+solution:
+  - text: "Only the bucket has room for 11 litres. Fill the bucket: 16 litres. Fill the 9-litre jug from it, and 16 − 9 = 7 litres stay in the bucket. Now 11 − 7 = 4 litres are missing, and the small jug holds just 4 litres. Fill the small jug from the tap and pour it into the bucket: 7 + 4 = 11 litres. That is 4 moves. Can it be done in 3 moves? Write down every line of three moves. Whichever she fills first, the bucket has held only 3, 4, 5, 7, 9, 12 or 16 litres by then. There is no 11 here. So the fewest is 4 moves."
+  - picture: pictures/pouring-mud-kitchen-big-soup-solution.png
+    alt: "3 vessels side by side with blue liquid: A, a jug that holds 4 l; B, a jug that holds 9 l; C, a bucket that holds 16 l; the amount in each is written on it. At the start, A is empty, B is empty and C is empty. Step 1: an arrow from the tap into C; after it, A is empty, B is empty and C is full with 16 l. Step 2: an arrow from C into B; after it, A is empty, B is full with 9 l and C holds 7 l. Step 3: an arrow from the tap into A; after it, A is full with 4 l, B is full with 9 l and C holds 7 l. Step 4: an arrow from A into C; after it, A is empty, B is full with 9 l and C holds 11 l."
+    width: 341
+    height: 673
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 2

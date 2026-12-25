@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-camp-teams
+statement:
+  - text: The children at a summer camp can all play in teams of 6. They can all play in teams of 8 too, or in teams of 10. Nobody is ever left over. What is the smallest number of children that can be at the camp?
+givens:
+  - Teams of 6 leave nobody over.
+  - Teams of 8 leave nobody over.
+  - Teams of 10 leave nobody over.
+unknown: The smallest number of children that can be at the camp.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "120"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "40"
+              trap: half-checked
+              text: Try this number in the smallest teams.
+            - value: "480"
+              trap: product-not-least
+              text: A smaller number can fit all the teams.
+            - value: "60"
+              trap: half-checked
+              text: Try this number for every team size.
+            - value: "240"
+              trap: missed-case
+              text: Does a smaller number fit all three?
+    simpler_case: Rosa can lay all her cards in rows of 2, in rows of 3 or in rows of 5. No card is ever left over. What is the smallest number of cards she can have?
+leading_question: What does the last digit have to be when teams of 10 leave nobody over?
+techniques:
+  - last-digit-first
+  - list-in-order
+leak_phrases:
+  - "120"
+  - one hundred and twenty
+solution:
+  - text: "Teams of 10 mean that the number ends in 0. Go through teams of 8 and look for a 0 at the end: 5 teams are 40, 10 teams are 80, and 5 more teams make 120. Now test these for teams of 6. 3 can share a number when it can share the sum of the digits. 40 has the sum 4 and 80 has the sum 8, so 3 cannot share them, and 6 cannot either. 120 fits, as 20 teams of 6 are 120. No smaller number fits teams of 8 and of 10 but 40 and 80. So the smallest number of children is 120."
+  - picture: pictures/divisibility-camp-teams-solution.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"teams of 6\", a yellow circle \"teams of 8\" and a red circle \"teams of 10\", overlapping so that each two share a part and all three share the middle. In all three circles: 120. In \"teams of 8\" and \"teams of 10\" but outside \"teams of 6\": 40 and 80. Every other part is empty."
+    width: 457
+    height: 406
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 3

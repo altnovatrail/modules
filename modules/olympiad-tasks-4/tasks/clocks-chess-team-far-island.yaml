@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-chess-team-far-island
+statement:
+  - text: "A chess team takes two planes to a far island. The clocks there are 5 hours ahead of the clocks at home. Between the two flights the team waits at an airport for 1 hour 35 minutes. It is in the air for 6 hours 40 minutes in all. It lands on the island when the clocks there show 9:10 in the evening. What did the clocks at home show when the first plane took off?"
+givens:
+  - The island's clocks are 5 hours ahead
+  - The team waits for 1 hour 35 minutes
+  - It is in the air for 6 hours 40 minutes
+  - "It lands on the island at 9:10 by the clocks there"
+unknown: The time at home when the first plane took off.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:55"
+          - "7:55"
+          - "9:30"
+          - "8:55"
+          - "5:55"
+        check:
+          kind: choice
+          key: "7:55"
+          trap_values:
+            - value: "12:55"
+              trap: stopped-early
+              text: The clocks at home show another time.
+            - value: "9:30"
+              trap: stopped-early
+              text: The wait takes time as well.
+            - value: "8:55"
+              trap: past-sixty
+              text: Going back past the hour changes the hour.
+            - value: "5:55"
+              trap: reversed-relation
+              text: Home is behind the island, not ahead.
+    simpler_case: "A boat sails for 2 hours from a village to a lighthouse. The lighthouse clocks are 1 hour ahead of the village clocks. The boat comes in when the lighthouse clocks show 6:00 in the evening. What did the village clocks show when it left?"
+leading_question: When it is noon at home, what do the clocks on the island show?
+techniques:
+  - work-backwards
+  - through-the-hour
+leak_phrases:
+  - "7:55"
+solution:
+  - text: "Go back from the end, and use only the clocks at home. They are 5 hours behind, so when the team lands on the island they show 4:10 in the afternoon. The team was in the air for 6 hours 40 minutes and waited for 1 hour 35 minutes. 40 + 35 = 75 minutes, and that is 1 hour 15 minutes. So the whole way took 6 + 1 + 1 = 8 hours and 15 minutes. 8 hours before 4:10 in the afternoon it was 8:10 in the morning. 15 minutes before that it was 7:55. So the clocks at home showed 7:55 when the first plane took off."
+  - picture: pictures/clocks-chess-team-far-island-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Island: the minute hand points at 2, the hour hand is between 9 and 10. Clock Home: the minute hand points at 2, the hour hand is between 4 and 5. Clock Home: the minute hand points at 2, the hour hand is between 8 and 9. Clock Home: the minute hand points at 11, the hour hand is between 7 and 8."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-4
+difficulty: 4

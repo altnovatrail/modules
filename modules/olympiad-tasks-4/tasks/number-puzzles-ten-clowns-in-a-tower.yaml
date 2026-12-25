@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-ten-clowns-in-a-tower
+statement:
+  - text: Ten clowns build a tower for a show. Every clown has a number on the shirt. Each clown above the bottom row shows the sum of the two clowns just below. Which number is on the shirt of the clown with the question mark?
+  - picture: pictures/number-puzzles-ten-clowns-in-a-tower.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: ?, empty, 1150, empty. The 2nd row from the bottom: empty, empty, 1900. The 3rd row from the bottom: 5100, empty. The top brick: 9400."
+    width: 344
+    height: 208
+unknown: The number of the clown with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1450"
+          trap_values:
+            - value: "750"
+              trap: wrong-part
+              text: That number belongs at the other end.
+            - value: "2700"
+              trap: stopped-early
+              text: That clown stands one row higher.
+            - value: "1250"
+              trap: stopped-early
+              text: That is the clown beside this one.
+            - value: "1550"
+              trap: wrong-part
+              text: Check which two clowns are just below.
+    simpler_case: Six toy blocks stand in three rows like a wall. Each block above the bottom row has as many dots as the two blocks under it together. The top block has 30 dots. The left block of the middle row has 14 dots. The right block of the bottom row has 10 dots. How many dots does the left block of the bottom row have?
+leading_question: Which clown with no number stands right under the top clown?
+techniques:
+  - work-backwards
+leak_phrases:
+  - shirt is 1450
+  - one thousand four hundred and fifty
+solution:
+  - text: "Go down from the top. The right clown of the second row has 9400 − 5100 = 4300. In the third row, the middle clown has 4300 − 1900 = 2400, and the left clown has 5100 − 2400 = 2700. In the bottom row, the second clown has 2400 − 1150 = 1250. So the first clown has 2700 − 1250 = 1450. The number on the shirt is 1450."
+  - picture: pictures/number-puzzles-ten-clowns-in-a-tower-solution.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 1450 on yellow, 1250, 1150, 750. The 2nd row from the bottom: 2700, 2400, 1900. The 3rd row from the bottom: 5100, 4300. The top brick: 9400."
+    width: 344
+    height: 208
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 3

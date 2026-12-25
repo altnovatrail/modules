@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-music-house-three-doors
+statement:
+  - text: "Gus, Lila and Tess live in one house, one on each floor: top, middle and bottom. One plays the guitar, one the drum and one the trumpet. Their doors are red, white and yellow. The child with the drum lives just above the child with the red door. The trumpet player has the white door. The white door is not on the top floor. Tess lives on the top floor. Gus does not play the guitar. On which floor does Lila live?"
+givens:
+  - The child with the drum lives just above the child with the red door
+  - The trumpet player has the white door
+  - The white door is not on the top floor
+  - Tess lives on the top floor
+  - Gus does not play the guitar
+unknown: The floor where Lila lives.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - middle
+          - top
+          - None of the three
+          - bottom
+          - It cannot be told
+        check:
+          kind: choice
+          key: middle
+          trap_values:
+            - value: top
+              trap: answered-other-question
+              text: That is the floor where Tess lives.
+            - value: None of the three
+              trap: ignored-condition
+              text: Each child lives on one floor.
+            - value: bottom
+              trap: ignored-condition
+              text: "Read the clues with a \"not\" again."
+            - value: It cannot be told
+              trap: tables-not-joined
+              text: Join the instruments to the doors first.
+    simpler_case: Ada and Kai have one toy each, a kite and a robot. One toy is in a big bag and one is in a small bag. The kite is in the big bag. Ada does not have the robot. Which bag is Ada's?
+leading_question: Which clues tell you about an instrument and a door together?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - Lila lives on the middle floor
+  - Lila lives in the middle
+  - the middle floor is Lila's
+solution:
+  - text: The trumpet goes with the white door. The child with the drum lives above the red door, so the drum does not go with red. White is taken, so the drum goes with yellow. Red is left for the guitar. So the drum is just above the guitar, and the trumpet is on the top floor or the bottom floor. The white door is not on the top floor, so the trumpet is at the bottom. Then the drum is on the top floor and the guitar is on the middle floor. Tess lives on the top floor, so she has the drum. Gus does not play the guitar, so Lila plays it. Lila lives on the middle floor.
+  - picture: pictures/ordering-music-house-three-doors-solution.png
+    alt: "Three tables, each of 3 rows and 3 columns. The rows of each are named on the left, from the top: Gus, Lila, Tess. Above the columns of the first table, from the left: a guitar, a drum, a trumpet. Above the columns of the second table, from the left: red, white, yellow. Above the columns of the third table, from the left: top, middle, bottom. Gus's row, from the left: in the first table a cross, a cross, a tick; in the second table a cross, a tick, a cross; in the third table a cross, a cross, a tick. Lila's row, from the left: in the first table a tick, a cross, a cross; in the second table a tick, a cross, a cross; in the third table a cross, a tick, a cross. Tess's row, from the left: in the first table a cross, a tick, a cross; in the second table a cross, a cross, a tick; in the third table a tick, a cross, a cross."
+    width: 423
+    height: 455
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 3

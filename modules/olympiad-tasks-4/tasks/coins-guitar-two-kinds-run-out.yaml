@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/coins.tasks.json:
+# edit the source and build again, never this file.
+id: coins-guitar-two-kinds-run-out
+statement:
+  - text: Kemi has more money in this purse than the guitar costs. So she can choose which notes and coins to give, but they must make the exact price. She need not use every kind. Two choices are the same if they have the same number of each kind of note and coin. How many different choices does she have?
+  - picture: pictures/coins-guitar-two-kinds-run-out.png
+    alt: "Goods on a shelf, each with a price tag: a guitar: price 3000. In a purse: 2 green notes of 1000, 4 green notes of 500 and 6 yellow coins of 200."
+    width: 260
+    height: 498
+unknown: How many ways there are to pay for the guitar from the purse.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - choice
+            - choices
+          trap_values:
+            - value: "6"
+              trap: ignored-condition
+              text: Count the notes of each kind again.
+            - value: "4"
+              trap: missed-case
+              text: Try it with none of the biggest notes.
+            - value: "12"
+              trap: counted-items-not-values
+              text: Count the choices, not the money.
+            - value: "10"
+              trap: ignored-condition
+              text: Are there enough coins in the purse?
+    simpler_case: Eda has one coin of 12, two coins of 6 and three coins of 3. She pays exactly 18 for a book and need not use every kind of coin. Only the number of coins of each kind matters. In how many different ways can she pay?
+leading_question: Can coins of 200 alone make exactly 500?
+techniques:
+  - largest-coin-first
+  - make-a-table
+leak_phrases:
+  - five choices
+  - "5 choices"
+  - five ways
+solution:
+  - text: "Coins of 200 make 1000 with 5 coins, but they never make 500. So the notes of 500 must go in twos. Go by the notes of 1000. Two of them leave 1000: two notes of 500, or five coins of 200. That is 2 choices. One of them leaves 2000: four notes of 500, or two notes of 500 and five coins of 200. Coins of 200 alone would have to be ten, and there are only six. That is 2 choices. None of them leaves 3000: four notes of 500 make 2000, and five coins of 200 make the rest. With fewer notes of 500 there are not enough coins. That is 1 choice. The picture shows the first four. 2 + 2 + 1 = 5 choices."
+  - picture: pictures/coins-guitar-two-kinds-run-out-solution.png
+    alt: "Group 1: 2 green notes of 1000 and 2 green notes of 500. Group 2: 2 green notes of 1000 and 5 yellow coins of 200. Group 3: 1 green note of 1000 and 4 green notes of 500. Group 4: 1 green note of 1000, 2 green notes of 500 and 5 yellow coins of 200."
+    width: 622
+    height: 262
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 4

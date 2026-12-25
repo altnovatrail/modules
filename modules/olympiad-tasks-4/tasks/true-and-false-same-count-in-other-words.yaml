@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-same-count-in-other-words
+statement:
+  - text: Four friends play knights and liars in the garden. Who are the knights?
+  - picture: pictures/true-and-false-same-count-in-other-words.png
+    alt: "4 people in a row, left to right: Ash, a boy; Mei, a girl; Cy, a boy; Noa, a girl. Each is a knight, who always tells the truth, or a liar, who always lies. Ash says: \"Exactly 1 of us is a knight.\" Mei says: \"Exactly 3 of us are liars.\" Cy says: \"Exactly 2 of us are knights.\" Noa says: \"Mei is a liar.\""
+    width: 424
+    height: 328
+unknown: Which of the four friends are knights.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cy
+          - Noa
+          - Ash and Mei
+          - Mei and Cy
+          - Cy and Noa
+        check:
+          kind: choice
+          key: Cy and Noa
+          trap_values:
+            - value: Cy
+              trap: rule-unchecked
+              text: Count the knights that Cy speaks of.
+            - value: Noa
+              trap: one-clue-only
+              text: What does that make of Ash's words?
+            - value: Ash and Mei
+              trap: answered-other-question
+              text: Look again at whom the question asks about.
+            - value: Mei and Cy
+              trap: trusted-a-liar
+              text: Can both be right about the count?
+    simpler_case: "Ann and Ben each always tell the truth or always lie. Ann says, \"Just one of us two tells the truth.\" Ben says, \"Just one of us two lies.\" How many of the two lie?"
+leading_question: If Ash is right, how many of the four are liars?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Cy and Noa are the knights
+  - Cy and Noa are knights
+  - Ash and Mei are liars
+  - Ash and Mei are the liars
+solution:
+  - text: "There are 4 friends. If exactly 1 is a knight, then 4 − 1 = 3 are liars. So Ash and Mei say the same thing in other words. If it were true, both of them would be knights, and that is more than 1 knight. So it is false, and Ash and Mei are liars. Noa says that Mei is a liar. That is true, so Noa is a knight. Now look at Cy. If Cy were a liar, Noa would be the only knight, and Ash's words would be true. But Ash is a liar. So Cy is a knight. Check it: there are 2 knights, as Cy says. Cy and Noa are the knights."
+skills:
+  primary:
+    - true-and-false
+band: grade-4
+difficulty: 2

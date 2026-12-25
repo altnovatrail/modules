@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-horse-goats-green-field
+statement:
+  - text: A horse and two goats want to cross a river to a green field on the right bank. Each of them can row. The boat never goes empty, and it can carry only what the picture says. The big picture shows how they stood at first. The list shows the two crossings since then. They want to make as few crossings as possible. Who goes in the boat next?
+  - picture: pictures/pouring-horse-goats-green-field.png
+    alt: "A river with two banks. On the left bank: Bruno (a horse, 400 kg), Pim (a goat, 50 kg) and Tup (a goat, 50 kg). Nobody is on the right bank. A boat that holds 2 and at most 400 kg is at the left bank. Anyone can row, and the boat never crosses empty. The crossings so far: crossing 1 takes Pim and Tup to the right bank; crossing 2 takes Pim to the left bank."
+    width: 424
+    height: 362
+givens:
+  - Each animal can row
+  - All of them want to be on the right bank
+  - The list shows the crossings made so far
+unknown: Who goes in the boat in the third crossing.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bruno
+          - Pim
+          - Pim and Tup
+          - Bruno and Pim
+          - Tup
+        check:
+          kind: choice
+          key: Bruno
+          trap_values:
+            - value: Pim
+              trap: first-found-not-best
+              text: Then they stand as after the first crossing.
+            - value: Pim and Tup
+              trap: stopped-early
+              text: That is the first crossing again.
+            - value: Bruno and Pim
+              trap: ignored-condition
+              text: How heavy are these two together?
+            - value: Tup
+              trap: ignored-condition
+              text: On which bank is Tup now?
+    simpler_case: A lion and two mice must go through a dark tunnel with one lantern. The tunnel has room for the lion alone, or for two mice. Nobody walks without the lantern. The lion wants to find somebody at the other end who can carry the lantern back. Who must go through first?
+leading_question: Who is on each bank after the two crossings in the list?
+techniques:
+  - log-moves
+  - act-it-out
+  - try
+leak_phrases:
+  - Bruno goes
+  - Bruno crosses next
+  - the horse goes
+  - Bruno alone
+solution:
+  - text: "Follow the list. In crossing 1 both goats go to the right bank. In crossing 2 Pim rows back. So Bruno, Pim and the boat are on the left bank now, and Tup is on the right bank. Bruno and Pim together weigh 400 + 50 = 450 kilograms, too much for the boat. If Pim goes alone, both goats are on the right bank again, and one of them must row back once more. That wins nothing. So Bruno goes alone. Tup is waiting there and can bring the boat back to Pim. Then the goats cross together, and all three are over. Bruno crosses next."
+  - picture: pictures/pouring-horse-goats-green-field-solution.png
+    alt: "A river with two banks. On the left bank: Bruno (a horse, 400 kg), Pim (a goat, 50 kg) and Tup (a goat, 50 kg). Nobody is on the right bank. A boat that holds 2 and at most 400 kg is at the left bank. Anyone can row, and the boat never crosses empty. The crossings so far: crossing 1 takes Pim and Tup to the right bank; crossing 2 takes Pim to the left bank; crossing 3 takes Bruno to the right bank; crossing 4 takes Tup to the left bank; crossing 5 takes Pim and Tup to the right bank."
+    width: 424
+    height: 512
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 2

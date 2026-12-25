@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/shape-sums.reference.json:
+# edit the source and build again, never this file.
+id: shape-sums-empty-backpack
+statement:
+  - text: Yara takes books back to the library in her backpack. All the books weigh the same. On the first trip, the backpack with 7 books in it weighs 4 kilograms. On the second trip, the backpack with 3 books in it weighs 2200 grams. How many grams does the empty backpack weigh?
+givens:
+  - "The backpack with 7 books: 4 kilograms"
+  - "The backpack with 3 books: 2200 grams"
+  - All the books weigh the same
+unknown: How many grams the empty backpack weighs.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "850"
+          units:
+            - gram
+            - grams
+            - g
+          trap_values:
+            - value: "450"
+              trap: answered-other-question
+              text: That is one book. Find the empty backpack.
+            - value: "550"
+              trap: wrong-operation
+              text: The backpack and a book weigh different amounts.
+            - value: "1800"
+              trap: stopped-early
+              text: That is several books. Find the empty backpack.
+            - value: "1750"
+              trap: missed-case
+              text: Look how many books are in the backpack.
+    simpler_case: A jar with 5 marbles in it weighs 90 grams. The same jar with 2 marbles in it weighs 60 grams. The marbles are alike. How many grams does the empty jar weigh?
+leading_question: What is the same on both trips, and what is different?
+techniques:
+  - cross-out-the-same
+  - chain
+leak_phrases:
+  - "850 grams"
+  - "850 g"
+  - eight hundred and fifty
+solution:
+  - text: "4 kilograms is 4000 grams. The backpack is the same on both trips, and on the first trip it holds 7 − 3 = 4 more books. Those 4 books weigh 4000 − 2200 = 1800 grams, so one book weighs 1800 ÷ 4 = 450 grams. On the second trip, the 3 books weigh 3 × 450 = 1350 grams. Take them out: 2200 − 1350 = 850. The empty backpack weighs 850 grams."
+  - picture: pictures/shape-sums-empty-backpack-solution.png
+    alt: "2 balances. Balance 1: on the left pan 1 book, on the right pan 1 weight of 450 g; the pans are level. Balance 2: on the left pan 1 backpack, on the right pan 1 weight of 850 g; the pans are level."
+    width: 206
+    height: 326
+skills:
+  primary:
+    - shape-sums
+band: grade-4
+difficulty: 3

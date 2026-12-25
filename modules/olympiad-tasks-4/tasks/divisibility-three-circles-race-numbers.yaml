@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-three-circles-race-numbers
+statement:
+  - text: Each runner in a fun run has a number. Yusuf sorts the numbers with three circles. Each number goes into every circle that it fits. A number fits a circle when it can be shared equally by the number on the label. A number that fits no circle stays outside. One number stands in the wrong place. Which one is it?
+  - picture: pictures/divisibility-three-circles-race-numbers.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"shared by 2\", a yellow circle \"shared by 3\" and a red circle \"shared by 5\", overlapping so that each two share a part and all three share the middle. In \"shared by 2\" but outside \"shared by 3\" and \"shared by 5\": 364. In \"shared by 3\" but outside \"shared by 2\" and \"shared by 5\": 591. In \"shared by 5\" but outside \"shared by 2\" and \"shared by 3\": 725. In \"shared by 2\" and \"shared by 3\" but outside \"shared by 5\": 852. In \"shared by 2\" and \"shared by 5\" but outside \"shared by 3\": 570. In \"shared by 3\" and \"shared by 5\" but outside \"shared by 2\": 345. In all three circles: 930. Outside every circle, in the box: 413."
+    width: 427
+    height: 361
+unknown: The number that stands in the wrong place.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "570"
+          - "413"
+          - "725"
+          - "930"
+          - "591"
+        check:
+          kind: choice
+          key: "570"
+          trap_values:
+            - value: "413"
+              trap: ones-digit-decides
+              text: The last digit alone does not tell you.
+            - value: "725"
+              trap: stopped-early
+              text: Did you add every digit?
+            - value: "930"
+              trap: half-checked
+              text: Test it for all three circles.
+            - value: "591"
+              trap: ones-digit-decides
+              text: Add all its digits before you decide.
+    simpler_case: Rosa has one circle for numbers that can be shared equally by 2, and one for 9. She writes 26 in the circle of 2 alone. She writes 45 outside both circles. Which of her two numbers stands in the wrong place?
+leading_question: Which of the three circles can you test by the last digit alone?
+techniques:
+  - last-digit-first
+  - add-the-digits
+  - mark-off
+leak_phrases:
+  - "570 is wrong"
+  - "5 + 7 + 0"
+  - "570 belongs in the middle"
+solution:
+  - text: "Test the last digits first. The even numbers are 364, 852, 570 and 930, and all four stand in the circle of 2. 725, 570, 345 and 930 end in 0 or 5, and all four stand in the circle of 5. So the mistake is about 3. Add the digits. 591 and 852 give 15, and 345 and 930 give 12. 3 can share these, and they stand in the circle of 3. 364 gives 13, 725 gives 14 and 413 gives 8. 3 cannot share these, and they stand outside that circle. 570 gives 5 + 7 + 0 = 12, so it belongs in the circle of 3 too, in the middle. So 570 is in the wrong place."
+  - picture: pictures/divisibility-three-circles-race-numbers-solution.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"shared by 2\", a yellow circle \"shared by 3\" and a red circle \"shared by 5\", overlapping so that each two share a part and all three share the middle. In \"shared by 2\" but outside \"shared by 3\" and \"shared by 5\": 364. In \"shared by 3\" but outside \"shared by 2\" and \"shared by 5\": 591. In \"shared by 5\" but outside \"shared by 2\" and \"shared by 3\": 725. In \"shared by 2\" and \"shared by 3\" but outside \"shared by 5\": 852. In \"shared by 3\" and \"shared by 5\" but outside \"shared by 2\": 345. In all three circles: 930 and 570. Outside every circle, in the box: 413. Every other part is empty."
+    width: 505
+    height: 451
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 4

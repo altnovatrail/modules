@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-goats-on-two-paths
+statement:
+  - text: Two paths cross on a hill, and nine goats stand on them. Each goat wears the number of one card. The number at the end of a path is the sum of the five goats on it. Which number does the goat with the question mark wear?
+  - picture: pictures/number-puzzles-goats-on-two-paths.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: empty, empty, ?, empty, empty. The column, from top to bottom: empty, empty, ?, empty, empty. Tags at the ends of the lines show numbers: 162 at the row and 144 at the column. Below are number cards: 6, 12, 18, 24, 30, 36, 42, 48 and 54."
+    width: 464
+    height: 428
+unknown: The number of the goat with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "36"
+          trap_values:
+            - value: "42"
+              trap: half-checked
+              text: One path works. Now check the other path.
+            - value: "108"
+              trap: shared-once
+              text: The other path has the middle goat too.
+            - value: "30"
+              trap: half-checked
+              text: Which goats are left for the other path?
+            - value: "46"
+              trap: missed-carry
+              text: Add all the cards again. Watch the tens.
+    simpler_case: Five lamps hang on two strings that cross, three lamps on each string. One lamp hangs on both strings. The lamps have 2, 3, 4, 5 and 8 bulbs. One string has 15 bulbs in all, and the other has 11. How many bulbs does the lamp on both strings have?
+leading_question: Which goat helps to make both sums?
+techniques:
+  - all-against-lines
+  - try
+leak_phrases:
+  - thirty-six
+  - wears 36
+solution:
+  - text: "Add the cards by pairs: 6 + 54, 12 + 48, 18 + 42 and 24 + 36 make 60 each. That is 240, and with 30 it is 270. The two paths make 162 + 144 = 306. The goat where the paths cross was counted twice, and every other goat once. So its number is 306 − 270 = 36. Check: 54 + 48 + 36 + 18 + 6 = 162 and 42 + 30 + 36 + 24 + 12 = 144. The goat wears 36."
+  - picture: pictures/number-puzzles-goats-on-two-paths-solution.png
+    alt: "A cross of 9 cells: a row of 5 and a column of 5 that share the middle cell. The row, from left to right: 54, 48, 36 on yellow, 18, 6. The column, from top to bottom: 42, 30, 36 on yellow, 24, 12. Tags at the ends of the lines show numbers: 162 at the row and 144 at the column."
+    width: 380
+    height: 356
+skills:
+  primary:
+    - number-puzzles
+band: grade-4
+difficulty: 2

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-climbing-frame-of-bars
+statement:
+  - text: A park plans a climbing frame of metal bars. The picture shows the plans, and each match is one bar. The plans grow in the same way from stage to stage. The park builds a frame of exactly 315 bars. Which stage is it?
+  - picture: pictures/patterns-climbing-frame-of-bars.png
+    alt: "Growing figures of matches, side by side, each stage built from the one before by the same rule. Stage 1: 3 matches, 1 triangle. Stage 2: 9 matches, a triangle of small triangles, 2 matches along each side. Stage 3: 18 matches, a triangle of small triangles, 3 matches along each side."
+    width: 401
+    height: 191
+givens:
+  - Each match is one bar.
+  - The plans grow in the same way.
+  - exactly 315 bars
+unknown: Which stage has exactly 315 bars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          trap_values:
+            - value: "13"
+              trap: off-by-one
+              text: One more row of bars is needed.
+            - value: "15"
+              trap: off-by-one
+              text: Are there enough bars for that?
+            - value: "36"
+              trap: wrong-rule
+              text: Does every stage add equally many bars?
+            - value: "105"
+              trap: stopped-early
+              text: Which rows make up this many triangles?
+    simpler_case: Suri lays stars in rows. The first row has 2 stars, and each row after it has 2 stars more than the row before. She lays 30 stars in all. How many rows does she lay?
+leading_question: How many new bars does stage 2 add to stage 1?
+techniques:
+  - look-for-pattern
+  - pair-the-ends
+  - count-in-steps
+leak_phrases:
+  - stage 14
+  - fourteen
+solution:
+  - text: "Stage 1 has 3 bars. Stage 2 adds a new row of 6 bars, and stage 3 adds a new row of 9. Each new row has one more triangle that points up, and that is 3 bars more. So 315 bars are 315 ÷ 3 = 105 such triangles, with 1, 2, 3 and so on in the rows. Try 10 rows: 1 + 10 = 11, and 5 pairs of 11 make 55. Go on: 55 + 11 = 66, 66 + 12 = 78, 78 + 13 = 91 and 91 + 14 = 105. That is 14 rows, so the frame is stage 14."
+  - picture: pictures/patterns-climbing-frame-of-bars-solution.png
+    alt: "Growing figures of matches, side by side, each stage built from the one before by the same rule. Stage 3: 18 matches, a triangle of small triangles, 3 matches along each side. Stage 4: 30 matches, a triangle of small triangles, 4 matches along each side."
+    width: 386
+    height: 229
+skills:
+  primary:
+    - patterns
+band: grade-4
+difficulty: 4

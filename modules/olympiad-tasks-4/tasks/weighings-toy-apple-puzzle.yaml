@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-toy-apple-puzzle
+statement:
+  - text: Yusuf makes a puzzle for his friends out of toy apples that look alike. One apple is a little heavier, and the others weigh the same. His friends get a balance without weights. They must be sure to find the heavier apple in three weighings, whatever the balance shows. What is the largest number of apples Yusuf can put in?
+givens:
+  - one apple is a little heavier
+  - three weighings must be sure to find it
+unknown: The largest number of apples for which three weighings are sure.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          units:
+            - apple
+            - apples
+          trap_values:
+            - value: "8"
+              trap: two-heaps-only
+              text: Can a heap of apples stay beside?
+            - value: "9"
+              trap: stopped-early
+              text: "Go on: there is one more weighing."
+            - value: "7"
+              trap: first-found-not-best
+              text: A pan can hold more than one apple.
+            - value: "18"
+              trap: missed-case
+              text: What if the pans come out level?
+    simpler_case: In a bag of pears one is a little lighter, and the others weigh the same. There is a balance and there are no weights. One weighing must be sure to find the lighter pear. What is the largest number of pears there can be in the bag?
+leading_question: How many apples may be left for the last weighing if it must be sure?
+techniques:
+  - work-backwards
+  - three-heaps
+leak_phrases:
+  - twenty-seven
+  - "27 apples"
+solution:
+  - text: "Start from the last weighing. It can find the apple among 3: one on each pan and one beside. With more than 3, two or more could be left. So the weighing before may leave at most 3 apples, whatever it shows. That gives a heap of 3 on each pan and a heap of 3 beside, 3 × 3 = 9 apples. The first weighing may leave at most 9 apples. So its three heaps hold 9 each, and that is 3 × 9 = 27 apples. With more apples, one of the three heaps would hold more than 9, too many for two weighings. So the largest number is 27 apples."
+  - picture: pictures/weighings-toy-apple-puzzle-solution.png
+    alt: "A balance: on the left pan 3 apples, on the right pan 3 apples; the pans are level."
+    width: 390
+    height: 169
+skills:
+  primary:
+    - weighings
+band: grade-4
+difficulty: 3

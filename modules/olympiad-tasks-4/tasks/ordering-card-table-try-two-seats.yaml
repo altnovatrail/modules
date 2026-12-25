@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-card-table-try-two-seats
+statement:
+  - text: Six friends play cards at a round table. Bao, Eva, Idris, Kit and Sana take the empty seats and the seat with the question mark. Idris sits next to Nell. Bao sits opposite Idris. Going anticlockwise, Sana sits right after Idris. Who sits at the question mark?
+  - picture: pictures/ordering-card-table-try-two-seats.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Nell, a girl; an empty seat; a question mark; an empty seat; an empty seat; an empty seat."
+    width: 234
+    height: 280
+givens:
+  - Idris sits next to Nell
+  - Bao sits opposite Idris
+  - Going anticlockwise, Sana sits right after Idris
+unknown: Who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Sana
+          - Idris
+          - Eva
+          - Bao
+          - It cannot be told
+        check:
+          kind: choice
+          key: Bao
+          trap_values:
+            - value: Sana
+              trap: reversed-relation
+              text: Anticlockwise goes against the clock's hands.
+            - value: Idris
+              trap: ignored-condition
+              text: Idris sits next to Nell.
+            - value: Eva
+              trap: one-clue-only
+              text: Find the seat opposite Idris.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Try both seats next to Nell for Idris.
+    simpler_case: A doll, a drum, a robot and a teddy bear sit round a box, one on each side. The robot sits next to the doll. Going clockwise, the drum sits right after the robot. Who sits right after the drum, going clockwise?
+leading_question: Which two seats can Idris have?
+techniques:
+  - draw
+  - try
+leak_phrases:
+  - Bao sits at the question mark
+  - Bao sits there
+  - Bao has seat 3
+solution:
+  - text: Number the seats clockwise, with Nell in seat 1. The question mark is at seat 3. Idris is next to Nell, so Idris has seat 2 or seat 6. Try seat 2. Going anticlockwise, the next seat after it is Nell's, but Sana must sit there. This does not work. So Idris has seat 6 and Sana has seat 5. The seat opposite seat 6 is seat 3. Bao sits there. Eva and Kit take seats 2 and 4, one each, and we do not need to know which. Bao sits at the question mark.
+  - picture: pictures/ordering-card-table-try-two-seats-solution.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Nell, a girl; a question mark; Bao, a boy; a question mark; Sana, a girl; Idris, a boy."
+    width: 311
+    height: 280
+skills:
+  primary:
+    - ordering
+band: grade-4
+difficulty: 3

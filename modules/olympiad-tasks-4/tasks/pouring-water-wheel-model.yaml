@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/topics/pouring.tasks.json:
+# edit the source and build again, never this file.
+id: pouring-water-wheel-model
+statement:
+  - text: Noam tests his model of a water wheel with different amounts of water. He has a tap, this jug and this bucket, both empty and without marks. He may fill them, empty them and pour one into the other as many times as he wants. Each pour ends when one is empty or the other is full. Which of these numbers of litres can he never have in the jug or in the bucket?
+  - picture: pictures/pouring-water-wheel-model.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 12 l; B, a bucket that holds 15 l. Now A is empty and B is empty."
+    width: 271
+    height: 187
+givens:
+  - There is a tap
+  - Noam may make as many moves as he wants
+unknown: The number of litres that can never be in the jug or in the bucket.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "14"
+          units:
+            - litre
+            - litres
+          trap_values:
+            - value: "3"
+              trap: stopped-early
+              text: What stays when the bucket fills the jug?
+            - value: "6"
+              trap: first-found-not-best
+              text: Keep what stays, and fill the bucket again.
+            - value: "9"
+              trap: first-found-not-best
+              text: What if he fills the jug first?
+            - value: "15"
+              trap: ignored-condition
+              text: He may fill the bucket to the top.
+    simpler_case: "Beads are sold in small bags of 8 and in big bags of 20. Tala buys some bags and never opens one in the shop. Which number of beads can she never buy: 24, 28 or 30?"
+leading_question: Which amounts can he get with his first two or three moves?
+techniques:
+  - log-moves
+  - try
+leak_phrases:
+  - "14 litres"
+  - fourteen litres
+  - table of 3
+  - table of three
+solution:
+  - text: "Try to get the amounts one by one. The full bucket gives 15 litres. Fill the jug from it, and 15 − 12 = 3 litres stay in the bucket. Empty the jug and pour the 3 litres into it. Now the jug has room for 12 − 3 = 9 litres more. Fill the bucket, and fill up the jug from it: 15 − 9 = 6 litres stay. Empty the jug and pour the 6 litres into it. Now the jug has room for 12 − 6 = 6 litres more. Fill the bucket, and fill up the jug from it: 15 − 6 = 9 litres stay. So 3, 6, 9 and 15 litres can come. Now look at 12 and 15: both are in the table of 3. Every move fills one to the top, empties one, or pours until one is empty or the other is full. So only numbers of the table of 3 are added and taken away, and every amount stays in the table of 3. But 14 is not in the table of 3. So he can never have 14 litres."
+  - picture: pictures/pouring-water-wheel-model-solution.png
+    alt: "2 vessels side by side with blue liquid: A, a jug that holds 12 l; B, a bucket that holds 15 l; the amount in each is written on it. At the start, A is empty and B is full with 15 l. Step 1: an arrow from B into A; after it, A is full with 12 l and B holds 3 l. Step 2: an arrow from A into the sink, then an arrow from B into A; after them, A holds 3 l and B is empty. Step 3: an arrow from the tap into B, then an arrow from B into A; after them, A is full with 12 l and B holds 6 l. Step 4: an arrow from A into the sink, then an arrow from B into A; after them, A holds 6 l and B is empty. Step 5: an arrow from the tap into B, then an arrow from B into A; after them, A is full with 12 l and B holds 9 l."
+    width: 324
+    height: 892
+skills:
+  primary:
+    - pouring
+band: grade-4
+difficulty: 4

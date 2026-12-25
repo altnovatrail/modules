@@ -1,0 +1,296 @@
+# The lesson of the topic alternation of grade 4, the first of the course on what can never be,
+# written by hand in the form of grade 3's on pouring: the Riddle a guess among three friends on
+# cards of the kind cards; the Key on five cups, two turned over at a move, the Fork on four, three
+# at a move, and the Box on the Riddle's three, all of the kind moves in its mode of things turned
+# over; the four tasks of On your own; and Recognize over cards of tasks. A move writes how many
+# cups stand into the log, and what no move can do to that number tells what never comes. The
+# program judges a step by how many cups stand, whichever they are, or by the option picked, at once
+# and with no AI; the pen is the child's own and nothing reads it. The goals of the Key's and the
+# Box's scenes are never met, which the kind solver proves, so each step that turns cups has a goal
+# of its own. The Key lays one scene for its four steps, each opened on the moves before it, and the
+# last two on every sort of move there is. The Fork's scene tells its two ways whole, each laid into
+# a log of its own, and has no goal: the wrong rule "always never" breaks there. The scenes are
+# those of the lesson among the vectors of the kinds in the release of widgets the module pins, and
+# modules' gate proves the key of each by its kind solver.
+id: alternation
+title: What never changes
+skills: [alternation]
+class: every-other-one
+technique: odd-or-even
+for_adult:
+  idea: "Some things never come, however long you try. Turn over two cups at a time: 2 more stand, 2 fewer, or the same number. At first 0 stand, and the number stays even. So five cups never all stand. A few tries that fail prove nothing; what a move never changes does. But where each move turns even into odd, nothing forbids it: then look for a way."
+  drawing:
+    text: "The start, and after each move how many cups stand: 0 → 2 → 4 → 4 → 2. Then ask of these numbers: odd or even?"
+  ask:
+    - "How many cups stand after this move?"
+    - "What can one move do to this number?"
+    - "Is it odd or even? Can that change?"
+    - "Which number do you want at the end?"
+  mistakes:
+    - mistake: Says “never” after a few tries
+      say: “What if the next one works? What does a move never change?”
+    - mistake: Turns one cup alone at the end
+      say: “How many cups does a move turn over?”
+    - mistake: Thinks each move adds the same
+      say: “What if you take a cup that already stands?”
+    - mistake: Now says “never” every time
+      say: “With three cups a move, does even stay even?”
+  avoid:
+    - speak of odd and even before the child has looked at the numbers
+    - turn the cups for the child
+    - use learned words, as “what a move never changes” is enough
+  game: "Lay 5 coins heads down. Take turns to turn over exactly two, until all are heads up. When you have had enough, ask why it does not work. Then try three at a time."
+  praise: The reason, not the answer — “You did not just give up. You know why it can never be done.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: opinion
+                values: [{id: few, label: A few moves}, {id: many, label: Very many moves}, {id: never, label: Never}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: eva, text: "Eva: “Yes. It takes just a few moves.”", signs: {says: few}}
+                  - {id: max, text: "Max: “Yes. But it takes very many moves.”", signs: {says: many}}
+                  - {id: leo, text: "Leo: “No. It can never be done.”", signs: {says: never}}
+            choose: {}
+            goal: {signs: {sign: says, is: never}}
+          key: [leo]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "3 cups are upside down. In one move Maya turns over exactly 2 of them. Can she get all 3 to stand upright? Who is right?"
+            instruction: Tap the one you think is right.
+            lines: ["Maya clears up after tea. Three friends watch her. Who is right? Just guess — there is no score."]
+            leading_question: "How many cups stand after the first move? And what may come next?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            things: {look: cup, count: 5, turn: 2}
+            moves: [turn]
+            log: 5
+            goal: {up: 5}
+          key: unreachable
+        fork:
+          scene:
+            things: {look: cup, count: 4, turn: 3}
+            ways:
+              - id: tries
+                label: Two tries
+                moves: [{turn: {up: 0, down: 3}}, {turn: {up: 2, down: 1}}]
+              - id: four
+                label: To the end
+                moves: [{turn: {up: 0, down: 3}}, {turn: {up: 2, down: 1}}, {turn: {up: 2, down: 1}}, {turn: {up: 0, down: 3}}]
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: "5 cups are upside down. In one move Maya turns over exactly 2 cups. Can she get all 5 to stand upright?"
+            instruction: Turn over any 2 cups.
+            lines: ["Let’s try. Tap two cups, then “Turn over”. The log writes how many cups stand after each move."]
+            leading_question: "Are two cups ringed? Then which button makes the move?"
+            praise: "2 cups stand. Line 1 of the log says so."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [turn]}}
+            state:
+              state: {up: 2}
+              goal: {up: 2}
+              key: 1
+              wrong:
+                - {state: {up: 0}, text: "No cup stands. Tap two cups, then “Turn over”."}
+                - {state: {up: 4}, text: "You are ahead: 4 cups stand. Tap “Undo” until 2 stand."}
+              otherwise: "Tap “Start again”, then turn over two cups."
+          - stage: key
+            role: try
+            statement:
+              - text: "5 cups are upside down. In one move Maya turns over exactly 2 cups. Can she get all 5 to stand upright?"
+            instruction: Get 4 cups to stand upright.
+            lines: ["Go on: one more move. Which two cups do you take to get 4?"]
+            leading_question: "How many stand now? What if you turn over a cup that stands?"
+            praise: "4 cups stand, and one is left. Can that one be turned alone?"
+            view: {scene: key, moves: [{turn: {up: 0, down: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [log.1.up]}}
+            state:
+              state: {up: 4}
+              goal: {up: 4}
+              key: 2
+              wrong:
+                - {state: {up: 2}, text: "2 cups stand. For 4, turn over two that are upside down."}
+                - {state: {up: 0}, text: "No cup stands: the two that stood are upside down again. Tap “Undo” and choose others."}
+              otherwise: "Tap “Start again”, then turn over two cups that are upside down."
+          - stage: key
+            role: notice
+            statement:
+              - text: "5 cups are upside down. In one move Maya turns over exactly 2 cups. Can she get all 5 to stand upright?"
+            instruction: What can one move do to the number?
+            lines: ["More moves! Line 3: one cup that stood and one upside down. Line 4: two that stood. Read the numbers."]
+            leading_question: "Read the lines in pairs: 0 and 2, 2 and 4, 4 and 4, 4 and 2. What did each move do?"
+            view: {scene: key, moves: [{turn: {up: 0, down: 2}}, {turn: {up: 0, down: 2}}, {turn: {up: 1, down: 1}}, {turn: {up: 2, down: 0}}]}
+            hint: {handle: highlight, arguments: {parts: [log.3, log.4]}}
+            fork:
+              options:
+                - text: It always adds 2.
+                  trap: true
+                  feedback: "Look at line 3: it was 4, and it is still 4. And what happened in line 4?"
+                - text: It can add 1.
+                  feedback: "Is there a line with 1 more than the line before? Two cups turn over every time."
+                - text: It adds 2, takes 2 away or changes nothing.
+                  right: true
+                  feedback: "Yes! So the numbers that come are 0, 2 and 4. Are they odd or even?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "5 cups are upside down. In one move Maya turns over exactly 2 cups. Can she get all 5 to stand upright?"
+            instruction: "Can all 5 cups stand?"
+            lines: ["It starts at 0. Each move adds 2, takes 2 away or changes nothing. Will 5 ever come?"]
+            leading_question: "Line 2 has 4. Which numbers can come after it?"
+            view: {scene: key, moves: [{turn: {up: 0, down: 2}}, {turn: {up: 0, down: 2}}, {turn: {up: 1, down: 1}}, {turn: {up: 2, down: 0}}]}
+            hint: {handle: highlight, arguments: {parts: [log.2]}}
+            fork:
+              options:
+                - text: "Yes: from 4, turn one more cup."
+                  trap: true
+                  feedback: "One cup alone is no move: Maya turns over exactly 2."
+                - text: "Never: the number stays even, and 5 is odd."
+                  right: true
+                  feedback: "Never! However many moves she makes, even stays even."
+                - text: "Yes: it just takes more moves."
+                  feedback: "Try a hundred moves: each one adds 2, takes 2 away or changes nothing. Can even turn odd?"
+          - stage: fork
+            statement:
+              - text: "Now 4 cups are upside down. In one move Maya turns over exactly 3 cups. Can she get all 4 to stand upright?"
+            instruction: "Pick an answer and look at the log."
+            lines: ["It looks like the task before. Is it the same?"]
+            leading_question: "How many cups stand after the first move? Is that number odd or even?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [thing-1, thing-2, thing-3, thing-4]}}
+            fork:
+              options:
+                - text: "Never: two tries did not work."
+                  move: {lay: tries}
+                  trap: true
+                  feedback: "Here are the tries: 3 cups stand, then 2. That proves nothing. What if she goes on?"
+                - text: "It can be done: go on and write each move down."
+                  move: {lay: four}
+                  right: true
+                  feedback: "All 4 stand! 0, 3, 2, 1, 4. Now odd numbers come too. Why?"
+                - text: "Never: it is just as with 5 cups."
+                  feedback: "5 is odd, so it never came. Is 4 odd too? And now a move turns over 3."
+          - stage: fork
+            statement:
+              - text: "Now 4 cups are upside down. In one move Maya turns over exactly 3 cups. Can she get all 4 to stand upright?"
+            instruction: "Why do odd numbers come here too?"
+            lines: ["With 2 cups a move, even stayed even. Now the log on the right says 0, 3, 2, 1, 4. Why?"]
+            leading_question: "Say of each number in the log: odd or even?"
+            view: {scene: fork, moves: [{lay: tries}, {lay: four}]}
+            hint: {handle: highlight, arguments: {parts: [way-four]}}
+            fork:
+              options:
+                - text: "3 is odd, so even turns odd, and odd turns even."
+                  right: true
+                  feedback: "Yes! Odd and even take turns, so nothing forbids 4. Then look for a way."
+                - text: There are fewer cups.
+                  feedback: "Fewer cups do not make 3 out of 0. Look at what one move does."
+                - text: Maya tried for longer.
+                  trap: true
+                  feedback: "With 5 cups, two a move, no odd number ever came. What does one move do here?"
+  - task: alternation-moves-four-lamps
+  - task: alternation-moves-plates
+  - task: alternation-moves-felix-cups
+  - task: alternation-moves-seven-cups
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: games, label: A game for two}, {id: alternation, label: What never changes}, {id: true-and-false, label: "One true, one false"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Two friends in turn take 1 or 2 stones from a heap of 10. Whoever takes the last stone wins. How should the first one begin?", signs: {class: games}}
+                  - {id: th1, text: "6 flags are down. In one move, exactly 4 of them go up or down. Can all 6 be up?", signs: {class: alternation}}
+                  - {id: th2, text: "One of three friends has hidden a cup. Only one of them tells the truth. Who has hidden it?", signs: {class: true-and-false}}
+            choose: {}
+            goal: {signs: {sign: class, is: alternation}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: "In which one does every move change the same number of things?"
+            praise: "Yes! Exactly 4 flags change at each move, and the question is whether it can be done."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "There two players move one after the other. It is “A game for two”."}
+                - {state: {chosen: [th2]}, text: "There you find out who tells the truth. It is “One true, one false”."}
+              otherwise: "Look again: where does each move change the same number of things?"
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things: {look: cup, count: 3, turn: 2}
+            moves: [turn]
+            log: 4
+            goal: {up: 3}
+          key: unreachable
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "3 cups are upside down. In one move Maya turns over exactly 2 of them. Can she get all 3 to stand upright?"
+            instruction: Get as many cups to stand as you can.
+            lines: ["The riddle again! Now the cups are yours. Get as many to stand as you can."]
+            leading_question: "How many cups does one move turn over?"
+            praise: "2 cups stand. Will the third ever join them?"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [thing-1, thing-2, thing-3]}}
+            state:
+              state: {up: 2}
+              goal: {up: 2}
+              key: 1
+              wrong:
+                - {state: {up: 0}, text: "No cup stands. Tap two cups, then “Turn over”."}
+              otherwise: "Tap “Start again”, then turn over two cups."
+          - stage: box
+            statement:
+              - text: "3 cups are upside down. In one move Maya turns over exactly 2 of them. Can she get all 3 to stand upright?"
+            instruction: "Can all 3 stand, and why?"
+            lines: ["2 cups stand. Will all 3 ever stand? Tell your grown-up why — or choose the reason."]
+            leading_question: "From 0, and from 2, which numbers can one move give?"
+            view: {scene: box, moves: [{turn: {up: 0, down: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [log.1]}}
+            fork:
+              options:
+                - text: "Never: we tried many times."
+                  trap: true
+                  feedback: "Many tries prove nothing. What is the same after every move?"
+                - text: "They can: 2 stand, and one more gets up."
+                  feedback: "One cup alone is no move. What does a move of two cups do to the number?"
+                - text: "Never: the number stays even, and 3 is odd."
+                  right: true
+                  feedback: "That’s it: what a move never changes tells you for sure."
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: what a move never changes tells you for sure."

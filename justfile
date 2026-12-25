@@ -13,7 +13,9 @@
 #   module-kit check-course <course>
 #   module-kit build <module> <folder>
 #   module-kit index (--previous <module-index.json> | --first) --tag vX.Y.Z
-#       (--withdrawals <withdrawals.yaml> | --no-withdrawals) (--courses <folder> | --no-courses)
+#       (--withdrawals <withdrawals.yaml> | --no-withdrawals)
+#       (--withdrawn-tasks <withdrawn-tasks.yaml> | --no-withdrawn-tasks)
+#       (--courses <folder> | --no-courses)
 #       (--withdrawn-bundles <withdrawn-bundles.json> | --no-withdrawn-bundles)
 #       --out <file> <package folder>...
 #   module-kit diff [--json] (--index <module-index.json> | --first) [--published <package folder>]... <module>
@@ -72,13 +74,16 @@ modules-check:
 
 # What modules-check compares with, written into a new folder: module-index.json of the newest
 # release, accepted by release-verify, and packages/sha256-<hex>/ for each version its entries name
-# for the modules of modules/; or the file first when modules has no release yet. Each archive comes
-# from the entry's public address, and _unpack takes only the package's three files out of it.
+# for the modules of modules/, or for the folders of it named alone; or the file first when modules
+# has no release yet. Each archive comes from the entry's public address, and _unpack takes only the
+# package's three files out of it.
 [private]
-_published dir:
+[positional-arguments]
+_published dir *names:
     #!/usr/bin/env bash
     set -euo pipefail
-    dir={{quote(dir)}}
+    dir=$1
+    shift
     if [ -e "$dir" ] || [ -L "$dir" ]; then
         echo "_published: ${dir} is there already; the published versions go into a new folder" >&2
         exit 2
@@ -96,7 +101,9 @@ _published dir:
     rm "${dir}/module-index.json.sigstore.json"
     mkdir "${dir}/archives" "${dir}/packages"
     shopt -s nullglob
-    for path in modules/*/; do
+    paths=(modules/*/)
+    if [ "$#" -gt 0 ]; then paths=("${@/#/modules/}"); fi
+    for path in "${paths[@]}"; do
         name=$(basename "$path")
         if [ -L "${path%/}" ] || [[ "$name" == .* ]]; then
             continue
@@ -303,7 +310,11 @@ _unpack archive dir:
 # it, no course ID a module's — hold before a merge, not first in the release. Against a published
 # index, all the courses are tried in an index built on it too: a course changed at a version it
 # published, or a version not above its published ones, is refused here as the release would refuse
-# it. A trial index names the tag v0.0.0 and is thrown away.
+# it. So are withdrawals.yaml and withdrawn-tasks.yaml, whose versions only that index names; and
+# since module-kit has at hand only the packages of modules/, each published version is held here to
+# the tasks withdrawn from it: its package holds them. With --first neither file is read: that is
+# release-files, whose own index takes them, on a commit CI has checked. A trial index names the tag
+# v0.0.0 and is thrown away.
 [private]
 _modules-check published:
     #!/usr/bin/env bash
@@ -364,6 +375,13 @@ _modules-check published:
     fail() {
         if [ "$1" -gt "$worst" ]; then worst=$1; fi
     }
+    # What a person does about a withdrawn task in a new version, when the output of module-kit in
+    # the file given names the rule: its message says which task and version, not where a task lies.
+    mend() {
+        if grep -q 'module-index\.tasks-not-withdrawn' "$1"; then
+            echo "modules/: a withdrawn task does not come back under its ID. Take it out of the module: a task of a source by the verdict drop in sources/<module>/review/<topic>.json and just tasks build <module>, one written by hand by deleting its file; then take its ID out of the lessons, the manifest's examples and the translations. The mended task is a new one, under a new ID" >&2
+        fi
+    }
     for path in "${entries[@]}"; do
         name=${path#modules/}
         if [[ "$name" == .* ]]; then
@@ -409,12 +427,15 @@ _modules-check published:
                 fi
             done <<< "$entries"
         fi
-        module-kit diff "${args[@]}" "${packages}/${name}" || fail $?
+        status=0
+        module-kit diff "${args[@]}" "${packages}/${name}" > "${trials}/diff.out" || status=$?
+        cat "${trials}/diff.out"
+        if [ "$status" -ne 0 ]; then
+            mend "${trials}/diff.out"
+            fail "$status"
+        fi
     done
-    if [ ! -e courses ] && [ ! -L courses ]; then
-        exit "$worst"
-    fi
-    if [ -L courses ] || [ ! -d courses ]; then
+    if [ -L courses ] || { [ -e courses ] && [ ! -d courses ]; }; then
         echo "courses: not a folder; it holds the course files" >&2
         fail 1
         exit "$worst"
@@ -439,7 +460,7 @@ _modules-check published:
     if [ "$worst" -ne 0 ] && [ "${#files[@]}" -gt 0 ]; then
         echo "courses/: no course is tried in a module index, since a module or a course file is refused" >&2
     fi
-    if [ "$worst" -ne 0 ] || [ "${#courses[@]}" -eq 0 ]; then
+    if [ "$worst" -ne 0 ]; then
         exit "$worst"
     fi
     built=("${packages}"/*)
@@ -450,7 +471,7 @@ _modules-check published:
         mkdir -p "${one}/courses"
         cp "$path" "${one}/courses/"
         status=0
-        module-kit index --first --tag v0.0.0 --no-withdrawals "${bundles[@]}" --courses "${one}/courses" \
+        module-kit index --first --tag v0.0.0 --no-withdrawals --no-withdrawn-tasks "${bundles[@]}" --courses "${one}/courses" \
             --out "${one}/module-index.json" "${built[@]}" > "${one}/index.out" || status=$?
         if [ "$status" -ne 0 ]; then
             cat "${one}/index.out"
@@ -473,17 +494,233 @@ _modules-check published:
     if [ "$worst" -ne 0 ] || [ "${compare[0]}" != --index ]; then
         exit "$worst"
     fi
+    if ! listed=$({{quote(just_executable())}} _withdrawal-args); then
+        exit 2
+    fi
+    mapfile -t withdrawn <<< "$listed"
+    tried=()
+    in_index=(--no-courses)
+    if [ "${#courses[@]}" -gt 0 ]; then
+        tried+=("courses/: the courses")
+        in_index=(--courses courses)
+    fi
+    if [ -f withdrawals.yaml ]; then tried+=("withdrawals.yaml: the withdrawals"); fi
+    if [ -f withdrawn-tasks.yaml ]; then tried+=("withdrawn-tasks.yaml: the withdrawn tasks"); fi
+    if [ "${#tried[@]}" -eq 0 ]; then
+        exit "$worst"
+    fi
     status=0
-    module-kit index --previous "${compare[1]}" --tag v0.0.0 --no-withdrawals "${bundles[@]}" --courses courses \
+    module-kit index --previous "${compare[1]}" --tag v0.0.0 "${withdrawn[@]}" "${bundles[@]}" "${in_index[@]}" \
         --out "${trials}/module-index.json" "${built[@]}" > "${trials}/index.out" || status=$?
     if [ "$status" -ne 0 ]; then
         cat "${trials}/index.out"
-        echo "courses/: the courses do not stand in a module index built on the published one" >&2
+        printf '%s do not stand in a module index built on the published one\n' "${tried[@]}" >&2
+        mend "${trials}/index.out"
         fail "$status"
-    else
-        echo "courses/: the courses stand in a module index built on the published one"
+        exit "$worst"
+    fi
+    if [ -f withdrawn-tasks.yaml ]; then
+        if ! rows=$(jq -r '.modules | to_entries[] | .key as $id | .value | to_entries[] | select(.value.withdrawn_tasks)
+            | "\($id) \(.key) \(.value.package_digest) \(.value.withdrawn_tasks | keys | tojson)"' "${trials}/module-index.json"); then
+            exit 2
+        fi
+        while read -r id version digest tasks; do
+            if [ -z "$id" ]; then continue; fi
+            if ! missing=$({{quote(just_executable())}} _tasks-missing "${published}/packages/${digest/:/-}" "$tasks"); then
+                echo "withdrawn-tasks.yaml: the tasks of ${id} ${version} cannot be read" >&2
+                fail 2
+            elif [ -n "$missing" ]; then
+                echo "withdrawn-tasks.yaml: ${id} ${version} holds no task ${missing//$'\n'/, }: name the versions that hold the task, by its ID in them" >&2
+                fail 1
+            fi
+        done <<< "$rows"
+    fi
+    if [ "$worst" -eq 0 ]; then
+        printf '%s stand in a module index built on the published one\n' "${tried[@]}"
     fi
     exit "$worst"
+
+# What module-kit index is told the release withdraws, an argument a line: withdrawals.yaml, the
+# versions, and withdrawn-tasks.yaml, the tasks of versions that stay. The format gives neither list
+# an empty form, so there is no file while nothing is withdrawn, and the flag --no-… says so. Anything
+# but a regular file by either name gives 2.
+[private]
+_withdrawal-args:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    args=()
+    for name in withdrawals withdrawn-tasks; do
+        file="${name}.yaml"
+        if [ -L "$file" ] || { [ -e "$file" ] && [ ! -f "$file" ]; }; then
+            echo "${file} is no regular file" >&2
+            exit 2
+        elif [ -f "$file" ]; then
+            args+=("--${name}" "$file")
+        else
+            args+=("--no-${name}")
+        fi
+    done
+    printf '%s\n' "${args[@]}"
+
+# Which of tasks, a JSON array of IDs, the package in the folder package does not hold, an ID a line.
+# The tasks stand by their IDs in tasks of server.json in every version of the format, so a package of
+# an earlier one is read too. A package that is not there or cannot be read gives 2.
+[private]
+_tasks-missing package tasks:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    package={{quote(package)}}
+    if ! jq -r --argjson named {{quote(tasks)}} '($named - (.tasks // {} | keys))[]' "${package}/server.json"; then
+        echo "_tasks-missing: ${package} is no package whose tasks can be read" >&2
+        exit 2
+    fi
+
+# The record of a stop: the operator's command stops the task in api at once, and this file carries
+# the withdrawal into the index of the next release, for good. module is a folder of modules/, and
+# task the ID of its task, a template's for all its instances; reason is one of the format's:
+# wrong_key, when the verdicts are wrong, whatever else is, answer_leak or unsuitable_content. The
+# versions are the published ones whose task has the fault, or, with none named, every published
+# version that holds the task; each is held to its package, downloaded and verified as modules-check
+# does. A version not published is refused: the module drops the task before it comes out.
+# Withdraw a task of published versions: adds it to withdrawn-tasks.yaml for the next release.
+[positional-arguments]
+withdraw-task module task reason *versions:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    module=$1 task=$2 reason=$3
+    if [[ "$module" == */* || "$module" == .* ]] || [ ! -d "modules/${module}" ]; then
+        echo "withdraw-task: modules/ holds no module ${module}; the module is a folder of it, as olympiad-tasks-1" >&2
+        exit 2
+    fi
+    if ! [[ "$task" =~ ^[a-z][a-z0-9]*(-[a-z0-9]+)*$ ]]; then
+        echo "withdraw-task: ${task} is no ID of a task" >&2
+        exit 2
+    fi
+    if ! reasons=$(jq -er '.["$defs"].task_withdrawal_reason.enum | join(", ")' spec/format/schemas/module-index.schema.json); then
+        echo "withdraw-task: the reasons cannot be read from the format in spec/" >&2
+        exit 2
+    fi
+    if [[ ", ${reasons}, " != *", ${reason}, "* ]]; then
+        echo "withdraw-task: the reason is one of ${reasons}, not ${reason}" >&2
+        exit 2
+    fi
+    for version in "${@:4}"; do
+        if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "withdraw-task: a version is X.Y.Z, as 8.0.0, not ${version}" >&2
+            exit 2
+        fi
+    done
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    if ! {{quote(just_executable())}} _published "${work}/published" "$module"; then
+        echo "withdraw-task: the published versions of ${module} cannot be read, so nothing is withdrawn" >&2
+        exit 2
+    fi
+    {{quote(just_executable())}} _withdraw-task "${work}/published" "$@"
+
+# withdraw-task against the published versions in the folder _published wrote. The file is written
+# whole, sorted by module, version and task, in one layout: comments first, then each version in
+# quotes and each task on a line of its own. A file in another layout is refused rather than read
+# wrong or rewritten without what stood in it. Nothing is written unless every version passes: 1 for a
+# version not published or without the task, for a task withdrawn already for another reason, which a
+# withdrawal keeps, and for a file in another layout.
+[private]
+[positional-arguments]
+_withdraw-task published module task reason *versions:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    published=$1 id="novatrail/$2" task=$3 reason=$4
+    shift 4
+    file=withdrawn-tasks.yaml
+    {{quote(just_executable())}} _withdrawal-args > /dev/null
+    if [ ! -f "${published}/module-index.json" ]; then
+        echo "withdraw-task: modules has no release yet, so no version of ${id} is published" >&2
+        exit 1
+    fi
+    if ! entries=$({{quote(just_executable())}} _entries "${published}/module-index.json" "$id"); then
+        exit 2
+    fi
+    declare -A held=()
+    while read -r version _ digest; do
+        if [ -z "$version" ]; then continue; fi
+        if ! missing=$({{quote(just_executable())}} _tasks-missing "${published}/packages/${digest/:/-}" "[\"${task}\"]"); then
+            exit 2
+        fi
+        if [ -z "$missing" ]; then held[$version]=yes; else held[$version]=no; fi
+    done <<< "$entries"
+    versions=("$@")
+    if [ "$#" -eq 0 ]; then
+        for version in "${!held[@]}"; do
+            if [ "${held[$version]}" = yes ]; then versions+=("$version"); fi
+        done
+    fi
+    if [ "${#versions[@]}" -eq 0 ]; then
+        echo "withdraw-task: no published version of ${id} holds a task ${task}" >&2
+        exit 1
+    fi
+    rows=""
+    if [ -f "$file" ]; then
+        if ! rows=$(awk '
+            /^#/ && module == "" { next }
+            /^novatrail\/[a-z][a-z0-9-]*:$/ { module = substr($0, 1, length($0) - 1); version = ""; next }
+            /^  "[0-9]+\.[0-9]+\.[0-9]+":$/ && module != "" { version = substr($0, 4, length($0) - 5); next }
+            /^    [a-z][a-z0-9-]*: [a-z_]+$/ && version != "" { print module, version, substr($1, 1, length($1) - 1), $2; next }
+            { print "withdrawn-tasks.yaml: line " NR " is not in the layout withdraw-task writes: " $0 > "/dev/stderr"; exit 1 }
+        ' "$file"); then
+            echo "withdraw-task: ${file} is left as it was; put it in the layout, or add the task by hand" >&2
+            exit 1
+        fi
+    fi
+    worst=0
+    added=()
+    for version in $(printf '%s\n' "${versions[@]}" | LC_ALL=C sort -u -V); do
+        if [ "${held[$version]:-}" != yes ]; then
+            if [ -z "${held[$version]:-}" ]; then
+                echo "withdraw-task: ${id} ${version} is not published: a version still to come drops the task instead" >&2
+            else
+                echo "withdraw-task: ${id} ${version} holds no task ${task}" >&2
+            fi
+            worst=1
+            continue
+        fi
+        before=$(awk -v id="$id" -v v="$version" -v t="$task" '$1 == id && $2 == v && $3 == t { print $4 }' <<< "$rows")
+        listed=$before
+        if [ -z "$before" ]; then
+            before=$(jq -r --arg id "$id" --arg v "$version" --arg t "$task" '.modules[$id][$v].withdrawn_tasks[$t] // ""' "${published}/module-index.json")
+        fi
+        if [ -n "$before" ] && [ "$before" != "$reason" ]; then
+            echo "withdraw-task: ${id} ${version}: the task ${task} is withdrawn already, for ${before}, and a withdrawal keeps its reason" >&2
+            worst=1
+        elif [ -n "$listed" ]; then
+            echo "withdraw-task: ${id} ${version}: the task ${task} is in ${file} already, for ${reason}"
+        else
+            added+=("${id} ${version} ${task} ${reason}")
+        fi
+    done
+    if [ "$worst" -ne 0 ]; then
+        echo "withdraw-task: nothing is written" >&2
+        exit "$worst"
+    fi
+    if [ "${#added[@]}" -eq 0 ]; then
+        exit 0
+    fi
+    header="# The tasks withdrawn from published versions, for the index of the next release and every later
+    # one: module, version, task and reason, as \`just withdraw-task\` writes them. It only grows."
+    if [ -f "$file" ]; then header=$(awk '!/^#/ { exit } { print }' "$file"); fi
+    text=$(printf '%s\n' "$rows" "${added[@]}" | { grep . || true; } | LC_ALL=C sort -t ' ' -k1,1 -k2,2V -k3,3 | awk '
+        $1 != module { print $1 ":"; module = $1; version = "" }
+        $2 != version { print "  \"" $2 "\":"; version = $2 }
+        { print "    " $3 ": " $4 }
+    ')
+    printf '%s\n' ${header:+"$header"} "$text" > "$file"
+    for row in "${added[@]}"; do
+        read -r _ version _ <<< "$row"
+        echo "withdraw-task: ${id} ${version}: the task ${task} is withdrawn for ${reason}, in ${file}"
+    done
+    if [ "$reason" = wrong_key ]; then
+        echo "withdraw-task: work on the task in these versions stops counting as evidence; where the key was right in one of them, take its lines out before the merge"
+    fi
+    echo "withdraw-task: this alone goes out as a release, after just modules-check. The next version of ${id} holds the task no more, and a mended one comes under a new ID"
 
 # What the gate of sim reads, for the job "Gate" of ci.yml: the published versions as
 # _published writes them, in published/, and what _gate-args writes. With no module the network is
@@ -1053,10 +1290,11 @@ _match-synthetic module package rows:
 # task is a template, and the digest of the open view each names —, held to the open views of the
 # package. module-kit open, over the package and an index of it alone, gives the digest of each
 # task's open view and of each instance of a template by its seed, as the runner will read the task;
-# open asks for a seed, so 0 stands in when no sample has one. A sample whose task or
-# seed is not in the package, or whose open view has another digest, was made on another open view
-# and is refused with 1. Nothing of a sample but its file, task and seed is printed. The
-# status is 2 when module-kit cannot open the package.
+# open asks for a seed, so 0 stands in when no sample has one. The index names nothing withdrawn: a
+# sample is held to what the package holds, and a withdrawn task stays in the version that has it. A
+# sample whose task or seed is not in the package, or whose open view has another digest, was made on
+# another open view and is refused with 1. Nothing of a sample but its file, task and seed is
+# printed. The status is 2 when module-kit cannot open the package.
 [private]
 _match-people module package rows:
     #!/usr/bin/env bash
@@ -1077,7 +1315,7 @@ _match-people module package rows:
     else
         bundles=(--no-withdrawn-bundles)
     fi
-    if ! module-kit index --first --tag v0.0.0 --no-withdrawals "${bundles[@]}" --no-courses --out "${work}/module-index.json" "$package" > /dev/null \
+    if ! module-kit index --first --tag v0.0.0 --no-withdrawals --no-withdrawn-tasks "${bundles[@]}" --no-courses --out "${work}/module-index.json" "$package" > /dev/null \
         || ! module-kit open --index "${work}/module-index.json" --latest "${work}/module-index.json" "${seeds[@]}" \
             --out "${work}/open" "$package" > /dev/null; then
         echo "_match-people: module-kit cannot open the package of ${module}, so its samples of people are not held to it" >&2
@@ -1118,10 +1356,10 @@ _match-people module package rows:
 # vX.Y.Z; previous the read-only path of module-index.json of the newest release, which
 # release-verify accepted before the build, relative to where the recipe is called, or "" for the
 # first release, told to module-kit index by --first; no withdrawals.yaml is told by
-# --no-withdrawals, no widgets/withdrawn-bundles.json by --no-withdrawn-bundles, and no courses/ by
-# --no-courses, so nothing is left unsaid. Every module and
-# every course file is checked by _modules-check, and every module built, since with no git the
-# recipe cannot tell which changed. index keeps each entry of the previous index as it was and
+# --no-withdrawals, no withdrawn-tasks.yaml by --no-withdrawn-tasks, no
+# widgets/withdrawn-bundles.json by --no-withdrawn-bundles, and no courses/ by --no-courses, so
+# nothing is left unsaid. Every module and every course file is checked by _modules-check, and every
+# module built, since with no git the recipe cannot tell which changed. index keeps each entry of the previous index as it was and
 # refuses another digest for a version it names (module-index.one-package), and another course for
 # a version of a course it names (module-index.one-course), so an archive goes out only for a package whose entry names this
 # release: sha256-<hex>.tar.gz, by its package_digest, the sha256 of its inventory.json, with the
@@ -1151,14 +1389,10 @@ release-files version previous:
         echo "release-files: ${previous} is no file that can be read, and the first release says so by an empty string" >&2
         exit 2
     fi
-    if [ -L withdrawals.yaml ] || { [ -e withdrawals.yaml ] && [ ! -f withdrawals.yaml ]; }; then
-        echo "release-files: withdrawals.yaml is no regular file" >&2
+    if ! listed=$({{quote(just_executable())}} _withdrawal-args); then
         exit 2
-    elif [ -f withdrawals.yaml ]; then
-        withdrawals=(--withdrawals withdrawals.yaml)
-    else
-        withdrawals=(--no-withdrawals)
     fi
+    mapfile -t withdrawn <<< "$listed"
     if [ -e courses ] || [ -L courses ]; then
         courses=(--courses courses)
     else
@@ -1192,7 +1426,7 @@ release-files version previous:
         packages+=("$package")
     done
     index="${work}/dist/module-index.json"
-    module-kit index "${against[@]}" --tag "$version" "${withdrawals[@]}" "${bundles[@]}" "${courses[@]}" --out "$index" "${packages[@]}"
+    module-kit index "${against[@]}" --tag "$version" "${withdrawn[@]}" "${bundles[@]}" "${courses[@]}" --out "$index" "${packages[@]}"
     jq -r --arg tag "$version" '.courses // {} | to_entries[] | .key as $id | .value | to_entries[]
         | select(.value.release == $tag) | "release-files: the course \($id) \(.key), in the index"' "$index"
     for package in "${packages[@]}"; do
