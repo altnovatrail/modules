@@ -915,18 +915,19 @@
 
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.
 
-## Format 0.11
+## Format 0.12
 
-**R60. Every module and the course move to format 0.11, which `module-kit` reads alone, by `module_format_version`, and the releases to the line 0.7, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course rise once, at the release, at the majors a move of the format asks while it is v0.** Nothing in a module says how large the target of a tap is, so no lesson changes with it. The modules of grades 1 and 2 hold no solving steps, which the format has no more: `solving-steps.yaml` and its translations are gone; a task keeps its `givens` and `unknown`.
-- **The same packages.** Format 0.11 makes the target of a tap 24 units of the paper or 24 CSS px of the screen, whichever is larger, which `canvas` lands. A module built by `module-kit` of 0.10 and of 0.11 differs by the format version and the digests alone: its device part byte for byte, its server part and inventory but for `module_format_version` and, in grades 1 and 2, the solving steps.
-- **The lessons on a phone.** On a paper drawn small the target of a small part reaches over a larger one beside it that the step names too, and the nearest middle parts them: on the fork of grade 1's `dominoes`, which names the tiles and the places where they meet, a tap on a tile's end may ring the place, which is what the step asks to ring.
+**R60. Every module and the course are in format 0.12, which `module-kit` reads alone, by `module_format_version`, and the releases go in the line 0.8, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course are the majors a move of the format asks while it is v0.** The version brings the withdrawal of one task, which stands in the module index and not in a module, so nothing in a module changes with it: no task, key, picture, lesson or translation.
+- **The same packages.** Built from one source by `module-kit` of 0.11 and of 0.12, a module's device part is the same byte for byte, and its server part and inventory differ by the format version, the module's own version and the digests that follow from them. So an open view keeps its digest, and a sample of the eval set needs no new one.
+- **One major for grade 4.** The move and the new content of `olympiad-tasks-4` come out in one release, so one major carries both.
+- **The target of a tap** is the format's and `canvas`'s to size, 24 units of the paper or 24 CSS px of the screen, whichever is larger, and nothing in a module says it. On a paper drawn small the target of a small part reaches over a larger one beside it that the step names too, and the nearest middle parts them: on the fork of grade 1's `dominoes`, which names the tiles and the places where they meet, a tap on a tile's end may ring the place, which is what the step asks to ring.
 
 — *Rejected:*
 - the size of a target checked by the gate of widget kinds — it depends on the learner's screen, which the gate does not know;
-- the steps' four short advices moved into the lessons or the memo — no screen showed them, and the lessons teach the course of a solution on their own tasks;
-- the line 0.6 with a minor release — a reader of 0.10 reads none of the newest packages.
+- the four short advices of the former solving steps in the lessons or the memo — no screen showed them, and the lessons teach the course of a solution on their own tasks;
+- the line 0.7 with a patch release — a reader of 0.11 takes the newest of its line and reads none of the newest packages.
 
-— *Consequence:* `modules/*/manifest.yaml`, `tools/tasks/translation.ts`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the versions of the modules and the course, the `spec` submodule at the tag of format 0.11, and `MODULE_KIT_VERSION` with its sums in `.devcontainer/Dockerfile`.
+— *Consequence:* `modules/*/manifest.yaml`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the `spec` submodule at the tag of format 0.12, and `MODULE_KIT_VERSION` and `CANVAS_VERSION` with their sums in `.devcontainer/Dockerfile`.
 
 ## The texts that help and the record of attempts
 
