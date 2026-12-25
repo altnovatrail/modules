@@ -1,0 +1,71 @@
+# A task of On your own of the lesson coins, written by hand on the widget kind tree in its mode of
+# coins, the twin of the topic's task coins-lantern-fewest-from-purse, whose words and whose
+# picture of the solution it keeps: the widget lays the lantern over its tag, the purse round its
+# coins and a tray of eight, in place of the topic's picture, with the goal of the fewest coins. A
+# touch on the sheet of a task of a choice is the pen's, nothing on the panel is checked, and the
+# answer is a number tapped beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: coins-tree-lantern-fewest-from-purse
+statement:
+  - text: Amara buys the lantern and pays its exact price. All the coins she gives come from this purse. She wants to keep as many coins as she can, so she gives as few as possible. How many coins does she give?
+unknown: The smallest number of coins that pays for the lantern.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    coins:
+      holders:
+        - {id: purse, look: purse, coins: [90, 90, 60, 60, 60, 10, 10, 10, 10, 10, 10]}
+      goods:
+        - {id: lantern, picture: lantern, price: 270}
+      tray: 8
+    moves: [take]
+    goal: {coins: {ask: fewest, good: lantern}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "9", "4", "6", "11"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "9", key: 9}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+            - {option: "11", key: 11}
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: Count the biggest coins in the purse.
+            - value: "9"
+              trap: first-found-not-best
+              text: This pays, but fewer coins can too.
+            - value: "6"
+              trap: greedy-coin
+              text: Try it with fewer of the biggest coins.
+            - value: "11"
+              trap: counted-items-not-values
+              text: She need not give every coin.
+    simpler_case: Gus has one coin of 7, two coins of 5 and three coins of 1. He pays exactly 10 for a ball, with as few coins as he can. How many coins does he give?
+leading_question: What is the most money that three coins from this purse can make?
+techniques:
+  - make-a-table
+  - try
+class: pay-with-coins
+leak_phrases:
+  - four coins
+  - "4 coins"
+solution:
+  - text: "Go by the coins of 90. Two of them make 180 and leave 90. One coin of 60 and three coins of 10 pay that: 6 coins in all. One coin of 90 leaves 180. Three coins of 60 pay that: 4 coins in all. Two coins of 60 and six coins of 10 pay it too, but that is 9 coins in all. With no coin of 90, the rest of the purse makes only 240. Can 3 coins do it? The three biggest are 90, 90 and 60, and they make only 240. So the fewest is 4 coins."
+  - picture: pictures/coins-lantern-fewest-from-purse-solution.png
+    alt: "Group 1: 1 yellow coin of 90 and 3 yellow coins of 60. Group 2: 2 yellow coins of 90, 1 yellow coin of 60 and 3 yellow coins of 10."
+    width: 570
+    height: 78
+skills:
+  primary:
+    - coins
+band: grade-4
+difficulty: 3

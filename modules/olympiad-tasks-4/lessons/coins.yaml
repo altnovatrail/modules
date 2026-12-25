@@ -1,0 +1,453 @@
+# The lesson of the topic coins of grade 4, written by hand in the form of grade 3's: the Riddle on
+# a magnet of 50 with plenty of 20s and 10s, the Key on a candle of 45, the Fork on a purse that
+# runs out, all of the widget kind tree in its mode of coins with the table of ways, the four tasks
+# of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's magnet
+# again. Every way to pay is found by the largest coin, as many as go, then one fewer each time,
+# down to none: coins go to the tray by the widget's own taps, its button keeps the payment as a
+# line of the table, and the number of the lines is a number tapped. The program judges each step
+# by the widget's state, by its expected marks or by the picks, at once and with no AI; the pen is
+# the child's own and nothing reads it. The table puts its lines in order itself, so the state a
+# step expects is one, whatever order the ways were kept in; a table filled in part meets no goal
+# of the kind, so the Key asks its first two lines as numbers and expects the whole table. The Key
+# lays three scenes of one price, which differ in their numbers alone: the ring on the 4 of its
+# first step stays to the end of the stage, so that 4 is an option of another ID, and the steps
+# after it ignore the marks before them. The Fork's options suppose a line on the tray, whether or
+# not the purse can pay it. The scenes of tree are those of the lesson of coins of grade 4 among
+# the vectors of the kind in the release of widgets the module pins, and modules' gate proves the
+# key of each by its kind solver.
+id: coins
+title: "All the ways to pay"
+skills: [coins]
+class: pay-with-coins
+technique: largest-coin-first
+for_adult:
+  idea: "To find every way to pay and miss none, go by the largest coin: first as many as fit, then one fewer each time, down to none. The smaller coins pay the rest. Where the coins come from a purse, cross out the lines it cannot pay."
+  drawing:
+    text: "A column for each kind of coin, and a line for each way. Quicker still, the 10s in a row on top and the 5s under them: 4, 3, 2, 1, 0 over 1, 3, 5, 7, 9."
+  ask:
+    - "How many big coins can you take at the most?"
+    - "And with one fewer?"
+    - "Does the purse have enough coins for this line?"
+  mistakes:
+    - mistake: "Forgets the way with no big coin at all"
+      say: "“What if you take none of them?”"
+    - mistake: "Counts 10, 5, 5 and 5, 5, 10 as two ways"
+      say: "“Are the coins different, or only their order?”"
+    - mistake: "Uses more coins than the purse holds"
+      say: "“Show me them in the purse.”"
+    - mistake: "Looks for ways here and there"
+      say: "“How can you be sure that none is missing?”"
+    - mistake: "Says the number of coins, not of ways"
+      say: "“How many lines has your table?”"
+  avoid:
+    - "dictate the lines of the table"
+    - "say which way is missing"
+    - "ask for a formula: the table is enough"
+  game: "Take buttons of two sizes: a big one is 10 points, a small one 5. Name a number from 20 to 60 that you reach in 5s. Take turns to lay a new way to make it. Whoever cannot, loses; then check with a table whether you found them all."
+  praise: "The order, not the answer — “You go down one coin at a time, so nothing gets lost.”"
+segments:
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            coins:
+              goods:
+                - {id: magnet, picture: magnet, price: 50}
+              strip: [20, 10]
+            options:
+              - {id: "2", label: "2"}
+              - {id: "3", label: "3"}
+              - {id: "4", label: "4"}
+              - {id: "5", label: "5"}
+            moves: [choose]
+            goal: {coins: {ask: ways, good: magnet}}
+          key: 3
+        key:
+          scene:
+            coins:
+              strip: [10, 5]
+              tray: 10
+              table: 7
+            options:
+              - {id: "3", label: "3"}
+              - {id: most, label: "4"}
+              - {id: "5", label: "5"}
+              - {id: "9", label: "9"}
+            moves: [take, keep]
+            goal: {coins: {ask: ways, price: 45}}
+          key: 5
+        next:
+          scene:
+            coins:
+              strip: [10, 5]
+              tray: 10
+              table: 7
+            options:
+              - {id: "1", label: "1"}
+              - {id: "2", label: "2"}
+              - {id: "3", label: "3"}
+              - {id: "5", label: "5"}
+            moves: [take, keep]
+            goal: {coins: {ask: ways, price: 45}}
+          key: 5
+        lines:
+          scene:
+            coins:
+              strip: [10, 5]
+              tray: 10
+              table: 7
+            options:
+              - {id: "4", label: "4"}
+              - {id: "5", label: "5"}
+              - {id: "7", label: "7"}
+              - {id: "9", label: "9"}
+            moves: [take, keep]
+            goal: {coins: {ask: ways, price: 45}}
+          key: 5
+        fork:
+          scene:
+            coins:
+              holders:
+                - {id: purse, look: purse, coins: [10, 10, 10, 5, 5, 5]}
+              tray: 6
+              table: 5
+            options:
+              - {id: "1", label: "1"}
+              - {id: "2", label: "2"}
+              - {id: "3", label: "3"}
+              - {id: "4", label: "4"}
+            moves: [take, keep, suppose]
+            goal: {coins: {ask: ways, price: 30}}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A magnet costs 50. Rita pays the exact price with coins of 20 and 10. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "What do you think? Tap a number."
+            lines:
+              - "The same coins in another order are the same way. How many different ways? Just guess, there is no score."
+            leading_question: "Look at the price tag. Which coins could Rita start with, and what is left to pay?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tag-magnet]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "A candle costs 45. Rita pays the exact price with coins of 10 and 5. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "How many 10s fit into 45?"
+            lines:
+              - "We want every way, and none twice. So we go by the big coin. How many 10s fit into 45 at the most?"
+            leading_question: "Count 10, 20, 30 … When do you pass 45?"
+            praise: "Yes, 4! That makes 40, and one 5 pays the rest."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [strip-10]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-most, option-5, option-9]
+              places:
+                - {place: option-most, mark: loop}
+              wrong:
+                - place: option-3
+                  mark: loop
+                  text: "Three 10s make 30. Does one more 10 fit into 45?"
+                - place: option-5
+                  mark: loop
+                  text: "Five 10s make 50. That is more than 45."
+                - place: option-9
+                  mark: loop
+                  text: "That is how many 5s make 45. How many 10s fit?"
+              otherwise: "Count in 10s, and stop before you pass 45."
+          - stage: key
+            role: try
+            statement:
+              - text: "A candle costs 45. Rita pays the exact price with coins of 10 and 5. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "One 10 fewer. How many 5s pay the rest?"
+            lines:
+              - "The first line is in the table: four 10s and one 5. Now one 10 fewer: three lie in the tray. How many 5s pay the rest?"
+            leading_question: "What do the 10s in the tray make? How much is left to 45?"
+            praise: "Yes, 3! One 10 went away, and two more 5s took its place."
+            view: {scene: next, moves: [{take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-10}]}
+            hint: {handle: highlight, arguments: {parts: [tray]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-1, option-2, option-3, option-5]
+              places:
+                - {place: option-3, mark: loop}
+              others: ignored
+              wrong:
+                - place: option-1
+                  mark: loop
+                  text: "Three 10s and one 5 make only 35. The candle costs 45."
+                - place: option-2
+                  mark: loop
+                  text: "Two 5s take the place of the 10. But one 5 was there already."
+                - place: option-5
+                  mark: loop
+                  text: "Five 5s make 25, and 30 is in the tray. That is too much."
+              otherwise: "The tray holds 30. Pay the rest of 45 in 5s."
+          - stage: key
+            role: record
+            statement:
+              - text: "A candle costs 45. Rita pays the exact price with coins of 10 and 5. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "Go on: one 10 fewer each time, down to none."
+            lines:
+              - "Your turn! Now two 10s. Tap coins until the tray makes 45, then tap “Keep this way”. Go on until no 10 is left."
+            leading_question: "Look at the table. When a 10 goes, how many 5s come?"
+            praise: "All there: four 10s, three, two, one and none!"
+            view: {scene: lines, moves: [{take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {keep: true}], hidden: [option-4, option-5, option-7, option-9]}
+            hint: {handle: highlight, arguments: {parts: [ways]}}
+            state:
+              state: {taken: {}, kept: [[4, 1], [3, 3], [2, 5], [1, 7], [0, 9]]}
+              wrong:
+                - state: {taken: {}, kept: [[4, 1], [3, 3]]}
+                  text: "Tap the 10 twice, then 5s until the tray makes 45. Then tap “Keep this way”."
+                - state: {taken: {strip: [10, 10, 5, 5, 5, 5, 5]}, kept: [[4, 1], [3, 3]]}
+                  text: "45 exactly! Now tap “Keep this way”, and it goes into the table."
+                - state: {taken: {strip: [10, 5, 5, 5, 5, 5, 5, 5]}, kept: [[4, 1], [3, 3], [2, 5]]}
+                  text: "45 exactly! Now tap “Keep this way”, and it goes into the table."
+                - state: {taken: {strip: [5, 5, 5, 5, 5, 5, 5, 5, 5]}, kept: [[4, 1], [3, 3], [2, 5], [1, 7]]}
+                  text: "45 exactly! Now tap “Keep this way”, and it goes into the table."
+                - state: {taken: {}, kept: [[4, 1], [3, 3], [2, 5]]}
+                  text: "That is a new line! Now one 10 fewer again."
+                - state: {taken: {}, kept: [[4, 1], [3, 3], [2, 5], [1, 7]]}
+                  trap: true
+                  text: "And with no 10 at all? Can the 5s pay 45 alone?"
+                - state: {taken: {}, kept: [[4, 1], [3, 3], [2, 5], [0, 9]]}
+                  text: "The 10s go 4, 3, 2 and then 0. Which number is missing?"
+                - state: {taken: {}, kept: [[4, 1], [3, 3], [1, 7], [0, 9]]}
+                  text: "The 10s go 4, 3 and then 1. Which number is missing?"
+              otherwise: "Each time take one 10 fewer, down to none, and keep every way. At the end the tray is empty."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A candle costs 45. Rita pays the exact price with coins of 10 and 5. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "How many ways are there? Tap the number."
+            lines:
+              - "Each line is one way to pay for the candle. How many are there?"
+            leading_question: "Count the lines with numbers, from the first to the last."
+            praise: "5! The 10s go 4, 3, 2, 1, 0. Every number is there, so no way is missing."
+            view: {scene: lines, moves: [{take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {keep: true}, {take: strip-10}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {keep: true}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {take: strip-5}, {keep: true}]}
+            hint: {handle: highlight, arguments: {parts: [ways]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-4, option-5, option-7, option-9]
+              places:
+                - {place: option-5, mark: loop}
+              others: ignored
+              wrong:
+                - place: option-4
+                  mark: loop
+                  trap: true
+                  text: "Look at the last line. No 10 at all, and it still pays 45. It counts too!"
+                - place: option-7
+                  mark: loop
+                  text: "The table has empty lines too. Count only the lines with numbers."
+                - place: option-9
+                  mark: loop
+                  text: "9 is how many 5s the last way takes. Count the ways: each line is one."
+              otherwise: "Count the lines with numbers."
+          - stage: fork
+            statement:
+              - text: "A postcard costs 30. Rita pays the exact price with coins from this purse. She may use one kind or both. How many different ways are there?"
+            instruction: "How do you count now? Choose in the panel."
+            lines:
+              - "This time the coins can run out: only three 10s and three 5s. How do you count the ways?"
+            leading_question: "Try a line with fewer 10s. Are there enough 5s in the purse for it?"
+            view: {scene: fork, moves: [], hidden: [option-1, option-2, option-3, option-4]}
+            hint: {handle: highlight, arguments: {parts: [holder-purse]}}
+            fork:
+              options:
+                - text: "Count every line, as before"
+                  move: {suppose: [1, 4]}
+                  trap: true
+                  feedback: "Look at the line with one 10. It needs four 5s, and the purse has three. The dashed 5 is not there!"
+                - text: "10, 10, 5, 5 and 5, 5, 10, 10 both count"
+                  move: {suppose: [2, 2]}
+                  feedback: "The tray holds two 10s and two 5s either way. Another order is not a new way."
+                - text: "Only the lines the purse can pay"
+                  move: {suppose: [3, 0]}
+                  right: true
+                  feedback: "Yes! Go down the same lines, and check the purse each time. Three 10s are there: the first line stays."
+          - stage: fork
+            statement:
+              - text: "A postcard costs 30. Rita pays the exact price with coins from this purse. She may use one kind or both. How many different ways are there?"
+            instruction: "How many ways are there? Tap the number."
+            lines:
+              - "The first line is in the table. Go on down in your head or with the pen. Which lines can the purse pay?"
+            leading_question: "Two 10s, one 10, no 10: count the 5s each line needs."
+            praise: "2! Three 10s alone, or two 10s with two 5s. The other lines need more 5s than she has."
+            view: {scene: fork, moves: [{take: "purse.1"}, {take: "purse.2"}, {take: "purse.3"}, {keep: true}]}
+            hint: {handle: highlight, arguments: {parts: [holder-purse]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-1, option-2, option-3, option-4]
+              places:
+                - {place: option-2, mark: loop}
+              wrong:
+                - place: option-1
+                  mark: loop
+                  text: "One line is in the table. Can the purse pay with two 10s and some 5s?"
+                - place: option-3
+                  mark: loop
+                  text: "One of your lines cannot be paid. How many 5s does one 10 need beside it?"
+                - place: option-4
+                  mark: loop
+                  trap: true
+                  text: "That is with plenty of 5s. One 10 needs four of them, and no 10 needs six."
+              otherwise: "Go down the lines, and count the 5s in the purse for each."
+  - task: coins-tree-concert-benches-long-and-short
+  - task: coins-tree-cactus-list-of-ways-from-purse
+  - task: coins-tree-lantern-fewest-from-purse
+  - task: coins-tree-radio-hour-plans
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values:
+                  - id: enumeration
+                    label: "Each with each"
+                  - id: legs-and-ears
+                    label: "Gives and takes away"
+                  - id: coins
+                    label: "Coins and prices"
+            groups:
+              - id: tasks
+                cards:
+                  - id: th0
+                    text: "Coins of 1, 2, 5, 10 and 20 lie on a table. You take any two of them. How many different pairs can it be?"
+                    signs: {class: enumeration}
+                  - id: th1
+                    text: "In a game a hit brings 10 and a miss takes 5 away. After 12 throws you have 75. How many were hits?"
+                    signs: {class: legs-and-ears}
+                  - id: th2
+                    text: "24 eggs go into full boxes of 6 and of 4. How many ways are there to choose the boxes?"
+                    signs: {class: coins}
+            choose: {}
+            goal: {signs: {sign: class, is: coins}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines:
+              - "Which task is like today’s? No need to solve it — just tap it."
+            leading_question: "Look for one whole, made exactly from sizes, and a question about all the ways."
+            praise: "Yes! The boxes are like coins: two sizes, one whole, and “how many ways?”"
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - state: {chosen: [th0]}
+                  text: "There you pick two coins, and no sum has to come out — it is “Each with each”."
+                - state: {chosen: [th1]}
+                  text: "There a miss takes away, and only one answer fits — it is “Gives and takes away”."
+              otherwise: "Look again: which one makes a whole out of sizes, and asks for the ways?"
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            coins:
+              strip: [20, 10]
+              tray: 6
+              table: 5
+            options:
+              - {id: "2", label: "2"}
+              - {id: "3", label: "3"}
+              - {id: "4", label: "4"}
+              - {id: "5", label: "5"}
+            moves: [take, keep]
+            goal: {coins: {ask: ways, price: 50}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A magnet costs 50. Rita pays the exact price with coins of 20 and 10. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "Find every way to pay 50, and keep each one."
+            lines:
+              - "The magnet from the riddle! Fill the table so that no way is missing. Which line comes first?"
+            leading_question: "How many 20s fit into 50 at the most? Then one fewer, and again."
+            praise: "All there: two 20s, one and none!"
+            view: {scene: box, moves: [], hidden: [option-2, option-3, option-4, option-5]}
+            hint: {handle: highlight, arguments: {parts: [ways]}}
+            state:
+              state: {taken: {}, kept: [[2, 1], [1, 3], [0, 5]]}
+              wrong:
+                - state: {taken: {}, kept: []}
+                  text: "How many 20s fit into 50 at the most? Take them first. When the tray makes 50, tap “Keep this way”."
+                - state: {taken: {strip: [20, 20, 10]}, kept: []}
+                  text: "50 exactly! Now tap “Keep this way”."
+                - state: {taken: {strip: [20, 10, 10, 10]}, kept: [[2, 1]]}
+                  text: "50 exactly! Now tap “Keep this way”."
+                - state: {taken: {strip: [10, 10, 10, 10, 10]}, kept: [[2, 1], [1, 3]]}
+                  text: "50 exactly! Now tap “Keep this way”."
+                - state: {taken: {}, kept: [[2, 1]]}
+                  text: "The first line is there. Now one 20 fewer."
+                - state: {taken: {}, kept: [[2, 1], [1, 3]]}
+                  trap: true
+                  text: "And with no 20 at all? Can the 10s pay 50 alone?"
+                - state: {taken: {}, kept: [[2, 1], [0, 5]]}
+                  text: "The 20s go 2 and then 0. Which number is missing?"
+                - state: {taken: {}, kept: [[1, 3], [0, 5]]}
+                  text: "Is one 20 the most? See if two of them fit into 50."
+              otherwise: "Go by the 20s: the most, then one fewer, down to none. Keep every way. At the end the tray is empty."
+          - stage: box
+            statement:
+              - text: "A magnet costs 50. Rita pays the exact price with coins of 20 and 10. She has plenty of both, and may use one kind or both. How many different ways are there?"
+            instruction: "How many ways are there? Tap the number."
+            lines:
+              - "The table is ready. How many ways pay for the magnet?"
+            leading_question: "Count the lines with numbers, the last one too."
+            praise: "3! Every line pays 50, and none is missing."
+            view: {scene: box, moves: [{take: strip-20}, {take: strip-20}, {take: strip-10}, {keep: true}, {take: strip-20}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {keep: true}]}
+            hint: {handle: highlight, arguments: {parts: [ways]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-2, option-3, option-4, option-5]
+              places:
+                - {place: option-3, mark: loop}
+              wrong:
+                - place: option-2
+                  mark: loop
+                  trap: true
+                  text: "Look at the last line. No 20 at all, and it still pays 50. It counts too!"
+                - place: option-4
+                  mark: loop
+                  text: "Count the lines with numbers. Another order of the coins is not a new way."
+                - place: option-5
+                  mark: loop
+                  text: "Not every line is filled. Count only the lines with numbers."
+              otherwise: "Count the lines with numbers."
+          - stage: box
+            lines:
+              - "Why 3? Tell your grown-up — or choose the reason."
+            view: {scene: box, moves: [{take: strip-20}, {take: strip-20}, {take: strip-10}, {keep: true}, {take: strip-20}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {keep: true}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {take: strip-10}, {keep: true}]}
+            fork:
+              options:
+                - text: "2: with no 20 it is not a way"
+                  trap: true
+                  feedback: "Five 10s pay 50 with no 20 at all. The statement lets her use one kind."
+                - text: "3: two 20s, one or none, and 10s pay the rest"
+                  right: true
+                  feedback: "That’s it: the 20s go 2, 1, 0, and for each the 10s fit in one way only."
+                - text: "4: 20 first and 20 last are two ways"
+                  feedback: "The coins are the same: one 20 and three 10s. Another order is not a new way."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: the 20s go 2, 1, 0, and for each the 10s fit in one way only."
