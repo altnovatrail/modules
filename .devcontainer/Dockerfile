@@ -43,7 +43,7 @@ ARG BUF_VERSION=1.75.0
 # runs on a release by .github/pins.json. The Dockerfile is not among the
 # release's paths, so raising them gives no release. It is in this stage, the core, since
 # `release-files` runs it, and so do the checks the core runs.
-ARG MODULE_KIT_VERSION=v0.8.0
+ARG MODULE_KIT_VERSION=v0.9.0
 # Each archive's sha256 per architecture, as its publisher lists it: SHASUMS256.txt of the Node
 # release, SHA256SUMS of just's, go.dev/dl for Go, sha256.txt of buf's, whose binary comes bare,
 # and SHA256SUMS of module-kit's, whose binary comes the same way. A sum written here keeps a
@@ -56,8 +56,8 @@ ARG GO_SHA256_AMD64=7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab2
 ARG GO_SHA256_ARM64=3392582988a273a87ab5043ee1b2c9c17a2c3c00580bf9326c47a2e0aaaeac92
 ARG BUF_SHA256_AMD64=fad1e38d6909bbb583a4da81d8c02a01046e2cd663bde7e337dd24277393764b
 ARG BUF_SHA256_ARM64=00eb190aa82df17f393e05b04889cc60a0b13b3259d336e21a87d5f23ab4fd26
-ARG MODULE_KIT_SHA256_AMD64=f1147cb349ad777d56b6833b2585edfc9278e0d40ebb75f8ac553fc1f4d355a7
-ARG MODULE_KIT_SHA256_ARM64=d12f1741b9f2f7ddb413df8dab63db9e583c6880abaa24ae44a2bc3cef4149a7
+ARG MODULE_KIT_SHA256_AMD64=63f95ef85d92b641778f4c317c70d000fec08dd9aa257f1fe65bf0f58257b41a
+ARG MODULE_KIT_SHA256_ARM64=8cd0751b019f5e9d4be90e21d73186051dcc2cfe8abe776678156983944664c4
 
 # One helper fetches every archive, so each is retried the same way and checked against its sum
 # before anything unpacks it. --retry-all-errors is the point: a plain --retry does not repeat a
