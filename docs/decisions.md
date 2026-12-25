@@ -1167,5 +1167,6 @@
 **R71. Grade 4's lessons of the tier of hard problems, from `enumeration` to `games`, are written as those of its foundations, and each gets a bullet here by the same measure.**
 
 - **Three answers of a balance.** The rings carry Russian letters in Russian, so the gate of translations takes the letters of things alike for words, rather than leave Latin ones beside Russian lines. Two tasks of On your own have no widget, as the panel lays twelve things at most and no weighing made before; the twenty keys are a choice, rather than the pool's number, which the lesson says at every step. A step takes one state, so each other weighing that finds the ring has words that send the child back to the letters, rather than a bare refusal.
+- **A long train.** The Russian says «начало поезда» and «съехать с моста», the words of the topic's tasks the child meets next, rather than the brief's «нос» and «сойти»: one thing keeps one name. On your own has no task of difficulty 4: those on a train have two trains, which the kind does not draw, and a task on walkers in their place would ask what the lesson does not teach.
 
 — *Consequence:* `modules/olympiad-tasks-4/` and its source, as for the lessons of the foundations.
