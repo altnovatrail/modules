@@ -1,0 +1,64 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-toy-safe-number, whose words it keeps: the widget draws its
+# rows, a square and a circle at the question mark, and the row of the answer's options. The child
+# writes with the pen for their own work, which nothing checks, and taps the answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: shape-sums-balance-toy-safe-number
+statement:
+  - text: "Freya has a toy safe. It opens with the number that the last row makes. Shapes that look alike always stand for the same number. Which number opens the safe?"
+unknown: "Which number the last row makes."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      square: {shape: square, color: orange}
+      circle: {shape: circle, color: blue}
+    balances:
+      - {left: [{thing: square}, {thing: circle, count: 3}], right: [{number: 710}], tilt: level}
+      - {left: [{thing: square, count: 2}, {thing: circle}], right: [{number: 820}], tilt: level}
+    box: [120, 310, 350, 470, 600]
+    goal: {weight: [{thing: square}, {thing: circle}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["120", "310", "350", "470", "600"]
+        check:
+          kind: choice
+          key: "470"
+          option_keys:
+            - {option: "120", key: 120}
+            - {option: "310", key: 310}
+            - {option: "350", key: 350}
+            - {option: "470", key: 470}
+            - {option: "600", key: 600}
+          trap_values:
+            - value: "120"
+              trap: answered-other-question
+              text: "That is the circle. Add the square too."
+            - value: "310"
+              trap: compared-unlike
+              text: "Squares and circles both differ between the rows."
+            - value: "350"
+              trap: answered-other-question
+              text: "That is the square. Add the circle too."
+            - value: "600"
+              trap: stopped-early
+              text: "That is several circles. Find just one first."
+    simpler_case: "The apples are alike, and so are the plums. An apple and 2 plums weigh 140 grams together. Two apples and 1 plum weigh 190 grams together. How many grams does one plum weigh?"
+leading_question: "How many squares stand in row 1, and how many in row 2?"
+techniques: [cross-out-the-same, chain]
+class: shapes-stand-for-numbers
+leak_phrases:
+  - "four hundred and seventy"
+  - "470 opens"
+  - "number 470"
+solution:
+  - text: "Take row 1 twice: 2 squares and 6 circles make 2 × 710 = 1420. Row 2 has 2 squares too, but only 1 circle, and makes 820. So the 5 circles more make 1420 − 820 = 600, and one circle is 600 ÷ 5 = 120. In row 1, the 3 circles make 3 × 120 = 360, so the square is 710 − 360 = 350. The last row is 350 + 120 = 470. The number 470 opens the safe."
+skills:
+  primary: [shape-sums]
+band: grade-4
+difficulty: 5
