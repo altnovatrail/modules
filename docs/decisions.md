@@ -1141,6 +1141,7 @@
 
 **R69. Each of the thirty-six topics of grade 4 gets a lesson on the sheet, written by hand as grade 3's are — its form, its class, its four twins on a widget, its Russian in the source, the files of its kinds from one build of `widgets` —, from spec's brief `draft/lesson-4-<topic>/`. Each teaches the step grade 4 adds to its topic: numbers to 10 000, a condition that holds two things at once, a way back over several steps; a topic new to the course teaches its first step.** What holds for every lesson of the grade and differs from grade 3 stands here, with a bullet for each lesson of the foundations, `digits` to `attributes`; a bullet says only what the lesson's file cannot: a choice its brief left open or the lesson made otherwise, why, and what was rejected.
 - **The class.** A topic of a lower grade keeps that lesson's class ID, and a new topic has a new one; the words are grade 4's own, the techniques and traps from its catalogs.
+- **Cards: what goes last.** The Key's second step is a pick of the first card, the rest of the number supposed round it, rather than the number filled in: the figure has no goal for the best number with a given card last, and a step's state must meet one. On your own takes the candles in boxes of ten rather than a third task on the largest number.
 
 — *Why:* the lessons of grade 3 proved the form on the sheet, so a new grade changes what is taught and not how a lesson goes.
 

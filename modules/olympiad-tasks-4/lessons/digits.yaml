@@ -1,0 +1,326 @@
+# The lesson of the topic digits of grade 4, written by hand in the form of grade 3's: the Riddle,
+# the Key and the Fork on the number of digit cards of the widget kind sums — four places side by
+# side and a card for each digit, used once —, the four tasks of On your own, Recognize over cards
+# of the kind cards, then the Box on the Riddle's cards again. The child rings the cards that may
+# stand last, tries a card in the tutor's panel, where the widget lays the rest of the number round
+# it, and fills the places by the widget's own taps — a place, then a card —; the program judges
+# each step by its expected marks, by the widget's state or by the option picked, at once and with
+# no AI; the pen is the child's own and nothing reads it. The Key lays one scene for its four steps,
+# so the rings of its first step stay and say all the way which two ends are to be tried; its two
+# numbers stand in the same places, one after the other. The scenes of the Key and of the Box take
+# no choice of a card, so a tap on a card with no place chosen plays nothing there and the states
+# their steps expect hold none; those states are the whole number, which meets the goal of the
+# scene. The first step of the Fork shows its cards though the second rings one: its options are
+# compared with them. The scenes of sums are those of the lesson among the vectors of the kind in
+# the release of widgets the module pins, and modules' gate proves the key of each scene by its kind
+# solver.
+id: digits
+title: "Cards: what goes last"
+skills: [digits]
+class: count-tens-and-ones
+technique: last-digit-first
+for_adult:
+  idea: "“Even”, “odd” and “can be shared equally by 5” are rules for the last digit, so it is chosen first. If two digits may stand there, each gets its try: the other places are filled from the front, and the two numbers are compared."
+  drawing:
+    text: "Draw two rows of four squares and ring the last square of each. For the smallest even number from 2, 5, 9 and 8 write 2 in one ring and 8 in the other. Fill each row from the front: 5892 and 2598. The second is smaller."
+  ask:
+    - Which place says that a number is even?
+    - Is there another card that may stand last?
+    - Which of your two numbers is smaller, and where do you see it?
+  mistakes:
+    - mistake: "Tries only one end: 5892"
+      say: “Is there another even card?”
+    - mistake: "Forgets “even”: 2589"
+      say: “What must an even number end in?”
+    - mistake: "Fills from the end: 9852"
+      say: “Which place counts thousands?”
+    - mistake: "Starts with 0: 0374"
+      say: “Can a four-digit number start with 0?”
+    - mistake: "Changes two places round: 2958"
+      say: “Is there a smaller card for the hundreds?”
+  avoid:
+    - lay the cards for the child
+    - say that there are two ends to try before the child has looked for them
+    - say the answer
+  game: "Write the digits 0 to 9 on ten slips of paper and draw four. One of you makes the largest even number, the other the smallest odd one. Then check each other: is every end tried? If no card fits the end, draw again."
+  praise: The way, not the answer — “You tried the other end too, and then you compared.”
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            number: {places: 4}
+            box: [3, 7, 0, 4]
+            goal: {smallest: even}
+          key: 3074
+        key:
+          scene:
+            number: {places: 4}
+            box: [2, 5, 9, 8]
+            choose: false
+            goal: {smallest: even}
+          key: 2598
+        fork:
+          scene:
+            number: {places: 4}
+            box: [5, 2, 8, 7]
+            goal: {largest: odd}
+          key: 8725
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Ida has the cards 3, 7, 0 and 4. She uses all four to make the smallest even four-digit number. Which card goes last?
+            instruction: Tap the card you think goes last.
+            lines: [Ida makes numbers for the engines of her toy railway out of digit cards. Which card goes last here? Just guess — there is no score for this one.]
+            leading_question: The number must be even. Which of the four places says so?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: Ida has the cards 2, 5, 9 and 8. She uses all four to make the smallest even four-digit number. What number is it?
+            instruction: Tap every card that may stand last.
+            lines: ["“Even” is a rule for the last place, so we start there. Which cards may stand last? Tap them all."]
+            leading_question: What digits can an even number end in?
+            praise: "Yes, 2 and 8! So we try two numbers: one ends in 2, the other in 8."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: loop
+              tap_on: [box-2, box-5, box-9, box-8]
+              places:
+                - {place: box-2, mark: loop}
+                - {place: box-8, mark: loop}
+              wrong:
+                - {place: box-5, mark: loop, text: This card is odd. A number that ends in it is odd too.}
+                - {place: box-9, mark: loop, text: This card is odd. A number that ends in it is odd too.}
+                - {place: box-8, mark: none, trap: true, text: "2 is even. Is it the only even card?"}
+                - {place: box-2, mark: none, trap: true, text: "8 is even. Is it the only even card?"}
+              otherwise: Which cards make the number even when they stand last?
+          - stage: key
+            role: try
+            statement:
+              - text: Ida has the cards 2, 5, 9 and 8. She uses all four to make the smallest even four-digit number. What number is it?
+            instruction: Pick the first card in the tutor’s panel.
+            lines: ["Let’s try 2 at the end. Which card goes first now? Pick one: the rest is laid as small as it can be."]
+            leading_question: The first place decides most. Which card keeps the thousands small?
+            view: {scene: key, moves: [{fill: {at: place-1, number: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            fork:
+              options:
+                - text: "5"
+                  move: {suppose: {at: place-4, number: 5}}
+                  right: true
+                  feedback: "5892! With 2 last, it is as small as it can be."
+                - text: "9"
+                  move: {suppose: {at: place-4, number: 9}}
+                  trap: true
+                  feedback: "9582 has 9 thousands, and the first place decides most. Is there a smaller first card?"
+                - text: "8"
+                  move: {suppose: {at: place-4, number: 8}}
+                  feedback: "8592 has 8 thousands. Is there a smaller first card?"
+          - stage: key
+            role: record
+            statement:
+              - text: Ida has the cards 2, 5, 9 and 8. She uses all four to make the smallest even four-digit number. What number is it?
+            instruction: "Fill the other places: tap a place, then a card."
+            lines: [Now 8 stands at the end. Lay the other three cards. Start from the first place.]
+            leading_question: Look at the three cards that are left. Which one makes the thousands small?
+            praise: "2598! With 8 last, it is as small as it can be."
+            view: {scene: key, moves: [{fill: {at: place-1, number: 8}}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            state:
+              state: {filled: {place-4: 2, place-3: 5, place-2: 9, place-1: 8}, chosen: null}
+              wrong:
+                - state: {filled: {place-1: 8}, chosen: null}
+                  text: Tap the first place, then the card for it.
+                - state: {filled: {place-4: 2, place-3: 5, place-2: 8, place-1: 9}, chosen: null}
+                  trap: true
+                  text: "2589 ends in 9. Is it even? Keep 8 last."
+                - state: {filled: {place-4: 2, place-3: 9, place-2: 5, place-1: 8}, chosen: null}
+                  text: The first card is right. Is there a smaller card for the hundreds?
+                - state: {filled: {place-4: 5, place-3: 2, place-2: 9, place-1: 8}, chosen: null}
+                  text: "5 stands first. Is there a smaller first card?"
+                - state: {filled: {place-4: 5, place-3: 9, place-2: 2, place-1: 8}, chosen: null}
+                  text: "5 stands first. Is there a smaller first card?"
+                - state: {filled: {place-4: 5, place-3: 8, place-2: 9, place-1: 2}, chosen: null}
+                  text: This number ends in 2. This time 8 stands last.
+              otherwise: Keep 8 last. Then go from the first place, and take the smallest card left each time.
+          - stage: key
+            role: conclude
+            statement:
+              - text: Ida has the cards 2, 5, 9 and 8. She uses all four to make the smallest even four-digit number. What number is it?
+            instruction: Pick the smaller number in the tutor’s panel.
+            lines: ["Two numbers, and both are even. Which one is smaller?"]
+            leading_question: Look at the first place of each number.
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            fork:
+              options:
+                - text: "5892"
+                  move: {suppose: {at: place-1, number: 2}}
+                  trap: true
+                  feedback: "5892 has the smaller card at the end. But the first place decides: compare 5 and 2."
+                - text: "2598"
+                  move: {suppose: {at: place-1, number: 8}}
+                  right: true
+                  feedback: "2598! We tried both ends, so no even number is smaller."
+                - text: Equal
+                  feedback: The cards are the same, but the places are not. Compare the thousands.
+          - stage: fork
+            statement:
+              - text: Ida has the cards 5, 2, 8 and 7. She uses all four to make the largest odd four-digit number. What number is it?
+            instruction: Pick the last card in the tutor’s panel.
+            lines: ["Now the number is odd, and as large as it can be. Which card goes last? Pick one: the rest is laid for you."]
+            leading_question: Which of the four cards are odd? How many are there?
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            fork:
+              options:
+                - text: "7"
+                  move: {suppose: {at: place-1, number: 7}}
+                  trap: true
+                  feedback: "8527 is odd. But 7 is not the only odd card. Is there a larger number?"
+                - text: "2"
+                  move: {suppose: {at: place-1, number: 2}}
+                  trap: true
+                  feedback: "8752 is the largest of all. But it ends in 2. Is it odd?"
+                - text: "5"
+                  move: {suppose: {at: place-1, number: 5}}
+                  right: true
+                  feedback: "8725! With 7 last it is only 8527, so 5 is better at the end."
+          - stage: fork
+            statement:
+              - text: Ida has the cards 5, 2, 8 and 7. She uses all four to make the largest odd four-digit number. What number is it?
+            instruction: Tap the card that goes in the hundreds.
+            lines: ["8 goes first either way. So why is 5 better at the end than 7? Find the card that goes in the hundreds now."]
+            leading_question: Which cards are left for the hundreds? Take the largest.
+            praise: Yes, 7! With 5 at the end, the larger card 7 moves to the front.
+            view: {scene: fork, moves: [{fill: {at: place-1, number: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [place-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-5, box-2, box-8, box-7]
+              places:
+                - {place: box-7, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, text: Then it is 8275. Is there a larger card for the hundreds?}
+                - {place: box-5, mark: loop, trap: true, text: "5 stands last already, and each card is used once. Which card is free now?"}
+                - {place: box-8, mark: loop, text: "8 goes first: it is the largest card. Which card comes next?"}
+              otherwise: Which card that is left is the largest?
+  - task: digits-sums-robot-beeps
+  - task: digits-sums-candle-boxes
+  - task: digits-sums-game-box
+  - task: digits-sums-kite
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: enumeration, label: Each with each}, {id: divisibility, label: Divisibility}, {id: digits, label: "Cards: what goes last"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "How many different numbers can you make from all the cards 1, 2, 5 and 9?", signs: {class: enumeration}}
+                  - {id: th1, text: "One digit is hidden: 6?2. The number can be shared equally by 9. Which digit is it?", signs: {class: divisibility}}
+                  - {id: th2, text: "All the cards 1, 6, 8 and 3 make one number. What is the largest even one?", signs: {class: digits}}
+            choose: {}
+            goal: {signs: {sign: class, is: digits}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: Look for the largest or the smallest number, with a rule for its last digit.
+            praise: Yes! Cards make the largest number, and “even” is a rule for the last digit.
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: That one asks how many numbers there are — it is Each with each.}
+                - {state: {chosen: [th1]}, text: That one adds up the digits of a number — it is Divisibility.}
+              otherwise: "Look again: which one asks for the largest number?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            number: {places: 4}
+            box: [3, 7, 0, 4]
+            choose: false
+            goal: {smallest: even}
+          key: 3074
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Ida has the cards 3, 7, 0 and 4. She uses all four to make the smallest even four-digit number. Which card goes last?
+            instruction: Tap the card that goes last.
+            lines: [The riddle’s cards again! Try each even card at the end. Which one goes last?]
+            leading_question: Which cards are even? Think of the smallest number for each.
+            praise: Yes, 4! Now the 0 is free for a place nearer the front.
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-3, box-7, box-0, box-4]
+              places:
+                - {place: box-4, mark: loop}
+              wrong:
+                - {place: box-0, mark: loop, trap: true, text: "With 0 last, the smallest is 3470. Is 0 the only even card? Try the other one too."}
+              otherwise: A number that ends in this card is odd. Which cards are even?
+          - stage: box
+            statement:
+              - text: Ida has the cards 3, 7, 0 and 4. She uses all four to make the smallest even four-digit number. Which card goes last?
+            instruction: "Finish the number: tap a place, then a card."
+            lines: ["4 stands last. Which cards go in the other three places?"]
+            leading_question: Start from the first place. Which card may not stand there?
+            praise: "3074! It is even, and it is smaller than 3470."
+            view: {scene: box, moves: [{fill: {at: place-1, number: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            state:
+              state: {filled: {place-4: 3, place-3: 0, place-2: 7, place-1: 4}, chosen: null}
+              wrong:
+                - state: {filled: {place-1: 4}, chosen: null}
+                  text: Tap an empty place, then the card for it.
+                - state: {filled: {place-4: 3, place-3: 4, place-2: 7, place-1: 0}, chosen: null}
+                  trap: true
+                  text: Here 0 stands last. Put 4 last, then find a place for 0.
+                - state: {filled: {place-4: 3, place-3: 0, place-2: 4, place-1: 7}, chosen: null}
+                  trap: true
+                  text: "3047 ends in 7. Is it even?"
+                - state: {filled: {place-4: 3, place-3: 7, place-2: 0, place-1: 4}, chosen: null}
+                  text: "3704 is even. Is there a smaller card for the hundreds?"
+                - state: {filled: {place-4: 7, place-3: 0, place-2: 3, place-1: 4}, chosen: null}
+                  text: "7 stands first. Is there a smaller card that may?"
+                - state: {filled: {place-4: 7, place-3: 3, place-2: 0, place-1: 4}, chosen: null}
+                  text: "7 stands first. Is there a smaller card that may?"
+              otherwise: Keep 4 last. Then go from the first place, and take the smallest card that may stand there.
+          - stage: box
+            lines: [Why does 4 go last? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{fill: {at: place-4, number: 3}}, {fill: {at: place-3, number: 0}}, {fill: {at: place-2, number: 7}}, {fill: {at: place-1, number: 4}}]}
+            fork:
+              options:
+                - text: "0 is even and it is the smallest, so 0 goes last"
+                  feedback: Then it is 3470. With 4 last it is 3074. Which is smaller?
+                - text: I tried both even cards at the end and compared the numbers
+                  right: true
+                  feedback: That’s it — the last digit first, and every end tried.
+                - text: I guess
+                  feedback: "A guess is a good start! Then check it: put 0 last, then 4, and compare."
+                - text: My grown-up already knows why
+                  right: true
+                  feedback: That’s it — the last digit first, and every end tried.
