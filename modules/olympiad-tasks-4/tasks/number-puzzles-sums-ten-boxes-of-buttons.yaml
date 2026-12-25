@@ -1,0 +1,59 @@
+# A task of On your own of the lesson number-puzzles, written by hand on the widget kind sums, the
+# twin of the topic's task number-puzzles-ten-boxes-of-buttons, whose words it keeps: the widget
+# draws a wall of four rows, 9600 on its top, and asks for the number of the place with the
+# question mark. The pen is the child's own, nothing of it is checked, and the answer is a tap on
+# a number beside the sheet; a touch on the figure is the pen's too, spec's Д360. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: number-puzzles-sums-ten-boxes-of-buttons
+statement:
+  - text: "Ten boxes of buttons are stacked like bricks. Each box above the bottom row holds as many buttons as the two boxes under it hold together. How many buttons are in the box with the question mark?"
+unknown: "How many buttons are in the box with the question mark."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    wall: [[9600], [null, 4300], [2800, null, null], [1350, null, null, "?"]]
+    box: [450, 750, 850, 1050, 1450]
+    goal: {value: brick-1-4}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1450", "750", "1050", "450", "850"]
+        check:
+          kind: choice
+          key: "750"
+          option_keys:
+            - {option: "1450", key: 1450}
+            - {option: "750", key: 750}
+            - {option: "1050", key: 1050}
+            - {option: "450", key: 450}
+            - {option: "850", key: 850}
+          trap_values:
+            - value: "1450"
+              trap: wrong-part
+              text: "That number belongs in another empty box."
+            - value: "1050"
+              trap: stopped-early
+              text: "That is the box beside it."
+            - value: "450"
+              trap: wrong-part
+              text: "Check which two boxes each box rests on."
+            - value: "850"
+              trap: missed-carry
+              text: "Take away again and watch the hundreds."
+    simpler_case: "Lily stacks cups in three rows. Each cup above the bottom row holds as many beads as the two cups under it together. The top cup holds 20 beads. The left cup of the middle row holds 12 beads. The left cup of the bottom row holds 7 beads. How many beads does the right cup of the bottom row hold?"
+leading_question: "Which empty box can you work out first?"
+techniques: [work-backwards]
+class: fill-the-figure
+leak_phrases:
+  - "750 buttons"
+  - "seven hundred and fifty"
+solution:
+  - text: "Go down from the top. The second row: 9600 − 4300 = 5300 in the left box. The third row: 5300 − 2800 = 2500 in the middle box, and 4300 − 2500 = 1800 in the right box. The bottom row, from the left: 2800 − 1350 = 1450 in the second box, 2500 − 1450 = 1050 in the third box, and 1800 − 1050 = 750 in the last box. The box with the question mark holds 750 buttons."
+skills:
+  primary: [number-puzzles]
+band: grade-4
+difficulty: 4

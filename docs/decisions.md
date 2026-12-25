@@ -1156,6 +1156,8 @@
 **R70. Grade 4's lessons of the tier of rules, from `number-puzzles` to `matchsticks`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-six lessons would pass what an entry may hold.
 - **Back from the end.** The Key undoes a story of two rounds with the last round first, each round two scenes, its turned boxes filled in the first and given in the second, rather than one scene of numbers and operations, which takes two lines and a goal of its own. The Key's first step asks in words what happened last, rather than by a tap on a box, which reads the chain and not the story. The hidden middle box of On your own has its options in an order of its own, since the pool's puts the right one last.
 
+- **Numbers against lines.** Grade 4's step is the sum of the three corners, not one shared place, and the cards that make it. The Key's third step hides the cards rather than show what a later step taps; its first two show them, for the child adds them. The Fork's triangle has 7 and 8 in place rather than none: on an empty one a supposed card forces nothing, so the child would see no side break. Recognize holds one card of the class rather than two: two of its near kinds, a magic square and shapes that hide numbers, are what a child takes for it.
+
 — *Consequence:* `modules/olympiad-tasks-4/` and its source, as for the lessons of the foundations.
 
 **R71. Grade 4's lessons of the tier of hard problems, from `enumeration` to `games`, are written as those of its foundations, and each gets a bullet here by the same measure.**
