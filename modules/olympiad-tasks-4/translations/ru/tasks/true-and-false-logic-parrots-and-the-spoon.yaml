@@ -1,0 +1,95 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-4/translations/ru/tasks/true-and-false-logic-parrots-and-the-spoon.yaml:
+# edit the source and build again, never this file.
+statement:
+  - text: "Четыре попугая говорят о ложке. У каждого попугая две фразы: одна верна, другая нет. У какого попугая ложка?"
+unknown: "У какого попугая ложка."
+widget:
+  scene:
+    truth:
+      look: "people"
+      tellers:
+        - id: "mip"
+          label: "Мип"
+          picture: "parrot"
+          sentences:
+            - text: "Ложка у Бопа."
+              says:
+                prize: "in"
+                at: "bop"
+            - text: "Ложка у Тапа."
+              says:
+                prize: "in"
+                at: "tup"
+        - id: "tup"
+          label: "Тап"
+          picture: "parrot"
+          sentences:
+            - text: "Ложка не у меня."
+              says:
+                prize: "not-here"
+            - text: "Ложка не у Фипа."
+              says:
+                prize: "not-in"
+                at: "fip"
+        - id: "bop"
+          label: "Боп"
+          picture: "parrot"
+          sentences:
+            - text: "Ложка у Мипа."
+              says:
+                prize: "in"
+                at: "mip"
+            - text: "Ложка у Тапа."
+              says:
+                prize: "in"
+                at: "tup"
+        - id: "fip"
+          label: "Фип"
+          picture: "parrot"
+          sentences:
+            - text: "Ложка у Мипа."
+              says:
+                prize: "in"
+                at: "mip"
+            - text: "Ложка не у меня."
+              says:
+                prize: "not-here"
+      prize:
+        picture: "spoon"
+      rule:
+        is: "half-true"
+        text: "У каждого одна фраза верна, другая нет."
+    table: true
+    words:
+      untold: "Нельзя сказать"
+    box:
+      - "mip"
+      - "tup"
+      - "bop"
+      - "fip"
+      - "untold"
+    goal:
+      where: "prize"
+items:
+  - answer_slots:
+      - options:
+          - "Мип"
+          - "Тап"
+          - "Боп"
+          - "Фип"
+          - "Нельзя сказать"
+        check:
+          trap_values:
+            - text: "Есть ли тогда у Мипа верная фраза?"
+            - text: "Так говорит Мип. Теперь проверь фразы Бопа."
+            - text: "Теперь посмотри и на слова Мипа."
+            - text: "Сравни слова двух попугаев."
+    simpler_case: "Монета под красной, синей или зелёной чашкой. У Энн и у Бена по две фразы: одна верна, другая нет. Энн говорит, что монета под красной чашкой. Ещё она говорит, что монета под синей. Бен говорит, что монета под синей чашкой. Ещё он говорит, что она под зелёной. Где монета?"
+leading_question: "Из двух фраз Мипа верна одна. У каких попугаев тогда может быть ложка?"
+leak_phrases:
+  - "ложка сейчас у Тапа"
+  - "ложку держит Тап"
+  - "ложка у второго попугая"
+  - "ложка у одного Тапа"
+solution:
+  - text: "Мип говорит, что ложка у Бопа и что она у Тапа. Одна из этих фраз верна, значит, ложка у Бопа или у Тапа. Боп говорит, что ложка у Мипа и что она у Тапа. Одна из этих фраз верна, значит, ложка у Мипа или у Тапа. Оба раза назван только Тап, значит, ложка у Тапа. Проверь двух других попугаев. Тап говорит, что ложка не у него, — это неверно, и что она не у Фипа, — это верно. Фип говорит, что ложка у Мипа, — это неверно, и что она не у него самого, — это верно. У каждого попугая одна фраза верна, а другая нет. Ложка у Тапа."
