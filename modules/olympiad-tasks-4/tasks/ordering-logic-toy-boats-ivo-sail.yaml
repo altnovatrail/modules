@@ -1,0 +1,76 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind logic, the twin
+# of the topic's task ordering-toy-boats-ivo-sail, whose words it keeps: the widget draws the three
+# tables of the three children, the colour of the boat, the picture on its sail and its place, side
+# by side with the names once, and the row of the task's options. The child writes ticks and crosses
+# with the pen for their own work, which nothing checks, and taps the answer beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: ordering-logic-toy-boats-ivo-sail
+statement:
+  - text: "Hana, Ivo and Mina race three toy boats on a pond. The boats are red, blue and white. Each sail has one picture: an owl, a fox or a whale. One boat comes first, one second and one third. The boat with the whale comes second. The white boat does not come second. Ivo's boat is white. Mina's boat has the owl. What is on Ivo's sail?"
+givens:
+  - "The boat with the whale comes second"
+  - "The white boat does not come second"
+  - "Ivo's boat is white"
+  - "Mina's boat has the owl"
+unknown: "The picture on Ivo's sail."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: hana, name: Hana}, {id: ivo, name: Ivo}, {id: mina, name: Mina}]
+    what: [{id: red, bead: red}, {id: blue, bead: blue}, {id: white, bead: white}]
+    second: [{id: owl, picture: owl}, {id: fox, picture: fox}, {id: whale, picture: whale}]
+    third: [{id: first, card: 1}, {id: second, card: 2}, {id: third, card: 3}]
+    clues:
+      - {id: whale-second, thing: whale, with: second}
+      - {id: white-not-second, thing: white, not-with: second}
+      - {id: ivo-white, who: ivo, has: white}
+      - {id: mina-owl, who: mina, has: owl}
+    table: true
+    words: {untold: "It cannot be told", none: Nothing}
+    box: [owl, untold, whale, fox, none]
+    goal: {match: {what: ivo}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Owl", "It cannot be told", "Whale", "Fox", "Nothing"]
+        check:
+          kind: choice
+          key: "Fox"
+          option_keys:
+            - {option: "Owl", key: [box-owl]}
+            - {option: "It cannot be told", key: untold}
+            - {option: "Whale", key: [box-whale]}
+            - {option: "Fox", key: [box-fox]}
+            - {option: "Nothing", key: [box-none]}
+          trap_values:
+            - value: "Owl"
+              trap: answered-other-question
+              text: "Whose boat has the owl?"
+            - value: "It cannot be told"
+              trap: one-clue-only
+              text: "Join the colour, the place and the picture."
+            - value: "Whale"
+              trap: tables-not-joined
+              text: "In which place does the whale come?"
+            - value: "Nothing"
+              trap: ignored-condition
+              text: "Each sail has one picture."
+    simpler_case: "Kim, Lou and Sid race a toy bus, a toy lorry and a toy van, one each. The bus comes third. Lou's toy is green. The green toy does not come third. Kim has the lorry. Which toy does Lou have?"
+leading_question: "What do the clues say about the boat that comes second?"
+techniques: [make-a-table, mark-off, chain]
+class: put-in-order
+leak_phrases:
+  - "the fox is on Ivo's sail"
+  - "Ivo has the fox"
+  - "Ivo's sail has the fox"
+  - "fox is left"
+solution:
+  - text: "Ivo's boat is white. The white boat does not come second, so Ivo is not second. The boat with the whale comes second, so the whale is not on Ivo's sail. The owl is on Mina's sail. Only the fox is left for Ivo. The fox is on Ivo's sail."
+skills:
+  primary: [ordering]
+band: grade-4
+difficulty: 2
