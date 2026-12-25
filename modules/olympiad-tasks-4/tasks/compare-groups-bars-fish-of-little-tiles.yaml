@@ -1,0 +1,69 @@
+# A task of On your own of the lesson compare-groups, written by hand on the widget kind bars, the
+# twin of the topic's task compare-groups-fish-of-little-tiles: the widget draws the red tiles as
+# two parts, the yellow ones as six and the blue ones as one, each bar in its colour, a bracket of
+# 450 beside the three and the "?" under the blue one, as the topic's picture does. Its bars play no
+# move: the child draws on the sheet for their own work, nothing of it is checked, and the answer is
+# an option tapped beside the sheet. It writes no key of its scene: modules' gate proves the scene
+# by the kind solver and maps the proof to the option whose option key it is.
+id: compare-groups-bars-fish-of-little-tiles
+statement:
+  - text: Zuri glues little paper tiles on a card to make a fish. She uses three colours. The bars show how many tiles of each colour are in the fish. How many blue tiles are there?
+unknown: How many blue tiles are in the fish.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: red, label: Red, units: 2, color: red}
+        - {id: yellow, label: Yellow, units: 6, color: yellow}
+        - {id: blue, label: Blue, units: 1, color: blue}
+      braces:
+        - {all: true, number: 450}
+        - {over: blue, number: "?"}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["50", "75", "100", "150", "300"]
+        check:
+          kind: choice
+          key: "50"
+          option_keys:
+            - {option: "50", key: 50}
+            - {option: "75", key: 75}
+            - {option: "100", key: 100}
+            - {option: "150", key: 150}
+            - {option: "300", key: 300}
+          trap_values:
+            - value: "75"
+              trap: parts-miscounted
+              text: Count the parts of all three bars.
+            - value: "100"
+              trap: answered-other-question
+              text: That is how many red tiles there are.
+            - value: "150"
+              trap: parts-miscounted
+              text: The three colours do not have equal bars.
+            - value: "300"
+              trap: reversed-relation
+              text: That is the colour with the most tiles.
+    simpler_case: Tam has 2 times as many pencils as Pip. Ana has 4 times as many pencils as Pip. The three of them have 14 pencils in all. How many pencils does Pip have?
+leading_question: Which colour has the shortest bar, and how do the other two bars compare with it?
+techniques:
+  - draw-bars
+  - try
+class: compare-by-pairs
+leak_phrases:
+  - "50 tiles"
+  - "50 blue"
+  - fifty
+solution:
+  - text: "The blue bar is the shortest, so take it as 1 part. The red bar is 2 such parts and the yellow bar is 6. All three bars together are 2 + 6 + 1 = 9 equal parts, and they stand for 450 tiles. One part is 450 ÷ 9 = 50. So there are 50 blue tiles. Check: 100 red, 300 yellow and 50 blue tiles make 450."
+skills:
+  primary:
+    - compare-groups
+band: grade-4
+difficulty: 1
