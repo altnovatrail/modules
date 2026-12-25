@@ -240,6 +240,9 @@ function numbersInRun(text: string, lang: string): number[] {
       continue;
     }
     if (run !== undefined && (value === 100 || value === 1000) && run < value) run *= value;
+    // The hundreds after the thousands: in two thousand six hundred only the six is multiplied.
+    else if (run !== undefined && value === 100 && run % 1000 > 0 && run % 1000 < 10)
+      run += (run % 1000) * 99;
     else if (run !== undefined && value < placeOf(run)) run += value;
     else {
       if (run !== undefined) out.push(run);

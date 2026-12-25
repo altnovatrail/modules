@@ -155,6 +155,14 @@ test("Russian quotation marks inside «» are „“, and numbers in words take 
   assert.deepEqual(numbersInWords("сто двадцать пять и две тысячи", "ru"), [125, 2000]);
   assert.deepEqual(numbersInWords("тысяча", "ru"), [1000]);
   assert.deepEqual(numbersInWords("one hundred and fifty-four, two and three", "en"), [154, 2, 3]);
+  assert.deepEqual(
+    numbersInWords("two thousand six hundred and eighty-five, four thousand six hundred", "en"),
+    [2685, 4600],
+  );
+  assert.deepEqual(
+    numbersInWords("ten thousand and five, two hundred thousand", "en"),
+    [10005, 200000],
+  );
   assert.deepEqual(numbersInDigits("1 000 и 2,5", "ru"), [1000, 2.5]);
   assert.deepEqual(numbersInDigits("1,000 and 2.5"), [1000, 2.5]);
   assert.deepEqual(rules("The price is 1,000 coins.", "Цена 1 000 монет."), []);
