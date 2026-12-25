@@ -1,0 +1,68 @@
+# A task of On your own of the lesson divisibility, written by hand on the widget kind sums, the
+# twin of the topic's task divisibility-balloon-last-digit: the widget draws the two digits given,
+# a place for the last one, the test of sharing by 9 and the ten digits, and asks for the digit
+# that passes it, so each option key is the last digit of its number; the child may lay the digits
+# for their own work before tapping a number beside the sheet, once a touch on a task of a choice
+# reaches the widget, spec's Д360 — until then the touch is the pen's; nothing of it is checked.
+# It writes no key of its scene: modules' gate proves the scene by the kind solver and maps the
+# proof to the option whose option key it is.
+id: divisibility-sums-balloon-last-digit
+statement:
+  - text: Esra is painting a three-digit number on a big balloon. The first digit is 3 and the second digit is 8. She has not painted the last digit yet. The whole number can be shared equally by 9. A number can be shared equally by 9 just when the sum of its digits can. What is the whole number?
+givens:
+  - The first digit is 3 and the second is 8.
+  - The number can be shared equally by 9.
+  - The sum of the digits can be shared equally by 9 too.
+unknown: The whole number on the balloon.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    number: {places: [3, 8, "?"], by: [9]}
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    goal: {value: place-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["381", "384", "386", "387", "389"]
+        check:
+          kind: choice
+          key: "387"
+          option_keys:
+            - {option: "381", key: 1}
+            - {option: "384", key: 4}
+            - {option: "386", key: 6}
+            - {option: "387", key: 7}
+            - {option: "389", key: 9}
+          trap_values:
+            - value: "389"
+              trap: ones-digit-decides
+              text: The last digit alone does not tell you.
+            - value: "381"
+              trap: stopped-early
+              text: Add the first digit to the sum too.
+            - value: "386"
+              trap: stopped-early
+              text: Add the middle digit to the sum too.
+            - value: "384"
+              trap: half-checked
+              text: Can nine share the sum of these digits?
+    simpler_case: A locker has a two-digit number. The first digit is 7. The number can be shared equally by 9, so the sum of its digits can be too. What is the number of the locker?
+leading_question: How much do the two painted digits make together?
+techniques:
+  - add-the-digits
+class: share-with-none-left
+leak_phrases:
+  - "387"
+  - three hundred and eighty-seven
+  - ends in 7
+  - last digit is 7
+solution:
+  - text: "The first two digits add up to 3 + 8 = 11. The sum of all three digits must be a number that can be shared equally by 9: 9, 18 or 27. 9 is less than 11, so it is too small. For 27 the last digit would have to be 16, and that is no digit. So the sum is 18. 18 − 11 = 7, so the last digit is 7. The whole number is 387."
+skills:
+  primary:
+    - divisibility
+band: grade-4
+difficulty: 1
