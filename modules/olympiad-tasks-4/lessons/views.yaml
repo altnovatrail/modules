@@ -1,0 +1,340 @@
+# The lesson of the topic views of grade 4, written by hand in the form of grade 3's: the Riddle,
+# the Key and the Fork on painted blocks of cubes of the widget kind solids, the four tasks of On
+# your own, then Recognize over cards of tasks and the Box on the Riddle's cube again. The child
+# picks a number in the tutor's panel, rings the cubes of an edge and saws the block apart by the
+# button under it; a pick tints the cubes it counts, where the block shows them. The program judges
+# each step by the option, by its expected marks or by the widget's state, at once and with no AI;
+# the pen is the child's own and nothing reads it. Every number but the Riddle's stands in the
+# tutor's panel, so the row under the block stays hidden and the panel keeps one height through a
+# stage; the button stays hidden, its room kept, but on the step that presses it. The Key's last
+# step stands on a scene of its own, whose goal is its own number. The scenes are those of the
+# lesson among the vectors of the kind solids in the release of widgets the module pins, and
+# modules' gate proves each key by the kind solver.
+id: views
+title: Where the paint goes
+skills: [views]
+class: see-from-each-side
+technique: sort-by-place
+for_adult:
+  idea: "Where a small cube stood in the painted block tells how much paint it has: at a corner 3 faces, along an edge 2, in the middle of a face 1, inside none. Count each place by itself. If the bottom has no paint, every cube of the lowest layer has one painted face fewer."
+  drawing:
+    text: "Draw one face of the block as squares. In each square write how many painted faces its cube has. The front of Theo’s block is 3, 2, 2, 3, then 2, 1, 1, 2, then 3, 2, 2, 3. Then count each kind for the whole block and add: the sum is all the cubes."
+  ask:
+    - Where did this cube stand before the saw came?
+    - From which sides did the brush reach it?
+    - What does the task say about the bottom?
+    - Do your four counts make the whole block?
+  mistakes:
+    - mistake: Counts the corner cubes with those along an edge
+      say: “How many painted faces has the one at the end?”
+    - mistake: Forgets the cubes inside
+      say: “Did the brush reach the very middle?”
+    - mistake: Paints the bottom too
+      say: “What does the block stand on?”
+    - mistake: Counts only the edges in sight
+      say: “How many edges are at the back?”
+    - mistake: Gives one cube for each edge
+      say: “How many stand between the corners here?”
+  avoid:
+    - count for the child
+    - "teach a formula: four places are enough"
+    - saw or draw the block apart before the child has guessed
+  game: Build a block 3 by 3 by 3 from cubes or sugar lumps. Put a sticker on every small square outside. One of you takes out a cube and says its place; the other, not looking, tells how many stickers it has.
+  praise: The way, not the answer — “You looked where the cube stood, and you checked that the four counts make the whole block.”
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            block:
+              size: [3, 3, 3]
+              paint: [top, bottom, front, back, left, right]
+            box: [{number: 0}, {number: 1}, {number: 6}, {number: 8}]
+            goal: {painted: 0}
+          key: 1
+        key:
+          scene:
+            block:
+              size: [4, 3, 3]
+              paint: [top, bottom, front, back, left, right]
+              saw: true
+            suppose: true
+            box: [{number: 8}, {number: 12}, {number: 16}, {number: 24}]
+            goal: {painted: 2}
+          key: 16
+        key_none:
+          scene:
+            block:
+              size: [4, 3, 3]
+              paint: [top, bottom, front, back, left, right]
+              saw: true
+            box: [{number: 0}, {number: 2}, {number: 4}, {number: 12}]
+            goal: {painted: 0}
+          key: 2
+        fork:
+          scene:
+            block:
+              size: [3, 3, 3]
+              label: no paint on the bottom
+              paint: [top, front, back, left, right]
+              saw: true
+            suppose: true
+            box: [{number: 5}, {number: 6}, {number: 9}, {number: 12}]
+            goal: {painted: 1}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Nina paints a cube blue on every side, the bottom too. It is 3 small cubes wide, 3 deep and 3 high. Then she saws it apart. How many small cubes have no blue face?
+            instruction: Tap the number you think is right.
+            lines: ["A painted cube, sawn apart. How many small cubes stay white? Just guess — there is no score for this one."]
+            leading_question: Paint is only on the outside. Which cubes does the brush reach?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Theo paints a block blue on every side, the bottom too. It is made of small cubes: 4 wide, 3 deep and 3 high. Then he saws it apart. How many small cubes have exactly two blue faces? How many have none?"
+            instruction: Choose in the tutor’s panel.
+            lines: [Start at a corner of the block. How many blue faces has the cube in the frame?]
+            leading_question: From which sides did the brush reach this cube?
+            view: {scene: key, moves: [], hidden: [box, saw], parts: [cube-1-3-3]}
+            hint: {handle: highlight, arguments: {parts: [cube-1-3-3]}}
+            fork:
+              options:
+                - text: "1"
+                  feedback: "1 is its front alone. Look at it from above too."
+                - text: "2"
+                  feedback: "2 are in sight. But the block is blue on its left side too."
+                - text: "3"
+                  right: true
+                  feedback: "3! At a corner the brush comes from three sides. Every corner cube has 3 blue faces."
+                - text: "6"
+                  feedback: "6 is every face it has. But some touch other cubes, and no paint is there."
+          - stage: key
+            role: try
+            statement:
+              - text: "Theo paints a block blue on every side, the bottom too. It is made of small cubes: 4 wide, 3 deep and 3 high. Then he saws it apart. How many small cubes have exactly two blue faces? How many have none?"
+            instruction: Tap the cubes of the edge, then press Check.
+            lines: [Now the top edge at the front. Tap each cube on it with exactly two blue faces.]
+            leading_question: This cube stands at the end of the edge. How many blue faces has it?
+            praise: Yes, the 2 cubes between the corners. The ends of an edge are corners, with 3 blue faces.
+            view: {scene: key, moves: [], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [cube-4-3-3]}}
+            marks:
+              tap: loop
+              joined: true
+              tap_on: [cube-1-3-3, cube-2-3-3, cube-3-3-3, cube-4-3-3]
+              places:
+                - {place: cube-2-3-3, mark: loop}
+                - {place: cube-3-3-3, mark: loop}
+              wrong:
+                - {place: cube-1-3-3, mark: loop, trap: true, text: "A cube at the end of the edge is a corner: it has 3 blue faces. Take its ring off."}
+                - {place: cube-4-3-3, mark: loop, trap: true, text: "A cube at the end of the edge is a corner: it has 3 blue faces. Take its ring off."}
+                - {place: cube-2-3-3, mark: none, text: One more cube stands between the corners. Count its blue faces.}
+                - {place: cube-3-3-3, mark: none, text: One more cube stands between the corners. Count its blue faces.}
+              otherwise: Which cubes of the edge stand between its corners?
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Theo paints a block blue on every side, the bottom too. It is made of small cubes: 4 wide, 3 deep and 3 high. Then he saws it apart. How many small cubes have exactly two blue faces? How many have none?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["The block has 4 long edges like this one and 8 short ones, 3 cubes each. How many cubes of the block have exactly two blue faces?"]
+            leading_question: This is a short edge. How many of its 3 cubes stand between the corners?
+            view: {scene: key, moves: [], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [cube-4-3-2]}}
+            fork:
+              options:
+                - text: "8"
+                  feedback: "8 counts the long edges alone. The short ones have such cubes too."
+                - text: "12"
+                  feedback: "12 is one cube for each edge. But a long edge has 2."
+                - text: "16"
+                  move: {suppose: {painted: [2]}}
+                  right: true
+                  feedback: "16! 4 × 2 on the long edges and 8 × 1 on the short ones: 8 + 8. Those in sight are yellow now."
+                - text: "24"
+                  move: {suppose: {painted: [2, 3]}}
+                  trap: true
+                  feedback: "24 counts the corners too: look, they are yellow. But a corner cube has 3 blue faces."
+          - stage: key
+            role: try
+            statement:
+              - text: "Theo paints a block blue on every side, the bottom too. It is made of small cubes: 4 wide, 3 deep and 3 high. Then he saws it apart. How many small cubes have exactly two blue faces? How many have none?"
+            instruction: Press “Saw apart”, then Check.
+            lines: [Is any cube white all over? Saw the block apart and look.]
+            leading_question: Which button saws the block apart?
+            praise: These are the layers seen from above. The sides and the middle of a square are its cube’s faces. Your two cubes are in the top layer.
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [saw]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, supposed: null, sawn: true}
+              goal: {sawn: true}
+              key: 1
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, supposed: null, sawn: false}
+                  text: The block is still whole. Press the button under it.
+              otherwise: The block is still whole. Press the button under it.
+          - stage: key
+            role: record
+            statement:
+              - text: "Theo paints a block blue on every side, the bottom too. It is made of small cubes: 4 wide, 3 deep and 3 high. Then he saws it apart. How many small cubes have exactly two blue faces? How many have none?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Write it in your notebook: 8 at the corners, 16 on the edges, 10 in the middles of faces. How many are white all over?"]
+            leading_question: Look at the middle layer. Which squares have no blue at all?
+            view: {scene: key_none, moves: [{saw: true}], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            fork:
+              options:
+                - text: "0"
+                  trap: true
+                  feedback: "0? The brush never came inside the block. Look at the middle layer."
+                - text: "2"
+                  right: true
+                  feedback: "2, deep inside! And the sum is right: 8 + 16 + 10 + 2 = 36, the whole block."
+                - text: "4"
+                  feedback: "4 is a whole row of the middle layer. The cubes at its ends have a blue side."
+                - text: "12"
+                  feedback: "12 is the whole middle layer. Most of its cubes have a blue side."
+          - stage: fork
+            statement:
+              - text: Ravi’s cube stands on the table, 3 small cubes wide, 3 deep and 3 high. He paints its top and four sides blue, but not the bottom. Then he saws it apart. How many small cubes have exactly one blue face?
+            instruction: Choose in the tutor’s panel.
+            lines: [Theo’s cubes with one blue face were the middles of the 6 faces. And here?]
+            leading_question: Look at the lowest layer. Which faces did the brush miss?
+            view: {scene: fork, moves: [{saw: true}], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [layer-1]}}
+            fork:
+              options:
+                - text: "5 middles"
+                  feedback: "Look at the lowest layer: a cube between two corners. How many blue faces has it?"
+                - text: "5 and more"
+                  move: {suppose: {painted: [1]}}
+                  right: true
+                  feedback: Yes! A cube between two low corners gets no paint from below, so only one of its faces is blue.
+                - text: "6 middles"
+                  move: {suppose: {painted: [1], all: true}}
+                  trap: true
+                  feedback: "Look at the lowest layer: its middle cube has no blue at all. The bottom has no paint."
+          - stage: fork
+            statement:
+              - text: Ravi’s cube stands on the table, 3 small cubes wide, 3 deep and 3 high. He paints its top and four sides blue, but not the bottom. Then he saws it apart. How many small cubes have exactly one blue face?
+            instruction: Choose in the tutor’s panel.
+            lines: [Now count them layer by layer. How many cubes have exactly one blue face?]
+            leading_question: How many such cubes has the top layer? The middle one? The lowest one?
+            view: {scene: fork, moves: [{saw: true}], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [layer-3, layer-2, layer-1]}}
+            fork:
+              options:
+                - text: "5"
+                  feedback: "5 counts the middles of the blue faces. Look at the lowest layer: who else has one?"
+                - text: "6"
+                  trap: true
+                  feedback: "6 is for a cube painted all over. This one has no paint on the bottom."
+                - text: "9"
+                  right: true
+                  feedback: "9! 1 in the top layer, 4 in the middle one, 4 in the lowest: 1 + 4 + 4."
+                - text: "12"
+                  feedback: "12 cubes have two blue faces. We look for exactly one."
+  - task: views-solids-block-on-the-grass
+  - task: views-solids-dipped-block-one-face
+  - task: views-solids-blue-foam-cube-inside
+  - task: views-solids-crates-in-the-rain
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: views, label: Where the paint goes}, {id: nets, label: The die that rolls}, {id: area, label: The whole without its middle}]
+            groups:
+              - id: tasks_1
+                cards:
+                  - {id: th0, text: A bar of soap is red outside and white inside. It is cut into small cubes. How many are white all over?, signs: {class: views}}
+                  - {id: th1, text: "A die rolls to the right, square by square. Which face is on top at the end?", signs: {class: nets}}
+              - id: tasks_2
+                cards:
+                  - {id: th2, text: Only the top and the sides of a block are painted. It is sawn apart. How many cubes have two painted faces?, signs: {class: views}}
+                  - {id: th3, text: A frame goes round a photo on squared paper. How many squares does it cover?, signs: {class: area}}
+            goal: {signs: {sign: class, is: views}}
+          key: [th0, th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: Tap both, then press Check.
+            lines: [Which two tasks are like today’s? No need to solve them — just find them.]
+            leading_question: Look for a block with colour outside that is then cut into cubes.
+            praise: Yes, both! A block has colour outside alone, and then it is cut into cubes.
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th0, mark: loop}
+                - {place: th2, mark: loop}
+              wrong:
+                - {place: th1, mark: loop, text: That one rolls one cube and cuts nothing. It is “The die that rolls”.}
+                - {place: th3, mark: loop, text: That one counts squares on flat paper. It is “The whole without its middle”.}
+                - {place: th0, mark: none, text: One more task is like today’s. What has colour outside and is then cut?}
+                - {place: th2, mark: none, text: One more task is like today’s. What has colour outside and is then cut?}
+              otherwise: "Look again: what has colour outside and is then cut?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            block:
+              size: [3, 3, 3]
+              paint: [top, bottom, front, back, left, right]
+              saw: true
+            box: [{number: 0}, {number: 1}, {number: 6}, {number: 8}]
+            goal: {painted: 0}
+          key: 1
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Nina’s cube again: 3 small cubes wide, 3 deep and 3 high, blue on every side. How many small cubes have no blue face?"
+            instruction: Choose in the tutor’s panel.
+            lines: ["Now you know the way. Go from place to place: how many small cubes have no blue face?"]
+            leading_question: Take off the outside layer on every side. What is left inside?
+            view: {scene: box, moves: [], hidden: [box, saw]}
+            hint: {handle: highlight, arguments: {parts: [layer-2]}}
+            fork:
+              options:
+                - text: "0"
+                  trap: true
+                  feedback: Paint stays on the outside. Is there a place the brush never reaches?
+                - text: "1"
+                  right: true
+                  feedback: "1! It sits in the very middle, and the brush never came there."
+                - text: "6"
+                  feedback: "6 sit in the middles of the faces. Each has one blue face."
+                - text: "8"
+                  feedback: "8 stand at the corners. Each has three blue faces."
+          - stage: box
+            statement:
+              - text: "Nina’s cube again: 3 small cubes wide, 3 deep and 3 high, blue on every side. How many small cubes have no blue face?"
+            lines: [Why 1? Tell your grown-up — or choose the reason.]
+            view: {scene: box, moves: [{saw: true}], hidden: [box, saw]}
+            fork:
+              options:
+                - text: Paint goes through every cube
+                  feedback: "Paint stays on the outside. Look at the middle layer: is every cube blue?"
+                - text: Its place tells a cube’s paint
+                  right: true
+                  feedback: "That’s it: a corner has 3 blue faces, an edge 2, the middle of a face 1, and inside there are none."
+                - text: The bottom never has paint
+                  feedback: Here Nina painted every side. Always read what the task says about the bottom.
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: a corner has 3 blue faces, an edge 2, the middle of a face 1, and inside there are none."
