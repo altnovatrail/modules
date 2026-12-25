@@ -1,0 +1,64 @@
+# A task of On your own of the lesson games, written by hand on the widget kind games, the twin of
+# the topic's task games-tulips-leave-olu-stuck, whose words it keeps but for the rule: the topic's
+# picture has it on a card, and the widget draws no card, so the statement tells it in words and a
+# trap's text sends the child to the rule. The widget draws the six tulips and the row of numbers
+# under them. The child draws on the sheet for their own work, nothing of it is checked, and the
+# answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: games-games-tulips-leave-olu-stuck
+statement:
+  - text: "Suki and Olu pick tulips in turn, and both play as well as they can. One turn picks 1, 2 or 3 tulips. Whoever picks the last tulip wins. Suki wants to leave Olu a number of tulips from which he cannot win. Whatever he picks then, she will pick all the rest. How many tulips must Suki pick on her first turn?"
+unknown: "How many tulips Suki must pick on her first turn."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: games
+  scene_schema: 1
+  scene:
+    heap: 6
+    thing: {picture: tulip}
+    take: [1, 2, 3]
+    table: 6
+    moves: [take, mark]
+    goal: {first: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "6"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "6", key: 6}
+          trap_values:
+            - value: "1"
+              trap: off-by-one
+              text: "Try every pick that Olu can make next."
+            - value: "3"
+              trap: greedy-move
+              text: "What can Olu do with the rest?"
+            - value: "4"
+              trap: answered-other-question
+              text: "Is that picked, or left in the pile?"
+            - value: "6"
+              trap: ignored-condition
+              text: "Look at the rule: how many at once?"
+    simpler_case: "Rosa and Kit take 1, 2, 3 or 4 buttons from a heap in turn. Whoever takes the last button wins. It is Kit's turn, and he cannot take all the buttons at once. But whatever he takes, Rosa can take all the rest. How many buttons are in the heap?"
+leading_question: "If only a few tulips are left on Olu's turn, when can he pick them all at once?"
+techniques: [work-backwards, leave-a-bad-number, act-it-out]
+class: leave-a-bad-number
+leak_phrases:
+  - "2 tulips"
+  - "two tulips"
+  - "leave 4"
+  - "four tulips"
+solution:
+  - text: "One turn picks 1, 2 or 3 tulips, so Suki can leave 5, 4 or 3. If she leaves 3, Olu picks them all and wins. If she leaves 5, he picks 1, and then she has 4 and cannot pick them all. So try leaving 4. Olu cannot pick all 4, and after his turn 3, 2 or 1 are left. Suki picks all of them and wins. She has 6 tulips now, and 6 − 4 = 2. Suki must pick 2 tulips."
+skills:
+  primary: [games]
+band: grade-4
+difficulty: 1
