@@ -1,0 +1,512 @@
+{
+  "handles": [
+    {
+      "name": "highlight",
+      "description": "Highlight parts of the widget, by the IDs its parts carry, so that the learner looks there. A highlight stays until clear, until your next reply, or until its part changes.",
+      "inputSchema": {
+        "description": "The parts to highlight.",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "description": "The IDs of the parts, as the widget's parts give them.",
+            "type": "array",
+            "items": {
+              "description": "A part's ID.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": ["parts"],
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "camera",
+      "description": "Turn the widget's camera to frame the parts named, by their IDs, or the whole widget where none are named. The state does not change.",
+      "inputSchema": {
+        "description": "The parts to frame; none for the whole widget.",
+        "type": "object",
+        "properties": {
+          "parts": {
+            "description": "The IDs of the parts, as the widget's parts give them.",
+            "type": "array",
+            "items": {
+              "description": "A part's ID.",
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,63}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "clear",
+      "description": "Take away every highlight and showing your calls laid on the widget. The state does not change.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "show"
+    },
+    {
+      "name": "undo",
+      "description": "Bring back the widget's state from before its last change: the learner's last move, an earlier call of this reply, or the whole of an earlier reply of yours. Refused where there is no change to undo.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "rewind"
+    },
+    {
+      "name": "reset",
+      "description": "Lay again the state the widget started from: the scene's own, or in a lesson the view of the step shown. The learner can undo it.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "rewind"
+    },
+    {
+      "name": "pick",
+      "description": "Tap a piece of the drawing, as the learner would: a piece not shaded is shaded, a shaded one let go. The pieces shaded show one figure, which keep then keeps as a copy. Refused on a piece the drawing does not have, and on a scene that does not play pick. The learner can undo it.",
+      "inputSchema": {
+        "description": "The piece to tap.",
+        "type": "object",
+        "properties": {
+          "piece": {
+            "description": "A piece by its number, from 1, numbered by its middle from the left and then from the top: its part is \"piece-<n>\".",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          }
+        },
+        "required": ["piece"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "keep",
+      "description": "Keep the pieces shaded as a copy, as a tap on the empty copy does: the copy goes into the line of copies, which lays the small ones first whatever order they were kept in, and the pieces are let go. A set of pieces that makes no figure is kept all the same. Refused where no piece is shaded, where those pieces are kept already, and on a scene that keeps no copies. The learner can undo it.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "drop",
+      "description": "Let a copy kept go, as a tap on it does. Refused where the state keeps no such copy, and on a scene that keeps no copies. The learner can undo it.",
+      "inputSchema": {
+        "description": "The copy to let go.",
+        "type": "object",
+        "properties": {
+          "copy": {
+            "description": "The copy by its pieces, ascending, as the state keeps it: its part is \"copy:<pieces>\", the pieces joined by dots.",
+            "type": "array",
+            "items": {
+              "description": "A piece of the copy, by its number.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 24
+            },
+            "minItems": 1,
+            "maxItems": 24,
+            "uniqueItems": true
+          }
+        },
+        "required": ["copy"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "check",
+      "description": "Check bands, as a fork's option does: each band named has its sides laid with their steps from peg to peg, a small square in each square corner and a ring round the first side or corner that keeps it from being a square, in place of any band checked before; the very bands checked, named again, are let go. A tap on a band checks that band alone. Refused on a band the scene does not have, and on a scene that does not play check. The learner can undo it.",
+      "inputSchema": {
+        "description": "The bands to check.",
+        "type": "object",
+        "properties": {
+          "bands": {
+            "description": "The bands, by the IDs the scene gives them, each once; a band's part is \"band-<id>\", its side \"band-<id>:<n>\" from 1 at its first corner.",
+            "type": "array",
+            "items": {
+              "description": "A band's ID: kebab-case, at most 12 characters.",
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+              "maxLength": 12
+            },
+            "minItems": 1,
+            "maxItems": 6,
+            "uniqueItems": true
+          }
+        },
+        "required": ["bands"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "lay",
+      "description": "Lay a stick on an empty place, as the learner does by a tap on a lattice: the stick stays. On a text of digits, a stick more on a place of a symbol with none, as a fork's option of the mistake of adding one does and no tap does. Refused where a stick lies there, on what is no empty place of the lattice or no place of the text, and on a scene that does not play lay. The learner can undo it.",
+      "inputSchema": {
+        "description": "The place to lay a stick on.",
+        "type": "object",
+        "properties": {
+          "at": {
+            "description": "The place, which is its part's ID.",
+            "oneOf": [
+              {
+                "description": "A place of a lattice: its two neighbouring points, each its steps across, a dot and its steps down, the one nearer the top left first, as \"2.0-3.0\".",
+                "type": "string",
+                "pattern": "^(0|[1-9]|1[0-2])\\.(0|[1-9]|1[0-2])-(0|[1-9]|1[0-2])\\.(0|[1-9]|1[0-2])$"
+              },
+              {
+                "description": "A place of a symbol of a text: the symbol by its place from 1, a colon and the place's name, as \"s1:lower-right\".",
+                "type": "string",
+                "pattern": "^s([1-8]):(top|upper-left|upper-right|middle|lower-left|lower-right|bottom|across|upright|upper|lower)$"
+              }
+            ]
+          }
+        },
+        "required": ["at"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "move",
+      "description": "Move one stick of a text of digits, as the learner does by a tap that lifts it and a tap on its new place: from a place that holds a stick to an empty place of the same number, or, on a scene whose move goes across the text, of any digit, plus or minus, a minus taking the stick that makes it a plus on its place \"upright\". Refused where the first place holds no stick, the second is no place of the text or holds one, the two are not of one number — a sign's sticks are of none —, or, across the text, the stick is of the equals or is the last of its symbol, and on a scene that does not play move. The learner can undo it.",
+      "inputSchema": {
+        "description": "The stick's place and its new place.",
+        "type": "object",
+        "properties": {
+          "from": {
+            "description": "The place the stick lies on, as \"s1:lower-left\": its part's ID.",
+            "type": "string",
+            "pattern": "^s([1-8]):(top|upper-left|upper-right|middle|lower-left|lower-right|bottom|across|upright|upper|lower)$"
+          },
+          "to": {
+            "description": "The empty place it goes to, as \"s1:lower-right\".",
+            "type": "string",
+            "pattern": "^s([1-8]):(top|upper-left|upper-right|middle|lower-left|lower-right|bottom|across|upright|upper|lower)$"
+          }
+        },
+        "required": ["from", "to"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "walk",
+      "description": "Lead the ladybird along the side of a plane figure that leads on from her, as the learner does by a tap on it: she starts at the figure's first corner and goes side by side in their order, 1, 2, 3 and on, until she is back there. A side inside the figure, \"inner-<n>\", is none of them. Refused on a side the figure does not have, on any side but the next, once she has gone all round, and on a scene that does not play walk. The learner can undo it.",
+      "inputSchema": {
+        "description": "The side to walk.",
+        "type": "object",
+        "properties": {
+          "side": {
+            "description": "The side, by its number from 1, the first from the figure's first corner to the second: its part is \"side-<n>\".",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          }
+        },
+        "required": ["side"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "write",
+      "description": "Write a length on a side of a plane figure, as the learner does by a tap on the side and then on the length among the options: in place of the length written there, and the very length written there, written again, let go. Refused on a side the figure does not have, on a side whose length the picture gives, on a length the box does not hold, before the ladybird has gone all round on a scene that plays walk, and on a scene that does not play write. The learner can undo it.",
+      "inputSchema": {
+        "description": "The side and the length to write on it.",
+        "type": "object",
+        "properties": {
+          "side": {
+            "description": "The side, by its number from 1, the first from the figure's first corner to the second: its part is \"side-<n>\".",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "length": {
+            "description": "A length of the row of options: its part is \"box-<number>\".",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": ["side", "length"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "measure",
+      "description": "Say how many of the shortest side a side of a figure drawn to scale is, as the learner does by a tap on the side and then on the number among the options: in place of the number said there, and the very number said there, said again, let go. Where the figure has a tinted part, the sides are the part's. Refused on a side the figure does not have, on a side the part does not have, on a number the box does not hold, and on a scene that does not play measure. The learner can undo it.",
+      "inputSchema": {
+        "description": "The side and how many of the shortest side it is.",
+        "type": "object",
+        "properties": {
+          "side": {
+            "description": "The side, by its part: \"side-<n>\" on the edge, \"inner-<n>\" inside the figure.",
+            "type": "string",
+            "pattern": "^(side-([1-9]|1[0-2])|inner-[1-8])$"
+          },
+          "shorts": {
+            "description": "A number of the row of options: its part is \"box-<number>\".",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": ["side", "shorts"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "push",
+      "description": "Push a staircase's steps of one way out to the sides of its box, as a fork's option does, and as the learner's tap on a step does where the scene plays no walk and no write: the steps across to the top or the foot they face, where they lie end to end as long as the long side, or the steps up and down to the side they face, as tall as the tall side; the same way again brings them back. It changes no length. Refused on a scene that does not play push. The learner can undo it.",
+      "inputSchema": {
+        "description": "The way whose steps to push.",
+        "type": "object",
+        "properties": {
+          "steps": {
+            "description": "The way: \"across\", the steps that run across, or \"down\", those that run up and down.",
+            "enum": ["across", "down"]
+          }
+        },
+        "required": ["steps"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "join",
+      "description": "Join two halves of squares of a figure on squared paper into one square, as the learner does by a tap on one and then on the other: any two make a square, which lies in the tray under the sheet, and they stay joined. Refused where the two are not two cells of the sheet, one is no half — a whole square, one the figure leaves out or covers another part of —, one is joined already, and on a scene that does not play join. The learner can undo it.",
+      "inputSchema": {
+        "description": "The two halves to join.",
+        "type": "object",
+        "properties": {
+          "halves": {
+            "description": "The two halves, by their cells' parts, as [\"cell-1.0\", \"cell-3.2\"].",
+            "type": "array",
+            "items": {
+              "description": "A cell by its part: how many cells from the left, then from the top, from 0.",
+              "type": "string",
+              "pattern": "^cell-([0-9]|1[01])\\.([0-9]|1[01])$"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true
+          }
+        },
+        "required": ["halves"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "draw",
+      "description": "Lead the pencil to a point of a figure drawn in one stroke, as the learner does by a tap on the point: the first sets it down there, and each after it draws the line from the point the pencil stands at. A line is drawn once and stays. Refused on a point the figure does not have, on the point the pencil stands at, where no line leads there from it, on a line drawn already, and on a scene that does not play draw. The learner can undo it.",
+      "inputSchema": {
+        "description": "The point to lead the pencil to.",
+        "type": "object",
+        "properties": {
+          "point": {
+            "description": "The point by its name, as \"B\": its part is \"point:B\".",
+            "type": "string",
+            "pattern": "^[A-Z][0-9]{0,2}$"
+          }
+        },
+        "required": ["point"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "suppose",
+      "description": "Lay over the picture how an answer reads it, as an option of a fork does and no tap: the sides of a plane figure it counts; the outer rectangle it reckons with where a path goes round one inside; how it takes the halves of a figure on squared paper, every square it counts numbered; the sticks of a text it moves or adds, one after another from the text as given, with a ghost where each lay; or the stroke it draws on a figure of points and lines, each line numbered. One of the five, by the scene's picture. It stands in place of any laid before, and the very same again lets it go. It moves nothing and is no answer. Refused where the scene's picture is another, on a side the figure does not have, on an outer rectangle no path makes, on a stick or a stroke that cannot go so, as move and draw are, and on a scene that does not play suppose. The learner can undo it.",
+      "inputSchema": {
+        "description": "The reading: one member.",
+        "type": "object",
+        "properties": {
+          "sides": {
+            "description": "The sides counted, by their parts: \"side-<n>\" on the edge, \"inner-<n>\" inside the figure.",
+            "type": "array",
+            "items": {
+              "description": "A side.",
+              "type": "string",
+              "pattern": "^(side-([1-9]|1[0-2])|inner-[1-8])$"
+            },
+            "minItems": 1,
+            "maxItems": 20,
+            "uniqueItems": true
+          },
+          "outer": {
+            "description": "The outer rectangle reckoned with: its length across and then down, each the inside's, or that and the path's width once or twice.",
+            "type": "array",
+            "items": {
+              "description": "A length.",
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "halves": {
+            "description": "Each half counted as a whole square, none of them counted, or two by two as one square.",
+            "enum": ["as-wholes", "left-out", "in-twos"]
+          },
+          "sticks": {
+            "description": "The sticks moved, in order.",
+            "type": "array",
+            "items": {
+              "description": "A stick moved, its place and its new place, or, with no place it comes from, a stick added.",
+              "type": "object",
+              "properties": {
+                "from": {
+                  "description": "The place it lies on, as \"s1:lower-left\".",
+                  "type": "string",
+                  "pattern": "^s([1-8]):(top|upper-left|upper-right|middle|lower-left|lower-right|bottom|across|upright|upper|lower)$"
+                },
+                "to": {
+                  "description": "The empty place it goes to, as \"s2:upright\".",
+                  "type": "string",
+                  "pattern": "^s([1-8]):(top|upper-left|upper-right|middle|lower-left|lower-right|bottom|across|upright|upper|lower)$"
+                }
+              },
+              "required": ["to"],
+              "unevaluatedProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "stroke": {
+            "description": "The points the stroke passes, in order, each led to by a line not drawn yet; it may stop with lines left.",
+            "type": "array",
+            "items": {
+              "description": "A point by its name.",
+              "type": "string",
+              "pattern": "^[A-Z][0-9]{0,2}$"
+            },
+            "minItems": 2,
+            "maxItems": 15
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "choose",
+      "description": "Choose a thing among the options, as the learner would by a tap on it: a number, or a sum by its ID; the very thing chosen, chosen again, is let go. Refused on a thing the box does not hold, and on a scene that does not play choose. The learner can undo it.",
+      "inputSchema": {
+        "description": "The thing to choose.",
+        "type": "object",
+        "properties": {
+          "thing": {
+            "description": "A thing of the row of options: its part is \"box-<number>\", or \"box-<id>\" for a sum.",
+            "oneOf": [
+              {
+                "description": "A number of the box.",
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10000
+              },
+              {
+                "description": "A sum's ID: kebab-case, at most 12 characters.",
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+                "maxLength": 12
+              }
+            ]
+          }
+        },
+        "required": ["thing"],
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_figures",
+      "description": "Show the figures the scene's goal counts, as the count in order lists them: under the panel, past a hairline, a line of copies in green, each the drawing small with one figure shaded — those made of so many pieces, or every figure, small ones first, where no size is given. It changes nothing; two showings of one reply lie together, and they stay until clear, your next reply or the next change of the state. Refused where the scene has no goal, where its goal counts no figures of a drawing — bands, sticks or digits —, and where no figure the goal counts is made of so many pieces: a goal of some sizes counts those alone.",
+      "inputSchema": {
+        "description": "The size of the figures to show; none for every figure.",
+        "type": "object",
+        "properties": {
+          "size": {
+            "description": "How many pieces each figure shown is made of.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 24
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_shared",
+      "description": "Show the sticks shared: each stick that lies now, the scene's or laid, and is a side of two small squares whose four sides lie, ringed in green. It changes nothing, and stays until clear, your next reply or the next change of the state. Refused on a scene with no sticks on a lattice, and where no stick is shared.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_squares",
+      "description": "Show the squares the scene's goal counts, as the sticks the scene gives make them: each whole square shaded in green, the small ones first and then the big ones, or the one of a number in that order. It changes nothing, and stays until clear, your next reply or the next change of the state. Refused where the scene has no goal, no sticks on a lattice, or a goal that counts no squares, and where no square is of that number.",
+      "inputSchema": {
+        "description": "The square to show; none for every square.",
+        "type": "object",
+        "properties": {
+          "square": {
+            "description": "The square's number, from 1, small squares first, in rows from the top.",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_move",
+      "description": "Show the move that makes the answer, in green. On a text of digits, each stick in its new place, its old place a ghost: where the goal asks which thing one stick moved makes, the move that makes it from the text as given; where it asks two sticks moved, each stick that lies otherwise than in the sum they make; where it asks a text to reach, as few moves as make it from the sticks as they lie now. On a figure to draw in one stroke, the next line from where the pencil stands, or the point to set it down at. It moves nothing, and stays until clear, your next reply or the next change of the state. Refused where the scene has no goal, no text and no such figure, where its goal is a count, of strokes too, where no move is left or none leads on from here, and where the scene's ways to the text are past what the solver works out or the sticks lie off them.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    },
+    {
+      "name": "show_answer",
+      "description": "Show the answer of the scene's goal, in green: a copy of every figure it counts in a line under the panel, or each band that is the shape asked ringed; of sticks, the row asked continued, or each whole square shaded; of digits, the move, as show_move lays it; of a plane figure, each length its picture does not give, or the one asked, the steps of a staircase pushed out, or how many short sides each side is; of a figure on squared paper, its squares numbered, two halves by one number; of a figure to draw, the rest of the stroke, its lines numbered, or its two ends ringed, or, where one stroke does not draw it, every point of an odd number of lines ringed; and the count, or the thing one or two sticks moved make, framed in the row of options that holds it. It chooses and moves nothing, and stays until clear, your next reply or the next change of the state. Refused where the scene has no goal, where nothing is left to lay, and as show_move is on a text to reach.",
+      "inputSchema": {
+        "description": "No arguments.",
+        "type": "object",
+        "unevaluatedProperties": false
+      },
+      "class": "solve"
+    }
+  ]
+}
