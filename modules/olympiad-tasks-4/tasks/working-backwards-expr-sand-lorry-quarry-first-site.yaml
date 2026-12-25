@@ -1,0 +1,62 @@
+# A task of On your own of the lesson working-backwards, written by hand on the widget kind expr,
+# the twin of the topic's task working-backwards-sand-lorry-quarry-first-site, whose words it keeps:
+# the widget draws the lorry's story as a chain of three boxes, one for the quarry and two for the
+# first site. The child writes with the pen for their own work, which nothing checks, and taps the
+# answer beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind
+# solver and maps the proof to the option whose option key it is.
+id: working-backwards-expr-sand-lorry-quarry-first-site
+statement:
+  - text: "A lorry carries sand to two building sites. On the way it stops at a quarry and gets 500 kilograms more. At the first site half of all the sand is unloaded, and then 300 kilograms more. Now 900 kilograms of sand are left for the second site. How many kilograms of sand were on the lorry before the quarry?"
+givens:
+  - "500 kilograms are added at the quarry"
+  - "Half of all the sand is unloaded"
+  - "Then 300 kilograms more are unloaded"
+  - "900 kilograms are left"
+unknown: "How many kilograms of sand were on the lorry before the quarry."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["+500", "÷2", "-300"], tiles: ["?", null, null, 900]}
+    box: [1600, 1900, 2400, 2900, 1300]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1600", "1900", "2400", "2900", "1300"]
+        check:
+          kind: choice
+          key: "1900"
+          option_keys:
+            - {option: "1600", key: 1600}
+            - {option: "1900", key: 1900}
+            - {option: "2400", key: 2400}
+            - {option: "2900", key: 2900}
+            - {option: "1300", key: 1300}
+          trap_values:
+            - value: "1600"
+              trap: half-and-more-swapped
+              text: "What was unloaded last goes back first."
+            - value: "2400"
+              trap: stopped-early
+              text: "That is the load just after the quarry."
+            - value: "2900"
+              trap: not-undone
+              text: "Before the quarry, was the lorry lighter?"
+            - value: "1300"
+              trap: skipped-a-step
+              text: "The first site took more than half."
+    simpler_case: "Zoe has some cards and gets 4 more. Then she gives away half of all her cards, and 2 more. Now she has 8 cards. How many cards did she have at first?"
+leading_question: "What happened to the sand last of all, just before 900 kilograms were left?"
+techniques: [work-backwards, draw-bars, try]
+class: follow-the-rule
+leak_phrases:
+  - "1900"
+solution:
+  - text: "Go back from the end. The last 300 kilograms go back on the lorry first: 900 + 300 = 1200. That is the half that stayed, so all the sand was 1200 × 2 = 2400 kilograms. At the quarry the lorry got 500 kilograms, so take them off: 2400 − 500 = 1900. Check: 1900 + 500 = 2400, half of it is 1200, and 1200 − 300 = 900. Before the quarry 1900 kilograms of sand were on the lorry."
+skills:
+  primary: [working-backwards]
+band: grade-4
+difficulty: 2

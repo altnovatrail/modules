@@ -1,0 +1,57 @@
+# A task of On your own of the lesson working-backwards, written by hand on the widget kind expr,
+# the twin of the topic's task working-backwards-machine-rui-wanted-result, whose words it keeps:
+# the widget draws the machine of three boxes with the tile in asked. The child writes with the pen
+# for their own work, which nothing checks, and taps the answer beside the sheet. It writes no key
+# of its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: working-backwards-expr-rui-wanted-result
+statement:
+  - text: "Rui wants his machine to give out exactly the number in the last tile. Which number must he put in?"
+unknown: "The number Rui must put into the machine."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: expr
+  scene_schema: 1
+  scene:
+    chain: {ops: ["+1400", "÷4", "-250"], tiles: ["?", null, null, 1550]}
+    box: [850, 4800, 5800, 7200, 8600]
+    goal: {tile: tile-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["850", "4800", "5800", "7200", "8600"]
+        check:
+          kind: choice
+          key: "5800"
+          option_keys:
+            - {option: "850", key: 850}
+            - {option: "4800", key: 4800}
+            - {option: "5800", key: 5800}
+            - {option: "7200", key: 7200}
+            - {option: "8600", key: 8600}
+          trap_values:
+            - value: "850"
+              trap: undid-from-the-start
+              text: "Coming back, undo the last box first."
+            - value: "4800"
+              trap: skipped-a-step
+              text: "Look at the last box once more."
+            - value: "7200"
+              trap: stopped-early
+              text: "One more box is still to undo."
+            - value: "8600"
+              trap: not-undone
+              text: "Do the opposite of what each box does."
+    simpler_case: "Ola thinks of a number. She adds 30 to it. Then she divides the result by 5 and gets 20. What is her number?"
+leading_question: "Which box did its work last, just before the number in the last tile came out?"
+techniques: [work-backwards, try]
+class: follow-the-rule
+leak_phrases:
+  - "5800"
+solution:
+  - text: "Go back from the end and undo each box, the last one first. The last box takes away 250, so add it: 1550 + 250 = 1800. The box before it divides by 4, so multiply: 1800 × 4 = 7200. The first box adds 1400, so take it away: 7200 − 1400 = 5800. Check: 5800 + 1400 = 7200, 7200 ÷ 4 = 1800 and 1800 − 250 = 1550. Rui must put in 5800."
+skills:
+  primary: [working-backwards]
+band: grade-4
+difficulty: 1

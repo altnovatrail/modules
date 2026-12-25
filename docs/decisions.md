@@ -1149,6 +1149,7 @@
 — *Consequence:* `modules/olympiad-tasks-4/` — `memo.yaml`, `classes.yaml`, `lessons/*.yaml`, `tasks/<topic>-<kind>-*.yaml`, `widgets/*` —; `sources/olympiad-tasks-4/translations/ru/` and `module.md`; `tools/widgets/shown.yaml` where a step shows a part on purpose; [architecture.md](architecture.md).
 
 **R70. Grade 4's lessons of the tier of rules, from `number-puzzles` to `matchsticks`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-six lessons would pass what an entry may hold.
+- **Back from the end.** The Key undoes a story of two rounds with the last round first, each round two scenes, its turned boxes filled in the first and given in the second, rather than one scene of numbers and operations, which takes two lines and a goal of its own. The Key's first step asks in words what happened last, rather than by a tap on a box, which reads the chain and not the story. The hidden middle box of On your own has its options in an order of its own, since the pool's puts the right one last.
 
 — *Consequence:* `modules/olympiad-tasks-4/` and its source, as for the lessons of the foundations.
 
