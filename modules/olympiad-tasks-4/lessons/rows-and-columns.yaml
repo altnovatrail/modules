@@ -1,0 +1,400 @@
+# The lesson of the topic rows-and-columns of grade 4, written by hand in the form of the lesson
+# number-puzzles: the Riddle, the Key and the Fork on squares of nine tiles whose lines make one sum
+# that nobody tells, all of the widget kind sums, the four tasks of On your own, Recognize over cards
+# of the kind cards, then the Box on the Riddle's square again. The child crosses out the tile two
+# lines share, picks a number in the tutor's panel, fills the "?" by the widget's own taps — a tile,
+# then a number — and sees a number tried in the Fork, the sums of two lines written at their ends;
+# the program judges each step by its expected marks, by the widget's state or by the option picked,
+# at once and with no AI; the pen is the child's own and nothing reads it. The Key lays two scenes,
+# the second the first with its 14 given, so no tile moves and the cross on the corner is expected
+# again by the step that crosses out the middle. Neither takes a choice of a number, so a tap on one
+# with no tile chosen plays nothing and the state a step expects holds none. The numbers under the
+# square are hidden while the child crosses out, counts or tries, since they would tell the answer.
+# The last question of the Box is a step of its own with no moves, its number still ringed. The
+# scenes of sums are those of the lesson among the vectors of the kind in the release of widgets the
+# module pins, and modules' gate proves the key of each scene by its kind solver.
+id: rows-and-columns
+title: "Magic squares"
+skills: [rows-and-columns]
+class: fill-by-rows-and-columns
+technique: cross-out-the-same
+for_adult:
+  idea: "Two lines of a magic square cross in one tile. Whatever stands there is in both, so cross it out: what is left of one line equals what is left of the other. The sum is not needed. It can be found later: in a magic square of nine, a line is always three times its middle."
+  drawing:
+    text: "Draw a square of nine places. In the top row write an empty corner, 10 and 12; under the corner, 8 and a “?”. Cross out the corner. 10 + 12 = 22, and 8 + 14 = 22."
+  ask:
+    - "Which tile is in both lines?"
+    - "What is left of this line? And of that one?"
+    - "Do we need the sum here?"
+  mistakes:
+    - mistake: "Looks for the sum first and gets stuck"
+      say: "“What do these two lines share?”"
+    - mistake: "Gives the number both lines share, or the middle one"
+      say: "“Which tile does the task ask about?”"
+    - mistake: "Makes the gap larger where it must be smaller: 22 + 8 = 30"
+      say: "“Is the 8 in this line already?”"
+    - mistake: "Stops at 22, what two tiles make together"
+      say: "“How much of it is there already?”"
+    - mistake: "Never looks at a diagonal"
+      say: "“Which other lines are there?”"
+  avoid:
+    - "point at the tile to cross out"
+    - "say what a line adds up to"
+    - "say the answer"
+  game: "Write 8, 3, 4, then 1, 5, 9, then 6, 7, 2 in three rows: every line makes 15. Add one secret number to all nine. Take two lines that cross, and cover the tile they share with a coin. Leave two tiles open in one of them and one in the other, and cover all the rest. The other player finds the covered number of the second line. Then swap."
+  praise: "The way, not the answer — “You crossed out what both lines share.”"
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            magic:
+              shape: grid
+              slots:
+                - [null, 9, 6]
+                - [4, null, null]
+                - ["?", null, null]
+              equal: true
+            box: [5, 11, 15, 19]
+            goal: {value: slot-7}
+          key: 11
+        key:
+          scene:
+            magic:
+              shape: grid
+              slots:
+                - [null, 10, 12]
+                - [8, null, null]
+                - ["?", null, null]
+              equal: true
+              diagonals: true
+            box: [10, 14, 22, 30]
+            choose: false
+            goal: {value: slot-7}
+          key: 14
+        key2:
+          scene:
+            magic:
+              shape: grid
+              slots:
+                - [null, 10, 12]
+                - [8, null, "?"]
+                - [14, null, null]
+              equal: true
+              diagonals: true
+            box: [16, 18, 26, 34]
+            choose: false
+            goal: {value: slot-6}
+          key: 18
+        fork:
+          scene:
+            magic:
+              shape: grid
+              slots:
+                - [20, 12, 3]
+                - [7, null, null]
+                - ["?", null, null]
+              equal: true
+            box: [8, 20, 22]
+            choose: false
+            goal: {value: slot-7}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Nine tiles with numbers lie on an old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap the number for the tile with the question mark."
+            lines: ["Dust hides most of the numbers, and nobody tells us the sum. What is on the tile with the question mark? Just guess — there is no score for this one."]
+            leading_question: "Look at the top row and the left column. Do they share a tile?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-row-1, line-column-1]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap to cross out the tile that the top row and the left column share."
+            lines: ["Nobody tells us the sum. But the top row and the left column make the same, and one tile is in both. Which one?"]
+            leading_question: "Trace the top row, then the left column. Which tile do you pass twice?"
+            praise: "Yes — the corner is in both lines. Whatever number it hides, it adds the same to both."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1, line-column-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5, slot-6, slot-7, slot-8, slot-9]
+              places:
+                - {place: slot-1, mark: cross_out}
+              wrong:
+                - {place: slot-2, mark: cross_out, text: "10 is only in the top row. Which tile is in the left column too?"}
+                - {place: slot-3, mark: cross_out, text: "12 is only in the top row. Which tile is in the left column too?"}
+                - {place: slot-4, mark: cross_out, text: "8 is only in the left column. Which tile is in the top row too?"}
+                - {place: slot-7, mark: cross_out, text: "The question mark is only in the left column. Which tile is in the top row too?"}
+              otherwise: "Cross out one tile: the one that is in both lines."
+          - stage: key
+            role: record
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "How much is left of the top row? Pick the number in the tutor’s panel."
+            lines: ["The two lines lost the same tile, so what is left is equal too. How much is left of the top row?"]
+            leading_question: "The corner is crossed out. Which two numbers of the top row are left?"
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [slot-2, slot-3]}}
+            fork:
+              options:
+                - text: "18"
+                  feedback: "18 is 10 and 8. But 8 is in the left column. Add the two numbers of the top row."
+                - text: "22"
+                  right: true
+                  feedback: "22! So 22 must be left of the left column too."
+                - text: "30"
+                  feedback: "30 is 10, 12 and 8. But 8 is in the left column, not in the top row."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap the question mark, then the number that goes there."
+            lines: ["22 is left of the top row. So 8 and the question mark must make 22 too. Which number is it?"]
+            leading_question: "You have 8. How much more makes 22?"
+            praise: "14! 10 and 12 make 22, and 8 and 14 make 22. We never needed the corner."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-7]}}
+            state:
+              state: {filled: {slot-7: 14}, chosen: null}
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: "Tap the tile with the question mark, then a number."
+                - state: {filled: {slot-7: 10}, chosen: null}
+                  text: "8 and 10 make 18. But 22 is left of the top row."
+                - state: {filled: {slot-7: 22}, chosen: null}
+                  trap: true
+                  text: "22 is for the 8 and the question mark together. The 8 is there already."
+                - state: {filled: {slot-7: 30}, chosen: null}
+                  text: "8 and 30 make 38. But only 22 is left of the top row."
+              otherwise: "Only the question mark needs a number now. To empty a tile, tap it, then tap the same number again."
+          - stage: key
+            role: notice
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap to cross out the tile that the middle row and the diagonal 12–14 share."
+            lines: ["14 is on its tile, and there is a new question mark. A diagonal is a line too. Which tile do these two lines share?"]
+            leading_question: "Trace the middle row, then go from 12 down to 14. Which tile do you pass twice?"
+            praise: "Yes — the middle tile. Now the same trick works with a diagonal."
+            view: {scene: key2, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-2, line-diagonal-2]}}
+            marks:
+              tap: cross_out
+              tap_on: [slot-2, slot-3, slot-4, slot-5, slot-6, slot-7, slot-8, slot-9]
+              places:
+                - {place: slot-1, mark: cross_out}
+                - {place: slot-5, mark: cross_out}
+              wrong:
+                - {place: slot-3, mark: cross_out, text: "12 is only on the diagonal. Which tile is in the middle row too?"}
+                - {place: slot-4, mark: cross_out, text: "8 is only in the middle row. Which tile is on the diagonal too?"}
+                - {place: slot-6, mark: cross_out, text: "The question mark is only in the middle row. Which tile is on the diagonal too?"}
+                - {place: slot-7, mark: cross_out, text: "14 is only on the diagonal. Which tile is in the middle row too?"}
+              otherwise: "Cross out one tile: the one that is in both lines."
+          - stage: key
+            role: try
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap the question mark, then the number that goes there."
+            lines: ["Now compare what is left: 12 and 14 on the diagonal, 8 and the question mark in the row. Which number is it?"]
+            leading_question: "12 and 14 make 26. You have 8. How much more?"
+            praise: "18! 12 and 14 make 26, and 8 and 18 make 26."
+            view: {scene: key2, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-6]}}
+            state:
+              state: {filled: {slot-6: 18}, chosen: null}
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: "Tap the tile with the question mark, then a number."
+                - state: {filled: {slot-6: 16}, chosen: null}
+                  text: "8 and 16 make 24. But 12 and 14 make 26."
+                - state: {filled: {slot-6: 26}, chosen: null}
+                  trap: true
+                  text: "26 is for the 8 and the question mark together. The 8 is there already."
+                - state: {filled: {slot-6: 34}, chosen: null}
+                  text: "34 alone is more than 12 and 14 together."
+              otherwise: "Only the question mark needs a number now. To empty a tile, tap it, then tap the same number again."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "This old floor is a magic square: every row, column and diagonal adds up to the same number. What is that number?"
+            instruction: "How much does one line make? Pick the number in the tutor’s panel."
+            lines: ["The same trick gives 16 in the bottom row. The six clean tiles make 78. The three dusty ones are a whole line, a diagonal."]
+            leading_question: "All nine tiles make three lines. Take the dusty line away. How many are left?"
+            view: {scene: key2, moves: [{fill: {at: slot-6, number: 18}}, {fill: {at: slot-8, number: 16}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-diagonal-1]}}
+            fork:
+              options:
+                - text: "26"
+                  feedback: "12 and 14 make 26, and their line has a dusty tile too. Six clean tiles are not three lines."
+                - text: "30"
+                  feedback: "30 is 14 and 16. But the bottom row has a dusty tile too."
+                - text: "39"
+                  right: true
+                  feedback: "39! Six clean tiles are two lines: 78 ÷ 2 = 39. So the middle tile is 39 − 8 − 18 = 13. And three middles make a line!"
+                - text: "78"
+                  trap: true
+                  feedback: "78 is all six clean tiles together. How many lines is that?"
+          - stage: fork
+            statement:
+              - text: "Here is another old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Try a number in the tutor’s panel and watch the floor."
+            lines: ["Pick a number for the question mark. The floor shows what the top row and the left column make. Do they make the same?"]
+            leading_question: "Which tile is in both lines? What else is in each of them?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1, line-column-1]}}
+            fork:
+              options:
+                - text: "8"
+                  move: {suppose: {at: slot-7, number: 8}}
+                  right: true
+                  feedback: "With 8, the row makes 35 and the column makes 35. They are the same!"
+                - text: "20"
+                  move: {suppose: {at: slot-7, number: 20}}
+                  trap: true
+                  feedback: "With 20, the column makes 47, and the row only 35. The 20 is the corner: both lines have it already."
+                - text: "22"
+                  move: {suppose: {at: slot-7, number: 22}}
+                  feedback: "With 22, the column makes 49, and the row only 35. The column has a 7 already, so it needs less, not more."
+          - stage: fork
+            statement:
+              - text: "Here is another old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Which number did we not need? Choose in the tutor’s panel."
+            lines: ["8 fits. Now look back at the row and the column. One of these numbers we did not need at all. Which one?"]
+            leading_question: "Which number adds the same to both lines?"
+            view: {scene: fork, moves: [{fill: {at: slot-7, number: 8}}], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1, line-column-1]}}
+            fork:
+              options:
+                - text: "12"
+                  feedback: "12 is only in the row. Change it, and the question mark changes too."
+                - text: "20"
+                  right: true
+                  feedback: "Yes — 20 is in both lines. Cross it out: 12 + 3 = 15, and 7 + 8 = 15."
+                - text: "7"
+                  feedback: "7 is only in the column. Change it, and the question mark changes too."
+  - task: rows-and-columns-sums-lost-locker-numbers
+  - task: rows-and-columns-sums-nine-marble-bags
+  - task: rows-and-columns-sums-sheep-in-nine-fields
+  - task: rows-and-columns-sums-trays-of-strawberries
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values:
+                  - {id: rows-and-columns, label: "Magic squares"}
+                  - {id: number-puzzles, label: "Numbers against lines"}
+                  - {id: ordering, label: "Three lists at once"}
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The numbers 1 to 6 stand on a triangle. Each side makes 10. What is in the corners?", signs: {class: number-puzzles}}
+                  - {id: th1, text: "Nine boxes stand in a square. All rows, columns and diagonals weigh the same. How heavy is the box with the question mark?", signs: {class: rows-and-columns}}
+                  - {id: th2, text: "Kim, Ola and Rui each have a pet and a drink. The cat goes with milk. Kim has juice. Ola has the dog. Whose is the cat?", signs: {class: ordering}}
+            choose: {}
+            goal: {signs: {sign: class, is: rows-and-columns}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for lines that make the same when nobody says how much."
+            praise: "Yes! All the lines make the same, and nobody says how much."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - state: {chosen: [th0]}
+                  text: "There we are told how much each side makes. It is from the lesson “Numbers against lines”."
+                - state: {chosen: [th2]}
+                  text: "Each child there has one thing from every list. It is from the lesson “Three lists at once”."
+              otherwise: "Look again: where do all the lines make the same, while nobody says how much?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            magic:
+              shape: grid
+              slots:
+                - [null, 9, 6]
+                - [4, null, null]
+                - ["?", null, null]
+              equal: true
+            box: [5, 11, 15, 19]
+            goal: {value: slot-7}
+          key: 11
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Nine tiles with numbers lie on an old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap to cross out the tile that the top row and the left column share."
+            lines: ["The riddle’s floor again! What do we do first?"]
+            leading_question: "Trace the top row, then the left column. Which tile do you pass twice?"
+            praise: "Yes — the corner. It is in both lines, so it goes."
+            view: {scene: box, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-row-1, line-column-1]}}
+            marks:
+              tap: cross_out
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5, slot-6, slot-7, slot-8, slot-9]
+              places:
+                - {place: slot-1, mark: cross_out}
+              wrong:
+                - {place: slot-2, mark: cross_out, text: "9 is only in the top row. Which tile is in the left column too?"}
+                - {place: slot-3, mark: cross_out, text: "6 is only in the top row. Which tile is in the left column too?"}
+                - {place: slot-4, mark: cross_out, text: "4 is only in the left column. Which tile is in the top row too?"}
+                - {place: slot-7, mark: cross_out, text: "The question mark is only in the left column. Which tile is in the top row too?"}
+              otherwise: "Cross out one tile: the one that is in both lines."
+          - stage: box
+            statement:
+              - text: "Nine tiles with numbers lie on an old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Tap the number for the tile with the question mark."
+            lines: ["Now compare what is left of the row and of the column. Which number is at the question mark?"]
+            leading_question: "How much do 9 and 6 make? The column has 4 already."
+            praise: "11! 9 and 6 make 15, and 4 and 11 make 15."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-2, slot-3]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-5, box-11, box-15, box-19]
+              places:
+                - {place: slot-1, mark: cross_out}
+                - {place: box-11, mark: loop}
+              wrong:
+                - {place: box-5, mark: loop, text: "4 and 5 make 9. But the row has a 6 as well."}
+                - {place: box-15, mark: loop, trap: true, text: "15 is for the 4 and the question mark together. The 4 is there already."}
+                - {place: box-19, mark: loop, text: "19 alone is more than 9 and 6 together."}
+              otherwise: "What is left of the row and of the column must be equal."
+          - stage: box
+            statement:
+              - text: "Nine tiles with numbers lie on an old floor. Every row and every column adds up to the same number. Which number is on the tile with the question mark?"
+            instruction: "Choose the reason in the tutor’s panel."
+            lines: ["Why 11, though nobody told us the sum? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "I added all the numbers I could see"
+                  feedback: "9, 6 and 4 make 19, not 11. The 4 is in the other line."
+                - text: "The corner is shared, so the rest is equal"
+                  right: true
+                  feedback: "That’s it — cross out what both lines have, and compare the rest."
+                - text: "Nobody can know without the sum"
+                  feedback: "We can know it! Try any number in the corner: both lines still make the same."
+                - text: "My grown-up already knows why"
+                  right: true
+                  feedback: "That’s it — cross out what both lines have, and compare the rest."

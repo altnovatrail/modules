@@ -1,0 +1,67 @@
+# A task of On your own of the lesson rows-and-columns, written by hand on the widget kind sums,
+# the twin of the topic's task rows-and-columns-lost-locker-numbers, whose words it keeps: the
+# widget draws a square of nine lockers, three of them with numbers, over the numbers of the
+# options, and asks for the number of the place with the question mark. The pen is the child's
+# own, nothing of it is checked, and the answer is a tap on an option beside the sheet; a touch on
+# the figure is the pen's too, spec's Д360. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: rows-and-columns-sums-lost-locker-numbers
+statement:
+  - text: "Nine lockers stand in three rows. Their numbers make a magic square: every row, every column and both diagonals add up to the same number. Some of the numbers have come off. Which number belongs on the locker with the question mark?"
+unknown: "The number on the locker with the question mark."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: sums
+  scene_schema: 1
+  scene:
+    magic:
+      shape: grid
+      slots:
+        - ["?", null, null]
+        - [14, null, 28]
+        - [null, null, 19]
+      equal: true
+      diagonals: true
+    box: [21, 23, 33, 42]
+    goal: {value: slot-1}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["42", "23", "It cannot be told", "21", "33"]
+        check:
+          kind: choice
+          key: "23"
+          option_keys:
+            - {option: "42", key: 42}
+            - {option: "23", key: 23}
+            - {option: "It cannot be told", key: untold}
+            - {option: "21", key: 21}
+            - {option: "33", key: 33}
+          trap_values:
+            - value: "42"
+              trap: stopped-early
+              text: "That is two lockers of one row together."
+            - value: "It cannot be told"
+              trap: diagonal-forgotten
+              text: "Use the diagonal lines as well."
+            - value: "21"
+              trap: wrong-part
+              text: "That is the locker in the middle."
+            - value: "33"
+              trap: reversed-relation
+              text: "One number larger means the other is smaller."
+    simpler_case: "Juno has a long shelf and a short shelf that meet at a corner. A blue jar in the corner belongs to both shelves. The long shelf has the blue jar, a jar with 5 nuts and a jar with 8 nuts. The short shelf has the blue jar, a jar with 6 nuts and a red jar. Both shelves hold the same number of nuts. How many nuts are in the red jar?"
+leading_question: "Which row shows two numbers, and where in it is the locker with no number?"
+techniques: [cross-out-the-same]
+class: fill-by-rows-and-columns
+leak_phrases:
+  - "twenty-three"
+  - "the locker is 23"
+  - "42 − 19"
+solution:
+  - text: "The middle row and the diagonal with the question mark cross at the middle locker. Its number is in both lines, so leave it out of both. What is left must be equal too. In the row 14 + 28 = 42 is left. In the diagonal 19 and the question mark are left. 42 − 19 = 23, so the number is 23."
+skills:
+  primary: [rows-and-columns]
+band: grade-4
+difficulty: 1
