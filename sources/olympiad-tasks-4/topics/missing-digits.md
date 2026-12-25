@@ -125,8 +125,8 @@ times. Write its digit under every copy, and remember that no other letter may h
 ## Pictures
 - column: "×" of a number of two to four places by one digit; "+" of two or three operands and "−" of two, up to four
   places; no row above 10 000. A cell is a digit, "_" a box, "*" a star, "?" the one digit asked, or a capital letter.
-  The operands hold at most six letters and hidden cells together; keep to four in all, and to three different letters
-  (four at difficulty 5). `masks` may draw a letter as a fruit. No `partials`, and no `carries` in a statement: the
+  The operands hold at most six letters and hidden cells together: keep to four in all, but a sum of letters at
+  difficulty 4 may use all six, as ABC + BC + C does. Keep to three different letters (four at difficulty 5). `masks` may draw a letter as a fruit. No `partials`, and no `carries` in a statement: the
   carry is the step, and the solver refuses both.
 - codes: a table of three or four words of three or four letters by "letter", `shuffled`, and a `strip` of one word; or a
   table of digits with codes of one and two signs and a strip with no gaps. At most seven signs, told apart by shape as

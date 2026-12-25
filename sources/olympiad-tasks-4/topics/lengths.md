@@ -38,13 +38,13 @@ trees, lamps and cuts of a log are posts and gaps'; the shortest way is paths'.
 - work with lengths to 10 000 and change metres and kilometres, or centimetres and metres, once.
 
 ## Harder
-- four equal tiles, two by two, one tile's perimeter told (1) → the same back, from the whole to a tile (2) →
+- four equal tiles, two by two, or nine, three by three, one tile's perimeter told (1) → the same back, from the whole to a tile (2) →
   one tile lying over two or three that stand, the whole's perimeter told (3) → four tiles round a small square (5)
-- a square and its strips: the square's perimeter told, one strip asked (2) → a strip's perimeter told, the
+- a square and its strips: the short side of a strip told, the way round the square or a strip asked (1) → the square's perimeter told, one strip asked (2) → a strip's perimeter told, the
   square asked (3) → a square cut into six equal tiles, two rows of three (4)
-- a small rectangle cut out of a corner, the two long sides told (1) → a notch in a side (2) → two notches, or a small rectangle joined on (3)
-- a stair with only its two longest sides marked (2) → the stair's perimeter and one long side told, the other or one step asked (3)
-- three places on a road, the whole told in kilometres, one piece asked (2) → two ways that overlap (4)
+- a notch in a side (2) → two notches, or a small rectangle joined on (3)
+- a stair of three steps or more, no step told: its perimeter and one long side told, the other asked (3)
+- a road in three pieces, the whole told in kilometres, the middle piece told and the two others equally long, one of them asked (2) → two ways that overlap (4)
 - a rectangle of four squares of three sizes, the smallest marked (3) → of six squares of five sizes (5)
 - a rectangle in two parts with three perimeters, the cut asked (4) → in four parts, three perimeters told (4)
 - a pool with a path all round it, the pool's perimeter and the path's width told, the outer edge asked (4)
@@ -145,7 +145,7 @@ together as the floor below them.
   above and below; a picture then speaks of places A, B, C and D, never of a school that it does not show.
 - Never shown: a short side, or the side of the whole, where it has to be found; a number on the walls of a notch where they are
   the step. A change of units stands in the statement, and the picture keeps to one unit.
-- About one task in five has no picture: a road, a ribbon, a stair told by its two long sides. The hidden scene is the
+- About one task in five has no picture: a road, a ribbon, a stair told by its perimeter and one long side. The hidden scene is the
   `bars`, `rects` or `plane` of the story.
 - The solution's picture marks the short side and the side of the whole. Nothing is read off: the words name the marked lengths.
 
@@ -162,15 +162,17 @@ together as the floor below them.
 - `value` (rects): the number behind the one "?", here the `perimeter` of a part. Four parts from two cuts, 24 and 36
   above, 30 and "?" below: 42.
 - `value` (bars): the length of the part "?" of a road; question members none; givens none; reads the braces and the
-  labels; answers `{number}`. Refused: no "?", numbers that do not fix it. One bar takes no `total`: the whole is a brace.
+  labels; answers `{number}`. Two pieces equally long are parts of `units` 1, one of them with "?". Refused: no "?", numbers that do not fix it. One bar takes no `total`: the whole is a brace.
 - `perimeter` (plane): the way round one shape; question member `{"shape"?}`; givens none; reads the sides' labels and
   ticks; two marks are enough for a stair; a notch needs its walls too. Answers `{number}`. Refused: letters, angle marks, two units.
 - `side-length` (plane): the side marked "?"; givens none, or `{"perimeter": 100}`, a whole number to 10 000. A stair of
-  six sides with the bottom 30 cm, the right side 14 cm and that perimeter has a step of 6 cm.
+  eight sides with the bottom 30 cm and that perimeter has a left side of 20 cm.
 - The solver does not prove a change of units: the statement tells it, and the scene holds the changed number.
 
 ## Not allowed
 - a row of equal squares, or a side of one plain rectangle from its perimeter, as the only step: grade 3's;
+- the way round a stair, or round a shape with a corner cut out, from its two longest sides, a step of a stair from two of its sides
+  and the perimeter, a road whose pieces are all told but the one asked: grade 3's too;
 - an area asked: that is area's; a figure to be cut by the learner, or pieces to be fitted: cutting's;
 - posts, trees, lamps, cuts of a log or anything counted along a length: posts and gaps';
 - the shortest of several ways, or a way with a closed street: paths';

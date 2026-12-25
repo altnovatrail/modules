@@ -115,7 +115,8 @@ logs. If the task tells you all the trees together, share them between the two s
 ## Pictures
 - `line`, style `numbers`: a road seen from its start, with trees on the first two places as `marks`: one row, at most 13 ticks, or 11 where
   the numbers reach 1000; with more the numbers are too small on a phone. The ticks stand closer than the trees or go on past the last one, so that they are not
-  the count. Its numbers may not be left out or renamed. With no tree at the start, the first mark stands one gap along.
+  the count. Its numbers may not be left out or renamed.
+  It takes at most 4 `marks`: a solution that shows a whole row is style `row` with labels. With no tree at the start, the first mark stands one gap along.
 - `line`, style `row`: trees, posts, flags, bells or cards for floors, at most 12, or 11 with an `unseen` middle. Labels or worths on the gaps are
   readable on a phone up to 8 things, or 7 with an `unseen` middle; a label only at the places the question names. `line`, style `fence`: 2 to 16 posts, at most 14 with labels.
 - `line`, style `log`, of wood or `of` card for a ribbon: 1 to 12 cut lines, one of several like it. Its words tell the cuts and the

@@ -70,7 +70,7 @@ window, a flag with a cross, a tablecloth, a playground, a field with two crossi
    off once and multiplies by 31); 690 (wrong-operation: multiplies the fence by the length).
    Given: solver `rects`, `{"ask": "area", "of": 0}`, givens none.
 3. **Difficulty 3.** "A path 1 metre wide goes all round a pool. The pool is a rectangle. What is the area of the path in square metres?"
-   Picture: `rects` — unit m, `overlap` true, `frame` [7, 5], one blue part at [1, 1, 5, 3]; marks along the top "1 m", "10 m",
+   Picture: `rects` — unit m, `overlap` true, `base` "yard", `frame` [7, 5], one blue part at [1, 1, 5, 3]; marks along the top "1 m", "10 m",
    "1 m" and on the left "1 m", "6 m", "1 m"; facts widths 1, 2, 2, 2, 2, 2, 1, heights 1, 2, 2, 2, 1. Solution picture: the pool
    with 60 m², `whole` area 96 and bare 36.
    Answer: 36 (with the path 10 + 2 = 12 by 6 + 2 = 8, 12 × 8 = 96; the pool 10 × 6 = 60; 96 − 60).
@@ -87,7 +87,7 @@ window, a flag with a cross, a tablecloth, a playground, a field with two crossi
    7, which leaves 2 metres of fence); 30 (perimeter-for-area: gives the fence); 225 (wrong-operation: multiplies 15 by 15).
    Given: solver `rects`, `{"ask": "largest-by-perimeter"}`, givens `{"perimeter": 30}`.
 5. **Difficulty 5.** "A garden is a rectangle with two equal beds, A and B. A path 1 metre wide goes all round the beds and between them. What is the area of the path in square metres?"
-   Picture: `rects` — unit m, `overlap` true, `frame` [9, 5], two green parts with `twin` "a": A at [1, 1, 3, 3], B at [5, 1, 3, 3];
+   Picture: `rects` — unit m, `overlap` true, `base` "garden", `frame` [9, 5], two green parts with `twin` "a": A at [1, 1, 3, 3], B at [5, 1, 3, 3];
    marks "17 m" along the bottom, "8 m" on the left, "1 m" three times along the top and twice on the right; facts widths
    1, 2, 2, 3, 1, 2, 2, 3, 1, heights 1, 2, 2, 2, 1. Solution picture: the beds with 42 m² each, `whole` area 136 and bare 52.
    Answer: 52 (17 × 8 = 136; three strips of path leave 17 − 3 = 14 for both beds, two leave 8 − 2 = 6; 14 × 6 = 84; 136 − 84).
@@ -125,7 +125,8 @@ very little.
 - `rects` draws parts that make a shape or tile a `frame`, not to scale, with the marked lengths outside and an area
   inside as "48 m²". At most 6 parts and 8 marks. The lines between parts are drawn: where the learner is to
   find the cut, the shape is a `plane`.
-- `rects` with `overlap` and a `frame` draws a floor and see-through things on it, one or more; a mark along the floor's edge over the columns of a
+- `rects` with `overlap` and a `frame` draws a floor and see-through things on it, one or more; in a story with no floor `base` names what they lie on, `wall`, `garden`,
+  `yard`, `field`, `board`, `sheet` or `stage`, and the words say "Bare area of the wall"; a mark along the floor's edge over the columns of a
   carpet gives its length. Two equal beds have names, A and B, for without them the words read "All 2 rectangles".
 - `plane` draws one shape of 6 to 8 corners, every side across or up and down, with the marks that fix it, and no more; no letters.
   Two unmarked sides that go the same way are refused: the two top sides of a notch have one tick each and one of them its length.

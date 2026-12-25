@@ -153,7 +153,8 @@ to be sure that it works.
   the numbers shown do not fix one after another.
 - 19 of the 21 tasks of the pool show the figure. The other two tell a cross or a wheel in words with its cards;
   the hidden scene is that figure.
-- Never in the statement: the shared place marked or coloured, how many lines a circle lies on, the total of the
+- Never in the statement: the shared place marked or coloured, how many lines a circle lies on (only the words of a
+  triangle's picture say that a corner is on two sides), the total of the
   cards but at difficulty 1. The solution's picture is the figure filled in, the shared places in a colour.
 - No read-off question.
 

@@ -130,16 +130,16 @@ ring, the faster one is not behind by a few steps: a whole round is the gap.
 - A scene writes one unit of length: 1 kilometre beside metres is a task with no picture.
 - Of two who go the same way round a ring from one place, the outer one's words stand high above it, in its colour.
 - The arrows show what each goes, never the sum, the difference or the way of the front. No mark shows a meeting, but where
-  its time is told and the question goes back from it. A label has at most 6 letters, and either all movers have one or none.
+  its time is told and the question goes back from it; on a ring the second mover's mark, right after the first one's at one place
+  and time, has `"together": true` to stand beside it. A label has at most 6 letters, and either all movers have one or none.
 - `bars` in a statement shows a job shared: one bar a worker, one part with a number, what it does each minute or how many hours it needs
   alone; the statement says which. Three bars at most, a label of at most 8 characters on each, and the largest number at most 6 times the smallest, or its bar
   has no room for its number. The job itself is told in the statement.
 - `bars` is also the hidden scene of two times, a unit for a second: at most 12 units in a run and 20 in a bar, so 20 seconds.
-- About one task in three has no picture: the statement gives every fact and the learner draws.
-- A drain has no scene: the statement says all, and the solution's picture is given by itself.
+- About one task in three has no picture.
+- A drain has no scene, and its solution's picture is given by itself.
 - The solution's picture shows the front at the end, the sum of one minute, or the jobs done in the handy number of hours.
 - Nothing is read off: the words name each length, distance and rate, never the time or the sum asked.
-- `tanks` stays out: it needs a volume, a later grade's.
 
 ## Questions
 - `pass-time` and `pass-length` alone read a train: every other question refuses a scene that holds one. Both count from its

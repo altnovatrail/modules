@@ -36,7 +36,7 @@ has what, are ordering's.
 
 ## Harder
 - "exactly 1, 2, 3, 4 of us lie" (1) → the same counts in another order, or with 0 (2) → "at least 1, 2, 3 … of us lie", six or eight of them (3, 4)
-- one sign with "or", exactly one sign true, three boxes (1, 2) → one with "and", one with "or", four boxes (3) → two rows of boxes, "above", "below", and a double sign (4)
+- one sign with "or", exactly one sign true, four boxes, for three make no five options (1, 2) → one with "and", one with "or", four boxes (3) → two rows of boxes, "above", "below", and a double sign (4)
 - half-true, three or four children, who has the thing (2) → "a neighbour of mine" and "someone to the right of me" among the sentences (3) → who came first, three racers (3) → four racers (4, 5)
 - knights and liars, one double sentence (2) → an "and" and an "or" (3, 4) → a double sentence of the speaker too: "I am a liar or Bo is a knight" (4)
 - a ring of seven that all say one thing, how many (3) → eight, the most or the fewest (4) → nine to twelve told in words, "my neighbours are a knight and a liar" among them (4, 5)
@@ -74,7 +74,7 @@ cars, a jigsaw won, a queue at a museum. The speakers change too: children, robo
    Trap: 4 (answered-other-question: counts the knights); 2 (rule-unchecked: then one knight stands between two knights and says a false thing); 7
    (rule-unchecked: then every sentence would be true); 1 (one-clue-only: looks at one liar and the two beside it, and not at the others).
    Given: `{"ask": "how-many", "are": "liars"}`, no givens; number options.
-4. **Difficulty 4.** "Ned, Ola and Pia each always tell the truth or always lie. Ned says that Ola and Pia both lie. Ola says that Ned lies or Pia lies. Pia says that Ola lies. Who tells the truth?"
+4. **Difficulty 4.** "Ned, Ola and Pia each always tell the truth or always lie. Ned says that Ola and Pia both lie. Ola says that Ned lies, or Pia lies, or both of them do. Pia says that Ola lies. Who tells the truth?"
    No picture. Hidden scene: signs, look people, a row, rule knights-liars: Ned `{"and": [{"is": "liar", "of": "Ola"}, {"is": "liar", "of": "Pia"}]}`, Ola
    `{"or": [{"is": "liar", "of": "Ned"}, {"is": "liar", "of": "Pia"}]}`, Pia `{"is": "liar", "of": "Ola"}`. The solution's picture: the same.
    Answer: Ola (if Ned were right, Pia would lie, so Ola's "or" would be true, but Ned says she lies; so Ned lies, then Ola is right, and Pia lies).
@@ -145,7 +145,7 @@ A question that two ways answer differently is not proved: its key is `{"undecid
 - opposites and nothing more, a chain of "the next one lies", a ring of fewer than seven, or a ring where all say "both my neighbours are liars": grade 3 did these;
 - `most`, `fewest` and a race below difficulty 3; more than six signs, four speakers with pairs, twelve in a ring;
 - a double sentence and a pair in one task, three parts in one sentence, a sentence with "if";
-- "or" where the statement leaves open whether both will do: at difficulties 1 and 2 it says "or both";
+- "or" where the statement leaves open whether both will do: it says "or both" at every difficulty, unless both readings lead to the same answer;
 - boxes or doors with the rule knights-liars; a prize in a ring;
 - a sentence whose count is the key of `how-many`; a hint above difficulty 2;
 - sentences no way fits, or two ways where the key is not "It cannot be told", the most or the fewest;

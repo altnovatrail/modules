@@ -53,10 +53,10 @@ a figure turned over to fit is cutting.
    Trap: A (slanted-as-straight: copies the holes upwards, as if the fold lay flat); B (turn-for-mirror: gives the sheet a half turn); C (missed-case: leaves out the copy of one hole); D (half-checked: the places are right, but the two holes are swapped).
    Given: `{"ask": "unfolded"}`, no givens; picture options (A)–(E).
 2. **Difficulty 2.** "Four sheets of coloured paper are stuck on a window, one on another. The picture shows them from the room. Kemi stands outside and sees them from behind. What does she see?"
-   Picture: `layers`, rectangles put down in this order: pink (`at` [0, 2], `size` [9, 6]), blue ([6, 0], [7, 6]), yellow ([4, 5], [8, 7]), green ([10, 4], [8, 5]); no labels. Solution: the same pile, and the words.
-   Answer: D (left and right change places, so green is on the left; the sheet nearest the glass, pink, is now on top).
-   Options: `layers` scenes, in the order put down; the places from behind are green [0, 4], yellow [6, 5], blue [5, 0], pink [9, 2]: A pink, blue, yellow, green in these places; B green, yellow, blue, pink in the places of the picture; C green [0, 3], yellow [6, 0], blue [5, 6], pink [9, 4]; D green, yellow, blue, pink; E yellow, green, blue, pink.
-   Trap: A (reversed-relation: leaves the top sheet on top); B (half-checked: turns the order round and leaves left and right); C (turn-for-mirror: turns the order round, but gives the pile a half turn in place of the mirror); E (missed-case: all right but for green and yellow).
+   Picture: `layers`, rectangles put down in this order: orange (`at` [8, 7], `size` [8, 9]), blue ([0, 0], [6, 8]), green ([3, 9], [8, 3]), pink ([4, 4], [6, 6]); no labels. Solution: the same pile, and the words.
+   Answer: D (left and right change places, so blue is on the right; the sheet nearest the glass, orange, is now on top).
+   Options: `layers` scenes, in the order put down; the places from behind are pink [6, 4], green [5, 9], blue [10, 0], orange [0, 7]: A orange, blue, green, pink in these places; B pink, green, blue, orange in the places of the picture; C pink [6, 6], green [5, 4], blue [10, 8], orange [0, 0]; D pink, green, blue, orange; E pink, orange, blue, green.
+   Trap: A (reversed-relation: leaves the top sheet on top); B (half-checked: turns the order round and leaves left and right); C (turn-for-mirror: turns the order round, but gives the pile a half turn in place of the mirror); E (missed-case: all right but for green and orange).
    Given: `{"ask": "seen-from-behind"}`, no givens; picture options (A)–(E).
 3. **Difficulty 3.** "Tomas gives his card a quarter turn, the way clock hands go. Then he holds it beside a mirror and paints what he sees there. What does he paint?"
    Picture: `figure`, a square card, `cut` cross, `colors` blue, green, yellow, yellow (clockwise from the top left), a red dot at top; `turn` 90, `flip` horizontal, `first` "turn", `show` ask. Solution: `show` both.
@@ -111,6 +111,8 @@ that was on top, for now it lies lowest, and put every sheet on the other side.
 - `figure`: one card with its `flip` and `turn`, their signs over the arrow in the order they are done, then "?"; two to four colours, one or two dots.
 - `layers`: three to six sheets, each of its own colour, no labels, every two that overlap seen to do so. The options of `seen-from-behind` are
   piles that pass the kind's check too, and the solver refuses a pile whose back does not: from behind another sheet may hide too much. Its words tell each sheet's shape, colour and place, one of nine ("at the top left"), and which lies on which, no measure: so the options differ in these.
+  A gate takes a pile only where each step of 1 or 2 in a sheet's place or size changes those words or cannot be drawn. Few piles made by hand pass: a script starts from one
+  that can be drawn and changes one number at a time until all pass. It finds piles of three to six rectangles and circles; example 2 is one.
 - `overlay`: two or three clear cards of 3 by 3, two to four marks on each, the signs of its moves under each card; `label` "1", "2", "3".
 - `choices` draws the options, (A) to (E). The solution's picture is the same scene with `show` result or both; a pile stays as it is.
 - Never drawn in the statement: the card between two moves, the sheet with one fold open, a mirror line on a card, the hidden edge of a sheet.

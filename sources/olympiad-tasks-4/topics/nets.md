@@ -44,7 +44,7 @@ glued shapes of cubes are views'; a flat sheet folded or turned is mirror-and-tu
 - paper for a box: a cube of side 2 or 3 (1) → a box with three different sides (2) → two such boxes glued into one long box (3)
 - which square finishes the net: a row of four is there (2) → the longest row has three (3) → which finished net with colours makes the cube drawn (4)
 - which cube a net makes: a row of four, two wrong cubes with opposite faces together (3) → no row of four, two wrong cubes with the right colours the other way round (4, 5)
-- a spread of the 21: nine that roll, six with dice in towers and steps, three boxes, three nets
+- a spread of the 21: nine that roll, six with dice in towers and steps, three boxes, three nets; `pips-hidden` and `which-net` stand in no reference task, so the pool has two of the first and one or two of the second
 
 ## Examples
 1. **Difficulty 1.** "Ines covers a closed box with small paper squares, as the lines show. No square lies on another, and the bottom is covered too. How many paper squares does she need?"
@@ -108,7 +108,7 @@ missing, fold what you have and look into the open box: the last square must be 
 - `blocks`: dice in a tower of two to six, or up to six glued in steps, each with at least one face in sight; a face in sight must have its dots, and one that is hidden must not. The kind does not check that three faces go the right way round their corner, so the writer takes them from a die the kind `die` accepts with `standard`. Or one plain box, ruled, with sides of 2 to 6.
 - `net` and `cubes`: as options, five shapes of one size in two columns; a finished net has colours for faces, never pictures, where a cube is shown. Orange and yellow look brown on the right side of a cube.
 - Left out: the dots underneath, a "7", the faces on the squares of the track, the open side of a net. The words name the faces in sight and the ways of the track.
-- One in ten shows no picture: a tower told by the number of its dice and its top, or a die that rolls one way. The scene is hidden and drawn in the solution. Read-off: none.
+- One in ten shows no picture: a tower told by the number of its dice and its top, or a die that rolls one way. The scene is hidden and drawn in the solution. There the three faces are told by the die's sides, "Its top shows 3 dots, its front shows 2 and its right side shows 6": "3 dots on top, 2 dots in front" are the words of a picture, and the gates take a die of grades 1 to 3 with the same three numbers for a copy. Read-off: none.
 
 ## Questions
 - The scene's `track` (die): `"track": ["right", "front", …]`, one to eight ways out of `"right"`, `"left"`, `"front"`, `"back"`, beside `dice`. The die in view stands on the first of a row of white squares on the table, each as large as its face, with a small arrow from each to the next. The words say it: "The die rolls over its edges from square to square: to the right, to the front, to the front." Refused: more than one die, a face laid flat, and so `same` and `arrows`; no `standard`; a "?" or a `label` on the die; a square the track comes to twice; the square behind and to the left of the first, which the die hides whole, so never left and then back, nor back and then left, at the start.

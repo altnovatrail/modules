@@ -8,7 +8,7 @@ solver: [enumerate, timeline, pattern, round]
 questions: [only-number, smallest-number, largest-number, how-many-numbers, next-together, count-together, at-place, jumps-until, last-digit]
 read_off: []
 answer: both
-limits: {"asks:count-together": {most: 0, until: 1}, "asks:how-many-numbers": {most: 0, until: 1}, "asks:jumps-until": {most: 0, until: 2}, "asks:last-digit": {most: 0, until: 2}}
+limits: {"asks:count-together": {most: 0, until: 1}, "asks:how-many-numbers": {most: 0, until: 1}, "asks:jumps-until": {most: 0, until: 3}, "asks:last-digit": {most: 0, until: 2}}
 ---
 
 ## Idea
@@ -23,8 +23,8 @@ more nothing is left over: 36, and the number is 35. Two cycles can also run alo
 come again after three tiles and dots that come again after four are looked at one by one, each by what
 is left over in its own part, however far the place; nothing left over means the last of the part. The
 last digits of 7, 7 × 7, 7 × 7 × 7 run 7, 9, 3, 1 and begin again, so fifty sevens end like two of them,
-in 9. Grade 3 has one part that repeats, the place or the count in it, and a jumper followed pad by pad; here
-two rules always meet, and a jumper is home when whole jumps and whole rounds come to one number.
+in 9. Grade 3 has one part that repeats, the place or the count in it, and a jumper followed pad by pad until it is
+home; here two rules always meet: a colour and a mark, two timetables, whole jumps and whole rounds.
 Weeks and dates are calendar's, times of day on a clock are clocks', and a number that leaves nothing
 over in a story of equal rows is divisibility's.
 
@@ -35,8 +35,8 @@ over in a story of equal rows is divisibility's.
 - say when two or three things that begin together next come together, and how often they do in a time;
 - do the same where they do not begin at the same time;
 - take a tile or a flag apart into its colour and its mark, and find each at a far place;
-- find after how many jumps round a large ring the jumper is home, by the list of whole rounds and the list
-  of whole jumps, when the jump and the ring share a part;
+- find after how many jumps round a large ring the jumper first stands on a certain pad, by the list of whole
+  rounds and the list of whole jumps, when the jump and the ring share a part;
 - find how the last digits of a long product repeat, and use what is left over.
 
 ## Harder
@@ -48,8 +48,7 @@ over in a story of equal rows is divisibility's.
 - every so many days, told in words, two friends (2) → three friends (3)
 - tiles with parts of two and three, a place up to 100 (1 and 2) → three and four, a place in the hundreds
   (3) → a place in the thousands, nothing left over in one of them or in both (4)
-- home again on a ring of 14 places or more, where the jump goes into two or three rounds (3) →
-  a certain pad for the first time, the jump and the ring both even (4)
+- a certain pad for the first time on a ring of 14 places or more, the jump and the ring both even (4)
 - the last digit of a product of 2s, 3s, 7s or 8s, up to 50 of them (3) → up to 1000 (4)
 - stories: boats at a pier, cable cars, buses, friends at a pool, shells and marbles in rows, eggs in
   boxes, books on shelves, flags with a colour and a star, a drum and a bell, beads, a toy train on a
@@ -140,8 +139,8 @@ dots? Nothing left over means the last one, not the first.
   marks are the most, a `step` of 2, 5 or 10. A row's label is 12 characters at most and never a colour, for
   the picture gives the rows colours of its own. The words say "leaves", so what comes and goes is a boat, a
   bus, a cable car.
-- tiles, a row of square tiles, `apart`, with a fill and dots, or a fill and a quarter circle in a corner
-  that turns: each mark repeats a part of two to four, shown whole once and then again but for its last
+- tiles, a row of square tiles, `apart`, with a fill and dots, or a fill and a quarter circle in a corner,
+  the part `corner` (`quarter` is a square quarter), that turns: each mark repeats a part of two to four, shown whole once and then again but for its last
   place, so five tiles for parts of two and three, seven for three and four. A row holds eight tiles at
   most, so no part is longer than four. Two marks and no third: the fill and the colour of the quarter
   circle are read as one, and so are the fill and a `thing`.
@@ -149,12 +148,13 @@ dots? Nothing left over means the last one, not the first.
 - round: a ring of 14 to 24 places drawn whole, `numbers` true, with `start`, `way` and the first jump alone,
   `jumps` with `count` 1 and a `step` of at most half the ring; `showWay` true keeps the arrow of the way
   beside it. A longer jump the statement tells, with `way` drawn and no `jumps`.
-- Thirteen of the 26 tasks show a picture: about six timelines, four rows of tiles, three rings.
+- Thirteen of the 26 tasks show a picture: about seven timelines, five rows of tiles, one ring.
 - venn and column are for the solution alone.
 - Not drawn: the meeting, a second jump, a number under a tile, the part marked off.
 - The solution's picture is the line of time up to the meeting, two circles with a list in each, the
   last tiles with their numbers, or the ring with the jumps of its first round, six at most and no `showWay`:
   jumps that go round more than once are refused, and so is an arrow with no room between them.
+  A tile's label has 4 characters at most, so the last tiles bear their numbers in the thousands too.
 - No read-off question. The picture's words name the first departure and the step, the tiles one by one,
   or the ring and its first jump, never the meeting or the length of a part.
 
@@ -167,17 +167,17 @@ dots? Nothing left over means the last one, not the first.
 - `next-together` (timeline): the first time after `after` when the rows of departures all leave at once; members `{"after": 0, "of"?: [two or more labels]}`; no givens; reads each row's `first` and `every`, and goes on past the line; the answer {number} of minutes; three rows and rows that start at different times are read; "never", a text, where they do not meet, which no task asks. The start itself is not after 0.
 - `count-together` (timeline): how many times they all leave at once; members `{"from": 0, "until": 60}`, both counted; no givens; the answer {number}: every 4 and every 6 from 0 to 60 give 6, the start among them, and the statement says that the start counts.
 - `at-place` (pattern): the tile at a far place; no members; givens `{"place": 100}`, up to 10 000, past the row; reads each tile's fill, dots and turn, each by a rule of its own; the answer {letter}, of options that are scenes of one tile; refused where two options draw the same tile, and with no answer where a part is not shown whole once and again but for its last place.
-- `jumps-until` (round): after how many jumps the jumper first stands at `at`; member `{"at": 1}`, a number of the ring; no givens where the picture draws the way and the first jump, else `step`, and `way` where the ring draws none; the answer {number}, for the start itself the jumps until it is home; no answer where it never comes there. Twenty pads, jumps of 8 from pad 1, home: 5.
+- `jumps-until` (round): after how many jumps the jumper first stands at `at`; member `{"at": 1}`, a number of the ring; no givens where the picture draws the way and the first jump, else `step`, and `way` where the ring draws none; the answer {number}, for the start itself the jumps until it is home; no answer where it never comes there. Twenty pads, jumps of 8 from pad 1, `at` 13: 4.
 - `last-digit` (enumerate): the last digit of a product of equal numbers; no members; givens `{"factor": 2 to 9, "count": 2 to 10 000}`, so many times the factor; reads no scene and refuses one; the answer {number}, 0 to 9. `{"factor": 7, "count": 50}` gives 9. The row of the last digits is never drawn in the statement: it would show the child what is to be found.
 - The solver takes the times as minutes from 0: the statement says that both go on in the same way.
 
 ## Not allowed
 - weekdays, months and dates: that is calendar; clock times such as 9:30, or hours and minutes in one task: that is clocks; a row that grows: that is patterns;
 - equal rows with nothing left over, or tests of sharing by 3 and 9: that is divisibility; two kinds in turn alone: that is alternation;
-- one part that repeats and nothing more, where a jumper stands after so many jumps, a ring of fewer than 14
-  places, or a jump that shares no part with the ring: grade 3 has them;
-- how often they meet, or how many numbers fit, at difficulty 1; the jumps until home or to a pad, or the last
-  digit of a product, below 3;
+- one part that repeats and nothing more, where a jumper stands after so many jumps, the jumps until
+  the jumper is home, a ring of fewer than 14 places, or a jump that shares no part with the ring: grade 3 has them;
+- how often they meet, or how many numbers fit, at difficulty 1; the jumps to a pad below 4, or the last
+  digit of a product below 3;
 - a leftover that another one already tells, as 2 in fours beside 6 in eights;
 - a remainder in signs, "17 ÷ 5 = 3 r 2"; the word remainder at difficulty 1 and 2: say "left over";
 - a line of time that shows the meeting, or a label with a colour's name;

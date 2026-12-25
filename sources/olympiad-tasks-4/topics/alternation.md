@@ -19,7 +19,7 @@ Seven discs lie blue side up, and at each move exactly two are turned over. The 
 The same thought tells the sum of odd numbers. Two odd numbers make an even one, so five of them are two pairs and one left over, and the sum is odd: no five odd numbers make 20. Signs + and − between numbers change a result only by an even amount.
 A ring adds one more check, for its last place touches the first. Red and blue take turns round a ring only if it has an even number of places, and gears in a closed ring turn only if they are even in number; five of them lock.
 The olympiad step is to stop trying. A few tries that fail prove nothing, but one thing that never changes does. Then the other half: where it can be, show a way, and the shortest one.
-A row with a part of three or more is remainders', a jug or a boat is pouring's, and a game of two players is games'.
+A row with a part of three or more is remainders', a jug, or who crosses in a boat, is pouring's, and a game of two players is games'.
 
 ## The learner can
 - say on which side a thing is after so many changes, and which numbers of changes bring it there;
@@ -114,7 +114,7 @@ Do not start by trying everything. Look at one move first. What does it do to th
 
 ## Not allowed
 - a part of three or more that repeats, or things turned in a fixed order one after another: that is remainders';
-- a jug, a boat or a crossing: pouring's; a second player: games'; which way a line can be drawn in one stroke: paths';
+- a jug, who crosses with whom, or how few crossings do: pouring's, and a ferry here only goes to and fro; a second player: games'; which way a line can be drawn in one stroke: paths';
 - discs turned over at difficulty 1, or swaps below 3; the place or the count of a kind in a long row of two in turn, or gears with no closed ring among them: those are grade 2's;
 - "Can it be done?" with yes and no as options: ask which number can come, or how few moves, with "never" as one option;
 - a move that turns "up to" so many things: the statement says "exactly";

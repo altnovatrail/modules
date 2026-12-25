@@ -175,6 +175,8 @@ their own years. Write "now" and "then" beside your numbers, so that they do not
 - grade 3's own tasks alone: one age some years on, a sum when every age is told, "times as old" and the gap told for one year and nothing more;
 - "everybody is one year older each year", or that the gap stays, told after difficulty 1;
 - "when I was as old as you are now, you were …" told as the old riddle has it, by one of the two: tell it by a photo, a letter or marks on a door;
+- "twice as old" in so many years where the older one's age now is asked: 2 times the younger one's age now and the years
+  added once give the key by a mistake, so there it is 3 times or more;
 - "times older": say "3 times as old as"; "a third of her age": fractions';
 - a date or a year of birth, months, days, half years; a baby of 0 years; an age over 100, a tree's too;
 - parents younger than 20 when a child is born, or a grandmother younger than 40 when a grandchild is;

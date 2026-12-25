@@ -42,7 +42,7 @@ legs-and-ears', and anything told in years of age is ages'.
 - the sum known (1, 2) → the difference of the two larger ones known (2, 3) → two ways to tell one amount: "3 times A" and "A and 50 more" (2), "A and 80 more is 3 times A and 20 more" for two that come out equal (4)
 - the largest or the smallest asked (1, 2) → the middle one, or all together (2, 3) → how it was at first (4, 5)
 - in a story of three amounts: "20 more than 3 times as many" (3) → "with 20 more he would have 3 times as many" (3) → "20 fewer than 3 times as many" (4)
-- how many pass over for 2 baskets, so that one has twice or 3 times as many (2, 3) → the fewest that pass over for 3 baskets to hold the same (2) → the same after a move the statement tells (3)
+- the fewest that pass over for 3 baskets to hold the same, their counts told by one another in words (2) → the counts in sight, after a move the statement tells (3) → how many pass over, after such a move, for one of 2 baskets to hold twice or 3 times as many as the other (3)
 - equal after a gift, three amounts (3) → both lose or get as many, and "times" before and after (4) → a gift between them, and "times" before and after (5)
 - numbers up to 1000 (1) → up to 3000, in whole tens (2, 3) → up to 10 000 (3, 4)
 - things to change the story: bottle tops, points of a game, books on floors, steps walked in a day, litres in three tanks, pages of three books, grams of parcels, tiles, seeds in packets, metres of rope, visitors on three days, bricks of towers.
@@ -141,12 +141,13 @@ smaller equal pieces until both pictures fit.
   a bar named by a colour is given in the scene: without it "Red" comes out blue.
 - A run of 2 units or more carries no number inside. No unit but one asked carries a mark, and the
   statement never says how many parts there are in all.
-- Of the 26 tasks 13 show a picture: nearly all of difficulty 1, half of 2 and 3, one or two of 4. A before and an
+- Of the 26 tasks 13 show a picture: all of difficulty 1, half of 2 and 3, one or two of 4. A before and an
   after may be shown from difficulty 3 on, with the move between them and no line that joins them; the
   smaller parts both can be cut into are never drawn. "As many as the two others together", an extra inside
   "times", and what falls short stay in words, since the bars would give the step away.
 - `groups` shows two or three baskets, labelled A, B and C, with 3 to 24 like things in each, before any move;
   on a phone the third stands below the other two. It is for how many pass over, at most 5 of the 26 tasks. No basket may show as many things as the key.
+  Counts told by one another in words are not shown: the picture would give them.
 - No read-off: the words name the bars, their units and the numbers shown, never the value of a unit.
 - The solution's picture puts the value in every unit, each then a part of its own, at most 8
   in a bar, or shows the bars before and after cut into the same small units, up to 12 in a run.
@@ -167,13 +168,15 @@ smaller equal pieces until both pictures fit.
   half —, the solver does not notice it: ask for another amount.
 - `to-equal` (groups): how many things pass from one holder to the other so that `a` then holds `times`
   times as many as `b`, whichever way they go; members `{"a", "b", "times"}`, two holders by label and a
-  number from 2 to 9, always given here; givens none, or `moves`, made first; answers `{number}`. Not
-  proved: a sum that `times` + 1 does not share, or an `a` that holds so many already. Example: A 16, B 5,
-  `times` 2: 21 is 3 parts of 7, A comes to 14, answers 2.
+  number from 2 to 9, always given here; givens `moves`, made first, here always too: with one move alone it is
+  grade 3's; answers `{number}`. Not
+  proved: a sum that `times` + 1 does not share, or an `a` that holds so many already. Example: A 12, B 12,
+  4 moved from A to B, `times` 3: 24 is 4 parts of 6, A has 8 and comes to 18, answers 10.
 - `even-out` (groups): the fewest things that pass from basket to basket so that all hold the same;
   members none; givens none, or `moves`; reads every holder, each with a label; answers `{number}`.
   Refused: a sum the holders do not share, or holders that hold the same already. Example: 3, 14 and 10
-  answers 6, for each comes to 9. With two holders it is grade 2's, so there are always three here.
+  answers 6, for each comes to 9. Three holders in sight and nothing more are grade 2's:
+  here the counts are told by one another in words, box B 3 times as many as A and C as many as both, or a told move comes first.
 
 ## Not allowed
 - ages, or years that pass: they are ages';
@@ -182,7 +185,7 @@ smaller equal pieces until both pictures fit.
 - a letter for a number, "x", or an equation written out;
 - a sum or a difference the parts do not share exactly; a number of parts to share by, or a number to multiply by, that has two digits and is
   not whole tens: 2 to 10 parts, or 20;
-- grade 3's own tasks: two amounts with one sum or one difference, with one extra or one that falls short, "how many times as many" read from a picture, a gift that makes two equal;
+- grade 3's own tasks: two amounts with one sum or one difference, with one extra or one that falls short, "how many times as many" read from a picture, a gift that makes two equal, things that pass over between two or three baskets in sight with no move told before;
 - more than three amounts, two extras or one change; more than 24 things in a basket; passing over from difficulty 4 on;
 - bars that show a unit's value, the smaller parts of before and after, or a caption that counts the parts;
 - a child who is sad to have fewer, or one who must give things away: they share, swap or pour as they like.

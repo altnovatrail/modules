@@ -180,7 +180,9 @@ the start. Then try another first move. Is that way shorter? If it is not, you c
   No proof where they cannot all cross. A character with `rows` carries an oar, and then only such ones row.
 - `next` (river): who crosses next on a way with the fewest crossings, after the `log`; no givens; answers {text}: the
   labels in the order of the characters, "Tomas and Mip", or the words of things with no label, "bear", "2 beavers". No
-  proof where two crossings are as good, as when either of two pets may go next.
+  proof where two crossings are as good, as when either of two pets may go next. With two rules and one pet brought back, a log from
+  the first crossing shows that pair together and so the key: start the scene with the rower, that pet and the boat on the far
+  bank, and say that the banks show where all stood at first and the list the crossings since.
 - `bank` (river): who is on the `side` bank, "left" or "right", when the `log` is done; no givens; answers {text} in
   the same way. Give all of them labels.
 - `wrong` (river): the number of the first crossing of the `log` that breaks a rule, or has no rower, or is too

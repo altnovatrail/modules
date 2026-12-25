@@ -49,7 +49,8 @@ compare-groups'.
   them (3)
 - the difference of two totals known, not the sum: 20 things (3) → 60 to 200 (4)
 - the 26 tasks, about: 10 of a kind that takes away, 3 of them with answers left out; 4 of a difference of totals; 8
-  of a fact that ties two kinds; 4 of two sizes where some stand empty or some things lie beside.
+  of a fact that ties two kinds; 4 of two sizes where some stand empty or some things lie beside, the question
+  `two-kinds`, all of them in the pool, for no example and no reference task asks it.
 - stories: throws at a ring, a board game with cards, a quiz, a robot that steps forward and back, a snail that
   climbs by day and slides by night, a lift that goes up and down, tickets, packs, tables, tents, lorries and vans,
   ladybirds and spiders, jars with and without a lid that costs extra, a game with counters won and given back.
@@ -93,7 +94,8 @@ compare-groups'.
 4. **Difficulty 4.** "A puppet theatre sells 120 tickets. A ticket for a child costs 4 coins, and a ticket for a
    grown-up costs 6 coins. The tickets for grown-ups bring 420 coins more than the tickets for children. How many
    tickets for children are sold?"
-   No picture. Hidden scene: groups — one fence, labelled "Theatre". The solution's words give the steps.
+   No picture. Hidden scene: groups — one fence, labelled "Theatre". Solution: one swap, a card "6" labelled "Grown-up",
+   a card "4" labelled "Child" and a card "10" labelled "One swap"; the words give the steps.
    Answer: 30 (all for grown-ups bring 120 × 6 = 720 coins more; 720 − 420 = 300 too many; one swap takes 6 off one
    side and puts 4 on the other, 10; 300 ÷ 10 = 30; 90 × 6 − 30 × 4 = 420).
    Options: 30, 50, 60, 90, 300.
@@ -105,7 +107,8 @@ compare-groups'.
 5. **Difficulty 5.** "A quiz has 25 questions. A correct answer gives 4 points, and a wrong answer takes 2 points
    away. A question with no answer gives nothing. Noor leaves out as many questions as she gets wrong. She ends with
    70 points. How many correct answers does she give?"
-   No picture. Hidden scene: groups — one fence, labelled "Quiz". The solution's words give the steps.
+   No picture. Hidden scene: groups — one fence, labelled "Quiz". Solution: one swap, two cards "yes" labelled "Before",
+   and a card "no" and a card "0" labelled "After"; the words give the steps.
    Answer: 19 (all correct give 100; 100 − 70 = 30 lost; one wrong and one left out cost 6 + 4 = 10; 30 ÷ 10 = 3 of
    each; 25 − 6 = 19; 19 × 4 − 3 × 2 = 70).
    Options: 3, 6, 15, 19, 30.
@@ -156,7 +159,9 @@ again: which kind does it want?
   the bare number under a label, "Back".
 - No read-off: the words name what is in sight and say that a fence hides the rest. A number in sight must not be the
   key.
-- The solution's picture shows the kinds, so many of each, where they are at most 24 things.
+- The solution's picture shows the kinds, so many of each, where they are at most 24 things. A task told in words always has a
+  `solution_scene` of its own, one swap or the swaps, within 24 cards, large numbers too: without it the hidden fence
+  with its "?" is drawn as the solution.
 
 ## Questions
 - `heads-and-legs` (groups): of two kinds behind the scene's one fence, some of each, how many are `of`; question

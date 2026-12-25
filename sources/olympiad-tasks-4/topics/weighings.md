@@ -148,7 +148,7 @@ remember that a weight may also stand next to the thing: then it is taken away, 
   or more. The things are balls `{"ball": "yellow", "label": "A"}` with a letter each, or, for one weighing, coins
   or other objects all alike. A pan holds up to 8; on three balances at most 3, so that the letters stay large on
   a phone. Only a ball, a shape or a card bears a letter, so an object of the list, a coin or a shell, stands in a
-  single weighing alone. A marble or a bead is a ball. All things that look alike in one task have one colour.
+  single weighing alone. A marble or a bead is a ball, and with letters the statement says "ball" too, as the options do. All things that look alike in one task have one colour.
 - What lies beside the balance is not drawn: the statement names it, "ball G was never weighed", or tells how
   many there are.
 - bits draws the weights, look "weights": two to six weights, each at most 3 digits, beside the balance, and the
