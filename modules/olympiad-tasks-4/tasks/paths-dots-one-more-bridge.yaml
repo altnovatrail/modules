@@ -1,0 +1,60 @@
+# A task of On your own of the lesson paths, written by hand on the widget kind dots, the twin of
+# the topic's task paths-one-more-bridge, whose words it keeps: the widget draws the islands as
+# points and the bridges as lines, with no water, and the island G a little higher than the topic's
+# picture has it, or the row of the answers would cover it. It plays no move: the child draws on the
+# sheet with the pen for their own work, nothing of it is checked, and taps an option beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: paths-dots-one-more-bridge
+statement:
+  - text: "The islands of a lake are joined by bridges. Ravi wants to go for a walk. He wants to cross every bridge exactly once and to end on the island where he began. This cannot be done yet. With one new bridge it can. Which two islands must the new bridge join?"
+unknown: "The two islands that the new bridge must join."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: dots
+  scene_schema: 1
+  scene:
+    points: {A: [0, 0], B: [6, 0], C: [12, 0], D: [0, 6], E: [6, 6], F: [12, 6], G: [9, 9]}
+    lines: [[A, B, C], [A, D], [D, E, F], [B, E], [C, F], [F, G], [E, G]]
+    goal: {ends: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["B and F", "B and G", "C and D", "C and E", "D and F"]
+        check:
+          kind: choice
+          key: "B and F"
+          option_keys:
+            - {option: "B and F", key: ["point:B", "point:F"]}
+            - {option: "B and G", key: ["point:B", "point:G"]}
+            - {option: "C and D", key: ["point:C", "point:D"]}
+            - {option: "C and E", key: ["point:C", "point:E"]}
+            - {option: "D and F", key: ["point:D", "point:F"]}
+          trap_values:
+            - value: "B and G"
+              trap: off-by-one
+              text: "Count the bridges at G again."
+            - value: "C and D"
+              trap: started-at-even
+              text: "Every bridge there has a partner already."
+            - value: "C and E"
+              trap: judged-by-look
+              text: "Count the bridges at each island."
+            - value: "D and F"
+              trap: off-by-one
+              text: "Count the bridges at D again."
+    simpler_case: "A red, a blue, a green and a white hut stand in a row. One path joins the red hut to the blue one. One joins the blue hut to the green one, and one the green hut to the white one. Suki wants to walk along every path once and end where she began. Which two huts must one new path join?"
+leading_question: "When Ravi comes to an island over a bridge and wants to go on, what does he need there?"
+techniques: [count-the-lines, mark-off]
+class: follow-the-way
+leak_phrases:
+  - "B and F"
+  - "F and B"
+  - "from B to F"
+solution:
+  - text: "Each time Ravi visits an island he comes over one bridge and leaves over another. On the island where he begins, his first and his last bridge make two as well. So every island must have an even number of bridges. Count them: A, C, D and G have 2 bridges each, and E has 4. B and F have 3 bridges each. A new bridge from B to F gives both of them 4. If the bridge went anywhere else, B or F would still have an odd number. With the new bridge the walk can go B, A, D, E, B, C, F, G, E, F, B. The new bridge joins B and F."
+skills:
+  primary: [paths]
+band: grade-4
+difficulty: 3

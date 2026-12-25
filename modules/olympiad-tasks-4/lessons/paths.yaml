@@ -1,0 +1,499 @@
+# The lesson of the topic paths of grade 4, written by hand in the form of grade 3's: a figure of
+# points and lines drawn in one stroke, on the widget kind dots. The Riddle asks how few strokes a
+# house takes; the Key counts the lines at the points of two squares side by side, rings the odd
+# points and draws the figure from one ring to the other; the Fork tries the same squares from an
+# even point, then a square with both diagonals, each option laid by the widget as the stroke it
+# stands for; then come the four tasks of On your own, Recognize over cards of the kind cards, and
+# the Box, which draws the Riddle's house. The program judges each step by its expected marks, by
+# the widget's state or by the option chosen, at once and with no AI; the pen is the child's own and
+# nothing reads it. The state of a stroke is the lines drawn and the point the pencil stands at,
+# none once the figure is whole, so every right stroke is one state. The wrong states are all those
+# a stroke is stuck in, found by a program: in the Key each began at an even point, and in the house
+# a few began at a foot and came to the other too soon, with words of their own. The steps of one
+# stage lay one scene, so the figure and its rings stay where they are; the last one of the Key and
+# of the Box lays the figure drawn whole. The scenes of dots are the vectors paths-4-* of the kind
+# in the release of widgets the module pins, and modules' gate proves the key of each.
+id: paths
+title: "Where a stroke starts"
+skills: [paths]
+class: follow-the-way
+technique: count-the-lines
+for_adult:
+  idea: "Each time the pencil passes a point it uses two lines there: one in, one out. So a point with an odd number of lines can only be the start or the end. One stroke has two ends. A figure in one piece can be drawn in one stroke if no point is odd, or just two are. With 4 odd points it takes 2 strokes."
+  drawing:
+    text: "Write at each point how many lines meet there, and ring the odd numbers. Then draw from one ring to the other. So 3 and 3 are odd → 1 stroke."
+  ask:
+    - "How many lines meet here?"
+    - "Is this number odd or even?"
+    - "The pencil came in. How does it go out?"
+    - "Where did your stroke start?"
+  mistakes:
+    - mistake: "Starts at any point and gets stuck"
+      say: "“How many lines meet where you started?”"
+    - mistake: "Goes along a line twice, or lifts the pencil"
+      say: "“Is this line drawn already?”"
+    - mistake: "Judges by the look"
+      say: "“Have you counted the lines at each point?”"
+    - mistake: "Takes one stroke for each odd point"
+      say: "“How many ends has one stroke?”"
+  avoid:
+    - "show where to start"
+    - "draw the figure for the child"
+    - "call a figure easy"
+  game: "Draw 4 to 6 dots and join some of them, all in one piece. Swap sheets. Each counts the lines and says how many strokes the figure takes and where to start. Then draw it to check."
+  praise: "The way, not the answer — “You counted the lines before you drew.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            points: {A: [0, 6], B: [0, 2], C: [5, 0], D: [10, 2], E: [10, 6]}
+            lines: [[A, B], [B, C], [C, D], [D, E], [A, E], [B, D], [A, D], [B, E]]
+            box: [1, 2, 3, 4]
+            operations: {choose: {}}
+            goal: {strokes: {}}
+          key: 1
+        key:
+          scene:
+            points: {A: [0, 0], B: [4, 0], C: [8, 0], D: [8, 4], E: [4, 4], F: [0, 4]}
+            lines: [[A, B, C], [F, E, D], [A, F], [B, E], [C, D]]
+            operations: {draw: {}}
+            goal: {one-stroke: {}}
+          key: 7
+        fork:
+          scene:
+            points: {A: [0, 0], B: [4, 0], C: [8, 0], D: [8, 4], E: [4, 4], F: [0, 4]}
+            lines: [[A, B, C], [F, E, D], [A, F], [B, E], [C, D]]
+            operations: {suppose: {}}
+            goal: {ends: {}}
+          key: ["point:B", "point:E"]
+        look:
+          scene:
+            points: {A: [0, 0], B: [6, 0], C: [6, 6], D: [0, 6]}
+            lines: [[A, B], [B, C], [C, D], [D, A], [A, C], [B, D]]
+            operations: {suppose: {}}
+            goal: {strokes: {}}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Zoe draws this house. One stroke lasts until she lifts the pencil. She draws no line twice. What is the smallest number of strokes she needs?"
+            instruction: "Tap the number of strokes she needs."
+            lines: ["Follow the lines with your eyes. How many strokes does the house take? Just guess — there is no score for this one."]
+            leading_question: "Follow the lines from the roof. Then start at a foot of the house. What is different?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:C"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Zoe draws two squares side by side in one stroke. She does not lift the pencil, and she draws no line twice. Where can she start, and where does she end?"
+            instruction: "Choose how many lines meet at A."
+            lines: ["Do not draw yet: first we count. Look at the point A. How many lines meet there?"]
+            leading_question: "Put a finger on A. How many lines can it leave by?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            fork:
+              options:
+                - text: "1"
+                  feedback: "Look again: one line goes along the top, and one goes down."
+                - text: "2"
+                  right: true
+                  feedback: "2: the pencil comes in by one line and goes out by the other. No line is left over."
+                - text: "3"
+                  feedback: "Count only the lines that touch the circle A."
+          - stage: key
+            role: try
+            statement:
+              - text: "Zoe draws two squares side by side in one stroke. She does not lift the pencil, and she draws no line twice. Where can she start, and where does she end?"
+            instruction: "Tap each odd point: a ring marks it."
+            lines: ["2 is even. A point where the number of lines is odd is an odd point. Which points here are odd?"]
+            leading_question: "Go from point to point and count. How many lines meet at C? Go on from there."
+            praise: "3 lines at B and 3 at E. One in, one out, and one line has no partner."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:C"]}}
+            marks:
+              tap: loop
+              tap_on: ["point:A", "point:B", "point:C", "point:D", "point:E", "point:F"]
+              places:
+                - {place: "point:B", mark: loop}
+                - {place: "point:E", mark: loop}
+              wrong:
+                - {place: "point:A", mark: loop, text: "2 lines meet here: one in, one out. 2 is even."}
+                - {place: "point:C", mark: loop, text: "2 lines meet here: one in, one out. 2 is even."}
+                - {place: "point:D", mark: loop, text: "2 lines meet here: one in, one out. 2 is even."}
+                - {place: "point:F", mark: loop, text: "2 lines meet here: one in, one out. 2 is even."}
+                - {place: "point:B", mark: none, text: "There is one more odd point. Look along the top."}
+                - {place: "point:E", mark: none, text: "There is one more odd point. Look along the bottom."}
+              otherwise: "Ring only the points where the number of lines is odd."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Zoe draws two squares side by side in one stroke. She does not lift the pencil, and she draws no line twice. Where can she start, and where does she end?"
+            instruction: "Choose where the stroke can start."
+            lines: ["At B one line has no partner, and at E too. So where can the stroke start?"]
+            leading_question: "The pencil comes to B and goes on. What happens to the third line there?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:B"]}}
+            fork:
+              options:
+                - text: "A, C, D or F"
+                  trap: true
+                  feedback: "Then B and E both have a line left over. One stroke cannot end at both."
+                - text: "Any point"
+                  feedback: "Not any. At B and at E one line has no partner. What can use it?"
+                - text: "B or E"
+                  right: true
+                  feedback: "Yes! The line with no partner is the first line or the last one."
+          - stage: key
+            role: record
+            statement:
+              - text: "Zoe draws two squares side by side in one stroke. She does not lift the pencil, and she draws no line twice. Where can she start, and where does she end?"
+            instruction: "Tap a ring, then point after point."
+            lines: ["Now draw! Put the pencil on a ring and lead it along the lines, each just once."]
+            leading_question: "Start at a ring. Take any line you like, and do not stop."
+            praise: "All 7 lines in one stroke, and none of them twice!"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:E"]}}
+            state:
+              state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:B-E", "seg:C-D"], pencil: null}
+              wrong:
+                - state: {drawn: [], pencil: null}
+                  text: "Tap a ring: that puts the pencil there."
+                - state: {drawn: ["seg:A-B", "seg:F-E", "seg:A-F", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:F-E", "seg:A-F", "seg:B-E"], pencil: F}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:E-D", "seg:B-E", "seg:C-D"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:E-D", "seg:B-E", "seg:C-D"], pencil: D}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:E-D", "seg:B-E", "seg:C-D"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:A-F", "seg:B-E"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:F-E", "seg:E-D", "seg:A-F", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:F-E", "seg:E-D", "seg:B-E", "seg:C-D"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:E-D", "seg:A-F", "seg:B-E", "seg:C-D"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:A-F", "seg:B-E", "seg:C-D"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:C-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:C-D"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:C-D"], pencil: D}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:C-D"], pencil: F}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:F-E", "seg:E-D", "seg:A-F", "seg:B-E", "seg:C-D"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:F-E", "seg:E-D", "seg:A-F", "seg:B-E", "seg:C-D"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+              otherwise: "Some lines are not drawn yet. Lead the pencil on."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Zoe draws two squares side by side in one stroke. She does not lift the pencil, and she draws no line twice. Where can she start, and where does she end?"
+            instruction: "Choose where the pencil stopped."
+            lines: ["The whole figure in one stroke! You started at one ring. Where did the pencil stop?"]
+            leading_question: "The first line went out of your ring. Count on: in, out. Is a line left there?"
+            view: {scene: key, moves: [{draw: B}, {draw: A}, {draw: F}, {draw: E}, {draw: D}, {draw: C}, {draw: B}, {draw: E}]}
+            hint: {handle: highlight, arguments: {parts: ["point:B", "point:E"]}}
+            fork:
+              options:
+                - text: "The other ring"
+                  right: true
+                  feedback: "Yes! One odd point is the start, the other one is the end."
+                - text: "The same ring"
+                  feedback: "That ring has 3 lines: out, in, out. The pencil cannot stop there."
+                - text: "Not at a ring"
+                  feedback: "2 lines meet there: in and out. The pencil never stops there."
+          - stage: fork
+            statement:
+              - text: "Kofi wants to draw the same two squares in one stroke. He puts his pencil on A. From there he may go any way he likes. Which way draws all 7 lines?"
+            instruction: "Choose a way along all 7 lines."
+            lines: ["Kofi starts at A, where 2 lines meet. Which way draws every line?"]
+            leading_question: "Look at B and at E. Each has a line with no partner. When can it be drawn?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:B", "point:E"]}}
+            fork:
+              options:
+                - text: "Round the edge"
+                  move: {suppose: {stroke: [A, B, C, D, E, F, A]}}
+                  trap: true
+                  feedback: "Stuck at A, and the line in the middle is left. Is it the way, or is it the start?"
+                - text: "Through the middle"
+                  move: {suppose: {stroke: [A, F, E, B, C, D, E]}}
+                  trap: true
+                  feedback: "Stuck at E, and one line of the top is left. Is it the way, or is it the start?"
+                - text: "No way from A"
+                  right: true
+                  feedback: "Yes! B and E are odd, so the stroke must start at one and end at the other."
+          - stage: fork
+            statement:
+              - text: "This square has two lines across it. It has 4 points and 6 lines, and no point in the middle. What is the smallest number of strokes it takes?"
+            instruction: "Choose the number of strokes."
+            lines: ["It looks easier than two squares! Count the lines at each point first. How many strokes?"]
+            leading_question: "How many points are odd? How many ends has one stroke?"
+            view: {scene: look, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            fork:
+              options:
+                - text: "1"
+                  move: {suppose: {stroke: [A, B, C, D, A, C]}}
+                  trap: true
+                  feedback: "It looks easy, but the pencil is stuck at C, and one line is left. 3 lines meet at every point."
+                - text: "2"
+                  move: {suppose: {stroke: [A, B, C, D, A, C]}}
+                  right: true
+                  feedback: "2! The line that is left is the second stroke. 4 odd points are the ends of 2 strokes."
+                - text: "4"
+                  feedback: "4 points are odd. But one stroke has two ends, so it serves two of them."
+  - task: paths-dots-red-beads-on-straws
+  - task: paths-dots-long-row-of-dominoes
+  - task: paths-dots-one-more-bridge
+  - task: paths-dots-wheel-of-wool
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: enumeration, label: "Each with each"}, {id: paths, label: "Where a stroke starts"}, {id: lengths, label: "A side in parts"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "The streets of a town make a net. How many shortest ways lead from A to B?", signs: {class: enumeration}}
+                  - {id: th1, text: "An ant crawls along every stick of a frame, each just once. Where does it start and end?", signs: {class: paths}}
+                  - {id: th2, text: "A garden is 30 metres long and 20 metres wide. How long is the rope round it?", signs: {class: lengths}}
+            choose: {}
+            goal: {signs: {sign: class, is: paths}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a task where every line is passed just once."
+            praise: "Yes! Every stick just once: count the sticks at each point."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - state: {chosen: [th0]}
+                  text: "That one asks how many ways there are. Nobody walks along every street. It is “Each with each”."
+                - state: {chosen: [th2]}
+                  text: "That one asks how long the way is, not where it starts. It is “A side in parts”."
+              otherwise: "Look again: in which task is every line passed just once?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            points: {A: [0, 6], B: [0, 2], C: [5, 0], D: [10, 2], E: [10, 6]}
+            lines: [[A, B], [B, C], [C, D], [D, E], [A, E], [B, D], [A, D], [B, E]]
+            operations: {draw: {}}
+            goal: {one-stroke: {}}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Zoe draws this house. One stroke lasts until she lifts the pencil. She draws no line twice. What is the smallest number of strokes she needs?"
+            instruction: "Tap each odd point: a ring marks it."
+            lines: ["The house from the riddle! Do not draw yet. First count the lines at each point."]
+            leading_question: "How many lines meet at the roof, at C? Now go on to the next point."
+            praise: "Only the two feet are odd. Now you know where to start!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:C"]}}
+            marks:
+              tap: loop
+              tap_on: ["point:A", "point:B", "point:C", "point:D", "point:E"]
+              places:
+                - {place: "point:A", mark: loop}
+                - {place: "point:E", mark: loop}
+              wrong:
+                - {place: "point:C", mark: loop, text: "2 lines meet at the roof: 2 is even."}
+                - {place: "point:B", mark: loop, text: "4 lines meet here: in, out, in, out. 4 is even."}
+                - {place: "point:D", mark: loop, text: "4 lines meet here: in, out, in, out. 4 is even."}
+                - {place: "point:A", mark: none, text: "One more foot of the house is odd. Count there too."}
+                - {place: "point:E", mark: none, text: "One more foot of the house is odd. Count there too."}
+              otherwise: "Ring only the points where the number of lines is odd."
+          - stage: box
+            statement:
+              - text: "Zoe draws this house. One stroke lasts until she lifts the pencil. She draws no line twice. What is the smallest number of strokes she needs?"
+            instruction: "Tap a ring, then point after point."
+            lines: ["Just two odd points: one stroke is enough. Draw the house from one foot to the other."]
+            leading_question: "Come to the other foot for the last time only when every other line is drawn."
+            praise: "8 lines in one stroke, from one foot to the other!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            state:
+              state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: null}
+              wrong:
+                - state: {drawn: [], pencil: null}
+                  text: "Tap a ring: that puts the pencil there."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:B-D"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: A}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-D"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:B-E"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:D-E", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:D-E", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: E}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:A-B", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-E", "seg:A-D"], pencil: A}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:D-E", "seg:A-E", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:C-D", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: A}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: E}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:D-E", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-E"], pencil: E}
+                  text: "The start is right! But the pencil came to its end too soon. Tap “Undo” and go round the part you left out first."
+                - state: {drawn: ["seg:B-C", "seg:D-E", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:D-E", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: D}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D"], pencil: A}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: B}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: C}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:A-B", "seg:B-C", "seg:C-D", "seg:D-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: D}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+                - state: {drawn: ["seg:B-C", "seg:C-D", "seg:D-E", "seg:A-E", "seg:B-D", "seg:A-D", "seg:B-E"], pencil: E}
+                  trap: true
+                  text: "The pencil is stuck, and not all lines are drawn. It started at an even point. Tap “Start again” and start at a ring."
+              otherwise: "Some lines are not drawn yet. Lead the pencil on."
+          - stage: box
+            instruction: "Choose the reason."
+            lines: ["Why is one stroke enough? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{draw: A}, {draw: B}, {draw: C}, {draw: D}, {draw: E}, {draw: B}, {draw: D}, {draw: A}, {draw: E}]}
+            fork:
+              options:
+                - text: "The pencil can start anywhere."
+                  feedback: "Try the roof: the pencil gets stuck. Where is the number of lines odd?"
+                - text: "The house looks easy to draw."
+                  feedback: "The square with two lines across looks easy too. But it takes 2 strokes."
+                - text: "Just two points are odd: the start and the end."
+                  right: true
+                  feedback: "That’s it: one stroke has just two ends."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: one stroke has just two ends."
