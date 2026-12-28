@@ -987,7 +987,7 @@ test("copies kept out of the count's order, which the search of dots never plays
   ]);
 });
 
-test("a sheet of dots drawn apart and a triangle's height drawn, which its search never plays, are reached by their buttons", async (t) => {
+test("a sheet of dots drawn apart, a triangle's height drawn and its top slid, which its search never plays, are reached by their moves", async (t) => {
   const box = [9, 12, 21];
   const sheet = {
     sheet: { across: 12, down: 9, cuts: [{ down: 4 }] },
@@ -1001,7 +1001,12 @@ test("a sheet of dots drawn apart and a triangle's height drawn, which its searc
     operations: { height: {}, choose: {} },
     goal: { area: {} },
   };
-  const scenes = { sheet: { scene: sheet, key: 9 }, triangle: { scene: triangle, key: 21 } };
+  const slid = { ...triangle, operations: { height: {}, slide: {}, choose: {} } };
+  const scenes = {
+    sheet: { scene: sheet, key: 9 },
+    triangle: { scene: triangle, key: 21 },
+    slid: { scene: slid, key: 21 },
+  };
   const at = (apart: boolean, chosen: number | null) => stateStep("sheet", { apart, chosen });
   const lessonOfSheet = lessonOn("sheet", "lengths", { kind: "dots", scene_schema: 1, scenes }, [
     at(true, 9),
@@ -1012,12 +1017,21 @@ test("a sheet of dots drawn apart and a triangle's height drawn, which its searc
     stateStep("triangle", { height: true, chosen: 21 }),
     // A sheet draws no height.
     stateStep("sheet", { height: true, chosen: 9 }),
+    stateStep("slid", { height: true, top: 0, chosen: 21 }),
+    stateStep("slid", { height: false, top: 7, chosen: 21 }),
+    // The height drawn, the top where it stood.
+    stateStep("slid", { height: true, top: 3, chosen: 21 }),
+    // No place of the side across, and a triangle whose top stays.
+    stateStep("slid", { height: false, top: 8, chosen: 21 }),
+    stateStep("triangle", { height: false, top: 0, chosen: 21 }),
   ]);
   assert.deepEqual(await gistsOf(t, lessonOfSheet), [
     "lessons/sheet.yaml segment 1 step 3: widget.state: meets no goal",
     "lessons/sheet.yaml segment 1 step 4: widget.state: never reaches",
     "lessons/sheet.yaml segment 1 step 4: widget.state: meets no goal",
     "lessons/sheet.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 10: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 11: widget.state: never reaches",
   ]);
 });
 

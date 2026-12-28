@@ -686,6 +686,9 @@ const writes = (goal: Json | undefined): boolean =>
       Object.hasOwn(options, "written"),
   );
 
+/** The moves that lay a state from a scene's start; undefined where none are written for it. */
+type Written = (state: Json, start: Json) => readonly Json[] | undefined;
+
 /**
  * The moves that write a state of a kind whose search does not play them, in the order they lay
  * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
@@ -695,8 +698,8 @@ const writes = (goal: Json | undefined): boolean =>
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
  * checks no band: a state of copies with sticks laid or bands checked is none the widget reports; its
- * search presses no button that only draws, so a sheet drawn apart or a triangle's height drawn is
- * reached by that button's move, then by the number chosen;
+ * search presses no button that only draws and slides no top, so a sheet drawn apart, a triangle's
+ * height drawn or its top slid is reached by those moves, then by the number chosen;
  * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
  * square of a square to fill by a tap on it, then on a thing of the options, after the candidates of
  * the cell the state names, which a fill keeps;
@@ -704,7 +707,7 @@ const writes = (goal: Json | undefined): boolean =>
  * pass its limits, and a learner puts one thing into any box, the fullest first, for no box may
  * pass the next.
  */
-const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+const WRITTEN: Readonly<Record<string, Written>> = {
   boxes: (state) => {
     const { heaps } = state as { readonly heaps?: Json };
     // A heap past any the kind lays, or no count at all, is no state of the widget.
@@ -734,17 +737,23 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
       ...Object.entries(filled).map(([at, number]) => ({ fill: { at, number } })),
     ];
   },
-  dots: (state) => {
-    const { picked, kept, chosen, apart, height } = state as {
+  dots: (state, start) => {
+    const { picked, kept, chosen, apart, height, top } = state as {
       readonly picked?: Json;
       readonly kept?: Json;
       readonly chosen?: Json;
       readonly apart?: Json;
       readonly height?: Json;
+      readonly top?: Json;
     };
     const choice = chosen === undefined || chosen === null ? [] : [{ choose: chosen }];
     if (apart === true) return [{ apart: {} }, ...choice];
-    if (height === true) return [{ height: {} }, ...choice];
+    const drawn = height === true ? [{ height: {} }] : [];
+    // A top slides to no place it stands at already.
+    const stands = (start as { readonly top?: Json }).top;
+    if (typeof top === "number")
+      return [...(top === stands ? [] : [{ slide: top }]), ...drawn, ...choice];
+    if (height === true) return [...drawn, ...choice];
     const pieces = (list: Json | undefined) =>
       Array.isArray(list) ? list.map((piece) => ({ pick: piece })) : undefined;
     if (!Array.isArray(kept)) return undefined;
@@ -760,9 +769,10 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
  * the widget reports it whole — a choice, a supposition or a fill it never makes is no such state.
  */
 function writtenReaches(kind: string, loaded: LoadedKind, scene: Proven, state: Json): boolean {
-  const moves = Object.hasOwn(WRITTEN, kind) ? WRITTEN[kind]?.(state) : undefined;
+  const start = loaded.kind.start(scene.scene) as Json;
+  const moves = Object.hasOwn(WRITTEN, kind) ? WRITTEN[kind]?.(state, start) : undefined;
   if (moves === undefined) return false;
-  const laid = play(loaded, scene, loaded.kind.start(scene.scene) as Json, moves, "", []);
+  const laid = play(loaded, scene, start, moves, "", []);
   return (
     laid !== undefined && canonical(laid) !== undefined && canonical(laid) === canonical(state)
   );
