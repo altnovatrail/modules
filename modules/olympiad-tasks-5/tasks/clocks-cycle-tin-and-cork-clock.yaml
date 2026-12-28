@@ -1,0 +1,68 @@
+# The second task of On your own of the lesson clocks, written by hand on the widget kind cycle,
+# the twin of the topic's task clocks-tin-and-cork-clock, whose words it keeps: the one of the four
+# with a clock that gains and one that loses, as in the Key. The widget draws both as they were set
+# and the table with its lines empty, twelve of them, so that their number does not tell the hours;
+# the first clock is the tin one, which the task names first. The child draws with the pen for
+# their own work, which nothing checks, and taps the answer beside the sheet. It writes no key of
+# its scene: modules' gate proves the scene by the kind solver and maps the proof to the option
+# whose option key it is.
+id: clocks-cycle-tin-and-cork-clock
+statement:
+  - text: "Mateo has built two clocks, one out of tin and one out of cork. The tin clock gains 1 minute in every 10 minutes. The cork clock loses 1 minute in every half hour. Mateo sets both of them right at 8:15 in the morning. After how many hours are the two clocks first 72 minutes apart?"
+givens:
+  - "The tin clock gains 1 minute in every 10 minutes"
+  - "The cork clock loses 1 minute in every half hour"
+  - "Both are set right at 8:15 in the morning"
+unknown: "The number of hours until the clocks are 72 minutes apart."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    drift: {face: numbers, start: "8:15", clocks: [{gains: 6}, {loses: 2}], within: 12}
+    goal: {apart: {minutes: 72}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["12", "9", "18", "64", "36"]
+        check:
+          kind: choice
+          key: "9"
+          option_keys:
+            - {option: "12", key: 12}
+            - {option: "9", key: 9}
+            - {option: "18", key: 18}
+            - {option: "64", key: 64}
+            - {option: "36", key: 36}
+          trap_values:
+            - value: "12"
+              trap: one-mover-only
+              text: "The cork clock goes wrong too."
+            - value: "18"
+              trap: reversed-relation
+              text: "One runs ahead, the other falls behind."
+            - value: "64"
+              trap: drift-once
+              text: "The gap grows again in each hour."
+            - value: "36"
+              trap: one-mover-only
+              text: "The tin clock goes wrong too."
+    simpler_case: "Two toy watches are set right at the same moment. One gains 1 minute in every half hour. The other loses 1 minute in every hour. After how many hours are they first 15 minutes apart?"
+leading_question: "How many minutes does the tin clock gain in one whole hour?"
+techniques: [one-minute-together]
+class: count-on-the-clock
+leak_phrases:
+  - "9 hours"
+  - "nine hours"
+  - "8 minutes each hour"
+solution:
+  - text: "An hour has 6 times 10 minutes, so the tin clock gains 6 minutes each hour. An hour has 2 half hours, so the cork clock loses 2 minutes each hour. One runs ahead and the other falls behind, so the gap grows by 6 + 2 = 8 minutes each hour. 72 ÷ 8 = 9. The two clocks are first 72 minutes apart after 9 hours."
+  - picture: pictures/clocks-tin-and-cork-clock-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Tin: the minute hand points between 1 and 2, at minute 9, the hour hand is between 6 and 7. Clock Real: the minute hand points at 3, the hour hand is between 5 and 6. Clock Cork: the minute hand points between 11 and 12, at minute 57, the hour hand is between 4 and 5."
+    width: 376
+    height: 454
+skills:
+  primary: [clocks]
+band: grade-5
+difficulty: 2

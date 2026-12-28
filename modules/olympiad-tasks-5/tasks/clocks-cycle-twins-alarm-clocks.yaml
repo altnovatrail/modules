@@ -1,0 +1,74 @@
+# The first task of On your own of the lesson clocks, written by hand on the widget kind cycle, the
+# twin of the topic's task clocks-twins-alarm-clocks, whose words it keeps: two clocks that both
+# lose, and the real time when they are so far apart. The task has no picture, so the widget draws
+# both clocks as they were set, and none turns: the counting is the child's own. The child draws
+# with the pen for their own work, which nothing checks, and taps the answer beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: clocks-cycle-twins-alarm-clocks
+statement:
+  - text: "Nell and her twin brother Finn each have an alarm clock beside the bed. Both clocks are set right at 7:20 in the evening. Nell's clock loses 2 minutes each hour, and Finn's clock loses 6. What is the real time when the two clocks are first 24 minutes apart?"
+givens:
+  - "Nell's clock loses 2 minutes each hour"
+  - "Finn's clock loses 6 minutes each hour"
+  - "Both are set right at 7:20 in the evening"
+unknown: "The real time when the clocks are 24 minutes apart."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    dial:
+      face: numbers
+      clocks:
+        - {id: "N", time: "7:20", label: Nell}
+        - {id: F, time: "7:20", label: Finn}
+      rows: [["N", F]]
+    goal: {later: {from: "N", minutes: [360]}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["11:20", "10:20", "1:20", "3:20", "7:44"]
+        check:
+          kind: choice
+          key: "1:20"
+          option_keys:
+            - {option: "11:20", key: [11, 20]}
+            - {option: "10:20", key: [10, 20]}
+            - {option: "1:20", key: [1, 20]}
+            - {option: "3:20", key: [3, 20]}
+            - {option: "7:44", key: [7, 44]}
+          trap_values:
+            - value: "11:20"
+              trap: one-mover-only
+              text: "Nell's clock goes wrong too."
+            - value: "10:20"
+              trap: reversed-relation
+              text: "Both clocks fall behind, the same way."
+            - value: "3:20"
+              trap: past-twelve
+              text: "After twelve o'clock comes one o'clock."
+            - value: "7:44"
+              trap: drift-once
+              text: "The gap grows only a little each hour."
+    simpler_case: "Two toy trains have clocks, and both are set right at 2:00 in the afternoon. One clock loses 1 minute each hour, and the other loses 4. What is the real time when the two clocks are first 9 minutes apart?"
+leading_question: "One hour after 7:20, how far behind the real time is each of the two clocks?"
+techniques: [one-minute-together, through-the-hour]
+class: count-on-the-clock
+leak_phrases:
+  - "1:20"
+  - "20 past 1"
+  - "twenty past one"
+  - "6 hours"
+  - "six hours"
+solution:
+  - text: "Both clocks fall behind, and Finn's clock falls behind faster. So in one hour they come 6 − 2 = 4 minutes further apart. 24 ÷ 4 = 6, so they are 24 minutes apart after 6 hours. From 7:20 in the evening to midnight it is 4 hours 40 minutes. 1 hour 20 minutes of the 6 hours are left, and they take us to 1:20 at night. The real time is 1:20."
+  - picture: pictures/clocks-twins-alarm-clocks-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 4, the hour hand is between 1 and 2. Clock Nell: the minute hand points between 1 and 2, at minute 8, the hour hand is between 1 and 2. Clock Finn: the minute hand points between 8 and 9, at minute 44, the hour hand is between 12 and 1."
+    width: 376
+    height: 454
+skills:
+  primary: [clocks]
+band: grade-5
+difficulty: 1

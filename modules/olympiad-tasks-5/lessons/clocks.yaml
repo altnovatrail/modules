@@ -1,0 +1,341 @@
+# The lesson of the topic clocks of grade 5, written by hand in the form of grade 4's: the Riddle a
+# guess among three friends on the widget kind cards; the Key, the Fork and the Box on two wrong
+# clocks of the kind cycle that go on by an hour at one tap, with a line of their table for each hour
+# and how far apart the two are; the four tasks of On your own, whose clocks only stand, for the
+# counting is the child's own; and Recognize over cards of the kind cards. The step it adds is that
+# no right clock is there to look at: the child asks what one hour does to both, counts the hours by
+# the gap between them, and only then puts each clock right. The program judges each step by the
+# widget's state or by the option picked, at once and with no AI; the pen is the child's own and
+# nothing reads it. The Key lays one pair of clocks for its five steps, each opened on the hours the
+# step before ended in, its table keeping "?" for the right time, which the last step asks; the
+# right pick of its second step lets the first hour go by, for the table shows the answer as soon as
+# that hour is gone, and the options of the third play no move for the same reason. No step before
+# the last names the right time. In the Fork a wrong number is the widget's supposition, a right one
+# the hours gone. On a phone the last line of the Key's table stands in sight under a statement of
+# five lines and an instruction of one, no more, in both languages. The scenes are those of the
+# lesson among the vectors of the kinds in the release of widgets the module pins, and modules' gate
+# proves the key of each scene by its kind solver.
+id: clocks
+title: Two wrong clocks
+skills: [clocks]
+class: count-on-the-clock
+technique: one-minute-together
+for_adult:
+  idea: "When two clocks go wrong at once, do not look for the one to believe. Ask what one hour does to both: if one gains and one loses, the errors add; if both gain, take one from the other. As often as that number goes into the gap, so many hours have gone. Then put each clock right by itself: both must tell the same time."
+  drawing:
+    text: "Write how far the clocks come apart in one hour, then how far apart they are now. Then put both of them right: 1 h: 4 + 2 = 6; 4:28 and 3:46: 42 = 7 × 6, 7 h; 4:28 − 28 min = 4:00; 3:46 + 14 min = 4:00."
+  ask:
+    - "What does one hour do to the first clock? And to the second?"
+    - "Do they go opposite ways or the same way?"
+    - "How many times does that go into the gap?"
+    - "Is the first clock ahead or behind? And the second?"
+  mistakes:
+    - mistake: "Takes the error of one clock alone, 4 and not 6"
+      say: “And what did the second one do meanwhile?”
+    - mistake: "Both gain, but the numbers are added, 14 and not 8"
+      say: “Which way does the second one go?”
+    - mistake: "Puts a clock right by the minutes of one hour, 4:24"
+      say: “And how many hours have gone?”
+    - mistake: "Takes the middle, 4:07"
+      say: “Do they go wrong equally fast?”
+    - mistake: "Takes 3:46 from 4:28 like plain numbers, 82"
+      say: "“And how long is it from 3:46 to 4:46?”"
+  avoid:
+    - "begin by asking which clock is right: neither is"
+    - "give the rule “add or take away” at once: one hour for each clock comes first"
+    - "write “minus two minutes”, or go on to 16:00"
+  game: "“Hurry and Dawdle.” Stand side by side. At each clap one takes 2 steps forward, the other 1 step back. How many steps apart are you after 3 claps? Guess, then try it. And if both go forward?"
+  praise: The way, not the answer — “You asked about both of them at once.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: opinion
+                values: [{id: one, label: One clock goes wrong}, {id: both, label: Both clocks go wrong}, {id: less, label: One takes from the other}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: ada, text: "Ada: 6 minutes", signs: {says: one}}
+                  - {id: ben, text: "Ben: 9 minutes", signs: {says: both}}
+                  - {id: cleo, text: "Cleo: 3 minutes", signs: {says: less}}
+            choose: {}
+            goal: {signs: {sign: says, is: both}}
+          key: [ben]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Nils sets two clocks right at 11:00. Each hour the first gains 2 minutes, the second loses 1. How many minutes apart are they after 3 hours?"
+            instruction: Tap the friend you agree with.
+            lines: ["Nils mends old clocks. Today two of them go wrong at once, each in its own way. Which friend is right? Just guess — there is no score."]
+            leading_question: "What do the two clocks show at 12:00, after one hour?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            drift: {face: numbers, start: "9:00", clocks: [{gains: 4}, {loses: 2}], within: 8}
+            operations: {hop: {}}
+            goal: {right-at: {times: ["4:28", "3:46"]}}
+          key: [4, 0]
+        fork:
+          scene:
+            drift: {face: numbers, start: "8:00", clocks: [{gains: 11}, {gains: 3}], told: true, within: 5}
+            operations: {hop: {}, suppose: {}}
+            goal: {gap: {hours: 4}}
+          key: 32
+      walkthrough:
+        steps:
+          - stage: key
+            role: notice
+            statement:
+              - text: "Nils sets two more clocks right at 9:00. Each hour the first gains 4 minutes, the second loses 2. In the afternoon they show 4:28 and 3:46. What is the real time?"
+            instruction: "How far is it from 3:46 to 4:28?"
+            lines: ["On the sheet it is still 9:00. Later both clocks are wrong, so believe neither. How big is the gap between them?"]
+            leading_question: "From 3:46 to 4:46 is a whole hour. How much earlier is 4:28?"
+            view: {scene: key, moves: []}
+            fork:
+              options:
+                - text: "18"
+                  feedback: "18 is 46 take away 28: so much is missing from a whole hour. Take it from 60."
+                - text: "42"
+                  right: true
+                  feedback: "42! From 3:46 to 4:46 is 60 minutes, and 4:28 is 18 earlier."
+                - text: "82"
+                  trap: true
+                  feedback: "82 is 428 take away 346, as if an hour had 100 minutes. It has 60."
+                - text: "102"
+                  feedback: "From 3:46 to 4:46 is one hour, and 4:28 comes before that."
+          - stage: key
+            role: try
+            statement:
+              - text: "Nils sets two more clocks right at 9:00. Each hour the first gains 4 minutes, the second loses 2. In the afternoon they show 4:28 and 3:46. What is the real time?"
+            instruction: "How far apart after one hour?"
+            lines: ["The 42 minutes did not come at once. Start again from 9:00: what does one hour do to both clocks? Pick a number, and the hour goes by."]
+            leading_question: "What does the first clock show at 10:00? And the second?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [first, second]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "The first clock alone runs 4 minutes off. The gap cannot be smaller than that."
+                - text: "4"
+                  trap: true
+                  feedback: "4 is the first clock alone. The second does not keep time either: it falls behind."
+                - text: "6"
+                  move: {hop: {by: 1}}
+                  right: true
+                  feedback: "6! The first goes 4 ahead, the second falls 2 behind. The gap opens from both sides."
+                - text: "42"
+                  feedback: "42 is what all the hours have brought. Here only one goes by."
+          - stage: key
+            role: try
+            statement:
+              - text: "Nils sets two more clocks right at 9:00. Each hour the first gains 4 minutes, the second loses 2. In the afternoon they show 4:28 and 3:46. What is the real time?"
+            instruction: "After how many hours is it 42?"
+            lines: ["One hour puts 6 minutes between them, and every hour brings 6 more. Work it out first, then we let the hours go by."]
+            leading_question: "Count in sixes: 6, 12, 18 and on to 42."
+            view: {scene: key, moves: [{hop: {by: 1}}]}
+            hint: {handle: highlight, arguments: {parts: [line-1]}}
+            fork:
+              options:
+                - text: "5"
+                  trap: true
+                  feedback: "5 is 9 take away 4. But that brings only 30 minutes."
+                - text: "6"
+                  feedback: "6 is the minutes of one hour. How many sixes make 42?"
+                - text: "7"
+                  right: true
+                  feedback: "7! 7 sixes are 42, so 7 hours have gone."
+                - text: "21"
+                  feedback: "21 would do if one hour brought 2 minutes. It brings 6."
+          - stage: key
+            role: record
+            statement:
+              - text: "Nils sets two more clocks right at 9:00. Each hour the first gains 4 minutes, the second loses 2. In the afternoon they show 4:28 and 3:46. What is the real time?"
+            instruction: "Tap «1 h ▶» until they are 42 apart."
+            lines: ["Is it really 7? Let the hours go by. The last column of the table says how far apart the clocks are."]
+            leading_question: "Every tap brings 6 minutes more. Stop when the last column says 42."
+            praise: "4:28 and 3:46, just as Nils sees them! 7 hours have gone."
+            view: {scene: key, moves: [{hop: {by: 1}}]}
+            hint: {handle: highlight, arguments: {parts: ["on"]}}
+            state:
+              state: {hops: 7}
+              wrong:
+                - state: {hops: 1}
+                  text: "Tap «1 h ▶» until the clocks show 4:28 and 3:46."
+                - state: {hops: 5}
+                  text: "They are only 30 apart. Go on."
+                - state: {hops: 6}
+                  text: "They are 36 apart. One hour more."
+                - state: {hops: 8}
+                  text: "They are 48 apart: one hour too many. Tap «◀ 1 h»."
+              otherwise: "Look at the last column: it must say 42."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Nils sets two more clocks right at 9:00. Each hour the first gains 4 minutes, the second loses 2. In the afternoon they show 4:28 and 3:46. What is the real time?"
+            instruction: "So what is the real time?"
+            lines: ["Now put each clock right by itself: the first ran ahead, the second fell behind. Both must give the same time."]
+            leading_question: "How far ahead is the first clock after 7 hours? Take that off 4:28."
+            view: {scene: key, moves: [{hop: {by: 7}}]}
+            hint: {handle: highlight, arguments: {parts: [first]}}
+            fork:
+              options:
+                - text: "3:32"
+                  feedback: "The second clock has lost 14 minutes. So go on from 3:46, not back."
+                - text: "4:00"
+                  right: true
+                  feedback: "4:00! 28 minutes back from 4:28, and 14 on from 3:46: the same time."
+                - text: "4:07"
+                  feedback: "4:07 is just halfway. But the first clock goes wrong twice as fast as the second."
+                - text: "4:24"
+                  trap: true
+                  feedback: "That takes off 4 minutes, for one hour alone. But 7 hours have gone."
+          - stage: fork
+            statement:
+              - text: "Two more clocks are set right at 8:00. Both gain: each hour the first 11 minutes, the second 3. How far apart are they after 4 hours?"
+            instruction: "Pick a number: the table writes it down."
+            lines: ["Look out: this time both clocks run ahead! What does one hour do to them? Try every number you like."]
+            leading_question: "After one hour they show 9:11 and 9:03. How far apart is that?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [first, second]}}
+            fork:
+              options:
+                - text: "8"
+                  move: {suppose: {by: 4, apart: 8}}
+                  feedback: "8 is after one hour alone. Look at the table: the gap grows every hour."
+                - text: "32"
+                  move: {hop: {by: 4}}
+                  right: true
+                  feedback: "32! In one hour the first gets 8 further ahead: 11 take away 3. 4 hours make 32."
+                - text: "44"
+                  move: {suppose: {by: 4, apart: 44}}
+                  trap: true
+                  feedback: "44 is the first clock alone. But the second runs ahead too, behind the first."
+                - text: "56"
+                  move: {suppose: {by: 4, apart: 56}}
+                  feedback: "56 comes if you add 11 and 3. You add when one clock gains and one loses. Here both gain."
+          - stage: fork
+            statement:
+              - text: "Two more clocks are set right at 8:00. Both gain: each hour the first 11 minutes, the second 3. How far apart are they after 4 hours?"
+            instruction: "Why take away 3, and not add it?"
+            lines: ["Before, you added 4 and 2. Here 3 is taken from 11. What has changed?"]
+            leading_question: "Read the last line: the right time first, then what each clock shows."
+            view: {scene: fork, moves: [{hop: {by: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [line-4]}}
+            fork:
+              options:
+                - text: "The second clock falls behind."
+                  feedback: "Look at the last line. It is 12:00, and the second clock shows 12:12: it is ahead too."
+                - text: "Both run ahead, the second one slower."
+                  right: true
+                  feedback: "Yes! Both go wrong the same way: take away. Opposite ways: add."
+                - text: "Only the first clock goes wrong."
+                  trap: true
+                  feedback: "Then they would be 11 apart after one hour. Line 1 says 8."
+  - task: clocks-cycle-twins-alarm-clocks
+  - task: clocks-cycle-tin-and-cork-clock
+  - task: clocks-cycle-submarine-both-slow
+  - task: clocks-cycle-hill-hut-two-slow
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: motion, label: Towards and after}, {id: clocks, label: Two wrong clocks}, {id: remainders, label: The remainder is enough}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A lorry leaves at 6:00, 50 km in an hour. A car follows at 8:00, 75 km in an hour. When does it catch up?", signs: {class: motion}}
+                  - {id: th1, text: "The kitchen clock gains 5 minutes each hour, the hall clock loses 3. Both were right at noon. When are they 40 minutes apart?", signs: {class: clocks}}
+                  - {id: th2, text: "Today is Tuesday. Which day of the week will it be in 100 days?", signs: {class: remainders}}
+                  - {id: th3, text: "Two clocks were set right together. One gains 9 minutes each hour, the other 2. Now they show 5:45 and 5:10. What is the real time?", signs: {class: clocks}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: clocks}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: Tap both. No need to solve them.
+            lines: ["Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."]
+            leading_question: Where do two things go wrong at once?
+            praise: "Yes! Two clocks go wrong at once: ask what one hour does to both."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There a car catches up on the road, and no clock goes wrong. It is “Towards and after”."}
+                - {place: th2, mark: loop, text: "There the days go round, week after week. It is “The remainder is enough”."}
+                - {place: th1, mark: none, text: "One is found! One more is like it."}
+                - {place: th3, mark: none, text: "One is found! One more is like it."}
+              otherwise: "Look for two clocks that go wrong at once."
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            drift: {face: numbers, start: "11:00", clocks: [{gains: 2}, {loses: 1}], told: true, within: 7}
+            operations: {hop: {}}
+            goal: {gap: {hours: 3}}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Nils sets two clocks right at 11:00. Each hour the first gains 2 minutes, the second loses 1. How many minutes apart are they after 3 hours?"
+            instruction: "Tap «1 h ▶» until 3 hours have gone."
+            lines: ["The riddle again! Now you have the clocks and the table. Go on hour by hour: what does each hour bring?"]
+            leading_question: "The first column of the table counts the hours. Stop at 3."
+            praise: "9 minutes!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["on"]}}
+            state:
+              state: {hops: 3}
+              wrong:
+                - state: {hops: 0}
+                  text: "Tap «1 h ▶» until 3 hours have gone."
+                - state: {hops: 1}
+                  text: "One hour has gone: 3 minutes apart. Go on."
+                - state: {hops: 2}
+                  text: "Two hours have gone: 6 minutes apart. One hour more."
+                - state: {hops: 4}
+                  text: "That is one hour too many. Tap «◀ 1 h»."
+              otherwise: "Look at the first column: it must say 3."
+          - stage: box
+            statement:
+              - text: "Nils sets two clocks right at 11:00. Each hour the first gains 2 minutes, the second loses 1. How many minutes apart are they after 3 hours?"
+            instruction: "Why are they 9 minutes apart?"
+            lines: ["9 minutes! Why? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{hop: {by: 3}}]}
+            fork:
+              options:
+                - text: "The second catches up 1 minute each hour."
+                  feedback: "It falls behind, so the gap grows. Line 1 of the table says 3."
+                - text: "The first runs ahead 2 minutes each hour."
+                  trap: true
+                  feedback: "That alone makes only 6. The second clock goes wrong too."
+                - text: "One hour brings 2 and 1: 3 minutes."
+                  right: true
+                  feedback: "That’s it! 3 minutes each hour, 3 hours: 9. Always ask what one hour does to both."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it! 3 minutes each hour, 3 hours: 9. Always ask what one hour does to both."
