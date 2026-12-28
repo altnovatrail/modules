@@ -1,0 +1,77 @@
+# A task of On your own of the lesson clever-counting, written by hand on the widget kind line, the
+# twin of the topic's task clever-counting-pages-read-day-by-day. The widget draws the pages of the
+# first four days on cards and the sign that the row goes on; the words alone tell the numbers too.
+# The child draws with the pen for their own count, which nothing checks, and taps a number beside
+# the sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and
+# maps the proof to the option whose option key it is.
+id: clever-counting-line-pages
+statement:
+  - text: "Kenji reads a thick book. He reads 11 pages on the first day, 15 on the second, 19 on the third and 23 on the fourth. Every day he reads 4 pages more than the day before. On the last day he reads 67 pages, and the book is finished. How many pages does the book have?"
+givens:
+  - "Kenji reads 11 pages on the first day."
+  - "Every day he reads 4 pages more."
+  - "On the last day he reads 67 pages."
+unknown: "How many pages the book has."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 4
+      first: 1
+      things:
+        n11: {card: 11}
+        n15: {card: 15}
+        n19: {card: 19}
+        n23: {card: 23}
+      holds: [n11, n15, n19, n23]
+      goes_on: true
+    operations: {}
+    goal: {pattern: {total: true, length: 15}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["518", "1170", "546", "624", "585"]
+        check:
+          kind: choice
+          key: "585"
+          option_keys:
+            - {option: "518", key: 518}
+            - {option: "1170", key: 1170}
+            - {option: "546", key: 546}
+            - {option: "624", key: 624}
+            - {option: "585", key: 585}
+          trap_values:
+            - value: "518"
+              trap: off-by-one
+              text: "Did you count the last day too?"
+            - value: "1170"
+              trap: wrong-operation
+              text: "Count the pairs of days, not the days."
+            - value: "546"
+              trap: middle-unpaired
+              text: "One day in the middle has no partner."
+            - value: "624"
+              trap: middle-unpaired
+              text: "Does every day really have a partner?"
+    simpler_case: "The lowest shelf in a cellar holds 4 jars. Each shelf above it holds 3 jars more than the shelf below. The top shelf holds 16 jars. How many jars are there on all the shelves?"
+leading_question: "On how many days does Kenji read?"
+techniques:
+  - pair-the-ends
+class: count-the-clever-way
+leak_phrases:
+  - "585 pages"
+  - "five hundred and eighty-five"
+solution:
+  - text: "First count the days. From 11 to 67 is 56, and 56 ÷ 4 = 14 steps, so Kenji reads for 15 days. The first and the last day make 11 + 67 = 78 pages. The second day and the last but one make 15 + 63 = 78 too. The 15 days make 7 such pairs, and day 8 in the middle stays alone. On day 8 he reads 11 + 7 × 4 = 39 pages. The pairs give 7 × 78 = 546, and 546 + 39 = 585. The book has 585 pages."
+  - picture: pictures/clever-counting-pages-read-day-by-day-solution.png
+    alt: "4 things in a row, from left to right: a card \"11\", a card \"15\", a card \"19\", a card \"23\"."
+    width: 286
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 3
