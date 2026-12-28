@@ -1,0 +1,73 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-three-bills-at-toy-stall, whose bills are rows of letters
+# here, 2 × x drawn as x + x. The child writes with the pen for their own work, which nothing
+# checks, and taps the answer beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: shape-sums-balance-three-bills-at-toy-stall
+statement:
+  - text: "At a toy stall, a kite costs x coins, a ball costs y coins and a puzzle costs n coins. The same letter is always the same number. Three children each buy four toys and write down what they pay. Omar writes 2 × x + y + n = 136. Petra writes x + 2 × y + n = 149. Lena writes x + y + 2 × n = 159. How many coins do one kite and one ball cost together?"
+givens:
+  - "Omar pays 2 × x + y + n = 136"
+  - "Petra pays x + 2 × y + n = 149"
+  - "Lena pays x + y + 2 × n = 159"
+unknown: "How many coins a kite and a ball cost together."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      x: {letter: x}
+      "y": {letter: "y"}
+      "n": {letter: "n"}
+    balances:
+      - {left: [{thing: x, count: 2}, {thing: "y"}, {thing: "n"}], right: [{number: 136}], tilt: level}
+      - {left: [{thing: x}, {thing: "y", count: 2}, {thing: "n"}], right: [{number: 149}], tilt: level}
+      - {left: [{thing: x}, {thing: "y"}, {thing: "n", count: 2}], right: [{number: 159}], tilt: level}
+    box: [23, 48, 63, 111, 137]
+    goal: {weight: [{thing: x}, {thing: "y"}]}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["23", "63", "48", "137", "111"]
+        check:
+          kind: choice
+          key: "63"
+          option_keys:
+            - {option: "23", key: 23}
+            - {option: "63", key: 63}
+            - {option: "48", key: 48}
+            - {option: "137", key: 137}
+            - {option: "111", key: 111}
+          trap_values:
+            - value: "23"
+              trap: compared-unlike
+              text: "Those two children differ in two toys."
+            - value: "48"
+              trap: answered-other-question
+              text: "That is the price of the puzzle."
+            - value: "137"
+              trap: parts-miscounted
+              text: "Count how many of each toy they buy."
+            - value: "111"
+              trap: stopped-early
+              text: "That is with the puzzle. Leave it out."
+    simpler_case: "All apples cost the same, and all plums cost the same. Two apples and 1 plum cost 7 coins together. One apple and 2 plums cost 8 coins together. How many coins does one plum cost?"
+leading_question: "How many kites do the three children buy altogether?"
+techniques: [add-all-pairs, chain]
+class: shapes-stand-for-numbers
+leak_phrases:
+  - "sixty-three"
+  - "63 coins"
+  - "= 63"
+solution:
+  - text: "Together the children pay 136 + 149 + 159 = 444 coins. They buy 2 + 1 + 1 = 4 kites, 4 balls and 4 puzzles. So 444 coins are 4 times one of each toy, and one of each costs 444 ÷ 4 = 111 coins. Lena buys one of each and 1 more puzzle, so the puzzle costs 159 − 111 = 48 coins. Without the puzzle, the kite and the ball cost 111 − 48 = 63 coins together."
+  - picture: pictures/shape-sums-three-bills-at-toy-stall-solution.png
+    alt: "Row 1: 4 times 111 equals 444. Row 2: x plus y plus n equals 111. Row 3: n equals 48. Row 4: x plus y equals 63."
+    width: 343
+    height: 306
+skills:
+  primary: [shape-sums]
+band: grade-5
+difficulty: 4

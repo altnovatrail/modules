@@ -1254,6 +1254,7 @@
 **R78. Grade 5's lessons of the tier of rules, from `number-puzzles` to `percents`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-six lessons would pass what an entry may hold.
 
 - **Suppose it is so.** The Key's supposition is made and taken back by the options of its first and fourth steps, and the kind's own button for it stays hidden, rather than pressed by the child: so every row the child can lay has one state. Its scene of the guess leaves out the clue the case breaks, for with it no row would fill, and the statement keeps that clue. The masks' “if” is told of Esme and her mask, since the kind takes no “if” of two things. The hardest task is the goat's queue rather than the canoes', whose “if” is of the order of two names.
+- **One of each.** The statements and the card of letters are worded so that a formula stands whole on a line in every window, rather than held by spaces that do not break: `app` breaks a line at those too. The picture of the technique is drawn anew, two rows of two things and three rings, rather than kept from grade 4: its pairs show each thing twice, and the lesson teaches to count how often. The honey's statement says that row 1 is a balance in grams, rather than leaving it to the pool's words: a number in a row has no unit.
 
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
 
