@@ -90,6 +90,7 @@ Grade 4 keeps three amounts told by the smallest with one sum, one gift before "
 - take-off-the-extra: takes the extras off the sum, and adds what is missing, until only equal parts are left.
 - gap-stays: finds the gap between two ages and tells it in parts at both times.
 - one-first: finds one part, or the price of one, and only then what is asked.
+- log-moves: writes a line for every gift, how much each holder has after it, and goes back over the lines to the start.
 
 ## How to explain
 Do not begin with the first sentence. Look for the moment when you know most: often it is the end, when all have the same. Write that line down, with a place for everybody. Now go back, one move at a time, and take the last move first. Who gave something gets it back, and who got something gives it up, so two places change each time. Look at the sum: did anything leave the story, or did it only change hands? With ages, draw the same person twice, one bar for each time. The piece between the ends is the years that went by, and you can count its parts.
