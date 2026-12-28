@@ -4,7 +4,7 @@
 // heuristic only where its comment says so; each finds a fault the module format cannot see.
 
 import { creatures, names } from "@altnovatrail/picture-kit";
-import { numberWord, words } from "./gates/text.ts";
+import { numberWord, wordedNumbers, words } from "./gates/text.ts";
 import type { Dictionary } from "./translation.ts";
 
 /** A rule a text of a translation breaks, and why. */
@@ -120,6 +120,9 @@ const RU_UNITS: Readonly<Record<string, number>> = {
   тысячу: 1000,
   тысяч: 1000,
   тысячей: 1000,
+  миллион: 1_000_000,
+  миллиона: 1_000_000,
+  миллионов: 1_000_000,
   девяносто: 90,
   девяноста: 90,
 };
@@ -202,55 +205,15 @@ function russianOrdinal(w: string): number | undefined {
   return stem === undefined ? undefined : RU_ORDINALS[stem];
 }
 
-/** The place of a round number's last figure that is not 0: 1000 of 2000, 10 of 20, 1 of 25. */
-function placeOf(n: number): number {
-  let place = 1;
-  while (n !== 0 && n % (place * 10) === 0) place *= 10;
-  return place;
-}
-
 /**
  * The numbers a text names in words, in the language of lang; a compound counts as its parts' sum,
- * «сто двадцать пять» as 125, and hundreds and thousands as a product, «две тысячи» as 2000.
+ * «сто двадцать пять» as 125, and hundreds, thousands and millions as a product, «две тысячи» as
+ * 2000. English joins the tens to the hundreds by "and": one hundred and fifty-four.
  */
 export function numbersInWords(text: string, lang: string): number[] {
-  const out: number[] = [];
-  for (const piece of text.split(/[,.;:!?…—–()«»"“”„]/u)) out.push(...numbersInRun(piece, lang));
-  return out;
-}
-
-/** The numbers a stretch of a text with no mark of punctuation names in words. */
-function numbersInRun(text: string, lang: string): number[] {
-  const out: number[] = [];
-  let run: number | undefined;
-  for (const word of words(text)) {
-    const value = lang === "ru" ? russianNumber(word) : numberWord(word);
-    // English joins the tens to the hundreds by "and": one hundred and fifty-four.
-    if (
-      value === undefined &&
-      lang !== "ru" &&
-      word.toLowerCase() === "and" &&
-      run !== undefined &&
-      run % 100 === 0
-    )
-      continue;
-    if (value === undefined) {
-      if (run !== undefined) out.push(run);
-      run = undefined;
-      continue;
-    }
-    if (run !== undefined && (value === 100 || value === 1000) && run < value) run *= value;
-    // The hundreds after the thousands: in two thousand six hundred only the six is multiplied.
-    else if (run !== undefined && value === 100 && run % 1000 > 0 && run % 1000 < 10)
-      run += (run % 1000) * 99;
-    else if (run !== undefined && value < placeOf(run)) run += value;
-    else {
-      if (run !== undefined) out.push(run);
-      run = value;
-    }
-  }
-  if (run !== undefined) out.push(run);
-  return out;
+  return lang === "ru"
+    ? wordedNumbers(text, russianNumber)
+    : wordedNumbers(text, numberWord, "and");
 }
 
 /**

@@ -6,6 +6,7 @@ import {
   countPhrases,
   countsAt,
   holdsPhrase,
+  isSigned,
   jaccard,
   longestRun,
   numbers,
@@ -147,4 +148,123 @@ test("the counts a text names are each number with the word right after it", () 
     "d",
   ]);
   assert.deepEqual(longestRun(["a"], []), []);
+});
+
+test("a number with its thousands apart is one number, and one word", () => {
+  assert.deepEqual(words("Of 1 000 000 people, 125 000 swim."), [
+    "Of",
+    "1000000",
+    "people",
+    "125000",
+    "swim",
+  ]);
+  assert.deepEqual(
+    numbers("1 000 000 people, 125\u00a0000 dogs and 3600 cats"),
+    [1_000_000, 125_000, 3600],
+  );
+  assert.deepEqual(
+    numbers("cards 5, 100 and 12 100-gram bars, 2024 125, 4 200 m lengths"),
+    [5, 100, 12, 100, 2024, 125, 4, 200],
+  );
+  assert.deepEqual(
+    numbers("two hundred thousand, a million, one hundred and four"),
+    [200_000, 1_000_000, 104],
+  );
+  assert.equal(countsAt("There are 125 000 people.", 125_000, "people"), 1);
+  assert.equal(countsAt("There are 125 000 beads.", 0, "beads"), 0);
+  assert.deepEqual(countPhrases("Of 125 000 people"), ["125000 people"]);
+  assert.equal(countsAt("There are 5 200 g bags", 200, "bags"), 1);
+  assert.equal(holdsPhrase("She has 11 200 coins", "200 coins"), false);
+  assert.equal(holdsPhrase("She has 125 000 coins", "125000 coins"), true);
+  assert.equal(holdsPhrase("7 100-gram bars", "100-gram bars"), true);
+  assert.equal(holdsPhrase("In 2024 125 people", "125 people"), true);
+  assert.equal(holdsPhrase("It costs 12 500 coins", "costs 12"), false);
+  assert.equal(holdsPhrase("Then 200 coins are left", "200 coins"), true);
+});
+
+test("an and joins the parts of one number in words, not two numbers", () => {
+  assert.deepEqual(numbers("between one hundred and two hundred"), [100, 200]);
+  assert.deepEqual(numbers("five hundred and eight hundred"), [500, 800]);
+  assert.deepEqual(numbers("between one hundred and two thousand"), [100, 2000]);
+  assert.deepEqual(numbers("one million and two million"), [1_000_000, 2_000_000]);
+  assert.deepEqual(
+    numbers("between six hundred thousand and eight hundred thousand"),
+    [600_000, 800_000],
+  );
+  assert.deepEqual(numbers("between one hundred and four and two hundred and thirty"), [104, 230]);
+  assert.deepEqual(
+    numbers("two hundred and thirty thousand, three and four, a hundred and more"),
+    [230_000, 3, 4, 100],
+  );
+});
+
+test("a number, a percent and a ratio count alike however they are spaced", () => {
+  const a = "Of 125 000 beads 20 % more are red and 3 : 5 are blue";
+  const b = "Of 125000 beads 20% more are red and 3:5 are blue";
+  assert.deepEqual(words(a), words(b));
+  assert.deepEqual(countPhrases(a), countPhrases(b));
+  assert.equal(jaccard(trigrams(a), trigrams(b)), 1);
+  assert.equal(holdsPhrase(a, "20% more"), true);
+  assert.deepEqual(words("At 3:05"), ["At", "3", "05"]);
+});
+
+test("a part, a percent, a ratio and a number with open digits are one word each, and count no thing", () => {
+  assert.deepEqual(words("Mix 3 : 5, take 3/4 of it, 20 % more; 7★32, 20% and ★5★."), [
+    "Mix",
+    "3 : 5",
+    "take",
+    "3/4",
+    "of",
+    "it",
+    "20%",
+    "more",
+    "7★32",
+    "20%",
+    "and",
+    "★5★",
+  ]);
+  assert.deepEqual(words("At 7:00 a ★ and 1/2-litre jugs: 5 of 10a + b"), [
+    ..."At 7 00 a and 1/2 litre jugs 5 of 10a b".split(" "),
+  ]);
+  assert.deepEqual(["3/4", "20 %", "3 : 5", "2 : 3 : 5", "★★7", "125 000 %"].map(isSigned), [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+  ]);
+  assert.deepEqual(["34", "125 000", "10a", "red", "★"].map(isSigned), [
+    false,
+    false,
+    false,
+    false,
+    false,
+  ]);
+  assert.deepEqual(numbers("3/4, 20 %, 3 : 5, 7★32"), [3, 4, 20, 3, 5, 7932]);
+  assert.equal(countsAt("A mug holds 3/4 litres.", 4, "litres"), 0);
+  assert.equal(countsAt("2 3/4 litres", 2, "litres"), 0);
+  assert.equal(countsAt("There are 20 % fewer children.", 20, "children"), 0);
+  assert.equal(countsAt("Red and blue in the ratio 3 : 5 beads", 5, "beads"), 0);
+  assert.equal(countsAt("The code 7★32 beads", 32, "beads"), 0);
+  assert.equal(countsAt("Then 25 % is left.", 25, "percent"), 1);
+  assert.equal(countsAt("Then 125 % is left.", 25, "percent"), 0);
+  assert.equal(countsAt("Cards: 3 red ones", 3, "ones"), 1);
+  assert.deepEqual(countPhrases("3/4 of the cake, 20 % more sweets, 3 : 5, 5 beads"), [
+    "3/4",
+    "20% more",
+    "3 : 5",
+    "5 bead",
+  ]);
+});
+
+test("a phrase stands in a text only as a whole number", () => {
+  assert.equal(holdsPhrase("A mug holds 3/4 litres", "4 litres"), false);
+  assert.equal(holdsPhrase("in the ratio 3 : 5 beads", "5 beads"), false);
+  assert.equal(holdsPhrase("falls by 20 % then", "by 20"), false);
+  assert.equal(holdsPhrase("falls by 20 % then", "by 20 %"), true);
+  assert.equal(holdsPhrase("eats 3/4 of it", "3/4"), true);
+  assert.equal(holdsPhrase("eats 3/4 of it", "eats 3"), false);
+  assert.equal(holdsPhrase("the number 7★32", "32"), false);
+  assert.equal(holdsPhrase("Then 3, 5 beads", "5 beads"), true);
 });

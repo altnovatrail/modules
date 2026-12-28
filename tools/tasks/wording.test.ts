@@ -163,6 +163,17 @@ test("Russian quotation marks inside «» are „“, and numbers in words take 
     numbersInWords("ten thousand and five, two hundred thousand", "en"),
     [10005, 200000],
   );
+  assert.deepEqual(
+    numbersInWords("миллион, два миллиона и сто двадцать пять тысяч", "ru"),
+    [1_000_000, 2_000_000, 125_000],
+  );
+  assert.deepEqual(numbersInWords("a million and three hundred thousand", "en"), [1_300_000]);
+  assert.deepEqual(rules("A city has 1 000 000 people.", "В городе миллион человек."), []);
+  assert.deepEqual(rules("Take 3/4 or 20 % of 3 : 5.", "Возьми 3/4 или 20 % от 3 : 5."), []);
+  assert.deepEqual(rules("Eat 3/4 of 7★32.", "Съешь 3/5 от 7★32."), [
+    "translation.numbers",
+    "translation.numbers",
+  ]);
   assert.deepEqual(numbersInDigits("1 000 и 2,5", "ru"), [1000, 2.5]);
   assert.deepEqual(numbersInDigits("1,000 and 2.5"), [1000, 2.5]);
   assert.deepEqual(rules("The price is 1,000 coins.", "Цена 1 000 монет."), []);

@@ -495,6 +495,12 @@ test("G4 finds a key of two words or a leak phrase only as words of their own", 
     alt(clock("At 1:00, which is heavier?"), IDEA).filter((m) => !m.includes("fact")),
     ['the statement holds the key, "1:00"'],
   );
+  const people = clock("In one town live 125 000 people.");
+  people.options[2] = { text: "125 000" };
+  assert.deepEqual(
+    alt(people, IDEA).filter((m) => !m.includes("fact")),
+    ['the statement holds the key, "125 000"'],
+  );
 });
 
 test("a question is read off as the idea says: by its name, or where the alt counts the key", () => {
@@ -601,6 +607,11 @@ test("G5 passes a short statement of small numbers, and finds long sentences, bi
   ]);
   assert.deepEqual(reading(ducks(3, 2, [2, 3, 4, 5, 60], 4), LIMITS), [
     "the number 60 is larger than 20",
+  ]);
+  const city = sourceTask({ statement: "A town has 125 000 people. How many is 3/4 of 20 %?" });
+  assert.deepEqual(reading(city, { ...LIMITS, largest_number: 125_000 }), []);
+  assert.deepEqual(reading(city, { ...LIMITS, largest_number: 100_000 }), [
+    "the number 125000 is larger than 100000",
   ]);
   const hard = sourceTask({
     statement: "Which particularly considerable vegetable is unquestionably heaviest?",

@@ -24,6 +24,7 @@ import {
   askedWord,
   countsAt,
   holdsPhrase,
+  isSigned,
   numbers,
   readingGrade,
   sentences,
@@ -428,9 +429,9 @@ function numberLeaks(
 /**
  * G4: the alternative text of the statement's picture names every fact the solver read, and with no
  * picture shown the statement names every thing; neither the statement nor an alternative text
- * names the key — a number as the count the question asks for, two words or more, "it cannot be
- * told" — unless the topic reads the question's answer off the picture; and no leak phrase stands
- * in either.
+ * names the key — a number as the count the question asks for, two words or more, a part 3/8 or
+ * another signed number, "it cannot be told" — unless the topic reads the question's answer off the
+ * picture; and no leak phrase stands in either.
  */
 export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wide"): string[] {
   const out: string[] = [];
@@ -471,7 +472,11 @@ export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wi
     for (const { what, text } of texts) {
       if ("undecided" in key && UNDECIDED_WORDS.test(text))
         out.push(`${what} holds the key, that it cannot be told`);
-      if ("text" in key && words(key.text).length > 1 && holdsPhrase(text, key.text))
+      if (
+        "text" in key &&
+        (words(key.text).length > 1 || isSigned(key.text) || /\d\s\d/u.test(key.text)) &&
+        holdsPhrase(text, key.text)
+      )
         out.push(`${what} holds the key, "${key.text}"`);
     }
   }
