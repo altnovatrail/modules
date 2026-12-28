@@ -1295,4 +1295,6 @@
 
 - **The last digit.** The Key writes the ring by a goal of its own, how many digits it has, and counts all the factors at its last step rather than the whole rounds alone, a count no goal meets. A ring holds one product: the tasks of the lock and of the pots prove one of theirs, and their option keys say which digit of it gives each option, rather than a scene that proves nothing. The rings of On your own may be written and counted, for a ring with no operation stands written and tells its digits.
 
+- **Take the product apart.** The Riddle asks for one digit rather than for both numbers, since a guess on the kind is one tap. The Key's third step takes 37 or 74, and its praise rules 74 out, rather than let 37 stand alone, for 74 answers the question too. The Fork's second step asks how one sees that only 7 fits rather than for the other number's hundreds, which the digit tried has written. Two tasks of On your own speak of a first and a second number rather than of a top and a lower one, for the product stands in one line.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.

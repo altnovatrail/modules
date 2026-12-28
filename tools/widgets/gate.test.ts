@@ -873,6 +873,60 @@ test("a wall filled place by place, which the search of sums never plays, is rea
   ]);
 });
 
+test("a product of letters filled, its result taken apart, which the search of sums never plays, is reached by its button and its fills", async (t) => {
+  const product = {
+    product: {
+      factors: [
+        ["A", "B"],
+        ["C", "B"],
+      ],
+      result: ["D", "D", "D"],
+      apart: true,
+      smaller: 1,
+    },
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    choose: false,
+    goal: { fill: true },
+  };
+  const state = ([a, b, c, d]: readonly number[], apart: boolean) => ({
+    filled: {
+      "cell-1-2": a,
+      "cell-1-1": b,
+      "cell-2-2": c,
+      "cell-2-1": b,
+      "cell-3-3": d,
+      "cell-3-2": d,
+      "cell-3-1": d,
+    },
+    chosen: null,
+    apart,
+  });
+  const right = state([2, 7, 3, 9], true);
+  const scenes = { product: { scene: product, key: [2, 7, 3, 7, 9, 9, 9] } };
+  const lessonOfProduct = lessonOn(
+    "product",
+    "missing-digits",
+    { kind: "sums", scene_schema: 1, scenes },
+    [
+      stateStep(
+        "product",
+        { filled: {}, chosen: null, apart: true },
+        { goal: { apart: true }, key: 1 },
+      ),
+      stateStep("product", right),
+      stateStep("product", state([2, 7, 3, 9], false)),
+      // Reached, and the first factor is the larger one.
+      stateStep("product", state([3, 7, 2, 9], true)),
+      // One letter with two digits, which no fill lays.
+      stateStep("product", { ...right, filled: { ...right.filled, "cell-3-1": 8 } }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfProduct), [
+    "lessons/product.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/product.yaml segment 1 step 5: widget.state: never reaches",
+  ]);
+});
+
 test("copies kept out of the count's order, which the search of dots never plays, are reached by their picks and keeps played from the start", async (t) => {
   // The search of dots keeps the figures of the count in its order alone, small ones first.
   const triangle = {

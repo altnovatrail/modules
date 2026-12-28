@@ -689,7 +689,8 @@ const writes = (goal: Json | undefined): boolean =>
 /**
  * The moves that write a state of a kind whose search does not play them, in the order they lay
  * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
- * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card;
+ * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card, a
+ * letter's every cell at once; a product's result is taken apart by its button, first;
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
@@ -726,9 +727,12 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
     ];
   },
   sums: (state) => {
-    const filled = (state as { readonly filled?: Json }).filled;
+    const { filled, apart } = state as { readonly filled?: Json; readonly apart?: Json };
     if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
-    return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
+    return [
+      ...(apart === true ? [{ "take-apart": true }] : []),
+      ...Object.entries(filled).map(([at, number]) => ({ fill: { at, number } })),
+    ];
   },
   dots: (state) => {
     const { picked, kept, chosen, apart, height } = state as {
