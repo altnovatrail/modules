@@ -458,8 +458,9 @@ export const SCENE_WORDS = new Set([
 export const SCENE_IDS = new Set(["clues"]);
 
 // The values a kind reads under a member that holds a word elsewhere, by the member above: a road of
-// moves is told in m or km, which the kind words itself, while a unit of dots is the word it draws.
-export const SCENE_VALUES = new Set(["road.unit"]);
+// moves is told in m or km, which the kind words itself, while a unit of dots is the word it draws;
+// a brace of bars names under same the strip whose equal part it takes.
+export const SCENE_VALUES = new Set(["road.unit", "braces.same"]);
 
 // The members that hold a map of words, each of its strings a word whatever its key: views' words,
 // {arrow: Front}.
