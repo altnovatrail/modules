@@ -9,7 +9,8 @@
 // just widgets-verify holds them to the release's signature; the gate reads no network. With
 // --write it writes the scene vectors of each task whose answer is its widget's state, which it
 // otherwise holds to those it would write. shown.yaml beside it keeps the parts a step shows on
-// purpose though a later step takes them, by the rule it opens with. It exits with 0 when every
+// purpose though a later step takes them, by the rule it opens with. It holds the size of each
+// picture a lesson or a task shows to its file too, since a file written by hand holds it typed. It exits with 0 when every
 // module passes, 1 when one is refused, each finding with the ID of its rule, and 2 when it could
 // not do its work.
 
@@ -23,6 +24,7 @@ import { proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse, stringify } from "yaml";
 import { type Item, mapsToItem } from "./keys.ts";
+import { pictureSizes } from "./pictures.ts";
 
 /** What the gate could not do: a status 2, not a refusal of the module. */
 export class GateError extends Error {}
@@ -926,7 +928,7 @@ export async function checkModule(
   write = false,
   shown: readonly Shown[] = [],
 ): Promise<Finding[]> {
-  const out: Finding[] = [];
+  const out: Finding[] = pictureSizes(folder).map((found) => ({ rule: "picture.size", ...found }));
   const mine = shown.filter((entry) => entry.module === basename(resolve(folder)));
   const used = new Map<Shown, Set<string>>();
   const unread = new Set<string>();
