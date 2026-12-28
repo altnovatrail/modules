@@ -1290,4 +1290,6 @@
 
 - **What two numbers share.** The lists of the beds are named for the plants, rather than for their divisors, a word that would tell which way the number goes. The choices of On your own stand beside the sheet alone, rather than on it too. That the planks' number goes into both lengths, while both times go into the lighthouses', is said in the praise once 60 is found, rather than before the lists are read, where it would answer the step. The plank's pieces are counted in a step of their own, rather than with the sum, so a wrong count is told from a question half read.
 
+- **The last digit.** The Key writes the ring by a goal of its own, how many digits it has, and counts all the factors at its last step rather than the whole rounds alone, a count no goal meets. A ring holds one product: the tasks of the lock and of the pots prove one of theirs, and their option keys say which digit of it gives each option, rather than a scene that proves nothing. The rings of On your own may be written and counted, for a ring with no operation stands written and tells its digits.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
