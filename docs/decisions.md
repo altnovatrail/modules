@@ -1262,4 +1262,6 @@
 
 - **The limit and an example.** The gate reads the heaps a learner lays as things given from the fullest box, rather than the kind's search tries every split: it goes only toward its own example, and any other that fits is as right. The steps that build an example only move things, rather than suppose a box too, which would answer for the child. Recognize says what its cards share in words of its own, rather than by the neighbours' titles: "The fullest box" is what the child has just filled.
 
+- **Place by place.** The Key frames the six flags of one set of colours before the Fork takes the colours without their places, so the child divides by the orders already seen rather than by a rule told in words. The tree grows one branch, with short lines for all like it, rather than every branch: sixty ends fit no phone. The Key's questions with numbers take the number alone, whatever is framed on the sheet. The task of the wagons lays its options in another order than its topic's task, so that the right answers of On your own stand in four places of the row rather than three.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
