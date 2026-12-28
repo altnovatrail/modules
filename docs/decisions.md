@@ -1281,4 +1281,6 @@
 
 - **How many of us lie?** The Key writes no sign itself, rather than plays the number supposed: to mark the five and count the crosses is the child's work. Its five are laid again under other IDs for each number, so the squares open empty. The fitting 3 is not praised as the answer until 1 and 4 are tried. The Fork's second step asks why two numbers are right at once, rather than who is right, which its signs show. The technique keeps the example of “Suppose it is so”.
 
+- **What two numbers share.** The lists of the beds are named for the plants, rather than for their divisors, a word that would tell which way the number goes. The choices of On your own stand beside the sheet alone, rather than on it too. That the planks' number goes into both lengths, while both times go into the lighthouses', is said in the praise once 60 is found, rather than before the lists are read, where it would answer the step. The plank's pieces are counted in a step of their own, rather than with the sum, so a wrong count is told from a question half read.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
