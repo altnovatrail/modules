@@ -1,0 +1,365 @@
+# The lesson of the topic ordering of grade 5, written by hand in the form of grade 4's: the Riddle
+# on a row of places of the widget kind logic, the Key on a row of four, the Fork on a table of names
+# and toys, the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the
+# Riddle's row again. Its one thought is to suppose where no clue gives the next step: the option of
+# the Key's first step supposes Ana first, the child fills the row round her by the widget's own taps,
+# a place and then a name, finds the clue the row breaks, and the option of the fourth step takes the
+# case away with all that came of it. The widget's own button of a supposition is hidden, its room
+# kept: with it one row has several states, by the order of the taps, and a right row would be called
+# wrong; without it each row has one. The Key has two scenes that lay the row alike. The first leaves
+# out the clue the case breaks, "Dot is not last", though the statement has it: with it the whole row
+# of the false case would meet no goal, and the third step asks for that very clue. The second gives
+# Ana's place, which the fourth step told. The program judges each step by the widget's state, by the
+# option picked or by the name tapped, at once and with no AI; the pen is the child's own and nothing
+# reads it. The scenes are the vectors ordering-5-* of the kind logic in the release of widgets the
+# module pins, and modules' gate proves each key by the kind solver.
+id: ordering
+title: "Suppose it is so"
+skills: [ordering]
+class: put-in-order
+technique: suppose-and-check
+for_adult:
+  idea: "Sometimes no clue gives the next step. Then we suppose. Ana is first or second. Suppose she is first: Ben comes right after her, Cy is third, and Dot is left for the last place. But Dot is not last. So that case is out, and Ana is second for certain. A guess that fails is not a mistake: it is a finding."
+  drawing:
+    text: "Number the places. Write the case with a question mark, fill the row, and check it by every clue. Strike the row out where it breaks. Write the next row under it: the old one stays, to show what has been tried."
+  ask:
+    - "For whom are the cases fewest?"
+    - "Suppose it is so. What comes next?"
+    - "Which clue have you not checked yet?"
+    - "This case failed. What do we know now?"
+  mistakes:
+    - mistake: "Takes a guess for the answer"
+      say: "“Which clues have you checked?”"
+    - mistake: "Turns an “if” round"
+      say: "“If it rains, the ground is wet. The ground is wet. Must it have rained?”"
+    - mistake: "Rubs a failed case out and forgets it"
+      say: "“Which case is out? Let’s keep it and strike it out.”"
+    - mistake: "Says “We can’t tell” after one try"
+      say: "“Which case is left?”"
+  avoid:
+    - "say which case to try"
+    - "stop the child at the first wrong step: let the clue do it"
+    - "call a failed guess a mistake"
+  game: "Hide a coin under one of three cups and give two clues, one with “if”: “If it is under the red cup, a spoon lies on the blue one.” The other player says: “Suppose it is under the red one…”, checks, and only then lifts a cup. Then change over."
+  praise: "The way, not the answer — “You checked your guess to the end, and it told you where to go.”"
+segments:
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            who: [{id: ida, name: Ida}, {id: jo, name: Jo}, {id: kai, name: Kai}]
+            what: {row: {picture: flag, count: 3}}
+            clues:
+              - {id: if-ida-first, if: {who: ida, at: ["1"]}, then: {who: jo, at: ["2"]}}
+              - {id: jo-third, who: jo, at: ["3"]}
+            box: [ida, jo, kai]
+            goal: {match: {at: "1"}}
+          key: [box-kai]
+        guess:
+          scene:
+            who: [{id: ana, name: Ana}, {id: ben, name: Ben}, {id: cy, name: Cy}, {id: dot, name: Dot}]
+            what: {row: {picture: flag, count: 4}}
+            clues:
+              - {id: ana-first, who: ana, at: ["1"]}
+              - {id: ben-after-ana, who: ben, right-after: ana}
+              - {id: if-ana-first, if: {who: ana, at: ["1"]}, then: {who: cy, at: ["3"]}}
+            box: [ana, ben, cy, dot]
+            operations: {fill: {into: what}, assume: {who: ana}}
+            goal: {match: {at: "4"}}
+          key: [box-dot]
+        rest:
+          scene:
+            who: [{id: ana, name: Ana}, {id: ben, name: Ben}, {id: cy, name: Cy}, {id: dot, name: Dot}]
+            what: {row: {picture: flag, count: 4}}
+            given: {ana: "2"}
+            clues:
+              - {id: ana-first-or-second, who: ana, at: ["1", "2"]}
+              - {id: ben-after-ana, who: ben, right-after: ana}
+              - {id: dot-not-last, who: dot, not-at: ["4"]}
+              - {id: if-ana-first, if: {who: ana, at: ["1"]}, then: {who: cy, at: ["3"]}}
+            box: [ana, ben, cy, dot]
+            operations: {fill: {into: what}}
+            goal: {match: {at: "1"}}
+          key: [box-dot]
+        fork:
+          scene:
+            who: [{id: mia, name: Mia}, {id: leo, name: Leo}, {id: eva, name: Eva}]
+            what: [{id: kite, picture: kite}, {id: drum, picture: drum}, {id: ball, picture: football}]
+            clues:
+              - {id: if-mia-kite, if: {who: mia, has: kite}, then: {who: leo, has: drum}}
+              - {id: leo-drum, who: leo, has: drum}
+            table: true
+            words: {untold: "It cannot be told"}
+            box: [kite, ball, untold]
+            operations: {suppose: {}}
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Ida, Jo and Kai stand in a row, each at a flag. If Ida is first, Jo is second. Jo is third. Who is first?"
+            instruction: "Tap the name you think is right."
+            lines: ["One clue has an “if” in it: maybe so, maybe not! Can we still tell who is first? Just try — there is no score for this one."]
+            leading_question: "Here is place 3. Who stands there? Now read the clue with “if” again."
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["3"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "Whose place shall we try? Choose."
+            lines: ["No clue names a place for certain. Then we suppose! Whose place has the fewest cases?"]
+            leading_question: "Take the clues one by one. How many places does each one leave open?"
+            view: {scene: guess, moves: [], hidden: [assume, box]}
+            fork:
+              options:
+                - text: "Ana’s place"
+                  move: {assume: {at: "1"}}
+                  right: true
+                  feedback: "Just two cases! Let’s suppose that Ana is first. A name on a tint is only a guess."
+                - text: "Cy’s place"
+                  feedback: "Only the clue with “if” speaks of Cy, and we don’t know yet if it begins. Four places are open!"
+                - text: "Dot’s place"
+                  feedback: "“Not last” leaves three places. Is there a name with only two?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "Tap an empty place, then a name. Fill them all."
+            lines: ["Suppose Ana is first. Where does Ben stand then? And Cy? The last name takes the place left. We’ll check the row when it is full."]
+            leading_question: "Here is Ana. Who comes right after? And what does the clue with “if” say now?"
+            praise: "The row is full: Ana, Ben, Cy, Dot. Now let’s see whether it keeps every clue."
+            view: {scene: guess, moves: [{assume: {at: "1"}}], hidden: [assume]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            state:
+              state: {pairs: {ana: "1", ben: "2", cy: "3", dot: "4"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}
+              wrong:
+                - {state: {pairs: {ana: "1"}, chosen: null, assumed: [ana], crossed: []}, text: "First tap an empty place in the row, then a name under it."}
+                - {state: {pairs: {ana: "1", ben: "2"}, chosen: null, assumed: [ana, ben], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", cy: "3"}, chosen: null, assumed: [ana, cy], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", ben: "2", cy: "3"}, chosen: null, assumed: [ana, ben, cy], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", dot: "4"}, chosen: null, assumed: [ana, dot], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", ben: "2", dot: "4"}, chosen: null, assumed: [ana, ben, dot], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", cy: "3", dot: "4"}, chosen: null, assumed: [ana, cy, dot], crossed: []}, text: "Fill the other places too. We’ll check the row when it is full."}
+                - {state: {pairs: {ana: "1", ben: "2", cy: "4", dot: "3"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}, trap: true, text: "Ana is first here, so the clue with “if” speaks. Where does it put Cy?"}
+                - {state: {pairs: {ana: "1", ben: "3", cy: "2", dot: "4"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}, text: "Ben comes right after Ana. Ana is first here. Where is Ben?"}
+                - {state: {pairs: {ana: "1", ben: "3", cy: "4", dot: "2"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}, text: "Ben comes right after Ana. Ana is first here. Where is Ben?"}
+                - {state: {pairs: {ana: "1", ben: "4", cy: "2", dot: "3"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}, text: "Ben comes right after Ana. Ana is first here. Where is Ben?"}
+                - {state: {pairs: {ana: "1", ben: "4", cy: "3", dot: "2"}, chosen: null, assumed: [ana, ben, cy, dot], crossed: []}, text: "Ben comes right after Ana. Ana is first here. Where is Ben?"}
+              otherwise: "Read the clue about Ben first, then the others. Move a name: tap its new place, then the name."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "Does the row keep every clue? Choose."
+            lines: ["Is a clue broken here?"]
+            leading_question: "Take one clue and look at the row. Then the next one."
+            view: {scene: guess, moves: [{assume: {at: "1"}}, {fill: {at: "2", thing: ben}}, {fill: {at: "3", thing: cy}}, {fill: {at: "4", thing: dot}}], hidden: [assume, box]}
+            fork:
+              options:
+                - text: "“Ben comes right after Ana”"
+                  feedback: "Ana is first and Ben is second, right after. This clue is kept."
+                - text: "“Dot is not last”"
+                  right: true
+                  feedback: "Yes! Dot is last here, and the clue says Dot is not last. Both can’t be true."
+                - text: "“If Ana is first, Cy is third”"
+                  feedback: "Ana is first, and Cy is third. This clue is kept."
+                - text: "None: the row keeps them all"
+                  trap: true
+                  feedback: "Not all are kept. Take the clues one at a time, to the very end."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "What do we know now? Choose."
+            lines: ["The guess broke a clue. What do we know now?"]
+            leading_question: "How many cases were there for Ana’s place?"
+            view: {scene: guess, moves: [{assume: {at: "1"}}, {fill: {at: "2", thing: ben}}, {fill: {at: "3", thing: cy}}, {fill: {at: "4", thing: dot}}], hidden: [assume, box]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            fork:
+              options:
+                - text: "Dot and Cy must change places."
+                  feedback: "Then Cy is last. But if Ana is first, Cy is third: now that clue is broken."
+                - text: "Ana is not first. So Ana is second."
+                  move: {drop: {}}
+                  right: true
+                  feedback: "Yes! There were two cases, and one is out. “Ana is second” is no guess now: it is as good as a clue."
+                - text: "Nothing: we only tried one row."
+                  trap: true
+                  feedback: "With Ana first, no other row fits the clues. So we know something about Ana!"
+          - stage: key
+            role: try
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "Tap an empty place, then a name. Keep every clue."
+            lines: ["Now Ana is second, for certain. Fill the other places, and check the row by every clue yourself."]
+            leading_question: "Here is Ana. Who comes right after? Then read the clue about Dot."
+            praise: "The row is full, and every clue is kept. The clue with “if” says nothing here: Ana is not first."
+            view: {scene: rest, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["2"]}}
+            state:
+              state: {pairs: {ben: "3", cy: "4", dot: "1"}, chosen: null}
+              wrong:
+                - {state: {pairs: {}, chosen: null}, text: "First tap an empty place in the row, then a name under it."}
+                - {state: {pairs: {ben: "3"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {cy: "4"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {ben: "3", cy: "4"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {dot: "1"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {ben: "3", dot: "1"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {cy: "4", dot: "1"}, chosen: null}, text: "It fits so far. Fill the other places too."}
+                - {state: {pairs: {ben: "3", cy: "1", dot: "4"}, chosen: null}, trap: true, text: "Dot is last here. Read the clue about Dot again."}
+                - {state: {pairs: {ben: "1", cy: "3", dot: "4"}, chosen: null}, text: "Ben comes right after Ana. Ana is second. Where is Ben?"}
+                - {state: {pairs: {ben: "1", cy: "4", dot: "3"}, chosen: null}, text: "Ben comes right after Ana. Ana is second. Where is Ben?"}
+                - {state: {pairs: {ben: "4", cy: "1", dot: "3"}, chosen: null}, text: "Ben comes right after Ana. Ana is second. Where is Ben?"}
+                - {state: {pairs: {ben: "4", cy: "3", dot: "1"}, chosen: null}, text: "Ben comes right after Ana. Ana is second. Where is Ben?"}
+              otherwise: "Read the clue about Ben first, then the others. Move a name: tap its new place, then the name."
+          - stage: key
+            role: record
+            statement:
+              - text: "Ana, Ben, Cy and Dot stand in a row, each at a flag. Ana is first or second. Ben comes right after Ana. Dot is not last. If Ana is first, Cy is third. Who is first?"
+            instruction: "Tap a name under the row: who is first?"
+            lines: ["Now the question of the task: who is first?"]
+            leading_question: "Here is place 1. Who stands there?"
+            praise: "Yes! One guess failed, and its failure showed the way."
+            view: {scene: rest, moves: [{fill: {at: "1", thing: dot}}, {fill: {at: "3", thing: ben}}, {fill: {at: "4", thing: cy}}]}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-ana, box-ben, box-cy, box-dot]
+              places:
+                - {place: box-dot, mark: loop}
+              wrong:
+                - {place: box-ana, mark: loop, trap: true, text: "Ana was first only in our guess, and that guess broke a clue."}
+                - {place: box-ben, mark: loop, text: "Ben comes right after Ana. So someone stands before Ben."}
+                - {place: box-cy, mark: loop, text: "Cy is last here. Look at place 1."}
+              otherwise: "Look at place 1 in the row."
+          - stage: fork
+            statement:
+              - text: "Mia, Leo and Eva each have one toy: a kite, a drum or a ball. If Mia has the kite, Leo has the drum. Leo has the drum. What does Mia have?"
+            instruction: "Tap your choice, and the table shows you."
+            lines: ["Leo has the drum. Does that tell us what Mia has?"]
+            leading_question: "Here is Mia’s row. Try the kite, then the ball: is a clue broken?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:mia"]}}
+            fork:
+              options:
+                - text: "The kite: Leo has the drum, just as the “if” says."
+                  move: {suppose: {pairs: {mia: kite}}}
+                  trap: true
+                  feedback: "Your way fits the clues. But could the kite be Eva’s? Then Leo has the drum too! The “if” starts from the kite, not from the drum."
+                - text: "The ball: the kite can be Eva’s."
+                  move: {suppose: {pairs: {eva: kite}}}
+                  trap: true
+                  feedback: "This fits. But the kite may be Mia’s as well. One way that fits is not enough."
+                - text: "We can’t tell: two ways fit."
+                  right: true
+                  feedback: "Yes! Mia may have the kite or the ball. “If kite, then drum” does not mean “if drum, then kite”."
+          - stage: fork
+            statement:
+              - text: "Mia, Leo and Eva each have one toy: a kite, a drum or a ball. If Mia has the kite, Leo has the drum. Leo has the drum. What does Mia have?"
+            instruction: "Which new clue would tell us what Mia has?"
+            lines: ["Two ways fit, so one clue is missing. Which of these leaves one way?"]
+            leading_question: "Here is Mia’s row: the kite or the ball. Which clue closes one of them?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["row:mia"]}}
+            fork:
+              options:
+                - text: "Eva has the ball."
+                  move: {suppose: {pairs: {eva: ball}}}
+                  right: true
+                  feedback: "Yes! The ball is Eva’s, the drum is Leo’s. Now one way is left: the kite is Mia’s."
+                - text: "Leo does not have the kite."
+                  feedback: "We know that already: Leo has the drum. It leaves both ways open."
+                - text: "If Eva has the kite, Mia has the ball."
+                  feedback: "That is so anyway. But does Eva have the kite? It doesn’t say."
+  - task: ordering-logic-paper-crown-line-last
+  - task: ordering-logic-five-kites-joel-colour
+  - task: ordering-logic-masks-ribbons-fox
+  - task: ordering-logic-water-bucket-goat-place
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: attributes, label: "Count who cannot"}, {id: true-and-false, label: "How many of us lie?"}, {id: ordering, label: "Suppose it is so"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Of 50 children, 28 swim and 31 sing. At least how many do both?", signs: {class: attributes}}
+                  - {id: th1, text: "Five guards each say one sentence. Exactly two sentences are true. Who has the key?", signs: {class: true-and-false}}
+                  - {id: th2, text: "Max, Tom, Ken and Bo run in a line. Max is second or third. If Max is second, Tom is last. Ken is right behind Tom. Who is last?", signs: {class: ordering}}
+            choose: {}
+            goal: {signs: {sign: class, is: ordering}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a name with two places, and for a clue with “if”."
+            praise: "Yes! Max has two places, and there is a clue with “if”. Try one place to the end."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one counts who is in two circles, and tries no case. It is “Count who cannot”."}
+                - {state: {chosen: [th1]}, text: "Close! But there some sentences are false. Today every clue is true. That one is “How many of us lie?”."}
+              otherwise: "Look again: which one has a clue with “if”?"
+  - interactive:
+      kind: logic
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            who: [{id: ida, name: Ida}, {id: jo, name: Jo}, {id: kai, name: Kai}]
+            what: {row: {picture: flag, count: 3}}
+            clues:
+              - {id: if-ida-first, if: {who: ida, at: ["1"]}, then: {who: jo, at: ["2"]}}
+              - {id: jo-third, who: jo, at: ["3"]}
+            box: [ida, jo, kai]
+            goal: {match: {at: "1"}}
+          key: [box-kai]
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Ida, Jo and Kai stand in a row, each at a flag. If Ida is first, Jo is second. Jo is third. Who is first?"
+            instruction: "Tap a name: who is first?"
+            lines: ["The row with three flags again! Suppose, check — and then tap a name."]
+            leading_question: "Here is place 1. Suppose Ida stands there. What do both clues say of Jo?"
+            praise: "Yes, Kai!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-ida, box-jo, box-kai]
+              places:
+                - {place: box-kai, mark: loop}
+              wrong:
+                - {place: box-ida, mark: loop, trap: true, text: "Suppose Ida is first. Then Jo is second. But what does the other clue say?"}
+                - {place: box-jo, mark: loop, text: "A clue tells the place of Jo. Which is it?"}
+              otherwise: "Suppose Ida is first, and check both clues."
+          - stage: box
+            lines: ["Why Kai, and not Ida or Jo? Choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "No clue names Kai"
+                  feedback: "A name left out proves nothing yet. What happens if Ida is first?"
+                - text: "If Ida is first, Jo is second. But Jo is third: Ida is out"
+                  right: true
+                  feedback: "That’s it! A guess that fails still tells us something."
+                - text: "The clue with “if” says nothing here"
+                  feedback: "It does! Its second part is not so. Can its first part be so?"
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it! A guess that fails still tells us something."

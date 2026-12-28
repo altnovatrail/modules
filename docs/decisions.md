@@ -1252,6 +1252,8 @@
 
 **R78. Grade 5's lessons of the tier of rules, from `number-puzzles` to `percents`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-six lessons would pass what an entry may hold.
 
+- **Suppose it is so.** The Key's supposition is made and taken back by the options of its first and fourth steps, and the kind's own button for it stays hidden, rather than pressed by the child: so every row the child can lay has one state. Its scene of the guess leaves out the clue the case breaks, for with it no row would fill, and the statement keeps that clue. The masks' “if” is told of Esme and her mask, since the kind takes no “if” of two things. The hardest task is the goat's queue rather than the canoes', whose “if” is of the order of two names.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
 
 **R79. Grade 5's lessons of the tier of hard problems, from `enumeration` to `tournaments`, are written as those of its foundations, and each gets a bullet here by the same measure.**
