@@ -1,0 +1,356 @@
+# The lesson of the topic figure-counting of grade 5, written by hand in the form of grade 4's: the
+# Riddle on three squares in a row, a drawing of the widget kind dots, whose numbers stand beside it
+# where the ends of the lines would show the way too early; the Key, the Fork and the Box on the kind
+# cells, a grid by its lines; the four tasks of On your own, and Recognize over cards of the kind
+# cards. The step it adds is to count pairs of lines and not rectangles: two upright lines and two
+# level ones make one, so each pair is taken once and the two counts are multiplied. The child taps
+# the ends of the lines at the first step of the Key and picks an option in the tutor's panel at every
+# other; the program judges by the lines chosen or by the pick, at once and with no AI; the pen is the
+# child's own and nothing reads it. The first step paints one rectangle, for a step compares one state
+# and a rectangle drawn at will has thirty. The Key lays one grid in one place through its scenes; the
+# tables of the pairs stand at its last step alone, as before it they would list the answer. An
+# option of the Fork chooses the lines it reckons with. The scenes are those of the lesson among the
+# vectors of the kinds in the release of widgets the module pins, and modules' gate proves the key of
+# each by the kind solver.
+id: figure-counting
+title: Rectangles in a grid
+skills: [figure-counting]
+class: count-the-figures
+technique: two-lines-each-way
+for_adult:
+  idea: "Do not hunt for the rectangles: choose the lines. A rectangle in a grid is made by two upright lines and two level ones. Count the pairs of each, and multiply."
+  drawing:
+    text: "Number the lines at the top and at the side. Write the pairs of upright lines and halve what is counted twice. Do the same with the level lines, then multiply: 5 × 4 ÷ 2 = 10, 3 × 2 ÷ 2 = 3, 10 × 3 = 30."
+  ask:
+    - "Go round this rectangle with a finger. Which lines do you follow?"
+    - "How many lines are there? Did you count the edges?"
+    - "Is 1 with 3 another pair than 3 with 1?"
+    - "How many level pairs go with this upright one?"
+  mistakes:
+    - mistake: "Counts only the small squares"
+      say: "“Show me a rectangle of two squares.”"
+    - mistake: "Counts squares and not lines"
+      say: "“Is there a line at the edge too?”"
+    - mistake: "Counts each pair twice"
+      say: "“Write 1 with 3 and 3 with 1. Are they two rectangles?”"
+    - mistake: "Adds the pairs"
+      say: "“Take one upright pair. How many rectangles can you make with it?”"
+  avoid:
+    - "give the rule before the child has gone round a rectangle with a finger"
+    - "count the pairs for the child"
+    - "say the answer"
+  game: "Lay 4 pencils down and 3 across, so that they cross. One names two and two, the other shows the rectangle between them. Then find together how many pairs there are each way."
+  praise: "The way, not the answer — “You counted lines, not rectangles, and each pair once.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            points: {A: [0, 0], B: [4, 0], C: [8, 0], D: [12, 0], E: [0, 4], F: [4, 4], G: [8, 4], H: [12, 4]}
+            lines: [[A, B, C, D], [E, F, G, H], [A, E], [B, F], [C, G], [D, H]]
+            box: [3, 4, 5, 6]
+            operations: {choose: {}}
+            goal: {count: {of: rectangle}}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Ida and Tom make a light show. Their first screen has three squares in a row. A square is a rectangle too. How many rectangles are there on the screen, the large ones too?"
+            instruction: "Tap a number."
+            lines: ["Just try: there is no score here."]
+            leading_question: "Is there a rectangle of two squares? And of three?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        key_yellow:
+          scene:
+            sheet: {rows: 2, cols: 4, marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}}
+            view: flat
+            operations: {lines: {}}
+            goal: {lines_count: {of: rectangles}}
+          key: 30
+        key_upright:
+          scene:
+            sheet: {rows: 2, cols: 4}
+            view: flat
+            operations: {lines: {}}
+            goal: {lines_count: {of: upright}}
+          key: 10
+        key_level:
+          scene:
+            sheet: {rows: 2, cols: 4}
+            view: flat
+            operations: {lines: {}}
+            goal: {lines_count: {of: level}}
+          key: 3
+        key:
+          scene:
+            sheet: {rows: 2, cols: 4}
+            view: flat
+            operations: {lines: {table: true}}
+            goal: {lines_count: {of: rectangles}}
+          key: 30
+        fork:
+          scene:
+            sheet: {rows: 3, cols: 3}
+            view: flat
+            operations: {lines: {}}
+            goal: {lines_count: {of: rectangles}}
+          key: 36
+      walkthrough:
+        steps:
+          - stage: key
+            role: notice
+            statement:
+              - text: "The second screen has 2 rows of 4 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the lines round the yellow part."
+            lines: ["Each line has a circle with its number. Tap a circle, and its line is chosen. Which lines go round the yellow rectangle?"]
+            leading_question: "Run a finger round the yellow part. Which line is on each side of it?"
+            praise: "Two upright lines and two level ones. Four lines make one rectangle, and so it is with every rectangle here."
+            view: {scene: key_yellow, moves: []}
+            hint: {handle: highlight, arguments: {parts: [B2, B3, B4]}}
+            state:
+              state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4, h1, h2]}
+              wrong:
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: []}
+                  text: "Tap a circle at the top, then one at the side. Go on until the lines go round the yellow part."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4]}
+                  text: "These two upright lines are right. Which level lines go along the top and the bottom?"
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [h1, h2]}
+                  text: "These two level lines are right. Which upright lines stand on the left and on the right?"
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4, h1]}
+                  text: "One line is missing, at the bottom. The edge of the screen is a line too."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4, h2]}
+                  text: "One line is missing, along the top of the yellow part."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, h1, h2]}
+                  text: "One line is missing, on the right. The edge of the screen is a line too."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v4, h1, h2]}
+                  text: "One line is missing, on the left of the yellow part."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v3, h1, h2]}
+                  text: "One yellow square is left out on the right. The edge of the screen is a line too."
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v0, v4, h1, h2]}
+                  text: "One white square is inside, on the left. Which line stands on the left of the yellow part?"
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4, h0, h2]}
+                  text: "Now the top row is inside too. Tap line 1 at the side again to let it go. Which line goes along the top of the yellow part?"
+                - state: {marks: {B2: {color: yellow}, B3: {color: yellow}, B4: {color: yellow}}, lines: [v1, v4, h0, h1]}
+                  text: "That is the white row above. Tap line 1 at the side again to let it go. Which line goes along the bottom of the yellow part?"
+              otherwise: "Go round the yellow part side by side: left, right, top, bottom. Which line is on each side?"
+          - stage: key
+            role: try
+            statement:
+              - text: "The second screen has 2 rows of 4 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["So we need not hunt for rectangles: we can choose lines. How many upright lines are there?"]
+            leading_question: "Every square has a line on its left. What stands after the last one?"
+            view: {scene: key_upright, moves: []}
+            hint: {handle: highlight, arguments: {parts: [v0, v1]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "There are 4 squares in a row. The lines stand between them and at both edges. Count the lines."
+                - text: "5"
+                  right: true
+                  feedback: "Five lines: 4 squares in a row, and one line more than squares."
+                - text: "8"
+                  feedback: "That is all the lines together. Count only those that go down."
+          - stage: key
+            role: try
+            statement:
+              - text: "The second screen has 2 rows of 4 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["A rectangle needs two upright lines. Here is one pair, 1 and 2. How many different pairs are there?"]
+            leading_question: "Line 1 goes with 2, 3, 4 and 5. Which new pairs does line 2 make?"
+            view: {scene: key_upright, moves: [{lines: {suppose: [v0, v1]}}]}
+            hint: {handle: highlight, arguments: {parts: [v0]}}
+            fork:
+              options:
+                - text: "4"
+                  feedback: "Line 1 alone makes 4 pairs. Are there pairs without line 1?"
+                - text: "10"
+                  right: true
+                  feedback: "Each of the 5 lines goes with 4 others: 5 × 4 = 20. But 1 with 2 and 2 with 1 are one pair. So 20 ÷ 2 = 10."
+                - text: "15"
+                  feedback: "Line 1 has only 4 others to go with, not 5. Line 2 then makes 3 new pairs. Go on."
+                - text: "20"
+                  trap: true
+                  feedback: "That is 5 × 4. But 1 with 2 and 2 with 1 are the same pair. How often is each pair counted?"
+          - stage: key
+            role: try
+            statement:
+              - text: "The second screen has 2 rows of 4 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["A rectangle needs two level lines as well. How many different pairs do these lines make?"]
+            leading_question: "One pair is 1 and 2. Which others are there?"
+            view: {scene: key_level, moves: [{lines: {suppose: [h0, h1]}}]}
+            hint: {handle: highlight, arguments: {parts: [h0, h1, h2]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "Those are the lines next to each other. What about lines 1 and 3?"
+                - text: "3"
+                  right: true
+                  feedback: "Three pairs: 1 and 2, 1 and 3, 2 and 3."
+                - text: "6"
+                  trap: true
+                  feedback: "That is 3 × 2, so each pair is counted twice. Name the pairs one by one."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "The second screen has 2 rows of 4 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["Here are all the pairs. One on the left and one on the right make a rectangle. How many rectangles is that?"]
+            leading_question: "Take the pair 1–2 on the left. How many pairs on the right can go with it? And the next pair?"
+            view: {scene: key, moves: [{lines: {suppose: [v1, v3, h0, h2]}}]}
+            hint: {handle: highlight, arguments: {parts: [pairs-upright, pairs-level]}}
+            fork:
+              options:
+                - text: "8"
+                  trap: true
+                  feedback: "Those are the small squares alone. The large rectangles count too."
+                - text: "13"
+                  feedback: "That is 10 + 3. But the pair 1–2 on the left goes with all 3 pairs on the right, and so does each other pair."
+                - text: "30"
+                  right: true
+                  feedback: "Each of the 10 pairs goes with each of the 3: 10 × 3 = 30. Small or large, each rectangle is there once."
+                - text: "60"
+                  feedback: "That is 10 × 6. Look at the table on the right: how many pairs are there?"
+          - stage: fork
+            statement:
+              - text: "The third screen has 3 rows of 3 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["Three friends counted, each in another way. Whose count is right?"]
+            leading_question: "Count the pairs of upright lines first. Does each pair come once?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [v0, v1, v2, v3]}}
+            fork:
+              options:
+                - text: "9: one for each square"
+                  move: {lines: {suppose: [v0, v1, h0, h1]}}
+                  trap: true
+                  feedback: "Those are only the small ones, like this one. The large rectangles count too."
+                - text: "6 × 6 = 36"
+                  move: {lines: {suppose: [v0, v3, h0, h3]}}
+                  right: true
+                  feedback: "The 4 upright lines make 6 pairs: 3 + 2 + 1. So do the 4 level ones. Each pair goes with each: 6 × 6 = 36."
+                - text: "12 × 12 = 144"
+                  move: {lines: {suppose: [v2, v0, h1, h0]}}
+                  trap: true
+                  feedback: "That takes lines 1 and 3, and then 3 and 1 as well. It is the same pair, and the same rectangle again."
+          - stage: fork
+            statement:
+              - text: "The third screen has 3 rows of 3 squares. A square is a rectangle too. How many rectangles are there on it, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["For 144, the pair 1 with 3 and the pair 3 with 1 were taken as two. How many times is this rectangle counted there?"]
+            leading_question: "The upright pair was taken as 1, 3 and as 3, 1. And the level pair?"
+            view: {scene: fork, moves: [{lines: {suppose: [v0, v2, h0, h1]}}]}
+            hint: {handle: highlight, arguments: {parts: [h0, h1]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "That is the upright pair, taken both ways. The level pair was taken both ways too."
+                - text: "4"
+                  right: true
+                  feedback: "Two orders for the upright pair and two for the level one: 2 × 2 = 4. And 144 ÷ 4 = 36."
+                - text: "12"
+                  feedback: "12 is for all the upright lines: 4 × 3. Look at this one rectangle only."
+  - task: figure-counting-cells-sheet-of-stamps
+  - task: figure-counting-cells-misty-window
+  - task: figure-counting-cells-trellis-ribbon
+  - task: figure-counting-cells-wall-lamp
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: patterns, label: The row of the steps}, {id: figure-counting, label: Rectangles in a grid}, {id: enumeration, label: Place by place}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Each square of dots is larger. How many dots has the tenth?", signs: {class: patterns}}
+                  - {id: th1, text: "How many squares are there in a net, small and large?", signs: {class: figure-counting}}
+                  - {id: th2, text: "Four friends choose a captain and a helper. In how many ways?", signs: {class: enumeration}}
+            choose: {}
+            goal: {signs: {sign: class, is: figure-counting}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for a drawing of lines, and shapes to count in it."
+            praise: "Yes! A drawing of lines, and all its shapes to count, small and large."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one asks how a figure grows from step to step — it is “The row of the steps”."}
+                - {state: {chosen: [th2]}, text: "That one chooses people, and who is captain matters — it is “Place by place”."}
+              otherwise: "Look again: which one has a drawing of lines, and shapes to count in it?"
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet: {rows: 1, cols: 3}
+            view: flat
+            operations: {lines: {}}
+            goal: {lines_count: {of: rectangles}}
+          key: 6
+        reasons:
+          scene:
+            sheet: {rows: 1, cols: 3}
+            view: flat
+            operations: {lines: {table: true}}
+            goal: {lines_count: {of: rectangles}}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Ida and Tom make a light show. Their first screen has three squares in a row. A square is a rectangle too. How many rectangles are there on the screen, the large ones too?"
+            instruction: "Choose the number in the tutor’s panel."
+            lines: ["The first screen again! Now you can choose its lines. How many rectangles are there?"]
+            leading_question: "How many pairs do the 4 upright lines make? And the 2 level ones?"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [v0, v1, v2, v3]}}
+            fork:
+              options:
+                - text: "3"
+                  trap: true
+                  feedback: "Those are the squares alone. The large rectangles count too."
+                - text: "5"
+                  feedback: "One is missing. Is the whole screen a rectangle too?"
+                - text: "6"
+                  right: true
+                  feedback: "Yes, 6! Now say how you know that none is missing."
+                - text: "12"
+                  trap: true
+                  feedback: "That is 4 × 3. But 1 with 2 and 2 with 1 are the same pair of lines."
+          - stage: box
+            lines: ["Why 6? Tell your grown-up, or choose the reason."]
+            view: {scene: reasons, moves: [{lines: {suppose: [v0, v3, h0, h1]}}]}
+            fork:
+              options:
+                - text: "3 squares, each counted twice: 3 × 2"
+                  trap: true
+                  feedback: "Each rectangle is counted once, and there are large ones too. What makes one rectangle?"
+                - text: "4 upright lines and 2 level ones: 4 + 2"
+                  feedback: "That is how many lines there are. How many of them make one rectangle?"
+                - text: "6 pairs of upright lines, 1 pair of level ones: 6 × 1"
+                  right: true
+                  feedback: "That’s it: choose two lines each way, and no rectangle is lost or counted twice."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: choose two lines each way, and no rectangle is lost or counted twice."
