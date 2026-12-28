@@ -66,7 +66,7 @@ the dictionary lacks goes into your topic's `terms`.
   `node_modules/@altnovatrail/picture-kit/lib/names.js`: Tom is «Том», Noor «Нура», Pib «Пиб». Use
   them, declined as Russian declines them: «Том», «Тома», «Тому», «с Томом». A picture draws the
   same name, so a child reads one name in the task and in its picture.
-- The kinds of creatures are common nouns: a small letter in a sentence — «пибы», «зопы» — and a
+- The kinds of creatures are common nouns: a small letter in a sentence — «пибы», «зебы» — and a
   capital where a sentence begins.
 - Relatives and historical names are translated as words: Gran «бабушка», Dad «папа».
 

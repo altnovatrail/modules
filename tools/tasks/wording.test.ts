@@ -73,7 +73,7 @@ test("each rule finds its fault", () => {
     "translation.length",
   ]);
   assert.deepEqual(rules("Tom counts.", "Пётр считает."), ["translation.names"]);
-  assert.deepEqual(rules("Two Pibs sing.", "Две зопы поют."), ["translation.names"]);
+  assert.deepEqual(rules("Two Pibs sing.", "Две зебы поют."), ["translation.names"]);
   assert.deepEqual(rules("Dot paper: two bags.", "Бумага: два мешка."), []);
   assert.deepEqual(rules("Dot has two bags.", "У Тома два мешка."), ["translation.names"]);
   assert.deepEqual(rules("Jun", "Июн"), []);
