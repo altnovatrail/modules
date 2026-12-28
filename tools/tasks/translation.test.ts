@@ -211,6 +211,24 @@ test("a picture that writes words of its own is drawn again in the language, at 
   assert.ok((value.statement[1]?.width ?? 0) > 0);
 });
 
+test("a kind of scene words a text in its own way, and every other kind as the module does", async () => {
+  const w = await walks();
+  const drawnAs = (words: Speech) => {
+    const task = sourceTask({
+      id: "farm",
+      scene: { kind: "groups", groups: [{ holder: "fence", label: "Farm", items: [] }] },
+      question: { ask: "heaviest" },
+    });
+    const placed = { task, file: "topics/balance.tasks.json" };
+    return translateTask(placed, pearApple(), "m", "grade-1", words, w);
+  };
+  const { yaml, pictures } = drawnAs({ ...speech, scenes: { groups: { Farm: "Фермы" } } });
+  assert.match(pictures[0]?.svg ?? "", /Фермы/);
+  assert.match(yaml, /Фермы/);
+  const other = drawnAs({ ...speech, scenes: { clock: { Farm: "Фермы" } } });
+  assert.match(other.pictures[0]?.svg ?? "", /Ферма/);
+});
+
 test("the files written by hand are copied with a header, and their topic is their first skill", (t) => {
   const source = temporary(t);
   const module = temporary(t);

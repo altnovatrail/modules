@@ -216,8 +216,10 @@ test("pictures.json names the sheet every task's pictures are drawn for, and not
   writeFileSync(file, '{ "sheet": "narrow" }');
   assert.equal(readSource(source).tasks[0]!.sheet, "narrow");
   assert.equal(loadPool(source, module).entries[0]!.sheet, "narrow");
+  writeFileSync(file, '{ "sheet": "phone" }');
+  assert.equal(readSource(source).tasks[0]!.sheet, "phone");
   for (const wrong of [
-    '{ "sheet": "phone" }',
+    '{ "sheet": "poster" }',
     '{ "sheet": "wide", "zoom": 3 }',
     "{}",
     "null",
@@ -226,7 +228,7 @@ test("pictures.json names the sheet every task's pictures are drawn for, and not
     writeFileSync(file, wrong);
     assert.equal(
       refused(source),
-      "pictures.json: must hold sheet alone, one of wide, narrow",
+      "pictures.json: must hold sheet alone, one of wide, narrow, phone",
       wrong,
     );
     assert.throws(() => loadPool(source, module), SourceError);

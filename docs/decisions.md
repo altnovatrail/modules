@@ -976,13 +976,13 @@
 
 ## The sheet of a module's pictures
 
-**R65. A source names the sheet its pictures are drawn for in `pictures.json`, one for the module; without it the sheet is wide.** `olympiad-tasks-3` is drawn for the narrow one, a phone's.
+**R65. A source names the sheet its pictures are drawn for in `pictures.json`, one for the module; without it the sheet is wide.** `olympiad-tasks-3` and `olympiad-tasks-4` are drawn for the narrow one, `olympiad-tasks-5` for the phone's, whose words are no less than 9 px in the paper of a statement.
 
-— *Why:* a change of the sheet changes no task's text or digest, so verdicts and AI gates hold, and grades 1 and 2 keep their bytes.
+— *Why:* a change of the sheet changes no task's text or digest, so verdicts and AI gates hold, and the grades released keep their bytes.
 
-— *Rejected:* the sheet in each scene, which makes each task another task and voids its gates.
+— *Rejected:* the narrow sheet for grade 5 too, whose bars, rectangles and graphs came to 6 or 7 px on a phone with numbers that stand nowhere else; the sheet in each scene, which makes each task another task and voids its gates.
 
-— *Consequence:* `tools/tasks/`; `sources/olympiad-tasks-3/pictures.json`; `docs/architecture.md`.
+— *Consequence:* `tools/tasks/`; `sources/*/pictures.json`; `docs/architecture.md`.
 
 ## CI's checks of the modules
 

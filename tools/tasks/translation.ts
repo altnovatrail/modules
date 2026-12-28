@@ -156,6 +156,7 @@ export type Terms = { base: string[]; words: string[]; except?: string[] }[];
 export type Dictionary = {
   phrases: Record<string, string>;
   pictures: Record<string, string>;
+  scenes?: Record<string, Record<string, string>>;
   terms: Terms;
   limits: { ratio: number; slack: number };
 };
@@ -432,6 +433,7 @@ export function translationFiles(
   const speech: Speech = {
     lang: lang as Speech["lang"],
     texts: dictionary.pictures,
+    ...(dictionary.scenes && { scenes: dictionary.scenes }),
     phrases: dictionary.phrases,
   };
   const source = readSource(sourceFolder);
