@@ -564,22 +564,22 @@
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "57a204aa837217aec7f0e674b72fe74bc30e2601475ff6a4da95e2c0caa96bb0",
-        "note": "the simpler case's answer: 13"
+        "digest": "bad84bfc7fe01cb65314d63f3875526ed71b57c9a02431583f18e71217b2e6b3",
+        "note": "the simpler case's answer: 13; 2728 comes from leaving out the last number alone; both ends left out give 2726. The words of that option name both ends, which still sends the child to the right place."
       },
       "blind": {
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "57a204aa837217aec7f0e674b72fe74bc30e2601475ff6a4da95e2c0caa96bb0",
-        "note": "chose C, the key is C: 96 to 99 give 8 digits, 100 to 999 give 2700, 1000 to 1005 give 24: 2732.; reading: ok"
+        "digest": "bad84bfc7fe01cb65314d63f3875526ed71b57c9a02431583f18e71217b2e6b3",
+        "note": "chose C, the key is C: 96 to 99 give 4 x 2 = 8 digits, 100 to 999 give 900 x 3 = 2700, 1000 to 1005 give 6 x 4 = 24; together 2732.; reading: ok"
       },
       "originality": {
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "57a204aa837217aec7f0e674b72fe74bc30e2601475ff6a4da95e2c0caa96bb0",
-        "note": "original; tone: ok; Counting the digits of numbers in a row is a common type; the lids and the row from 96 to 1005, over three lengths, are its own."
+        "digest": "bad84bfc7fe01cb65314d63f3875526ed71b57c9a02431583f18e71217b2e6b3",
+        "note": "original; tone: ok; Counting the digits of numbers in a row is a common type; the lids and the row from 96 to 1005, over three lengths, are its own. Nearest is grade 4's balcony seats, 85 to 240, over two lengths."
       }
     }
   },
@@ -1329,7 +1329,7 @@
     "id": "digits-planetarium-counts-down",
     "topic": "digits",
     "difficulty": 3,
-    "statement": "People wait for the star show in a planetarium. A big screen counts down the seconds, one by one, until the show begins. At this moment it shows 8012, a number with four different digits. Which number with four different digits comes next on the screen?",
+    "statement": "A big screen in a planetarium counts down the seconds, one by one, until the evening show. Each time the number is odd and its four digits are all different, a small star lights up on the ceiling. Now the screen shows 8012. At which number does the next star light up?",
     "show_picture": false,
     "question": {
       "ask": "largest-number"
@@ -1340,36 +1340,40 @@
       "keep": [
         {
           "different": true
+        },
+        {
+          "parity": "odd"
         }
       ]
     },
     "facts": [
       "The screen counts down by 1 each second.",
       "It shows 8012 now.",
+      "The number must be odd.",
       "The four digits must all be different."
     ],
     "options": [
       {
-        "number": 8010
+        "number": 7986
       },
       {
         "number": 7987
       },
       {
-        "number": 7896
-      },
-      {
-        "number": 7986
+        "number": 7895
       },
       {
         "number": 7985
+      },
+      {
+        "number": 7983
       }
     ],
     "key": 3,
     "traps": [
       {
         "trap": "ignored-condition",
-        "text": "Does a digit stand there twice?"
+        "text": "Is this number odd?"
       },
       {
         "trap": "ignored-condition",
@@ -1382,10 +1386,10 @@
       null,
       {
         "trap": "missed-case",
-        "text": "Is there a larger digit for the ones?"
+        "text": "Is there a larger odd digit still free?"
       }
     ],
-    "solution": "The numbers get smaller, so look for the largest one below 8012 that fits. 8011 has two 1s, and 8010 has two 0s. All the numbers from 8009 down to 8000 have at least two 0s. So the first digit must be 7. Now each other place takes the largest digit that is not used yet: 9 in the hundreds and 8 in the tens. In the ones, 9, 8 and 7 are used, so 6 is the largest. The screen shows 7986 then.",
+    "solution": "The numbers get smaller, so look for the largest one below 8012 that keeps both rules. 8011 has two 1s, and 8010 has two 0s. All the numbers from 8009 down to 8000 have at least two 0s. So the first digit must be 7. The hundreds take the largest digit that is not used yet, 9. The tens take the next one, 8. The digit for the ones must be odd and not used yet. 9 and 7 are used, so the largest one left is 5. The next star lights up at 7985.",
     "solution_scene": {
       "kind": "bits",
       "look": "cards",
@@ -1400,19 +1404,19 @@
           "value": 8
         },
         {
-          "value": 6
+          "value": 5
         }
       ]
     },
-    "unknown": "The next number on the screen with four different digits.",
+    "unknown": "The number on the screen when the next star lights up.",
     "leading_question": "Which numbers does the screen show just after 8012?",
-    "simpler_case": "A toy rocket counts down one by one. It shows 201, a number with three different digits. What is the next number it shows with three different digits?",
+    "simpler_case": "A toy rocket counts down one by one, and now it shows 300. It beeps at each odd number with three different digits. At which number does it beep next?",
     "techniques": [
       "first-place-first"
     ],
     "leak_phrases": [
-      "7986",
-      "7, 9, 8 and 6"
+      "7985",
+      "7, 9, 8 and 5"
     ],
     "made": {
       "agent": "claude-opus-5-6",
@@ -1425,22 +1429,22 @@
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "d87e33811c149bc1722af0ea770a1554fb9c7e7457e2cc895bda4870948d6f3b",
-        "note": "the simpler case's answer: 198"
+        "digest": "933cba6956e709909cf42d485020a407722285972ada18a3e255266f14190a3d",
+        "note": "the simpler case's answer: 297"
       },
       "blind": {
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "d87e33811c149bc1722af0ea770a1554fb9c7e7457e2cc895bda4870948d6f3b",
-        "note": "chose D, the key is D: From 8011 down to 8000 a digit repeats; in the 7900s the largest with different digits is 7986.; reading: ok"
+        "digest": "933cba6956e709909cf42d485020a407722285972ada18a3e255266f14190a3d",
+        "note": "chose D, the key is D: Counting down from 8012: 8011 repeats 1, 8009 to 8001 repeat 0, 7999 to 7991 repeat 9, 7989 repeats 9, 7987 repeats 7; 7985 is odd and its digits 7, 9, 8, 5 are all different.; reading: ok"
       },
       "originality": {
         "passed": true,
         "agent": "claude-opus-5-6",
         "date": "2026-12-28",
-        "digest": "d87e33811c149bc1722af0ea770a1554fb9c7e7457e2cc895bda4870948d6f3b",
-        "note": "original; tone: ok; The next number with all digits different is a common type; here it counts down, from 8012. The topic's mill wheel counts up from another number."
+        "digest": "933cba6956e709909cf42d485020a407722285972ada18a3e255266f14190a3d",
+        "note": "original; tone: ok; The nearest number with all digits different is a common type; the countdown, the star that lights up, 8012 and the rule of odd are its own. Nearest is the topic's mill wheel, which counts up with one rule: here the count goes down, the largest digits are taken and the last must be odd."
       }
     }
   },
