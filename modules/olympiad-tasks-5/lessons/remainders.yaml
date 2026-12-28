@@ -1,0 +1,309 @@
+# The lesson of the topic remainders of grade 5, written by hand in the form of grade 4's: the Riddle
+# a choice among three friends on the widget kind cards; the Key, the Fork and the Box on the kind
+# cycle, a ring of as many places as one divides by; the four tasks of On your own, on bare rings and
+# a bare week; and Recognize over cards of tasks. Nobody tells the numbers, only what each leaves
+# over: a remainder is a jump round the ring, a full group goes once round and changes nothing, and
+# the place where the count stops is the answer. The Key adds two remainders, then multiplies them,
+# and ends with real numbers to check on. The state keeps the order of the jumps, and a step expects
+# one state alone, so the first jump of a sum is laid by the step's view; no praise of a step of
+# jumps names the place they stop at, for the step after it asks for it. In the Fork each option is
+# the widget's supposition: the ring lays all three remainders beside the number tried. The program
+# judges each step by the widget's state, by the rings or by the option picked, at once and with no
+# AI; the pen is the child's own and nothing reads it. The scenes are those of the lesson among the
+# vectors of the kinds in the release of widgets the module pins, and modules' gate proves the key
+# of each by its kind solver.
+id: remainders
+title: The remainder is enough
+skills: [remainders]
+class: count-what-is-left
+technique: work-with-rests
+for_adult:
+  idea: "When only what is left over is asked, the numbers themselves are not needed: the remainder can stand in place of each. Full nines stay full, however many there are. Add or multiply the remainders, then divide once more, for a remainder is always smaller than the number one divides by."
+  drawing:
+    text: "A ring with as many places as you divide by, numbered from 0. Each number is a jump by its remainder. Write the same in numbers beside it: 7 + 5 = 12, and 12 is one nine and 3."
+  ask:
+    - "Do we need to know how many there were?"
+    - "What is left over from each number?"
+    - "Is that enough for one more full group?"
+    - "Can so many be left over?"
+  mistakes:
+    - mistake: "Adds the remainders and stops, 7 + 5 = 12"
+      say: "“Is there still a nine in 12?”"
+    - mistake: "Gives the number of full groups"
+      say: "“Those are groups. What lies beside them?”"
+    - mistake: "Forgets one of the numbers"
+      say: "“Are all the remainders on the ring?”"
+    - mistake: "Tries to find the numbers themselves"
+      say: "“Does the task ask that?”"
+  avoid:
+    - "teach the word “modulo” or its sign"
+    - "multiply the large numbers for the child"
+    - "say how many times to take away"
+  game: "Each of you takes a handful of buttons and lays them out in fives. Say aloud only what is left over. Guess what will be left when both handfuls are mixed. Then mix them and see. Next time lay them out in sixes."
+  praise: "The way, not the answer — “You needed only the remainders, never the large numbers.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: opinion
+                values: [{id: whole, label: One more full bag}, {id: less, label: Fewer than a bag}, {id: unknown, label: Nobody can tell}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: ana, text: "Ana: “7. That is 4 and 3 together.”", signs: {says: whole}}
+                  - {id: zoe, text: "Zoe: “2, however many there were.”", signs: {says: less}}
+                  - {id: ben, text: "Ben: “Nobody can tell. We don’t know how many there were.”", signs: {says: unknown}}
+            choose: {}
+            goal: {signs: {sign: says, is: less}}
+          key: [zoe]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Emil packs walnuts into bags of 5. The first basket leaves 4 over, the second 3. How many are left over if he mixes both baskets first?"
+            instruction: "Tap the friend you agree with."
+            lines: ["Emil never tells how many walnuts he had. Which friend is right? Just guess — there is no score."]
+            leading_question: "Do full bags ever have to be opened again?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        key_sum:
+          scene:
+            ring: {places: 9}
+            operations: {jump: {by: [7, 5], within: 2}}
+            goal: {rest: {jumps: [{by: 7}, {by: 5}]}}
+          key: 3
+        key_product:
+          scene:
+            ring: {places: 9}
+            operations: {jump: {by: [7], within: 5}}
+            goal: {rest: {jumps: [{by: 7, times: 5}]}}
+          key: 8
+        fork:
+          scene:
+            ring: {places: 8}
+            operations: {jump: {by: [7, 4, 2], within: 3}, suppose: {}}
+            goal: {rest: {jumps: [{by: 7}, {by: 4}, {by: 2}]}}
+          key: 5
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: "Divided by 9, one number leaves a remainder of 7, and another a remainder of 5. What remainder does their sum leave? And their product?"
+            instruction: "Jump on by the second remainder."
+            lines: ["We do not know the numbers, only their remainders. The ring has 9 places, so a full nine goes once round. The jump of 7 is laid: add the second number."]
+            leading_question: "The first number stops here. How much does the second one leave over?"
+            praise: "On the way from 7 the count passed 0: one more nine is full."
+            view: {scene: key_sum, moves: [{jump: {by: 7}}]}
+            hint: {handle: highlight, arguments: {parts: [place-7]}}
+            state:
+              state: {jumps: [7, 5]}
+              wrong:
+                - {state: {jumps: [7]}, text: "Press one of the two buttons: the jump is laid on the ring."}
+                - {state: {jumps: [7, 7]}, text: "That is the first number again. The second leaves another remainder. Undo the jump."}
+              otherwise: "One jump is needed: the second remainder."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Divided by 9, one number leaves a remainder of 7, and another a remainder of 5. What remainder does their sum leave? And their product?"
+            instruction: "What does the sum leave?"
+            lines: ["Both remainders are on the ring. So what does the sum leave?"]
+            leading_question: "Count 5 on from 7: 8, 0, 1, 2, 3. What does passing 0 tell you?"
+            view: {scene: key_sum, moves: [{jump: {by: 7}}, {jump: {by: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [place-0]}}
+            fork:
+              options:
+                - text: "12"
+                  trap: true
+                  feedback: "12 still holds a whole nine. By 9 a remainder is always less than 9."
+                - text: "3"
+                  right: true
+                  feedback: "3! 7 + 5 = 12, and that is one nine and 3 more."
+                - text: "1"
+                  feedback: "That is the one new nine. We want what is left over beside it."
+          - stage: key
+            role: try
+            statement:
+              - text: "Divided by 9, one number leaves a remainder of 7, and another a remainder of 5. What remainder does their sum leave? And their product?"
+            instruction: "Make 5 jumps of 7."
+            lines: ["Now the product. The second number tells how many jumps of 7 to make. Every 9 of them end at 0 again, so forget those. 5 jumps are left."]
+            leading_question: "Each jump fills a box under the ring. How many boxes are still empty?"
+            praise: "All five jumps are laid. On the way the count passed 0 three times: three nines are full."
+            view: {scene: key_product, moves: []}
+            hint: {handle: highlight, arguments: {parts: [jumps]}}
+            state:
+              state: {jumps: [7, 7, 7, 7, 7]}
+              wrong:
+                - {state: {jumps: []}, text: "Press +7: each press is one jump."}
+              otherwise: "There are too few jumps yet. Fill all the boxes under the ring."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Divided by 9, one number leaves a remainder of 7, and another a remainder of 5. What remainder does their sum leave? And their product?"
+            instruction: "What does the product leave?"
+            lines: ["The numbers are still a secret, yet you can tell. What does the product leave?"]
+            leading_question: "7 × 5 = 35. How much is left when you take the whole nines off?"
+            view: {scene: key_product, moves: [{jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}]}
+            hint: {handle: highlight, arguments: {parts: [jumps]}}
+            fork:
+              options:
+                - text: "8"
+                  right: true
+                  feedback: "8! 7 × 5 = 35, and that is three nines and 8 more."
+                - text: "35"
+                  trap: true
+                  feedback: "35 still holds whole nines. Take them off."
+                - text: "3"
+                  feedback: "3 is what the sum leaves. Now the numbers are multiplied."
+          - stage: key
+            role: record
+            statement:
+              - text: "Divided by 9, one number leaves a remainder of 7, and another a remainder of 5. What remainder does their sum leave? And their product?"
+            instruction: "Which two numbers fit?"
+            lines: ["Let’s test it on real numbers. One must leave 7, the other 5."]
+            leading_question: "Take one whole nine and add the remainder to it."
+            view: {scene: key_product, moves: [{jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}, {jump: {by: 7}}]}
+            fork:
+              options:
+                - text: "16 and 15"
+                  feedback: "16 is right. But 15 is one nine and 6 more, and we need 5."
+                - text: "15 and 14"
+                  feedback: "14 is right. But 15 is one nine and 6 more, and we need 7."
+                - text: "16 and 14"
+                  right: true
+                  feedback: "Yes! 16 + 14 = 30: 3 nines and 3. 16 × 14 = 224: 24 nines and 8."
+          - stage: fork
+            statement:
+              - text: "Rolls go on trays of 8. From three batches 7, 4 and 2 rolls are left over. Then the rolls of all three batches are put on trays together. How many are left over now?"
+            instruction: "How many rolls are left over?"
+            lines: ["Try an answer: the ring lays all three remainders beside it."]
+            leading_question: "A full tray goes once round to 0. Can 8 rolls or more be left over?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-0]}}
+            fork:
+              options:
+                - text: "13 rolls"
+                  move: {suppose: {answer: 13}}
+                  trap: true
+                  feedback: "There is no 13 on the ring: 8 of these rolls fill one more tray."
+                - text: "5 rolls"
+                  move: {suppose: {answer: 5}}
+                  right: true
+                  feedback: "Yes! 7 + 4 + 2 = 13: one more full tray, and 5 rolls."
+                - text: "1 roll"
+                  move: {suppose: {answer: 1}}
+                  feedback: "One is the new full tray. The question is about the rolls left beside it."
+          - stage: fork
+            statement:
+              - text: "Rolls go on trays of 8. From three batches 7, 4 and 2 rolls are left over. Then the rolls of all three batches are put on trays together. How many are left over now?"
+            instruction: "How many more fill the last tray?"
+            lines: ["5 rolls lie on the last tray. How many more make it full?"]
+            leading_question: "The count stands at 5, and a full tray ends at 0. How many places is it to go?"
+            view: {scene: fork, moves: [{jump: {by: 7}}, {jump: {by: 4}}, {jump: {by: 2}}]}
+            hint: {handle: highlight, arguments: {parts: [place-5, place-0]}}
+            fork:
+              options:
+                - text: "3"
+                  right: true
+                  feedback: "3! 5 and 3 more are 8: a full tray, and nothing is left over."
+                - text: "5"
+                  feedback: "5 rolls lie there already. How many are missing?"
+                - text: "8"
+                  feedback: "8 is a whole tray. But some rolls lie on it already."
+  - task: remainders-cycle-puppet-theatre-benches
+  - task: remainders-cycle-chairs-after-the-concert
+  - task: remainders-cycle-weather-station-in-the-ice
+  - task: remainders-cycle-glass-tiles-for-a-wall
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: squares-and-powers, label: The last digit}, {id: remainders, label: The remainder is enough}, {id: gcd-lcm, label: What two numbers share}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Twenty threes are multiplied: 3 × 3 × 3 and on. What is the last digit?", signs: {class: squares-and-powers}}
+                  - {id: th1, text: "Chairs in rows of 6: 5 red ones are left over, and 4 blue ones. All together in rows of 6: how many are left over?", signs: {class: remainders}}
+                  - {id: th2, text: "One bus comes every 12 minutes, another every 18. Both are here now. When are both here again?", signs: {class: gcd-lcm}}
+                  - {id: th3, text: "A ship leaves on a Tuesday for 20 trips of 15 days, with no stop. On which weekday does it end?", signs: {class: remainders}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: remainders}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both. No need to solve them."
+            lines: ["Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."]
+            leading_question: "In which tasks are the numbers themselves not needed, but what each leaves over?"
+            praise: "Yes! In both, only what is left over counts."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There the digits at the end go round and round — it is “The last digit”."}
+                - {place: th2, mark: loop, text: "There two buses meet again — it is “What two numbers share”."}
+                - {place: th1, mark: none, text: "There are two such tasks. Look for one more where only what is left over counts."}
+                - {place: th3, mark: none, text: "There are two such tasks. Look for one more where only what is left over counts."}
+              otherwise: "Look for what is left over from each number."
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            ring: {places: 5}
+            operations: {jump: {by: [4, 3], within: 2}}
+            goal: {rest: {jumps: [{by: 4}, {by: 3}]}}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Emil packs walnuts into bags of 5. The first basket leaves 4 over, the second 3. How many are left over if he mixes both baskets first?"
+            instruction: "Now add the second basket."
+            lines: ["The walnuts again! The ring has 5 places, and the first basket’s 4 are laid. Now you know the way."]
+            leading_question: "The first basket stops here. How many walnuts does the second one leave?"
+            praise: "2! 4 + 3 = 7 walnuts: one more full bag, and 2."
+            view: {scene: box, moves: [{jump: {by: 4}}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            state:
+              state: {jumps: [4, 3]}
+              wrong:
+                - {state: {jumps: [4]}, text: "Press one of the two buttons: the jump is laid on the ring."}
+                - {state: {jumps: [4, 4]}, text: "That is the first basket again. The second leaves another number. Undo the jump."}
+              otherwise: "One jump is needed: the second basket."
+          - stage: box
+            lines: ["Why 2, though nobody said how many walnuts there were? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{jump: {by: 4}}, {jump: {by: 3}}]}
+            fork:
+              options:
+                - text: "4 and 3 make 7."
+                  trap: true
+                  feedback: "Yes, but 7 walnuts fill one more bag of 5. So 7 cannot be left over."
+                - text: "Full bags stay full. Only the leftovers are packed again."
+                  right: true
+                  feedback: "That’s it: take the remainder in place of each number, and divide once more."
+                - text: "One more bag gets full."
+                  feedback: "It does. But why may we forget all the other bags?"
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: take the remainder in place of each number, and divide once more."
