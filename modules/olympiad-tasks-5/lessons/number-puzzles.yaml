@@ -1,0 +1,379 @@
+# The lesson of the topic number-puzzles of grade 5, written by hand in the form of grade 4's: the Riddle,
+# the Key and the Box on a triangle of six circles and the Fork on a cross, all of the widget kind sums,
+# whose lines are said only to be equal, the four tasks of On your own, and Recognize over cards of the
+# kind cards. The step it adds is that nobody tells what a line makes: the largest cards go where they
+# count twice, the lines share the whole, and what is left must fit; a bound is half of the answer, and
+# the finished triangle is the other half. The child picks a number in the tutor's panel, rings circles
+# and cards by taps, fills three circles by the widget's own taps — a circle, then a card —, and sees a
+# card tried on the cross; the program judges each step by its expected marks, by the widget's state or
+# by the option picked, at once and with no AI; the pen is the child's own and nothing reads it. The
+# Key's third step rings the three cards and does not lay them, for they go in the corners in any order;
+# its fourth step opens a second scene with them laid, the circles where they were, where one laying is
+# left, so that its last step can expect a state. Its first step shows the cards though the third rings
+# them: the child adds them up there. The panel writes the sum of a full side at its end. The scenes of
+# sums are those of the lesson among the vectors of the kind in the release of widgets the module pins,
+# and modules' gate proves the key of each scene by its kind solver.
+id: number-puzzles
+title: "Lines that are equal"
+skills: [number-puzzles]
+class: fill-the-figure
+technique: all-against-lines
+for_adult:
+  idea: "Nobody tells what a side makes, only that all the sides are equal. A corner card counts on two sides, so the largest cards go in the corners. The sides together make all the cards and the corners once more. Share that among the sides: no side can make more. Then lay the cards: only a finished triangle shows that a side can really make it."
+  drawing:
+    text: "Draw a triangle of six circles and put 5, 6 and 7 in the corners. The cards 2 to 7 make 27, and the corners once more 18: 45 for three sides, 15 for each. Then lay 4, 2 and 3 between them."
+  ask:
+    - "On how many sides is this circle?"
+    - "Can the sides share that equally?"
+    - "Do the cards that are left really fit?"
+  mistakes:
+    - mistake: "Shares the cards by the sides: 27 ÷ 3 = 9"
+      say: "“On how many sides is a corner?”"
+    - mistake: "Stops half-way, at 18 for the corners or 45 for the three sides"
+      say: "“What does the question ask?”"
+    - mistake: "Puts the largest card in the middle of the cross and is content: 20 + 7 = 27"
+      say: "“Can two lines share that equally?”"
+    - mistake: "Names 15 and lays no cards"
+      say: "“Show me such a triangle.”"
+    - mistake: "Makes one side right and stops"
+      say: "“And the other sides?”"
+  avoid:
+    - "lay a card for the child"
+    - "say which cards go in the corners"
+    - "say the answer"
+  game: "Write the numbers 1 to 5 on scraps of paper and lay a cross, three in the row and three in the column. Both lines must make the same. Who makes the largest sum, and who the smallest? It is 10 with the 5 in the middle, and 8 with the 1."
+  praise: "The way, not the answer — “You didn’t stop at the number: you showed it with the cards.”"
+segments:
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            magic:
+              shape: triangle
+              slots: [1, "?", 2, null, 3, null]
+              equal: true
+            box: [4, 5, 6]
+            once: true
+            goal: {value: slot-2}
+          key: 6
+        key:
+          scene:
+            magic:
+              shape: triangle
+              slots: [null, null, null, null, null, null]
+              equal: true
+            box: [2, 3, 4, 5, 6, 7]
+            once: true
+            choose: false
+            goal: {largest: true}
+          key: 15
+        fit:
+          scene:
+            magic:
+              shape: triangle
+              slots: [5, null, 6, null, 7, null]
+              equal: true
+            box: [2, 3, 4]
+            once: true
+            choose: false
+            goal: {largest: true}
+          key: 15
+        fork:
+          scene:
+            magic:
+              shape: cross
+              slots: [null, null, "?", null, null]
+              equal: true
+            box: [1, 3, 4, 5, 7]
+            once: true
+            goal: {value: slot-3}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "The corners of a triangle hold 1, 2 and 3. The cards 4, 5 and 6 go between them. All three sides make the same. Which card goes in the circle with the question mark?"
+            instruction: "Tap a card for the question mark."
+            lines: ["Nobody tells us what a side makes, only that all three make the same. Which card goes between 1 and 2? Just guess — there is no score for this one."]
+            leading_question: "Look at the corners of this side. Are they small or large?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-1, slot-3]}}
+          - stage: key
+            role: record
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Add up the cards and pick the number."
+            lines: ["Every card goes in one circle. How much do all six cards make together?"]
+            leading_question: "Add them in pairs: 2 and 7, 3 and 6, 4 and 5. How much is each pair?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            fork:
+              options:
+                - text: "9"
+                  feedback: "9 is one pair, 2 and 7. How many such pairs are there?"
+                - text: "21"
+                  feedback: "21 is the cards 1 to 6. Here they go from 2 to 7."
+                - text: "27"
+                  right: true
+                  feedback: "27! 2 and 7, 3 and 6, 4 and 5 — three pairs of 9."
+                - text: "36"
+                  feedback: "36 is four pairs of 9. Six cards make only three pairs."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Tap every circle that is on two sides."
+            lines: ["We don’t know yet what a side makes. But some circles are on two sides at once. Which ones?"]
+            leading_question: "Trace the right side, then the bottom side. Which circle do you meet twice?"
+            praise: "Yes — the three corners. A card in a corner counts on two sides."
+            view: {scene: key, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [line-right]}}
+            marks:
+              tap: loop
+              tap_on: [slot-1, slot-2, slot-3, slot-4, slot-5, slot-6]
+              places:
+                - {place: slot-1, mark: loop}
+                - {place: slot-3, mark: loop}
+                - {place: slot-5, mark: loop}
+              wrong:
+                - {place: slot-2, mark: loop, text: "That circle is only on the right side. Which circles are on two sides?"}
+                - {place: slot-4, mark: loop, text: "That circle is only on the bottom side. Which circles are on two sides?"}
+                - {place: slot-6, mark: loop, text: "That circle is only on the left side. Which circles are on two sides?"}
+              otherwise: "There are more circles like that. Where do two sides meet?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Tap the three cards for the corners."
+            lines: ["A card in a corner counts on two sides. We want each side to make as much as it can. Which three cards go in the corners?"]
+            leading_question: "A corner card counts twice. Is a small card better there, or a large one?"
+            praise: "5, 6 and 7! The largest cards go where they count twice."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [box]}}
+            marks:
+              tap: loop
+              tap_on: [box-2, box-3, box-4, box-5, box-6, box-7]
+              places:
+                - {place: slot-1, mark: loop}
+                - {place: slot-3, mark: loop}
+                - {place: slot-5, mark: loop}
+                - {place: box-5, mark: loop}
+                - {place: box-6, mark: loop}
+                - {place: box-7, mark: loop}
+              wrong:
+                - {place: box-2, mark: loop, text: "2 is the smallest card, and a corner counts it twice. Which cards should count twice?"}
+                - {place: box-3, mark: loop, text: "3 is a small card, and a corner counts it twice. Which cards should count twice?"}
+                - {place: box-4, mark: loop, text: "4 is larger than 2 and 3. But is there a still larger card for this corner?"}
+              otherwise: "You need three cards, one for each corner."
+          - stage: key
+            role: record
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Add up the sides and pick the number."
+            lines: ["5, 6 and 7 are in the corners, and all the cards make 27. How much do the three sides make together?"]
+            leading_question: "The cards of the corners count once more. How much do 5, 6 and 7 make?"
+            view: {scene: fit, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-1, slot-3, slot-5]}}
+            fork:
+              options:
+                - text: "18"
+                  feedback: "18 is the corner cards alone. The sides hold the other cards too."
+                - text: "27"
+                  trap: true
+                  feedback: "27 counts every card once. But 5, 6 and 7 are on two sides each."
+                - text: "45"
+                  right: true
+                  feedback: "45! All the cards make 27, and the corners come once more: 27 + 18. With other corners it would be less."
+                - text: "54"
+                  feedback: "54 counts every card twice. But the cards between the corners are on one side only."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Pick how much one side can make."
+            lines: ["The three sides make 45 at most, and they are equal. How much can a side make at most?"]
+            leading_question: "Three equal sides share 45. How much does each one get?"
+            view: {scene: fit, moves: []}
+            hint: {handle: highlight, arguments: {parts: [line-right, line-bottom, line-left]}}
+            fork:
+              options:
+                - text: "9"
+                  feedback: "9 is 27 ÷ 3. But the three sides share 45: the corners count twice."
+                - text: "15"
+                  right: true
+                  feedback: "15! No side can make more. But can it really make 15? We must still show that."
+                - text: "18"
+                  trap: true
+                  feedback: "18 is the three corner cards together. But they are not all on one side."
+          - stage: key
+            role: try
+            statement:
+              - text: "Ida lays the cards 2 to 7 in six circles. All three sides make the same. How much can a side make at most?"
+            instruction: "Tap a circle, then a card."
+            lines: ["No side can make more than 15. Now show that 15 works: lay the cards that are left."]
+            leading_question: "The right side has 5 and 6 already. How much more does it need?"
+            praise: "15, 15 and 15! Now it is sure: no side can make more, and here is a triangle that makes it."
+            view: {scene: fit, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-1, slot-3]}}
+            state:
+              state: {filled: {slot-2: 4, slot-4: 2, slot-6: 3}, chosen: null}
+              wrong:
+                - state: {filled: {}, chosen: null}
+                  text: "Tap an empty circle, then a card under the triangle."
+                - state: {filled: {slot-2: 4}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-4: 2}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-6: 3}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-2: 4, slot-4: 2}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-2: 4, slot-6: 3}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-4: 2, slot-6: 3}, chosen: null}
+                  text: "It fits so far. Now fill the other circles too."
+                - state: {filled: {slot-2: 4, slot-4: 3, slot-6: 2}, chosen: null}
+                  text: "The right side makes 15. But the bottom one makes 16, and the left one 14. Swap the 2 and the 3."
+                - state: {filled: {slot-2: 2, slot-4: 4, slot-6: 3}, chosen: null}
+                  text: "The left side makes 15. But the right one makes 13, and the bottom one 17. Swap the 2 and the 4."
+                - state: {filled: {slot-2: 3, slot-4: 2, slot-6: 4}, chosen: null}
+                  text: "The bottom side makes 15. But the right one makes 14, and the left one 16. Swap the 3 and the 4."
+              otherwise: "Each side must make 15. Look at the sums beside the full sides: which one is not 15? To change a card, tap its circle, then another card."
+          - stage: fork
+            statement:
+              - text: "Now a cross with the cards 1, 3, 4, 5 and 7. The row and the column make the same. Which card is in the middle?"
+            instruction: "Try the cards in the tutor’s panel."
+            lines: ["The middle is on both lines. Pick a card for it: it goes in, and the other cards are laid if they fit."]
+            leading_question: "All five cards make 20, and the middle one counts once more. Can two lines share that equally?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-3]}}
+            fork:
+              options:
+                - text: "4"
+                  move: {suppose: {at: slot-3, number: 4}}
+                  right: true
+                  feedback: "4 fits! The row is 3, 4 and 5, and the column 1, 4 and 7."
+                - text: "5"
+                  move: {suppose: {at: slot-3, number: 5}}
+                  feedback: "All the cards make 20, and the 5 counts once more: 25. Two lines can’t share 25 equally."
+                - text: "7"
+                  move: {suppose: {at: slot-3, number: 7}}
+                  trap: true
+                  feedback: "7 is the largest and counts twice: 20 + 7 = 27. But two lines can’t share 27 equally. Large is not enough: the cards must fit."
+          - stage: fork
+            statement:
+              - text: "Now a cross with the cards 1, 3, 4, 5 and 7. The row and the column make the same. Which card is in the middle?"
+            instruction: "Choose the reason in the tutor’s panel."
+            lines: ["4 fits, and each line makes 12. How can we tell without trying that only the 4 goes there?"]
+            leading_question: "The cards make 20. Add the middle card once more: which sum can two lines share equally?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-3]}}
+            fork:
+              options:
+                - text: "4 is in the middle of the cards"
+                  feedback: "That is luck. Take the cards 2 to 6: there the 6 fits in the middle too."
+                - text: "Only 20 + 4 can be shared by two"
+                  right: true
+                  feedback: "Yes! The middle counts once more. 21, 23, 25 and 27 can’t be shared by two lines, but 24 can."
+                - text: "7 and 5 are too large"
+                  feedback: "But 1 and 3 are small, and they don’t fit either. What counts twice here?"
+  - task: number-puzzles-sums-crabs-on-a-sand-star
+  - task: number-puzzles-sums-cups-of-a-garden-cafe
+  - task: number-puzzles-sums-jets-of-nine-fountains
+  - task: number-puzzles-sums-lamps-of-the-market-stalls
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values:
+                  - {id: number-puzzles, label: "Lines that are equal"}
+                  - {id: shape-sums, label: "One of each"}
+                  - {id: largest-smallest, label: "The limit and an example"}
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A circle and a star make 40, a star and a square 70, a square and a circle 50. How much do all three make?", signs: {class: shape-sums}}
+                  - {id: th1, text: "The cards 3 to 10 lie round a square, all four sides equal. How much can a side make at most?", signs: {class: number-puzzles}}
+                  - {id: th2, text: "Four different numbers make 42 together. How small can the largest of them be?", signs: {class: largest-smallest}}
+            choose: {}
+            goal: {signs: {sign: class, is: number-puzzles}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Look for numbers that stand on lines, where one number can be on two lines."
+            praise: "Yes! The cards stand on lines, a corner is on two of them, and we know only that the sides are equal."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - state: {chosen: [th0]}
+                  text: "Shapes hide numbers there, and no number stands on a line. It is from the lesson “One of each”."
+                - state: {chosen: [th2]}
+                  text: "It asks for a largest number too, but no number there is on two lines. It is from the lesson “The limit and an example”."
+              otherwise: "Look again: in which one do numbers stand on lines, with all the lines equal?"
+  - interactive:
+      kind: sums
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            magic:
+              shape: triangle
+              slots: [1, "?", 2, null, 3, null]
+              equal: true
+            box: [4, 5, 6]
+            once: true
+            goal: {value: slot-2}
+          key: 6
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "The corners of a triangle hold 1, 2 and 3. The cards 4, 5 and 6 go between them. All three sides make the same. Which card goes in the circle with the question mark?"
+            instruction: "Tap the card for the question mark."
+            lines: ["The riddle’s triangle again! Now no guessing: first find what a side makes. Which card goes between 1 and 2?"]
+            leading_question: "All six numbers make 21, and the corners count once more. How much does each side make?"
+            praise: "6! Then the 4 fits between 2 and 3, and the 5 between 3 and 1."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [slot-1, slot-3, slot-5]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-4, box-5, box-6]
+              places:
+                - {place: box-6, mark: loop}
+              wrong:
+                - {place: box-4, mark: loop, trap: true, text: "With 4 the right side makes 7. But the bottom one has 2 and 3 already, and with 5 or 6 it makes 10 or 11."}
+                - {place: box-5, mark: loop, trap: true, text: "With 5 the right side makes 8, and with 4 the left one makes 8 too. But the bottom one gets the 6 and makes 11."}
+              otherwise: "First find what a side makes: all the numbers, and the corners once more."
+          - stage: box
+            statement:
+              - text: "The corners of a triangle hold 1, 2 and 3. The cards 4, 5 and 6 go between them. All three sides make the same. Which card goes in the circle with the question mark?"
+            instruction: "Choose the reason in the tutor’s panel."
+            lines: ["Why 6? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "21 ÷ 3 = 7: each side makes 7"
+                  trap: true
+                  feedback: "21 counts every number once. But each corner is on two sides."
+                - text: "21 + 6 = 27: each side makes 9"
+                  right: true
+                  feedback: "That’s it: the corners count once more, so three sides share 27. Each makes 9, and 1 and 2 need 6 more."
+                - text: "6 is the largest card"
+                  feedback: "It is, but how do we know that it fits there? What a side makes tells us."
+                - text: "My grown-up already knows why"
+                  right: true
+                  feedback: "That’s it: the corners count once more, so three sides share 27. Each makes 9, and 1 and 2 need 6 more."
