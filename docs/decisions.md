@@ -1239,3 +1239,20 @@
 - leaving a mistake in the file to the release: it would refuse only after the merge, or, for a task an older version does not hold, not at all.
 
 — *Consequence:* `withdrawals.yaml`; `withdrawn-tasks.yaml`; `justfile`; `.github/workflows/release.yml`; [architecture.md](architecture.md).
+
+**R77. Each of the thirty-six topics of grade 5 gets a lesson on the sheet, written by hand as grade 4's are — its form, its class, its four twins on a widget, its Russian in the source, the files of its kinds from one build of `widgets` —, from spec's brief `draft/lesson-5-<topic>/`. Each teaches the step grade 5 adds to its topic: a part or a percent of its own whole, a letter for a number, a bound shown to be reached; a topic new to the course teaches its first step.** What holds for every lesson of the grade and differs from grade 4 stands here, with a bullet for each lesson of the foundations, `digits` to `paths`; a bullet says only what the lesson's file cannot: a choice its brief left open or the lesson made otherwise, why, and what was rejected.
+- **The class.** A topic of a lower grade keeps that lesson's class ID, and a new topic has a new one; the words are grade 5's own, the techniques and traps from its catalogs.
+
+— *Why:* the lessons of grade 4 proved the form on the sheet, so a new grade changes what is taught and not how a lesson goes.
+
+— *Rejected:* grade 4's lessons again with larger numbers — the pool asks for another thought, which a larger number does not teach.
+
+— *Consequence:* `modules/olympiad-tasks-5/` — `memo.yaml`, `classes.yaml`, `lessons/*.yaml`, `tasks/<topic>-<kind>-*.yaml`, `widgets/*` —; `sources/olympiad-tasks-5/translations/ru/` and `module.md`; `tools/widgets/shown.yaml` where a step shows a part on purpose; [architecture.md](architecture.md).
+
+**R78. Grade 5's lessons of the tier of rules, from `number-puzzles` to `percents`, are written as those of its foundations, and each gets a bullet here by the same measure.** One entry for the thirty-six lessons would pass what an entry may hold.
+
+— *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
+
+**R79. Grade 5's lessons of the tier of hard problems, from `enumeration` to `tournaments`, are written as those of its foundations, and each gets a bullet here by the same measure.**
+
+— *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
