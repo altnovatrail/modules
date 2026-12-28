@@ -1,0 +1,354 @@
+# The lesson of the topic alternation of grade 5, written by hand in the form of grade 4's: the
+# Riddle a guess among three friends on cards of the kind cards; the Key on 2, 3, 5, 6 and 9, the Fork
+# on 1 to 7 and the Box on the Riddle's 1, 2 and 3, all of the kind moves in its mode of a board of
+# numbers; the four tasks of On your own; and Recognize over cards of tasks. The step it adds is that
+# nothing on the board stays the same: what a move cannot change is found in the sum, a number nobody
+# wrote there, and where the sum forbids nothing, a way has still to be shown. The program judges the
+# steps that wipe by the numbers left, each by a goal of its own, since the goals of the Key's and the
+# Box's scenes never come, which the kind solver proves; the other steps by the option picked, some of
+# which lay a whole way, at once and with no AI; the pen is the child's own and nothing reads it. The
+# first two moves of the Key name their numbers, for a step compares one state; from there every order
+# ends at one number, so the last step lets the child choose. The scenes are those of the lesson among
+# the vectors of the kinds in the release of widgets the module pins, and modules' gate proves the key
+# of each by its kind solver.
+id: alternation
+title: What is left on the board
+skills: [alternation]
+class: every-other-one
+technique: odd-or-even
+for_adult:
+  idea: "Somebody makes the same kind of move many times and is free to choose each one. Nobody can try every way, so look at one move: what does it do to the sum? Wipe 9 and 6 and write 3: the 6 went, and the 9 got 6 smaller. The sum fell by 12, an even number, and so it is with any move. So an odd sum is odd to the end, and 4 is never the last. Where the sum is even, an even number is not forbidden, but a way to it must still be shown."
+  drawing:
+    text: "The sum before a move and after each one: 25 → 13 → 7 → 3. Then ask what these numbers have in common: they are all odd."
+  ask:
+    - "What was the sum before the move, and what is it now?"
+    - "What went, and what came?"
+    - "Is the sum odd or even? Can a move change that?"
+    - "This number is not forbidden. How do you get to it?"
+  mistakes:
+    - mistake: Says “never” after two tries
+      say: “What do all the moves have in common?”
+    - mistake: Sees the number right after the first move
+      say: “What else stands on the board?”
+    - mistake: Thinks the last number has to be odd
+      say: “What is the sum on this board?”
+    - mistake: Says “it can” because the sum fits
+      say: “Show me a way.”
+  avoid:
+    - speak of odd and even before the child has read the sums
+    - choose for the child which numbers to wipe
+    - use learned words, as “what a move does not change” is enough
+  game: "Write 1, 2, 3, 4 and 5 on slips of paper. In turn take any two away and lay down a slip with their difference. Before you play, each says whether the last number will be odd or even. Then leave out the 5 and play again."
+  praise: The reason, not the answer — “You did not have to try everything. One move was enough.”
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: opinion
+                values: [{id: once, label: "Yes, at once"}, {id: never, label: Never}, {id: luck, label: With a lucky order}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: ben, text: "Ben: “Yes. 3 − 2 = 1, and that is it.”", signs: {says: once}}
+                  - {id: yara, text: "Yara: “No. 1 can never be the last.”", signs: {says: never}}
+                  - {id: theo, text: "Theo: “Yes. But you need a lucky order.”", signs: {says: luck}}
+            choose: {}
+            goal: {signs: {sign: says, is: never}}
+          key: [yara]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "1, 2 and 3 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 1? Who is right?"
+            instruction: Tap the one you think is right.
+            lines: ["Rita plays at the board after school, and three friends watch her. Who is right? Just guess — there is no score."]
+            leading_question: "Make one move in your head. Which two numbers stand on the board now?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            board: {numbers: [2, 3, 5, 6, 9]}
+            moves: [wipe]
+            log: 3
+            goal: {last: 4}
+          key: unreachable
+        fork:
+          scene:
+            board: {numbers: [1, 2, 3, 4, 5, 6, 7]}
+            ways:
+              - id: zero
+                label: A new way
+                moves: [{wipe: [7, 6]}, {wipe: [5, 4]}, {wipe: [3, 2]}, {wipe: [1, 1]}, {wipe: [1, 1]}, {wipe: [0, 0]}]
+              - id: tried
+                label: One of the tries
+                moves: [{wipe: [2, 1]}, {wipe: [3, 1]}, {wipe: [4, 2]}, {wipe: [5, 2]}, {wipe: [6, 3]}, {wipe: [7, 3]}]
+        fork_more:
+          scene:
+            board: {numbers: [1, 2, 3, 4, 5, 6, 7]}
+            ways:
+              - id: zero
+                label: A new way
+                moves: [{wipe: [7, 6]}, {wipe: [5, 4]}, {wipe: [3, 2]}, {wipe: [1, 1]}, {wipe: [1, 1]}, {wipe: [0, 0]}]
+              - id: two
+                label: One more way
+                moves: [{wipe: [2, 1]}, {wipe: [3, 1]}, {wipe: [4, 2]}, {wipe: [5, 2]}, {wipe: [7, 3]}, {wipe: [6, 4]}]
+      walkthrough:
+        steps:
+          - stage: key
+            role: notice
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: "What is the sum of all the numbers?"
+            lines: ["There are too many ways to try them all. Let’s watch one thing: the sum on the board. What is it now?"]
+            leading_question: "2 and 3 make 5. Go on: add 5, 6 and 9."
+            view: {scene: key, moves: [], hidden: [log.0.sum]}
+            hint: {handle: highlight, arguments: {parts: [log.0.left]}}
+            fork:
+              options:
+                - text: "5"
+                  feedback: "5 is how many numbers there are. Now add the numbers themselves."
+                - text: "25"
+                  right: true
+                  feedback: "Yes, 25. Now let’s see what a move does to it."
+                - text: "16"
+                  feedback: "One number is missing from that sum: 9."
+          - stage: key
+            role: try
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: Tap 9, then 6.
+            lines: ["The first move: 9 and 6 go, and their difference comes. What will the sum be?"]
+            leading_question: "First one number, then the other. How much is 9 − 6?"
+            praise: "9 and 6 are gone, and 3 has come. The sum was 25, and now it is 13."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tile-5, tile-4]}}
+            state:
+              state: {board: [2, 3, 3, 5]}
+              goal: {left: 4}
+              key: 1
+              wrong:
+                - {state: {board: [2, 3, 5, 6, 9]}, text: "No number is wiped yet. Tap 9, then 6."}
+                - {state: {board: [2, 3, 4, 6]}, text: "That was 9 − 5 = 4. Tap “Undo”, then tap 9 and 6."}
+              otherwise: "Tap “Start again”, then tap 9 and 6."
+          - stage: key
+            role: try
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: Wipe the two threes.
+            lines: ["Two threes stand there now. Wipe them both. What is their difference?"]
+            leading_question: "How much is 3 − 3? That number comes to the board."
+            praise: "3 − 3 = 0, and 0 stands there like any other number. Now the sum is 7."
+            view: {scene: key, moves: [{wipe: [9, 6]}]}
+            hint: {handle: highlight, arguments: {parts: [tile-2, tile-4]}}
+            state:
+              state: {board: [0, 2, 5]}
+              goal: {left: 3}
+              key: 2
+              wrong:
+                - {state: {board: [2, 3, 3, 5]}, text: "Two threes stand there. Tap one, then the other."}
+                - {state: {board: [2, 2, 3]}, text: "That was 5 − 3 = 2. Tap “Undo”, then wipe the two threes."}
+                - {state: {board: [1, 3, 5]}, text: "That was 3 − 2 = 1. Tap “Undo”, then wipe the two threes."}
+                - {state: {board: [3, 3, 3]}, text: "That was 5 − 2 = 3. Tap “Undo”, then wipe the two threes."}
+              otherwise: "Tap “Start again”, then wipe the two threes."
+          - stage: key
+            role: notice
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: "What do 25, 13 and 7 have in common?"
+            lines: ["Read the last column of the log from top to bottom."]
+            leading_question: "Can 25 things be put into twos? And 13? And 7?"
+            view: {scene: key, moves: [{wipe: [9, 6]}, {wipe: [3, 3]}]}
+            hint: {handle: highlight, arguments: {parts: [log.0.sum, log.1.sum, log.2.sum]}}
+            fork:
+              options:
+                - text: Each is 12 less than the one before.
+                  trap: true
+                  feedback: "From 25 to 13 it is 12. And from 13 to 7?"
+                - text: All of them are odd.
+                  right: true
+                  feedback: "All odd! Take 9 and 6: the 6 went, and the 9 got 6 smaller. So a move always takes an even number off the sum."
+                - text: They have nothing in common.
+                  feedback: "Put 25 things into twos. How many are left over? And of 13? And of 7?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: "Can 4 be the last number?"
+            lines: ["When one number is left, it is the whole sum. Can the sum come down from 25 to 4?"]
+            leading_question: "Now the sum is 7. Take an even number off. What can come?"
+            view: {scene: key, moves: [{wipe: [9, 6]}, {wipe: [3, 3]}]}
+            hint: {handle: highlight, arguments: {parts: [log.2.sum]}}
+            fork:
+              options:
+                - text: "Never: the sum is odd, and 4 is even."
+                  right: true
+                  feedback: "Never! Each move takes an even number off, so the sum is odd to the very end."
+                - text: "Yes: 9 − 5 = 4."
+                  trap: true
+                  feedback: "Wipe 9 and 5 first, and 4 comes at once. But three more numbers stand beside it, and only one may be left."
+                - text: "Yes: it just takes more tries."
+                  feedback: "Make a hundred tries: each move takes an even number off. Can an odd sum turn into 4?"
+          - stage: key
+            role: try
+            statement:
+              - text: "2, 3, 5, 6 and 9 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 4?"
+            instruction: Go on until one number is left.
+            lines: ["Now check it. Play to the end, in any order you like. Will the last number be odd?"]
+            leading_question: "Three numbers stand there. How many moves are left?"
+            praise: "3 is left, and it is odd. Other beginnings can end in 1, 5, 7 or 9, but never in 4."
+            view: {scene: key, moves: [{wipe: [9, 6]}, {wipe: [3, 3]}]}
+            hint: {handle: highlight, arguments: {parts: [tile-1, tile-3, tile-4]}}
+            state:
+              state: {board: [3]}
+              goal: {left: 1}
+              key: 4
+              wrong:
+                - {state: {board: [0, 2, 5]}, text: "Three numbers stand there. Tap any two."}
+                - {state: {board: [2, 5]}, text: "Two numbers still stand there. Wipe them too."}
+                - {state: {board: [0, 3]}, text: "Two numbers still stand there. Wipe them too."}
+              otherwise: "Tap two numbers, until one is left."
+          - stage: fork
+            statement:
+              - text: "Now the numbers 1 to 7 stand on the board. Rita wipes any two and writes their difference, until one number is left. Can it be 0?"
+            instruction: "What do you say? Pick an answer."
+            lines: ["It looks like the board before. Is it? Pick an answer and look at the log."]
+            leading_question: "The sum here is 28. Is it odd or even? And 0?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [way-zero.0]}}
+            fork:
+              options:
+                - text: "Never: two tries ended in 4 and 6."
+                  move: {lay: tried}
+                  trap: true
+                  feedback: "Here is one of the tries: 4 is left. Two tries prove nothing. Read the sums: do they forbid 0?"
+                - text: "Never: the last number has to be odd."
+                  trap: true
+                  feedback: "It was odd there, as the sum was 25. Here 1 + 2 + 3 + 4 + 5 + 6 + 7 = 28. Is 28 odd?"
+                - text: "It can: the sum is 28, so look for a way."
+                  move: {lay: zero}
+                  right: true
+                  feedback: "0 is left! An even sum does not forbid it, and this way shows that it can be."
+          - stage: fork
+            statement:
+              - text: "Now the numbers 1 to 7 stand on the board. Rita wipes any two and writes their difference, until one number is left. Can it be 0?"
+            instruction: "Which can also be last: 1, 2, 3 or 5?"
+            lines: ["0 can be the last here. One of these four numbers can be too. Which one?"]
+            leading_question: "Read the sums: 28, 16 and so on. What do they have in common?"
+            view: {scene: fork_more, moves: [{lay: zero}]}
+            hint: {handle: highlight, arguments: {parts: [way-zero]}}
+            fork:
+              options:
+                - text: "1"
+                  trap: true
+                  feedback: "1 is odd. Look down the column of sums: is there an odd one?"
+                - text: "2"
+                  move: {lay: two}
+                  right: true
+                  feedback: "Yes, 2. Each move takes an even number off 28, so 1, 3 and 5 are out. And here is a way to 2."
+                - text: "3"
+                  trap: true
+                  feedback: "3 is odd. Look down the column of sums: is there an odd one?"
+                - text: "5"
+                  trap: true
+                  feedback: "5 is odd. Look down the column of sums: is there an odd one?"
+  - task: alternation-moves-robot-swaps-cards
+  - task: alternation-moves-chalk-numbers-never-last
+  - task: alternation-moves-machine-adds-two-more
+  - task: alternation-moves-clouds-that-meet
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: clever-counting, label: Clever counting}, {id: paths, label: Every line has two ends}, {id: alternation, label: What is left on the board}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "How much is 60 − 58 + 56 − 54 + … + 4 − 2?", signs: {class: clever-counting}}
+                  - {id: th1, text: "Can 5 roads join 7 villages, so that you can drive from each one to any other?", signs: {class: paths}}
+                  - {id: th2, text: "A sheet is cut into 3 pieces, then one piece into 3 again, and so on. Can there be 20 pieces?", signs: {class: alternation}}
+            choose: {}
+            goal: {signs: {sign: class, is: alternation}}
+          key: [th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which task is like today’s?
+            instruction: Tap it. Don’t solve it — just find it.
+            lines: [Which task is like today’s? No need to solve it — just tap it.]
+            leading_question: "In which one is the same move made again and again?"
+            praise: "Yes! The same cut again and again: 1, 3, 5, 7 pieces and so on. The number is odd every time."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th2]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "There a long row is counted cleverly, by pairs. It is “Clever counting”."}
+                - {state: {chosen: [th1]}, text: "There you count the lines between points. It is “Every line has two ends”."}
+              otherwise: "Look again: where is the same move made again and again?"
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            board: {numbers: [1, 2, 3]}
+            moves: [wipe]
+            log: 2
+            goal: {last: 1}
+          key: unreachable
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "1, 2 and 3 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 1?"
+            instruction: Make 2 the last number.
+            lines: ["The riddle again! Now the board is yours. Can you end with 2?"]
+            leading_question: "Which two numbers have the difference 2? What must stand beside 3?"
+            praise: "2 is left. And will 1 ever be?"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [tile-1, tile-2, tile-3]}}
+            state:
+              state: {board: [2]}
+              goal: {last: 2}
+              key: 2
+              wrong:
+                - {state: {board: [1, 2, 3]}, text: "No number is wiped yet. Tap any two."}
+                - {state: {board: [1, 3]}, text: "A good beginning. Two numbers still stand there: wipe them too."}
+                - {state: {board: [1, 1]}, text: "1 − 1 will be 0, not 2. Tap “Undo” and begin with other numbers."}
+                - {state: {board: [2, 2]}, text: "2 − 2 will be 0, not 2. Tap “Undo” and begin with other numbers."}
+                - {state: {board: [0]}, text: "0 is left. Tap “Start again” and begin with other numbers."}
+              otherwise: "Tap “Start again” and begin with other numbers."
+          - stage: box
+            statement:
+              - text: "1, 2 and 3 stand on a board. Rita wipes any two and writes their difference, until one number is left. Can it be 1?"
+            instruction: "Can 1 be the last number, and why?"
+            lines: ["2 was the last. Will 1 ever be? Tell your grown-up why — or pick the reason."]
+            leading_question: "Read the sums: 6, 4, 2. What do they have in common?"
+            view: {scene: box, moves: [{wipe: [2, 1]}, {wipe: [3, 1]}]}
+            hint: {handle: highlight, arguments: {parts: [log.0.sum, log.1.sum, log.2.sum]}}
+            fork:
+              options:
+                - text: "Never: two tries did not give 1."
+                  trap: true
+                  feedback: "Two tries prove nothing. What does every move do to the sum?"
+                - text: "Never: the sum is even, and 1 is odd."
+                  right: true
+                  feedback: "That’s it: what no move changes tells you for sure."
+                - text: "It can: 3 − 2 = 1."
+                  feedback: "Another 1 still stands beside that one. Wipe them both: what is left?"
+                - text: My grown-up knows why already
+                  right: true
+                  feedback: "That’s it: what no move changes tells you for sure."

@@ -1267,4 +1267,6 @@
 
 - **Place by place.** The Key frames the six flags of one set of colours before the Fork takes the colours without their places, so the child divides by the orders already seen rather than by a rule told in words. The tree grows one branch, with short lines for all like it, rather than every branch: sixty ends fit no phone. The Key's questions with numbers take the number alone, whatever is framed on the sheet. The task of the wagons lays its options in another order than its topic's task, so that the right answers of On your own stand in four places of the row rather than three.
 
+- **What is left on the board.** The Key's first two moves name their numbers, rather than leave the child any two: a step compares one state, and after one free move there are ten; the free play is its last step, where every order ends in 3. The Box asks to end with 2 for the same reason. Recognize asks of roads between villages rather than of a postman's walk, which the lesson on lines does not teach; handshakes would be reasoned by an even sum too.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
