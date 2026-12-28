@@ -1,0 +1,320 @@
+# The lesson of the topic primes-and-factors, new in grade 5, written by hand in the form of grade 4's
+# divisibility: the Riddle on three cards of the widget kind cards, the Key and the Fork on the tree of
+# factors of the kind cells — a number at the top, the primes split off it in frames, and under it the
+# trays where primes are put together into numbers —, the four tasks of On your own, Recognize over
+# cards, then the Box on the Riddle's three brothers, whose tree the child grows now. The Riddle stands
+# on cards because the panel of the tree takes no guess beside it. In the Key the child splits 546 in any
+# order by the widget's own taps, tries in the tutor's panel what may stand beside 13, puts the four
+# primes into two numbers and picks the smaller; in the Fork both picks are in the tutor's panel. A state
+# of the tree is sets, so it tells neither which prime was split off first nor which place a number
+# stands in, and each wrong state is named once. The Key's first step has a scene of its own, the tree
+# with no place under it: a child who has split all of 546 can put no prime away before the step that
+# asks it. Each step is judged by the widget's state, by the
+# option picked or by the rings, at once and with no AI; the pen is the child's own and nothing reads it.
+# The words over the Key's trap name 39 and not the number beside it, which is the key of a task of On
+# your own. The scenes but that one are the vectors primes-and-factors-5-* of the kinds cards and cells in
+# the release of widgets the module pins, and modules' gate proves the key of each by its kind solver.
+id: primes-and-factors
+title: Primes and factors
+skills: [primes-and-factors]
+class: split-into-factors
+technique: factor-tree
+for_adult:
+  idea: "A whole number falls into primes in one way only: 546 is 2 × 3 × 7 × 13, wherever you begin. So two hidden numbers that make 546 are put together from these four primes and nothing else. Place the largest prime first: it leaves the fewest choices. Then share out the others, and check the rule."
+  drawing:
+    text: "Write 546 at the top and two branches under it: 2 and 273. Go on from 273 to 3 and 91, then to 7 and 13. Ring every prime. Then write the primes in two groups, each making less than 30."
+  ask:
+    - "Can this number still be split?"
+    - "Which prime leaves the fewest choices?"
+    - "Is every prime used?"
+    - "Which number was asked for?"
+  mistakes:
+    - mistake: "Takes 91 for a prime"
+      say: "“Does 7 go into it?”"
+    - mistake: "Checks the product and not the rule: 3 and 13 together, 39"
+      say: "“Is each of them below 30?”"
+    - mistake: "Loses a prime that stands several times: 8 and 25 for 400"
+      say: "“Multiply them. Is it 400?”"
+    - mistake: "Gives a prime of the tree, 13, for the number"
+      say: "“Which number does 13 stand in?”"
+    - mistake: "Counts 1 as a prime"
+      say: "“How many numbers go into 1?”"
+  avoid:
+    - "say which prime goes in"
+    - "share out the primes for the child"
+    - "call another beginning wrong: every way leads to the same primes"
+  game: "One of you thinks of two numbers from 2 to 20 and tells only their product. The other grows its tree and names two numbers that make it. Several pairs may fit: then ask one question more, such as “Is one of them odd?” Then swap."
+  praise: "The way, not the answer — “You split 91 too, and you used every prime.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: guess
+                values: [{id: ten, label: "10 years"}, {id: eleven, label: "11 years"}, {id: twenty-two, label: "22 years"}]
+            groups:
+              - id: ages
+                cards:
+                  - {id: a10, text: "10 years", signs: {says: ten}}
+                  - {id: a11, text: "11 years", signs: {says: eleven}}
+                  - {id: a22, text: "22 years", signs: {says: twenty-two}}
+            choose: {}
+            goal: {signs: {sign: says, is: eleven}}
+          key: [a11]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Three brothers multiply their ages and get 110. None of them is 1 year old. How old is the eldest?"
+            instruction: "Tap your guess."
+            lines: ["Three brothers have found two old chests in Grandma’s attic. While they look for the way in, here is a riddle about them. Just guess — there is no score for this one."]
+            leading_question: "If two of them were 10 and 11, how old would the third be?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        key_tree:
+          scene:
+            sheet: {rows: 1, cols: 1}
+            view: flat
+            operations: {factors: {number: 546}}
+            goal: {factors_done: {}}
+          key: 3
+        key:
+          scene:
+            sheet: {rows: 1, cols: 2}
+            view: flat
+            operations: {factors: {number: 546, below: 30}}
+            goal: {factors_gather: {number: smallest}}
+          key: 21
+        fork:
+          scene:
+            sheet: {rows: 1, cols: 2}
+            view: flat
+            operations: {factors: {number: 400, no_zero: true}}
+            goal: {factors_gather: {}}
+          key: 11
+      walkthrough:
+        steps:
+          - stage: key
+            role: notice
+            statement:
+              - text: "A chest opens with two numbers. Both are below 30, and multiplied they make 546. What is the smaller one?"
+            instruction: "Split 546 into primes."
+            lines: ["Let’s take 546 apart. Tap a prime in the row: it splits off, and beside it stands what is left. A prime splits no more, so it gets a frame."]
+            leading_question: "546 is even. Which prime goes in for sure? Then look at what is left."
+            praise: "546 = 2 × 3 × 7 × 13. Whatever you begin with, the same four primes come out."
+            view: {scene: key_tree, moves: []}
+            hint: {handle: highlight, arguments: {parts: [number]}}
+            state:
+              state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: []}}
+              wrong:
+                - {state: {marks: {}, factors: {leaves: [546], trays: []}}, text: "Tap a prime in the row under the tree: one that goes in splits off."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 91], trays: []}}, trap: true, text: "91 has no frame yet: it is no prime. Try the other primes of the row on it."}
+              otherwise: "One number has no frame yet. Which prime goes into it?"
+          - stage: key
+            role: try
+            statement:
+              - text: "A chest opens with two numbers. Both are below 30, and multiplied they make 546. What is the smaller one?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["13 is the largest of the four, so place it first. What can stand with it in one number below 30?"]
+            leading_question: "Multiply 13 by each of the other primes. What stays below 30?"
+            view: {scene: key, moves: [{factors: {split: 2}}, {factors: {split: 3}}, {factors: {split: 7}}]}
+            hint: {handle: highlight, arguments: {parts: [factor-13]}}
+            fork:
+              options:
+                - text: "13 and 2"
+                  move: {factors: {suppose: [26]}}
+                  right: true
+                  feedback: "2 × 13 = 26, and that is below 30. No other prime fits beside 13."
+                - text: "13 and 3"
+                  move: {factors: {suppose: [39]}}
+                  trap: true
+                  feedback: "3 × 13 = 39. It goes into 546, but it is past 30."
+                - text: "13 alone"
+                  move: {factors: {suppose: [13, 42]}}
+                  feedback: "Then 2, 3 and 7 make the other number, 42. That is past 30."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A chest opens with two numbers. Both are below 30, and multiplied they make 546. What is the smaller one?"
+            instruction: "Put two numbers together from the primes."
+            lines: ["Now put 546 together again. Tap a prime on the tree, then a place below. Where does each go, so that both numbers stay below 30?"]
+            leading_question: "13 and its partner first. Then look at what is left."
+            praise: "3 × 7 = 21 and 2 × 13 = 26. Both are below 30, and every prime is used."
+            view: {scene: key, moves: [{factors: {split: 2}}, {factors: {split: 3}}, {factors: {split: 7}}]}
+            hint: {handle: highlight, arguments: {parts: [factor-13]}}
+            state:
+              state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[3, 7], [2, 13]]}}
+              wrong:
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: []}}, text: "Tap a prime on the tree, then one of the two dashed places."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[2, 7], [3, 13]]}}, trap: true, text: "The product is right, but 39 is past 30. What stood well beside 13?"}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[13], [2, 3, 7]]}}, text: "13 is alone, and 42 is past 30. Which prime goes to 13?"}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[2, 13]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[3], [2, 13]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[7], [2, 13]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[3, 7]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[13], [3, 7]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+                - {state: {marks: {}, factors: {leaves: [2, 3, 7, 13], trays: [[2], [3, 7]]}}, trap: true, text: "A prime is still on the tree. All four must be used."}
+              otherwise: "Is every prime in a place? And is each number below 30?"
+          - stage: key
+            role: record
+            statement:
+              - text: "A chest opens with two numbers. Both are below 30, and multiplied they make 546. What is the smaller one?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["Back to the question: what is the smaller of the two numbers?"]
+            leading_question: "Look at the two numbers under the tree."
+            view: {scene: key, moves: [{factors: {split: 2}}, {factors: {split: 3}}, {factors: {split: 7}}, {factors: {suppose: [21, 26]}}]}
+            hint: {handle: highlight, arguments: {parts: [A1, A2]}}
+            fork:
+              options:
+                - text: "13"
+                  trap: true
+                  feedback: "13 is a prime of the tree. It stands inside 26."
+                - text: "21"
+                  right: true
+                  feedback: "21! 21 × 26 = 546, and both are below 30. The chest is open!"
+                - text: "26"
+                  trap: true
+                  feedback: "That is the larger of the two. Which one was asked for?"
+          - stage: fork
+            statement:
+              - text: "Two numbers open the other chest. Multiplied, they make 400. Neither ends in 0. What are they?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["Here is the whole tree of 400: four 2s and two 5s. Which two numbers open the chest?"]
+            leading_question: "All six primes must be used. And look at the last digit of each number."
+            view: {scene: fork, moves: [{factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 5}}]}
+            hint: {handle: highlight, arguments: {parts: [factor-5, factor-5-2]}}
+            fork:
+              options:
+                - text: "80 and 5"
+                  move: {factors: {suppose: [80, 5]}}
+                  trap: true
+                  feedback: "80 × 5 is 400, that is right. But 80 ends in 0."
+                - text: "8 and 25"
+                  move: {factors: {suppose: [8, 25]}}
+                  trap: true
+                  feedback: "8 × 25 is only 200: one 2 is still on the tree."
+                - text: "16 and 25"
+                  move: {factors: {suppose: [16, 25]}}
+                  right: true
+                  feedback: "16 × 25 = 400! Every prime is used, and neither number ends in 0."
+          - stage: fork
+            statement:
+              - text: "Two numbers open the other chest. Multiplied, they make 400. Neither ends in 0. What are they?"
+            instruction: "Choose in the tutor’s panel."
+            lines: ["80 × 5 makes 400 too, but 80 ends in 0. Which two primes together make that 0?"]
+            leading_question: "80 = 2 × 2 × 2 × 2 × 5. Multiply two of its primes. When does a 0 come at the end?"
+            view: {scene: fork, moves: [{factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 2}}, {factors: {split: 5}}, {factors: {suppose: [16, 25]}}]}
+            hint: {handle: highlight, arguments: {parts: [A1, A2]}}
+            fork:
+              options:
+                - text: "2 and 2"
+                  feedback: "2 × 2 = 4, and there is no 0. In 16 all the primes are 2s."
+                - text: "2 and 5"
+                  right: true
+                  feedback: "Yes: 2 × 5 = 10. So all the 2s go into one number, and both 5s into the other."
+                - text: "5 and 5"
+                  feedback: "5 × 5 = 25, and there is no 0. How many 5s are in 80?"
+  - task: primes-and-factors-cells-bottle-tops-never-rows
+  - task: primes-and-factors-cells-coat-hooks-side-by-side
+  - task: primes-and-factors-cells-mosaic-longer-side
+  - task: primes-and-factors-cells-museum-shells-four-numbers
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: gcd-lcm, label: "What two numbers share"}, {id: primes-and-factors, label: "Primes and factors"}, {id: divisibility, label: "Tests of divisibility"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Two numbers, one right after the other, multiply to 1406. Which are they?", signs: {class: primes-and-factors}}
+                  - {id: th1, text: "36 pens and 48 pencils go into packs, all alike, with none left over. How many packs at most?", signs: {class: gcd-lcm}}
+                  - {id: th2, text: "7★36 can be shared equally by 11. Which digit is ★?", signs: {class: divisibility}}
+                  - {id: th3, text: "Four numbers multiply to 462, and none of them is 1. Which are they?", signs: {class: primes-and-factors}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: primes-and-factors}}
+          key: [th0, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both. No need to solve them."
+            lines: ["Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."]
+            leading_question: "In which tasks is a product given, and the numbers in it hidden?"
+            praise: "Yes! In both, a product is given, and the numbers in it are hidden."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th0, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th1, mark: loop, text: "There two numbers are shared at once — it is “What two numbers share”."}
+                - {place: th2, mark: loop, text: "There a digit is hidden, and a test finds it with no tree — it is “Tests of divisibility”."}
+              otherwise: "There are two such tasks. Look for one more product to take apart."
+  - interactive:
+      kind: cells
+      scene_schema: 3
+      scenes:
+        box:
+          scene:
+            sheet: {rows: 1, cols: 3}
+            view: flat
+            operations: {factors: {number: 110}}
+            goal: {factors_gather: {number: largest}}
+          key: 11
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Three brothers multiply their ages and get 110. None of them is 1 year old. How old is the eldest?"
+            instruction: "Split 110 and put the three ages together."
+            lines: ["The three brothers again! Grow the tree of 110, then give each brother his age."]
+            leading_question: "110 ends in 0. Which two primes are in it for sure?"
+            praise: "2, 5 and 11! The eldest brother is 11."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [number]}}
+            state:
+              state: {marks: {}, factors: {leaves: [2, 5, 11], trays: [[2], [5], [11]]}}
+              wrong:
+                - {state: {marks: {}, factors: {leaves: [110], trays: []}}, text: "Tap a prime in the row that goes into 110."}
+                - {state: {marks: {}, factors: {leaves: [2, 5, 11], trays: [[2, 5], [11]]}}, trap: true, text: "Two numbers make 110 already. Then the third brother is 1 year old, and none of them is."}
+                - {state: {marks: {}, factors: {leaves: [2, 5, 11], trays: [[5], [2, 11]]}}, trap: true, text: "Two numbers make 110 already. Then the third brother is 1 year old, and none of them is."}
+                - {state: {marks: {}, factors: {leaves: [2, 5, 11], trays: [[2], [5, 11]]}}, trap: true, text: "Two numbers make 110 already. Then the third brother is 1 year old, and none of them is."}
+                - {state: {marks: {}, factors: {leaves: [2, 55], trays: []}}, text: "One number has no frame yet. Split it too."}
+                - {state: {marks: {}, factors: {leaves: [5, 22], trays: []}}, text: "One number has no frame yet. Split it too."}
+                - {state: {marks: {}, factors: {leaves: [10, 11], trays: []}}, text: "One number has no frame yet. Split it too."}
+                - {state: {marks: {}, factors: {leaves: [2, 5, 11], trays: []}}, text: "The tree is done. Now tap a prime, then a place for an age."}
+              otherwise: "Give each of the three brothers an age: no place stays empty."
+          - stage: box
+            instruction: "Why 11? Pick the reason in the panel."
+            lines: ["Why 11? Tell your grown-up — or choose the reason."]
+            leading_question: "Look at the three numbers under the tree."
+            view: {scene: box, moves: [{factors: {split: 2}}, {factors: {split: 5}}, {factors: {suppose: [2, 5, 11]}}]}
+            hint: {handle: highlight, arguments: {parts: [A1, A2, A3]}}
+            fork:
+              options:
+                - text: "10 × 11 is 110"
+                  trap: true
+                  feedback: "True, but there are three brothers. The third would be 1 year old."
+                - text: "110 is 2 × 5 × 11: a prime for each"
+                  right: true
+                  feedback: "That’s it: split the number into primes, then put the numbers together from them."
+                - text: "I guess"
+                  feedback: "A guess is a good start! Then check it: which primes are in 110?"
+                - text: "My grown-up already knows why"
+                  right: true
+                  feedback: "That’s it: split the number into primes, then put the numbers together from them."
