@@ -1,0 +1,652 @@
+[
+  {
+    "id": "clocks-tent-lamp-presses",
+    "topic": "clocks",
+    "difficulty": 1,
+    "statement": "The lamp in Zola's tent goes out by itself. Each press of its button adds 50 minutes of light. At 6:45 in the evening the lamp is off, and Zola quickly presses the button 4 times. After that, nobody touches the lamp. At what time does it go out?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:45"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "time-after"
+    },
+    "givens": {
+      "steps": [
+        {
+          "minutes": 50,
+          "times": 4
+        }
+      ]
+    },
+    "facts": [
+      "Each press adds 50 minutes of light",
+      "Zola presses the button 4 times",
+      "She does it at 6:45 in the evening"
+    ],
+    "options": [
+      {
+        "text": "9:65"
+      },
+      {
+        "text": "9:05"
+      },
+      {
+        "text": "8:45"
+      },
+      {
+        "text": "10:05"
+      },
+      {
+        "text": "3:25"
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "past-sixty",
+        "text": "A clock never shows so many minutes."
+      },
+      {
+        "trap": "past-sixty",
+        "text": "Past a whole hour, the hour changes."
+      },
+      {
+        "trap": "hour-as-hundred",
+        "text": "An hour has sixty minutes, not a hundred."
+      },
+      null,
+      {
+        "trap": "reversed-relation",
+        "text": "Go on from the evening time, not back."
+      }
+    ],
+    "solution": "Each press adds 50 minutes of light, so 4 presses give 4 × 50 = 200 minutes. An hour has 60 minutes, so 3 hours are 3 × 60 = 180 minutes. 200 − 180 = 20, so the lamp shines for 3 hours and 20 minutes. 3 hours after 6:45 it is 9:45. 15 of the 20 minutes take it to 10:00, and 20 − 15 = 5 minutes are left. 5 minutes after 10:00 it is 10:05. The lamp goes out at 10:05 in the evening.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:45"
+        },
+        {
+          "time": "9:45"
+        },
+        {
+          "time": "10:05"
+        }
+      ]
+    },
+    "unknown": "The time when the lamp goes out.",
+    "leading_question": "How many minutes of light does Zola get from all her presses together?",
+    "simpler_case": "A film has 2 parts of 40 minutes each, with no break between them. Bram starts the film at 3:10 in the afternoon. At what time does it end?",
+    "techniques": [
+      "through-the-hour"
+    ],
+    "leak_phrases": [
+      "10:05",
+      "5 past 10",
+      "five past ten",
+      "3 hours and 20 minutes",
+      "3 hours 20 minutes",
+      "200 minutes"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "7f249545ed1442053c31a373aefc2d84b57add60c09468e4aff3c730957030a7",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "cd886526ac12dd0c72b9c70699a039fb56cfff3bcba1c3aba5c3bf7c533749c6",
+        "note": "the simpler case's answer: 4:30"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "cd886526ac12dd0c72b9c70699a039fb56cfff3bcba1c3aba5c3bf7c533749c6",
+        "note": "chose D, the key is D: 4 presses add 4 x 50 = 200 minutes, which is 3 hours 20 minutes; 6:45 and 3 hours 20 minutes is 10:05 in the evening.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "cd886526ac12dd0c72b9c70699a039fb56cfff3bcba1c3aba5c3bf7c533749c6",
+        "note": "original; tone: ok; A common type, equal stretches of time put end to end from a given moment; the lamp whose button adds light, the 50 minutes and the 4 presses are its own. The nearest is grade 4's clocks-class-film-of-clips, 5 equal clips also from 6:45: another story, and another step, seconds into minutes there, long minutes into hours here. Unlike the idea's spider with its 500 minutes, the total has to be found first."
+      }
+    }
+  },
+  {
+    "id": "clocks-grandpa-three-wrong",
+    "topic": "clocks",
+    "difficulty": 2,
+    "statement": "Grandpa has a green clock, an orange clock and a purple clock. One of them is wrong by 10 minutes, one by 15 minutes and one by 25 minutes. Nobody knows which is which, or whether a clock is fast or slow. The picture shows all three at the same moment. What is the real time?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:55",
+          "label": "Green",
+          "color": "green"
+        },
+        {
+          "time": "7:30",
+          "label": "Orange",
+          "color": "orange"
+        },
+        {
+          "time": "6:50",
+          "label": "Purple",
+          "color": "purple"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "real-among"
+    },
+    "givens": {
+      "wrong": [
+        10,
+        15,
+        25
+      ]
+    },
+    "facts": [
+      "One clock is wrong by 10 minutes",
+      "One clock is wrong by 15 minutes",
+      "One clock is wrong by 25 minutes"
+    ],
+    "options": [
+      {
+        "text": "7:15"
+      },
+      {
+        "text": "7:05"
+      },
+      {
+        "text": "6:55"
+      },
+      {
+        "text": "6:05"
+      },
+      {
+        "text": "6:35"
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "reversed-relation",
+        "text": "Check this time against the green clock too."
+      },
+      null,
+      {
+        "trap": "one-mover-only",
+        "text": "None of the three clocks is right."
+      },
+      {
+        "trap": "past-sixty",
+        "text": "Past a whole hour, the hour changes."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Then the orange clock is too far off."
+      }
+    ],
+    "solution": "The purple clock shows 6:50 and the orange clock shows 7:30. They are 40 minutes apart. That is more than any clock is wrong, so the purple one is slow and the orange one is fast. The real time lies between them. Two of the errors make 40 only as 15 + 25. If the purple clock were 25 minutes slow, it would be 7:15. Then the green clock, at 6:55, would be 20 minutes wrong, and no clock is. So the purple clock is 15 minutes slow, and 15 minutes after 6:50 it is 7:05. Check: the green clock is 10 minutes slow, and the orange clock is 25 minutes fast. The real time is 7:05.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:50",
+          "label": "Purple",
+          "color": "purple"
+        },
+        {
+          "time": "6:55",
+          "label": "Green",
+          "color": "green"
+        },
+        {
+          "time": "7:05",
+          "label": "Real"
+        },
+        {
+          "time": "7:30",
+          "label": "Orange",
+          "color": "orange"
+        }
+      ]
+    },
+    "unknown": "The real time when the three clocks look like this.",
+    "leading_question": "Which two of the clocks are the furthest apart, and by how many minutes?",
+    "simpler_case": "At the same moment, a toy clock shows 3:00 and a toy watch shows 3:15. The toy clock is wrong by 5 minutes, and the toy watch is wrong by 10 minutes. Nobody knows whether each is fast or slow. What is the real time?",
+    "techniques": [
+      "one-minute-together",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "7:05",
+      "5 past 7",
+      "five past seven",
+      "15 minutes slow"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "7f249545ed1442053c31a373aefc2d84b57add60c09468e4aff3c730957030a7",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "4db9b6172e451a8f9175714d591f9843d3e1e92789ec4270c8fbf087d127e250",
+        "note": "the simpler case's answer: 3:05"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "4db9b6172e451a8f9175714d591f9843d3e1e92789ec4270c8fbf087d127e250",
+        "note": "chose B, the key is B: The clocks show 6:55, 7:30 and 6:50. Green and orange are 35 = 10 + 25 minutes apart, so the real time lies between them; 7:05 makes them wrong by 10, 25 and 15, while 7:20 would make purple wrong by 30.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "4db9b6172e451a8f9175714d591f9843d3e1e92789ec4270c8fbf087d127e250",
+        "note": "original; known problem: A common contest type: several clocks in a room, each wrong by a different known number of minutes, fast or slow unknown (seen in Kangaroo-style papers with four clocks and errors of 2 to 5 minutes); tone: ok; Its own number of clocks, errors, times and picture; only the type is shared."
+      }
+    }
+  },
+  {
+    "id": "clocks-oven-starts-itself",
+    "topic": "clocks",
+    "difficulty": 3,
+    "statement": "An old clock starts a bread oven by itself when the clock shows 5:20. But this clock gains 6 minutes each hour. The baker wants the oven to start when it is really 5:20 in the morning. She sets the clock in the evening, when it is really 9:20. What must the clock show then?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:20"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "drift",
+      "want": "set-to"
+    },
+    "givens": {
+      "gains": 6,
+      "right": "5:20"
+    },
+    "facts": [
+      "The clock gains 6 minutes each hour",
+      "It must be right at 5:20 in the morning",
+      "It is really 9:20 in the evening when she sets it"
+    ],
+    "options": [
+      {
+        "text": "9:32"
+      },
+      {
+        "text": "10:08"
+      },
+      {
+        "text": "4:32"
+      },
+      {
+        "text": "8:56"
+      },
+      {
+        "text": "8:32"
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "past-sixty",
+        "text": "Back past the whole hour, the hour changes."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "This clock runs ahead by itself."
+      },
+      {
+        "trap": "now-for-then",
+        "text": "She sets the clock in the evening."
+      },
+      {
+        "trap": "past-twelve",
+        "text": "Count the hours on through midnight."
+      },
+      null
+    ],
+    "solution": "From 9:20 in the evening to midnight it is 2 hours 40 minutes, and from midnight to 5:20 it is 5 hours 20 minutes. That is 8 hours in all. The clock gains 6 minutes in each of them: 8 × 6 = 48 minutes. So in the evening it must be 48 minutes behind the real time. 20 minutes before 9:20 it is 9:00, and 48 − 20 = 28. 28 minutes before 9:00 it is 8:32. The clock must show 8:32.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:20",
+          "label": "Real"
+        },
+        {
+          "time": "8:32",
+          "label": "Oven"
+        }
+      ]
+    },
+    "unknown": "The time the oven clock must show in the evening.",
+    "leading_question": "How many hours does the clock run from the evening until the oven starts?",
+    "simpler_case": "A toy clock gains 5 minutes each hour. Rosa wants it to be right at 3:00 this afternoon. She sets it when it is really 1:00. What must the toy clock show then?",
+    "techniques": [
+      "work-backwards",
+      "through-the-hour"
+    ],
+    "leak_phrases": [
+      "8:32",
+      "48 minutes",
+      "28 minutes to 9"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "7f249545ed1442053c31a373aefc2d84b57add60c09468e4aff3c730957030a7",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d43137c1d322d58eccd950d0431226e3d4a4b7f96a40157d8aa1ec25de306ac7",
+        "note": "the simpler case's answer: 12:50"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d43137c1d322d58eccd950d0431226e3d4a4b7f96a40157d8aa1ec25de306ac7",
+        "note": "chose E, the key is E: From 9:20 in the evening to 5:20 in the morning is 8 hours, so the clock gains 48 minutes. It must be set 48 minutes behind the real time: 9:20 - 0:48 = 8:32; it then runs 8 h 48 min and shows 5:20.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d43137c1d322d58eccd950d0431226e3d4a4b7f96a40157d8aa1ec25de306ac7",
+        "note": "original; tone: ok; A common type, a clock set wrong on purpose; its own story, a clock that gains where the idea's example loses, its own times."
+      }
+    }
+  },
+  {
+    "id": "clocks-hill-hut-two-slow",
+    "topic": "clocks",
+    "difficulty": 4,
+    "statement": "Two clocks hang in an empty hut on a hill. The wooden clock loses 2 minutes each hour, and the glass clock loses 5. One morning Kofi climbed up, set both clocks right at the same moment and went home. In the evening of the same day, Mina looks in and sees what the picture shows. At what time did Kofi set the clocks?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "6:50",
+          "label": "Wooden"
+        },
+        {
+          "time": "6:20",
+          "label": "Glass"
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "drift-pair",
+      "want": "set"
+    },
+    "givens": {
+      "off": [
+        -2,
+        -5
+      ]
+    },
+    "facts": [
+      "The wooden clock loses 2 minutes each hour",
+      "The glass clock loses 5 minutes each hour",
+      "Both were set right in the morning",
+      "The picture shows them in the evening"
+    ],
+    "options": [
+      {
+        "text": "9:10"
+      },
+      {
+        "text": "7:10"
+      },
+      {
+        "text": "8:50"
+      },
+      {
+        "text": "8:30"
+      },
+      {
+        "text": "8:10"
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "now-for-then",
+        "text": "Go back to the morning now."
+      },
+      {
+        "trap": "one-mover-only",
+        "text": "The wooden clock is not right either."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Both clocks lose, so both are behind."
+      },
+      {
+        "trap": "past-sixty",
+        "text": "Past a whole hour, the hour changes."
+      }
+    ],
+    "solution": "Both clocks fall behind, the glass one faster. So they come 5 − 2 = 3 minutes further apart each hour. Now they show 6:50 and 6:20, and that is 30 minutes apart. 30 ÷ 3 = 10, so 10 hours have gone. In 10 hours the wooden clock has lost 10 × 2 = 20 minutes. So the real time is 20 minutes after 6:50, and that is 7:10 in the evening. 10 hours before that it was 9:10 in the morning. Kofi set the clocks at 9:10.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "9:10",
+          "label": "Start"
+        },
+        {
+          "time": "7:10",
+          "label": "Real"
+        },
+        {
+          "time": "6:50",
+          "label": "Wooden"
+        },
+        {
+          "time": "6:20",
+          "label": "Glass"
+        }
+      ]
+    },
+    "unknown": "The time in the morning when both clocks were set right.",
+    "leading_question": "Is the real time in the evening earlier or later than what the two clocks show?",
+    "simpler_case": "Two toy robots have clocks that were set right at the same moment. One clock loses 1 minute each hour, and the other loses 4. Now, on the same afternoon, they show 3:58 and 3:52. At what time were they set right?",
+    "techniques": [
+      "one-minute-together",
+      "work-backwards"
+    ],
+    "leak_phrases": [
+      "9:10",
+      "10 past 9",
+      "ten past nine",
+      "10 hours",
+      "ten hours"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "7f249545ed1442053c31a373aefc2d84b57add60c09468e4aff3c730957030a7",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f370ec69d87e169b872803ca2f8898ef4c4bbb94a5d0b266e4fc11d7c2e4a7c6",
+        "note": "the simpler case's answer: 2:00"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f370ec69d87e169b872803ca2f8898ef4c4bbb94a5d0b266e4fc11d7c2e4a7c6",
+        "note": "chose A, the key is A: The clocks show 6:50 and 6:20, 30 minutes apart; they part by 3 minutes each hour, so 10 hours have gone. The wooden clock has lost 20 minutes, so it is really 7:10 in the evening, and 10 hours earlier it was 9:10.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f370ec69d87e169b872803ca2f8898ef4c4bbb94a5d0b266e4fc11d7c2e4a7c6",
+        "note": "original; tone: ok; Both clocks lose and the time of setting is asked; the idea's example has one that gains and asks the real time."
+      }
+    }
+  },
+  {
+    "id": "clocks-tin-bird-right-angle",
+    "topic": "clocks",
+    "difficulty": 5,
+    "statement": "A toymaker has made a clock with a tin bird inside. The two hands turn smoothly, as on any clock with a face. Each time they make a right angle, the bird hops out and sings once. The clock starts at 12:00 noon. It stops at midnight, at the end of the next day. How many times does the bird hop out?",
+    "scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "12:00"
+        }
+      ]
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "hands",
+      "make": "right-angle"
+    },
+    "givens": {
+      "hours": 36
+    },
+    "facts": [
+      "The bird hops out each time the hands make a right angle",
+      "The clock starts at 12:00 noon",
+      "It stops at midnight, at the end of the next day"
+    ],
+    "options": [
+      {
+        "number": 22
+      },
+      {
+        "number": 72
+      },
+      {
+        "number": 66
+      },
+      {
+        "number": 44
+      },
+      {
+        "number": 78
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "past-twelve",
+        "text": "The clock goes on after the first midnight."
+      },
+      {
+        "trap": "one-mover-only",
+        "text": "The short hand moves on as well."
+      },
+      null,
+      {
+        "trap": "past-twelve",
+        "text": "Count the hours of both days."
+      },
+      {
+        "trap": "reversed-relation",
+        "text": "Both hands turn the same way round."
+      }
+    ],
+    "solution": "From noon to midnight the long hand goes round 12 times and the short hand once. So the long hand gains 12 − 1 = 11 full rounds on the short one. In each of these rounds it makes a right angle twice: when it is a quarter of a round ahead, as at 9:00, and when it is three quarters ahead, as at 3:00. There is no other place for a right angle. So there are 11 × 2 = 22 right angles in 12 hours. At midnight the hands are together again, as at noon, so every 12 hours go the same way. From noon to the first midnight it is 12 hours, and the next day has 24. That is 36 hours, or 3 times 12 hours. 3 × 22 = 66. The bird hops out 66 times.",
+    "solution_scene": {
+      "kind": "clock",
+      "clocks": [
+        {
+          "time": "12:00"
+        },
+        {
+          "time": "3:00"
+        },
+        {
+          "time": "9:00"
+        }
+      ]
+    },
+    "unknown": "The number of times the bird hops out.",
+    "leading_question": "While the long hand goes round once from noon, what does the short hand do?",
+    "simpler_case": "Ada and Finn set off together and go the same way round a ring path, each at a steady speed. While Finn walks 1 round, Ada runs 4 rounds. How many times in that time are the two just opposite each other on the ring?",
+    "techniques": [
+      "one-minute-together"
+    ],
+    "leak_phrases": [
+      "66",
+      "sixty-six",
+      "22 right angles",
+      "11 full rounds"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "7f249545ed1442053c31a373aefc2d84b57add60c09468e4aff3c730957030a7",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d9ad4d4a9bfe711dd1d6407379500d467d7eb0303f99335c7281a2caff0273d9",
+        "note": "the simpler case's answer: 3"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d9ad4d4a9bfe711dd1d6407379500d467d7eb0303f99335c7281a2caff0273d9",
+        "note": "chose C, the key is C: From noon to midnight at the end of the next day is 12 + 24 = 36 hours. In every 12 hours the hands make a right angle 22 times, so 3 x 22 = 66.; reading: ok; the stop, 'at midnight, at the end of the next day', needs slow reading to see 36 hours and not 12 or 24, but it has one meaning"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d9ad4d4a9bfe711dd1d6407379500d467d7eb0303f99335c7281a2caff0273d9",
+        "note": "original; known problem: The classic count of right angles of the hands, 44 in a day; tone: ok; A common type; the story and the day and a half from noon are its own."
+      }
+    }
+  }
+]
