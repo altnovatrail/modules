@@ -42,7 +42,7 @@ two, and so on; how much is missing on the scales names the bag.
 - the most coins: two weighings after a level one (4) → three weighings from the start (5)
 - weights on both pans: the first mass that three weights cannot weigh (2 and 3) → how many masses four weights weigh (3) → the fewest weights for every mass up to 13, 40 or 100 (3 and 4)
 - the false bag: 4 or 5 bags and one weighing on scales that show grams (3) → coins one gram too heavy, 8 bags (4)
-- the 26 tasks, about: 7 who is odd, 4 how many are left, 5 how many weighings, 1 how many first, 2 the most coins, 5 of weights, 2 of bags, the reference tasks among them.
+- the 26 tasks, about: 7 who is odd, 4 how many are left, 5 how many weighings, 1 how many first, 2 the most coins, 5 of weights, 2 of bags; in the pool 6, 3, 4, 1, 1, 4, 2.
 - keys, kind not known: to find the coin, 3 and 4 coins 2 weighings, 5 to 13 coins 3; to find it and say the kind, 3 coins 2, 4 to 12 coins 3, 13 to 39 coins 4; to say the kind alone, always 2 from 3
   coins on. After a level weighing two more serve 5 coins beside to find it, and 4 to say the kind too. After a tilt with 2, 3 or 4 on each pan, two more; with 5 to 8, three more; the kind alone, one more after either.
 - stories: coins of a toy maker, medals, wooden eggs, keys, beads, chess pieces, tennis balls, tins of tea, biscuits.
@@ -116,7 +116,7 @@ no plan will do. And keep the cleared coins: put them on a pan as helpers.
 - What lies beside is not drawn: the statement names it or tells how many there are in all.
 - The picture's words name each ball on each pan and the lower pan, never what is cleared. They count things alike, "4 coins", and with letters each ball as "1 yellow ball A": so the key of `suspects` is 2 or more, and without letters another number than that of a pan or of both.
 - `bits`, look `weights`: two to six weights beside the balance, each of at most 3 digits, all in g or all in kg; nothing on the pans where the question is what can be weighed. A weight shows its number alone, so the statement says the unit.
-- About sixteen of the 26 tasks have a picture: every weighing already made and the weights. Plans before anything is weighed, bags of coins and the fewest weights stand in words, with no scene.
+- About sixteen of the 26 tasks have a picture, thirteen in the pool: weighings already made and the weights. A single weighing may be told in words over its hidden scene. Plans before anything is weighed, bags and the fewest weights have no scene.
 - The solution's picture is the first weighing of the plan, or one mass with its weights on both pans. Read-off: none.
 
 ## Questions

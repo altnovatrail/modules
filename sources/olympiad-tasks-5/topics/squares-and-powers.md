@@ -96,7 +96,7 @@ primes-and-factors'.
 5. **Difficulty 5.** "A gardener plants bulbs in a full square, and 8 bulbs are left over. So she wants a square
    that is one bulb longer each way. For that she is 15 bulbs short. How many bulbs does she have?"
    No picture. No scene: the givens hold the clues. Solution picture: rects — a
-   square of area 121 in the corner of a square of area 144.
+   `frame` in four parts, 121, a row of 11 along each of two sides, and the corner 1.
    Answer: 129 (the two squares are 8 + 15 = 23 apart; that is two sides and 1, so the side is 11, and 11 × 11 +
    8; 12 × 12 = 144 is 15 more). Options: 30, 113, 121, 129, 152.
    Trap: 30 (square-doubled: takes 11 twice and adds 8); 113 (wrong-operation: takes the 8 away from 121); 121
@@ -135,9 +135,13 @@ not forget the corner.
   One mark "?" on a side of the outline. Areas are squares from 16 to 400; a part's name is a letter. The facts give
   each column of the grid its true width. A square takes one to four squares of the grid each way, six in a row at
   most: on a finer grid the areas come out small on a phone. The picture is not to scale, so no side can be measured.
+- In a solution about things, buttons or children, the next larger square is a plain `frame` cut into four parts: the smaller
+  square, a row along each of two sides, and the corner 1. A square in the corner of a square would write beneath it that the
+  floor is a square of such an area, which is false of a count.
 - round: a ring of last digits, for the solution alone, four places with a label of one digit each, given by `at`
   and `label`. Never in the statement: it would show what has to be found. A ring has three places at least, so
-  the digits 9 and 1 of a product of nines are written round it twice.
+  the digits 9 and 1 of a product of nines are written round it twice. A solution
+  has one picture: of two long products it draws one ring, and its words tell the other.
 - Five of the 26 tasks show a picture, all of rects: two beds, a square in a square, three squares, each of them
   at most twice. The other questions read no scene, and go without a picture.
 - No read-off question. The picture's words name the areas and the "?", never a side.

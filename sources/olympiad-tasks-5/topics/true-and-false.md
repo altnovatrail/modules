@@ -53,10 +53,10 @@ shell, a lantern, a drum; races of snails, paper boats, toy cars and balloons.
    Answer: 2 and 4 (if 1 were true, 2 and 3 would be false, two and not one; so 1 is false and 4 is true; then 3 cannot be true, for only 1 and 2 are left to be false; so 2 is true, or three would be false and 3 true). Options: 1, 3, 4, 2 and 4, 3 and 4.
    Trap: 1 (trusted-a-liar: believes the first line, though 2 and 3 are then false both); 4 (one-clue-only: finds that 1 is false and stops); 3 (rule-unchecked: then 4 would be false, though it is right about 1); 3 and 4 (rule-unchecked: then two are false, not three).
    Given: `{"ask": "which", "are": "knights"}`, no givens; text options.
-3. **Difficulty 3.** "Four snails, Pip, Rio, Sol and Tam, had a race. No two came in together. Five children watched it, and exactly one of the five is wrong. Ada says that Pip was first. Ben says that Rio was first. Cem says that Sol was second. Dot says that Tam was not fourth. Eli says that Pip was third or fourth. Which snail was first?"
+3. **Difficulty 3.** "Four snails, Pip, Rio, Sol and Tam, had a race. No two came in together. Five children watched it. As a game, exactly one of the five tells a lie about it. Ada says that Pip was first. Ben says that Rio was first. Cem says that Sol was second. Dot says that Tam was not fourth. Eli says that Pip was third or fourth. Which snail was first?"
    No picture. Hidden scene: signs, look people, a row of Ada, Ben, Cem, Dot and Eli, rule one-false, `racers` Pip, Rio, Sol, Tam. The solution's picture: the same.
-   Answer: Rio (Ada and Ben cannot both be right, so the wrong one is Ada or Ben, and the other three are right; Eli says Pip was third or fourth, so Ada is wrong). Options: Pip, Rio, Sol, Tam, It cannot be told.
-   Trap: Pip (trusted-a-liar: believes Ada, who speaks first); Tam (rule-unchecked: then Ada and Ben are both wrong); Sol (answered-other-question: gives the second); It cannot be told (one-clue-only: sees that Ada and Ben disagree and
+   Answer: Rio (Ada and Ben cannot both be right, so the one who lies is Ada or Ben, and the other three tell the truth; Eli says Pip was third or fourth, so Ada lies). Options: Pip, Rio, Sol, Tam, It cannot be told.
+   Trap: Pip (trusted-a-liar: believes Ada, who speaks first); Tam (rule-unchecked: then Ada and Ben both lie); Sol (answered-other-question: gives the second); It cannot be told (one-clue-only: sees that Ada and Ben disagree and
    does not use the other three).
    Given: `{"ask": "at-place", "place": 1}`, no givens; text options and `{"undecided": true}`.
 4. **Difficulty 4.** "Five friends play a game. Each of them is a knight or a liar. A knight always tells the truth, and a liar always lies. Ada says that exactly one of the five is a knight. Ben says that exactly two are knights. Cem says that exactly three are knights. Dot says that Ada or Ben is a knight. Eli says that Cem and Dot are both liars. Who are the knights?"
@@ -95,6 +95,7 @@ there cannot be more, and then show a way with just so many. Take care: when "al
 ## Pictures
 - signs, look people: three to five in a row, names of at most three letters, a `thing` person.girl or person.boy as the name is; one short sentence each. On a phone more than three stand in one row, their bubbles above and below by turns. A grid holds up to twelve, in two to
   four columns and two or three rows, every row full; a ring of up to twelve has one sentence, `all`.
+- Under `one-false` the banner says "Exactly one of them is lying.", with racers "Exactly one speaker is lying.", in the solution's picture too. So the statement says that one lies in a game, never that one is mistaken.
 - signs, look list: a sheet of four to six numbered lines, about four tasks. A list of more lines is told in words.
 - So 10 or 11 tasks of 26 show a picture. The statement then does not repeat the sentences, and the banner tells the rule. The others tell who says what in the statement, one short sentence for each; a hidden speaker has no `thing`.
 - The sentence "All my neighbours are liars." fits at most five in a row; six are refused.
@@ -121,4 +122,4 @@ A question that two ways answer differently is not proved: its key is `{"undecid
 - "or" where the statement leaves open whether both will do, unless both readings give the same answer; three parts in one sentence, a sentence with "if";
 - a sentence whose count is the key of `how-many`, where the child could copy it;
 - "neighbour" in a square or a ring without a word on who that is;
-- a liar called bad or stupid, or a child blamed for something lost or broken: a liar is a player of the game, and one who is only mistaken "is wrong".
+- a liar called bad or stupid, or a child blamed for something lost or broken: a liar is a player of the game, and nobody is only mistaken, for the banner calls them a liar.

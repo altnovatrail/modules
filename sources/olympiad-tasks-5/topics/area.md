@@ -62,12 +62,12 @@ wall, a napkin folded over, a paper boat, a mosaic, a stage curtain, a ramp, a g
    goes round the cloth); 26 (perimeter-for-area: adds the two sides).
    Given: solver `shade`, `{"ask": "shaded"}`, givens none.
 2. **Difficulty 2.** "Ilan draws a blue triangle on squared paper. All three corners lie where two lines cross. Each small square is 1 square centimetre. How many square centimetres does the triangle cover?"
-   Picture: `dotgrid` — `lattice` square, `look` lines, 9 `columns`, 8 `rows`, one blue shape with corners [3, 1], [8, 5], [1, 7]. Solution
-   picture: `shade` of the box 7 by 6 with the three corners in three colours, marked 10, 7 and 6.
-   Answer: 19 (the box round the triangle is 7 × 6 = 42; the corners outside are halves of rectangles, 5 × 4 ÷ 2 = 10, 7 × 2 ÷ 2 = 7 and 2 × 6 ÷ 2 = 6; 42 − 23).
-   Options: 19, 21, 42, 23, 30.
-   Trap: 21 (judged-by-look: takes half of the box, though no side of the triangle lies along it); 42 (stopped-early: gives the whole
-   box); 23 (stopped-early: gives the corners outside); 30 (halves-as-wholes: counts every square the triangle touches as a whole one).
+   Picture: `dotgrid` — `lattice` square, `look` lines, 9 `columns`, 8 `rows`, one blue shape with corners [3, 1], [7, 5], [1, 6]. Solution
+   picture: `shade` of the box 6 by 5 with the three corners in three colours, marked 8, 3 and 5.
+   Answer: 14 (the box round the triangle is 6 × 5 = 30; the corners outside are halves of rectangles, 4 × 4 ÷ 2 = 8, 6 × 1 ÷ 2 = 3 and 2 × 5 ÷ 2 = 5; 30 − 16).
+   Options: 14, 15, 30, 16, 22.
+   Trap: 15 (judged-by-look: takes half of the box, though no side of the triangle lies along it); 30 (stopped-early: gives the whole
+   box); 16 (stopped-early: gives the corners outside); 22 (halves-as-wholes: counts every square the triangle touches as a whole one).
    Given: solver `dotgrid`, `{"ask": "area"}`, givens none.
 3. **Difficulty 3.** "A square window has one green triangle. One corner of the triangle is a corner of the window. The other two are the middles of two sides. What part of the window is green?"
    Picture: `shade` — `frame` {"square": 12}, M the middle of A to B, N the middle of B to C, one green region D, M, N, no length marked. Solution picture: the same with
@@ -130,7 +130,7 @@ everything into pieces like it. If two shapes share a place, take it off both in
   length that would give the areas another way. The picture's words say where a point stands: put it at a part of a side or
   where two lines meet, use `xy` only for a point inside, and never let that part be the key: a point "three eighths of the way" in a task whose answer is 3/8.
 - `dotgrid` draws squared paper, `look` lines or dots, at most 13 points across and 11 down; for a phone at most 9 by 8. A shape has 3 to 12 corners. The paper is larger than the box round the shape, or its edge
-  gives the box away. The writer chooses corners outside the shape that are whole numbers of squares each, 6 × 4 and not 5 × 3, since a half square in a sum is no whole number.
+  gives the box away: with an empty square all round, 9 by 8 points leave a box of at most 6 by 5 squares. The writer chooses corners outside the shape that are whole numbers of squares each, 6 × 4 and not 5 × 3, since a half square in a sum is no whole number.
 - `rects` with `overlap` draws a floor and what lies on it, and two shapes that share a piece; `plane` a shape with steps.
 - Never shown: the height of a triangle where it is the step, the box round a slanting shape, the size of a shared piece, how many small parts there are.
 - Two or three tasks of the 26 have no picture: a triangle told by its base and height, a strip cut in triangles. The hidden scene is the `shade` of the story.

@@ -104,7 +104,7 @@ can its points be made? And if you ask for the most, find a table where it reall
 knock-out count the losers, not the winners: each match has one, and only one team never loses.
 
 ## Pictures
-- `tournament` draws a table of 3 to 6 teams, best 4 or 5; a label has at most 6 characters, in Russian too, so choose names short in both: Moles, Otters, Swans, Goats, Storks, Bees, Crabs, Toads, Wasps. More teams, and a knock-out, stay in words.
+- `tournament` draws a table of 3 to 6 teams, best 4 or 5; a label has at most 6 characters, in Russian too, so choose names short in both: Moles, Otters, Swans, Goats, Storks, Bees, Crabs, Toads, Wasps, or the colours Black, Blue, Grey, White, Yellow; Red and Green are too long in Russian. More teams, and a knock-out, stay in words.
 - `rule` is "3-1-0" or "2-1-0"; the rule with halves is not used. The table DRAWS neither the points for a win and a draw nor that each meets each once: only its words for a reader who cannot see tell them. So every statement tells both, in words of its own.
 - `show` is "results" for a table still `playing`, "points" for a column of points with empty cells, "goals" for scores. `playing` refuses `points`, `goals` and a "?".
 - A question over all fillings leaves at most 10 matches out, so an empty table has at most 5 teams; one of goals leaves out two matches at most.

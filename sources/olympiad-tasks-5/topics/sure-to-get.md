@@ -37,7 +37,7 @@ who have none of several things to attributes.
 - show an unlucky sharing that proves the next number too large.
 
 ## Harder
-- sure of some box: things and boxes drawn, up to 24 in 6 boxes (1) → birthdays in 12 months, 100 children or 370 (2) → a sharing
+- sure of some box: things and boxes drawn, up to 24 in 4 to 8 boxes (1) → birthdays in 12 months, 100 children or 370 (2) → a sharing
   with nothing left over, or boxes to be found first: a soup and a drink, two fruits out of four (3) → one child taken off
   first, counts from 0 on, with numbers for which both count: 37 children and 6 numbers, not 36 and 9 (4)
 - how many things: two in one box of 7, 12 or 24 (1) → four or five in one box (2) → 366 days, three on one day (3) → numbers
@@ -127,6 +127,8 @@ stickers? Count all of them, the empty box too. At the end check it: can you sho
 ## Pictures
 - `groups` shows the things in a group with no holder, or the empty boxes, baskets or jars, or both. At most 24 things loose in a group, and 6 groups
   in a scene; empty boxes 2 to 12, up to four on a line of a phone. The empty ones have a label each or none, of at most 8 characters, so "Mon" and not a long name.
+- Loose things stand in centred rows, of four up to 10 things, of five up to 15, of six from 16 on, the last row shorter. Where there are as many boxes as rows,
+  the short one counted or not, or as things in a row, the picture shows the even sharing: never 20 birds and 3 trees, or 17 balls and 6 boxes; 18 and 4, or 17 and 5, will do.
 - The boxes are drawn empty: a thing in a box would show a sharing that the task does not tell. A holder with things stands only in a solution.
 - One container with two to four colours, as a jar or a basket, at most 24 balls loose; it stands for a task of `sure-k-of`, `sure-one-of-each` or
   `sure-set`. Colour is on balls alone.

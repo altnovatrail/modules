@@ -48,7 +48,8 @@ of a job done in an hour is work-rate's.
 - a part and some more: one step of several parts (2) → two such steps (3, 4)
 - the largest of five parts that each lack one piece, 5/6, 7/8, 11/12 (3)
 - all 26, about: `value` 11, `whole-from-part` 5, `input` 4, `part-left` 3, `left-after` 2, `largest-share` 1.
-  Drawn: nine or ten of `value` and both of `left-after`.
+  Drawn: nine or ten of `value` and both of `left-after`. In the pool 8, 4, 4, 2, 2 and 1 of these: no reference task asks `input`, `left-after` or
+  `largest-share`, and the four of `input` (2 to 4) differ in their boxes, not in their numbers alone.
 - stories, each used once: a climbing course, a ball of wool, a bicycle shed, buns, a hedge, a long letter, a kite string, a
   shelf of jars, a train losing passengers at each stop, a quilt, a bag of flower bulbs, a mural painted from both ends,
   a puzzle, a row of seedlings, a day's hike with a rest, a roll of tape, shells, a parade, a rain barrel, a tower
@@ -136,11 +137,13 @@ that both can be built from, and count those pieces. At the end, walk through th
   lines that join the ends; so drawn, it shows of what the second part is, and stands in the statement to difficulty 3. Three
   bars at most, a name of at most 8 characters, a part wide enough for its label: no less than a tenth of the bar.
 - The bar is drawn to scale, but never cut into the small pieces that both parts need: that is the step, and the solution's.
-- `fraction`: a grid of one colour for `left-after`, at most 48 squares, which the child counts; else one uncut bar, hidden,
-  for it would only be an ornament. Five figures are hidden too: bars of one length would show the largest part to the eye.
+- `fraction`: a grid of one colour for `left-after`, at most 48 squares, which the child counts; else one uncut figure, hidden,
+  for it would only be an ornament. Two tasks over the same uncut white bar count as one scene, so each has a shape, a colour or a label of at most
+  3 characters of its own; the white bar and the brown rectangle "Box" are taken. Five figures are hidden too: bars of one length would show the largest part to the eye.
 - `machine` is always a hidden scene, at most six boxes: to turn the story into boxes is the key step. Several parts that
   stay are two boxes, 3/5 as "÷5" and "×3"; a hyphen writes "-3".
 - The words of a picture name every share and number told, never the whole, the small part, or a rest worked out.
+- A bar holds at most 20 equal units: where the whole has more small pieces, the solution cuts only the shorter bars into them.
 - The solution's picture is the bar cut into equal pieces, or the bars of the chain, or the machine filled in. Nothing is read off.
 
 ## Questions

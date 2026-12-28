@@ -92,7 +92,7 @@ parted by paths of string, a comb, a paper crown, ribbon round boxes, a window w
    Trap: 392 (inner-sides-counted: adds the ways round of all seven stones); 76 (two-sides-only: 48 + 28 once); 28 (stopped-early: gives the short side of the doorstep);
    1344 (area-for-perimeter: 48 × 28, the squares inside).
    Given: solver `rects`, `{"ask": "perimeter", "of": "whole"}`, givens none.
-5. **Difficulty 5.** "This stained glass window is a rectangle made of seven squares. How many centimetres long is one side of square A?"
+5. **Difficulty 5.** "This stained glass window is a rectangle made of seven squares. The small marks show that each square has four equal sides. Squares of different colours are not the same size. How many centimetres long is one side of square A?"
    Picture: `rects` — unit cm, `frame` [9, 7], `whole` perimeter 160; `square` parts: yellow [0, 0, 2, 2], [2, 0, 2, 2] and [4, 0, 2, 2], green
    [6, 0, 3, 3], blue A [0, 2, 5, 5], orange [5, 2, 1, 1], pink [5, 3, 4, 4]; facts every width and height 5. Solution picture: the
    top marked "10 cm" three times and "15 cm", the bottom "25 cm" and "20 cm".
@@ -132,7 +132,8 @@ can be read in two ways, the two must be equal.
 - `rects` draws a sheet with its cuts inside a `frame`, not to scale, at most 12 parts, on a grid of at most 16 squares across and 12 down. A part with
   a label "P = 56 cm" takes a third of the width or more on a phone. A `square` part is drawn as many squares across as down, so squares of
   many sizes are drawn to their true shares: 9 by 7 with sides 2, 2, 2, 3, 5, 1, 4; 8 by 5 with 5, 3, 2, 1, 1; 13 by 11 with 7, 6, 5, 4, 4, 1; 13 by 8 and 14 by
-  11 also hold. A part too small for its label is refused: mark the outline, or give the `whole` its perimeter.
+  11 also hold. Every square has one tick on each side, whatever its size, so equal ticks do not mean equal lengths here: a statement of squares of many
+  sizes says that the marks show each square's four equal sides, and that squares of different colours are not the same size. A part too small for its label is refused: mark the outline, or give the `whole` its perimeter.
 - A sheet that is a square says so by `whole`, `"square": true`: ticks on its four sides and "The whole is a square." beneath. Without it the solver takes the two
   sides for unlike, however the frame is drawn.
 - Equal parts have one `twin` and one `fill`; two of them have names, A and B, since without names the words read "All 2 rectangles".

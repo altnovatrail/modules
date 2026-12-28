@@ -41,7 +41,8 @@ is enumeration's.
   squares, or a thing in each part (3) → 8 parts (4)
 - the shape of each of 5 or 6 equal parts (2 and 3)
 - which piece covers the board: the count leaves two of five (2) → it leaves three (3) → a board with a hole or a narrow end (4)
-- the fewest squares: 4 by 6, 4 by 7, 5 by 7, where the largest square first is best (2) → 5 by 6 and 6 by 7, where it is not (3) → a figure with a step: 2 rows of 4 over 3 rows of 6 take 4 and
+- the fewest squares: 4 by 6, 4 by 7, 5 by 7, where the largest square first is best (2) → 5 by 6 and 6 by 7, where it is not, both used up by the example and a reference task, so for the pool a figure with a step
+  that takes 3: 1 row of 2 over 3 rows of 5, 2 rows of 3 over 4 rows of 7 (3) → a figure with a step: 2 rows of 4 over 3 rows of 6 take 4 and
   not 8, 2 rows of 5 over 4 rows of 7 take 4 and not 8, the reason by the corners and by which three squares could make the count (4)
 - the most copies cut out of a sheet: strips of 3 from 5 by 5 (2 and 3) → 2 by 3 from 7 by 7 (4) → a sheet with a square already gone (4)
 - three parts for a square: straight cuts (3) → a stair (4) → a figure with a hole (5)
@@ -89,7 +90,7 @@ the thing says whether a piece may be turned over: plain wood, dough and felt ma
    Picture: `cut` — `cells` "########", "##....##", and "########" three times, `target` "######" six times. Options: five `cut` scenes of the figure, each with its `parts`: A "AAAAAABB",
    "CC....BB", "CCBBBBBB" three times; B "AAAABBBB", "AA....BB", "AACCCCBB" three times; C "AAAAAAAA", "BB....CC", "BBBBCCCC" three times; D
    "AAAAAABB", "CC....BB", "CCCCBBBB" three times; E "AAAABBBB", "CC....BB", "CCCBBBBB" three times. Solution picture: a `cut`, the square, `parts` "CCCCBB" twice, "BBBBBB" three times, "AAAAAA".
-   Answer: A (40 − 4 = 36 squares make a square of 6 by 6. The part B is 6 wide and 5 high with a gap of 2 by 4; the block C fills the gap, and the strip of 6 is the last row).
+   Answer: A (40 − 4 = 36 squares make a square of 6 by 6. The part on the right is 6 wide and 5 high with a gap of 2 by 4; the small block on the left fills the gap, and the strip of 6 from the top is the last row).
    Options: A, B, C, D, E.
    Trap: B (judged-by-look: three parts of 12 squares, but they do not close to a square); C (squares-not-counted: a strip of 8, too long for a side of 6); D
    (half-checked: the strip fits, but the two others leave holes); E (half-checked: no two of its parts make a side of 6 all along).
@@ -125,6 +126,7 @@ who can sit there? For three parts that make a square, count, find the side, and
 - `pieces` draws one piece or five with a letter each, at most 6 squares long, at most 9 squares, and the board below them: at most 36 squares for a board to be covered, 49 for most
   copies, no side over 8. A board takes no label: its word would need a Russian one.
 - `dotgrid` draws a figure with half squares, at most 7 by 7 points, for `right-cut`; `choices` puts five cuts together.
+- The parts of a cut bear no letters, and `labels`, which writes them, stays out, for they would mix with the options (A) to (E): a solution names a part by its look and place.
 - Never drawn in the statement: a cut, a piece on the board, a count, a mark on the corners.
 - The solution's picture shows the board covered, the cut that reaches the bound with the squares left over as parts of their own, or the square made.
 - Every task shows its picture. Read-off: none. The words name the squares of the figure and of the pieces row by row, and the count of both is only the first step; so a

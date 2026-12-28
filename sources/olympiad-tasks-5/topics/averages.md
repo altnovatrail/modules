@@ -93,6 +93,7 @@ A mean says little about each number, but it knows all of them together. So chan
 
 ## Pictures
 - `bars` shows two to five bars with whole numbers of at most three digits, or a bar with "?", and the dashed line of the mean across them, with its number or with "?". One thing alone is asked. Two bars may be equal units, one of them with a part more. The library takes 5 bars and 8 parts in a bar, a name of at most 8 characters.
+- A bar with "?" is drawn to its true length, as the line is, so a child can measure it by eye. Where a hidden bar is asked, at least two wrong options lie near the key, on the same side of the line and of every numbered bar as the key.
 - `groups` shows three to five baskets, boxes, jars or plates with 1 to 24 like things in each, two of them side by side on a phone: how many would each hold if all were shared out evenly. It is for difficulties 1 and 2, in at most 3 tasks; no basket may show as many things as the key.
 - Of the 26 tasks 8 show a picture: all of difficulty 1, three of 2, one or two of 3. There a picture carries the numbers, and the statement does not repeat them.
 - What stays out: the sum, the count of the numbers, two bars end to end with a line through their ends, a gap over the line with its number. All of these are the way, and the solution's picture draws them.

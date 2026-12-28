@@ -44,7 +44,8 @@ told as 3 : 5 with no time are ratio-sharing's.
 - all together and all but one alone, the last one asked (3, 4) → three known two by two (5)
 - two times alone and what one does more in an hour, the whole asked (3, 4); two times alone and all the things made together, one's share (2, 3)
 - all 26, about: `work-time` 17 — 3 of two, 2 of three, 3 of many things, 3 of a late start, 3 of one or some who leave, 2 of a drain, 1 of three known two by two —,
-  `work-alone` 3, `part-done` 3, `value` 3. Drawn: 9, all bars of the times alone.
+  `work-alone` 3, `part-done` 3, `value` 3. Drawn: 9, all bars of the times alone. In the pool 14, 2, 2 and 3, seven of them drawn: no reference task asks
+  `value`, many like things or three known two by two; this last is the pool's one task of difficulty 5.
 - stories, each used once: pumps and a pool, printers and posters, two diggers and a ditch, robots that lay a floor, bees
   and a jar as a tale, folding paper boats, candles poured from wax, bakers and rolls, a mural, a stack of logs, a library to put in order, a snow path, mowing a park,
   a knitted blanket, bricks for a wall, a barn to paint, hay for horses, a ship unloaded by cranes, letters for a

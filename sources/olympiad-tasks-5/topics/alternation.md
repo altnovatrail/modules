@@ -47,8 +47,8 @@ a row grows is patterns'; whether pieces of another shape can cover a figure is 
 - a knight: the number of moves to come back to its square (2) → the fewest moves to a square near it (3) → which number of moves can take it there (4)
 - dominoes on a board without two corners (3) → without three to five squares, more of one colour (4 and 5)
 - things turned over: 14 to 25 of them told in words, some right at the start (3) → the fewest moves, or never (4)
-- the pool, about: 6 of steps and sums, 7 of numbers on a board, 5 of the knight, 4 of dominoes, 2 of all made alike, 2 of things turned over, the reference tasks
-  among them.
+- all 26, about: 6 of steps and sums, 7 of numbers on a board, 5 of the knight, 4 of dominoes, 2 of all made alike, 2 of things turned over; in the pool
+  5, 6, 4, 3, 1 and 2, for no reference task turns things over.
 - last numbers by differences: 1 to 6: 1, 3, 5; 1 to 9 and 1 to 10: 1, 3, 5, 7, 9; 1 to 11: 0, 2, 4, 6, 8, 10; 2, 3, 7, 9, 20: 1, 3, 5, 9, 13, 17, 19 and not 7, 11 or 15.
 - fewest moves to turn all right: 20 with 3 right by 7 are 3; 18 with 4 right by 4 are 4; 24 with 3 right by 9 are 3; 20 with 5 right by 6, and 25 with none right by 10, never.
 - stories: paper cut up, clay divided, a machine for beads, coins changed, cards on a table, a blackboard, a knight's walk, tiles on a terrace, lamps on a ship, seats.
@@ -121,7 +121,7 @@ with two colours, ask which colours one move or one tile touches. Then find a wa
   "B", which the statement calls "square B", never by a letter and a number: the picture's words alone name a square "c4". Squares cut out are `off`, at most half of the board, and lie on its edge: a hole inside is
   drawn white and reads as a white square. A square inside that no domino may cover is `blocked`, which is hatched, and the statement calls it closed.
 - `line`, style `row`: six to twelve cards with the numbers on a board, or up to 12 circles of two colours that are turned over. No labels, gaps, jumps or unseen middle in a scene that is asked.
-- About ten of the 26 tasks have a picture: the five of the knight, three or four with dominoes, one or two rows of cards. Cuts, sums, machines and more than 12 things stand in words and have no scene.
+- About ten of the 26 tasks have a picture: the five of the knight, three or four with dominoes, one or two rows of cards; seven or eight of them are the pool's. Cuts, sums, machines and more than 12 things stand in words and have no scene.
 - The picture never counts the squares of each colour, marks a way or shows a domino laid; its words name the squares cut out, and never how many are left.
 - The solution's picture shows the knight's path, the board after one move, or one sum that comes out; a laid-out board of dominoes is told in words.
 - Read-off: none.

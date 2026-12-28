@@ -27,14 +27,14 @@ Two clocks go wrong at once, and each goes wrong by the same every hour. One gai
 - say when two wrong clocks are both right again.
 
 ## Harder
-- one gains, one loses: after how many hours are they so far apart (1, 2) → at what time (2) → both gain (2, 3) → both show the right time again at once (4, 5)
+- two clocks set right together: after how many hours, or at what time, are they so far apart (1, 2) → both show the right time again at once (4, 5). Grade 4 asks the first step, so the pool has two such tasks at most, each with rates of its own, a gap told in minutes, a start other than noon and a story grade 4 has not
 - two wrong faces now: the real time (3, 4) → when they were set right (4) → over midnight, with marks alone on the faces (4, 5)
 - a clock that loses is set so that it is right in the morning (2, 3) → one that gains (3) → two clocks set at one moment, how far apart must they be (4)
-- 200 or 500 minutes after a time (1, 2) → 1000 minutes, over midnight (2, 3) → the start, so many minutes earlier (2, 3)
+- 200 or 500 minutes after a time (1, 2) → 1000 minutes, over midnight (2, 3) → the start, so many minutes earlier (1 to 3)
 - three clocks, wrong by 5, 10 and 20 minutes, nobody knows which way (2, 3) → four clocks (4)
 - there and back between two towns: how long one way takes (3) → by how many hours the clocks differ (4)
 - the hands meet from noon to midnight (3) → they stand opposite, or meet in a whole day (3, 4) → make a right angle in an afternoon (4) → in a day and a half (5)
-- a spread of the 26: six of two clocks and their gap or their next right time, seven read back from two faces, three set on purpose, three of long minutes, three of three or four clocks, two there and back, two of the hands
+- a spread of the 26: four of two clocks and their gap or their next right time, seven read back from two faces, four set on purpose, four of long minutes, three of three or four clocks, two there and back, two of the hands
 - Stories, one a task: two station clocks, a watch and a wall clock, a clockmaker's window, a harbour office, a night baker, a bread oven, a spider's web, a flight to a far island, twins with two alarm clocks, a lamp that goes out by itself, a weather station on a hill
 
 ## Examples

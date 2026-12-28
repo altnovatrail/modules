@@ -47,6 +47,9 @@ it, is primes-and-factors'; what is left over is remainders'.
 - which of five sums can be shared by 9 or by 11 (2 and 3)
 - a number that stands wrong in circles of 4 and 9 (2) → of 8 and 11, or of three tests (3 and 4)
 - the smallest five-digit number by 45, all digits different (4) → three tests at once and a rule on the digits (5)
+- the pool's 21, about: 5 `which-keeps`, two of them over sums (1 to 3), 5 `which-digit` (1 to 3), 3 `form` (1 to 3), 1 `misplaced` (2), 3 `how-many-numbers`
+  (3 and 4), 2 `only-number` with two hidden digits (4), 2 `smallest-number` (4 and 5). No reference task asks a sum, how many,
+  the smallest number or two hidden digits, so these are the pool's to bring
 - stories: a stained delivery note, tins in a store, tiles for a floor, a code on a treasure box, wagons of a
   toy train, seats in blocks of 25, an egg farm with boxes of 12, the number of a balloon, a torn poster, coloured lamps
   numbered along a pier, a robot that lets only some numbers through, stamps in sheets of 25
@@ -128,7 +131,7 @@ into two tests you know. Begin with the test on the end, because few ends pass i
 digits choose. Write down every end that fits before you take one.
 
 ## Pictures
-- Four of the 26 tasks show a picture, three to six at most: two or three of cards, one or two of circles. The other
+- Five or six of the 26 tasks show a picture, three or four of them in the pool: cards, and circles once or twice. The other
   tasks are read, and a hole stands in the statement as a star, 9★71.
 - bits, look `cards`: four or five cards of one digit, all face up (`on` left out), with no `total` and no `dots`, never in the
   order of the answer.

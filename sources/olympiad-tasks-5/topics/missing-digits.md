@@ -100,13 +100,13 @@ number is shape-sums'.
    Given: `{"ask": "number", "row": "result"}` (column), no givens; number options.
 
 ## Mistakes
-- half-checked: makes the last digit or one row right and does not look at the front, the middle or the other row.
+- half-checked: makes the last digit or one row right and does not look at the front, the middle or the other row; in a code, looks at some of the signs only.
 - times-slip: takes the table fact next to the right one: 7 × 6 for 48.
 - missed-carry: leaves out what is carried in a product or a sum of the rows, or carries 1 where 2 go over.
 - letter-two-ways: gives two letters the same digit, or one letter two digits.
-- stopped-early: gives one hidden digit, a digit carried or another row where a whole number is asked.
+- stopped-early: gives one hidden digit, a digit carried or another row where a whole number is asked, or a word cut short.
 - guessed-undecided: picks one of two fillings that both hold, instead of saying that it cannot be told.
-- leading-zero: puts 0 at the front of a number, so that a filling too many counts.
+- swapped-digits: in a code, reads a sign as the letter beside the right one in the table, or puts two letters in each other's place.
 - smaller-from-larger: takes the smaller digit from the larger in each column of a difference or a division.
 
 ## Ways
@@ -133,7 +133,7 @@ letters have the same digit, and that a letter means the same wherever it stands
   together at most, with the work written below or without it.
 - codes: a `table` of three or four words of three to five letters by "letter", `shuffled`; a table of digits by code; or a
   `square` of three rows and three columns; with a `strip` of one word. At most seven signs, told apart by shape and by colour;
-  short, kind words. Four words stand two in a row and are large; three stand in one row and come out small, so take
+  short, kind words. The wrong words of a code are half-checked, swapped-digits and stopped-early, each at most twice. Four words stand two in a row and are large; three stand in one row and come out small, so take
   four, or three of three letters. A table of digits by code has three entries or six: four or five stand in one row and come out small. A `shuffled` table is listed out of the order of the alphabet.
 - 18 of the 26 tasks show a picture: every product with stars, every sum and every code in signs. The others are told in
   words: a digit written three times, a sharing with a hidden digit, tries at a lock; the hidden scene is the column.
