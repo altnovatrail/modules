@@ -1258,4 +1258,6 @@
 
 **R79. Grade 5's lessons of the tier of hard problems, from `enumeration` to `tournaments`, are written as those of its foundations, and each gets a bullet here by the same measure.**
 
+- **Towards and after.** The time of the meeting is asked before the run to the end, rather than after it, for the log writes it beside the gap of 0. In the Fork the bus goes first, rather than the slower one, whose road would be the old bus's of On your own again. The statements of the Key, the Fork and the Box are cut to what the task needs, rather than the log to one line, which the Key's third step reads twice: on a phone the first lines went out of sight. The mean speed there and back is left out, as the kind tells none.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
