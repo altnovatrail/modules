@@ -1,0 +1,79 @@
+# A task of On your own of the lesson patterns, written by hand on the widget kind line, the twin of
+# the topic's task patterns-paper-dragon-scales. The widget draws the scales of the first five days
+# on cards and the sign that the row goes on; the words alone tell the numbers too. The child draws
+# with the pen for their own count, which nothing checks, and taps a number beside the sheet. It
+# writes no key of its scene: modules' gate proves the scene by the kind solver and maps the proof
+# to the option whose option key it is.
+id: patterns-line-dragon-scales
+statement:
+  - text: "Milo makes a long paper dragon. On day 1 he glues 8 scales on it. On day 2 he adds 1 scale, and on day 3 he adds 2. After that, he always adds one scale more than on the day before. How many scales does the dragon have at the end of day 13?"
+givens:
+  - "8 scales on day 1"
+  - "1 scale added on day 2, and 2 on day 3"
+  - "each later day he adds one scale more than the day before"
+unknown: "How many scales the dragon has at the end of day 13."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: line
+  scene_schema: 1
+  scene:
+    line:
+      places: 5
+      first: 1
+      things:
+        n8: {card: 8}
+        n9: {card: 9}
+        n11: {card: 11}
+        n14: {card: 14}
+        n18: {card: 18}
+      holds: [n8, n9, n11, n14, n18]
+      goes_on: true
+    operations: {}
+    goal: {pattern: {ask: number, at: 13}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["20", "74", "86", "78", "99"]
+        check:
+          kind: choice
+          key: "86"
+          option_keys:
+            - {option: "20", key: 20}
+            - {option: "74", key: 74}
+            - {option: "86", key: 86}
+            - {option: "78", key: 78}
+            - {option: "99", key: 99}
+          trap_values:
+            - value: "20"
+              trap: stopped-early
+              text: "That adds the last day's scales only."
+            - value: "74"
+              trap: off-by-one
+              text: "That is one day too early."
+            - value: "78"
+              trap: stopped-early
+              text: "The first day's scales are missing here."
+            - value: "99"
+              trap: off-by-one
+              text: "That is one day too far."
+    simpler_case: "A jar holds 15 beans on Monday. Rosa puts in 1 bean on Tuesday, 2 on Wednesday, 3 on Thursday and 4 on Friday. How many beans are in the jar then?"
+leading_question: "On which day does Milo add 4 scales?"
+techniques:
+  - pair-the-ends
+  - look-for-pattern
+class: what-comes-next
+leak_phrases:
+  - "86 scales"
+  - "eighty-six"
+solution:
+  - text: "Milo adds 1 scale on day 2, 2 on day 3 and 3 on day 4. It is always one fewer than the number of the day, so on day 13 he adds 12 scales. After day 1 the dragon gets 1 + 2 + 3 and so on up to 12 scales. Add the first and the last number: 1 + 12 = 13. The second and the last but one make 2 + 11 = 13 too, and so does every such pair. The 12 numbers make 6 pairs, and 6 × 13 = 78. With the 8 scales of day 1, that is 8 + 78 = 86 scales."
+  - picture: pictures/patterns-paper-dragon-scales-solution.png
+    alt: "12 things in a row, from left to right: a card \"1\", a card \"2\", a card \"3\", a card \"4\", a card \"5\", a card \"6\", a card \"7\", a card \"8\", a card \"9\", a card \"10\", a card \"11\", a card \"12\"."
+    width: 656
+    height: 76
+skills:
+  primary:
+    - patterns
+band: grade-5
+difficulty: 1
