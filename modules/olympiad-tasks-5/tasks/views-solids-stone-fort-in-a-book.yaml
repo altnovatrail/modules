@@ -1,0 +1,72 @@
+# A task of On your own of the lesson views, written by hand on the widget kind solids, the twin of
+# the topic's task views-stone-fort-in-a-book, whose words it keeps: the widget draws the two
+# pictures and an empty floor with 3 rows of 4 places. The child draws with the pen for their own
+# count, which nothing checks, and taps a number beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: views-solids-stone-fort-in-a-book
+statement:
+  - text: "An old book shows a stone fort in two flat pictures, one from the front and one from the left. The fort was built of stone cubes, all the same size. Every cube lay on the ground or on another cube. The fort is gone now, and nobody ever counted its cubes. What is the largest number of cubes it could have had?"
+givens:
+  - "Both pictures show the same fort"
+  - "Every cube lay on the ground or on another cube"
+unknown: "The largest number of cubes that fits both pictures."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: solids
+  scene_schema: 1
+  scene:
+    views:
+      - {id: front, from: front, shows: [1, 3, 2, 4]}
+      - {id: left, from: left, shows: [4, 2, 3]}
+    build: true
+    words: {front: From the front, left: From the left}
+    box: [{number: 10}, {number: 22}, {number: 26}, {number: 30}, {number: 36}]
+    goal: {most: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["10", "22", "26", "30", "36"]
+        check:
+          kind: choice
+          key: "26"
+          option_keys:
+            - {option: "10", key: 10}
+            - {option: "22", key: 22}
+            - {option: "26", key: 26}
+            - {option: "30", key: 30}
+            - {option: "36", key: 36}
+          trap_values:
+            - value: "10"
+              trap: first-found-not-best
+              text: "Many stacks can be taller than that."
+            - value: "22"
+              trap: first-found-not-best
+              text: "Some stack can still grow a little."
+            - value: "30"
+              trap: stopped-early
+              text: "The picture from the left sets limits too."
+            - value: "36"
+              trap: stopped-early
+              text: "The picture from the front sets limits too."
+    simpler_case: "Kwame stacks boxes on 2 rows of 2 squares. From the front, the left column looks 1 box high and the right column 2. From the left, both rows look 2 boxes high. What is the largest number of boxes he can have?"
+leading_question: "Choose one place on the ground. What does each of the two pictures tell you about the stack there?"
+techniques:
+  - act-it-out
+  - layer-by-layer
+class: see-from-each-side
+leak_phrases:
+  - "26 cubes"
+  - "twenty-six"
+solution:
+  - text: "The front picture shows four columns, 1, 3, 2 and 4 cubes high. The left picture shows three rows, 4, 2 and 3 cubes high, from the back to the front. So the ground has 3 rows with 4 places each. A stack can be no higher than its column and no higher than its row. So give each stack the smaller of these two heights. The back row, up to 4 high: 1 + 3 + 2 + 4 = 10. The middle row, up to 2 high: 1 + 2 + 2 + 2 = 7. The front row, up to 3 high: 1 + 3 + 2 + 3 = 9. Every column and every row still reaches its height, so this fort shows both pictures. No stack in it can be higher. 10 + 7 + 9 = 26. So the fort could have at most 26 cubes."
+  - picture: pictures/views-stone-fort-in-a-book-solution.png
+    alt: "The plan of a building of grey cubes, the front at the bottom: a grid of 3 rows of 4 squares, each with the number of cubes stacked on it, an empty square for none; from the back row to the front row and from left to right: 1, 3, 2, 4; 1, 2, 2, 2; 1, 3, 2, 3. Beside it, views of it: from the front, columns 1, 3, 2 and 4 squares high, from left to right; from the left, columns 4, 2 and 3 squares high, from left to right."
+    width: 263
+    height: 351
+skills:
+  primary:
+    - views
+band: grade-5
+difficulty: 2
