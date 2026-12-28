@@ -693,7 +693,9 @@ const writes = (goal: Json | undefined): boolean =>
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
- * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
+ * checks no band: a state of copies with sticks laid or bands checked is none the widget reports; its
+ * search presses no button that only draws, so a sheet drawn apart or a triangle's height drawn is
+ * reached by that button's move, then by the number chosen;
  * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
  * square of a square to fill by a tap on it, then on a thing of the options, after the candidates of
  * the cell the state names, which a fill keeps;
@@ -729,22 +731,23 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
     return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
   },
   dots: (state) => {
-    const { picked, kept, chosen } = state as {
+    const { picked, kept, chosen, apart, height } = state as {
       readonly picked?: Json;
       readonly kept?: Json;
       readonly chosen?: Json;
+      readonly apart?: Json;
+      readonly height?: Json;
     };
+    const choice = chosen === undefined || chosen === null ? [] : [{ choose: chosen }];
+    if (apart === true) return [{ apart: {} }, ...choice];
+    if (height === true) return [{ height: {} }, ...choice];
     const pieces = (list: Json | undefined) =>
       Array.isArray(list) ? list.map((piece) => ({ pick: piece })) : undefined;
     if (!Array.isArray(kept)) return undefined;
     const copies = kept.map((copy) => pieces(copy));
     const shaded = pieces(picked);
     if (shaded === undefined || copies.some((moves) => moves === undefined)) return undefined;
-    return [
-      ...copies.flatMap((moves) => [...moves!, { keep: {} }]),
-      ...shaded,
-      ...(chosen === undefined || chosen === null ? [] : [{ choose: chosen }]),
-    ];
+    return [...copies.flatMap((moves) => [...moves!, { keep: {} }]), ...shaded, ...choice];
   },
 };
 

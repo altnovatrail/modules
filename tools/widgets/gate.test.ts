@@ -933,6 +933,40 @@ test("copies kept out of the count's order, which the search of dots never plays
   ]);
 });
 
+test("a sheet of dots drawn apart and a triangle's height drawn, which its search never plays, are reached by their buttons", async (t) => {
+  const box = [9, 12, 21];
+  const sheet = {
+    sheet: { across: 12, down: 9, cuts: [{ down: 4 }] },
+    box,
+    operations: { apart: {}, choose: {} },
+    goal: { cut: { of: 1 } },
+  };
+  const triangle = {
+    triangle: { base: 7, height: 6, tops: [3] },
+    box: [21, 42],
+    operations: { height: {}, choose: {} },
+    goal: { area: {} },
+  };
+  const scenes = { sheet: { scene: sheet, key: 9 }, triangle: { scene: triangle, key: 21 } };
+  const at = (apart: boolean, chosen: number | null) => stateStep("sheet", { apart, chosen });
+  const lessonOfSheet = lessonOn("sheet", "lengths", { kind: "dots", scene_schema: 1, scenes }, [
+    at(true, 9),
+    at(false, 9),
+    // Reached, and the goal not met; then a number the box lacks.
+    at(true, null),
+    at(true, 10),
+    stateStep("triangle", { height: true, chosen: 21 }),
+    // A sheet draws no height.
+    stateStep("sheet", { height: true, chosen: 9 }),
+  ]);
+  assert.deepEqual(await gistsOf(t, lessonOfSheet), [
+    "lessons/sheet.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/sheet.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/sheet.yaml segment 1 step 6: widget.state: never reaches",
+  ]);
+});
+
 test("a square filled square by square, which the search of cells never plays, is reached by its fills played from the start", async (t) => {
   // The search of cells fills the "?" alone and tries no candidates, so a square filled whole is in
   // no graph.
