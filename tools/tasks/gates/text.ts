@@ -13,7 +13,7 @@ const PERCENT = `${WHOLE}${SPACE}?%`;
 // A ratio with no spaces is told from a time of the clock, 3:05, by its one digit after the colon.
 const RATIO = `${WHOLE}(?:${SPACE}:${SPACE}${WHOLE})+|\\d+:\\d(?![\\d:])`;
 const PART = "\\d+/\\d+";
-const OPEN = "\\d+★[\\d★]*|★+\\d[\\d★]*";
+const OPEN = "(?<!\\d)\\d+★[\\d★]*|(?<!★)★+\\d[\\d★]*";
 const SIGNED = `${PERCENT}|${RATIO}|${PART}|${OPEN}`;
 
 const WORD = new RegExp(`${SIGNED}|${GROUPED}|[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*`, "gu");
