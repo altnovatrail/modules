@@ -50,7 +50,7 @@ a drawing holds, to figure-counting; matches of all against all, to tournaments;
 
 ## Examples
 1. **Difficulty 1.** "Emre builds a robot. He has 4 heads, 5 bodies, 3 hats and 2 badges. Every robot gets one of each, and all the parts are different. How many different robots can he build?"
-   No picture and no scene. Solution picture: `branches`, growing to the right, one branch alone: a head, a body, a hat, a badge, and on the lines "× 4", "× 5", "× 3", "× 2".
+   No picture and no scene. Solution picture: `branches`, growing down, one branch alone: a head, a body, a hat, a badge, and on the lines "× 4", "× 5", "× 3", "× 2".
    Answer: 120 (each head with each body 4 × 5 = 20; each of these with each hat 60; with each badge 120).
    Options: 14, 26, 40, 60, 120.
    Trap: 14 (choices-added: 4 + 5 + 3 + 2); 26 (choices-added: 4 × 5 and 3 × 2, then added); 40 (missed-case: leaves out the hats); 60 (missed-case: leaves out the badges).
@@ -62,7 +62,7 @@ a drawing holds, to figure-counting; matches of all against all, to tournaments;
    Trap: 7 (counted-items-not-values: the coins in the purse); 10 (choices-added: 3 + 3 + 4); 12 (missed-case: 2 × 2 × 3, forgets that a kind may be left out); 36 (ignored-condition: counts paying with no coin).
    Given: solver `coins`, `{"ask": "how-many-amounts"}`, givens none; number options.
 3. **Difficulty 3.** "Eight children wait at a lake. The boat takes three of them at a time. In how many ways can the three for the first trip be chosen? The order in which they get in does not matter."
-   No picture and no scene. Solution picture: `branches`, one branch with "× 8", "× 7" and "× 6" on its lines.
+   No picture and no scene. Solution picture: `branches`, growing down, one branch with "× 8", "× 7" and "× 6" on its lines.
    Answer: 56 (8 × 7 × 6 = 336 when the order counts; the same three stand in 3 × 2 × 1 = 6 orders; 336 ÷ 6).
    Options: 21, 28, 56, 168, 336.
    Trap: 21 (choices-added: 8 + 7 + 6); 28 (missed-case: chooses two children only); 168 (order-counted: halves, as for two, though three have six orders); 336 (order-counted: counts each three once for every order).
@@ -74,7 +74,7 @@ a drawing holds, to figure-counting; matches of all against all, to tournaments;
    Trap: 17 (choices-added: 3 + 14); 54 (missed-case: takes the closed ways off for one way to the bread, not for all three, 60 − 6); 60 (ignored-condition: forgets the closed street, 3 × 20); 96 (ignored-condition: every shortest way, with bread or without).
    Given: solver `streets`, `{"ask": "count-gathering", "from": "A", "to": "B", "count": 1}`, givens none; number options.
 5. **Difficulty 5.** "Ravi looks at all the four-digit numbers. He writes down each one that has at least one digit 7. How many numbers does he write down?"
-   No picture and no scene. Solution picture: `branches`, one branch of the numbers with no 7: "× 8", "× 9", "× 9", "× 9".
+   No picture and no scene. Solution picture: `branches`, growing down, one branch of the numbers with no 7: "× 8", "× 9", "× 9", "× 9".
    Answer: 3168 (there are 9000 four-digit numbers; with no 7 the first digit has 8 choices and each other has 9, 8 × 9 × 9 × 9 = 5832; 9000 − 5832).
    Options: 2439, 3168, 3439, 3700, 5832.
    Trap: 2439 (leading-zero: lets the numbers with no 7 begin with 0, 9000 − 6561); 3439 (leading-zero: lets every number begin with 0, 10 000 − 6561); 3700 (double-count: 1000 + 900 + 900 + 900, a number with two 7s twice); 5832 (ignored-condition: the numbers with no 7).
@@ -109,19 +109,18 @@ shorter to count those that have none.
 - `coins`: one purse of at most 14 coins of two to four kinds; a good with its price for `ways-to-pay`. The key is not what the coins are worth together, for a purse that pays every price up to its sum asks nothing.
 - `streets`: 5 or 6 crossings across and 4 or 5 down, places A and B, one or two things for stops, at most two `closed` streets. The words say what a thing stands for.
 - `map`: 3 or 4 places in circles; two places are joined by one road at most, so each road beside it bends through a dot, `labels` false; at most 12 places with the dots.
-- `groups`: two to four boxes of 2 to 5 different things for `how-many-picks`, or up to five digit cards, `{"card": "6"}`.
-- `branches` in the solution alone: one branch drawn for all like it, its number on the line as "× 8", at most 6 levels, 5 branches from a box, 31 boxes. A flag is a row of such boxes with a `color`.
+- `groups`: two to four boxes of 2 to 4 different things for `how-many-picks`, for a group holds four at most; four boxes stand two in a row and are large, three stand in one row and are small on a phone. Or one group of up to four digit cards, `{"card": "6"}`: five cards or more are told in words.
+- `branches` in the solution alone: one branch drawn for all like it, its number on the line as "× 8", at most 6 levels, 5 branches from a box, 31 boxes. A chain of four boxes or more grows down, for to the right its words are too small on a phone. A flag is a row of such boxes with a `color`.
 - Never in the statement: a tree begun, numbers at crossings, a list of ways, a walk. About 9 of the 26 show a picture; numbers, choices, orders and flags stay in words. Read-off: none.
 
 ## Questions
 - `how-many-picks` (enumerate): one thing of each group. Givens `counts`, two to six numbers from 1 to 100, with no scene; or a scene of `groups`, two to four, each thing once, with `never`, one to three pairs of things that no way takes together. Answers `{number}`. Refused: `never` with no scene. Four boxes of 3, 3, 2 and 3 things, one of the first box never with one of the second, and that one never with one of the third: 54 − 6 − 9 + 3 = 42.
-- `how-many-chosen` (enumerate; the released version lacks question `how-many-chosen`, the next one has it): the ways to choose `size` of `count`; givens `count` 2 to 100, `size` 1 to count, `ordered` true where the order tells ways apart; no scene; answers `{number}`. 3 of 7: 35, with `ordered` 210.
-- lacks member `parts` (enumerate, `how-many-chosen`): in the place of `count` and `size`, a given `parts`, two or three groups each with a count and a size, each count 2 to 100, each size 1 to its count, `{"parts": [{"count": 6, "size": 2}, {"count": 4, "size": 1}]}`: the ways to choose from all of them, multiplied; answers `{number}`, here 15 × 4 = 60. Refused: `ordered` beside it, a size above its count, more than 1 000 000 ways.
-- `how-many-numbers` (enumerate): givens `digits`, two to ten cards, or a scene of one group of cards; `places` 2 to 6; `repeat` true when a digit may stand again; `keep`, one or two clues; with neither cards nor digits, every number of so many places; or `from`, `to`, one to three clues and `match`. A 0 is never first. Answers `{number}`. Refused: a clue that every number keeps.
-- lacks member `neighbours` (enumerate, a clue of `keep`): `{"neighbours": "different"}`, no two digits side by side alike; judged by digits, up to six places, with and without cards. It counts flags and codes too, each colour a digit from 1 on, which the statement never says. `{"digits": [1, 2, 3, 4], "places": 3, "repeat": true, "keep": [{"neighbours": "different"}]}`: 4 × 3 × 3 = 36; beside the clue `{"place": "ones", "more": 0, "of": "hundreds"}`, first and last alike, 12. Refused, as other clues, where every number keeps it.
+- `how-many-chosen` (enumerate): the ways to choose `size` of `count`; givens `count` 2 to 100, `size` 1 to count, `ordered` true where the order tells ways apart; no scene; answers `{number}`. 3 of 7: 35, with `ordered` 210. In the place of `count` and `size`, a given `parts`, two or three groups each with a count and a size, each count 2 to 100, each size 1 to its count, `{"parts": [{"count": 6, "size": 2}, {"count": 4, "size": 1}]}`: the ways to choose from all of them, multiplied; answers `{number}`, here 15 × 4 = 60. Refused: `ordered` beside `parts`, a size above its count, more than 1 000 000 ways.
+- `how-many-numbers` (enumerate): givens `digits`, two to ten cards, or a scene of one group of cards; `places` 2 to 6; `repeat` true when a digit may stand again; `keep`, one or two clues; with neither cards nor digits, every number of so many places; or `from`, `to`, one to three clues and `match`. A 0 is never first. Answers `{number}`. Refused: a clue that every number keeps, but for cards or `digits`: there it passes, so look yourself.
+- The clue `neighbours` of `keep` (enumerate): `{"neighbours": "different"}`, no two digits side by side alike, up to six places, with and without cards. It counts flags and codes too, each colour a digit from 1 on, which the statement never says. `{"digits": [1, 2, 3, 4], "places": 3, "repeat": true, "keep": [{"neighbours": "different"}]}`: 4 × 3 × 3 = 36; beside the clue `{"place": "ones", "more": 0, "of": "hundreds"}`, first and last alike, 12. Refused of cards without `repeat`, whose digits are never alike.
 - `how-many-orders` (enumerate): the orders of `things`, two to seven with up to six `rules` — `at`, `not-at`, `next-to`, `not-next-to`, `left-of`, `right-of` —, up to ten with none; no scene; answers `{number}`. Six things, two of them side by side: 240. Things that look alike would count as different, so the words say that all are different.
 - `how-many-routes` (enumerate): the ways on a `map` from `from` to `to`, through `via` if given, no place twice; reads every place and road; answers `{number}`. Three stretches of three roads: 27.
-- `count-shortest`, `count-gathering` (streets): the shortest walks from `from` to `to`; with `count`, those that come to exactly so many of the things; answers `{number}`.
+- `count-shortest`, `count-gathering` (streets): the shortest walks from `from` to `to`, in a town that shows no things; or, with `count`, those that come to exactly so many of the things; answers `{number}`.
 - `ways-to-pay`: from a purse or for a price (coins: `price` or `good`, `any` for coins there are plenty of), each coin at most once; or in words with plenty of each (enumerate: givens `coins`, `amount`). The order does not count. Answers `{number}`.
 - `how-many-amounts` (coins): how many different amounts the money pays, one coin or more; members `in`; givens none; at most 14 coins, no goods; answers `{number}`.
 - What no solver proves and the words must tell: whether the order matters, that all the things are different, that taking none is no way.

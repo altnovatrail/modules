@@ -140,16 +140,17 @@ everything into pieces like it. If two shapes share a place, take it off both in
 - `shaded` (shade): the area of the coloured regions together, or of those of one colour; question member `{"color"?}`; givens none; reads the whole figure;
   answers `{number}`. Refused: no length and no area shown. A rectangle 18 by 10 with a point inside joined to the ends of both long sides, two triangles coloured: 90.
 - `area` (shade): one region, by its index or letter, else the one marked "?"; question member `{"of"?}`; the same refusals.
-- `fraction` (shade): what part of the frame the coloured regions cover, or one of them; question members `{"of"?, "color"?}`; givens none; needs no length; answers `{text}` in
+- `fraction` (shade): what part of the frame the coloured regions cover, or one of them; question members `{"of"?, "color"?}`; givens none; needs no length or area shown; answers `{text}` in
   lowest terms, "3/8". The options are five such texts, no two of one value.
-- `length` (shade): the length marked "?"; question members none; reads the figure. A triangle frame [15, 8] marked 60 inside, its base 15 marked and the height "?": 8.
+- `length` (shade): the length marked "?"; question members none; reads the figure. A marked length runs along a line that is drawn, so the height is a line
+  of `curves`, dashed. A triangle frame [15, 8] marked 60 inside, its base 15 marked and the height "?": 8.
 - `area` (dotgrid): how many small squares one shape covers, its sides slanting any way; question members `{"shape"?, "outside"?}`; givens none; answers `{number}`.
   Refused: an area with a half left over, shapes that touch.
 - `larger-by` (dotgrid): how many squares more the shape `a` covers than `b`; question members `{"a", "b"}`; two shapes that do not touch.
-- lacks question `larger-by` (rects): how much more of part `a` lies outside part `b` than of `b` outside `a`; question members `{"a", "b"}`, two parts by index or name;
-  givens none. The scene is `overlap` with exactly two parts that share a place and no floor, or with a floor; it reads the marks, squares and areas that fix both parts, never the size of the shared
-  place, since the answer is the area of `a` less the area of `b`. Answers `{number}`. Refused: a part named twice, `a` not larger than `b`, no shared place, one part wholly
-  inside the other, a "?", labels that leave either area open. Squares with sides 9 and 7, partly one over the other: 32.
+- `larger-by` (rects): how much more of part `a` lies outside part `b` than of `b` outside `a`; question members `{"a", "b"}`, two parts by index or name;
+  givens none. The scene is `overlap` with exactly two parts that share a place, on a floor (`frame`) or on none; the marks, squares and areas shown have to fix the area of each part, and the size
+  of the shared place is never needed, since the answer is the area of `a` less the area of `b`. Answers `{number}`. Refused: a part named twice, `a` not larger than `b`, no shared place, one part
+  wholly inside the other, a "?" in the picture. Labels that leave either area open prove nothing. Squares with sides 9 and 7, partly one over the other: 32.
 - `area` (rects): a part or `"whole"`; question member `{"of"}`; givens none; reads marks, areas and perimeters. Refused: a "?", marks that do not fix it.
 - `covered` (rects): with `overlap`, the area under exactly `exactly` parts or at least `least`; 0 is the bare floor.
 - `area` (plane): one shape whose sides run across and up and down; question member `{"shape"?}`; a slanting side is refused, so it never holds a triangle.

@@ -55,43 +55,42 @@ told as 3 : 5 with no time are ratio-sharing's.
 ## Examples
 1. **Difficulty 1.** "Two pumps fill a pool. The bars show how many minutes each pump needs to fill the empty pool alone. Now both
    pumps work together. After how many minutes is the pool full?"
-   Picture: `bars`, unit min — a bar "Pump A" of one part 20, a bar "Pump B" of one part 30. Solution: `bars`, the pool cut into 60 parts,
-   3 and 2 of them for one minute.
+   Picture: `bars`, unit min — a bar "Pump A" of one part 20, a bar "Pump B" of one part 30. Solution: `bars`, a bar "1 min"
+   of 3 units and 2 units, a brace with its number under each and 5 over them all.
    Answer: 12 (say the pool holds 60 buckets: A brings 3 each minute, B brings 2, together 5; 60 ÷ 5 = 12). Options: 5, 10, 12, 25, 50.
    Trap: 5 (stopped-early: gives the buckets of one minute); 10 (wrong-operation: takes 20 from 30); 25 (times-added: takes the
    middle of the two times); 50 (times-added: adds the two times).
    Given: solver `work`, `{"ask": "work-time"}`, givens `{"bars": "times"}`; number options.
 2. **Difficulty 2.** "Three printers print the posters for a fair. Alone, the first printer would need 6 hours for all of them, the second 10
    hours and the third 15 hours. All three start together. After how many hours are the posters ready?"
-   No picture and no scene. Solution: `bars`, 30 pieces, 5, 3 and 2 of them for one hour.
+   No picture and no scene. Solution: `bars`, a bar "1 h" of 5, 3 and 2 units, a brace with its number under each, 10 over them all.
    Answer: 3 (say there are 30 packets: 5 + 3 + 2 = 10 each hour, 30 ÷ 10 = 3). Options: 3, 6, 10, 30, 31.
    Trap: 6 (one-mover-only: leaves the first printer out, 30 ÷ 5); 10 (stopped-early: gives the packets of one hour); 30 (stopped-early: gives the size
    chosen for the job); 31 (times-added: adds the three times).
    Given: solver `work`, `{"ask": "work-time"}`, givens `{"times": [6, 10, 15]}`; number options.
 3. **Difficulty 3.** "One digger can dig a ditch alone in 10 hours. Another digger would need 15 hours for the same ditch. The first one
    starts alone. After 5 hours the second one joins in. How many hours does the whole ditch take?"
-   No picture and no scene. Solution: `bars`, a bar of 30 pieces: 15 for the first five hours, 15 for the hours together.
+   No picture and no scene. Solution: `bars`, a bar of two parts, 15 for the first five hours and 15 for the hours together, 30 over them.
    Answer: 8 (say the ditch is 30 metres: 3 and 2 metres each hour; after 5 hours 15 are left, 15 ÷ 5 = 3, 5 + 3 = 8). Options: 3, 8, 10, 11, 25.
    Trap: 3 (stopped-early: gives the hours together); 10 (one-mover-only: lets the first one go on alone); 11 (skipped-a-step: leaves out what is
    dug already, a whole ditch together takes 6, 5 + 6); 25 (times-added: adds 10 and 15).
-   Given: solver `work`, `{"ask": "work-time"}`, givens `{"times": [10, 15], "late": [0, 5]}`; number options. Proved today with the
-   size chosen by the writer: `{"rates": [3, 2], "job": 30, "late": [0, 5]}`.
+   Given: solver `work`, `{"ask": "work-time"}`, givens `{"times": [10, 15], "late": [0, 5]}`; number options.
 4. **Difficulty 4.** "A red, a blue and a green robot lay the floor of a hall. Together they need 4 hours. The bars show how many
    hours the red robot and the blue robot would need alone. How many hours would the green robot need alone?"
-   Picture: `bars`, unit h — a bar "Red" of one part 6, a bar "Blue" of one part 20. Solution: `bars`, 15 pieces of one hour: 10, 3 and 2.
+   Picture: `bars`, unit h — a bar "Red" of one part 6, a bar "Blue" of one part 20. Solution: `bars`, a bar "1 h" of 10, 3 and 2 units, a brace with its number under each, 15 over them all.
    Answer: 30 (say the floor has 60 tiles: together 15 each hour, red 10, blue 3, so green 2; 60 ÷ 2 = 30). Options: 2, 12, 22, 26, 30.
    Trap: 2 (stopped-early: gives the tiles green lays in an hour); 12 (one-mover-only: leaves out the blue robot, 60 ÷ 5); 22 (wrong-operation: takes 4 from 6 and
    20 together); 26 (times-added: adds 6 and 20).
    Given: solver `work`, `{"ask": "work-alone"}`, givens `{"bars": "times", "together": 4}`; number options.
 5. **Difficulty 5.** "Three cranes can unload a ship. The red one and the blue one together need 9 hours. The blue one and the green one together need
    12 hours, and the red one and the green one 18 hours. How many hours do all three need together?"
-   No picture and no scene. Solution: `bars`, three bars of 8, 6 and 4 pieces, then all 18 for two hours.
+   No picture and no scene. Solution: `bars`, three bars "R + B", "B + G" and "R + G" of 8, 6 and 4 units, a brace with its number over each, and a `total` of 18.
    Answer: 8 (say the ship holds 72 boxes: the pairs unload 8, 6 and 4 each hour, 18 in all; each crane is counted twice, so all three unload 9; 72 ÷ 9 = 8).
    Options: 4, 8, 9, 13, 39.
    Trap: 4 (pairs-not-halved: forgets that each crane stands in two pairs, 72 ÷ 18); 9 (number-from-text: gives the fastest pair's time); 13 (times-added: takes the middle of the
    three times); 39 (times-added: adds them).
    Given: solver `work`, `{"ask": "work-time"}`, givens `{"times": [9, 12, 18], "job": 2}`: three pairs at once are all the cranes twice, and unload two such
-   ships; number options. Proved today by `{"rates": [8, 6, 4], "job": 144}`.
+   ships; number options.
 
 ## Mistakes
 - times-added: adds the times of those who work together, or takes the middle of them.
@@ -119,29 +118,29 @@ At the end, let everybody work for your time and see whether the job is just don
 
 ## Pictures
 - `bars` in a statement shows the times alone: one bar a worker, one part with its number, unit "min" or "h", two or three bars, a name of at most 8
-  characters. The largest number is at most 6 times the smallest, or its bar has no room for the number. The statement says that the bars are times, and
+  characters. The largest number is at most 6 times the smallest: that always fits, and much more leaves the short bar no room for its number. The statement says that the bars are times, and
   that a longer bar is a slower worker is for the child to see. When one worker is asked, the bars show the others.
 - A drain is not drawn: a bar cannot say that it takes away; so it is told in words. A late start, one who leaves and the number of things to make are told in words beside the bars.
 - Never drawn in a statement: 1/6 of the job, the job cut into pieces, or the size chosen: that is the key step.
 - A task without a picture has no scene when the solver is `work`, and its solution's picture is given by itself: the job as a bar of at most 20 units, or parts with
-  labels such as "1/6", one colour for each worker. The hidden scene of `value` is the bar model that proves it.
+  labels such as "1/6", one colour for each worker. A number of units stands on a brace, never inside them; a larger job is drawn as parts with their numbers, not as units. The hidden scene of `value` is the bar model that proves it.
 - The words of the picture say each worker's time, never what is done in an hour. Nothing is read off.
 
 ## Questions
-- `work-time` (work): how long, counted from the start, until the job is done; no members. Today givens `times`, two or three whole numbers 1 to 1000, the hours each needs
-  alone, or `{"bars": "times"}` where a scene shows them; or `rates`, what each does in an hour, a drain below zero, with `job`, 1 to 10 000, and `late`, a list as long, 0 to 100, after how
+- `work-time` (work): how long, counted from the start, until the job is done; no members. Givens `times`, two or three whole numbers 1 to 1000, the hours each needs
+  alone, or `{"bars": "times"}` where a scene shows them; or `rates`, what each does in an hour, a drain below zero, with `job`, which it needs, 1 to 10 000, and `late`, a list as long, 0 to 100, after how
   many hours each begins, 0 for one at least. Reads every bar; answers {number}; not proved where it is not whole. `[20, 30]`: 12. Four pumps alike and two more, `{"rates": [4, 2], "job": 36}`: 6.
-- lacks range (`work-time`, `times` and `bars`): with times it takes `late` as with rates; `job`, 1 to 10 000, how many like jobs there are, one if left out, each time then being that for one of
+- `work-time` with `times` or `bars` (work): it takes `late` as with rates; `job`, 1 to 10 000, how many like jobs there are, one if left out, each time then being that for one of
   them; and a time below zero, from -1000 to -1, for a drain that empties a full tank in so many hours. In a scene of bars all are workers, and only `late`, `leave` and `job` are added. `{"times": [10, 15], "late": [0, 5]}`: 8. `{"times": [4, 6], "job": 20}`, boats folded in
-  4 and in 6 minutes: 48. `{"times": [4, -6]}`: 12. Three pairs of the same three workers, `{"times": [9, 12, 18], "job": 2}`: 8. A job never done has no proof. Until then such a task is proved by
-  `rates` and a `job` the writer chooses.
-- lacks member `leave` (`work-time`, givens): with `times`, `bars` and `rates` alike, a list as long as the workers, `null` for one who stays, else the hour, 1 to 100, counted from
-  the start, at which that one stops, later than its `late`; refused where all leave. No proof where the job is done before one leaves, for that fact would not be needed. `{"times": [10, 15], "leave": [2, null]}`: 12. Six
+  4 and in 6 minutes: 48. `{"times": [4, -6]}`: 12. Three pairs of the same three workers, `{"times": [9, 12, 18], "job": 2}`: 8. No proof of a job never done, nor of a drain
+  that opens before there is anything to let out.
+- given `leave` (`work-time`): with `times`, `bars` and `rates` alike, a list as long as the workers, `null` for one who stays, else the hour, 1 to 100, counted from
+  the start, at which that one stops, later than its `late`; refused where all leave or none does; a drain that leaves is shut. No proof where the job is done before one leaves, or just then, for that fact would not be needed. `{"times": [10, 15], "leave": [2, null]}`: 12. Six
   painters, 60 days of one painter, two go after 4 days, `{"rates": [4, 2], "job": 60, "leave": [null, 4]}`: 13.
-- `work-alone` (work): how long the one worker given as "?" needs alone; givens `times` with one "?" and `together`, or `{"bars": "times", "together": …}` with the others drawn;
+- `work-alone` (work): how long the one worker given as "?" needs alone; givens `times` with one "?" and no drain, and `together`, or `{"bars": "times", "together": …}` with the others drawn;
   answers {number}; all begin at once. Ten hours and "?", together 6: 15.
-- lacks question `part-done` (work): what part of the job is done after some hours; question member `at`, 1 to 1000 hours from the start; givens `times` or `{"bars": "times"}`, one to three
-  workers, with `late`, `leave` and a drain as above, no `job`; answers {text}, "2/3", in lowest terms; refused where the job is done by then or nothing is, where a `late` or a `leave` is not
+- `part-done` (work): what part of the job is done after some hours; question member `at`, 1 to 1000 hours from the start; givens `times` or `{"bars": "times"}`, one to three
+  workers, with `late`, `leave` and a drain in `times` as above, no `job` and no `rates`; answers {text}, "2/3", in lowest terms; refused where the job is done by then or nothing is, where a `late` or a `leave` is not
   before `at`, for that fact would not be needed, and where two options name one part. Times 10 and 15, `"at": 4`: "2/3". Times 4 and -6, `"at": 3`: "1/4".
 - `value` (bars): the number the one "?" stands for; no members, no givens; reads every bar, unit and brace; answers {number}. A tank of 12 units, pump A 2 units an hour, pump B 1, between their ends
   30 litres: 360 litres. Two who make a thing in 3 and in 5 minutes, bars of 5 and 3 units, 48 in all: 30 for the first. The units are the writer's, from the times told.

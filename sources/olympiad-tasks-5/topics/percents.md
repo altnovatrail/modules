@@ -71,7 +71,7 @@ the ratio 3 : 5 of two amounts is ratio-sharing's. Every step comes out whole he
 3. **Difficulty 3.** "A barrel holds 600 litres of rain water in May. In June it holds 25 % less than in May. In July it
    holds 20 % more than in June. How many litres does it hold in July?"
    No picture. Hidden scene: `bars` — "May", one part 600; "June", a part and a dashed part that ends below the end of
-   "May", with a brace "25%" of "May"; "July", a part as long as what stayed in June and a green part with a brace "20%" of
+   "May", with a brace "25%" of "May"; "July", a part as long as what stayed in June and a purple part with a brace "20%" of
    "June", all of it under a brace "?". The solution draws it, with 450 and 90.
    Answer: 540 (1 % of 600 is 6, 25 × 6 = 150, 600 − 150 = 450; 10 % of 450 is 45, 20 % is 90; 450 + 90 = 540).
    Options: 90, 180, 450, 540, 570.
@@ -93,8 +93,8 @@ the ratio 3 : 5 of two amounts is ratio-sharing's. Every step comes out whole he
 5. **Difficulty 5.** "Water is 85 % of the weight of fresh apples. When they dry in the sun, only water leaves them. In
    dried apples water is 25 % of the weight. How many kilograms of dried apples come from 200 kilograms of fresh ones?"
    No picture. Hidden scene: `bars`, `unit` "kg" — "Fresh", an orange part and a blue part "85%", under a brace 200;
-   "Dried", an orange part as long and a blue part with a brace "25%", under a brace "?". The solution draws it, with 30 in
-   both orange parts.
+   "Dried", an orange part as long and a blue part with a brace "25%" below, under a brace "?". The solution draws it,
+   with 30 in both orange parts.
    Answer: 40 (15 % of the fresh apples is not water: 1 % is 2, 15 × 2 = 30 kg; these 30 kg stay and are 75 % of the
    dried ones, so 25 % is 10, and 100 % is 40).
    Options: 30, 40, 50, 80, 170.
@@ -131,8 +131,8 @@ of those percents, or ten, and then all hundred. If you do not know the start, i
 - Ten or so of the 26 show a picture: six or seven a `pie`, three or four `bars`.
 - `pie`: a circle of 2 to 5 parts, each with a colour, a name of at most 12 characters in the key and its percent on it, one
   "?"; the total under it, or "?" there. One part may carry its number in place of its percent, `write` "count". Style
-  "square", a hundred square of 2 to 4 colours, writes nothing, since its small squares are counted: at most one task, at
-  difficulty 1, and its total stands in the statement. One circle in a task, and no part of less than 5 %.
+  "square", a hundred square of 2 to 4 colours, takes `write` "none", since its small squares are counted: at most one task,
+  at difficulty 1, and its total stands in the statement. One circle in a task, and no part of less than 5 %.
 - `bars`: a label `20%`, `3/4` or `?%` is a part of the bar it stands on, or of the bar that `of` names, written "20% of
   May". The picture says of what a percent is, and in the task where that is the key step it is not shown: two changes
   in a row are told in words. Shown are one change, two prices, a part of a part. A mark "?%" between two
@@ -140,6 +140,8 @@ of those percents, or ten, and then all hundred. If you do not know the start, i
 - At most 5 bars, 4 on a phone; the longest is the 100 % or more. A drawn part is at least a thirtieth of the longest
   bar, and its label stands inside only from about a tenth, else on a brace. Names have at most 8 characters. What went
   away is a dashed part. An amount that the child has to find on the way carries no number.
+- A label wider than its short part stands on a brace on the side with no other brace, and away from a dashed line that joins
+  two bars, which would run into it.
 - The picture writes "20%" and the statement "20 %": the picture's words are its own.
 - No read-off: a percent on a part is a fact, and the question asks for a number that is not written. A pie whose missing
   percent alone is asked is no task here.
@@ -150,7 +152,8 @@ of those percents, or ten, and then all hundred. If you do not know the start, i
   givens none, or `{"total": 1 to 100 000}` where the statement tells it and the picture does not; reads the parts and the
   total; answers {number}. No proof when the count is not whole. Example 1 answers 72.
 - `total` (pie): the total of a chart; members none that a task needs, givens none; one part writes its number and the
-  others their percents, and the total is "?"; reads all parts; answers {number}. 45 %, 40 % and a part of 36: 240.
+  others their percents, and the total is "?"; the scene holds the true `total`, with `writeTotal` "ask"; reads all
+  parts; answers {number}. 45 %, 40 % and a part of 36: 240.
 - `difference` (pie): how much more the first part is than the second; members `{"of": [name, name], "as": "count"}`;
   givens as for `count`; answers {number}. 45 % and 15 % of 240: 72. The larger part comes first: the other way round
   the answer is below zero.

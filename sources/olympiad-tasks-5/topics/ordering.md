@@ -48,7 +48,7 @@ parade, a queue for a slide, books on a shelf, floors of a house, boats at a pie
    forgets Ivo); Tess (answered-other-question: names the one whose place is seen).
    Given: `{"ask": "at-place"}`, givens `{"marker": true, "fill": ["Ivo", "Kemi", "Lin", "Omar"], "place": 2, "clues": [{"who": "Lin", "is": "right-behind", "of": "Omar"}, {"who": "Kemi", "is": "ahead", "of": "Omar"}, {"who": "Kemi", "is": "not-at", "place": 1}]}`; text options.
 2. **Difficulty 2.** "Four friends camp in four tents in a row, counted from the left. Their lamps have four colours. Sami's lamp is blue or red. Lea's lamp is blue or red too. Noor's lamp is not white. The white lamp is just to the left of the green one. Lea has the first tent. The red lamp is in the fourth tent. Who has the third tent?"
-   Picture: puzzlegrid, rule match, stacked — names Lea, Noor, Otto, Sami; items first, second, third, fourth; second blue, green, red, white; every place empty. The solution's picture: both tables ticked and crossed.
+   Picture: puzzlegrid, rule match, `stacked: true` — names Lea, Noor, Otto, Sami; items first, second, third, fourth; second blue, green, red, white; every place empty. The solution's picture: both tables ticked and crossed.
    Answer: Noor (Sami and Lea share blue and red, so Noor's lamp is green and Otto's white; Lea is not in the fourth tent, so hers is blue and Sami is in the fourth with red; white and green fill the
    second and third). Options: Lea, Noor, Otto, Sami, It cannot be told.
    Trap: Otto (reversed-relation: puts the white lamp to the right of the green one); Sami (tables-not-joined: does not carry the red lamp of the fourth tent to him); Lea (answered-other-question: names the one in the first tent); It cannot be told (one-clue-only: sees
@@ -103,7 +103,7 @@ true. At the end read every clue again, one by one, against your order.
 - line, style row: a thing that marks the front, `marker: true`, and five places, one or two of them known, a name of at most five letters under each. Four tasks show it. Six things in a row is the most on a phone.
 - round: look table, 5 or 6 places, one friend with a `label` of at most six letters at the top, one place `{"ask": true}`, the others `{"empty": true}`. Three tasks show it.
 - puzzlegrid, rule match: the empty tables, the names at the left. Three or four tasks of difficulty 1 to 3 show them with one list or two; the statement then need not list the things. A name has at most 8 letters, a word of a list at most 8 small letters,
-  and no word stands in two lists. On a phone three tables stand under one another, but two of four children side by side come out as small print: stack those shown.
+  and no word stands in two lists. On a phone three tables stand under one another by themselves; two come out side by side as small print, so stack those shown.
 - So 10 or 11 tasks of 26 have a picture. The hidden scene of the others is the row of question marks, the ring with one friend, or the empty tables.
 - The picture never shows a tick, a cross, a tried case, or a finished row or ring. The solution's picture is the finished tables, row or ring; of two orders that fit it shows one, and the steps say so. Nothing is read off.
 
@@ -112,15 +112,15 @@ An answer is proved where every way that keeps the clues gives it; else the key 
 - `at-place` (order): who stands at givens `place` from the front; `last` (order): who is at the back; {text}. `place-of` (order): the place of givens `child`, {number}. `between` (order), members `of`, two names, and `count: true`: how many stand
   between them, {number}. Givens `marker`, `fill`, the names at the question marks, and `clues`, at most 8, each `{"who", "is", "of"}` with ahead, behind, right-ahead, right-behind, next-to, not-next-to, or `apart` with `between`, or `{"who", "is": "at" | "not-at", "place"}`, `place` a number or "last".
   "Not first" is `not-at` 1. An empty place is refused.
-- lacks clue `if` (order): one of `clues`, `{"if": <clue>, "then": <clue>}`, each part any clue of this list but another `if`. An order keeps it unless the first part holds and the second does not. It is one of the 8, for every question that reads `clues`. Refused: an `if` in a part, the
-  same clue in both. The third example keeps two orders: `last` gives {text} "Ines", `first` cannot be told.
+- The clue `if` (order): one of `clues`, `{"if": <clue>, "then": <clue>}`, each part any clue of this list but another `if`. An order keeps it unless the first part holds and the second does not. It is one of the 8. Refused: an `if` in a part, the
+  same clue in both, also said the other way round, Ana ahead of Ben and Ben behind Ana. The third example keeps two orders: `last` gives {text} "Ines", `first` cannot be told.
 - `whose` (puzzlegrid): which child has the thing `of`, of any list; {text}. `what-of` (puzzlegrid): what the child or the thing `of` has of the list `list`, 1 `items`, 2 `second`, 3 `third`, left out with two lists where `of` is a thing; {thing}, or {text} for a word. Givens `clues`, at most 4 with one list, 6 with two, 8 with
-  three: `{"who", "has" | "not" | "one-of"}`, `who` a name or a thing of another list, and `{"who", "is": "before" | "right-before" | "next-to", "of", "by"}`, `by` the list whose things are places, first to last. `next-to` is "just before or just after". Refused: a tick or a cross in the scene, a word in two lists.
-- lacks clue `if` (puzzlegrid): the same form in the `clues` of a table of rule match, each part a clue of having or of places. Ana, Ben and Cem have a cat, a dog, a fish; if Ana has the cat, Ben has the dog; Ben has not the dog;
+  three or with five names: `{"who", "has" | "not" | "one-of"}`, `who` a name or a thing of another list, and `{"who", "is": "before" | "right-before" | "next-to", "of", "by"}`, `by` the list whose things are places, first to last. `next-to` is "just before or just after". Refused: a tick or a cross in the scene, a word in two lists.
+- The clue `if` (puzzlegrid): the same form in the `clues` of a table, each part a clue of having or of places. Ana, Ben and Cem have a cat, a dog, a fish; if Ana has the cat, Ben has the dog; Ben has not the dog;
   Ana has the cat or the dog; Cem has not the cat: `whose` of the cat gives {text} "Ben".
-- lacks range (puzzlegrid): five names in a table of rule match, with `items`, and with `second`, now 2 to 4 names and 3 or 4; clues to 8 then; `third` stays with 3 or 4. Ana, Ben, Cem, Dot, Eli; first to fifth; blue, green, red, white, yellow; Ana just before Ben, Ben just
-  before the red one, Eli just before Dot, Cem fifth, Eli blue, Ana green, white before yellow: `whose` of "red" gives {text} "Cem".
-- lacks member `stacked` (puzzlegrid): `"stacked": true` on a table with `second` and no `third` draws the second table below the first, the names again at its left, its places as large as in one table. No solver reads it; left out, all is as now.
+- The names of a table (puzzlegrid): 2 to 5 with `items` alone, 3 to 5 with `second`, 3 or 4 with `third`; each list has as many things as there are names. Ana, Ben, Cem, Dot, Eli; first to fifth; blue, green, red, white, yellow; Ana just before Ben, Ben just
+  before the red one, Eli just before Dot, Cem fifth, Eli blue, Ana green, white `before` yellow: `whose` of "red" gives {text} "Cem".
+- `"stacked": true` (puzzlegrid) draws the table of `second` below the first, the names again at its left, its places as large as in one table. Refused: with no `second`, or with `third`.
 - `who-at` (round): who sits at the "?" of a ring; givens `fill` and `clues`, at most 8, with next-to, not-next-to, opposite, not-opposite, clockwise-of, anticlockwise-of; {text}. One friend at least has a label. Refused: more than one "?". With five seats nobody sits opposite.
 - The solver does not see that a case is supposed: the writer first solves the task with ticks and blocks alone, and keeps it above difficulty 2 only if that does not end.
 

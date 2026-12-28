@@ -133,10 +133,12 @@ can be read in two ways, the two must be equal.
   a label "P = 56 cm" takes a third of the width or more on a phone. A `square` part is drawn as many squares across as down, so squares of
   many sizes are drawn to their true shares: 9 by 7 with sides 2, 2, 2, 3, 5, 1, 4; 8 by 5 with 5, 3, 2, 1, 1; 13 by 11 with 7, 6, 5, 4, 4, 1; 13 by 8 and 14 by
   11 also hold. A part too small for its label is refused: mark the outline, or give the `whole` its perimeter.
+- A sheet that is a square says so by `whole`, `"square": true`: ticks on its four sides and "The whole is a square." beneath. Without it the solver takes the two
+  sides for unlike, however the frame is drawn.
 - Equal parts have one `twin` and one `fill`; two of them have names, A and B, since without names the words read "All 2 rectangles".
 - `rects` with `overlap` and no frame draws two or three see-through mats. A mark runs along the outer edge only, and two marks whose numbers would touch
   are refused: put one above and one beside or below.
-- `plane` draws a cross, a comb or a stair, at most 12 corners, sides across and up and down, equal steps with one tick.
+- `plane` draws a cross, a comb or a stair, at most 12 corners, on places from 0 to 40 each way, sides across and up and down, equal steps with one tick.
 - `bars` draws ribbons glued in a row as one bar: the places that lie double in another colour with their number, a brace over each ribbon, the second brace `below`.
 - Never shown or said: that a cut has two edges, how many edges go across, the smallest square of a set, the size of a shared place.
 - About 4 tasks of the 26 have no picture: ribbons, a sheet cut into strips told in words, a stair told by its perimeter. The hidden scene is
@@ -144,13 +146,13 @@ can be read in two ways, the two must be equal.
 - The solution's picture marks the sides found. Nothing is read off: the words name the marked lengths and the grid of the cuts.
 
 ## Questions
-- lacks question `parts-perimeter` (rects): the perimeters of ALL the parts added up; question members none; givens none. The scene is a `frame` cut into 2
+- `parts-perimeter` (rects): the perimeters of ALL the parts added up; question members none; givens none. The scene is a `frame` cut into 2
   to 12 parts, or 2 to 12 parts that touch in a figure with no frame; it reads what `perimeter` reads: the grid, the squares, the twins, every
   number shown. Answers `{number}`. Refused: `overlap`, `folds`, one part, a "?" in the picture, labels that do not fix it, a number the answer does not need. A frame marked 26 by 10
-  with one cut across: 92. A square frame marked 24 with a cut each way: 192.
-- lacks given `parts-perimeter` (rects): `{"parts-perimeter": 248}`, a whole number from 4 to 10 000, for `perimeter`, `width` and `height` of a part or of
+  with one cut across: 92. A square frame, `whole` with `"square": true`, marked 24 with a cut each way: 192.
+- the given `parts-perimeter` (rects): `{"parts-perimeter": 248}`, a whole number from 4 to 10 000, for `perimeter`, `width` and `height` of a part or of
   `"whole"`, in the same scenes: the statement tells the sum of all the parts' perimeters, one more equation beside the labels. Refused: a sum
-  the facts do not make, one the answer does not need, any other question. A frame marked 32 across, one cut along and two across: the height of `"whole"` is 20.
+  the facts do not make, one the labels do without, any other question. A frame marked 32 across, one cut along and two across: the height of `"whole"` is 20.
 - `perimeter`, `width`, `height` (rects): of a part, by its index or name, or of `"whole"`; question member `{"of"}`; givens none; reads the parts,
   squares, twins and every number shown; answers `{number}`. Refused: a "?", a number the answer does not need, marks that leave it open. Five squares, 8 by 5, with the whole
   perimeter 156: the largest has the width 30.

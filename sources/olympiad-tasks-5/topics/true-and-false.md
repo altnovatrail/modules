@@ -94,7 +94,7 @@ there cannot be more, and then show a way with just so many. Take care: when "al
 
 ## Pictures
 - signs, look people: three to five in a row, names of at most three letters, a `thing` person.girl or person.boy as the name is; one short sentence each. On a phone more than three stand in one row, their bubbles above and below by turns. A grid holds up to twelve, in two to
-  four columns with every row full; a ring of up to twelve has one sentence, `all`.
+  four columns and two or three rows, every row full; a ring of up to twelve has one sentence, `all`.
 - signs, look list: a sheet of four to six numbered lines, about four tasks. A list of more lines is told in words.
 - So 10 or 11 tasks of 26 show a picture. The statement then does not repeat the sentences, and the banner tells the rule. The others tell who says what in the statement, one short sentence for each; a hidden speaker has no `thing`.
 - The sentence "All my neighbours are liars." fits at most five in a row; six are refused.
@@ -102,14 +102,14 @@ there cannot be more, and then show a way with just so many. Take care: when "al
 
 ## Questions
 A question that two ways answer differently is not proved: its key is `{"undecided": true}`, but for `most` and `fewest`. All read the rule and every sentence.
-- `which` (signs): the labels of those whose sentences are true or false, `are` "knights" or "liars", in the order of the picture, "Ben and Dot", "Ada, Ben and Dot", or "none"; {text}. `how-many` (signs): how many, `are`; {number}, sure also where `which` is not. `most`, `fewest` (signs): the most or the fewest any way allows; {number}, asked only where two
+- `which` (signs): the labels of those whose sentences are true or false, `are` "knights" or "liars", in the order of the picture, "Ben and Dot", "Ada, Ben and Dot", or "none"; {text}; no drawn sentence may join the very labels of the key, as "Sentences 1 and 2 are false." does, for the gate finds the key in it. `how-many` (signs): how many, `are`; {number}, sure also where `which` is not. `most`, `fewest` (signs): the most or the fewest any way allows; {number}, asked only where two
   ways fit. Givens none, or `liars` or `knights`, the number the statement tells.
 - `where` (signs): the one that has the `prize`; {text}; refused with no prize. `at-place` (signs): member `place`; who of the scene's `racers`, 3 to 5 names, had it; {text}. Both under the rules one-true and one-false, or knights-liars with a told number.
 - Sentences: `{"is": "liar" | "knight", "of"}`; `{"liars": 3}`, `{"knights": 1}`, from 0, with `least` "at least"; `neighbours` liars, knights, mixed, a-liar, a-knight; the prize `here`, `not-here`, `in`, `not-in`; `{"place", "of", "not"?}`; two of them joined by `and` or `or`, never three.
-- lacks look `list` (signs): a sheet of paper with 3 to 12 `items`, one under another, labels "1", "2", … in order, each with one line; `layout` is left out, the rule is knights-liars, and its banner says "Each sentence is true or false." A true line counts as a knight, a false one as a liar, so no question, given or sentence is new, only the words: `{"liars": 1}` "Exactly 1 of these
-  sentences is false.", `{"knights": 2, "least": true}` "At least 2 of these sentences are true.", `{"liars": 0}` "None of these sentences is false.", `{"is": "knight", "of": "2"}` "Sentence 2 is true.", joined "Sentences 1 and 2 are false." Refused: a `prize`, `racers`, `all`, a `thing`, `neighbours`, `of` "me", the line's own number or a place such as "above", another rule. The second example gives `which` knights
+- The look `list` (signs) is a sheet of paper with 3 to 12 `items`, one under another, labels "1", "2", … in order, each with one line; `layout` is left out, the rule is knights-liars, and its banner says "Each sentence is true or false." A true line counts as a knight, a false one as a liar; `which`, `how-many`, `most` and `fewest` are asked as of speakers, and only the words differ: `{"liars": 1}` "Exactly 1 of these
+  sentences is false.", `{"knights": 2, "least": true}` "At least 2 of these sentences are true.", `{"liars": 0}` "None of these sentences is false.", `{"is": "knight", "of": "2"}` "Sentence 2 is true.", joined "Sentences 1 and 2 are false." or "Sentence 3 is true, and sentence 4 is false." Refused: a `prize`, `racers`, `all`, `columns`, a `thing`, a `fill`, `neighbours`, `of` "me", the line's own number or a place such as "above", another rule. The second example gives `which` knights
   {text} "2 and 4", `how-many` liars {number} 2.
-- Lists proved: "exactly k are false" for k from 1 to n leaves one true, for every n; "at least k are false" for k from 1 to 8 leaves four true, and an odd n has no way.
+- Lists proved: "exactly k are false" for k from 1 to n leaves one true, for every n; "at least k are false" for k from 1 to 8 leaves four true, and with an odd n no count fits, so that the scene is refused.
 - Seats proved, each saying "all my neighbours are liars": five in a row 2 or 3 liars; rows of 2 × 3 3 or 4, 2 × 4 4 or 5, 3 × 3 4 to 6, 3 × 4 6 to 8. A ring where all say "both are liars, or both are knights", `or` of the two: 0 or 4 liars of six, 0 or 6 of nine, 0 or 8 of twelve; in a ring that no threes make up, 0 alone.
 
 ## Not allowed

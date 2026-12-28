@@ -125,8 +125,8 @@ one more, look twice. But first find the boxes, for the story hides them: what c
 stickers? Count all of them, the empty box too. At the end check it: can you show a sharing in which no box holds more?
 
 ## Pictures
-- `groups` shows the things in a group with no holder, or the empty boxes, baskets or jars, or both. At most 24 things loose and 6 groups in a scene; up to
-  12 empty boxes once `picture-kit` draws them, three or four on a line of a phone. A label holds at most 10 characters, so "Mon" and not a long name.
+- `groups` shows the things in a group with no holder, or the empty boxes, baskets or jars, or both. At most 24 things loose in a group, and 6 groups
+  in a scene; empty boxes 2 to 12, up to four on a line of a phone. The empty ones have a label each or none, of at most 8 characters, so "Mon" and not a long name.
 - The boxes are drawn empty: a thing in a box would show a sharing that the task does not tell. A holder with things stands only in a solution.
 - One container with two to four colours, as a jar or a basket, at most 24 balls loose; it stands for a task of `sure-k-of`, `sure-one-of-each` or
   `sure-set`. Colour is on balls alone.
@@ -137,25 +137,25 @@ stickers? Count all of them, the empty box too. At the end check it: can you sho
 - Read-off: none. The picture's words count the balls and the boxes; the key is never one of these two counts.
 
 ## Questions
-- lacks question `sure-in-one` (pigeonhole): the largest number of things that some box is sure to hold, however they are shared out; question
-  `{"ask": "sure-in-one"}`; givens `{"things": 37, "boxes": 6}`, each a whole number from 2 to 10 000, or none with a scene; answers {number},
+- `sure-in-one` (pigeonhole): the largest number of things that some box is sure to hold, however they are shared out; question
+  `{"ask": "sure-in-one"}`; givens `{"things": 37, "boxes": 6}`, each a whole number from 2 to 10 000, or none with a scene, never a scene and a given together; answers {number},
   things shared by boxes, and one more where something is left over. With a scene, `groups`: one group with no holder, its things of one kind counted, and 2
-  to 12 empty holders, all of one sort, counted; every group is read; a given that the scene shows too is refused. Refused: no more things than
+  to 12 empty holders, all of one sort, counted; every group is read. Refused: no more things than
   boxes, for then nothing is sure. Examples: 17 and 5 give 4, 37 and 6 give 7, 36 and 9 give 4, 370 and 12 give 31.
-- lacks question `things-for` (pigeonhole): the fewest things that make it sure that some box holds `together`; question
+- `things-for` (pigeonhole): the fewest things that make it sure that some box holds `together`; question
   `{"ask": "things-for"}`; givens `{"boxes": 12, "together": 3}`, boxes 2 to 10 000, together 2 to 100, or `together` alone with a scene of 2 to 12
-  empty holders of one sort and nothing else; answers {number}, boxes × (together − 1) + 1; refused above 10 000. Examples: 12 and 3 give 25, 4 and 5 give 17,
+  empty holders of one sort and nothing else, where `boxes` is refused; answers {number}, boxes × (together − 1) + 1; refused above 10 000. Examples: 12 and 3 give 25, 4 and 5 give 17,
   3 and 4 give 10, 366 and 3 give 733.
-- lacks question `boxes-for` (pigeonhole): the most boxes among which `things` can be shared so that some box is still sure to hold `together`;
+- `boxes-for` (pigeonhole): the most boxes among which `things` can be shared so that some box is still sure to hold `together`;
   question `{"ask": "boxes-for"}`; givens `{"things": 40, "together": 6}`, things 3 to 10 000, together 2 to 100; no scene; answers {number}: things less 1,
   shared by together less 1, the rest left out. Refused where the answer is below 2. Examples: 40 and 6 give 7, 30 and 4 give 9.
-- lacks question `count-from-sure` (pigeonhole): how many things of the named kind the container holds, when `take` is the smallest number that is sure to hold `k` of
+- `count-from-sure` (pigeonhole): how many things of the named kind the container holds, when `take` is the smallest number that is sure to hold `k` of
   that kind; question `{"ask": "count-from-sure"}`; givens `{"things": 30, "take": 12, "k": 1}`, things 2 to 10 000, take from k to things, k 1 to 24; no
-  scene; answers {number}: things − take + k, for take − k things are of the other kinds. Refused where the answer is smaller than k. Example: 30, 12
+  scene; answers {number}: things − take + k, for take − k things are of the other kinds. Refused: a `take` below k or above `things`. Example: 30, 12
   and 1 give 19: 11 are not red.
-- lacks member `items` empty (kind `groups`): a holder of `box`, `jar`, `basket`, `tree` or `plate` with nothing in it, `"items": []`: 2 to 12 such
-  holders of one sort in a scene, with one group of things beside them at the most; the words say "5 empty boxes", in English and in Russian. A group with no
-  holder still holds something, and a scene with no empty holder keeps to 6 groups.
+- Empty boxes (kind `groups`): a holder of `box`, `jar`, `basket`, `tree` or `plate` with nothing in it, `"items": []`: 2 to 12 such
+  holders of one sort in a scene, with no `rows`, and beside them one group of things at the most, before the first or after the last; the words say "5 empty boxes", in English and in Russian. A group with no
+  holder still holds something, and a scene with no empty holder keeps to 6 groups. Only `sure-in-one` and `things-for` read empty holders.
 - `sure-k-of` (pigeonhole): the fewest things from one container that make `k` alike sure, or `k` of the thing `of`; givens
   `{"k": 2, "of": {"ball": "red"}}`, k 1 to 24, `of` left out for any kind; reads every item of the one group; answers {number}. Four kinds of ten
   or more and k 5 give 17.

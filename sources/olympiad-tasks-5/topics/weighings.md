@@ -36,7 +36,7 @@ two, and so on; how much is missing on the scales names the bag.
 ## Harder
 - who is the odd one, kind not known: two weighings and 4 or 5 balls (1) → 6 to 9 balls, one of them never weighed (2) → three weighings, balls that change pans (3)
 - how many can still be the odd one: after one tilted weighing (1) → after two (2) → after three, or two and the rest beside (3)
-- how many weighings are sure: 3 or 4 coins, to find the coin (2) → to say only the kind, 6 to 100 coins (3 and 4) → 5 to 12 coins, to find it and say the kind (4) → how many more
+- how many weighings are sure: 3 or 4 coins, to find the coin (2) → to say only the kind, 6 to 40 coins (3 and 4) → 5 to 12 coins, to find it and say the kind (4) → how many more
   after a weighing already made (3 and 4)
 - how many coins on each pan first: 11, 12 or 13 coins and three weighings (4)
 - the most coins: two weighings after a level one (4) → three weighings from the start (5)
@@ -62,8 +62,8 @@ two, and so on; how much is missing on the scales names the bag.
    Trap: 1 (missed-case: thinks of a heavier ball alone and leaves out F); 3 (misread-balance: takes the tilt as clearing the balls on the pans, and keeps G, H and I); 5 (stopped-early: reads
    the second weighing alone, 9 − 4); 6 (stopped-early: reads the first weighing alone).
    Given: `{"ask": "suspects"}` (balance), givens `{"odd": "either", "things": 9}`; number options.
-3. **Difficulty 3.** "An old fruit store has a balance and only these four weights, in kilograms. A basket of pears goes on the left pan. Each weight may then stand on the right pan, stand next to the
-   basket, or stay on the shelf. In the end the pans must be level. How many different masses can the store weigh in this way?"
+3. **Difficulty 3.** "An old fruit shop has a balance and only these four weights, in kilograms. A basket of pears goes on the left pan. Each weight may then stand on the right pan, stand next to the
+   basket, or stay on the shelf. In the end the pans must be level. How many different masses can the shop weigh in this way?"
    Picture: `bits`, look `weights`, nothing on the pans, weights of 2, 6, 18 and 54 kg beside the balance. Solution picture: a basket of 34 kg with 2 and 18 on its pan and 54 on the other.
    Answer: 40 (each weight has three places: with the basket, across from it, or on the shelf; 3 × 3 × 3 × 3 = 81 ways; one leaves both pans empty, and the other 80 go in twos, left and right changed over).
    Options: 4, 15, 16, 40, 80.
@@ -111,7 +111,7 @@ pan cannot be heavy, and a coin beside is true. Cross out. A level balance clear
 no plan will do. And keep the cleared coins: put them on a pan as helpers.
 
 ## Pictures
-- `balance` draws one to three weighings, `perLine` 1, named "1" to "3". The things are balls of one colour with letters, or, in a single weighing, coins or other objects all alike with none. A pan holds up to 8 things, on two or three
+- `balance` draws one to three weighings; two or three stand one under another, `perLine` 1, named "1" to "3", and one alone has no `perLine`. The things are balls of one colour with letters, or, in a single weighing, coins or other objects all alike with none. A pan holds up to 8 things, on two or three
   balances at most 3, so that the letters stay large on a phone. With letters the statement says "ball".
 - What lies beside is not drawn: the statement names it or tells how many there are in all.
 - The picture's words name each ball on each pan and the lower pan, never what is cleared. They count things alike, "4 coins", and with letters each ball as "1 yellow ball A": so the key of `suspects` is 2 or more, and without letters another number than that of a pan or of both.
@@ -120,23 +120,23 @@ no plan will do. And keep the cleared coins: put them on a pan as helpers.
 - The solution's picture is the first weighing of the plan, or one mass with its weights on both pans. Read-off: none.
 
 ## Questions
-All the things weigh the same but one. `odd` "either" says that nobody knows whether it is lighter or heavier. What of "either" stands below as a lack, the solver `balance` has for "lighter" and "heavier" alone. It reads scenes as grade 4's: one to three
+All the things weigh the same but one. `odd` "either" says that nobody knows whether it is lighter or heavier. The solver `balance` reads one to three
 weighings, as many things on both pans, alike but for their labels.
 - `odd-one` (balance): which thing is the odd one; no members; givens `{"odd": "either", "beside": [things]}`, `beside`, 1 to 8 labelled things never weighed, left out when there are none; reads every balance, 3 to 16 things in all; answers {thing}. Where two or
   more can be the one it is not proved, and "It cannot be told" matches.
-- lacks range (balance): `suspects` with `"odd": "either"`: how many things can still be the odd one, as the lighter or as the heavier; givens `{"odd": "either", "things": 9}`, things 3 to 100, those on no pan beside; reads every balance; answers {number}, from 1. Refused as
-  now. Examples: example 2 gives 2; 4 coins against 4 of 12, tilted, give 8, and level give 4.
-- lacks member `find` (balance): in `fewest-weighings`, `most-things` and `first-weighing`, needed with `"odd": "either"` and refused with another: "thing", to know which it is, "kind", to know whether it is lighter or heavier, or "both".
-  `fewest-weighings`, givens `{"odd": "either", "things": 12}`, things 3 to 40: the fewest that are sure, by trying every weighing of what may be heavy, what may be light, what is open and what is cleared; 12 things give 3 for "thing", 2 for "kind", 3 for "both"; 13 give 3, 2 and 4.
+- `suspects` (balance): how many things can still be the odd one, as the lighter or as the heavier; givens `{"odd": "either", "things": 9}`, things 3 to 100, those on no pan beside; reads every balance; answers {number}, from 1.
+  Examples: example 2 gives 2; 4 coins against 4 of 12, tilted, give 8, and level give 4.
+- `fewest-weighings`, `most-things`, `first-weighing` (balance) need the member `find`: "thing", to know which it is, "kind", to know whether it is lighter or heavier, or "both".
+  `fewest-weighings`, givens `{"odd": "either", "things": 12}`, things 3 to 40: the fewest that are sure; 12 things give 3 for "thing", 2 for "kind", 3 for "both"; 13 give 3, 2 and 4.
   With a scene the weighings drawn are made, and it answers how many more: 4 against 4 of 12, tilted, "both", 2; 3 against 3 of 8, level, "thing" 1 and "both" 2. Refused where nothing more is needed.
   `most-things`, `find` "thing" or "both", givens `{"odd": "either", "weighings": 3}`, 2 to 4: 13 and 12; 2 weighings give 4 and 3, 4 give 40 and 39. With a scene of one level weighing `weighings`, 1 to 3, are those to come: 4 against 4 and 2 more give 13 and 12.
-  `first-weighing`, `find` "thing" or "both", no scene, things 3 to 40: how many on each pan, refused where more than one number does it: 12 things give 4 for either aim, 13 give 4 for "thing", 11 give 4 for "both". Every answer is {number}.
-- lacks question `false-bag` (balance): which bag holds the false coins; question `{"ask": "false-bag"}`; no scene; givens `{"take": [1, 2, 3, 4, 5], "real": 10, "false": 9, "shows": 146}`: `take`, how many coins of bag 1, bag 2 and so on lie on the scales,
-  2 to 12 different whole numbers from 0 to 20; `real` and `false`, the grams of a coin, 1 to 100 and different; `shows`, the grams on the scales. Answers {number}, the bag's number; not proved where no bag fits. Example: 15 coins should weigh 150, 4 are missing: bag 4.
+  `first-weighing`, `find` "thing" or "both", no scene, things 3 to 40: how many on each pan, refused where more than one number does it: "thing" is asked of 3 or 4 things (1 on each), 12 or 13 (4), 39 or 40 (13), "both" of 3 (1), 11 or 12 (4), 38 or 39 (13). Every answer is {number}.
+- `false-bag` (balance): which bag holds the false coins; question `{"ask": "false-bag"}`; no scene; givens `{"take": [1, 2, 3, 4, 5], "real": 10, "false": 9, "shows": 146}`: `take`, how many coins of bag 1, bag 2 and so on lie on the scales,
+  2 to 12 different whole numbers from 0 to 20; `real` and `false`, the grams of a coin, 1 to 100 and different; `shows`, the grams on the scales, 1 to 10 000. Answers {number}, the bag's number, a bag with 0 taken where nothing is amiss; not proved where no bag fits. Example: 15 coins should weigh 150, 4 are missing: bag 4.
 - `totals` (bits): how many different whole masses the weights weigh; `{"ask": "totals", "pans": "both"}`; no givens; reads two to six weights with nothing on the pans; answers {number}. 1, 3, 9 and 27 give 40, 1, 4, 9 and 27 give 32.
-- lacks question `first-not` (bits): the smallest whole mass, from 1 up, that the weights cannot weigh; question `{"ask": "first-not", "pans": "both"}`, or "one", the weights across from the thing alone; no givens; scene as for `totals`; answers {number}. Examples, both pans: 1, 3
+- `first-not` (bits): the smallest whole mass, from 1 up, that the weights cannot weigh; question `{"ask": "first-not", "pans": "both"}`, or "one", the weights across from the thing alone; no givens; scene as for `totals`; answers {number}. Examples, both pans: 1, 3
   and 10 give 5; 1, 4 and 9 give 2; 1, 3, 8 and 24 give 37.
-- lacks question `fewest-weights-to` (bits): the fewest weights, chosen freely, that weigh every whole mass from 1 to `to`; question `{"ask": "fewest-weights-to", "pans": "both"}` or "one"; givens `{"to": 40}`, 2 to 10 000; no scene; answers {number}: the least w for which 3 taken w
+- `fewest-weights-to` (bits): the fewest weights, chosen freely, that weigh every whole mass from 1 to `to`; question `{"ask": "fewest-weights-to", "pans": "both"}` or "one"; givens `{"to": 40}`, 2 to 10 000; no scene; answers {number}: the least w for which 3 taken w
   times as a factor, less 1 and halved, is at least `to`; on one pan 2 taken w times, less 1. Examples: 40 gives 4 and 6, 13 gives 3 and 4.
 - What the solver does not prove the words must tell: that the others weigh the same, that there are no weights, which aim is asked, whether the thing's own pan may be used, and that a true coin of the bags weighs so many grams.
 

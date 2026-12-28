@@ -47,10 +47,10 @@ of one amount are excess-deficit's.
 - the gap at the end told, the road asked, no time told (4) → the gap seen from the other end (5)
 - all 26, about: 9 of one after another, 3 of towards, 3 with a stop, 3 with a turn, 2 of trains, 4 of the mean speed, 2 of
   the gap backwards. Drawn: the starts and roads of the first five kinds, 13 in all.
-- stories, each used once: two cyclists, a ferry and a motor boat on a lake, a tractor and a car, a moped and a coach, a goods train
-  and a fast train, a school bus with a stop, a snail and a beetle on a wall in minutes, skaters on a long canal, a kite
-  flyer who walks back, a sledge up and down a hill, a lorry over a pass, two trams that turn at the ends, a hiker with a rest, a swimmer
-  up and down a pool, robots on a rail, a hot-air balloon and a car, a delivery round.
+- stories, each used once: two cyclists, a ship and a sailing boat on a lake, a tractor and a car, a scooter and a bus, a goods train
+  and a fast train, a school bus with a stop, a snail and a ladybird on a wall in minutes, skaters on a long canal, a kite
+  flyer who walks back, a sledge up and down a hill, a lorry over a pass, a bus and a lorry that turn at the ends, a hiker with a rest, a swimmer
+  up and down a pool, robots on a rail, a helicopter and a car, a delivery round.
 - numbers: whole hours or whole minutes everywhere; the gap a multiple of the sum or the difference, whichever is needed.
 
 ## Examples
@@ -88,10 +88,10 @@ of one amount are excess-deficit's.
    Trap: 2 (stopped-early: gives the hours); 60 (stopped-early: gives the way of the moped so far); 90 (chase-as-meeting: adds
    90 and 30, so 1 hour); 360 (now-for-then: takes the 4 hours the moped still needs for the time gone by, 4 × 90).
    Given: solver `bars`, `{"ask": "value"}`, no givens; number options.
-5. **Difficulty 5.** "Two coaches leave the towns A and B at the same time. Each goes to the other town, turns round at once and
+5. **Difficulty 5.** "A bus and a lorry leave the towns A and B at the same time. Each goes to the other town, turns round at once and
    comes back by the same road. After how many hours do they meet for the second time?"
-   Picture: `motion` — unit km, per h, `rate` each; places A at 0 and B at 300, the span A–B; two coaches, `transport.bus`, one from A
-   right at 60, one from B left at 40, each with `turns`. Solution: `bars`, one bar of three roads of 300, the first in another colour, 900 over them all.
+   Picture: `motion` — unit km, per h, `rate` each; places A at 0 and B at 300, the span A–B; a bus from A
+   right at 60, a lorry from B left at 40, each with `turns` true. Solution: `bars`, one bar of three roads of 300, the first in another colour, 900 over them all.
    Answer: 9 (at the first meeting they have gone 300 km together, at the second 3 × 300 = 900 km; 60 + 40 = 100 km each hour,
    900 ÷ 100 = 9). Options: 3, 5, 6, 9, 15.
    Trap: 3 (stopped-early: gives the first meeting); 5 (one-mover-only: 300 ÷ 60); 6 (skipped-a-step: counts two roads, not
@@ -126,16 +126,16 @@ and how long in all. A slow stretch lasts longer, so it counts for more.
 ## Pictures
 - `motion` draws a straight road with one to three places and two movers, units km and h, or m and min or s, always with `rate` "each":
   "60 km each hour". Up to four movers may stand on it; two are enough on a phone. A mover's name has at most 6 characters, a place's 7, and either all
-  movers have one or none. It shows the state at the start: places, the distance, what each goes, when each sets off, a stop.
+  movers have one or none; two of one sort need one each, as "Bus 1". It shows the state at the start: places, the distance, what each goes, when each sets off, a stop.
 - `clock` writes a start as a time of day, "9:00", a whole minute; without it the picture says "3 h later". `open` lets the road run on past
   its last place, so that no place gives away where they meet.
 - A mark, where one of them is at a time, stands only where that time is told and the task goes back from it: the start, the speed or the
   road asked. The value asked is "?". A mark tells only the FIRST time at its place, so the solution of a meeting after a turn is `bars`,
   the roads both have gone together.
-- Two trains are two locomotives with a `length`, the faster behind, its front at A, the slower's front one length of its own ahead, on a
+- Two trains are two locomotives with a `length` and a name each, "Fast" and "Goods", the faster behind, its front at A, the slower's front one length of its own ahead, on a
   road open at both ends; a train is drawn at least as long as an engine and a carriage.
 - `bars` is the hidden scene and the solution of a gap told at the end: each bar as many units as the ways in one time are to each other,
-  at most 12 units.
+  at most 20 units.
 - Never drawn: the gap at the second one's start, the place of the meeting, the sum or the difference, the roads of a second meeting.
 - The picture's words name each distance, start, stop and what each goes, never the time asked. Nothing is read off.
 
@@ -151,23 +151,23 @@ and how long in all. A slow stretch lasts longer, so it counts for more.
 - `speed` (motion): what the mover `of` goes in an hour, shown as "?", from a mark; member `of`; answers {number}. 12 km each hour from 8:00, the other from
   10:00, both at one place at 14:00: 18.
 - `distance` (motion): the span shown as "?", from marks of both; members `from`, `to`; answers {number}.
-- lacks member `stops` (motion): of a mover on a road, a list of one or two `{"at": <place>, "for": <1 to 100 of the scene's unit of
+- member `stops` (kind `motion`): of a mover on a road, a list of one or two `{"at": <place>, "for": <1 to 100 of the scene's unit of
   time>}`, each place ahead of the mover on its way and not its end. The mover stands there so long, then goes on at the same speed. The picture writes "stops 1 h"
-  at the place, and the words say it. Every question but those of a train reads it; `where-at` and `apart-at` in the stop give the place of the stop; two may meet in it.
+  at the place, and the words say it. Every question but those of a train reads it; `apart-at` in the stop counts from its place; two may meet in it.
   Refused on a ring, on a river, on a train and beside `turns` on one mover; a mark at the place of a stop tells when the mover gets there. A bus from A at 8:00, 60 km each hour, stops at B, 120 km on, for 1 hour; a car from A at 10:00, 90 km each
   hour, on a road open past B: `meet-time` by the clock "12:00".
-- lacks member `turns` (motion): of a mover on a road, `true`: at a place at the end of the road, where the road is not open, it turns
-  without a wait and comes back at the same speed, as often as it gets there. The words say "turns round at the end". Read by `meet-time`, `meet-place`,
-  `apart-at`, `where-at` and `count-meetings`; refused on a ring, on a river and on a train.
-- lacks member `meeting` (`meet-time`, `meet-place`): which meeting is asked, 1 to 10, left out for the first; refused, with no proof, where there are
+- member `turns` (kind `motion`): of a mover on a road, `true`: at a place at the end of the road, where the road is not open, it turns
+  without a wait and comes back at the same speed, as often as it gets there. An arrow turns back over that end, and the words say "turns round at the end of the road". Read by `meet-time`, `meet-place`,
+  `apart-at`, `start`, `speed` and `distance`; refused on a ring, on a river, on a train and beside `stops`.
+- member `meeting` (`meet-time`, `meet-place`): which meeting is asked, 1 to 10, left out for the first; no proof where there are
   fewer. A road of 300 km, 60 and 40 each hour from its two ends, both with `turns`: the first after 3 hours, `"meeting": 2` after 9, 60 km from A. Two from
   one place, 12 and 4 km each hour, a lake 16 km away, both with `turns`: they meet after 2 hours, 8 km from the start.
 - `pass-time` (motion): how long the train `of` takes to pass another, `by`, from its front reaching the other's end until its end leaves the
   other's front; `in` h, min or s; answers {number}. 180 m at 30 each second behind 200 m at 20: 38.
-- lacks member `by` (`pass-length`): the other train, in place of `over` or `past`; givens `time`, how long the passing lasts, 1 to 10 000; the length of one of the two is
+- `pass-length` (motion): how long a train is; members `of`, a train, and `by`, the other, behind or coming towards it, both with a `length`; givens `time`, how long the passing lasts, 1 to 10 000; the length of one of the two is
   shown as "?" and asked; answers {number}, what the gap changes in that time less the length known, 1 at least. Lengths 180 and "?", 30 and 20 metres each
-  second, the faster behind, 38 seconds: 200. Until then no task asks a length.
-- lacks question `mean-speed` (motion): how many km, or m, in a unit of time on the whole way; no members; no scene; givens `legs`, 2 to 4 of
+  second, the faster behind, 38 seconds: 200. The scene holds the true length under its "?", or nothing is proved.
+- `mean-speed` (motion): how many km, or m, in a unit of time on the whole way; no members; a scene is refused; givens `legs`, 2 to 4 of
   them, each with exactly two of `way`, `speed` and `time`, whole numbers from 1 to 10 000; `stand`, left out or 1 to 100, the time stood still in all;
   or, where the way is not told, `"same": "way"` and in each leg `speed` alone. Answers {number}; not proved where it is not whole; refused: `same` with a
   `way`, a `time` or a `stand`. 60 at 20 and 60 at 30: 24. The same way at 12 and at 4: 6. 40 at 20 and 60 at 30, `stand` 1: 20.

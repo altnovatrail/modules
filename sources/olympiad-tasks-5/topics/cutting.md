@@ -121,7 +121,7 @@ who can sit there? For three parts that make a square, count, find the side, and
 
 ## Pictures
 - `cut` draws the figure uncut in the statement, and for `makes-target` the square beside it as its `target`; the picture writes "Figure" and "Target". The kind holds 10 rows by 12
-  columns; keep to 8 columns and 40 places with their hole where the options are cuts, which stand in two columns on a phone, and to 8 by 8 for `fewest-squares`.
+  columns; keep to 8 columns and 40 places with their hole where the options are cuts, which stand three in a row and two below, small on a phone, and to 8 by 8 for `fewest-squares`.
 - `pieces` draws one piece or five with a letter each, at most 6 squares long, at most 9 squares, and the board below them: at most 36 squares for a board to be covered, 49 for most
   copies, no side over 8. A board takes no label: its word would need a Russian one.
 - `dotgrid` draws a figure with half squares, at most 7 by 7 points, for `right-cut`; `choices` puts five cuts together.
@@ -138,14 +138,14 @@ who can sit there? For three parts that make a square, count, find the side, and
 - `part-shape` (cut): the letter of the one picture option, a `pieces` scene of one piece and no board, that is the shape of each of `k` equal parts; question members `k` and `flip`; no givens; answers `{letter}`.
 - `makes-target` (cut): the letter of the one picture option whose parts, any number of them, each used once, cover the scene's `target`; question member `flip`; no givens; every option has the
   scene's `cells` and `parts`, and no `target`; answers `{letter}`. Refused: two options of one cut. That each option has three parts is the writer's to see.
-- lacks question `fewest-squares` (cut): the fewest squares, of any whole sides, into which the figure falls when it is cut along the grid lines with nothing left over; question members none; no givens. It
-  reads `cells`: whole squares only, one figure with no hole, at most 8 rows and 8 columns, not a square itself. Answers `{number}`, by a search of every way. Refused: half squares, `lines` along diagonals, `parts`, `piece`, `target`, `marks`, `shaded`.
+- `fewest-squares` (cut): the fewest squares, of any whole sides, into which the figure falls when it is cut along the grid lines with nothing left over; question members none; no givens. The
+  scene is `cells` alone: whole squares, one figure with no hole, at most 8 rows and 8 columns, not a square itself. Answers `{number}`, by a search of every way. Refused: any other figure, half squares, `lines` along diagonals, `parts`, `piece`, `target`, `marks`, `shaded`.
   6 rows of 7: 5. 5 by 6: 5, 4 by 6: 3, 3 by 5: 4, 7 by 8: 7. "####..." three times over "#######" three times: 4.
-- lacks question `most-copies` (pieces): the most copies of the one piece that lie on the `board` along its lines with no overlap, squares left bare allowed; question member `flip`; no givens; one piece and a
+- `most-copies` (pieces): the most copies of the one piece that lie on the `board` along its lines with no overlap, squares left bare allowed; question member `flip`; no givens; one piece and a
   board of at most 49 squares. Answers `{number}`: the squares of the board shared by those of the piece, the rest dropped, is the bound, and a search tries that number, then one fewer, and so on until one fits.
-  A search that stops at its limit proves nothing. Refused: no board, two pieces, half squares, a piece that does not fit at all. 7 by 7 and a piece of 2 by 3: 8; 5 by 5 and a strip of 3: 8; 6 by 6 and a strip of 4: 8, though the bound is 9.
-- lacks question `which-piece-covers` (pieces): of three to six labelled pieces, the one whose copies cover the `board` with no gap and no overlap; question member `flip`; no givens; a board of at most
-  36 squares. Answers `{text}`, a label, so an option may be a text no label is, "None of them". None has no answer; two or more have no proof, two pieces of one shape among them. 4 rows of 6 and the pieces A ".#.", "###", ".#."; B "###", ".#."; C "###", "#..", "#.."; D "###", "#.#", "#..";
+  A search that stops at its limit proves nothing. Refused: no board, two pieces, half squares, a piece that fits the board in no place. 7 by 7 and a piece of 2 by 3: 8; 5 by 5 and a strip of 3: 8; 6 by 6 and a strip of 4: 8, though the bound is 9.
+- `which-piece-covers` (pieces): of three to six labelled pieces, the one whose copies cover the `board` with no gap and no overlap; question member `flip`; no givens; a board of at most
+  36 squares. Answers `{text}`, a label, so an option may be a text no label is, "None of them". Where no piece covers it there is no answer, so "None of them" is never the key; where two or more do, there is no proof. 4 rows of 6 and the pieces A ".#.", "###", ".#."; B "###", ".#."; C "###", "#..", "#.."; D "###", "#.#", "#..";
   E "###.", ".###", with `flip`: D, for A and C have 5 squares, and B and E, which the count allows, leave holes.
 - The solver does not prove a reason: the solution gives the bound by the count or by the corners, and shows the example.
 

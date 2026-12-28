@@ -103,7 +103,7 @@ club and check every total. Is somebody in none of the circles? Then that child 
 uses up.
 
 ## Pictures
-- venn: two or three sets, each a `label` of at most 12 characters and a `color` of its own; `layout` overlap, but apart where each has exactly one thing. `box: true` where the whole, the "no" or the
+- venn: two or three sets, each a `label` of at most 12 characters and a `color` of its own; `layout` overlap, but apart where each has exactly one thing: three circles in one wide row, their words small on a phone, so such a task tells all in words. `box: true` where the whole, the "no" or the
   "none" is spoken of; with no box nobody stands outside. At most three circles.
 - A part holds a `count` or `ask`; three digits at most where two circles share it on a phone. A part the statement leaves open is drawn empty, and the statement then says "The picture shows some of the numbers". Where every
   part is empty, `regions` is left out: an empty list is refused.
@@ -113,16 +113,16 @@ uses up.
 - The solution's picture is the example that reaches the bound, every part filled, so that the child can add up each circle. The statement's picture never shows a "no" number or a shared part worked out. Nothing is read off.
 
 ## Questions
-- `count-in` (venn): how many stand in a part. Members `in`, `out`, lists of circles by their place from 1; `either` true, in at least one of `in`; `exactly`, 1 to 3, in just so many of `in`; `bound`, "least" or "most". `{"in": [], "out": [3]}` is
+- `count-in` (venn): how many stand in a part. Members `in`, `out`, lists of circles by their place from 1; `either` true, in at least one of `in`; `exactly`, 1 to 3, in just so many of `in`; `at-least`, 1 to 3, in so many of `in` or more; `bound`, "least" or "most". `{"in": [], "out": [3]}` is
   all who have not the third; `{"in": [], "out": [1, 2, 3]}` none; `{"in": []}` all. Givens, each optional: `sets`, a total for each circle or `null`; `all`, which needs the box; `parts`, single parts told and not drawn; `totals`, 1 to 6, each
-  `{"in", "out"?, "either"?, "exactly"?, "count"}`, `count` 0 to 10 000. Reads the sets, the regions and the box; answers {number}. Refused: `bound` "most" where a part asked stands in no total; a total that names only parts told already or the same parts as another; `either` beside `exactly`;
+  `{"in", "out"?, "either"?, "exactly"?, "at-least"?, "count"}`, `count` 0 to 10 000. Reads the sets, the regions and the box; answers {number}. Refused: `bound` "most" where a part asked stands in no total; a total that names only parts told already or the same parts as another; two of `either`, `exactly` and `at-least` together, or one of them with an empty `in`;
   numbers no way agrees with. Where the ways differ and no `bound` is asked, nothing is proved.
-- "Each picks exactly two of three" is `all` and a total of `exactly` 2 with the same count: the solver then puts 0 in every other part. "Each has exactly one" is three sets `apart` with no box.
+- "Each picks exactly two of three" is `all` and a total of `exactly` 2 with the same count: the solver then puts 0 in every other part. "Each has exactly one" is three sets `apart` with no box. "Each has at least one" is the box with `parts` `{"in": [], "count": 0}`.
 - Bounds proved: of 40, with 35, 31 and 33, the least in all three is 19; of 1000, with 900, 850 and 700, 450; of 30, with 17, 14 and 12, the most in none 13, the least in at least one 17; with 14, 12 and 11 on the lists and 20 children, each with at least one, the most in
   all three 8; of 20, with 16, 17 and 5, the least in the first two and not the third 8. The statement says "smallest possible number": the solver does not tell the child that the example exists, the solution does.
 - `how-many` (features): how many loose cards keep `with`, one to three `{"feature", "is", "not"?}`; `either` true, at least one of them, so three conditions with `not` and `either` count those that lack at least one sign; `exactly`, just so many of them. No givens; {number}.
-- lacks member `at-least` (venn) in `count-in` and in a total of `totals`: `at-least`, 1 to the length of `in`, names the parts inside so many of the circles of `in` or more, whichever they are; it goes with `bound` as `exactly` does. Refused beside `either` or `exactly`, and with an empty `in`. Of 40 kites 33 have a tail, 31 a bell and 29
-  a ribbon: `{"ask": "count-in", "in": [1, 2, 3], "at-least": 2, "bound": "least"}`, givens `{"all": 40, "sets": [33, 31, 29]}`, gives 27 (93 in the three lists; 26 in all three, 1 in just two, 13 in one). One or two hard tasks want it; no example does.
+- The fewest in at least two circles is `at-least` 2 with `bound`. Of 40 kites 33 have a tail, 31 a bell and 29
+  a ribbon: `{"ask": "count-in", "in": [1, 2, 3], "at-least": 2, "bound": "least"}`, givens `{"all": 40, "sets": [33, 31, 29]}`, gives 27 (93 in the three lists; 26 in all three, 1 in just two, 13 in one). One or two hard tasks ask it; no example does.
 
 ## Not allowed
 - three circles filled from the middle outwards and nothing more, a number in the wrong part, a tree of questions: grade 4 did these; two circles with their totals and no bound: grade 3;

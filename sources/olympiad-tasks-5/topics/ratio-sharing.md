@@ -75,7 +75,7 @@ sharings of the same things are excess-deficit's; a part of a job done in an hou
    Given: solver `bars`, `{"ask": "value"}`, givens none.
 3. **Difficulty 3.** "A quilt is sewn from 210 patches. The green and white patches are in the ratio 2 : 3. The white and
    brown patches are in the ratio 4 : 5. There are no other colours. How many brown patches are there?"
-   No picture. Hidden scene: `bars` — "Green", 8 units; "White", 12 units; "Brown", runs of 12 and 3 units under a brace
+   No picture. Hidden scene: `bars` — "Green", 8 units; "White", 12 units; "Brown", 15 units under a brace
    "?"; a brace at the side over the three, 210; each bar in its colour. The solution draws it.
    Answer: 90 (white is 3 parts and 4 parts, so 12 small ones; green 8, brown 15; 8 + 12 + 15 = 35, 210 ÷ 35 = 6,
    15 × 6 = 90).
@@ -138,8 +138,8 @@ can count by how many of them something grew. That tells you what one small part
   that stays is as long in both; its parts are drawn as the ratios say, never cut finer. Finding that cut is the key step.
 - Shown, the bars carry the ratio, and the statement does not repeat it, nor the number moved. A task that writes the
   sign 3 : 5 has no picture, for the units would only say it again.
-- Two pictures, before and after, hold two bars each on a phone, one moment three. A run holds at most 12 units, a bar
-  20, so 15 units are runs of 12 and 3; a unit is at least a thirtieth of the longest bar. Names have at most 8 characters.
+- Two pictures, before and after, hold two bars each on a phone, one moment three. A bar holds at most 20 units, in one
+  run or in several; a unit is at least a twenty-fifth of the longest bar of both pictures. Names have at most 8 characters.
   A bar named by a colour is given that colour. `unit` "kg" writes "24 kg".
 - One "?" stands on a brace over a bar, at the side over several, or on one move.
 - No unit carries a value and no caption counts the parts. No read-off: the words name the units and the numbers.
@@ -155,17 +155,18 @@ can count by how many of them something grew. That tells you what one small part
   - how many were added: 3 and 5 units, 160 in all, a move "?" to the first, then 4 and 5 units, give 20;
   - a move from one to the other, and a move of the same number to each, both told.
   Refused: a move "?" to both, for a scene has one question mark, so "in how many years" is not asked, only an age;
-  numbers that leave "?" open, as 3 and 5 units before and 6 and 10 after with nothing told; a number not needed. Not
-  proved: that the units are the statement's, in its order, that joined ratios are cut rightly, and that a part is a
-  whole number of things.
-- lacks question `ratio` (bars): the ratio of two bars of one moment with the fewest whole parts. Question members
+  numbers that leave "?" open, as 3 and 5 units before and 6 and 10 after with nothing told. Not proved: that
+  a number is needed, so leave one out that is not; that the units are the statement's, in its order; that joined
+  ratios are cut rightly; that a part is a whole number of things.
+- `ratio` (bars): the ratio of two bars of one moment with the fewest whole parts. Question members
   `{"of": [bar, bar], "when"?}`, each bar by its index or its label, two different ones, in the order asked; `when`
   "before", the default, or "after", which needs a scene with bars after; givens none. It reads the units, the numbers, the braces and the moves that fix the two bars, a number being needed
   only where the units alone do not; answers {text}, the two whole numbers with a space on each side of the colon,
-  "8 : 15". Refused: a scene with a "?", a bar with nothing in it, a ratio with a number above 100. No proof when the
-  picture leaves the ratio open. Examples: bars of 8, 12 and 15 units, `{"ask": "ratio", "of": [0, 2]}`, give "8 : 15"; an
-  option "15 : 8" does not match. 3 and 5 units, 160 in all, a move of 20 to each, and bars after of one part with no
-  label, `{"ask": "ratio", "of": [0, 1], "when": "after"}`, give "2 : 3". No two options are the same ratio, 2 : 3 beside 4 : 6.
+  "8 : 15". Refused: a scene with a "?", a ratio with a number above 100, two options that are the same ratio, 2 : 3
+  beside 4 : 6. No proof when the picture leaves the ratio open. Its scene is always hidden: the units, or the lengths
+  of the bars, would show the ratio. Examples: bars of 8, 12 and 15 units, `{"ask": "ratio", "of": [0, 2]}`, give
+  "8 : 15"; an option "15 : 8" does not match. 3 and 5 units, 160 in all, a move of 20 to each, and bars after of one
+  part with no label, `{"ask": "ratio", "of": [0, 1], "when": "after"}`, give "2 : 3".
 
 ## Not allowed
 - a ratio whose smaller number is 1 as the only one of a task: compare-groups asks that; it may stand beside another;

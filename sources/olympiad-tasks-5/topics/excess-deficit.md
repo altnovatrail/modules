@@ -102,7 +102,7 @@ remainders'.
    envelopes and 3 into each of the others. Then 9 stickers are left over. To put 5 into every envelope, he needs 11
    more. How many stickers does he have?"
    No picture. Hidden scene: `bars` — "By three", 3 units, an orange part 12 and a yellow part 9, under a brace "?"; "By
-   five", 5 units; a brace 11 from the end of the first bar to the end of the second. The solution draws it.
+   five", 5 units, `color` green; a brace 11 from the end of the first bar to the end of the second. The solution draws it.
    Answer: 69 (the 4 large ones get 3 more each, 12, so with 3 in each 12 + 9 = 21 stay; 21 + 11 = 32, 32 ÷ 2 = 16
    envelopes; 3 × 16 + 21 = 69; 5 × 16 − 11 = 69).
    Options: 16, 36, 39, 69, 80.
@@ -143,11 +143,13 @@ know how many children there are. Then go back to either plan to find the things
 - Told in words, a story of two plans keeps hidden bars where a unit is "one for every child" and stands for the number
   of children. They are not shown with the statement: that a box is one for every child is the key step. The solution
   draws them.
-- A run holds at most 12 units and a bar 20, so nobody gets more than 20; a larger bar is two runs of one colour. The
+- A bar holds at most 20 units, in one run, so nobody gets more than 20. The
   names of bars have at most 8 characters, the space counted. A part left over is at least a thirtieth of the longest
-  bar, and its number stands inside it only from about a tenth, else on a brace. A shortage needs no width of its own:
+  bar. One digit fits inside it from a twenty-fifth, three digits from a twelfth, a number with "cm" from an
+  eighth; else the number stands on a brace. A shortage needs no width of its own:
   it is a brace between two ends.
-- Every bar and part has a colour of its own to tell units from what is left: the rest is yellow.
+- Every bar and part has a colour of its own to tell units from what is left: the rest is yellow. With no `color` the
+  first bar is blue, the second orange, the third green, so a second bar beside an orange extra is given green.
 - Two kinds told in words keep one fence with a label of its own. A kind with no picture is a card of at most 3
   characters. The solution draws one swap or one set.
 - No read-off: the words name the units and the numbers written, never the size of a unit.

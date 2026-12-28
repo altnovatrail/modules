@@ -87,7 +87,7 @@ a row grows is patterns'; whether pieces of another shape can cover a figure is 
    Given: `{"ask": "can-it-be"}` (parity), givens `{"board": [1, 2, 3, 4, 5, 6, 7, 8, 9], "write": "sum", "less": 1}`; number options.
 5. **Difficulty 5.** "Four squares are cut out of this board. Rosa lays dominoes on the squares that are left. Each domino covers two squares that share a side. No square is
    covered twice. What is the largest number of dominoes she can lay?"
-   Picture: `chess`, a board of 6 by 6 shaded like a chessboard, a1, c1, d4 and f6 `off`. Solution picture: the same board; the words count its colours.
+   Picture: `chess`, a board of 6 by 6 shaded like a chessboard, a1, c1, f4 and f6 `off`. Solution picture: the same board; the words count its colours.
    Answer: 14 (18 grey and 18 white squares; all four cut out are grey, so 14 grey and 18 white are left; each domino takes one of each, and 14 do fit).
    Options: 13, 14, 15, 16, 18.
    Trap: 13 (few-tries-enough: says after a few tries that no more can lie there); 15 (off-by-one: counts one grey square too many); 16 (wrong-rule: halves the 32 squares and does
@@ -118,7 +118,8 @@ with two colours, ask which colours one move or one tile touches. Then find a wa
 
 ## Pictures
 - `chess`: a board of 4 to 6 squares a side, 8 at the most, always with the shading `chess`, for the two colours are the fact of the task. A black knight, and the square it must reach with the mark
-  "B", which the statement calls "square B", never by a letter and a number: the picture's words alone name a square "c4". Squares cut out are `off`, at most half of the board.
+  "B", which the statement calls "square B", never by a letter and a number: the picture's words alone name a square "c4". Squares cut out are `off`, at most half of the board, and lie on its edge: a hole inside is
+  drawn white and reads as a white square. A square inside that no domino may cover is `blocked`, which is hatched, and the statement calls it closed.
 - `line`, style `row`: six to twelve cards with the numbers on a board, or up to 12 circles of two colours that are turned over. No labels, gaps, jumps or unseen middle in a scene that is asked.
 - About ten of the 26 tasks have a picture: the five of the knight, three or four with dominoes, one or two rows of cards. Cuts, sums, machines and more than 12 things stand in words and have no scene.
 - The picture never counts the squares of each colour, marks a way or shows a domino laid; its words name the squares cut out, and never how many are left.
@@ -129,21 +130,22 @@ with two colours, ask which colours one move or one tile touches. Then find a wa
 - `can-it-be` (parity): which of the numbers offered can come out, or with `"not": true` which one never can; no scene; it answers among two or more number options from 0 to 10 000, of which exactly one
   may fit; answer {number}. Givens of the forms it has: `start`, 0 to 1000, `by`, one to six different steps from 1 to 100, `way` "up" or "either", and `moves`, 1 to 100, which "up" may leave out.
   Paper cut into 3 is `{"start": 1, "by": [2], "way": "up"}`; the ring of numbers, as many steps up as down, is `{"start": 0, "by": [2], "way": "up"}`; two machines are `by` with two steps; `each`, a row of plus and minus, stays grade 4's.
-- lacks member `board` (parity): a third form of the givens of `can-it-be`, `{"board": [1, 2, 3, 4, 5, 6], "write": "difference"}`: 3 to 12 whole numbers from 1 to 100, any two of which are replaced by one, until
-  one number is left; `write` is "difference", the larger less the smaller, or "sum" with one of `less` and `more`, 1 to 9: their sum less or more so many. The solver finds every last number that can come, by
-  splitting the numbers in two in every way; it answers as `can-it-be` does, `not` too. With a scene, a `line` of style `row` of 3 to 12 cards that hold the numbers, `board` is left out, `write` stays, and every card is read.
-  Refused: `less` larger than the smallest number, `less` or `more` beside "difference". Examples: 1 to 6 by difference with 0, 2, 3, 4, 7 gives 3; 1 to 9, sum less 1, gives 37.
-- lacks member `add` (parity): a fourth form of the givens of `can-it-be`, `{"board": [2, 3, 4, 5, 7], "add": {"each": 1, "to": 2}}`: 3 to 8 numbers from 1 to 50; each move adds `each`, 1 to 9, to exactly `to` different numbers,
-  2 up to one fewer than there are; which number can all of them be at once. The number offered fits when the moves can bring every number up to it. Example: with 6, 8, 9, 10, 12 it gives 9: 45 − 21 = 24 are twelve moves.
-- `can-flip` (parity): how many things can stand right after some moves, each turning exactly `flip`; with no scene givens `{"things": 20, "up": 5, "flip": 6}`, things 2 to 30; with a `line` of 2 to 12 things of two kinds
+- `can-it-be` with `board` (parity), a third form of its givens, `{"board": [1, 2, 3, 4, 5, 6], "write": "difference"}`: 3 to 12 whole numbers from 1 to 100, any two of which are replaced by one, until
+  one number is left; `write` is "difference", the larger less the smaller, or "sum" with one of `less` and `more`, 1 to 9: their sum less or more so many. The solver finds every last number that can come; it answers as
+  above, `not` too. With a scene, a `line` of style `row` of 3 to 12 cards that hold the numbers, `board` is left out, `write` stays, and every card is read.
+  Refused: `less` larger than the smallest number, `less` or `more` beside "difference", "sum" with neither. Examples: 1 to 6 by difference with 0, 2, 3, 4, 7 gives 3; 1 to 9, sum less 1, gives 37.
+- `can-it-be` with `add` (parity), a fourth form of its givens, with no scene, `{"board": [2, 3, 4, 5, 7], "add": {"each": 1, "to": 2}}`: 3 to 8 numbers from 1 to 50; each move adds `each`, 1 to 9, to exactly `to` different numbers,
+  2 up to one fewer than there are; which number can all of them be at once. The number offered fits when the moves can bring every number up to it; a board already alike
+  fits its own number. Example: with 6, 8, 9, 10, 12 it gives 9: 45 − 21 = 24 are twelve moves.
+- `can-flip` (parity): how many things can stand right after some moves, each turning exactly `flip`; with no scene givens `{"things": 20, "up": 5, "flip": 6}`, things 2 to 30; with a `line` of 2 to 12 things of one kind or two
   `to`, the right side, and `flip` alone; `not` as above; answers {number} among the options.
 - `fewest-flips` (parity): the fewest moves until all stand right; scene, `to` and givens as for `can-flip`; answers {number}, or {text}, "never". Example: 20 things, 3 right, 7 at a time: 3.
 - `fewest-moves` (chess): the fewest moves of the piece `of` to the square `to`; question `{"ask": "fewest-moves", "of": "a2", "to": "c4"}`; no givens; reads the board and the piece; answers {number}. Example 3 gives 4.
-- lacks question `moves-can-be` (chess): which of the numbers offered can be the number of moves that take the one piece on the board, a knight or a king, to the square `to`, its own square too; question
-  `{"ask": "moves-can-be", "of": "a2", "to": "c4"}`, and `"not": true` for the one that never can; no givens; squares may be entered again; number options from 1 to 100, exactly one of which fits; answers {number}. Example:
+- `moves-can-be` (chess): which of the numbers offered can be the number of moves that take the one piece on the board, a knight or a king, to the square `to`, its own square too; question
+  `{"ask": "moves-can-be", "of": "a2", "to": "c4"}`, and `"not": true` for the one that never can; no givens; `of` may be left out; reads the board, the piece and the mark on `to`, and no other mark may stand there; squares may be entered again; number options from 1 to 100, exactly one of which fits; answers {number}. Example:
   on a board of 5 by 5 with a knight from a2 to c4, 2, 3, 5, 7, 8 gives 8, since 4, 6 and 8 can be and 2 cannot.
-- lacks question `most-dominoes` (chess): the largest number of dominoes, each on two free squares that share a side, that lie on the board with no square covered twice; question `{"ask": "most-dominoes"}`; no givens; a board of 2 to 8
-  squares a side with no piece, no mark and no goal; squares `off` or `blocked` are not covered; reads the board; answers {number}. Refused with a piece. Examples: 6 by 6 without a1, c1, d4 and f6 gives 14; 5 by 5 without b1, d5 and a4 gives 9.
+- `most-dominoes` (chess): the largest number of dominoes, each on two free squares that share a side, that lie on the board with no square covered twice; question `{"ask": "most-dominoes"}`; no givens; a board of 2 to 8
+  squares a side with no piece, no mark and no goal; squares `off` or `blocked` are not covered; reads the board; answers {number}. Examples: 6 by 6 without a1, c1, f4 and f6 gives 14; 5 by 5 without b1, d5 and a4 gives 9.
 - What the solvers do not prove the words must tell: that all numbers of an odd product are odd, that a cut adds one fewer than its pieces, and the reason itself, which is the solution's work.
 
 ## Not allowed

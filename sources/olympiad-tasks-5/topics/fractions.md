@@ -56,9 +56,9 @@ of a job done in an hour is work-rate's.
 - numbers that come out whole: start from the whole and choose it as a multiple of every name in the story.
 
 ## Examples
-1. **Difficulty 1.** "The bar is a whole climbing course in a wood. The grey part is ladders, the yellow part is nets,
+1. **Difficulty 1.** "The bar is a whole climbing course in a wood. The blue part is ladders, the yellow part is nets,
    and the green part is ropes. How many metres long is the whole course?"
-   Picture: `bars`, unit m — one bar of three parts: "1/2" grey, "1/4" yellow, 18 green; a brace below the whole
+   Picture: `bars`, unit m — one bar of three parts: "1/2" blue, "1/4" yellow, 18 green; a brace below the whole
    bar with "?"; facts 36, 18, 18. Solution: the bar with 18 on each quarter.
    Answer: 72 (1/2 is 2/4, so ladders and nets are 3/4 and the ropes are 1/4; 4 × 18 = 72). Options: 24, 27, 36, 54, 72.
    Trap: 24 (went-for-stayed: takes the ropes for the 3/4); 27 (names-added: 1/2 and 1/4 as 2/6, so 18 is 4/6); 36
@@ -158,9 +158,9 @@ that both can be built from, and count those pieces. At the end, walk through th
 - `left-after` (fraction): how many are left, or with the member `taken`, the number of a step, how many it takes; givens
   `takes` and, where the figure is uncut, `whole`, 2 to 10 000; reads the figure; answers {number}. A grid of 40, 3/8, then 2/5 of the rest: 15.
   A whole of 120, 5/12, then 3/7 and 3/8 of each rest: 25.
-- lacks question `part-left` (fraction): what part of the whole is left after all the steps, or, with the member `taken`, the number of a step
+- `part-left` (fraction): what part of the whole is left after all the steps, or, with the member `taken`, the number of a step
   from 1, what part of the whole that step takes. Givens `takes` alone, one to three steps as above; no `whole`, `left` or count. Reads the
-  one figure, uncut; answers {text}, "3/5", in lowest terms. Refused: a step that takes all that is left or more, a cut
+  one figure, uncut and of one colour; answers {text}, "3/5", in lowest terms. Refused: a step that takes all that is left or more, a cut
   figure, a `taken` beyond the last step, and two options that name one part. 1/5, then 3/4 of the rest: "1/5"; with `"taken": 2`: "3/5".
 - `input` (machine): the number that went in; no members, no givens; reads every box and the number that came out; answers {number}. No proof where a "÷" meets a number it does
   not share. "1/3 and 4 more, then 1/4 of the rest and 6 more", 30 left: boxes "÷3", "×2", "-4", "÷4", "×3", "-6", 78.

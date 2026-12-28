@@ -54,8 +54,8 @@ primes-and-factors'.
 ## Examples
 1. **Difficulty 1.** "Two square flower beds lie side by side. The picture shows the area of each bed. The side
    of a square times itself gives its area. How many metres long is the bottom edge of the two beds together?"
-   Picture: rects — two parts and no frame, unit m: a square of area 64, and beside it, on the same base, a
-   square of area 36; a mark "?" along the whole base. Solution picture: the same figure, the marks 8 and 6 in the
+   Picture: rects — two parts and no frame, unit m: a square of area 64, `at` 3 squares by 3, and beside it, on
+   the same base, a square of area 36, 2 by 2; a mark "?" along the whole base. Solution picture: the same figure, the marks 8 and 6 in the
    place of the "?".
    Answer: 14 (8 × 8 = 64 and 6 × 6 = 36, so 8 + 6). Options: 8, 10, 14, 50, 100.
    Trap: 8 (stopped-early: the side of the larger bed alone); 10 (wrong-operation: adds the areas first and takes
@@ -130,9 +130,11 @@ not forget the corner.
 
 ## Pictures
 - rects: two or three squares side by side as one figure with no `frame`, each part with `square` true and its
-  area; or a square in the corner of a square, `overlap` with one part, `whole` with its area and `square`.
+  area; or a square in the corner of a square, a `frame` with `overlap` and one part, `whole` with its area and
+  `square`; beneath it stands "The floor is a square.", or what `base` names: a garden, a yard, a board, a sheet.
   One mark "?" on a side of the outline. Areas are squares from 16 to 400; a part's name is a letter. The facts give
-  each column of the grid its true width. The picture is not to scale, so no side can be measured.
+  each column of the grid its true width. A square takes one to four squares of the grid each way, six in a row at
+  most: on a finer grid the areas come out small on a phone. The picture is not to scale, so no side can be measured.
 - round: a ring of last digits, for the solution alone, four places with a label of one digit each, given by `at`
   and `label`. Never in the statement: it would show what has to be found. A ring has three places at least, so
   the digits 9 and 1 of a product of nines are written round it twice.
@@ -142,8 +144,8 @@ not forget the corner.
 
 ## Questions
 - `last-digit` (enumerate): the last digit of a product of equal numbers; no members; givens `{"factor": 2 to 1000, "count": 2 to 10 000}`; reads no scene and refuses one; the answer {number}, 0 to 9. A factor of 48 taken 63 times gives 2.
-- lacks member `terms` (enumerate, `last-digit`): in the place of `factor` and `count`, givens `{"terms": [{"factor": f, "count": n}, …], "does": "sum" or "product"}`, two to four terms, f from 2 to 1000, n from 1 to 10 000, so that a plain number is a term with `count` 1: the last digit of all the products added, or multiplied. Reads no scene; the answer {number}, 0 to 9. Refused: one term, `does` left out, `factor` or `count` beside `terms`. 45 twos and 31 threes give 9 as a sum and 4 as a product.
-- lacks member `square` (enumerate): a clue of `keep`. `{"square": true}`: the number is a whole number from 1 on times itself. `{"square": {"times": k}}`, `{"square": {"plus": k}}`, `{"square": {"less": k}}`, just one of the three, k from 1 to 10 000: the number times k, k more than the number, or k less than the number is such a square. It goes with every question that takes `keep`, on numbers up to 10 000, alone, twice, or beside other clues; refused with a larger range. From 1 to 1000, `less` 8 and `plus` 15 give the one number 129.
+- `last-digit` of two to four products: in the place of `factor` and `count`, givens `{"terms": [{"factor": f, "count": n}, …], "does": "sum" or "product"}`, f from 2 to 1000, n from 1 to 10 000, so that a plain number is a term with `count` 1: the last digit of all the products added, or multiplied. Reads no scene; the answer {number}, 0 to 9. Refused: one term, `does` left out, `factor` or `count` beside `terms`. 45 twos and 31 threes give 9 as a sum and 4 as a product.
+- The clue `square` of `keep` (enumerate). `{"square": true}`: the number is a whole number from 1 on times itself. `{"square": {"times": k}}`, `{"square": {"plus": k}}`, `{"square": {"less": k}}`, just one of the three, k from 1 to 10 000: the number times k, k more than the number, or k less than the number is such a square. It goes with every question that takes `keep`, on numbers up to 10 000, alone, twice, or beside other clues; refused with a larger range, an option above 10 000 or five `places`. From 1 to 1000, `less` 8 and `plus` 15 give the one number 129.
 - `which-keeps` (enumerate): the one option that keeps the clues; reads the options, whole numbers, and no scene; the answer {number}. With `{"square": true}` 1332, 1434, 1444, 1459 and 1482 give 1444. Each other option needs a mistake: 1434 and 1459 end as squares do (ones-digit-decides), 36 × 37 and 38 × 39 are a number times the next one (off-by-one). A number that only ends in 2, 3, 7 or 8 is no option, for no mistake leads to it.
 - `smallest-number`, `largest-number`, `only-number` (enumerate): with `from`, `to` and `keep`; read no scene; the answer {number}. The first square above 200 that can be shared by 8 is 256; 361 tiles want 39 more for the next full square, from 1 to 1000 with `{"square": {"plus": 361}}`; the smallest number that times 72 gives a square is 2, from 1 to 100 with `{"square": {"times": 72}}`; `only-number` is not proved where two fit. "A full square needs 23 more tiles to be one larger each way" is `{"square": true}` and `{"square": {"plus": 23}}`, 121.
 - `how-many-numbers` (enumerate): how many squares a range holds, alone or with a second clue: from 200 to 900 there are 16.
