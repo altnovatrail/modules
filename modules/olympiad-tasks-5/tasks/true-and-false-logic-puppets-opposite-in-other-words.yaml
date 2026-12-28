@@ -1,0 +1,80 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic, the
+# twin of the topic's task true-and-false-puppets-opposite-in-other-words, whose words it keeps: the
+# widget draws the four puppets as people with the words the statement tells of them, a square by
+# each, and the row of the task's options, sets of names. The child puts ticks and crosses in the
+# squares with the pen for their own work, which nothing checks, and taps the answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: true-and-false-logic-puppets-opposite-in-other-words
+statement:
+  - text: "Four puppets have a show about knights and liars. Each puppet is a knight, who always tells the truth, or a liar, who always lies. Tia says that Lou and Yan are both liars. Lou says that Tia is a liar. Yan says that Kit is a liar. Kit says that Lou is a knight, or Yan is a knight, or both. Which of the puppets are liars?"
+givens:
+  - "Each puppet is a knight or a liar."
+  - "Tia: Lou and Yan are both liars."
+  - "Lou: Tia is a liar."
+  - "Yan: Kit is a liar."
+  - "Kit: Lou is a knight, or Yan is a knight, or both."
+unknown: "Which of the four puppets are liars."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: tia, label: "Tia", picture: girl, text: "Lou and Yan are both liars.", says: {and: [{is: liar, of: lou}, {is: liar, of: yan}]}}
+        - {id: lou, label: "Lou", picture: boy, text: "Tia is a liar.", says: {is: liar, of: tia}}
+        - {id: yan, label: "Yan", picture: boy, text: "Kit is a liar.", says: {is: liar, of: kit}}
+        - {id: kit, label: "Kit", picture: boy, text: "Lou or Yan is a knight, or both.", says: {or: [{is: knight, of: lou}, {is: knight, of: yan}]}}
+      rule: {is: knights-liars, text: "Each of the four is a knight or a liar."}
+      marks: true
+      sets: [{id: lou-yan, of: [lou, yan], words: "Lou and Yan"}, {id: tia-yan, of: [tia, yan], words: "Tia and Yan"}, {id: lou-kit, of: [lou, kit], words: "Lou and Kit"}, {id: yan-kit, of: [yan, kit], words: "Yan and Kit"}]
+    box: [lou-yan, tia, tia-yan, lou-kit, yan-kit]
+    goal: {which: liars}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["Lou and Yan", "Tia", "Tia and Yan", "Lou and Kit", "Yan and Kit"]
+        check:
+          kind: choice
+          key: "Tia and Yan"
+          option_keys:
+            - {option: "Lou and Yan", key: [box-lou-yan]}
+            - {option: "Tia", key: [box-tia]}
+            - {option: "Tia and Yan", key: [box-tia-yan]}
+            - {option: "Lou and Kit", key: [box-lou-kit]}
+            - {option: "Yan and Kit", key: [box-yan-kit]}
+          trap_values:
+            - value: "Lou and Yan"
+              trap: trusted-a-liar
+              text: "Test Tia's words before you trust them."
+            - value: "Tia"
+              trap: wrong-denial
+              text: "One of Tia's two can still lie."
+            - value: "Lou and Kit"
+              trap: answered-other-question
+              text: "The question asks who lies. Look again."
+            - value: "Yan and Kit"
+              trap: rule-unchecked
+              text: "Is what Yan says true or false?"
+    simpler_case: "Ann, Ben and Cal play a game. Each of them always tells the truth or always lies. Ann says that Ben and Cal both lie. Ben says that Ann lies. Cal says that Ben lies. Which one of them tells the truth?"
+leading_question: "Compare what Tia and Kit say about Lou and Yan. Can both be true?"
+techniques: [suppose-and-check, sure-first]
+class: find-who-tells-the-truth
+leak_phrases:
+  - "Tia and Yan"
+  - "Yan and Tia"
+  - "Lou and Kit are knights"
+  - "Kit is a knight, and"
+solution:
+  - text: "Tia says that Lou and Yan are both liars. Kit says that at least one of them is a knight. These are opposite things, so exactly one of Tia and Kit is a knight. Suppose it is Tia. Then Lou and Yan are both liars, and Kit is a liar. But Yan says that Kit is a liar. That would be true, and a liar never says a true thing. So Tia is not the knight: Tia is a liar, and Kit is a knight. Lou calls Tia a liar. That is true, so Lou is a knight. Yan calls Kit a liar. That is false, so Yan is a liar. The liars are Tia and Yan."
+  - picture: pictures/true-and-false-puppets-opposite-in-other-words-solution.png
+    alt: "4 people in a row, left to right: Tia, a child; Lou, a child; Yan, a child; Kit, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Tia says: \"Lou and Yan are liars.\" Lou says: \"Tia is a liar.\" Yan says: \"Kit is a liar.\" Kit says: \"Lou or Yan is a knight.\""
+    width: 424
+    height: 328
+skills:
+  primary: [true-and-false]
+band: grade-5
+difficulty: 3

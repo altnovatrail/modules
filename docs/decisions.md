@@ -1277,4 +1277,6 @@
 
 - **What is left on the board.** The Key's first two moves name their numbers, rather than leave the child any two: a step compares one state, and after one free move there are ten; the free play is its last step, where every order ends in 3. The Box asks to end with 2 for the same reason. Recognize asks of roads between villages rather than of a postman's walk, which the lesson on lines does not teach; handshakes would be reasoned by an even sum too.
 
+- **How many of us lie?** The Key writes no sign itself, rather than plays the number supposed: to mark the five and count the crosses is the child's work. Its five are laid again under other IDs for each number, so the squares open empty. The fitting 3 is not praised as the answer until 1 and 4 are tried. The Fork's second step asks why two numbers are right at once, rather than who is right, which its signs show. The technique keeps the example of “Suppose it is so”.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.
