@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.reference.json:
+# edit the source and build again, never this file.
+id: paths-robot-sweeps-the-library
+statement:
+  - text: A little robot sweeps the corridors of a big library at night. The lines are the corridors, and the numbers tell how many metres long they are. The robot starts at its charger in A. It must go along every corridor and come back to A. It turns round only at the circles. If it helps, it may go along a corridor again. How many metres long is its shortest round?
+  - picture: pictures/paths-robot-sweeps-the-library.png
+    alt: "10 points: A (yellow), B, C, D, E, F, G, H, I and J. 14 lines: between A and B, marked 50; between B and C, marked 30; between A and D, marked 60; between C and G, marked 60; between D and H, marked 40; between G and J, marked 50; between H and I, marked 30; between I and J, marked 40; between D and E, marked 50; between E and F, marked 50; between F and G, marked 30; between B and E, marked 40; between E and I, marked 40; between C and F, marked 20."
+    width: 574
+    height: 352
+unknown: The length of the shortest round along every corridor.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "720"
+          units:
+            - metre
+            - metres
+          trap_values:
+            - value: "590"
+              trap: stopped-early
+              text: Can the robot leave C every time?
+            - value: "760"
+              trap: first-found-not-best
+              text: Look again which corridors it goes along twice.
+            - value: "790"
+              trap: first-found-not-best
+              text: Are there shorter corridors to go along again?
+            - value: "1180"
+              trap: line-twice
+              text: Not every corridor is needed again.
+    simpler_case: Three paths lead from a pond to a barn. They are 5 metres, 6 metres and 9 metres long. A goose starts at the pond. It walks along every path and ends at the pond. It may walk along a path again. How many metres does it walk at least?
+leading_question: Each time the robot comes to C, it must leave C again. Can it do that if it uses each corridor at C just once?
+techniques:
+  - count-the-lines
+  - odd-or-even
+  - point
+leak_phrases:
+  - "720 metres"
+  - "720 m"
+solution:
+  - text: "At a circle the robot comes and leaves, comes and leaves. At A it leaves first and comes last, and that makes two as well. So at each circle it goes along corridors an even number of times in all. But 3 corridors meet at each of B, C, D, F, G and I. At each of these it must go along a corridor again. The ways it goes again join the six circles in twos. Which twos are best? B, C, F and G lie close together: B–C is 30 and F–G is 30, so 60. C–F is only 20, but then B and G are left, 80 apart, and that makes 100. B with F, past C, and C with G, past F, make 50 + 50 = 100 too. D and I are 40 + 30 = 70 apart, past H. If D and I went with others, D would need at least 90 and I at least 80. That is 170 already, more than 60 + 70 = 130. Now add up all the corridors, row by row from the top: 80 + 180 + 130 + 130 + 70 = 590. With the ways gone again it is 590 + 130 = 720. One such round is A, D, H, I, E, F, G, F, C, G, J, I, H, D, E, B, C, B, A. The shortest round is 720 metres long."
+  - picture: pictures/paths-robot-sweeps-the-library-solution.png
+    alt: "10 points: A (yellow), B, C, D, E, F, G, H, I and J. 18 lines: between A and B, marked 50; between B and C, marked 30; a green between B and C; between A and D, marked 60; between C and G, marked 60; between D and H, marked 40; a green between D and H; between G and J, marked 50; between H and I, marked 30; a green between H and I; between I and J, marked 40; between D and E, marked 50; between E and F, marked 50; between F and G, marked 30; a green between F and G; between B and E, marked 40; between E and I, marked 40; between C and F, marked 20."
+    width: 574
+    height: 384
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 5

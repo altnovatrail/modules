@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-knight-walks-and-comes-home
+statement:
+  - text: In chess, a knight jumps two squares along a row or a column and then one square to the side. This knight goes for a walk on the board. It may land on a square more than once. In the end it is back on the square where it stands now. Which of these can be the number of its jumps?
+  - picture: pictures/alternation-knight-walks-and-comes-home.png
+    alt: "A board of 5 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 5 from the bottom; a cell is named by its column and its row, as b3. On the board stands a black knight on b2. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack."
+    width: 326
+    height: 328
+unknown: Which number of jumps can bring the knight back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - jump
+            - jumps
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: Look again at how a knight jumps.
+            - value: "7"
+              trap: odd-for-even
+              text: What colour comes after each jump?
+            - value: "9"
+              trap: odd-for-even
+              text: On which colour must the walk end?
+            - value: "11"
+              trap: off-by-one
+              text: Count the jumps, not the squares.
+    simpler_case: A boat goes to and fro between the north side and the south side of a lake. In the morning it is at the north side. In the evening it is there again. Has it crossed the lake 5, 6 or 7 times?
+leading_question: The knight makes one jump. What colour is the square where it lands?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - twelve
+  - "12 jumps"
+  - even number
+solution:
+  - text: "Each jump takes the knight from a grey square to a white one, or from a white one to a grey one. It starts on grey. After 1 jump it is on white, after 2 jumps on grey, after 3 jumps on white, and so on. So it is on grey only after an even number of jumps. Its own square is grey, so 3, 7, 9 and 11 cannot be. And 12 can be. The picture shows the first 3 jumps of a round walk, and a fourth jump brings the knight home. It goes round 3 times, and that is 3 × 4 = 12 jumps. The number of jumps can be 12."
+  - picture: pictures/alternation-knight-walks-and-comes-home-solution.png
+    alt: "A board of 5 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 5 from the bottom; a cell is named by its column and its row, as b3. On the board stands a black knight on a4. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. A blue line shows the path the knight came along, move by move: b2, d3, c5, a4, where it stands now; it started on b2, which holds a ring."
+    width: 326
+    height: 328
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 2

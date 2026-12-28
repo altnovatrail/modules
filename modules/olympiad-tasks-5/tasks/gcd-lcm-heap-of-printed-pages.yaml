@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-heap-of-printed-pages
+statement:
+  - text: Bisi works in a print shop. In front of her is a heap of fewer than 1000 printed pages. She could make booklets of 12 pages out of the whole heap. She could also make booklets of 20 pages, or booklets of 28 pages. No page would ever be left over. What is the largest number of pages the heap can have?
+givens:
+  - There are fewer than 1000 pages
+  - A booklet has 12, 20 or 28 pages
+  - No page is ever left over
+unknown: The largest number of pages the heap can have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "840"
+          units:
+            - page
+            - pages
+          trap_values:
+            - value: "420"
+              trap: first-found-not-best
+              text: A larger heap is possible too.
+            - value: "960"
+              trap: missed-case
+              text: Try the thickest booklets too.
+            - value: "980"
+              trap: missed-case
+              text: Try the thinnest booklets too.
+            - value: "4"
+              trap: factor-for-multiple
+              text: That is less than one booklet.
+    simpler_case: Rita has fewer than 100 walnuts. She can put them all into bags of 4, into bags of 6 or into bags of 9. No walnut is ever left over. What is the largest number of walnuts she can have?
+leading_question: What is the smallest heap that would work for booklets of 12 pages and also for booklets of 20 pages?
+techniques:
+  - factor-tree
+  - count-in-steps
+leak_phrases:
+  - "840 pages"
+solution:
+  - text: "The numbers 12, 20 and 28 must all go into the number of pages. Take them apart: 12 = 2 × 2 × 3, 20 = 2 × 2 × 5 and 28 = 2 × 2 × 7. The shortest product that holds each of them whole is 2 × 2 × 3 × 5 × 7 = 420. So the heap has 420 pages, or 2 × 420 = 840, or 3 × 420 = 1260 and so on. There are fewer than 1000 pages, and 1260 is too many. The largest number of pages is 840."
+  - picture: pictures/gcd-lcm-heap-of-printed-pages-solution.png
+    alt: "A tree diagram growing down from \"420\" at the top; lines join each node to the nodes below it. Below \"420\": \"20\", \"21\". Below \"20\": \"4\", \"5\". Below \"21\": \"3\", \"7\". Below \"4\": \"2\", \"2\"."
+    width: 292
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 3

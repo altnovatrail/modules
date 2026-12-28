@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-cut-page-creatures
+statement:
+  - text: "Nia makes a funny book. On each of its 6 pages she draws one creature. Then she cuts every page into the same 4 strips: the hat, the head, the body and the feet. Each strip turns without the others, so the hat from one page can sit above the head from another. No two strips in the book look alike. How many different creatures can the book show, the 6 whole ones among them?"
+givens:
+  - The book has 6 pages.
+  - Every page is cut into 4 strips.
+  - Each strip turns without the others.
+  - No two strips look alike.
+unknown: How many different creatures the book can show.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1296"
+          units:
+            - creature
+            - creatures
+          trap_values:
+            - value: "24"
+              trap: choices-added
+              text: "Every hat goes with every head: multiply."
+            - value: "216"
+              trap: missed-case
+              text: One of the strips is left out.
+            - value: "360"
+              trap: ignored-condition
+              text: Strips from one page may show together.
+            - value: "72"
+              trap: choices-added
+              text: Multiply all the way, do not add.
+    simpler_case: A toy has two wheels. One wheel shows 5 different animals, and the other shows 3 different places. Rhys turns the wheels to see one animal in one place. How many different pictures can he make?
+leading_question: One hat is showing. From how many pages can the head under it come?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "1296 creatures"
+  - "1296 different creatures"
+  - one thousand two hundred and ninety-six
+  - "216 × 6"
+  - "6 × 6 × 6 × 6"
+solution:
+  - text: "There are 6 hats to choose from. Under each hat any of the 6 heads can show, so there are 6 × 6 = 36 ways to choose a hat and a head. Each of these goes with any of the 6 bodies: 36 × 6 = 216. Each of these goes with any of the 6 strips of feet: 216 × 6 = 1296. The 6 whole creatures are counted too, when all the strips come from one page. The book can show 1296 different creatures."
+  - picture: pictures/enumeration-cut-page-creatures-solution.png
+    alt: "A tree diagram growing down from book at the top; lines join each node to the nodes below it. Below book: \"hat\" on the branch \"× 6\". Below \"hat\": \"head\" on the branch \"× 6\". Below \"head\": \"body\" on the branch \"× 6\". Below \"body\": \"feet\" on the branch \"× 6\"."
+    width: 95
+    height: 454
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 1

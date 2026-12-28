@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-stamps-in-three-albums
+statement:
+  - text: Olga wants a new album for her stamps. She has more than 300 stamps and fewer than 600. The red album has 16 places on a page, the green one has 20, and the blue one has 24. In any of the three albums her stamps would fill whole pages, with no empty place. How many stamps does Olga have?
+givens:
+  - There are more than 300 stamps and fewer than 600
+  - A page holds 16, 20 or 24 stamps
+  - The stamps always fill whole pages
+unknown: How many stamps Olga has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "480"
+          units:
+            - stamp
+            - stamps
+          trap_values:
+            - value: "240"
+              trap: half-checked
+              text: Look again at how many she has.
+            - value: "360"
+              trap: missed-case
+              text: Would the red album have an empty place?
+            - value: "60"
+              trap: wrong-operation
+              text: The pages of three albums are not added.
+            - value: "320"
+              trap: missed-case
+              text: Would the blue album have an empty place?
+    simpler_case: Taro has more than 30 toy cars and fewer than 60. He can park them all in rows of 4, in rows of 6 or in rows of 8. No car is ever left over. How many toy cars does he have?
+leading_question: Could Olga have 340 stamps? Try each of the three albums.
+techniques:
+  - factor-tree
+  - list-in-order
+leak_phrases:
+  - "480 stamps"
+solution:
+  - text: "The stamps fill whole pages of 16, of 20 and of 24. So all three numbers go into the number of stamps. Take them apart: 16 = 2 × 2 × 2 × 2, 20 = 2 × 2 × 5 and 24 = 2 × 2 × 2 × 3. The shortest product that holds each of them whole is 2 × 2 × 2 × 2 × 3 × 5 = 240. All three go into 240, then into 480, then into 720 and so on. Olga has more than 300 stamps and fewer than 600, so only 480 fits. Olga has 480 stamps."
+  - picture: pictures/gcd-lcm-stamps-in-three-albums-solution.png
+    alt: "A tree diagram growing down from \"240\" at the top; lines join each node to the nodes below it. Below \"240\": \"16\", \"15\". Below \"16\": \"4\", \"4\". Below \"15\": \"3\", \"5\". Below the first \"4\" from the left in row 3: \"2\", \"2\". Below the second \"4\" from the left in row 3: \"2\", \"2\"."
+    width: 348
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 2

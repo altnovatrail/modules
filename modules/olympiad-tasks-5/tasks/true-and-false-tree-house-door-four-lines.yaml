@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-tree-house-door-four-lines
+statement:
+  - text: A sheet of paper hangs on the door of a tree house. Its four sentences speak about the sheet itself. Which of them are true?
+  - picture: pictures/true-and-false-tree-house-door-four-lines.png
+    alt: "A sheet of paper with 4 sentences one under another, numbered 1 to 4. Each sentence is true or false. Sentence 1: \"Exactly 3 of these sentences are true.\" Sentence 2: \"Sentence 4 is false.\" Sentence 3: \"Sentence 1 is false.\" Sentence 4: \"Sentence 1 is true.\""
+    width: 424
+    height: 253
+unknown: Which of the four sentences are true.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2 and 3"
+          - "1 and 4"
+          - "2"
+          - "3"
+          - "1, 2 and 4"
+        check:
+          kind: choice
+          key: "2 and 3"
+          trap_values:
+            - value: "1 and 4"
+              trap: trusted-a-liar
+              text: Count the true ones. Is sentence one right?
+            - value: "2"
+              trap: one-clue-only
+              text: Now judge what the third sentence says.
+            - value: "3"
+              trap: one-clue-only
+              text: Now judge what the second sentence says.
+            - value: "1, 2 and 4"
+              trap: rule-unchecked
+              text: Can the second and fourth both be true?
+    simpler_case: Three notes hang on a wall, and each is true or false. The pink note says that all three notes are true. The blue note says that the pink note is false. The white note says that the blue note is false. Which note is true?
+leading_question: Which sentences speak about sentence 1, and what does each of them say?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - sentences 2 and 3
+  - "2 and 3 are true"
+  - the second and the third
+  - "1 and 4 are false"
+solution:
+  - text: Suppose sentence 1 is true. Then sentence 4, which says so, is true. Sentence 2 calls sentence 4 false, so it is false. Sentence 3 calls sentence 1 false, so it is false. That makes two true sentences, but sentence 1 says exactly 3. So sentence 1 cannot be true. It is false. Then sentence 4 is false, for it calls sentence 1 true. Sentence 3 says that sentence 1 is false, so it is true. Sentence 2 says that sentence 4 is false, so it is true. Now two sentences are true and not three, so sentence 1 is false indeed. The true ones are 2 and 3.
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 1

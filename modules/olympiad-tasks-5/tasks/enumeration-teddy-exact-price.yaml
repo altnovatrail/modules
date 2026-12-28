@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-teddy-exact-price
+statement:
+  - text: Zuri wants to buy the teddy bear with coins from this purse. She must pay the exact price. The order in which she lays down the coins does not matter. In how many different ways can she pay?
+  - picture: pictures/enumeration-teddy-exact-price.png
+    alt: "Goods on a shelf, each with a price tag: a teddy bear: price 70. In a purse: 2 yellow coins of 20, 5 yellow coins of 10 and 6 yellow coins of 5."
+    width: 330
+    height: 388
+givens:
+  - Zuri pays the exact price.
+  - The order of the coins does not matter.
+unknown: In how many ways the coins make the exact price.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "20"
+              trap: ignored-condition
+              text: Look how many coins the purse holds.
+            - value: "8"
+              trap: missed-case
+              text: She can do without the largest coins.
+            - value: "13"
+              trap: counted-items-not-values
+              text: These are the coins, not the ways.
+            - value: "6"
+              trap: missed-case
+              text: She can also use both largest coins.
+    simpler_case: Ash has three coins of 10 and five coins of 5. He pays exactly 30, and the order of the coins does not matter. In how many different ways can he pay?
+leading_question: How many coins of 20 can Zuri use at most?
+techniques:
+  - largest-coin-first
+  - make-a-table
+leak_phrases:
+  - "10 ways"
+  - "10 different ways"
+  - ten ways
+  - ten different ways
+  - "4 + 4 + 2"
+solution:
+  - text: "Start with the coins of 20, then take as many coins of 10 as go, then one fewer each time, and fill up with coins of 5. There are only six coins of 5, so they make at most 30. With two coins of 20, 30 is left: 3, 2, 1 or no coins of 10 and the rest in fives, 4 ways. With one coin of 20, 50 is left: 5, 4, 3 or 2 coins of 10, 4 ways; with fewer the fives run out. With no coin of 20, 70 is left: 5 or 4 coins of 10, 2 ways; there are no more tens, and with fewer the fives run out. 4 + 4 + 2 = 10, so Zuri can pay in 10 different ways. The picture shows one of each sort."
+  - picture: pictures/enumeration-teddy-exact-price-solution.png
+    alt: "Group 1: 2 yellow coins of 20 and 3 yellow coins of 10. Group 2: 1 yellow coin of 20, 4 yellow coins of 10 and 2 yellow coins of 5. Group 3: 5 yellow coins of 10 and 4 yellow coins of 5."
+    width: 518
+    height: 254
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 3

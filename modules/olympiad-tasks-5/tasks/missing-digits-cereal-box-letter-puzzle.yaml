@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-cereal-box-letter-puzzle
+statement:
+  - text: On the back of a cereal box Nia finds a puzzle with two letters in place of digits. The same letter is always the same digit, and different letters are different digits. A letter may also stand for a digit that you can see. Which digit is the letter A?
+  - picture: pictures/missing-digits-cereal-box-letter-puzzle.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: the letter A, 8. The 2nd number: the letter B, 7. The product: 1, 0, 2, 6."
+    width: 254
+    height: 192
+unknown: The digit that A stands for, if it can be told.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1"
+          - "2"
+          - "3"
+          - "5"
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: "1"
+              trap: guessed-undecided
+              text: Does another number fit on top too?
+            - value: "2"
+              trap: half-checked
+              text: Check the tens of the product.
+            - value: "3"
+              trap: guessed-undecided
+              text: Look for another way that fits.
+            - value: "5"
+              trap: stopped-early
+              text: That digit belongs to the other letter.
+    simpler_case: "Kofi multiplies two whole numbers and gets 24. He takes 3 × 8 and 8 × 3 as one pair. How many different pairs of numbers can give him 24?"
+leading_question: Into which smaller numbers can you split the product?
+techniques:
+  - factor-tree
+  - try
+leak_phrases:
+  - cannot be told
+  - can't be told
+  - "3 or 1"
+  - "38 × 27"
+  - "18 × 57"
+solution:
+  - text: "Take the product apart: 1026 = 2 × 513, and 513 = 27 × 19. The number 19 is prime, so it goes into one of the two numbers multiplied. The numbers of two digits that 19 goes into are 19, 38, 57, 76 and 95. The top number ends in 8 and the lower number ends in 7, so it is 38 on top or 57 below. If the top number is 38, the lower one is 1026 ÷ 38 = 27, and this fits. If the lower number is 57, the top one is 1026 ÷ 57 = 18, and this fits too. So A can be 3 or 1. It cannot be told which digit A is."
+  - picture: pictures/missing-digits-cereal-box-letter-puzzle-solution.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: the letter A, 8. The 2nd number: the letter B, 7. The product: 1, 0, 2, 6."
+    width: 254
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 3

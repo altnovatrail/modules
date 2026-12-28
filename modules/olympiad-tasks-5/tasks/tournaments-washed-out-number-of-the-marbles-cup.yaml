@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.reference.json:
+# edit the source and build again, never this file.
+id: tournaments-washed-out-number-of-the-marbles-cup
+statement:
+  - text: Four teams came to a marbles cup in the yard. Each team met every other team once. The winner of a match took 3 points and the loser none. When nobody won, it was a draw and both teams took 1 point. The cup is over, and only the points are left in the table. Rain has washed out one number, so a question mark stands there. How many points did the Storks take?
+  - picture: pictures/tournaments-washed-out-number-of-the-marbles-cup.png
+    alt: "A round-robin table of four teams, Goats, Storks, Crabs and Moles: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows the points the team of its row got against the team of its column. Every cell of the games is empty. The column of points: Goats 4, Storks a question mark, Crabs 2 and Moles 6."
+    width: 468
+    height: 234
+unknown: The points of the Storks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "6"
+              trap: draw-as-win
+              text: Some matches gave fewer points than others.
+            - value: "3"
+              trap: double-count
+              text: Two teams share a draw. Count it once.
+            - value: "2"
+              trap: answered-other-question
+              text: That counts draws. The question asks for points.
+            - value: "5"
+              trap: one-clue-only
+              text: Look for the draws of the Crabs too.
+    simpler_case: Three kites are in a kite cup. Each kite meets every other kite once. A win gives 3 points, a draw gives 1 point to each, and a loss gives nothing. The first kite has 6 points and the second has 1 point. How many points has the third kite?
+leading_question: Which results in three matches can bring a team exactly 6 points?
+techniques:
+  - points-of-all
+  - make-a-table
+leak_phrases:
+  - "4 points for the Storks"
+  - four points
+  - "2 draws"
+  - two draws
+  - "16 points"
+solution:
+  - text: "Each team played 3 matches. The Moles have 6 points: that is 3 + 3 + 0, two wins and a loss, with no draw. The Goats have 4 points: 3 + 1 + 0, a win, a draw and a loss. The Crabs have 2 points: 1 + 1 + 0, two draws and a loss. The Crabs did not draw with the Moles, who have no draw. So they drew with the Goats and with the Storks. That was the only draw of the Goats, so the Goats and the Storks did not draw. There were 2 draws in all. There were 4 × 3 ÷ 2 = 6 matches. With no draw they give 6 × 3 = 18 points, and 2 draws take off 2 points: 18 − 2 = 16. The other three teams have 4 + 2 + 6 = 12 points. So the Storks took 16 − 12 = 4 points. The picture shows one way the matches could end: W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-washed-out-number-of-the-marbles-cup-solution.png
+    alt: "A round-robin table of four teams, Goats, Storks, Crabs and Moles: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Goats: W against Storks, D against Crabs and L against Moles. Row Storks: L against Goats, D against Crabs and W against Moles. Row Crabs: D against Goats, D against Storks and L against Moles. Row Moles: W against Goats, L against Storks and W against Crabs. The column of points: Goats 4, Storks 4, Crabs 2 and Moles 6."
+    width: 468
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 4

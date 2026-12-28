@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-word-game-league-best-three-and-the-rest
+statement:
+  - text: Ten teams played in a word game league. Each team met every other team once. A team that won a match got 3 points, and a team that lost got none. When nobody won, both teams got a single point. At the end the best three teams had 62 points together. The other seven teams had 64 points together. How many matches had no winner?
+givens:
+  - "10 teams, each two meet once"
+  - "3 points for a win, a single point each when nobody won"
+  - "The best three: 62 points"
+  - "The other seven: 64 points"
+unknown: The number of matches with no winner.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - match
+            - matches
+          trap_values:
+            - value: "71"
+              trap: one-clue-only
+              text: Add the points of the best three too.
+            - value: "36"
+              trap: answered-other-question
+              text: Those are the matches with a winner.
+            - value: "39"
+              trap: with-itself
+              text: No team plays against itself.
+            - value: "18"
+              trap: double-count
+              text: One draw is one match for both teams.
+    simpler_case: Four bears have a honey cup. Each bear plays once against every other bear. A win gives 3 pots of honey, and a draw gives 1 pot to each. The two brown bears have 8 pots together, and the two black bears have 8 pots together as well. How many draws were there?
+leading_question: How many points would all ten teams have if every match had a winner?
+techniques:
+  - points-of-all
+  - suppose-all
+leak_phrases:
+  - "9 matches"
+  - nine matches
+  - "135 points"
+  - "126 points"
+solution:
+  - text: "All ten teams have 62 + 64 = 126 points together. Each of the 10 teams played 9 matches, and each match has two teams: 10 × 9 ÷ 2 = 45 matches. If every match had a winner, the teams would have 45 × 3 = 135 points. A match with no winner gives 1 + 1 = 2 points in place of 3, so it takes 1 point off. There are 135 − 126 = 9 points fewer, so 9 matches had no winner. The picture shows the same in a small league of four teams: 6 matches with 3 draws give 18 − 3 = 15 points. There W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-word-game-league-best-three-and-the-rest-solution.png
+    alt: "A round-robin table of four teams, A, B, C and D: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: D against B, W against C and D against D. Row B: D against A, D against C and W against D. Row C: L against A, D against B and W against D. Row D: D against A, L against B and L against C. The column of points: A 5, B 5, C 4 and D 1."
+    width: 380
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

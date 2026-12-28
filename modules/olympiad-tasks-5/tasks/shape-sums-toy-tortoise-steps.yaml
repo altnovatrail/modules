@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/shape-sums.tasks.json:
+# edit the source and build again, never this file.
+id: shape-sums-toy-tortoise-steps
+statement:
+  - text: Noam has a toy tortoise with shapes on its buttons. Each button makes it walk a number of steps, always the same for the same shape. The rows show some of its walks. How many steps does the tortoise walk in the last row?
+  - picture: pictures/shape-sums-toy-tortoise-steps.png
+    alt: "Row 1: a red heart plus a green diamond equals 46. Row 2: a green diamond plus an orange pentagon equals 58. Row 3: a red heart plus an orange pentagon equals 52. Row 4: 2 times a green diamond plus an orange pentagon equals a question mark."
+    width: 389
+    height: 306
+unknown: How many steps the last row makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "84"
+          units:
+            - step
+            - steps
+          trap_values:
+            - value: "78"
+              trap: stopped-early
+              text: Look which shapes the last row has.
+            - value: "156"
+              trap: pairs-not-halved
+              text: That is all the walks together.
+            - value: "58"
+              trap: swapped-once
+              text: How often does the last row take diamonds?
+            - value: "72"
+              trap: answered-other-question
+              text: Which shape does the last row take twice?
+    simpler_case: Things of one kind cost the same. A bun and a tart cost 7 coins together. A tart and a pie cost 9 coins together. A bun and a pie cost 8 coins together. How many coins do 2 buns and 1 pie cost together?
+leading_question: Which shapes does the last row have, and how many of each?
+techniques:
+  - add-all-pairs
+  - chain
+leak_phrases:
+  - eighty-four
+  - "84 steps"
+  - "= 84"
+solution:
+  - text: "The first three rows together make 46 + 58 + 52 = 156 steps. Each shape stands in them twice. So one heart, one diamond and one pentagon make 156 ÷ 2 = 78 steps. A heart and a pentagon make 52, so a diamond makes 78 − 52 = 26 steps. The last row is a diamond and a pentagon, 58 steps, and one more diamond. That is 58 + 26 = 84 steps."
+  - picture: pictures/shape-sums-toy-tortoise-steps-solution.png
+    alt: "Row 1: 2 times 78 equals 156. Row 2: a red heart plus a green diamond plus an orange pentagon equals 78. Row 3: a green diamond equals 26. Row 4: 58 plus a green diamond equals 84. Row 5: 2 times a green diamond plus an orange pentagon equals 84."
+    width: 409
+    height: 380
+skills:
+  primary:
+    - shape-sums
+band: grade-5
+difficulty: 3

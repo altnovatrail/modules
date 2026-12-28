@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-mouse-stairs-of-blocks
+statement:
+  - text: Petra builds stairs for her toy mouse. Each tile in the picture is one block. The stairs grow in the same way from stage to stage. Today she uses exactly 136 blocks for one of them. Which stage does she build?
+  - picture: pictures/patterns-mouse-stairs-of-blocks.png
+    alt: "Growing figures of green tiles, side by side, each stage built from the one before by the same rule. Stage 1: 1 tile. Stage 2: 3 tiles, a staircase of columns of 1 and 2 tiles. Stage 3: 6 tiles, a staircase of columns of 1, 2 and 3 tiles."
+    width: 318
+    height: 152
+givens:
+  - Each tile is one block.
+  - The stairs grow in the same way.
+  - One of them takes exactly 136 blocks.
+unknown: Which stage takes exactly 136 blocks.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "16"
+          trap_values:
+            - value: "15"
+              trap: off-by-one
+              text: Those stairs take too few blocks.
+            - value: "17"
+              trap: off-by-one
+              text: Those stairs take too many blocks.
+            - value: "68"
+              trap: doubled-the-place
+              text: Not every stage takes twice its number.
+            - value: "120"
+              trap: answered-other-question
+              text: That counts blocks of the stage before.
+    simpler_case: "Omar puts shells into an empty box: 1 shell on day 1, 2 more on day 2, 3 more on day 3, and so on. On which day does the box hold exactly 36 shells?"
+leading_question: What is new at stage 3 that stage 2 does not have?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+  - pair-the-ends
+leak_phrases:
+  - stage 16
+  - sixteen
+solution:
+  - text: "Stage 1 has 1 block. Stage 2 has a new column of 2 blocks, and stage 3 has a new column of 3. The new column is always as tall as the number of the stage. So the stairs take 1 + 2 + 3 and so on, up to the number of the stage. The numbers 1 to 10 make 5 pairs of 11, so stage 10 takes 55 blocks. Go on from there: 55 + 11 = 66, 66 + 12 = 78, 78 + 13 = 91, 91 + 14 = 105, 105 + 15 = 120 and 120 + 16 = 136. The last column has 16 blocks, so it is stage 16."
+  - picture: pictures/patterns-mouse-stairs-of-blocks-solution.png
+    alt: "Growing figures of green tiles, side by side, each stage built from the one before by the same rule. Stage 3: 6 tiles, a staircase of columns of 1, 2 and 3 tiles. Stage 4: 10 tiles, a staircase of columns of 1, 2, 3 and 4 tiles."
+    width: 258
+    height: 180
+skills:
+  primary:
+    - patterns
+band: grade-5
+difficulty: 2

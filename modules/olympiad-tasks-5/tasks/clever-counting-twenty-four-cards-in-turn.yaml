@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.tasks.json:
+# edit the source and build again, never this file.
+id: clever-counting-twenty-four-cards-in-turn
+statement:
+  - text: Nadia lays number cards in a long row. The picture shows how she begins. She goes on by the same rule until 24 cards lie in the row. What do the numbers on all her cards add up to?
+  - picture: pictures/clever-counting-twenty-four-cards-in-turn.png
+    alt: "6 things in a row, from left to right: a card \"7\", a card \"73\", a card \"10\", a card \"70\", a card \"13\", a card \"67\"."
+    width: 420
+    height: 76
+givens:
+  - The row goes on by the same rule.
+  - There are 24 cards in the end.
+unknown: The sum of the numbers on all 24 cards.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "960"
+          trap_values:
+            - value: "880"
+              trap: off-by-one
+              text: Count once more how many pairs there are.
+            - value: "80"
+              trap: stopped-early
+              text: There are more than two cards.
+            - value: "282"
+              trap: stopped-early
+              text: Add the numbers that shrink as well.
+            - value: "1920"
+              trap: wrong-operation
+              text: Count the pairs, not the single cards.
+    simpler_case: "What is the sum 1 + 19 + 3 + 17 + 5 + 15?"
+leading_question: What do you notice when you read only every second card?
+techniques:
+  - regroup
+  - look-for-pattern
+leak_phrases:
+  - nine hundred and sixty
+solution:
+  - text: "Cards 1, 3 and 5 show 7, 10 and 13, so these numbers grow by 3. Cards 2, 4 and 6 show 73, 70 and 67, so these numbers shrink by 3. Two cards side by side make 7 + 73 = 80, 10 + 70 = 80 and 13 + 67 = 80. One grows as much as the other shrinks, so it stays 80. The 24 cards are 12 such pairs. The sum is 12 × 80 = 960."
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 3

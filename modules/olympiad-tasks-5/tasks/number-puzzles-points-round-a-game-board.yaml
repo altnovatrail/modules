@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-points-round-a-game-board
+statement:
+  - text: A game board has eight places round a square, three on every side. The six cards go on the empty places. To get the points of a side, multiply its three numbers. Every side must be worth 180 points. Which number goes at the question mark?
+  - picture: pictures/number-puzzles-points-round-a-game-board.png
+    alt: "A square of 8 circles, 3 on each side; each corner circle is on two sides. The top side, from the top-left corner: 3, empty, empty. The right side, from the top-right corner: empty, 5, empty. The bottom side, from the bottom-right corner: empty, empty, ?. The left side, from the bottom-left corner: ?, empty, 3. Below are number cards: 2, 4, 6, 9, 10 and 15."
+    width: 314
+    height: 336
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          trap_values:
+            - value: "2"
+              trap: half-checked
+              text: The bottom works. Now try the left side.
+            - value: "4"
+              trap: ignored-condition
+              text: Is that card needed in another corner?
+            - value: "6"
+              trap: half-checked
+              text: The left side works. Now try the bottom.
+            - value: "15"
+              trap: one-clue-only
+              text: Look at the bottom side as well.
+    simpler_case: Five tiles lie in two lines of three. One tile is in both lines. The first line also has a tile with 6, and the second line also has a tile with 8. The other three tiles have 3, 4 and 7. The three numbers in each line multiply to 168. Which number is on the tile in both lines?
+leading_question: On which side do only two of the cards fit?
+techniques:
+  - middle-first
+  - mark-off
+leak_phrases:
+  - the number ten
+  - "2 × 10"
+  - "6 × 10"
+solution:
+  - text: "Start with the right side, which has the 5. 180 ÷ 5 = 36, so its two corners multiply to 36. Only two of the cards do that: 4 × 9 = 36. The top side has the 3, so its other two numbers multiply to 180 ÷ 3 = 60. The 9 cannot be one of them, because 60 cannot be shared equally by 9. So the 4 is at the top right, with 15 beside it, and the 9 is at the bottom right. The bottom side needs 180 ÷ 9 = 20 from its other two places, and the cards left are 2, 6 and 10. Only 2 × 10 makes 20. The left side needs 180 ÷ 3 = 60, and only 6 × 10 makes 60. The question mark is on both of these sides, so it is the number in both pairs, 10. Check: 3 × 15 × 4, 4 × 5 × 9, 9 × 2 × 10 and 10 × 6 × 3 all make 180. The number is 10."
+  - picture: pictures/number-puzzles-points-round-a-game-board-solution.png
+    alt: "A square of 8 circles, 3 on each side; each corner circle is on two sides. The top side, from the top-left corner: 3 on yellow, 15, 4 on yellow. The right side, from the top-right corner: 4 on yellow, 5, 9 on yellow. The bottom side, from the bottom-right corner: 9 on yellow, 2, 10 on yellow. The left side, from the bottom-left corner: 10 on yellow, 6, 3 on yellow."
+    width: 264
+    height: 264
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 3

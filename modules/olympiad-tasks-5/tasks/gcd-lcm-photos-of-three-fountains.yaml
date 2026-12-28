@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-photos-of-three-fountains
+statement:
+  - text: A park has three fountains. The first one shoots up every 18 minutes, the second every 30 minutes and the third every 45 minutes. At 0 minutes all three shoot up together, but that time does not count. A camera takes one photo each time water shoots up. It takes just one photo, too, when two or three fountains shoot up at once. How many photos does it take in the next 900 minutes?
+givens:
+  - The fountains shoot up every 18, 30 and 45 minutes
+  - The start at 0 minutes does not count
+  - Fountains that shoot up at once give one photo
+unknown: How many photos the camera takes in the 900 minutes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "80"
+          units:
+            - photo
+            - photos
+          trap_values:
+            - value: "10"
+              trap: answered-other-question
+              text: That counts only when all three shoot up.
+            - value: "100"
+              trap: wrong-operation
+              text: Some times are counted more than once here.
+            - value: "70"
+              trap: missed-case
+              text: Fountains at once give a photo too.
+            - value: "90"
+              trap: half-checked
+              text: How often was each shared time counted?
+    simpler_case: Fay feeds her fish every 4 days and her snail every 6 days. Today she feeds both, but today does not count. On how many of the next 24 days does she feed at least one of them?
+leading_question: Could there be fewer photos than the times of all three fountains added up?
+techniques:
+  - factor-tree
+  - count-in-steps
+leak_phrases:
+  - "80 photos"
+  - eighty photos
+solution:
+  - text: "In 900 minutes the first fountain shoots up 900 ÷ 18 = 50 times, the second 900 ÷ 30 = 30 times and the third 900 ÷ 45 = 20 times. That makes 50 + 30 + 20 = 100 times, but some of them are at the same minute. Take the numbers apart: 18 = 2 × 3 × 3, 30 = 2 × 3 × 5 and 45 = 3 × 3 × 5. The first number that 18 and 30 go into is 2 × 3 × 3 × 5 = 90. For 18 and 45 it is 90 too, and for 30 and 45 it is 90 again. So when two fountains shoot up at once, the third one does too. This happens every 90 minutes, so 900 ÷ 90 = 10 times. Each of these 10 times is counted three times in the 100, but it gives only one photo. So take away 2 for each of them: 10 × 2 = 20 and 100 − 20 = 80. The camera takes 80 photos."
+  - picture: pictures/gcd-lcm-photos-of-three-fountains-solution.png
+    alt: "A tree diagram growing down from \"90\" at the top; lines join each node to the nodes below it. Below \"90\": \"18\", \"5\". Below \"18\": \"2\", \"9\". Below \"9\": \"3\", \"3\"."
+    width: 236
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 5

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-snowmen-exactly-one-or-none
+statement:
+  - text: Four snowmen in a garden play a game. How many of the four are liars?
+  - picture: pictures/true-and-false-snowmen-exactly-one-or-none.png
+    alt: "4 speakers in a row, left to right: Jin, a snowman; Eva, a snowman; Max, a snowman; Ola, a snowman. Each is a knight, who always tells the truth, or a liar, who always lies. Jin says: \"Max is a liar.\" Eva says: \"Exactly 1 of us is a liar.\" Max says: \"Jin is a liar.\" Ola says: \"None of us is a liar.\""
+    width: 424
+    height: 307
+unknown: How many of the four snowmen are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - liar
+            - liars
+          trap_values:
+            - value: "0"
+              trap: trusted-a-liar
+              text: Jin and Max quarrel. Can Ola be right?
+            - value: "1"
+              trap: trusted-a-liar
+              text: Judge Ola first. Then count with Eva.
+            - value: "2"
+              trap: one-clue-only
+              text: You have two liars. Now judge Eva.
+            - value: "4"
+              trap: rule-unchecked
+              text: Can both who quarrel be liars?
+    simpler_case: Una, Raj and Fay play a game. Each of them always tells the truth or always lies. Una says that Raj lies. Raj says that Una lies. Fay says that none of the three lies. Of which of the three children can you surely say that he or she lies?
+leading_question: What do Jin and Max say about each other?
+techniques:
+  - sure-first
+leak_phrases:
+  - three liars
+  - "3 liars"
+  - three are liars
+  - one knight
+  - "1 knight"
+solution:
+  - text: "Jin and Max each call the other a liar. If one of them is a knight, the other is a liar. If one of them is a liar, the other is a knight. So exactly one of these two is a liar. Ola says that none of them is a liar. That is false, so Ola is a liar. Now there are at least two liars: Ola, and one of Jin and Max. Eva says that exactly 1 is a liar. That is false, so Eva is a liar too. We cannot tell whether it is Jin or Max, but the number is the same: Ola, Eva and one of those two make 3 liars."
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

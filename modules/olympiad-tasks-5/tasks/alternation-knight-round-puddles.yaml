@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.reference.json:
+# edit the source and build again, never this file.
+id: alternation-knight-round-puddles
+statement:
+  - text: "In chess, a knight jumps two squares along a row or a column and then one square to the side. It can jump over any square. Mateo plays on a small board. The hatched squares are puddles, so they are closed: his knight must not land there. It wants to get to its stable on square B. How many jumps does it need at the least?"
+  - picture: pictures/alternation-knight-round-puddles.png
+    alt: "A board of 5 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 5 from the bottom; a cell is named by its column and its row, as b3. Cells b2 and c5 are blocked, hatched: no piece stands on a blocked cell, and only a knight jumps over one. On the board stands a black knight on a4. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. Cell e5 is marked B."
+    width: 326
+    height: 328
+unknown: The smallest number of jumps to square B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - jump
+            - jumps
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: Did the knight land in a puddle?
+            - value: "4"
+              trap: odd-for-even
+              text: Which colour comes after each jump?
+            - value: "6"
+              trap: odd-for-even
+              text: Look at the colours of both squares.
+            - value: "7"
+              trap: first-found-not-best
+              text: You found a way. Is one shorter?
+    simpler_case: A frog sits on stone 2 of a long row of stones. The stones are numbered in order. With each hop it moves on by 1 stone or by 3 stones. It must not land on stone 3, for that one is wet. How many hops does it need at the least to get to stone 6?
+leading_question: To which squares can the knight go with its first jump?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - five jumps
+  - "5 jumps"
+solution:
+  - text: "Each jump takes the knight from a white square to a grey one, or from a grey one to a white one. It starts on white, and square B is grey. So the number of jumps is odd: 1, 3, 5 and so on. B is too far for 1 jump. Now try 3 jumps. The other two landing squares are puddles, so the first jump can only go to the middle square of the board. The last jump into B can only come from the square just above the middle one or from the square just to its right. So the second jump would go from the middle square to a square beside it, and a knight cannot do that. So 3 jumps are not enough. The picture shows a way with 5 jumps. The knight needs 5 jumps."
+  - picture: pictures/alternation-knight-round-puddles-solution.png
+    alt: "A board of 5 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 5 from the bottom; a cell is named by its column and its row, as b3. Cells b2 and c5 are blocked, hatched: no piece stands on a blocked cell, and only a knight jumps over one. On the board stands a black knight on e5. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. A blue line shows the path the knight came along, move by move: a4, c3, d1, e3, c4, e5, where it stands now; it started on a4, which holds a ring."
+    width: 326
+    height: 328
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 3

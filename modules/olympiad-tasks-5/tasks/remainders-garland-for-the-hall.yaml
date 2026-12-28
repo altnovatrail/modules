@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-garland-for-the-hall
+statement:
+  - text: Some children make a long paper garland for the hall. The picture shows how it begins. The shapes keep to this order to the end. Before lunch the children hang up 68 shapes, and after lunch 47 more. Which shape is the last one in the garland?
+  - picture: pictures/remainders-garland-for-the-hall.png
+    alt: "9 things in a row, from left to right: a star, a maple leaf, a heart, a snowflake, a sun, a star, a maple leaf, a heart, a snowflake."
+    width: 656
+    height: 76
+givens:
+  - the shapes keep to the order of the picture
+  - "68 shapes are hung up before lunch"
+  - "47 more shapes are hung up after lunch"
+unknown: The last shape in the garland.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Star
+          - Maple leaf
+          - Sun
+          - Heart
+          - Snowflake
+        check:
+          kind: choice
+          key: Sun
+          trap_values:
+            - value: Star
+              trap: no-rest-is-first
+              text: Which shape ends the part that repeats?
+            - value: Maple leaf
+              trap: ignored-condition
+              text: Count the shapes from before lunch too.
+            - value: Heart
+              trap: ignored-condition
+              text: Count the shapes from after lunch too.
+            - value: Snowflake
+              trap: off-by-one
+              text: Count the last few shapes once more.
+    simpler_case: "Gita threads beads on a long string: red, blue, green, yellow, and then the same four colours over and over. She threads 17 beads, and then 11 more. What colour is the last bead?"
+leading_question: After how many shapes does the order begin once more?
+techniques:
+  - whole-parts-off
+  - look-for-pattern
+leak_phrases:
+  - the last shape is the sun
+  - it is the sun
+solution:
+  - text: "The part that repeats has 5 shapes: a star, a leaf, a heart, a snowflake and a sun. 68 + 47 = 115 shapes hang in the garland. 115 = 23 × 5, so the garland is 23 whole parts, and nothing is left over. The last shape is the last one of a whole part, and that is the sun."
+  - picture: pictures/remainders-garland-for-the-hall-solution.png
+    alt: "5 things in a row, from left to right: a star, a maple leaf, a heart, a snowflake, a sun."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 1

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-songs-of-an-aunt
+statement:
+  - text: "A music box plays 75 songs, each of them once, in an order that nobody knows. Nur's aunt sings some of these songs. Nur has counted them. She says: \"I am sure to hear my aunt in one of the first 59 songs. For the first 58 songs I cannot be sure.\" How many of the songs does her aunt sing?"
+givens:
+  - There are 75 songs, each played once.
+  - The aunt is sure to sing in the first 59 songs.
+  - For the first 58 songs it is not sure.
+unknown: The number of songs that Nur's aunt sings.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "17"
+          units:
+            - song
+            - songs
+          trap_values:
+            - value: "1"
+              trap: lucky-case
+              text: Could her only song come last of all?
+            - value: "16"
+              trap: off-by-one
+              text: Is one of the first songs hers too?
+            - value: "58"
+              trap: stopped-early
+              text: These songs are sung by others.
+            - value: "59"
+              trap: number-from-text
+              text: Others sing most of these songs.
+    simpler_case: Twenty cups stand upside down, and some of them have one nut under them. Milo lifts one cup after another. He is sure to find a nut under one of the first 15 cups. For the first 14 it is not sure. How many nuts are there?
+leading_question: Nur has to wait a long time for her aunt. Who sings while she waits?
+techniques:
+  - worst-case
+  - try
+leak_phrases:
+  - "17 songs"
+  - seventeen
+solution:
+  - text: "Nur cannot be sure for the first 58 songs. So it can happen that other people sing all of them, and there are at least 58 songs by others. She is sure for the first 59 songs, so there are not 59 songs by others. That means there are exactly 58. The aunt sings all the rest: 75 − 58 = 17 songs. In the picture the songs by others are white, and the aunt's songs are blue. Check: if the 58 other songs come first, song 59 is the aunt's. She sings 17 songs."
+  - picture: pictures/sure-to-get-songs-of-an-aunt-solution.png
+    alt: "2 groups in 2 lines, one under another. Line 1 from the top, from left to right: a group with 5 packs of ten white balls and 8 loose white balls. Line 2 from the top, from left to right: a group with 1 pack of ten blue balls and 7 loose blue balls."
+    width: 578
+    height: 254
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 3

@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-kites-go-up-together
+statement:
+  - text: "At 5:15 this afternoon, many kites will go up in a park at the same moment. The clock at the park gate must show the right time then. But this clock loses 5 minutes each hour. Zuri sets it in the morning, and the picture shows the real time when she does it. What must she set the gate clock to?"
+  - picture: pictures/clocks-kites-go-up-together.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 3, the hour hand is between 8 and 9.
+    width: 196
+    height: 202
+givens:
+  - The gate clock loses 5 minutes each hour
+  - "It must be right at 5:15 in the afternoon"
+  - The picture shows the real time when Zuri sets it
+unknown: The time the gate clock must show in the morning.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7:30"
+          - "8:30"
+          - "8:20"
+          - "9:00"
+          - "6:00"
+        check:
+          kind: choice
+          key: "9:00"
+          trap_values:
+            - value: "7:30"
+              trap: reversed-relation
+              text: This clock falls behind by itself.
+            - value: "8:30"
+              trap: past-twelve
+              text: Count the hours on past twelve o'clock.
+            - value: "8:20"
+              trap: drift-once
+              text: The clock loses this much in each hour.
+            - value: "6:00"
+              trap: now-for-then
+              text: Zuri sets the clock in the morning.
+    simpler_case: "The clock on a toy boat loses 3 minutes each hour. Bo wants it to be right at 3:00 this afternoon. It is really 1:00 now. What must he set the toy clock to?"
+leading_question: "If Zuri set the gate clock to the real time, would it be fast or slow at 5:15?"
+techniques:
+  - work-backwards
+  - through-the-hour
+leak_phrases:
+  - "9:00"
+  - "9 o'clock"
+  - nine o'clock
+  - "45 minutes"
+  - "9 hours"
+solution:
+  - text: "The picture shows 8:15 in the morning. From 8:15 to 12:15 it is 4 hours, and from 12:15 to 5:15 it is 5 hours. That is 9 hours in all. The clock loses 5 minutes in each of them: 9 × 5 = 45 minutes. So in the morning it must be 45 minutes ahead of the real time. 45 minutes after 8:15 it is 9:00. Zuri must set the gate clock to 9:00."
+  - picture: pictures/clocks-kites-go-up-together-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Real: the minute hand points at 3, the hour hand is between 8 and 9. Clock Gate: the minute hand points at 12, the hour hand points at 9."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 2

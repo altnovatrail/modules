@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/views.reference.json:
+# edit the source and build again, never this file.
+id: views-corner-in-ink
+statement:
+  - text: Gita folds this net into a paper cube, with the numbers outside. Then she dips one corner of the cube into ink. The ink touches just the three faces that meet at that corner. Gita adds the numbers on these three faces, and that is her score. She may choose any corner. What is the highest score she can get?
+  - picture: pictures/views-corner-in-ink.png
+    alt: "A net of a cube: 6 squares in 3 rows (row 1: column 1; row 2: columns 1, 2, 3, 4; row 3: column 3). The squares in reading order, left to right and row by row: 1) white with \"3\"; 2) white with \"8\"; 3) white with \"2\"; 4) white with \"7\"; 5) white with \"5\"; 6) white with \"6\"."
+    width: 280
+    height: 216
+givens:
+  - The numbers are on the outside of the cube
+  - The ink touches the three faces that meet at one corner
+  - The score is the sum of the three numbers
+unknown: The largest sum of the three numbers round one corner of the cube.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "19"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "15"
+              trap: first-found-not-best
+              text: Try the other corners of the cube too.
+            - value: "17"
+              trap: opposite-for-next
+              text: Two of these faces never meet when folded.
+            - value: "18"
+              trap: first-found-not-best
+              text: Some corners appear only after you fold.
+            - value: "21"
+              trap: opposite-for-next
+              text: Check which faces lie opposite each other.
+    simpler_case: Omar has a wooden cube with other numbers on it. 1 is opposite 4, 10 is opposite 9 and 11 is opposite 12. He picks one corner and adds the numbers on the three faces that meet there. What is the largest sum he can get?
+leading_question: After Gita folds the net, which faces can never get ink at the same time?
+techniques:
+  - faces-in-twos
+  - round-the-base
+leak_phrases:
+  - "19 points"
+  - nineteen
+  - score is 19
+  - score of 19
+solution:
+  - text: "In a strip of the net, two squares with one square between them become opposite faces. So 8 is opposite 7, and 2 is opposite 5. The last two faces, 3 and 6, are opposite each other too. Opposite faces never meet, so a corner has one number of each pair. Every such choice of three faces meets at some corner. Take the larger number of each pair: 8, 5 and 6. 8 + 5 + 6 = 19. No corner gives more, so the highest score is 19."
+  - picture: pictures/views-corner-in-ink-solution.png
+    alt: "A net of a cube: 6 squares in 3 rows (row 1: column 1; row 2: columns 1, 2, 3, 4; row 3: column 3). The squares in reading order, left to right and row by row: 1) yellow with \"3\"; 2) blue with \"8\"; 3) pink with \"2\"; 4) blue with \"7\"; 5) pink with \"5\"; 6) yellow with \"6\"."
+    width: 280
+    height: 216
+skills:
+  primary:
+    - views
+band: grade-5
+difficulty: 2

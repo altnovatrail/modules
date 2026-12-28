@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-planetarium-counts-down
+statement:
+  - text: A big screen in a planetarium counts down the seconds, one by one, until the evening show. Each time the number is odd and its four digits are all different, a small star lights up on the ceiling. Now the screen shows 8012. At which number does the next star light up?
+givens:
+  - The screen counts down by 1 each second.
+  - It shows 8012 now.
+  - The number must be odd.
+  - The four digits must all be different.
+unknown: The number on the screen when the next star lights up.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7985"
+          trap_values:
+            - value: "7986"
+              trap: ignored-condition
+              text: Is this number odd?
+            - value: "7987"
+              trap: ignored-condition
+              text: Compare the first digit with the last.
+            - value: "7895"
+              trap: swapped-digits
+              text: Look at the hundreds and the tens again.
+            - value: "7983"
+              trap: missed-case
+              text: Is there a larger odd digit still free?
+    simpler_case: A toy rocket counts down one by one, and now it shows 300. It beeps at each odd number with three different digits. At which number does it beep next?
+leading_question: Which numbers does the screen show just after 8012?
+techniques:
+  - first-place-first
+leak_phrases:
+  - "7985"
+  - "7, 9, 8 and 5"
+solution:
+  - text: The numbers get smaller, so look for the largest one below 8012 that keeps both rules. 8011 has two 1s, and 8010 has two 0s. All the numbers from 8009 down to 8000 have at least two 0s. So the first digit must be 7. The hundreds take the largest digit that is not used yet, 9. The tens take the next one, 8. The digit for the ones must be odd and not used yet. 9 and 7 are used, so the largest one left is 5. The next star lights up at 7985.
+  - picture: pictures/digits-planetarium-counts-down-solution.png
+    alt: A row of 4 cards, left to right worth 7, 9, 8 and 5. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-5
+difficulty: 3

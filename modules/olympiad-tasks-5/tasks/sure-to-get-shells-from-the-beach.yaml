@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-shells-from-the-beach
+statement:
+  - text: Yara has brought all these shells home from the beach. She drops each shell into one of the jars. She may fill some jars more than others, and she may leave jars empty. What is the largest number of shells that are sure to lie together in some jar, whatever Yara does?
+  - picture: pictures/sure-to-get-shells-from-the-beach.png
+    alt: A group with 21 shells; under it, 8 empty jars.
+    width: 424
+    height: 346
+unknown: The largest number of shells that some jar is sure to hold.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - shell
+            - shells
+          trap_values:
+            - value: "2"
+              trap: rest-left-out
+              text: Some shells still have no jar.
+            - value: "5"
+              trap: stopped-early
+              text: Those shells must go into jars too.
+            - value: "8"
+              trap: number-from-text
+              text: That is how many jars there are.
+            - value: "21"
+              trap: lucky-case
+              text: They might not all go into one jar.
+    simpler_case: Owen lays 7 spoons in 2 drawers, just as he likes. Some drawer is sure to hold at least a certain number of spoons. What is the largest number we can be sure of?
+leading_question: Could Yara give every shell a jar of its own?
+techniques:
+  - boxes-evenly
+  - act-it-out
+leak_phrases:
+  - "3 shells"
+  - three shells
+  - at least 3
+  - at least three
+solution:
+  - text: "There are 21 shells and 8 jars. Let Yara keep every jar as empty as she can. She drops one shell into each jar, and then a second one into each. That is 8 × 2 = 16 shells. In the picture each column is one jar. The other 21 − 16 = 5 shells must go into jars too, so some jar gets a third shell. So 3 shells in some jar are sure. Are 4 sure? No: the last 5 shells can go into 5 different jars, and then no jar holds 4. The largest number is 3."
+  - picture: pictures/sure-to-get-shells-from-the-beach-solution.png
+    alt: "2 groups, from left to right: a group with 16 shells, in 2 rows of 8; group next with 5 shells."
+    width: 542
+    height: 154
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 1

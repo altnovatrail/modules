@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-sun-behind-stone-arch
+statement:
+  - text: "At 7:20 tomorrow morning, the sun will come up right behind an old stone arch. Ines wants to see it, but her travel clock loses 40 seconds each hour. A minute has 60 seconds. Now it is really 10:20 in the evening. She sets the clock so that it will be right at 7:20 in the morning. What time does she set it to?"
+givens:
+  - The travel clock loses 40 seconds each hour
+  - "It is really 10:20 in the evening now"
+  - "The clock must be right at 7:20 in the morning"
+unknown: The time Ines sets her travel clock to in the evening.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "10:26"
+          - "7:26"
+          - "10:14"
+          - "10:22"
+          - "11:00"
+        check:
+          kind: choice
+          key: "10:26"
+          trap_values:
+            - value: "7:26"
+              trap: now-for-then
+              text: Ines sets the clock in the evening.
+            - value: "10:14"
+              trap: reversed-relation
+              text: This clock falls behind by itself.
+            - value: "10:22"
+              trap: past-twelve
+              text: Count the hours on through midnight.
+            - value: "11:00"
+              trap: drift-once
+              text: The clock loses seconds, in each hour.
+    simpler_case: "A kitchen clock loses 30 seconds each hour. It is really 2:00 in the afternoon now. Bram wants the clock to be right at 8:00 this evening. What must he set it to now?"
+leading_question: How many hours will the clock run before the sun comes up behind the arch?
+techniques:
+  - work-backwards
+  - through-the-hour
+leak_phrases:
+  - "10:26"
+  - "26 minutes past 10"
+  - "360 seconds"
+  - "6 minutes"
+solution:
+  - text: "From 10:20 to midnight it is 1 hour 40 minutes, and from midnight to 7:20 it is 7 hours 20 minutes. That is 9 hours in all. The clock loses 40 seconds in each hour: 9 × 40 = 360 seconds. 360 ÷ 60 = 6, so by the morning it loses 6 minutes. In the evening it must be 6 minutes ahead of the real time. 6 minutes after 10:20 it is 10:26. Ines sets the clock to 10:26."
+  - picture: pictures/clocks-sun-behind-stone-arch-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Real: the minute hand points at 4, the hour hand is between 10 and 11. Clock Travel: the minute hand points between 5 and 6, at minute 26, the hour hand is between 10 and 11."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 2

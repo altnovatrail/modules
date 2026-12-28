@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/squares-and-powers.tasks.json:
+# edit the source and build again, never this file.
+id: squares-and-powers-yellow-beach-huts
+statement:
+  - text: "A long beach has 300 huts, with the numbers from 1 to 300 on their doors. A hut is yellow if its number is some number times itself. So hut 9 is yellow, because 9 = 3 × 3. All the other huts are white. What is the number of the last yellow hut?"
+givens:
+  - The huts have the numbers from 1 to 300
+  - A hut is yellow if its number is some number times itself
+unknown: The number of the last yellow hut.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "289"
+          trap_values:
+            - value: "256"
+              trap: off-by-one
+              text: Is there one more yellow hut after this?
+            - value: "299"
+              trap: ones-digit-decides
+              text: The ending fits. Now test the number itself.
+            - value: "300"
+              trap: square-doubled
+              text: This is a number doubled, not times itself.
+            - value: "17"
+              trap: stopped-early
+              text: That is not the number on the hut.
+    simpler_case: Kit puts the numbers from 1 to 50 on his shells. A shell gets a star if its number is some number times itself. What is the number of the last shell with a star?
+leading_question: Is hut 100 yellow, and is hut 200 yellow?
+techniques:
+  - try
+leak_phrases:
+  - hut 289
+  - "17 × 17"
+solution:
+  - text: "Look for the largest number times itself that is not above 300. 10 × 10 = 100 and 15 × 15 = 225, so try larger numbers. 16 × 16 = 256, 17 × 17 = 289 and 18 × 18 = 324. There is no hut 324, for the numbers stop at 300. So the last yellow hut is hut 289."
+  - picture: pictures/squares-and-powers-yellow-beach-huts-solution.png
+    alt: "A figure of 1 part that touch along their sides, not drawn to scale, its outline bold. Their sides make a grid of 1 column and 1 row, which keeps their order and where they touch, not their sizes; columns are counted from the left and rows from the top. A yellow square at column 1, row 1, area 289. The square has a tick on each side, to show its sides are equal. Brackets mark lengths: along the left edge of column 1, over row 1: 17; along the bottom edge of row 1, over column 1: 17."
+    width: 326
+    height: 317
+skills:
+  primary:
+    - squares-and-powers
+band: grade-5
+difficulty: 2

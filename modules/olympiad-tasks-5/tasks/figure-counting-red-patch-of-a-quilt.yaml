@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-red-patch-of-a-quilt
+statement:
+  - text: An old quilt is sewn from square patches, and only one of them is red. Fatima will cut one square out of the quilt for a cushion. She cuts along the seams, and the red patch must be in her square. The square can be of any size. Two squares of the same size in different places are different. How many different squares can she choose from?
+  - picture: pictures/figure-counting-red-patch-of-a-quilt.png
+    alt: "A grid of 6 rows and 5 columns. Row 1 from the left: empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty, empty. Row 4 from the left: empty, red, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, empty. Row 6 from the left: empty, empty, empty, empty, empty. Coloured cells: 1 red; 29 not coloured."
+    width: 351
+    height: 415
+unknown: How many squares of every size hold the red patch.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "19"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "5"
+              trap: missed-case
+              text: Look for larger squares, in every place.
+            - value: "17"
+              trap: missed-case
+              text: Look for the largest squares too.
+            - value: "55"
+              trap: wrong-shape
+              text: The square must not leave the quilt.
+            - value: "96"
+              trap: wrong-shape
+              text: A long rectangle is not a square.
+    simpler_case: A board has 3 rows of 3 square cells, and only the middle cell is blue. How many squares of every size hold the blue cell?
+leading_question: What is the largest square with the red patch in it that fits in the quilt?
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "19 squares"
+  - nineteen squares
+  - nineteen
+solution:
+  - text: "The red patch is in row 4 and column 2 of a quilt of 6 rows and 5 columns. Go by size and ask in which row and column a square that holds the red patch can begin. The red patch alone: 1. 2 by 2: row 3 or 4, column 1 or 2, 2 × 2 = 4. 3 by 3: row 2, 3 or 4, column 1 or 2, 3 × 2 = 6. 4 by 4: row 1, 2 or 3, column 1 or 2, 3 × 2 = 6. 5 by 5: row 1 or 2, column 1, 2 × 1 = 2. The quilt is only 5 patches wide, so no larger square fits. 1 + 4 + 6 + 6 + 2 = 19 squares."
+  - picture: pictures/figure-counting-red-patch-of-a-quilt-solution.png
+    alt: "A grid of 6 rows and 5 columns. Row 1 from the left: empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty. Row 3 from the left: orange, orange, orange, empty, empty. Row 4 from the left: orange, red, orange, empty, empty. Row 5 from the left: orange, orange, orange, empty, empty. Row 6 from the left: empty, empty, empty, empty, empty. Coloured cells: 8 orange, 1 red; 21 not coloured."
+    width: 351
+    height: 415
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 4

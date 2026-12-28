@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/cutting.reference.json:
+# edit the source and build again, never this file.
+id: cutting-bookmarks-holed-sheet
+statement:
+  - text: Leila cuts bookmarks like the purple one out of this sheet of card. One small square of the sheet is already gone. She cuts along the lines, and a bookmark may lie along the sheet or across it. Some card may be left over. What is the largest number of bookmarks she can cut out?
+  - picture: pictures/cutting-bookmarks-holed-sheet.png
+    alt: "1 piece cut from squared paper, drawn apart in a row. Piece 1: purple, 4 squares in a row. Below them, a board to cover: 41 squares, 6 rows by 7 columns from the top left (row 1: column 1, column 2, column 3, column 4, column 5, column 6, column 7; row 2: column 1, column 2, column 3, column 4, column 5, column 6, column 7; row 3: column 1, column 2, column 3, column 5, column 6, column 7; row 4: column 1, column 2, column 3, column 4, column 5, column 6, column 7; row 5: column 1, column 2, column 3, column 4, column 5, column 6, column 7; row 6: column 1, column 2, column 3, column 4, column 5, column 6, column 7)."
+    width: 276
+    height: 317
+unknown: The largest number of bookmarks that fit on the sheet.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - bookmark
+            - bookmarks
+          trap_values:
+            - value: "6"
+              trap: turned-is-different
+              text: Must all the bookmarks lie the same way?
+            - value: "8"
+              trap: first-found-not-best
+              text: Count the card that is left over.
+            - value: "9"
+              trap: first-found-not-best
+              text: Lay some another way. Does one more fit?
+            - value: "11"
+              trap: squares-not-counted
+              text: Does the sheet have enough squares for that?
+    simpler_case: Oskar has a sheet of stamps with 4 rows of 4 squares. He lays paper strips on it, each 3 squares long, along or across, and no strip lies on another. Some squares may stay bare. What is the largest number of strips he can lay?
+leading_question: How many squares of card does the sheet still have?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - ten bookmarks
+  - "10 bookmarks"
+solution:
+  - text: "The sheet had 6 rows of 7 squares, 6 × 7 = 42, and one square is gone, so 41 are left. A bookmark takes 4 squares. 10 bookmarks take 40 squares, and 11 would take 44, so there cannot be more than 10. Can she really cut out 10? If all of them lie the same way, at most 6 fit, so she must mix the two ways. She lays 2 along the top from the left corner and 2 along the bottom from the right corner. Then 3 stand upright in the top right corner and 3 in the bottom left corner. That makes 2 + 2 + 3 + 3 = 10, and only the square under the hole is left over. The largest number is 10 bookmarks."
+  - picture: pictures/cutting-bookmarks-holed-sheet-solution.png
+    alt: "A figure on squared paper of 41 squares, in 6 rows and 7 columns of squares counted from the top left: row 1: columns 1 to 7; row 2: columns 1 to 7; row 3: columns 1 to 3 and 5 to 7; row 4: columns 1 to 7; row 5: columns 1 to 7; row 6: columns 1 to 7. Cuts may run along the grid lines. A thick line cuts the figure into 11 parts, A to K. Part A: row 1: columns 1 to 4. Part B: row 1: column 5; row 2: column 5; row 3: column 5; row 4: column 5. Part C: row 1: column 6; row 2: column 6; row 3: column 6; row 4: column 6. Part D: row 1: column 7; row 2: column 7; row 3: column 7; row 4: column 7. Part E: row 2: columns 1 to 4. Part F: row 3: column 1; row 4: column 1; row 5: column 1; row 6: column 1. Part G: row 3: column 2; row 4: column 2; row 5: column 2; row 6: column 2. Part H: row 3: column 3; row 4: column 3; row 5: column 3; row 6: column 3. Part I: row 5: columns 4 to 7. Part J: row 6: columns 4 to 7. Part K: row 4: column 4."
+    width: 416
+    height: 363
+skills:
+  primary:
+    - cutting
+band: grade-5
+difficulty: 4

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-locomotive-in-the-workshop
+statement:
+  - text: The sheet shows the day when an old locomotive came into a workshop. That year was a leap year. On 5 December of the same year the locomotive was ready, and it pulled a train once more. On which day of the week was it ready?
+  - picture: pictures/remainders-locomotive-in-the-workshop.png
+    alt: "A torn-off calendar sheet: March, 24, Saturday."
+    width: 164
+    height: 210
+givens:
+  - the sheet shows the day when the locomotive came
+  - the year was a leap year
+  - the locomotive was ready on 5 December of the same year
+unknown: The day of the week of 5 December.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Thursday
+          - Wednesday
+          - Friday
+          - Sunday
+          - Tuesday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Thursday
+              trap: leap-day-forgotten
+              text: Does the extra day lie between these dates?
+            - value: Friday
+              trap: month-length
+              text: Not all these months are equally long.
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Go on by the days past whole weeks.
+            - value: Tuesday
+              trap: off-by-one
+              text: Count the last few days once more.
+    simpler_case: In a leap year, Ash put a seed into the ground on Monday 10 May. The first flower opened on 14 August of the same year. On which day of the week did it open?
+leading_question: Which months lie between the day on the sheet and the day when the locomotive was ready?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - a Wednesday
+  - on Wednesday
+solution:
+  - text: "The extra day of the leap year is 29 February, and that was before 24 March. So it does not count here. Take from each month the days past 4 weeks: March 3, April 2, May 3, June 2, July 3, August 3, September 2 and October 3. Together that is 21 days, three whole weeks. So 24 November was a Saturday too. November has 30 days, so from 24 November to 5 December there are 6 + 5 = 11 days, one week and 4 days. 4 days after Saturday is Wednesday."
+  - picture: pictures/remainders-locomotive-in-the-workshop-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: March, 24, Saturday. Sheet 2: December, 5, Wednesday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 3

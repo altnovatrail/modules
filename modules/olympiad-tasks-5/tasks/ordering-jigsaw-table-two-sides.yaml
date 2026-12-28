@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-jigsaw-table-two-sides
+statement:
+  - text: Five friends build a jigsaw at a round table. Uma's seat is shown. Bram, Leni, Rhys and Sofi take the other four seats. Rhys sits next to Uma. Leni sits next to Rhys. Going clockwise, Bram sits right after Sofi. Sofi does not sit next to Leni. Who sits at the question mark?
+  - picture: pictures/ordering-jigsaw-table-two-sides.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Uma, a girl; an empty seat; an empty seat; a question mark; an empty seat."
+    width: 249
+    height: 263
+givens:
+  - Rhys sits next to Uma
+  - Leni sits next to Rhys
+  - Going clockwise, Bram sits right after Sofi
+  - Sofi does not sit next to Leni
+unknown: The friend who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bram
+          - Rhys
+          - Sofi
+          - Leni
+          - It cannot be told
+        check:
+          kind: choice
+          key: Leni
+          trap_values:
+            - value: Bram
+              trap: reversed-relation
+              text: Which way do a clock's hands go?
+            - value: Rhys
+              trap: one-clue-only
+              text: Is that seat next to Uma's?
+            - value: Sofi
+              trap: ignored-condition
+              text: Who may not sit next to Leni?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try Rhys on each side of Uma.
+    simpler_case: A duck, a frog, a hen and a pig sit round a mat, each at one side. The frog sits next to the duck. Going clockwise, the hen sits right after the frog. Who sits on the other side of the duck?
+leading_question: Which seats are next to Uma?
+techniques:
+  - suppose-and-check
+  - chain
+leak_phrases:
+  - Leni sits at the question mark
+  - Leni has seat 4
+  - the question mark is Leni
+solution:
+  - text: Number the seats clockwise, with Uma in seat 1. The question mark is at seat 4. Rhys sits next to Uma, so he has seat 2 or seat 5. Suppose he has seat 2. Leni sits next to him, so she has seat 3. Seats 4 and 5 are left. Going clockwise, Bram is right after Sofi, so Sofi has seat 4 and Bram has seat 5. But then Sofi sits next to Leni, and that cannot be. So Rhys has seat 5. Leni sits next to him, so she has seat 4. Sofi has seat 2 and Bram has seat 3. Now every clue is kept. Leni sits at the question mark.
+  - picture: pictures/ordering-jigsaw-table-two-sides-solution.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Uma, a girl; Sofi, a girl; Bram, a boy; Leni, a girl; Rhys, a boy."
+    width: 335
+    height: 285
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 2

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-post-drone-with-three-parcels
+statement:
+  - text: A little post drone starts at A. It has one parcel for B, one for D and one for F. It may bring them in any order, and at the end it flies back to A. It flies only along the lines, and it may use a line again. How many metres long is its shortest flight?
+  - picture: pictures/paths-post-drone-with-three-parcels.png
+    alt: "A map with 7 places: A, B, C, D, E, F, G. 9 roads: between A and B (70 m); between B and C (20 m); between C and D (90 m); between D and E (70 m); between E and F (80 m); between F and A (80 m); between B and G (20 m); between D and G (30 m); between F and G (20 m)."
+    width: 510
+    height: 290
+unknown: The length of the shortest flight with all three parcels and back.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "250"
+          units:
+            - metre
+            - metres
+          trap_values:
+            - value: "280"
+              trap: first-found-not-best
+              text: The nearest place next is not always best.
+            - value: "290"
+              trap: first-found-not-best
+              text: Try another order of the parcels.
+            - value: "410"
+              trap: ignored-condition
+              text: The drone may come to G twice.
+            - value: "540"
+              trap: line-twice
+              text: Must it fly back after each parcel?
+    simpler_case: "A snail leaves its shell to visit a leaf and a stone, in any order. Then it goes back to its shell. There are only three paths: 4 cm from the shell to the leaf, 3 cm from the leaf to the stone, and 9 cm from the shell to the stone. It may use a path again. How many centimetres long is its shortest walk?"
+leading_question: What is the shortest way from D to F?
+techniques:
+  - point
+  - draw
+leak_phrases:
+  - "250 metres"
+  - "250 m"
+solution:
+  - text: "First find the shortest way between each two of the places. A to B is 70 metres, and A to F is 80. B to D past G is 20 + 30 = 50. D to F past G is 30 + 20 = 50. B to F past G is 20 + 20 = 40. A to D past B and G is 70 + 50 = 120. Now try the orders. B, D, F: 70 + 50 + 50 + 80 = 250. B, F, D: 70 + 40 + 50 + 120 = 280. D, B, F: 120 + 50 + 40 + 80 = 290. The other three orders are the same flights the other way round. So the shortest flight goes A, B, G, D, G, F, A. It is 250 metres long."
+  - picture: pictures/paths-post-drone-with-three-parcels-solution.png
+    alt: "A map with 7 places: A, B, C, D, E, F, G. 9 roads: between A and B (70 m); between B and C (20 m); between C and D (90 m); between D and E (70 m); between E and F (80 m); between F and A (80 m); between B and G (20 m); between D and G (30 m); between F and G (20 m). The highlighted way goes A – B – G – D – G – F – A."
+    width: 510
+    height: 290
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 3

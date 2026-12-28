@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-page-of-five-sentences
+statement:
+  - text: Mina opens an old notebook. One page has five sentences, and they speak only about this page. How many of the five sentences are true?
+  - picture: pictures/true-and-false-page-of-five-sentences.png
+    alt: "A sheet of paper with 5 sentences one under another, numbered 1 to 5. Each sentence is true or false. Sentence 1: \"Exactly 4 of these sentences are true.\" Sentence 2: \"Sentence 5 is false.\" Sentence 3: \"Sentence 1 is false.\" Sentence 4: \"At least 2 of these sentences are true.\" Sentence 5: \"Sentence 2 is false.\""
+    width: 424
+    height: 311
+unknown: How many of the five sentences are true.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - sentence
+            - sentences
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: Two sentences quarrel. Now judge the others too.
+            - value: "2"
+              trap: answered-other-question
+              text: Count the true sentences, not the false ones.
+            - value: "4"
+              trap: trusted-a-liar
+              text: Test the first sentence before you trust it.
+            - value: "5"
+              trap: rule-unchecked
+              text: Can both sentences that quarrel be true?
+    simpler_case: A red, a blue and a yellow card lie on a table. Each card has a note, and each note is true or false. The red card's note says that the blue card's note is false. The blue card's note says that the red card's note is false. The yellow card's note says that all three notes are true. How many of the three notes are true?
+leading_question: What do sentences 2 and 5 say about each other?
+techniques:
+  - sure-first
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - three sentences are true
+  - three are true
+  - "3 are true"
+  - two are false
+  - sentences 3 and 4 are true
+solution:
+  - text: "Sentences 2 and 5 each say that the other one is false. If one of them is true, the other is false, and if one is false, the other is true. So exactly one of these two is true. Now suppose sentence 1 is true. Then sentence 3 is false, and one of sentences 2 and 5 is false too. That leaves at most three true sentences, but sentence 1 says exactly 4. So sentence 1 is false, and sentence 3, which says so, is true. Sentence 3 and one of sentences 2 and 5 make two true sentences already, so sentence 4 is true as well. The true ones are sentence 3, sentence 4 and one of sentences 2 and 5. We cannot tell which of these two it is, but the number is the same: 3 sentences are true."
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

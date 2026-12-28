@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-street-hockey-paint-on-the-table
+statement:
+  - text: "Six teams played street hockey, each team once against every other team. A win was worth 2 points, a draw was worth 1 point to both teams, and a loss was worth nothing. Now all the matches are over, but paint has covered part of the table. Five results can still be read: W is a win, D is a draw and L is a loss. How many points did the Toads have at the end?"
+  - picture: pictures/tournaments-street-hockey-paint-on-the-table.png
+    alt: "A round-robin table of six teams, Storks, Moles, Bees, Toads, Swans and Goats: each team played each other team once. A win gives 2 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Storks: empty against Moles, empty against Bees, W against Toads, empty against Swans and empty against Goats. Row Moles: empty against Storks, W against Bees, empty against Toads, empty against Swans and empty against Goats. Row Bees: empty against Storks, L against Moles, L against Toads, empty against Swans and empty against Goats. Row Toads: L against Storks, empty against Moles, W against Bees, empty against Swans and D against Goats. Row Swans: empty against Storks, empty against Moles, empty against Bees, empty against Toads and W against Goats. Row Goats: empty against Storks, empty against Moles, empty against Bees, D against Toads and L against Swans. The column of points: Storks 7, Moles 8, Bees 1, Toads a question mark, Swans 5 and Goats 3."
+    width: 612
+    height: 318
+unknown: The points of the Toads at the end.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "3"
+              trap: one-clue-only
+              text: Paint covers other results of the Toads.
+            - value: "24"
+              trap: answered-other-question
+              text: Those are the other teams' points together.
+            - value: "36"
+              trap: pairs-not-halved
+              text: Two teams share one match. Count it once.
+            - value: "18"
+              trap: with-itself
+              text: No team plays against itself.
+    simpler_case: Four hens have a digging cup. Each hen digs once against every other hen. The winner gets 2 grains, and after a draw each hen gets 1 grain. Three of the hens have 5, 4 and 1 grains. How many grains has the fourth hen?
+leading_question: Does it matter who won a match if you count the points of both its teams together?
+techniques:
+  - points-of-all
+  - halve-the-pairs
+leak_phrases:
+  - "6 points"
+  - six points
+  - "30 points"
+  - thirty
+solution:
+  - text: "Do not look for the covered results: all the points together are enough. Each of the 6 teams played 5 matches, and each match has two teams: 6 × 5 ÷ 2 = 15 matches. A win gives 2 + 0 = 2 points to the two teams, and a draw gives 1 + 1 = 2 points. So the 15 matches gave 15 × 2 = 30 points. The other five teams have 7 + 8 + 1 + 5 + 3 = 24 points. The Toads have the rest: 30 − 24 = 6 points. The picture shows one way the covered matches could end."
+  - picture: pictures/tournaments-street-hockey-paint-on-the-table-solution.png
+    alt: "A round-robin table of six teams, Storks, Moles, Bees, Toads, Swans and Goats: each team played each other team once. A win gives 2 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Storks: D against Moles, W against Bees, W against Toads, D against Swans and D against Goats. Row Moles: D against Storks, W against Bees, D against Toads, W against Swans and W against Goats. Row Bees: L against Storks, L against Moles, L against Toads, L against Swans and D against Goats. Row Toads: L against Storks, D against Moles, W against Bees, W against Swans and D against Goats. Row Swans: D against Storks, L against Moles, W against Bees, L against Toads and W against Goats. Row Goats: D against Storks, L against Moles, D against Bees, D against Toads and L against Swans. The column of points: Storks 7, Moles 8, Bees 1, Toads 6, Swans 5 and Goats 3."
+    width: 612
+    height: 318
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 2

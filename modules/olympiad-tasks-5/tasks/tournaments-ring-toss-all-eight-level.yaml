@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-ring-toss-all-eight-level
+statement:
+  - text: Eight teams had a ring toss day in the park. Each team played once against each of the others. A loss was worth nothing, a win was worth 3 points, and a draw gave 1 point to both teams. In the evening they added up the points and laughed. All the teams had the same number, 8 points each! How many matches were drawn that day?
+givens:
+  - "8 teams, each two meet once"
+  - "3 points for a win, 1 point each for a draw"
+  - Each team has 8 points
+unknown: The number of drawn matches.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "20"
+          units:
+            - match
+            - matches
+          trap_values:
+            - value: "40"
+              trap: double-count
+              text: One draw belongs to two teams.
+            - value: "28"
+              trap: answered-other-question
+              text: That counts all the matches.
+            - value: "44"
+              trap: with-itself
+              text: No team plays against itself.
+            - value: "76"
+              trap: one-clue-only
+              text: Add the points of all the teams.
+    simpler_case: Four hedgehogs have a rolling cup. Each hedgehog rolls once against every other hedgehog. A win gives 3 nuts, and a draw gives 1 nut to each. At the end every hedgehog has 4 nuts. How many draws were there?
+leading_question: How many points do all eight teams have together?
+techniques:
+  - points-of-all
+  - suppose-all
+leak_phrases:
+  - "20 matches"
+  - twenty
+  - "20 draws"
+  - "84 points"
+solution:
+  - text: "All eight teams have 8 × 8 = 64 points together. Each of the 8 teams played 7 matches, and each match has two teams: 8 × 7 ÷ 2 = 28 matches. Suppose that nobody drew. Then the teams would have 28 × 3 = 84 points. A draw gives 1 + 1 = 2 points in place of 3, so each draw takes 1 point off. There are 84 − 64 = 20 points fewer, so 20 matches were drawn. The picture shows the same in a small cup, where three teams have 4, 2 and 1 points: 3 matches with 2 draws give 9 − 2 = 7 points. There W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-ring-toss-all-eight-level-solution.png
+    alt: "A round-robin table of three teams, A, B and C: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: D against B and W against C. Row B: D against A and D against C. Row C: L against A and D against B. The column of points: A 4, B 2 and C 1."
+    width: 326
+    height: 192
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

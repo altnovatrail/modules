@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.reference.json:
+# edit the source and build again, never this file.
+id: missing-digits-ribbon-one-wrong-sign
+statement:
+  - text: Casper sews secret words on ribbons. For each letter he sews a group of three signs, as the table shows. On the ribbon under the table, just one sign is wrong. Which word did he want to sew?
+  - picture: pictures/missing-digits-ribbon-one-wrong-sign.png
+    alt: "A code table of 6 entries, each a value and its code: A is blue moon, red heart, red heart; E is red heart, red heart, yellow star; H is red heart, yellow star, blue moon; N is yellow star, blue moon, yellow star; P is blue moon, yellow star, red heart; R is yellow star, blue moon, blue moon. A message of 4 codes, with gaps between them: blue moon, yellow star, yellow star; red heart, red heart, yellow star; blue moon, red heart, red heart; yellow star, blue moon, blue moon."
+    width: 441
+    height: 178
+unknown: The word Casper wanted to sew.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - PEAR
+          - HEAR
+          - EAR
+          - NEAR
+          - PEA
+        check:
+          kind: choice
+          key: PEAR
+          trap_values:
+            - value: HEAR
+              trap: half-checked
+              text: How many signs did you have to change?
+            - value: EAR
+              trap: stopped-early
+              text: One group of signs is still not read.
+            - value: NEAR
+              trap: half-checked
+              text: Compare all three signs with the table.
+            - value: PEA
+              trap: stopped-early
+              text: Read the ribbon to its very end.
+    simpler_case: In Ivo's code, 1-2-3 means YES and 4-4-4 means NO. Today he writes 1-4-3, and just one of the three numbers is wrong. Which word does he mean?
+leading_question: Which group of three signs on the ribbon is not in the table?
+techniques:
+  - try
+leak_phrases:
+  - PEAR
+  - the word is PEAR
+  - the first letter is P
+solution:
+  - text: "Look for each group of three signs in the table. The second group is heart, heart, star: E. The third is moon, heart, heart: A. The fourth is star, moon, moon: R. The first group is moon, star, star, and it is not in the table. So the wrong sign is in this group. Compare it with each letter. P is moon, star, heart, so only one sign differs. For A, E, H and N two signs differ, and for R all three. Just one sign is wrong, so the first letter is P. The word is PEAR."
+  - picture: pictures/missing-digits-ribbon-one-wrong-sign-solution.png
+    alt: "A code table of 6 entries, each a value and its code: A is blue moon, red heart, red heart; E is red heart, red heart, yellow star; H is red heart, yellow star, blue moon; N is yellow star, blue moon, yellow star; P is blue moon, yellow star, red heart; R is yellow star, blue moon, blue moon. A message of 4 codes, with gaps between them: blue moon, yellow star, red heart; red heart, red heart, yellow star; blue moon, red heart, red heart; yellow star, blue moon, blue moon."
+    width: 441
+    height: 178
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 3

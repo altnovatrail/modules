@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-library-moves-its-books
+statement:
+  - text: "A library moves to a new house. In the old house, all its books stood on 25 shelves, with the same number on each. In the new house, they all stand on 11 long shelves, again with the same number on each. The moving list says 2★★5 books, but two digits are hidden by a stain. They may be alike or different. How many books does the library have?"
+givens:
+  - "The list says 2★★5 books."
+  - The books fill 25 shelves equally.
+  - The books fill 11 shelves equally.
+unknown: The number of books in the library.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2475"
+          units:
+            - book
+            - books
+          trap_values:
+            - value: "2035"
+              trap: one-clue-only
+              text: Do the books fit the old shelves?
+            - value: "47"
+              trap: answered-other-question
+              text: These are only the hidden digits.
+            - value: "2825"
+              trap: one-clue-only
+              text: Do the books fit the new shelves?
+            - value: "2585"
+              trap: wrong-part
+              text: Test the other end of the number.
+    simpler_case: "Lola has 8★★ stickers, and the two stars hide two digits. She can share all the stickers equally among 25 children, and also among 11 children. How many stickers does she have?"
+leading_question: Which of the two tests needs fewer digits of the number?
+techniques:
+  - last-digit-first
+  - add-the-digits
+leak_phrases:
+  - "2475"
+  - two thousand four hundred and seventy-five
+  - ends in 75
+solution:
+  - text: "The number must pass the test for 25 and the test for 11. For 25, a number that ends in 5 must end in 25 or 75. For 11, one sum is 2 and the third digit, and the other is the second digit and 5. The two sums must be equal or 11 apart. The second digit and 5 make at least 5 and at most 14. With the end 25, the first sum is 2 + 2 = 4, so the other must be 4 or 15. It cannot be either. With the end 75, the first sum is 2 + 7 = 9, so the other must be 9 or 20. Only 9 can be, so the second digit is 9 − 5 = 4. The number is 2475. The library has 2475 books."
+  - picture: pictures/divisibility-library-moves-its-books-solution.png
+    alt: A row of 4 cards, left to right worth 2, 4, 7 and 5. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 4

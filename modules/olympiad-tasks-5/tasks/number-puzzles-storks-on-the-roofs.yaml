@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-storks-on-the-roofs
+statement:
+  - text: From a hill you see the 25 roofs of a village. The number of storks on a roof is from 1 to 5. Thick lines make five blocks of roofs. No row, column or block has the same number twice. A small number counts all the storks inside its dashed frame. How many storks sit on the roof with the question mark?
+  - picture: pictures/number-puzzles-storks-on-the-roofs.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, empty, empty, empty, empty. Row 2 from the left: empty, 2, empty, empty, empty. Row 3 from the left: ?, 3, empty, empty, empty. Row 4 from the left: empty, empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty, empty. Thick lines divide the grid into 5 regions: (1, 1), (2, 1), (2, 2), (3, 1) and (4, 1); (1, 2), (1, 3), (1, 4), (1, 5) and (2, 4); (2, 3), (3, 2), (3, 3), (3, 4) and (4, 3); (2, 5), (3, 5), (4, 4), (4, 5) and (5, 5); (4, 2), (5, 1), (5, 2), (5, 3) and (5, 4). 3 dashed cages, each with its sum in its top left corner: 10 round (2, 5), (3, 4) and (3, 5); 12 round (4, 2), (5, 1), (5, 2) and (5, 3); 12 round rows 4 to 5 and columns 4 to 5."
+    width: 370
+    height: 370
+unknown: How many storks sit on the roof with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - stork
+            - storks
+          trap_values:
+            - value: "1"
+              trap: ignored-condition
+              text: The first column has that number already.
+            - value: "2"
+              trap: one-clue-only
+              text: Look at the roofs inside its thick lines.
+            - value: "3"
+              trap: ignored-condition
+              text: Another roof of the row has that number.
+            - value: "4"
+              trap: stopped-early
+              text: That number belongs to another roof. Go on.
+    simpler_case: A red, a blue and a green tin hold 6, 7 and 8 buttons, in some order. The three tins and a cup hold 28 buttons in all. The cup, a jar and a box also hold 6, 7 and 8 buttons, in some order. The box holds 8 buttons. How many buttons does the jar hold?
+leading_question: Which blocks have all their roofs inside the dashed frames?
+techniques:
+  - all-against-lines
+  - start-where-one-fits
+leak_phrases:
+  - "5 storks"
+  - five storks
+solution:
+  - text: "The thick lines make five blocks of five roofs. Look at the block at the right edge and the block at the bottom. All their roofs lie in the dashed frames. Each block has 1 + 2 + 3 + 4 + 5 = 15 storks, so the two blocks have 15 + 15 = 30. The three frames have 10 + 12 + 12 = 34 storks. They hold the two blocks and one roof more, the fourth roof of the middle row. So this roof has 34 − 30 = 4 storks. It is in the same row as the question mark, and this row also has a 3. The first column has a 1. Inside the thick lines round the question mark there is a 2. Only 5 is left. There are 5 storks on the roof."
+  - picture: pictures/number-puzzles-storks-on-the-roofs-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 4, 3, 2, 5. Row 2 from the left: 3, 2, 5, 1, 4. Row 3 from the left: 5, 3, 1, 4, 2. Row 4 from the left: 4, 1, 2, 5, 3. Row 5 from the left: 2, 5, 4, 3, 1. Thick lines divide the grid into 5 regions: (1, 1), (2, 1), (2, 2), (3, 1) and (4, 1); (1, 2), (1, 3), (1, 4), (1, 5) and (2, 4); (2, 3), (3, 2), (3, 3), (3, 4) and (4, 3); (2, 5), (3, 5), (4, 4), (4, 5) and (5, 5); (4, 2), (5, 1), (5, 2), (5, 3) and (5, 4). 3 dashed cages, each with its sum in its top left corner: 10 round (2, 5), (3, 4) and (3, 5); 12 round (4, 2), (5, 1), (5, 2) and (5, 3); 12 round rows 4 to 5 and columns 4 to 5."
+    width: 370
+    height: 370
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 4

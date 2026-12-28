@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-even-digit-shelves
+statement:
+  - text: A library gives every shelf a three-digit number of its own. In these numbers only the digits 0, 2, 4, 6 and 8 are used. The same digit may stand more than once in a number, but no number starts with 0. How many shelves can get a number?
+givens:
+  - Only the digits 0, 2, 4, 6 and 8 are used.
+  - A digit may stand more than once.
+  - No number starts with 0.
+  - No two shelves have the same number.
+unknown: How many such three-digit numbers there are.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "100"
+          units:
+            - shelf
+            - shelves
+          trap_values:
+            - value: "125"
+              trap: leading-zero
+              text: No shelf number starts with zero.
+            - value: "14"
+              trap: choices-added
+              text: Multiply the choices of the three places.
+            - value: "48"
+              trap: ignored-condition
+              text: A digit may stand more than once.
+            - value: "64"
+              trap: missed-case
+              text: Zero may stand in the later places.
+    simpler_case: A badge has a left half and a right half. In each half stands a sun, a moon, a star or a cloud, and both halves may show the same. The cloud never stands on the left. How many different badges are there?
+leading_question: Which of the three places has a rule that the other two do not have?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "100 shelves"
+  - one hundred
+  - "20 × 5"
+  - "4 × 5 × 5"
+solution:
+  - text: "Begin with the first place, for it has a rule. It cannot be 0, so it is 2, 4, 6 or 8: 4 choices. In the second place any of the 5 digits can stand, for 0 is allowed there and a digit may come again. The same is true of the third place. 4 × 5 = 20, and 20 × 5 = 100. So 100 shelves can get a number."
+  - picture: pictures/enumeration-even-digit-shelves-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"6\" on the branch \"× 4\". Below \"6\" in row 2: \"0\" on the branch \"× 5\". Below \"0\": \"6\" on the branch \"× 5\"."
+    width: 95
+    height: 346
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 2

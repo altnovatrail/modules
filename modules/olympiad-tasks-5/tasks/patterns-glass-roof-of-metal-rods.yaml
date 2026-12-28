@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-glass-roof-of-metal-rods
+statement:
+  - text: Builders plan a flat glass roof for a winter garden. Each match in the picture is one metal rod. The plans grow in the same way from stage to stage. The builders have 2000 rods and want one roof only, the largest they can make. Which stage must they choose?
+  - picture: pictures/patterns-glass-roof-of-metal-rods.png
+    alt: "Growing figures of matches, side by side, each stage built from the one before by the same rule. Stage 1: 5 matches, a rhombus of 2 triangles. Stage 2: 16 matches, a rhombus of small triangles, 2 matches along each side. Stage 3: 33 matches, a rhombus of small triangles, 3 matches along each side."
+    width: 481
+    height: 180
+givens:
+  - Each match is one metal rod.
+  - The plans grow in the same way.
+  - There are 2000 rods for one roof.
+unknown: The last stage that 2000 rods can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "25"
+          trap_values:
+            - value: "118"
+              trap: wrong-rule
+              text: Does every stage add equally many rods?
+            - value: "24"
+              trap: off-by-one
+              text: The rods are enough for a larger roof.
+            - value: "26"
+              trap: off-by-one
+              text: The rods are not enough for that.
+            - value: "75"
+              trap: answered-other-question
+              text: That is how many rods are left over.
+    simpler_case: Lars has 80 stickers. He puts 2 on the first page of his book, 5 on the second, 8 on the third, and goes on in the same way. How many pages can he fill like this at most?
+leading_question: How many rods does each of the three plans in the picture take?
+techniques:
+  - look-for-pattern
+  - pair-the-ends
+  - count-in-steps
+leak_phrases:
+  - stage 25
+  - twenty-five
+solution:
+  - text: "Count the rods: stage 1 has 5, stage 2 has 16 and stage 3 has 33. The steps are 16 − 5 = 11 and 33 − 16 = 17. Each step is 6 more than the last, so a roof takes 5 + 11 + 17 + 23 and so on, one number for each stage. Try stage 20. Its last number is 5 + 19 × 6 = 119. The first and the last number make 5 + 119 = 124, and so does every pair taken from the two ends. The 20 numbers make 10 pairs, so stage 20 takes 10 × 124 = 1240 rods. Go on: 1240 + 125 = 1365, 1365 + 131 = 1496, 1496 + 137 = 1633, 1633 + 143 = 1776 and 1776 + 149 = 1925. That is stage 25, and 2000 − 1925 = 75 rods are left. The next step needs 155 rods, which is too many. So the largest roof is stage 25."
+  - picture: pictures/patterns-glass-roof-of-metal-rods-solution.png
+    alt: "Growing figures of matches, side by side, each stage built from the one before by the same rule. Stage 3: 33 matches, a rhombus of small triangles, 3 matches along each side. Stage 4: 56 matches, a rhombus of small triangles, 4 matches along each side."
+    width: 483
+    height: 210
+skills:
+  primary:
+    - patterns
+band: grade-5
+difficulty: 5

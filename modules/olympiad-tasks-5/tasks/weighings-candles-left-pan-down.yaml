@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.reference.json:
+# edit the source and build again, never this file.
+id: weighings-candles-left-pan-down
+statement:
+  - text: A candle maker has 14 candles that look alike. Thirteen of them weigh the same, but one has a different weight. She does not know whether it is lighter or heavier. She has a balance and no weights. She puts 5 candles on the left pan and 5 on the right pan, and 4 stay on the shelf. The left pan goes down. Now she plans the next weighings, and she must be sure to find the different candle. What is the smallest number of further weighings that is enough?
+givens:
+  - "14 candles"
+  - one has a different weight, lighter or heavier
+  - "5 candles on each pan, 4 on the shelf"
+  - the left pan goes down
+unknown: The smallest number of further weighings that is sure to find the different candle.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - weighing
+            - weighings
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: Candles on the higher pan count too.
+            - value: "4"
+              trap: two-heaps-only
+              text: Some candles may stay off the pans.
+            - value: "1"
+              trap: lucky-case
+              text: Plan for the unluckiest outcome, not the best.
+            - value: "5"
+              trap: first-found-not-best
+              text: That works. Can more candles go on together?
+    simpler_case: One of 4 rings has a different weight, and nobody knows whether it is lighter or heavier. The other rings weigh the same. Two rings lie on each pan of a balance, and the right pan goes down. Can one more weighing be sure to find the different ring, yes or no?
+leading_question: What can now be true of a candle on the left pan, of one on the right pan and of one on the shelf?
+techniques:
+  - grow-a-tree
+  - worst-case
+leak_phrases:
+  - three weighings
+  - "3 weighings"
+  - three further weighings
+  - "3 further weighings"
+  - three more weighings
+solution:
+  - text: "The pans are not level, so the 4 candles on the shelf are usual ones. One of the 5 on the left is heavier, or one of the 5 on the right is lighter. That leaves 5 + 5 = 10 answers. Each weighing has three outcomes: left pan down, right pan down or level. Two weighings have only 3 × 3 = 9 outcomes, fewer than 10 answers, so two are not always enough. Three are enough. First weigh two of the left five against two others of them. If a pan goes down, the heavier candle is one of its two, and one more weighing finds it. If the pans are level, weigh two of the right five against two others of them. If a pan goes up, the lighter candle is one of its two, and a third weighing finds it. If the pans are level again, two candles are left, one from each five. Weigh one of them against a usual candle: level pans mean that it is the other one. So 3 further weighings are enough."
+  - picture: pictures/weighings-candles-left-pan-down-solution.png
+    alt: "A balance: on the left pan 2 candles, on the right pan 2 candles; the pans are level."
+    width: 298
+    height: 169
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 4

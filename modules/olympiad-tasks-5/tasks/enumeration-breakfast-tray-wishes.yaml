@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-breakfast-tray-wishes
+statement:
+  - text: Hugo makes breakfast for his grandmother. He puts one thing from each box on her tray. She never wants pancakes together with cheese. She never wants milk together with lemon either, for lemon turns the milk sour. How many different trays can he make?
+  - picture: pictures/enumeration-breakfast-tray-wishes.png
+    alt: "4 groups in 2 lines, one under another. Line 1 from the top, from left to right: a box with 1 loaf of bread, 1 croissant and 1 stack of pancakes; a box with 1 pot of honey, 1 piece of cheese and 1 egg. Line 2 from the top, from left to right: a box with 1 glass of milk and 1 juice box; a box with 1 apple, 1 banana, 1 lemon and 1 strawberry."
+    width: 394
+    height: 270
+givens:
+  - The tray gets one thing from each box.
+  - Pancakes and cheese never go together.
+  - Milk and lemon never go together.
+unknown: How many different breakfast trays Hugo can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "56"
+          units:
+            - tray
+            - trays
+          trap_values:
+            - value: "72"
+              trap: ignored-condition
+              text: "Grandmother has two wishes: look at both."
+            - value: "55"
+              trap: double-count
+              text: "One tray breaks both rules: count it once."
+            - value: "12"
+              trap: choices-added
+              text: Multiply the choices, do not add them.
+            - value: "64"
+              trap: ignored-condition
+              text: Look at the milk and the lemon too.
+    simpler_case: Oskar has a red and a blue cap, a red and a blue scarf, and 5 different pairs of socks. He puts on a cap, a scarf and one pair of socks, but never the red cap with the red scarf. In how many different ways can he do it?
+leading_question: Which two boxes does the first rule speak about, and which two the second?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "56 trays"
+  - "56 different trays"
+  - fifty-six
+  - "8 × 7"
+solution:
+  - text: "One rule is about the first two boxes alone, and the other about the last two. So take the boxes two by two. Bread, croissant or pancakes with honey, cheese or egg: 3 × 3 = 9 ways, but not pancakes with cheese, so 9 − 1 = 8. Milk or juice with one of the 4 fruits: 2 × 4 = 8 ways, but not milk with lemon, so 8 − 1 = 7. Each of the 8 goes with each of the 7: 8 × 7 = 56. Hugo can make 56 different trays. The picture shows one of them."
+  - picture: pictures/enumeration-breakfast-tray-wishes-solution.png
+    alt: "A group: 1 stack of pancakes, 1 pot of honey, 1 glass of milk and 1 banana."
+    width: 164
+    height: 120
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 3

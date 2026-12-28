@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.reference.json:
+# edit the source and build again, never this file.
+id: clever-counting-longer-of-two-sums
+statement:
+  - text: "Here are two long sums. In both of them, every number is 6 more than the number before it. The first sum is 15 + 21 + 27 + 33 + … + 159. The second sum is 11 + 17 + 23 + 29 + … + 149. How much larger is the value of the first sum than the value of the second sum?"
+givens:
+  - Every number is 6 more than the one before it.
+  - The first sum goes from 15 to 159.
+  - The second sum goes from 11 to 149.
+unknown: How much larger the first sum is than the second.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "255"
+          trap_values:
+            - value: "259"
+              trap: off-by-one
+              text: Count once more how many pairs there are.
+            - value: "96"
+              trap: middle-unpaired
+              text: One number has no partner. Count it too.
+            - value: "251"
+              trap: off-by-one
+              text: Count the steps, then the numbers, once more.
+            - value: "100"
+              trap: middle-unpaired
+              text: Does the last number really have a partner?
+    simpler_case: "How much larger is 8 + 13 + 18 + 23 + 28 than 6 + 11 + 16 + 21?"
+leading_question: How many numbers does each of the two sums have?
+techniques:
+  - cross-out-the-same
+  - try
+leak_phrases:
+  - "255 larger"
+  - two hundred and fifty-five
+solution:
+  - text: "Put each number of the first sum beside its partner in the second sum: 15 and 11, 21 and 17, 27 and 23. Both sums grow by 6 each time, so every partner in the first sum is 4 more. Now count the numbers. From 15 to 159 is 144, and 144 ÷ 6 = 24 steps, so the first sum has 25 numbers. From 11 to 149 is 138, and 138 ÷ 6 = 23 steps, so the second sum has 24 numbers. That makes 24 pairs, and the last number, 159, has no partner. The pairs give 24 × 4 = 96. With the lone number it is 96 + 159 = 255. The first sum is 255 larger."
+  - picture: pictures/clever-counting-longer-of-two-sums-solution.png
+    alt: "6 things in a row, from left to right: a card \"15\", a card \"11\", a card \"21\", a card \"17\", a card \"27\", a card \"23\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 5

@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-goat-leads-second
+statement:
+  - text: "A goat leads five friends down a hill path, one behind another. Count only the friends: the one right behind the goat is first. The picture shows where Raj is. Gus, Mira, Nell and Theo are at the question marks. Theo is right behind Nell. Gus is somewhere in front of Mira. Mira is not last. Which friend is second?"
+  - picture: pictures/ordering-goat-leads-second.png
+    alt: "6 things in a row, from left to right: a goat, a question mark, a question mark, a boy (Raj), a question mark, a question mark."
+    width: 420
+    height: 108
+givens:
+  - Theo is right behind Nell
+  - Gus is somewhere in front of Mira
+  - Mira is not last
+unknown: The friend who is second behind the goat.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Gus
+          - Mira
+          - Nell
+          - Raj
+          - Theo
+        check:
+          kind: choice
+          key: Mira
+          trap_values:
+            - value: Gus
+              trap: reversed-relation
+              text: Who is in front, Gus or Mira?
+            - value: Nell
+              trap: wrong-end
+              text: Count from the front, not from the back.
+            - value: Raj
+              trap: answered-other-question
+              text: How many friends are in front of Raj?
+            - value: Theo
+              trap: ignored-condition
+              text: Who would be last then?
+    simpler_case: A blue, a green, a red and a white boat sail in a line. The red boat is right behind the white boat. The green boat is last. The white boat is not first. Which boat is first?
+leading_question: Which two friends always walk one right behind the other?
+techniques:
+  - chain
+  - start-where-one-fits
+leak_phrases:
+  - Mira is second
+  - Mira is the second
+  - the second is Mira
+  - Mira is right behind Gus
+solution:
+  - text: Raj is third. Two places are empty in front of him and two behind him. Theo is right behind Nell, so these two take both places in front of Raj or both places behind him. Suppose they are in front of Raj. Then Gus and Mira are behind him, and Gus is in front of Mira, so Mira is last. But Mira is not last. So Nell and Theo are behind Raj, fourth and fifth. Gus and Mira are in front of Raj, and Gus is in front of Mira. So Gus is first and Mira is second.
+  - picture: pictures/ordering-goat-leads-second-solution.png
+    alt: "6 things in a row, from left to right: a goat, a boy (Gus), a girl (Mira), a boy (Raj), a girl (Nell), a boy (Theo)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 1

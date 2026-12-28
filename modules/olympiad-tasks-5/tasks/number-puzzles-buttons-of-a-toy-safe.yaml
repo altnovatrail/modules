@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-buttons-of-a-toy-safe
+statement:
+  - text: Hugo has a toy safe with six round buttons. One button has its number. The five cards go on the five empty buttons, one on each. The safe opens when all three sides are right. A side is right when its three numbers multiplied together make 480. Which number belongs on the button with the question mark?
+  - picture: pictures/number-puzzles-buttons-of-a-toy-safe.png
+    alt: "A triangle of 6 circles, 3 on each side; each corner circle is on two sides. The right side, from the top corner: ?, empty, empty. The bottom side, from the bottom-right corner: empty, 3, empty. The left side, from the bottom-left corner: empty, empty, ?. Below are number cards: 4, 6, 8, 15 and 20."
+    width: 272
+    height: 317
+unknown: The number on the button with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          trap_values:
+            - value: "6"
+              trap: half-checked
+              text: One side opens. Now try the other side.
+            - value: "8"
+              trap: one-clue-only
+              text: Look at the bottom side as well.
+            - value: "15"
+              trap: half-checked
+              text: That suits one side. Does another side fail?
+            - value: "20"
+              trap: ignored-condition
+              text: Each card can go on one button only.
+    simpler_case: Five tiles lie in two lines of three. One tile is in both lines. The first line also has a tile with 10, and the second line also has a tile with 4. The other three tiles have 2, 3 and 5. The three numbers in each line multiply to 60. Which number is on the tile in both lines?
+leading_question: Which side of the safe already shows one of its numbers?
+techniques:
+  - middle-first
+  - mark-off
+leak_phrases:
+  - the number four
+  - "4 × 15"
+  - "4 × 6"
+solution:
+  - text: "Start with the bottom side, which has the 3. 480 ÷ 3 = 160, so its two corners multiply to 160. Only two of the cards do that: 8 × 20 = 160. So 8 and 20 go in the bottom corners. The cards 4, 6 and 15 are left. The side with the 8 needs 480 ÷ 8 = 60 from its other two buttons, and only 4 × 15 makes 60. The side with the 20 needs 480 ÷ 20 = 24, and only 4 × 6 makes 24. The button with the question mark is on both of these sides, so it has the number in both pairs, 4. Check: 4 × 15 × 8, 8 × 3 × 20 and 20 × 6 × 4 all make 480. The number is 4."
+  - picture: pictures/number-puzzles-buttons-of-a-toy-safe-solution.png
+    alt: "A triangle of 6 circles, 3 on each side; each corner circle is on two sides. The right side, from the top corner: 4 on yellow, 15, 8. The bottom side, from the bottom-right corner: 8, 3, 20. The left side, from the bottom-left corner: 20, 6, 4 on yellow."
+    width: 272
+    height: 245
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 3

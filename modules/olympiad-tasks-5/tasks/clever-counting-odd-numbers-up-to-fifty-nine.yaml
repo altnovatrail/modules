@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.tasks.json:
+# edit the source and build again, never this file.
+id: clever-counting-odd-numbers-up-to-fifty-nine
+statement:
+  - text: "Yara begins with 21 and writes down one odd number after another: 21, 23, 25, 27 and so on. She stops after the number 59. What is the sum of all the numbers she writes?"
+givens:
+  - Yara writes only odd numbers.
+  - She begins with 21.
+  - Her last number is 59.
+unknown: The sum of all the numbers Yara writes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "800"
+          trap_values:
+            - value: "741"
+              trap: off-by-one
+              text: Is the last number in your sum too?
+            - value: "1600"
+              trap: wrong-operation
+              text: Count the pairs, not the single numbers.
+            - value: "80"
+              trap: stopped-early
+              text: Yara writes more than two numbers.
+            - value: "720"
+              trap: off-by-one
+              text: Count once more how many pairs there are.
+    simpler_case: What is the sum of all the even numbers from 12 to 22, with 12 and 22 too?
+leading_question: How many numbers does Yara write?
+techniques:
+  - pair-the-ends
+  - try
+leak_phrases:
+  - eight hundred
+solution:
+  - text: "The first and the last number make 21 + 59 = 80. The next two from the ends make 23 + 57 = 80 as well, and so on. Now count the numbers. From 21 to 59 is 38, and 38 ÷ 2 = 19 steps, so there are 20 numbers. They make 10 pairs. The sum is 10 × 80 = 800."
+  - picture: pictures/clever-counting-odd-numbers-up-to-fifty-nine-solution.png
+    alt: "4 things in a row, from left to right: a card \"21\", a card \"23\", a card \"25\", a card \"27\"."
+    width: 286
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 2

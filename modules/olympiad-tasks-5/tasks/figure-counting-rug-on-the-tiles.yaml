@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-rug-on-the-tiles
+statement:
+  - text: Square tiles cover a kitchen floor. Siti has a rug that covers exactly 2 rows of 3 tiles. She may also turn it, so that it covers 3 rows of 2 tiles. The rug must lie flat, along the lines of the tiles. How many different places can the rug have on this floor?
+  - picture: pictures/figure-counting-rug-on-the-tiles.png
+    alt: A grid of 4 rows and 6 columns. Every cell is empty.
+    width: 415
+    height: 287
+unknown: In how many places the rug can lie, both ways counted.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "22"
+          units:
+            - place
+            - places
+          trap_values:
+            - value: "12"
+              trap: turned-is-different
+              text: The rug may be turned as well.
+            - value: "10"
+              trap: turned-is-different
+              text: Look at both ways to lay the rug.
+            - value: "24"
+              trap: wrong-shape
+              text: The rug must not stick out.
+            - value: "4"
+              trap: missed-case
+              text: Different places may share some tiles.
+    simpler_case: A board has 3 rows of 4 square cells. A domino covers 2 cells side by side, or 2 cells one above the other. How many different places can the domino have?
+leading_question: "Lay the rug in the top left corner with its long side at the top: how many tiles can it slide to the right?"
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "22 places"
+  - twenty-two places
+  - twenty-two
+solution:
+  - text: "Take the two ways to lay the rug one after the other. As 2 rows of 3 tiles it can begin in row 1, 2 or 3, and in column 1, 2, 3 or 4: 3 × 4 = 12 places. As 3 rows of 2 tiles it can begin in row 1 or 2, and in column 1, 2, 3, 4 or 5: 2 × 5 = 10 places. If it began further on, it would stick out of the floor. 12 + 10 = 22. The rug can have 22 places."
+  - picture: pictures/figure-counting-rug-on-the-tiles-solution.png
+    alt: "A grid of 4 rows and 6 columns. Row 1 from the left: empty, empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, orange, orange, orange, empty. Row 3 from the left: empty, empty, orange, orange, orange, empty. Row 4 from the left: empty, empty, empty, empty, empty, empty. Coloured cells: 6 orange; 18 not coloured."
+    width: 415
+    height: 287
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 3

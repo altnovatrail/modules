@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-six-songs-journey
+statement:
+  - text: Zane makes a list of six songs for a long car journey. They are the songs about the sun, the rain, the moon, a bear, a train and a snail. Each song is played once, one after another. How many different orders of the six songs can he choose from?
+givens:
+  - There are six different songs.
+  - Each song is played once.
+unknown: How many different orders the six songs have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "720"
+          units:
+            - order
+            - orders
+          trap_values:
+            - value: "36"
+              trap: ignored-condition
+              text: No song is played a second time.
+            - value: "120"
+              trap: missed-case
+              text: Some of the later songs are left out.
+            - value: "360"
+              trap: missed-case
+              text: The last two songs can still swap.
+            - value: "21"
+              trap: choices-added
+              text: Multiply the choices, do not add them.
+    simpler_case: "Jin hangs three pictures side by side: a cow, a pig and a duck. In how many different orders can he hang them, from left to right?"
+leading_question: Zane has chosen the first song. How many songs are left for the second place?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "720 orders"
+  - "720 different orders"
+  - seven hundred and twenty
+  - "360 × 2"
+  - "6 × 5 × 4 × 3 × 2"
+solution:
+  - text: "Any of the 6 songs can be the first. Then 5 songs are left for the second place, 4 for the third, 3 for the fourth and 2 for the fifth. The last song is then the only one left. Each choice goes with each choice of the next place: 6 × 5 = 30, 30 × 4 = 120, 120 × 3 = 360, and 360 × 2 = 720. Zane can choose from 720 different orders."
+  - picture: pictures/enumeration-six-songs-journey-solution.png
+    alt: "A tree diagram growing down from car at the top; lines join each node to the nodes below it. Below car: moon on the branch \"× 6\". Below moon: bear on the branch \"× 5\". Below bear: sun on the branch \"× 4\". Below sun: snail on the branch \"× 3\". Below snail: drop on the branch \"× 2\"."
+    width: 95
+    height: 610
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 2

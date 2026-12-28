@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.tasks.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-stations-with-three-trains
+statement:
+  - text: The stations of a toy railway are numbered from 1 to 130, and there are 130 trains. Train 1 stops at every station. Train 3 stops at stations 3, 6, 9 and so on to the end of the line. Every other train goes by the same rule as train 3. At how many stations do exactly 3 trains stop?
+givens:
+  - The stations and the trains are numbered from 1 to 130.
+  - A train stops where the station number can be shared equally by its own.
+unknown: How many stations have exactly 3 trains that stop.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          trap_values:
+            - value: "6"
+              trap: one-counted-as-prime
+              text: Which trains stop at the first station?
+            - value: "11"
+              trap: stopped-early
+              text: Count the trains at station sixteen.
+            - value: "4"
+              trap: missed-case
+              text: Is there one more near the end?
+            - value: "43"
+              trap: answered-other-question
+              text: This is where train three stops.
+    simpler_case: Petra writes the numbers from 1 to 30 on cards. Under each number she writes all the numbers that go into it. Under 6 she writes 1, 2, 3 and 6. How many of the cards have exactly three numbers written under the top one?
+leading_question: Which trains stop at station 6?
+techniques:
+  - list-in-order
+  - try
+leak_phrases:
+  - "5 stations"
+  - five stations
+  - "4, 9, 25"
+solution:
+  - text: "A train stops where its number goes into the station number. Such numbers come in pairs whose product is the station number, as 1 × 6 and 2 × 3 for station 6. Exactly 3 trains can stop only if one number is its own partner, as in 9 = 3 × 3. So the station is a number multiplied by itself. If that number is a prime, just 3 trains stop: at station 9 these are trains 1, 3 and 9. If it can be split, more trains stop: at 16 = 4 × 4 also train 2. At station 1 only one train stops. So take the primes: 2 × 2 = 4, 3 × 3 = 9, 5 × 5 = 25, 7 × 7 = 49 and 11 × 11 = 121. The next one, 13 × 13 = 169, is more than 130. Exactly 3 trains stop at 5 stations."
+  - picture: pictures/primes-and-factors-stations-with-three-trains-solution.png
+    alt: "A tree diagram growing down from \"121\" at the top; lines join each node to the nodes below it. Below \"121\": \"11\", \"11\"."
+    width: 124
+    height: 132
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 4

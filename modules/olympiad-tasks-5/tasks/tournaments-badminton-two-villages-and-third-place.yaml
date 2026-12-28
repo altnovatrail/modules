@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-badminton-two-villages-and-third-place
+statement:
+  - text: Two villages play badminton. First the 7 players of each village meet at home, and there every two of them play one match. The best four players of each village then come to the lake. At the lake a player who loses a match is out, until one player is left as the champion. But the two players who lose just before the last match also play each other, for third place. No match is a draw. How many matches are played at home and at the lake together?
+givens:
+  - "2 villages, 7 players in each"
+  - At home every two of a village play once
+  - The best 4 of each village come to the lake
+  - One more match for third place
+unknown: The number of all the matches, at home and at the lake.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "50"
+          units:
+            - match
+            - matches
+          trap_values:
+            - value: "49"
+              trap: one-clue-only
+              text: One more match decides third place.
+            - value: "42"
+              trap: answered-other-question
+              text: The best players play at the lake too.
+            - value: "64"
+              trap: with-itself
+              text: Nobody plays against themselves.
+            - value: "92"
+              trap: pairs-not-halved
+              text: One match has two players. Count it once.
+    simpler_case: Six goats have a jumping cup. In each of two fields three goats jump, every two of them once against each other. The best two of each field go on. Now two pairs jump, and the two winners jump for first place. The two losers jump for third place. How many times do two goats jump against each other?
+leading_question: How many players come to the lake, and how many of them never lose there?
+techniques:
+  - halve-the-pairs
+  - draw
+leak_phrases:
+  - "50 matches"
+  - fifty
+  - "42 matches"
+  - forty-two
+solution:
+  - text: "In one village each of the 7 players has 6 matches, and each match has two players: 7 × 6 ÷ 2 = 21 matches. In both villages there are 2 × 21 = 42 matches. Then 4 + 4 = 8 players come to the lake. To leave one champion, 8 − 1 = 7 players must lose, and each match has one loser. That takes 7 matches. The picture shows one way they could go: 4 matches, then 2, then the last one. The match for third place comes on top. Here D and F play it, for they lost just before the last match. Together there are 42 + 7 + 1 = 50 matches."
+  - picture: pictures/tournaments-badminton-two-villages-and-third-place-solution.png
+    alt: "A knockout bracket of 8 players, from the top: \"A\", \"B\", \"C\", \"D\", \"E\", \"F\", \"G\", \"H\". Each match joins two players, and the winner stands to the right of them, the champion at the right. Round 1: \"A\" against \"B\", won by \"A\"; \"C\" against \"D\", won by \"D\"; \"E\" against \"F\", won by \"F\"; \"G\" against \"H\", won by \"G\". Round 2: \"A\" against \"D\", won by \"A\"; \"F\" against \"G\", won by \"G\". The final: \"A\" against \"G\", won by \"A\"."
+    width: 338
+    height: 380
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

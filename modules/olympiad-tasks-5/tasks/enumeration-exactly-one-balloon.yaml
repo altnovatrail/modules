@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-exactly-one-balloon
+statement:
+  - text: Leila walks along the streets from A to B by one of the shortest ways. A balloon on the map marks a crossing where a clown stands. He gives one balloon to everyone who comes by. Leila wants to come to B with exactly one balloon. How many different walks can she choose from?
+  - picture: pictures/enumeration-exactly-one-balloon.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 5) and B at (6, 1). A balloon at (3, 4); a balloon at (5, 3)."
+    width: 384
+    height: 320
+givens:
+  - The walk is one of the shortest from A to B.
+  - Everyone who comes by a clown gets one balloon.
+  - Leila wants exactly one balloon.
+unknown: How many shortest walks pass exactly one clown.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "51"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "78"
+              trap: ignored-condition
+              text: Some of these bring home two balloons.
+            - value: "33"
+              trap: missed-case
+              text: She may use the other balloon instead.
+            - value: "105"
+              trap: double-count
+              text: Walks past both are counted twice here.
+            - value: "27"
+              trap: ignored-condition
+              text: These walks bring home two balloons.
+    simpler_case: Emi takes one shell from a red box and one from a blue box. In each box lie 2 pink shells and 3 white ones, and no two shells are alike. She wants exactly one pink shell. In how many different ways can she take the two shells?
+leading_question: Can one shortest walk pass both clowns?
+techniques:
+  - make-a-table
+  - multiply-by-places
+leak_phrases:
+  - "51 walks"
+  - "51 different walks"
+  - fifty-one
+  - "33 + 18"
+solution:
+  - text: "A shortest walk goes only right and up. Count crossing by crossing: straight right of the start and straight above it write 1, and at every other crossing add the number on its left and the number below it. So 3 ways lead from A to the lower clown, 3 from him to the upper clown, and 3 from there to B. Case one, only the lower clown: from him 20 ways lead to B, but 3 × 3 = 9 of them pass the upper clown, so 11 are left, and 3 × 11 = 33 walks. Case two, only the upper clown: 15 ways lead from A to him, but 3 × 3 = 9 of them pass the lower clown, so 6 are left, and 6 × 3 = 18 walks. No walk is in both cases, so add: 33 + 18 = 51. Leila can choose from 51 different walks. The picture shows one of them."
+  - picture: pictures/enumeration-exactly-one-balloon-solution.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 5) and B at (6, 1). A balloon at (3, 4); a balloon at (5, 3). A route is drawn along the streets through (1, 5), (2, 5), (3, 5), (3, 4), (4, 4), (4, 3), (4, 2), (5, 2), (6, 2), (6, 1)."
+    width: 384
+    height: 320
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 4

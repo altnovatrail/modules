@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-bottle-letter-five-lines
+statement:
+  - text: A letter comes in a bottle. Its five sentences speak about the letter itself. Which of them are true?
+  - picture: pictures/true-and-false-bottle-letter-five-lines.png
+    alt: "A sheet of paper with 5 sentences one under another, numbered 1 to 5. Each sentence is true or false. Sentence 1: \"At least 3 of these sentences are true.\" Sentence 2: \"Exactly 4 of these sentences are false.\" Sentence 3: \"Sentence 2 is false.\" Sentence 4: \"Sentence 1 is false.\" Sentence 5: \"Sentences 1 and 2 are true.\""
+    width: 424
+    height: 311
+unknown: Which of the five sentences are true.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3 and 4"
+          - "1 and 3"
+          - "2 and 4"
+          - "1, 3 and 5"
+          - "3"
+        check:
+          kind: choice
+          key: "3 and 4"
+          trap_values:
+            - value: "1 and 3"
+              trap: rule-unchecked
+              text: Count the true ones. Is sentence one right?
+            - value: "2 and 4"
+              trap: trusted-a-liar
+              text: Count the false ones before you trust it.
+            - value: "1, 3 and 5"
+              trap: and-for-or
+              text: Both parts of the fifth must be true.
+            - value: "3"
+              trap: one-clue-only
+              text: Two more sentences quarrel. Judge them too.
+    simpler_case: Ann, Ben, Cal and Dan play a game. Each of them always tells the truth or always lies. Ann says that Ben lies. Ben says that at least three of the four lie. Cal says that Dan lies. Dan says that Ann and Ben both tell the truth. Which two of them tell the truth?
+leading_question: Can sentences 1 and 4 both be true? Can they both be false?
+techniques:
+  - sure-first
+  - make-a-table
+leak_phrases:
+  - sentences 3 and 4
+  - "3 and 4 are true"
+  - the third and the fourth
+  - "1, 2 and 5 are false"
+solution:
+  - text: Sentence 4 calls sentence 1 false, so exactly one of 1 and 4 is true. Sentence 3 calls sentence 2 false, so exactly one of 2 and 3 is true. So these four sentences hold two true ones and two false ones. Only sentence 5 is left, so there are two or three false sentences, and never 4. So sentence 2 is false, and sentence 3 is true. Sentence 5 says that sentences 1 and 2 are both true. Sentence 2 is false, so sentence 5 is false. Now exactly two sentences are true. Sentence 1 says at least 3, so it is false, and sentence 4 is true. The true ones are 3 and 4.
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 3

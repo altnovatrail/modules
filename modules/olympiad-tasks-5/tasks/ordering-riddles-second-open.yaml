@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-riddles-second-open
+statement:
+  - text: "Five children tell one riddle each, one after another: Ama, Dev, Ida, Nils and Sela. Ida tells hers somewhere before Sela. Exactly two riddles come between Ida's and Sela's. Exactly one riddle comes between Ida's and Ama's. Dev does not tell the last riddle. Who tells the second riddle?"
+givens:
+  - Ida tells hers somewhere before Sela
+  - Exactly two riddles come between Ida's and Sela's
+  - Exactly one riddle comes between Ida's and Ama's
+  - Dev does not tell the last riddle
+unknown: The child who tells the second riddle.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ama
+          - Dev
+          - Ida
+          - Nils
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Ama
+              trap: reversed-relation
+              text: Who comes first, Ida or Sela?
+            - value: Dev
+              trap: guessed-undecided
+              text: Try the other place for Ida too.
+            - value: Ida
+              trap: guessed-undecided
+              text: Could Ida start as well?
+            - value: Nils
+              trap: ignored-condition
+              text: Then who tells the last riddle?
+    simpler_case: Cy, Dot and Eli read aloud, one after another. Exactly one child reads between Cy and Dot. Write both orders. Who reads second?
+leading_question: Which two children have exactly two riddles between them?
+techniques:
+  - suppose-and-check
+  - list-in-order
+leak_phrases:
+  - cannot be told
+  - two orders
+  - both orders fit
+  - either Dev or Ida
+solution:
+  - text: Ida comes before Sela, with two riddles between them. So Ida is first and Sela is fourth, or Ida is second and Sela is fifth. Suppose Ida is first. One riddle comes between hers and Ama's, so Ama is third. Dev is not last, so Dev is second and Nils is last. The order Ida, Dev, Ama, Sela, Nils keeps every clue. Suppose Ida is second. Then Ama is fourth and Sela is fifth. Dev and Nils are first and third. The order Dev, Ida, Nils, Ama, Sela keeps every clue too. In the first order Dev tells the second riddle. In the other order it is Ida. The picture shows the first order. It cannot be told who tells the second riddle.
+  - picture: pictures/ordering-riddles-second-open-solution.png
+    alt: "5 things in a row, from left to right: a girl (Ida), a boy (Dev), a girl (Ama), a girl (Sela), a boy (Nils)."
+    width: 353
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

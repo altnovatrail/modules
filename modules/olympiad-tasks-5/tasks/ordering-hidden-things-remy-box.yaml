@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-hidden-things-remy-box
+statement:
+  - text: Four boxes stand in a row, counted from the left. Four friends hide one thing each, every one in a different box. The tables show the things and the boxes. The shell is just to the left of Elif's box. The shell is somewhere to the left of Zuri's box. The coin is somewhere to the left of Zuri's box too. Zuri does not hide the gem. Dario's box is next to the box with the key. Which box is Remy's?
+  - picture: pictures/ordering-hidden-things-remy-box.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns, every place empty. The rows of both are named on the left, from the top: Dario, Elif, Remy, Zuri. Above the columns of the upper table, from the left: a coin, a gem, a key, a shell. Above the columns of the lower table, from the left: first, second, third, fourth."
+    width: 373
+    height: 721
+givens:
+  - The shell is just to the left of Elif's box
+  - The shell is somewhere to the left of Zuri's box
+  - The coin is somewhere to the left of Zuri's box too
+  - Zuri does not hide the gem
+  - Dario's box is next to the box with the key
+unknown: The place of Remy's box, counted from the left.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - first
+          - second
+          - third
+          - fourth
+          - It cannot be told
+        check:
+          kind: choice
+          key: first
+          trap_values:
+            - value: second
+              trap: reversed-relation
+              text: Is the shell left or right of Elif?
+            - value: third
+              trap: ignored-condition
+              text: What can Zuri hide?
+            - value: fourth
+              trap: wrong-end
+              text: Count the boxes from the left.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try each box for the shell.
+    simpler_case: "Abi, Bo and Cy sit in a row. They have one cup each: a black, a grey and a pink one. The pink cup is just to the left of Bo. The pink cup is somewhere to the left of Cy too. Cy does not have the grey cup. What colour is Cy's cup?"
+leading_question: Which things are to the left of Zuri's box?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Remy's box is the first
+  - Remy has the first box
+  - Remy hides the shell
+  - the first box is Remy's
+solution:
+  - text: The shell and the coin are to the left of Zuri's box, so Zuri does not hide them. She does not hide the gem either, so she hides the key. Dario's box is next to the box with the key, so it is next to Zuri's box. Now try each box for the shell. It is not in the fourth, for Elif's box is to its right. Suppose the shell is in the third box. Then Elif has the fourth. Zuri's box is to the right of the shell, so she needs the fourth box too. This cannot be. Suppose the shell is in the second box. Then Elif has the third box and Zuri has the fourth. Dario needs the third box to be next to Zuri, but it is Elif's. This cannot be. So the shell is in the first box and Elif has the second. Dario and Zuri are next to each other in the third and the fourth. The picture shows one way. Remy's box is the first.
+  - picture: pictures/ordering-hidden-things-remy-box-solution.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Dario, Elif, Remy, Zuri. Above the columns of the upper table, from the left: a coin, a gem, a key, a shell. Above the columns of the lower table, from the left: first, second, third, fourth. Dario's row, from the left: in the upper table a cross, a tick, a cross, a cross; in the lower table a cross, a cross, a cross, a tick. Elif's row, from the left: in the upper table a tick, a cross, a cross, a cross; in the lower table a cross, a tick, a cross, a cross. Remy's row, from the left: in the upper table a cross, a cross, a cross, a tick; in the lower table a tick, a cross, a cross, a cross. Zuri's row, from the left: in the upper table a cross, a cross, a tick, a cross; in the lower table a cross, a cross, a tick, a cross."
+    width: 373
+    height: 721
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

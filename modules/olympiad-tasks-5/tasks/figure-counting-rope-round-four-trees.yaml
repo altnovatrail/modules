@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-rope-round-four-trees
+statement:
+  - text: Each dot is a tree in an orchard. Tomas ties a rope round four trees that stand at the corners of a square. The sides of the square run straight along the rows and columns of trees, never slanting. How many different squares can he make?
+  - picture: pictures/figure-counting-rope-round-four-trees.png
+    alt: "Dot paper: dots in a square lattice, 6 across and 5 down, each 1 unit from the next; a dot is (x, y), x counted from 0 at the left and y from 0 at the top. Nothing is drawn on the dots."
+    width: 294
+    height: 242
+unknown: How many straight squares have a tree at each corner.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "40"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "20"
+              trap: only-small
+              text: The square can be larger too.
+            - value: "38"
+              trap: missed-case
+              text: Look for the largest squares too.
+            - value: "150"
+              trap: wrong-shape
+              text: A long rectangle is not a square.
+            - value: "32"
+              trap: missed-case
+              text: Squares of more sizes fit here.
+    simpler_case: A board has 3 rows of 4 nails. A thread goes round a square with a nail at each corner. Its sides run along the rows and columns, never slanting. How many different squares are there?
+leading_question: "Going from a tree to the next is one step: how many steps long is the side of the largest square?"
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "40 squares"
+  - forty squares
+  - forty
+solution:
+  - text: "Go by size, one step being from a tree to the next. A side of 1 step has 5 places across and 4 down: 5 × 4 = 20 squares. With 2 steps there are 4 × 3 = 12, with 3 steps 3 × 2 = 6, and with 4 steps 2 × 1 = 2. From the top tree of a column to its bottom tree there are only 4 steps, so no larger square fits. 20 + 12 + 6 + 2 = 40. Tomas can make 40 squares."
+  - picture: pictures/figure-counting-rope-round-four-trees-solution.png
+    alt: "Dot paper: dots in a square lattice, 6 across and 5 down, each 1 unit from the next; a dot is (x, y), x counted from 0 at the left and y from 0 at the top. A shape: an orange outline, not shaded, with corners at 4 dots, in order round it: (1, 1), (4, 1), (4, 4) and (1, 4)."
+    width: 294
+    height: 242
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 2

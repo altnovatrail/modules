@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-bus-queue-if-una
+statement:
+  - text: Five friends queue for a bus, which stands at the front of the queue. The picture shows Kai's place. Hana, Leo, Pablo and Una are at the question marks. Hana is somewhere in front of Leo. Exactly one friend stands between Pablo and Una. If Una is somewhere in front of Hana, then Leo is first. Who is fourth in the queue?
+  - picture: pictures/ordering-bus-queue-if-una.png
+    alt: "6 things in a row, from left to right: a bus, a question mark, a boy (Kai), a question mark, a question mark, a question mark."
+    width: 420
+    height: 108
+givens:
+  - Hana is somewhere in front of Leo
+  - Exactly one friend stands between Pablo and Una
+  - If Una is somewhere in front of Hana, then Leo is first
+unknown: The friend who is fourth in the queue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Hana
+          - Leo
+          - Pablo
+          - Una
+          - It cannot be told
+        check:
+          kind: choice
+          key: Leo
+          trap_values:
+            - value: Hana
+              trap: ignored-condition
+              text: "Read the clue with \"if\" once more."
+            - value: Pablo
+              trap: one-clue-only
+              text: Where must Una stand then? Is it free?
+            - value: Una
+              trap: half-checked
+              text: Count the friends between Pablo and Una.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Swap Pablo and Una. Does anyone else move?
+    simpler_case: A frog, a hen and a mouse stand in a line. The hen is somewhere in front of the mouse. If the frog is in front of the hen, then the mouse is first. Which animal is first?
+leading_question: Which two clues name Leo?
+techniques:
+  - suppose-and-check
+  - start-where-one-fits
+leak_phrases:
+  - Leo is fourth
+  - Leo is the fourth
+  - the fourth is Leo
+  - Leo has the fourth
+solution:
+  - text: Suppose Una is in front of Hana. Then Leo is first. But Hana is in front of Leo, and nobody is in front of the first friend. This cannot be. So Hana is in front of Una. Exactly one friend stands between Pablo and Una. Kai is second, so Pablo and Una have the first and the third places, or the third and the fifth. Suppose they have the first and the third. Hana is in front of Una, so Una is not first. Then Una is third and Pablo is first, and no place in front of Una is left for Hana. This cannot be. So Pablo and Una are third and fifth, one or the other. Hana is in front of Leo, so Hana is first and Leo is fourth. The picture shows one of the two orders.
+  - picture: pictures/ordering-bus-queue-if-una-solution.png
+    alt: "6 things in a row, from left to right: a bus, a girl (Hana), a boy (Kai), a boy (Pablo), a boy (Leo), a girl (Una)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

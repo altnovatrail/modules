@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-cafe-closed-twice-a-week
+statement:
+  - text: "A small café is closed every Monday and every Friday. On all the other days it is open. In one month of 31 days the café was open on 23 days. On which day of the week did that month begin?"
+givens:
+  - "the café is closed every Monday and every Friday"
+  - it is open on all the other days
+  - the month has 31 days
+  - "the café was open on 23 days of that month"
+unknown: The day of the week of the 1st of that month.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Monday
+          - Tuesday
+          - Thursday
+          - Saturday
+          - Wednesday
+        check:
+          kind: choice
+          key: Tuesday
+          trap_values:
+            - value: Monday
+              trap: ignored-condition
+              text: Count the Mondays of such a month.
+            - value: Thursday
+              trap: ignored-condition
+              text: Count the Fridays of such a month.
+            - value: Saturday
+              trap: half-checked
+              text: The Fridays fit. Now count the Mondays.
+            - value: Wednesday
+              trap: off-by-one
+              text: Count the Fridays from this day on.
+    simpler_case: Felix plays the drums every Sunday, every Tuesday and every Thursday. In one month of 30 days he played on 12 days in all. On which day of the week did that month begin?
+leading_question: "On how many days of that month was the café closed?"
+techniques:
+  - whole-parts-off
+leak_phrases:
+  - a Tuesday
+  - on Tuesday
+solution:
+  - text: "The café was closed on 31 − 23 = 8 days. 31 days are 4 weeks and 3 days, so every day of the week comes at least 4 times. So the 8 closed days were 4 Mondays and 4 Fridays. Three days of the week come 5 times: those of the 1st, the 2nd and the 3rd. Monday and Friday are not among these three. Between Friday and Monday lie only two days, Saturday and Sunday. Between Monday and Friday lie just three: Tuesday, Wednesday and Thursday. So the 1st was a Tuesday."
+  - picture: pictures/remainders-cafe-closed-twice-a-week-solution.png
+    alt: "A calendar page: 31 days in 5 rows of weeks, the columns from Monday to Sunday. The 1st is in the first row under Tuesday, and the dates follow in order, a row for each week, up to the 31st."
+    width: 472
+    height: 336
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 4

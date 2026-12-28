@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-sports-day-joined-or-left
+statement:
+  - text: Five towns had a sports day. Each town wrote down how many children came in the morning. A plus tells how many joined them at noon, and a minus tells how many went home. In only one town could all the children then play in teams of 11. Which of these did this town write?
+givens:
+  - A plus tells how many joined.
+  - A minus tells how many went home.
+  - One town could make teams of 11.
+unknown: The sum or difference that can be shared equally by 11.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "8800 + 101"
+          - "5507 − 15"
+          - "7755 − 505"
+          - "5011 + 11"
+          - "6607 + 15"
+        check:
+          kind: choice
+          key: "6607 + 15"
+          trap_values:
+            - value: "8800 + 101"
+              trap: one-clue-only
+              text: Now test the second number too.
+            - value: "5507 − 15"
+              trap: wrong-operation
+              text: Did these children join or go home?
+            - value: "7755 − 505"
+              trap: one-clue-only
+              text: Test the number after the minus too.
+            - value: "5011 + 11"
+              trap: ones-digit-decides
+              text: The last digits do not settle this.
+    simpler_case: "Vic has 220 + 15 cards, and Uma has 113 + 8 cards. One of them can put all the cards into 11 equal heaps. Who is it?"
+leading_question: Which numbers here can be shared equally by 11 on their own?
+techniques:
+  - add-the-digits
+leak_phrases:
+  - "6607 + 15 can"
+  - "6622"
+  - "602 teams"
+solution:
+  - text: "First look for numbers that can be shared equally by 11. 8800 = 11 × 800, but 101 is 2 more than 11 × 9. For a longer number, add every second digit, and then the others. The two sums must be equal or 11 apart. 7755 gives 12 and 12, so it can. 505 gives 10 and 0, so it cannot. In 5011 + 11, 11 can, but 5011 gives 6 and 1, so it cannot. When one number can and the other cannot, the result cannot. In the last two, neither number can. 5507 − 15 = 5492, and its two sums are 14 and 6, so it cannot. 6607 is 7 more than 11 × 600, and 7 + 15 = 22 = 11 × 2. So 6607 + 15 can: it is 11 × 602. This town wrote 6607 + 15."
+  - picture: pictures/divisibility-sports-day-joined-or-left-solution.png
+    alt: A row of 4 cards, left to right worth 6, 6, 2 and 2. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 3

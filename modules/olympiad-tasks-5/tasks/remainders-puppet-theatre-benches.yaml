@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.reference.json:
+# edit the source and build again, never this file.
+id: remainders-puppet-theatre-benches
+statement:
+  - text: A puppet theatre has long benches, and each bench holds 7 children. Each group of children fills one bench after another. In the red group, 5 children are left for the last bench. In the blue group it is 6 children, and in the green group 4. After the break the groups mix. All the children fill one bench after another again. How many children are left for the last bench now?
+givens:
+  - each bench holds 7 children
+  - "5 children of the red group are left for the last bench"
+  - "6 children of the blue group are left for the last bench"
+  - "4 children of the green group are left for the last bench"
+unknown: How many children are left for the last bench when all the groups sit together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1"
+          units:
+            - child
+            - children
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: The green group sits down too.
+            - value: "15"
+              trap: rests-not-reduced
+              text: Can these children fill another bench?
+            - value: "2"
+              trap: quotient-for-rest
+              text: Those are full benches, not children left.
+            - value: "3"
+              trap: ignored-condition
+              text: The red group sits down too.
+    simpler_case: Olga packs her shells in boxes of 10, and 7 shells are left over. Ken packs his shells in boxes of 10, and 8 are left over. Then they put all their shells together and pack them in boxes of 10 again. How many shells are left over now?
+leading_question: What does the task tell you about the benches of each group, and what does it not tell you?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - "1 child"
+  - one child
+  - only one
+solution:
+  - text: "Nobody says how many benches were full, and we do not need it. A full bench can stay full. So look only at the children on the three last benches: 5 + 6 + 4 = 15. A bench holds 7 children, so 15 children fill 2 more benches: 2 × 7 = 14. 15 − 14 = 1. Now 1 child is left for the last bench."
+  - picture: pictures/remainders-puppet-theatre-benches-solution.png
+    alt: "5 things in a row, from left to right: a card \"5\", a card \"6\", a card \"4\", a card \"15\", a card \"1\"."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 1

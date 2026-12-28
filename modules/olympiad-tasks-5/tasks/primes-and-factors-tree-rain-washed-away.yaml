@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.tasks.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-tree-rain-washed-away
+statement:
+  - text: Long ago somebody drew this number tree on a stone. When two numbers stand just below a number, their product is that number. The rain has washed three numbers away. Tala has written the letters A and B in place of two of them. Which number stood at the question mark?
+  - picture: pictures/primes-and-factors-tree-rain-washed-away.png
+    alt: "A tree diagram growing down from \"2160\" at the top; lines join each node to the nodes below it. Below \"2160\": \"B\", \"A\". Below \"B\": \"5\", \"9\". Below \"A\": ?, \"6\". Below \"6\": \"2\", \"3\"."
+    width: 292
+    height: 290
+givens:
+  - Each number is the product of the two numbers just below it.
+unknown: The number that stood at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "24"
+              trap: factor-lost
+              text: Share by the whole number, not a part.
+            - value: "48"
+              trap: stopped-early
+              text: This is A. Go one step down.
+            - value: "42"
+              trap: wrong-operation
+              text: Numbers in this tree are multiplied.
+            - value: "16"
+              trap: factor-lost
+              text: One prime of the neighbour is still inside.
+    simpler_case: In every crate there are 2 rows of 5 melons. A farmer has 120 melons in such full crates. He puts the crates on 4 carts, the same number on each. How many crates are on one cart?
+leading_question: Which two numbers stand just below the letter B?
+techniques:
+  - factor-tree
+leak_phrases:
+  - A is 48
+  - B is 45
+  - "48 ÷ 6"
+  - "5 × 9"
+solution:
+  - text: "Begin where both numbers below are known. B is 5 × 9 = 45. The top number 2160 is the product of B and A, so A is 2160 ÷ 45. Do it in two steps: 2160 ÷ 5 = 432, and 432 ÷ 9 = 48. So A is 48. Now go down. 48 is the product of the hidden number and 6, and 48 ÷ 6 = 8. Check: 8 × 6 = 48 and 45 × 48 = 2160. The number at the question mark was 8."
+  - picture: pictures/primes-and-factors-tree-rain-washed-away-solution.png
+    alt: "A tree diagram growing down from \"2160\" at the top; lines join each node to the nodes below it. Below \"2160\": \"45\", \"48\". Below \"45\": \"5\", \"9\". Below \"48\": \"8\", \"6\". Below \"6\": \"2\", \"3\"."
+    width: 292
+    height: 280
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 3

@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-five-runners-one-liar
+statement:
+  - text: Five friends ran a race, and no two of them came in together. Now they play a game, and exactly one of the five is lying. Pia says that she was third. Zak says that he was third or fourth. Sam says that he was third. Ned says that he was second or fourth. Una says that she was first or second. Who was first?
+givens:
+  - Five friends, each in a place of their own.
+  - Exactly one of the five is lying.
+  - "Pia: I was third."
+  - "Zak: I was third or fourth."
+  - "Sam: I was third."
+  - "Ned: I was second or fourth."
+  - "Una: I was first or second."
+unknown: Who was first in the race.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Una
+          - Ned
+          - Sam
+          - Pia
+          - It cannot be told
+        check:
+          kind: choice
+          key: Una
+          trap_values:
+            - value: Ned
+              trap: answered-other-question
+              text: Which place did Ned take?
+            - value: Sam
+              trap: rule-unchecked
+              text: Count how many would be lying then.
+            - value: Pia
+              trap: rule-unchecked
+              text: Count how many would be lying then.
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Two quarrel. Now use the other three.
+    simpler_case: A red, a blue and a green boat had a race. No two came in together. Exactly one of three children is lying about it. Ann says that the red boat was second. Ben says that the blue boat was second. Cal says that the green boat was second or third. Which boat was third?
+leading_question: Which two friends cannot both be right?
+techniques:
+  - sure-first
+  - make-a-table
+leak_phrases:
+  - Una was first
+  - Una came first
+  - Una won
+  - the first was Una
+solution:
+  - text: Pia and Sam both say that they were third. Two friends cannot have one place, so one of these two is lying. Only one of the five is lying, so the other one of the two was third, and Zak, Ned and Una all tell the truth. Zak was third or fourth. The third place is taken, so Zak was fourth. Ned was second or fourth. The fourth place is taken, so Ned was second. Una was first or second. The second place is taken, so Una was first. We cannot tell whether Pia or Sam is lying, but that one came fifth, and the first place is sure. Una was first.
+  - picture: pictures/true-and-false-five-runners-one-liar-solution.png
+    alt: "5 people in a row, left to right: Pia, a child; Zak, a child; Sam, a child; Ned, a child; Una, a child. Pia, Zak, Sam, Ned and Una took places 1 to 5 in some order. Exactly one speaker is lying. Pia says: \"I was third.\" Zak says: \"I was third or fourth.\" Sam says: \"I was third.\" Ned says: \"I was second or fourth.\" Una says: \"I was first or second.\""
+    width: 424
+    height: 345
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 3

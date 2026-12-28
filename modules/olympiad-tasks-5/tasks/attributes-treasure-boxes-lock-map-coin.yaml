@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-treasure-boxes-lock-map-coin
+statement:
+  - text: "52 boxes are hidden for a treasure hunt. 8 of the boxes have a lock or a map, but not both. 6 of the boxes have no lock and no map. 43 of all the boxes have a coin. What is the smallest possible number of boxes that have all three things: a lock, a map and a coin?"
+givens:
+  - There are 52 boxes.
+  - "8 boxes have a lock or a map, but not both."
+  - "6 boxes have no lock and no map."
+  - "43 boxes have a coin."
+unknown: The fewest boxes that can have a lock, a map and a coin.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "29"
+          units:
+            - box
+            - boxes
+          trap_values:
+            - value: "38"
+              trap: answered-other-question
+              text: That is the largest number, not the smallest.
+            - value: "23"
+              trap: stopped-early
+              text: Those boxes may miss something.
+            - value: "81"
+              trap: shared-once
+              text: Some boxes are in both of your numbers.
+            - value: "14"
+              trap: stopped-early
+              text: Those boxes miss a lock or a map.
+    simpler_case: There are 13 picnic baskets. 2 of them have bread or cheese, but not both. 1 basket has no bread and no cheese. 9 of all the baskets have an apple. What is the smallest possible number of baskets that have bread, cheese and an apple?
+leading_question: Which boxes do not have both a lock and a map?
+techniques:
+  - count-those-without
+  - draw
+leak_phrases:
+  - "29 boxes"
+  - twenty-nine boxes
+solution:
+  - text: "A box with all three things must have both a lock and a map. 8 + 6 = 14 boxes do not have both, so 52 − 14 = 38 boxes do. 52 − 43 = 9 boxes have no coin. At most these 9 boxes are among the 38, so at least 38 − 9 = 29 boxes have all three things. It can be just 29, when all 9 boxes with no coin have a lock and a map. The picture shows this. So the smallest possible number is 29."
+  - picture: pictures/attributes-treasure-boxes-lock-map-coin-solution.png
+    alt: "A diagram of 3 circles in a box: an orange circle \"lock\", a green circle \"map\" and a yellow circle \"coin\", overlapping so that each two share a part and all three share the middle. In \"lock\" but outside \"map\" and \"coin\": the number 0. In \"map\" but outside \"lock\" and \"coin\": the number 0. In \"coin\" but outside \"lock\" and \"map\": the number 6. In \"lock\" and \"map\" but outside \"coin\": the number 9. In \"lock\" and \"coin\" but outside \"map\": the number 5. In \"map\" and \"coin\" but outside \"lock\": the number 3. In all three circles: the number 29. Outside every circle, in the box: the number 0."
+    width: 367
+    height: 361
+skills:
+  primary:
+    - attributes
+band: grade-5
+difficulty: 3

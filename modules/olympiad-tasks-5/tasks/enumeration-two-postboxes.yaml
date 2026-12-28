@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-two-postboxes
+statement:
+  - text: Signe walks along the streets from her home at A to her friend at B. She has a letter to post on the way. The town has two postboxes, and an envelope marks each of them. Her whole walk must be one of the shortest from A to B, and it must pass a postbox. How many different walks can she choose from?
+  - picture: pictures/enumeration-two-postboxes.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 1) and B at (6, 5). An envelope at (2, 3); an envelope at (4, 2)."
+    width: 384
+    height: 320
+givens:
+  - The whole walk is one of the shortest from A to B.
+  - The walk passes a postbox.
+unknown: How many shortest walks from A to B pass a postbox.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "85"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "32"
+              trap: choices-added
+              text: Each way there has several ways on.
+            - value: "126"
+              trap: ignored-condition
+              text: Some of these walks pass no postbox.
+            - value: "40"
+              trap: missed-case
+              text: She may also use the left postbox.
+            - value: "45"
+              trap: missed-case
+              text: She may also use the right postbox.
+    simpler_case: Oz goes from a hall to a garden through the red room or the blue room, never both. Two doors lead from the hall to the red room, and three from there to the garden. One door leads from the hall to the blue room, and four from there to the garden. In how many different ways can he go?
+leading_question: Can one shortest walk pass both postboxes?
+techniques:
+  - make-a-table
+  - multiply-by-places
+leak_phrases:
+  - "85 walks"
+  - "85 different walks"
+  - eighty-five
+  - "45 + 40"
+solution:
+  - text: "A shortest walk goes only right and down. From one postbox to the other she would have to go up or left, so no shortest walk passes both. That gives two cases to add. Write 1 at each crossing straight right of the start and straight below it. Every other crossing gets the number on its left plus the number above it. This gives 3 ways from A to the left postbox. Start again there: the bottom row to B reads 1, 3, 6, 10, 15, so there are 15 ways on, and 3 × 15 = 45 walks. In the same way 4 ways lead from A to the right postbox. From there the last column down to B reads 1, 3, 6, 10, so there are 10 ways on, and 4 × 10 = 40 walks. 45 + 40 = 85, so Signe can choose from 85 walks. The picture shows one of them."
+  - picture: pictures/enumeration-two-postboxes-solution.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (1, 1) and B at (6, 5). An envelope at (2, 3); an envelope at (4, 2). A route is drawn along the streets through (1, 1), (1, 2), (2, 2), (2, 3), (3, 3), (4, 3), (4, 4), (5, 4), (6, 4), (6, 5)."
+    width: 384
+    height: 320
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 4

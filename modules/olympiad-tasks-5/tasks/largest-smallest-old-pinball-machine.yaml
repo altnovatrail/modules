@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-old-pinball-machine
+statement:
+  - text: Fin finds an old pinball machine at a fair. It takes only the four kinds of coin in the picture, and Fin has plenty of each. One game costs 63. The machine gives nothing back, so he must pay exactly that. What is the smallest number of coins that he can put in?
+  - picture: pictures/largest-smallest-old-pinball-machine.png
+    alt: "Money: 1 yellow coin of 24, 1 yellow coin of 17, 1 yellow coin of 5 and 1 yellow coin of 1."
+    width: 234
+    height: 78
+givens:
+  - One game costs exactly 63
+  - Fin has plenty of each kind of coin
+unknown: The smallest number of coins that make exactly 63.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "5"
+              trap: greedy-coin
+              text: Try it with one large coin fewer.
+            - value: "3"
+              trap: bound-without-example
+              text: Can so few coins make exactly the price?
+            - value: "9"
+              trap: first-found-not-best
+              text: Look for a way with larger coins.
+            - value: "7"
+              trap: first-found-not-best
+              text: That pays it. Can fewer coins do it?
+    simpler_case: Rae makes a paper chain that is exactly 12 centimetres long. She has plenty of strips of 9, 6 and 1 centimetres, and she lays them end to end. What is the smallest number of strips that she can use?
+leading_question: What is the most that two coins can be worth?
+techniques:
+  - bound-then-example
+  - list-in-order
+leak_phrases:
+  - "4 coins"
+  - four coins
+solution:
+  - text: "Two coins are worth 24 + 24 = 48 at most, and that is too little. Now look at three coins, the largest first. 24 + 24 + 24 = 72 and 24 + 24 + 17 = 65 are too much. The next one is 24 + 17 + 17 = 58, and that is too little already. All the other ways with three coins make less. So three coins never make 63, and Fin needs at least four. With 58 only 5 are missing, and there is a coin of 5: 24 + 17 + 17 + 5 = 63. The smallest number is 4 coins."
+  - picture: pictures/largest-smallest-old-pinball-machine-solution.png
+    alt: "Money: 1 yellow coin of 24, 2 yellow coins of 17 and 1 yellow coin of 5."
+    width: 234
+    height: 78
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 3

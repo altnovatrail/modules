@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.tasks.json:
+# edit the source and build again, never this file.
+id: clever-counting-game-that-ends-with-a-win
+statement:
+  - text: Tomo starts a game with no points. He wins 71 points in round 1 and loses 68 in round 2. He wins 65 in round 3 and loses 62 in round 4. He goes on winning and losing by turns, each time 3 points less than in the round before. In the last round he wins 11 points. How many points does he have at the end?
+givens:
+  - Tomo starts with no points.
+  - He wins and loses by turns.
+  - Each number is 3 less than the one before.
+  - In the last round he wins 11 points.
+unknown: How many points Tomo has at the end.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "41"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "861"
+              trap: minus-as-plus
+              text: In some rounds Tomo loses points.
+            - value: "30"
+              trap: middle-unpaired
+              text: Did you count the last round too?
+            - value: "19"
+              trap: minus-as-plus
+              text: Does Tomo win or lose the last round?
+            - value: "38"
+              trap: off-by-one
+              text: Count once more how many pairs there are.
+    simpler_case: A jar is empty. Bea puts in 25 beads and takes out 21, puts in 17 and takes out 13, and then puts in 9. How many beads are in the jar now?
+leading_question: How many rounds does Tomo play?
+techniques:
+  - regroup
+  - look-for-pattern
+leak_phrases:
+  - "41 points"
+  - forty-one
+solution:
+  - text: "Take the rounds two by two: 71 − 68 = 3 and 65 − 62 = 3. A win and the loss after it always leave 3 points. Now count the rounds. From 71 down to 11 is 60, and 60 ÷ 3 = 20 steps, so there are 21 rounds. That makes 10 pairs, and the last round has no partner. The pairs give 10 × 3 = 30 points. The last round adds 11. Tomo has 30 + 11 = 41 points."
+  - picture: pictures/clever-counting-game-that-ends-with-a-win-solution.png
+    alt: "6 things in a row, from left to right: a card \"71\", a card \"68\", a card \"65\", a card \"62\", a card \"59\", a card \"56\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 3

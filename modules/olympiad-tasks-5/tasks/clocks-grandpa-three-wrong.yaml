@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-grandpa-three-wrong
+statement:
+  - text: Grandpa has a green clock, an orange clock and a purple clock. One of them is wrong by 10 minutes, one by 15 minutes and one by 25 minutes. Nobody knows which is which, or whether a clock is fast or slow. The picture shows all three at the same moment. What is the real time?
+  - picture: pictures/clocks-grandpa-three-wrong.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Green: the minute hand points at 11, the hour hand is between 6 and 7. Clock Orange: the minute hand points at 6, the hour hand is halfway between 7 and 8. Clock Purple: the minute hand points at 10, the hour hand is between 6 and 7."
+    width: 376
+    height: 454
+givens:
+  - One clock is wrong by 10 minutes
+  - One clock is wrong by 15 minutes
+  - One clock is wrong by 25 minutes
+unknown: The real time when the three clocks look like this.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7:15"
+          - "7:05"
+          - "6:55"
+          - "6:05"
+          - "6:35"
+        check:
+          kind: choice
+          key: "7:05"
+          trap_values:
+            - value: "7:15"
+              trap: reversed-relation
+              text: Check this time against the green clock too.
+            - value: "6:55"
+              trap: one-mover-only
+              text: None of the three clocks is right.
+            - value: "6:05"
+              trap: past-sixty
+              text: Past a whole hour, the hour changes.
+            - value: "6:35"
+              trap: reversed-relation
+              text: Then the orange clock is too far off.
+    simpler_case: "At the same moment, a toy clock shows 3:00 and a toy watch shows 3:15. The toy clock is wrong by 5 minutes, and the toy watch is wrong by 10 minutes. Nobody knows whether each is fast or slow. What is the real time?"
+leading_question: Which two of the clocks are the furthest apart, and by how many minutes?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "7:05"
+  - "5 past 7"
+  - five past seven
+  - "15 minutes slow"
+solution:
+  - text: "The purple clock shows 6:50 and the orange clock shows 7:30. They are 40 minutes apart. That is more than any clock is wrong, so the purple one is slow and the orange one is fast. The real time lies between them. Two of the errors make 40 only as 15 + 25. If the purple clock were 25 minutes slow, it would be 7:15. Then the green clock, at 6:55, would be 20 minutes wrong, and no clock is. So the purple clock is 15 minutes slow, and 15 minutes after 6:50 it is 7:05. Check: the green clock is 10 minutes slow, and the orange clock is 25 minutes fast. The real time is 7:05."
+  - picture: pictures/clocks-grandpa-three-wrong-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Purple: the minute hand points at 10, the hour hand is between 6 and 7. Clock Green: the minute hand points at 11, the hour hand is between 6 and 7. Clock Real: the minute hand points at 1, the hour hand is between 7 and 8. Clock Orange: the minute hand points at 6, the hour hand is halfway between 7 and 8."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 2

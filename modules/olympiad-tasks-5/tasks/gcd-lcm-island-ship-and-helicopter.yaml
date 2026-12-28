@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-island-ship-and-helicopter
+statement:
+  - text: Visitors leave a small island by ship or by helicopter. The picture shows when the first ones leave. They go on in the same way all day. The keeper of the lighthouse is on watch from 250 minutes to 900 minutes. What leaves at 250 or at 900 minutes counts too. How many times during the watch do a ship and a helicopter leave together?
+  - picture: pictures/gcd-lcm-island-ship-and-helicopter.png
+    alt: "A line of time from 0 to 120 min, marked every 10 min. Rows, from the top: Ship (a ship): leaves at 0 min and then every 50 min; Helicopter (a helicopter): leaves at 0 min and then every 30 min."
+    width: 584
+    height: 150
+givens:
+  - The watch is from 250 to 900 minutes
+  - What leaves at 250 or at 900 minutes counts too
+unknown: How many times a ship and a helicopter leave together during the watch.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "6"
+              trap: answered-other-question
+              text: Was the keeper on watch each time?
+            - value: "150"
+              trap: answered-other-question
+              text: That tells minutes, not how many times.
+            - value: "14"
+              trap: half-checked
+              text: Does a helicopter leave each time too?
+            - value: "4"
+              trap: off-by-one
+              text: Count the first and the last time too.
+    simpler_case: A red lamp lights up every 4 minutes, and a blue lamp lights up every 6 minutes. At 0 minutes both light up together. Mateo looks at the lamps from 20 minutes to 48 minutes. What he sees at 20 or at 48 minutes counts too. How many times does he see both light up together?
+leading_question: Which leaves less often, the ship or the helicopter, and at which minutes does it leave?
+techniques:
+  - factor-tree
+  - count-in-steps
+leak_phrases:
+  - "5 times"
+  - five times
+solution:
+  - text: "A ship leaves every 50 minutes and a helicopter every 30 minutes. Both leave at 0 minutes, so they leave together when 50 and 30 both go into the time. Take both numbers apart: 50 = 2 × 5 × 5 and 30 = 2 × 3 × 5. The shortest product that holds each of them whole is 2 × 3 × 5 × 5 = 150. So they leave together every 150 minutes, and at no time in between. At 0 and at 150 minutes the watch has not begun, for it begins at 250. The first time in the watch is at 150 + 150 = 300 minutes. Count on by 150 from there: 300, 450, 600, 750 and 900. The time at 900 minutes still counts, and the next one, at 1050, is too late. They leave together 5 times during the watch."
+  - picture: pictures/gcd-lcm-island-ship-and-helicopter-solution.png
+    alt: "A line of time from 180 to 300 min, marked every 10 min. Rows, from the top: Ship (a ship): leaves at 200 min and then every 50 min; Helicopter (a helicopter): leaves at 180 min and then every 30 min."
+    width: 584
+    height: 150
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 3

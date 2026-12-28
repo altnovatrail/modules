@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.reference.json:
+# edit the source and build again, never this file.
+id: largest-smallest-beads-in-stacked-boxes
+statement:
+  - text: Ten empty boxes are stacked as in the picture. Pia puts 4, 7, 10 and 12 beads into the four bottom boxes, in any order she likes. Then she fills the other boxes, row by row, by the rule at the top of the picture. What is the smallest number of beads that the top box can get?
+  - picture: pictures/largest-smallest-beads-in-stacked-boxes.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, empty, empty, empty. The 2nd row from the bottom: empty, empty, empty. The 3rd row from the bottom: empty, empty. The top brick: empty. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 390
+    height: 208
+givens:
+  - The bottom boxes get 4, 7, 10 and 12 beads, in any order
+  - Each box above gets as many beads as the two boxes under it together
+unknown: The smallest number of beads that the top box can get.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "55"
+          units:
+            - bead
+            - beads
+          trap_values:
+            - value: "67"
+              trap: first-found-not-best
+              text: Try another order in the bottom row.
+            - value: "33"
+              trap: stopped-early
+              text: Some bottom boxes count more than once.
+            - value: "77"
+              trap: ignored-condition
+              text: Pia wants few beads in the top box.
+            - value: "61"
+              trap: first-found-not-best
+              text: Which bottom numbers are best in the middle?
+    simpler_case: Nur lays three cards with the numbers 2, 5 and 6 in a row, in any order she likes. She adds the left card and the middle card. She adds the middle card and the right card. Then she adds these two sums together. What is the smallest result that she can get?
+leading_question: Into how many boxes of the second row does each bottom box go?
+techniques:
+  - bound-then-example
+  - try
+leak_phrases:
+  - "55 beads"
+  - fifty-five
+solution:
+  - text: "See how often each bottom box counts at the top. The second row adds neighbours, so an outer bottom box goes into one box there and a middle one into two. In the third row, the left box holds the first bottom box once, the second twice and the third once. The right box holds the second once, the third twice and the fourth once. The top adds these two: the outer boxes count 1 time each, and the middle ones 2 + 1 = 3 times each. So the top box gets the fewest beads when the two smallest numbers stand in the middle, for these count most often. Any other two in the middle make the top larger. That gives 10 + 3 × 4 + 3 × 7 + 12 = 10 + 12 + 21 + 12 = 55. Check, row by row: 10, 4, 7, 12, then 14, 11, 19, then 25, 30, then 55. The smallest number is 55 beads."
+  - picture: pictures/largest-smallest-beads-in-stacked-boxes-solution.png
+    alt: "A wall of 10 bricks in 4 rows, from 4 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 10, 4 on yellow, 7 on yellow, 12. The 2nd row from the bottom: 14, 11, 19. The 3rd row from the bottom: 25, 30. The top brick: 55 on yellow. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 390
+    height: 208
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 3

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-glue-on-the-bead-list
+statement:
+  - text: "A machine makes bracelets with 11 beads on each. It has used 64 7★5 beads, and no beads are left over. A drop of glue hides the digit at the star. To test this number for 11, add every second digit, starting with the first. Then add the other two digits. This number can be shared equally by 11 only when the two sums are the same, or when one is 11 more. Which digit is under the glue?"
+givens:
+  - "The number of beads is 64 7★5."
+  - Every bracelet has 11 beads.
+  - For 11, the two sums are the same, or one is 11 more.
+unknown: The digit under the glue.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          trap_values:
+            - value: "7"
+              trap: stopped-early
+              text: This is a sum on the way.
+            - value: "5"
+              trap: answered-other-question
+              text: This digit fits sharing by another number.
+            - value: "9"
+              trap: missed-case
+              text: The two sums need not be equal.
+            - value: "4"
+              trap: wrong-part
+              text: Which digits belong to each sum?
+    simpler_case: "Tess lays shells in 11 equal rows. The number of shells is 7★6, and the star hides one digit. For 11, add the first digit and the third. This sum and the middle digit must be equal or 11 apart. Which digit does the star hide?"
+leading_question: To which of the two sums does the hidden digit belong?
+techniques:
+  - add-the-digits
+  - try
+leak_phrases:
+  - the digit is 3
+  - "64 735"
+  - it is a three
+solution:
+  - text: "The first, the third and the fifth digit make 6 + 7 + 5 = 18. The other two digits are 4 and the hidden one. Their sum is at least 4 and at most 4 + 9 = 13, so it cannot be 18. Then it must be 11 less than 18, and 18 − 11 = 7. The hidden digit is 7 − 4 = 3. Check: 64 735 = 11 × 5885. The digit under the glue is 3."
+  - picture: pictures/divisibility-glue-on-the-bead-list-solution.png
+    alt: A row of 5 cards, left to right worth 6, 4, 7, 3 and 5. Every card lies face up.
+    width: 374
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 2

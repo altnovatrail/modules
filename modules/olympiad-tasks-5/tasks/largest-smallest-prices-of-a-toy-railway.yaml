@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-prices-of-a-toy-railway
+statement:
+  - text: Owen builds a ticket machine for his toy railway. It takes only the three kinds of coin in the picture, and his friends have plenty of each. The machine gives nothing back, so every ticket must be paid exactly. All the prices are whole numbers. Some prices can never be paid with these coins. What is the largest of those prices?
+  - picture: pictures/largest-smallest-prices-of-a-toy-railway.png
+    alt: "Money: 1 yellow coin of 7, 1 yellow coin of 9 and 1 yellow coin of 13."
+    width: 182
+    height: 78
+givens:
+  - The machine takes only the three kinds of coin in the picture
+  - There are plenty of coins of each kind
+  - Every price is paid exactly
+unknown: The largest price that coins of 7, 9 and 13 cannot make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "24"
+          trap_values:
+            - value: "19"
+              trap: first-found-not-best
+              text: True, but is there a larger one?
+            - value: "27"
+              trap: greedy-coin
+              text: Try it without the largest coin.
+            - value: "47"
+              trap: ignored-condition
+              text: Did you use all three kinds?
+            - value: "17"
+              trap: first-found-not-best
+              text: Go on with the prices after this one.
+    simpler_case: Kai has plenty of sticks of 3 and 5 centimetres. He lays them end to end in one straight line. What is the largest whole number of centimetres that such a line cannot have?
+leading_question: Which of the prices 14, 15 and 16 can be paid exactly?
+techniques:
+  - list-in-order
+  - bound-then-example
+leak_phrases:
+  - "24"
+  - twenty-four
+solution:
+  - text: "First see that 24 cannot be paid. With a coin of 13, 11 are left, and no coins of 7 and 9 make 11. Without it, take two coins of 9, and 6 are left, too few for a 7. With one coin of 9, 15 are left, but coins of 7 make 14 or 21. With coins of 7 alone you get 21 or 28. So 24 cannot be paid. Now look at the next seven prices: 25 = 7 + 9 + 9, 26 = 13 + 13, 27 = 9 + 9 + 9, 28 = 7 + 7 + 7 + 7, 29 = 7 + 9 + 13, 30 = 7 + 7 + 7 + 9 and 31 = 9 + 9 + 13. All seven can be paid. Add one coin of 7 to each, and you get the seven prices from 32 to 38. Another coin of 7 gives the next seven, and so on without end. So every price above 24 can be paid. The largest price that cannot be paid is 24."
+  - picture: pictures/largest-smallest-prices-of-a-toy-railway-solution.png
+    alt: "25: 1 yellow coin of 7 and 2 yellow coins of 9. 26: 2 yellow coins of 13. 27: 3 yellow coins of 9."
+    width: 490
+    height: 112
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 5

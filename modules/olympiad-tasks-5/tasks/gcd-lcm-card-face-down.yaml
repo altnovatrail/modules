@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-card-face-down
+statement:
+  - text: Noa writes two numbers on two cards. One card shows 84, and the other card lies face down. The largest number that both numbers can be shared by equally is 12. The first number that both of them go into is 420. What number is on the card that lies face down?
+givens:
+  - One number is 84
+  - The largest number both can be shared by is 12
+  - The first number both go into is 420
+unknown: The number on the card that lies face down.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "60"
+          trap_values:
+            - value: "35"
+              trap: wrong-operation
+              text: Can this number be shared by twelve?
+            - value: "72"
+              trap: half-checked
+              text: Look again at the first shared multiple.
+            - value: "140"
+              trap: half-checked
+              text: Can they both be shared by more?
+            - value: "336"
+              trap: wrong-operation
+              text: Taking away does not help here.
+    simpler_case: Cal thinks of two numbers, and one of them is 10. The largest number that both can be shared by equally is 5. The first number that both of them go into is 30. What is Cal's other number?
+leading_question: What does the clue about 12 tell you about the hidden number?
+techniques:
+  - factor-tree
+leak_phrases:
+  - is 60
+  - sixty
+solution:
+  - text: "Both numbers can be shared by 12, so each of them is 12 times something. 84 = 12 × 7. Call the other number 12 × n. The numbers 7 and n share only 1, or both numbers could be shared by more than 12. So the first number both go into is 12 × 7 × n, and that is 84 × n. It is 420, and 420 ÷ 84 = 5, so n is 5. The other number is 12 × 5 = 60. Check: 84 = 2 × 2 × 3 × 7 and 60 = 2 × 2 × 3 × 5. Both hold 2 × 2 × 3 = 12, and the shortest product that holds each of them whole is 2 × 2 × 3 × 5 × 7 = 420. The number on the card is 60."
+  - picture: pictures/gcd-lcm-card-face-down-solution.png
+    alt: "A tree diagram growing down from \"420\" at the top; lines join each node to the nodes below it. Below \"420\": \"84\", \"5\". Below \"84\": \"12\", \"7\". Below \"12\": \"4\", \"3\". Below \"4\": \"2\", \"2\"."
+    width: 292
+    height: 354
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 4

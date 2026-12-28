@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-basket-of-potatoes-kilograms
+statement:
+  - text: Obi sells potatoes. He has a balance and one of each weight in the picture, marked in kilograms. The basket of potatoes always goes on the left pan. The weights may go on the right pan, and also next to the basket. The pans must come out level. Obi tries a basket of 1 kilogram, then 2 kilograms, then 3 kilograms, and so on. What is the smallest number of kilograms that he cannot weigh?
+  - picture: pictures/weighings-basket-of-potatoes-kilograms.png
+    alt: "A balance with 3 weights, each marked in kilograms: on the left pan, nothing; on the right pan, nothing; beside the balance, weights of 1 kg, 4 kg and 6 kg. The pans are level."
+    width: 332
+    height: 258
+givens:
+  - one of each weight
+  - weights may stand on both pans
+  - the pans must be level
+unknown: The smallest whole number of kilograms that the weights cannot weigh.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - kilogram
+            - kilograms
+            - kg
+          trap_values:
+            - value: "2"
+              trap: missed-case
+              text: A weight may stand next to the basket.
+            - value: "12"
+              trap: first-found-not-best
+              text: Look for a smaller one before that.
+            - value: "7"
+              trap: stopped-early
+              text: Two weights may stand on one pan together.
+            - value: "3"
+              trap: missed-case
+              text: Weights can work on both pans at once.
+    simpler_case: Lio has two weights, 2 kg and 3 kg. He weighs bags of rice, and a weight may also stand next to the bag. He tries 1 kg, then 2 kg, and so on. What is the smallest whole number of kilograms that he cannot weigh?
+leading_question: What does a weight do when it stands on the left pan, next to the basket?
+techniques:
+  - make-a-table
+  - list-in-order
+leak_phrases:
+  - eight
+  - "8 kg"
+  - "8 kilograms"
+solution:
+  - text: "A weight on the right is added, and a weight next to the basket is taken away. The weights give 1, then 6 − 4 = 2, 4 − 1 = 3, then 4, 4 + 1 = 5, then 6, and 6 + 1 = 7. Now look at 8. Without the 6 kg weight the most is 4 + 1 = 5. With 6 and 1 on the right it is 7. If 4 stands on the right with 6, that makes 10, and the 1 kg weight changes it only to 9 or 11. So 8 kg cannot be weighed, and every smaller number can. The answer is 8."
+  - picture: pictures/weighings-basket-of-potatoes-kilograms-solution.png
+    alt: "A balance with 3 weights, each marked in kilograms: on the left pan, a basket with a label reading 9 kg and a weight of 1 kg; on the right pan, weights of 4 kg and 6 kg; nothing beside the balance. The pans are level."
+    width: 332
+    height: 186
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 2

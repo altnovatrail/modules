@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-statues-at-night
+statement:
+  - text: Five statues in a garden talk at night. Each of them is a knight or a liar. A knight always tells the truth, and a liar always lies. Max says that exactly two of the five are liars. Kai says that Lin is a liar. Oz says that Max is a liar, or Kai is a knight, or both. Lin says that Kai is a liar. Nia says that exactly three of the five are liars. Which statues are liars?
+givens:
+  - Each statue is a knight or a liar.
+  - "Max: exactly two of the five are liars."
+  - "Kai: Lin is a liar."
+  - "Oz: Max is a liar, or Kai is a knight, or both."
+  - "Lin: Kai is a liar."
+  - "Nia: exactly three of the five are liars."
+unknown: Which of the five statues are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Kai and Nia
+          - Max, Kai and Oz
+          - Max, Lin and Nia
+          - Oz and Nia
+          - Lin and Nia
+        check:
+          kind: choice
+          key: Lin and Nia
+          trap_values:
+            - value: Kai and Nia
+              trap: rule-unchecked
+              text: Would what Oz says be true then?
+            - value: Max, Kai and Oz
+              trap: answered-other-question
+              text: The question asks who lies. Look again.
+            - value: Max, Lin and Nia
+              trap: rule-unchecked
+              text: Count the liars. What does Nia say?
+            - value: Oz and Nia
+              trap: and-for-or
+              text: One true part is enough for Oz.
+    simpler_case: Ann, Ben and Cal play a game. Each of them always tells the truth or always lies. Ann says that all three of them are liars. Ben says that exactly two of them are liars. Cal says that Ben is a liar. Who are the liars?
+leading_question: Max and Nia each name a number of liars. Can both of them be right?
+techniques:
+  - suppose-and-check
+  - sure-first
+  - make-a-table
+leak_phrases:
+  - Lin and Nia
+  - Nia and Lin
+  - Lin is the liar
+  - Nia is a liar
+  - Max, Kai and Oz are knights
+  - Max is a knight
+solution:
+  - text: "Kai and Lin each call the other a liar, so exactly one of these two is a liar. Now suppose Max is a liar. Then the first part of Oz's words is true, so Oz is a knight. So far there are two liars: Max and one of Kai and Lin. Only Nia is left. If Nia is a knight, there are exactly two liars, and Max is right after all. If Nia is a liar, there are exactly three liars, and Nia is right after all. Neither can be. So Max is a knight, and there are exactly two liars. Nia says three, so Nia is a liar. The other liar is Kai or Lin, so Oz is a knight and his words are true. Max is no liar, so the other part must be true: Kai is a knight. Then Lin is a liar. The liars are Lin and Nia."
+  - picture: pictures/true-and-false-statues-at-night-solution.png
+    alt: "5 people in a row, left to right: Max, a child; Kai, a child; Oz, a child; Lin, a child; Nia, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Max says: \"Exactly 2 of us are liars.\" Kai says: \"Lin is a liar.\" Oz says: \"Max is a liar, or Kai is a knight.\" Lin says: \"Kai is a liar.\" Nia says: \"Exactly 3 of us are liars.\""
+    width: 424
+    height: 325
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 4

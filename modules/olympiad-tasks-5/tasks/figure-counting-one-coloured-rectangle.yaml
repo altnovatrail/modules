@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-one-coloured-rectangle
+statement:
+  - text: Ines has a small sheet of squared paper. One of its squares is green already. She will draw round one rectangle along the lines. The green square must be in it, alone or with other squares. A square is a rectangle too. Rectangles of the same size in different places are different. How many rectangles can she choose from?
+  - picture: pictures/figure-counting-one-coloured-rectangle.png
+    alt: "A grid of 5 rows and 6 columns. Row 1 from the left: empty, empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, empty, empty, empty. Row 4 from the left: empty, empty, empty, empty, green, empty. Row 5 from the left: empty, empty, empty, empty, empty, empty. Coloured cells: 1 green; 29 not coloured."
+    width: 415
+    height: 351
+unknown: How many rectangles of every size hold the green square.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "80"
+          units:
+            - rectangle
+            - rectangles
+          trap_values:
+            - value: "315"
+              trap: wrong-shape
+              text: The green square must be in the rectangle.
+            - value: "79"
+              trap: missed-case
+              text: She can draw round the whole sheet too.
+            - value: "18"
+              trap: missed-case
+              text: Each height goes with every width.
+            - value: "65"
+              trap: kind-too-narrow
+              text: Squares are rectangles too, so count them.
+    simpler_case: A tray holds 2 rows of 3 square cakes. Only the middle cake of the top row is pink. A square is a rectangle too. How many rectangles of whole cakes hold the pink cake?
+leading_question: "Choose one large rectangle with the green square in it: on which lines do its four edges lie?"
+techniques:
+  - two-lines-each-way
+  - point
+leak_phrases:
+  - "80 rectangles"
+  - eighty rectangles
+  - eighty
+solution:
+  - text: "A rectangle is made by its four edges, so ask on which lines each edge can lie. The top edge must lie above the green square or along its top: 4 level lines. The bottom edge must lie along its bottom or lower: 2 level lines. Each top edge goes with each bottom edge: 4 × 2 = 8 choices. In the same way there are 5 upright lines for the left edge and 2 for the right edge: 5 × 2 = 10 choices. Each choice of top and bottom goes with each choice of left and right: 8 × 10 = 80. Ines can choose from 80 rectangles."
+  - picture: pictures/figure-counting-one-coloured-rectangle-solution.png
+    alt: "A grid of 5 rows and 6 columns. Row 1 from the left: empty, empty, empty, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, empty, empty. Row 3 from the left: empty, empty, empty, orange, orange, empty. Row 4 from the left: empty, empty, empty, orange, green, empty. Row 5 from the left: empty, empty, empty, orange, orange, empty. Coloured cells: 5 orange, 1 green; 24 not coloured."
+    width: 415
+    height: 351
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 3

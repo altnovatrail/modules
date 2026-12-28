@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-toy-train-yellow-wagon
+statement:
+  - text: "Bruno, Ilya, Jada and Mila load one wagon each of a toy train. The four wagons are blue, green, white and yellow, one behind another. Each carries one toy: a drum, a football, a robot or a teddy bear. The blue wagon is just in front of the teddy bear. The blue wagon is just in front of the yellow wagon too. The green wagon is next to the teddy bear. Jada's wagon is somewhere in front of the teddy bear. The football is just in front of Ilya's wagon. Mila's wagon is just in front of the robot. Mila's wagon is not green. Who loads the yellow wagon?"
+givens:
+  - The blue wagon is just in front of the teddy bear
+  - The blue wagon is just in front of the yellow wagon too
+  - The green wagon is next to the teddy bear
+  - Jada's wagon is somewhere in front of the teddy bear
+  - The football is just in front of Ilya's wagon
+  - Mila's wagon is just in front of the robot
+  - Mila's wagon is not green
+unknown: The friend who loads the yellow wagon.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bruno
+          - Ilya
+          - Jada
+          - It cannot be told
+          - Mila
+        check:
+          kind: choice
+          key: Mila
+          trap_values:
+            - value: Bruno
+              trap: reversed-relation
+              text: Is the teddy bear behind the blue wagon?
+            - value: Ilya
+              trap: ignored-condition
+              text: Which wagon may Mila not have?
+            - value: Jada
+              trap: one-clue-only
+              text: Is Jada in front of the teddy bear?
+            - value: It cannot be told
+              trap: tables-not-joined
+              text: Put the names beside the colours.
+    simpler_case: Abi, Cy and Gus walk one behind another. Their caps are black, grey and pink. The grey cap is just in front of the pink cap. The grey cap is just in front of Gus too. What colour is Gus's cap?
+leading_question: Which two clues name the blue wagon?
+techniques:
+  - suppose-and-check
+  - chain
+  - make-a-table
+leak_phrases:
+  - Mila loads the yellow
+  - Mila's wagon is yellow
+  - the yellow wagon is Mila's
+  - Mila has the third wagon
+solution:
+  - text: "The blue wagon is just in front of the teddy bear and just in front of the yellow wagon. So the teddy bear is in the yellow wagon. The green wagon is next to it, but the blue one is just in front of it, so the green one is just behind it. Blue, yellow and green run one behind another: first, second and third, or second, third and fourth. Suppose blue is first. Then the teddy bear is second, and Jada, in front of it, is first. Green is third, so Mila is not third. The robot is just behind Mila, so she is not fourth. She is second, and the robot is third. Ilya is third or fourth, with the football just in front of him. The second wagon has the teddy bear and the third has the robot, so there is no place for the football. This cannot be. So white is first, blue is second, yellow is third and green is fourth. Mila does not have the green wagon, so she is first, second or third. The robot is just behind her, and the third wagon has the teddy bear, so she is not second. Suppose she is first. Then the robot is second, and the football is first or fourth. It is just in front of Ilya, so it is first and Ilya is second. But Jada is in front of the teddy bear, so she needs the first or the second wagon too. This cannot be. So Mila has the third wagon, and it is yellow."
+  - picture: pictures/ordering-toy-train-yellow-wagon-solution.png
+    alt: "Three tables, each of 4 rows and 4 columns. The rows of each are named on the left, from the top: Bruno, Ilya, Jada, Mila. Above the columns of the first table, from the left: a drum, a football, a robot, a teddy bear. Above the columns of the second table, from the left: blue, green, white, yellow. Above the columns of the third table, from the left: first, second, third, fourth. Bruno's row, from the left: in the first table a cross, a cross, a tick, a cross; in the second table a cross, a tick, a cross, a cross; in the third table a cross, a cross, a cross, a tick. Ilya's row, from the left: in the first table a tick, a cross, a cross, a cross; in the second table a tick, a cross, a cross, a cross; in the third table a cross, a tick, a cross, a cross. Jada's row, from the left: in the first table a cross, a tick, a cross, a cross; in the second table a cross, a cross, a tick, a cross; in the third table a tick, a cross, a cross, a cross. Mila's row, from the left: in the first table a cross, a cross, a cross, a tick; in the second table a cross, a cross, a cross, a tick; in the third table a cross, a cross, a tick, a cross."
+    width: 279
+    height: 745
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 5

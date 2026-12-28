@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-sheet-of-stamps
+statement:
+  - text: Ravi has a sheet of square stamps. He may cut out one piece of it along the lines. The piece must be a rectangle, and a square is a rectangle too. It can be one stamp, several stamps or the whole sheet. Pieces from different places are different. How many pieces can he choose from?
+  - picture: pictures/figure-counting-sheet-of-stamps.png
+    alt: A grid of 2 rows and 6 columns. Every cell is empty.
+    width: 415
+    height: 159
+unknown: How many rectangles of every size there are on the sheet.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "63"
+          units:
+            - piece
+            - pieces
+          trap_values:
+            - value: "12"
+              trap: only-small
+              text: A piece can hold several stamps.
+            - value: "126"
+              trap: pairs-not-halved
+              text: Two lines make one pair, not two.
+            - value: "62"
+              trap: missed-case
+              text: The whole sheet is a piece too.
+            - value: "46"
+              trap: kind-too-narrow
+              text: Square pieces count too.
+    simpler_case: A paint box has 2 rows of 3 square paints. A square is a rectangle too. How many rectangles of every size do the paints make?
+leading_question: "Choose a piece of several stamps: on which lines of the sheet do its four edges lie?"
+techniques:
+  - two-lines-each-way
+  - point
+leak_phrases:
+  - "63 pieces"
+  - sixty-three pieces
+  - sixty-three
+solution:
+  - text: "The top and bottom edges of a piece lie on two level lines, its left and right edges on two upright lines. There are 3 level lines: 3 × 2 ÷ 2 = 3 pairs. There are 7 upright lines: 7 × 6 ÷ 2 = 21 pairs. Each pair of level lines goes with each pair of upright lines and makes one piece. 3 × 21 = 63. Ravi can choose from 63 pieces."
+  - picture: pictures/figure-counting-sheet-of-stamps-solution.png
+    alt: "A grid of 2 rows and 6 columns. Row 1 from the left: empty, empty, orange, orange, orange, empty. Row 2 from the left: empty, empty, orange, orange, orange, empty. Coloured cells: 6 orange; 6 not coloured."
+    width: 415
+    height: 159
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 2

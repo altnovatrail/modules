@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-memory-game-sure-of-the-final
+statement:
+  - text: Four teams play a memory game. Each team plays every other team once. The winner of a match gets 2 points, and the loser gets nothing. After a draw each team gets 1 point. The two teams with the most points go to the final. If too many teams have equal points, a spinner picks which of them go, so they cannot be sure. What is the smallest number of points that makes a team sure of the final, whatever the other results are?
+givens:
+  - "4 teams, each two meet once"
+  - "2 points for a win, 1 point each for a draw"
+  - The best 2 go to the final
+  - "Too many teams level: a spinner picks"
+unknown: The smallest number of points that is sure to be enough for the final.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: That can be enough, but not always.
+            - value: "4"
+              trap: one-clue-only
+              text: Could three teams have that many?
+            - value: "6"
+              trap: one-clue-only
+              text: A team need not win every match.
+            - value: "8"
+              trap: with-itself
+              text: No team plays against itself.
+    simpler_case: Three rabbits have a hopping cup. Each rabbit hops once against every other rabbit. The winner gets 20 carrots, and after a draw each gets 10 carrots. The two rabbits with the most carrots go on. If too many rabbits have equal carrots, a coin decides. What is the smallest number of carrots that makes a rabbit sure to go on without the coin?
+leading_question: How many teams must be level with a team or above it before its place is not sure?
+techniques:
+  - points-of-all
+  - make-a-table
+leak_phrases:
+  - "5 points"
+  - five points
+  - "12 points"
+  - twelve
+solution:
+  - text: "There are 4 × 3 ÷ 2 = 6 matches, and each gives 2 points. So all four teams have 6 × 2 = 12 points together. Are 4 points enough? No. The picture shows a table where A, B and C all beat D, and each of them wins once and loses once against the other two. Then three teams have 4 points for two places, and the spinner must pick. Are 5 points enough? A team with 5 points misses the final only if two other teams have 5 points or more. Then the three teams would have at least 3 × 5 = 15 points. But there are only 12. So a team with 5 points is always sure of the final. The smallest number is 5. In the picture W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-memory-game-sure-of-the-final-solution.png
+    alt: "A round-robin table of four teams, A, B, C and D: each team played each other team once. A win gives 2 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: W against B, L against C and W against D. Row B: L against A, W against C and W against D. Row C: W against A, L against B and W against D. Row D: L against A, L against B and L against C. The column of points: A 4, B 4, C 4 and D 0."
+    width: 380
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 4

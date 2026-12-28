@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.reference.json:
+# edit the source and build again, never this file.
+id: tournaments-quiz-league-in-autumn-and-spring
+statement:
+  - text: Six classes play a quiz league. Each class meets every other class twice, once in autumn and once in spring. The winner of a match takes 3 points and the other class takes none. After a draw both classes take 1 point. Now the league is over, and the six classes have 78 points together. How many matches ended in a draw?
+givens:
+  - "6 classes, each two meet twice"
+  - "3 points for a win, 1 point each for a draw, none for a loss"
+  - "78 points together"
+unknown: The number of matches that ended in a draw.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - match
+            - matches
+          trap_values:
+            - value: "4"
+              trap: one-clue-only
+              text: A draw brings points to both classes too.
+            - value: "6"
+              trap: double-count
+              text: One draw is one match for both classes.
+            - value: "48"
+              trap: with-itself
+              text: A class never plays against itself.
+            - value: "18"
+              trap: answered-other-question
+              text: Those are the matches with a winner.
+    simpler_case: Three robots play table tennis. Each robot plays every other robot once. A win gives 3 points, a draw gives 1 point to each robot, and a loss gives nothing. At the end the three have 8 points together. How many games were drawn?
+leading_question: How many points do the two classes of one match get together? Is it always the same?
+techniques:
+  - points-of-all
+  - suppose-all
+leak_phrases:
+  - "12 draws"
+  - "12 matches"
+  - twelve
+  - "90 points"
+solution:
+  - text: "Each class plays the 5 others twice, so it has 10 matches. Each match has two classes: 6 × 10 ÷ 2 = 30 matches. Suppose that every match had a winner. Then the classes would have 30 × 3 = 90 points. A draw gives 1 + 1 = 2 points in place of 3, so each draw takes 1 point off. There are 90 − 78 = 12 points fewer, so 12 matches ended in a draw. The picture shows the same in a small league, where four classes meet once each: 6 matches with 1 draw give 18 − 1 = 17 points. There W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-quiz-league-in-autumn-and-spring-solution.png
+    alt: "A round-robin table of four teams, A, B, C and D: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: W against B, D against C and W against D. Row B: L against A, W against C and L against D. Row C: D against A, L against B and W against D. Row D: L against A, W against B and L against C. The column of points: A 7, B 3, C 4 and D 3."
+    width: 380
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

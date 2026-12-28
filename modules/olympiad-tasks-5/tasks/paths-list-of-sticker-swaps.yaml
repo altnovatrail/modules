@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-list-of-sticker-swaps
+statement:
+  - text: Six children swapped stickers. No two of them swapped with each other more than once. At the end each child wrote down with how many of the others he or she had swapped. The six numbers were put in a list, the largest first. Only one of these lists can be right. Which one?
+givens:
+  - Six children swapped stickers
+  - No two of them swapped with each other twice
+  - Each wrote down with how many others
+unknown: The list that can be right.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4, 3, 3, 2, 2, 2"
+          - "5, 4, 3, 3, 2, 2"
+          - "6, 4, 3, 3, 2, 2"
+          - "5, 5, 3, 2, 2, 1"
+          - "3, 3, 3, 2, 2, 2"
+        check:
+          kind: choice
+          key: "4, 3, 3, 2, 2, 2"
+          trap_values:
+            - value: "5, 4, 3, 3, 2, 2"
+              trap: odd-for-even
+              text: Add up all the numbers of the list.
+            - value: "6, 4, 3, 3, 2, 2"
+              trap: ignored-condition
+              text: How many others are there for one child?
+            - value: "5, 5, 3, 2, 2, 1"
+              trap: missed-case
+              text: Two children here swapped with everybody.
+            - value: "3, 3, 3, 2, 2, 2"
+              trap: odd-for-even
+              text: Each swap is written down by two children.
+    simpler_case: Four mice touch noses, always two at a time, and never the same two again. Then each mouse says with how many others it touched noses. Three of them say 2, 2 and 1. The fourth mouse says either 2 or 3. Which of the two is true?
+leading_question: With how many of the others can one child swap at most?
+techniques:
+  - odd-or-even
+  - count-the-lines
+  - draw
+leak_phrases:
+  - sum is 16
+solution:
+  - text: "Each child had only 5 others to swap with, so a 6 cannot stand in the list. That rules out 6, 4, 3, 3, 2, 2. Each swap was written down by two children, so it adds 2 to the sum of the list. So the sum must be even. But 5 + 4 + 3 + 3 + 2 + 2 = 19 and 3 + 3 + 3 + 2 + 2 + 2 = 15, so these two lists are out. In 5, 5, 3, 2, 2, 1 two children swapped with everybody. Then every other child swapped at least twice, and nobody can have a 1. Only one list is left, and it can be right: the picture shows it. Its lines are the swaps, and 4, 3, 3, 2, 2 and 2 lines meet at A, B, C, D, E and F. The right list is 4, 3, 3, 2, 2, 2."
+  - picture: pictures/paths-list-of-sticker-swaps-solution.png
+    alt: "6 points: A, B, C, D, E and F. 8 lines: between A and B; between A and C; between A and D; between A and E; between B and C; between B and F; between C and F; between D and E."
+    width: 574
+    height: 324
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 3

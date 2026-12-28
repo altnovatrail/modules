@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-chestnuts-in-five-villages
+statement:
+  - text: "In each of five villages, 9 children gather chestnuts. Each village writes down one sum: the chestnuts from the morning plus the chestnuts from the afternoon. In only one village can the 9 children share all their chestnuts equally. Which of these sums comes from this village?"
+givens:
+  - Each village has 9 children.
+  - A sum adds the morning and the afternoon.
+unknown: The sum that 9 children can share equally.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5209 + 19"
+          - "4500 + 64"
+          - "2700 + 81"
+          - "2419 + 39"
+          - "3410 + 72"
+        check:
+          kind: choice
+          key: "2700 + 81"
+          trap_values:
+            - value: "5209 + 19"
+              trap: ones-digit-decides
+              text: The last digit does not settle this.
+            - value: "4500 + 64"
+              trap: one-clue-only
+              text: Now test the second number too.
+            - value: "2419 + 39"
+              trap: ones-digit-decides
+              text: Look at more than the last digits.
+            - value: "3410 + 72"
+              trap: one-clue-only
+              text: Now test the first number too.
+    simpler_case: "Sid has 450 + 17 buttons, and Tara has 360 + 27 buttons. One of them can put all the buttons into 9 bags, the same number in each bag. Who is it?"
+leading_question: How can you test a number for 9 by its digits?
+techniques:
+  - add-the-digits
+leak_phrases:
+  - "2700 + 81 can"
+  - "2781"
+  - twenty-seven hundred
+solution:
+  - text: "A sum can be shared equally by 9 when each of its parts can. 2700 = 9 × 300 and 81 = 9 × 9, so 2700 + 81 can. In 4500 + 64, 4500 can, but 64 is 1 more than 9 × 7. In 3410 + 72, 72 can, but the digits of 3410 add up to 8. When one part can and the other cannot, the sum cannot. In 5209 + 19 and 2419 + 39 no part can, so add them up. 5209 + 19 = 5228, and its digits add up to 17. 2419 + 39 = 2458, and its digits add up to 19. 9 can share neither 17 nor 19. The sum from this village is 2700 + 81."
+  - picture: pictures/divisibility-chestnuts-in-five-villages-solution.png
+    alt: A row of 4 cards, left to right worth 2, 7, 8 and 1. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 2

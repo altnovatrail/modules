@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-oven-starts-itself
+statement:
+  - text: "An old clock starts a bread oven by itself when the clock shows 5:20. But this clock gains 6 minutes each hour. The baker wants the oven to start when it is really 5:20 in the morning. She sets the clock in the evening, when it is really 9:20. What must the clock show then?"
+givens:
+  - The clock gains 6 minutes each hour
+  - "It must be right at 5:20 in the morning"
+  - "It is really 9:20 in the evening when she sets it"
+unknown: The time the oven clock must show in the evening.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "9:32"
+          - "10:08"
+          - "4:32"
+          - "8:56"
+          - "8:32"
+        check:
+          kind: choice
+          key: "8:32"
+          trap_values:
+            - value: "9:32"
+              trap: past-sixty
+              text: Back past the whole hour, the hour changes.
+            - value: "10:08"
+              trap: reversed-relation
+              text: This clock runs ahead by itself.
+            - value: "4:32"
+              trap: now-for-then
+              text: She sets the clock in the evening.
+            - value: "8:56"
+              trap: past-twelve
+              text: Count the hours on through midnight.
+    simpler_case: "A toy clock gains 5 minutes each hour. Rosa wants it to be right at 3:00 this afternoon. She sets it when it is really 1:00. What must the toy clock show then?"
+leading_question: How many hours does the clock run from the evening until the oven starts?
+techniques:
+  - work-backwards
+  - through-the-hour
+leak_phrases:
+  - "8:32"
+  - "48 minutes"
+  - "28 minutes to 9"
+solution:
+  - text: "From 9:20 in the evening to midnight it is 2 hours 40 minutes, and from midnight to 5:20 it is 5 hours 20 minutes. That is 8 hours in all. The clock gains 6 minutes in each of them: 8 × 6 = 48 minutes. So in the evening it must be 48 minutes behind the real time. 20 minutes before 9:20 it is 9:00, and 48 − 20 = 28. 28 minutes before 9:00 it is 8:32. The clock must show 8:32."
+  - picture: pictures/clocks-oven-starts-itself-solution.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Real: the minute hand points at 4, the hour hand is between 9 and 10. Clock Oven: the minute hand points between 6 and 7, at minute 32, the hour hand is between 8 and 9."
+    width: 376
+    height: 236
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

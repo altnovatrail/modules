@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-young-elephant-on-scales
+statement:
+  - text: "A young elephant steps on the scales at a zoo. The screen shows a whole number of kilograms, and it has three digits. The keeper adds up the three digits. \"How funny!\" she says. \"The elephant weighs exactly 15 times as many kilograms as this sum.\" How many kilograms does the elephant weigh?"
+givens:
+  - The number of kilograms has three digits.
+  - It is exactly 15 times the sum of its digits.
+unknown: How many kilograms the elephant weighs.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "135"
+          units:
+            - kilogram
+            - kilograms
+            - kg
+          trap_values:
+            - value: "153"
+              trap: swapped-digits
+              text: Look at the tens and the ones again.
+            - value: "9"
+              trap: answered-other-question
+              text: That is only the sum of the digits.
+            - value: "165"
+              trap: ignored-condition
+              text: Add up the digits of this number.
+            - value: "150"
+              trap: ignored-condition
+              text: How large is the sum of its digits?
+    simpler_case: A sack of flour weighs a two-digit number of kilograms. This number is exactly 5 times the sum of its two digits. How many kilograms does the sack weigh?
+leading_question: Call the three digits A, B and C. What is each of them worth in the number?
+techniques:
+  - split-tens-ones
+  - list-in-order
+leak_phrases:
+  - "135"
+  - one hundred and thirty-five
+  - "1, 3 and 5"
+solution:
+  - text: "Call the digits A, B and C from the left. The number is a hundred As, ten Bs and one C. It is also fifteen As, fifteen Bs and fifteen Cs. Take fifteen As, ten Bs and one C away from each. Then 85 As are as much as 5 Bs and 14 Cs. 85 As and 5 Bs both end in 0 or 5, so 14 Cs must end in 0 or 5 too. So C is 0 or 5. Then 5 Bs and 14 Cs are at most 45 + 70 = 115, so A can only be 1. If C were 0, 5 Bs would have to make 85, but they make 45 at most. So C is 5. 14 × 5 = 70, and 85 − 70 = 15 = 5 × 3, so B is 3. The elephant weighs 135 kilograms. Check: 1 + 3 + 5 = 9, and 15 × 9 = 135."
+  - picture: pictures/digits-young-elephant-on-scales-solution.png
+    alt: A row of 3 cards, left to right worth 1, 3 and 5. Every card lies face up.
+    width: 234
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-5
+difficulty: 4

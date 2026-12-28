@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-snowflake-of-glass-beads
+statement:
+  - text: Esme has a box of 1000 glass beads. She lays only one snowflake, as large as her beads allow. Each dot in the picture is one bead. The snowflakes grow in the same way from stage to stage. What stage is her snowflake?
+  - picture: pictures/patterns-snowflake-of-glass-beads.png
+    alt: "Growing figures of blue dots, side by side, each stage built from the one before by the same rule. Stage 1: 1 dot. Stage 2: 7 dots, a hexagon filled with dots, 2 dots along each side. Stage 3: 19 dots, a hexagon filled with dots, 3 dots along each side."
+    width: 353
+    height: 174
+givens:
+  - Each dot is one bead.
+  - The snowflakes grow in the same way.
+  - She has 1000 beads and lays one snowflake.
+unknown: The last stage that 1000 beads can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "18"
+          trap_values:
+            - value: "17"
+              trap: off-by-one
+              text: Her beads are enough for a larger one.
+            - value: "19"
+              trap: off-by-one
+              text: Her beads are not enough for that.
+            - value: "81"
+              trap: answered-other-question
+              text: That is how many beads are left over.
+            - value: "84"
+              trap: wrong-rule
+              text: Does every new ring have equally many beads?
+    simpler_case: "Theo lays coins in rows: 2 coins in the first row, 4 in the second, 6 in the third, and so on. He has 60 coins. How many full rows can he lay at most?"
+leading_question: Which beads of stage 3 lie outside the snowflake of stage 2?
+techniques:
+  - look-for-pattern
+  - pair-the-ends
+  - make-a-table
+leak_phrases:
+  - stage 18
+  - eighteen
+solution:
+  - text: "Stage 1 has 1 bead. Stage 2 has a new ring of 6 beads, and stage 3 has a new ring of 12. Each new ring has 6 beads more than the last. So stage 4 gets 3 × 6 = 18 new beads, and stage 18 gets 17 × 6. All the rings of stage 18 take 6 × (1 + 2 + 3 and so on up to 17) beads. The numbers 1 to 17 make 8 pairs of 18, and the middle number, 9, is left: 8 × 18 + 9 = 153. That is 6 × 153 = 918 beads, and with the one in the middle 919. Of the 1000 beads 1000 − 919 = 81 are left. The next ring needs 18 × 6 = 108 beads, and 81 are too few. So stage 18 is the largest."
+  - picture: pictures/patterns-snowflake-of-glass-beads-solution.png
+    alt: "Growing figures of blue dots, side by side, each stage built from the one before by the same rule. Stage 3: 19 dots, a hexagon filled with dots, 3 dots along each side. Stage 4: 37 dots, a hexagon filled with dots, 4 dots along each side."
+    width: 353
+    height: 219
+skills:
+  primary:
+    - patterns
+band: grade-5
+difficulty: 4

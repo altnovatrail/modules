@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-toy-buses-two-circles
+statement:
+  - text: Nuri sorts her toy buses by their numbers in this drawing. A circle is for the numbers that can be shared equally by the number on its label. The middle part is for numbers that fit both labels. Numbers that fit neither stay outside. A number can be shared equally by 4 just when its last two digits make a number that can. Nuri has put one bus in the wrong part. What is the number of this bus?
+  - picture: pictures/divisibility-toy-buses-two-circles.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 4\" and a yellow circle \"shared by 9\", overlapping. In \"shared by 4\" but outside \"shared by 9\": 1324 and 5032. In both \"shared by 4\" and \"shared by 9\": 2736 and 3618. In \"shared by 9\" but outside \"shared by 4\": 4527 and 1854. Outside every circle, in the box: 3614."
+    width: 429
+    height: 284
+unknown: The number of the bus in the wrong part.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3618"
+          - "1854"
+          - "3614"
+          - "2736"
+          - "1324"
+        check:
+          kind: choice
+          key: "3618"
+          trap_values:
+            - value: "1854"
+              trap: ones-digit-decides
+              text: The last digit alone is not enough.
+            - value: "3614"
+              trap: wrong-part
+              text: Test the other end of the number.
+            - value: "2736"
+              trap: one-clue-only
+              text: Test this number for the other circle too.
+            - value: "1324"
+              trap: one-clue-only
+              text: Does it fit the other circle too?
+    simpler_case: Kemi wants a list of numbers that can be shared equally by 4 and also by 9. She writes 5472, 1236 and 2916. One of them does not belong on her list. Which one is it?
+leading_question: Which test will you use for the circle on the right?
+techniques:
+  - last-digit-first
+  - add-the-digits
+leak_phrases:
+  - "3618 is wrong"
+  - move 3618
+  - "3618 does not"
+solution:
+  - text: For 4, look at the last two digits. 24, 32 and 36 can be shared equally by 4, so 1324, 5032 and 2736 fit. 18, 54 and 14 are each 2 more than a number that can, and 27 is odd. So 3618, 1854, 3614 and 4527 do not fit. For 9, add all the digits. 2736, 3618, 4527 and 1854 each give 18, so they fit. 1324 and 5032 each give 10, and 3614 gives 14, so they do not. Now look at the parts. 3618 fits 9 but not 4, and it stands in the middle. It belongs only in the circle for 9. All the other numbers stand in the right part. The bus in the wrong part is 3618.
+  - picture: pictures/divisibility-toy-buses-two-circles-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 4\" and a yellow circle \"shared by 9\", overlapping. In \"shared by 4\" but outside \"shared by 9\": 1324 and 5032. In both \"shared by 4\" and \"shared by 9\": 2736. In \"shared by 9\" but outside \"shared by 4\": 4527, 1854 and 3618. Outside every circle, in the box: 3614."
+    width: 395
+    height: 286
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 2

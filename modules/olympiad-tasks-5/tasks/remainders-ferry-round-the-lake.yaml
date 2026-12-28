@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-ferry-round-the-lake
+statement:
+  - text: A wooden animal stands at every landing place round a lake. A ferry begins at the animal in the red ring. The arrow shows its first trip. All its other trips go the same way and are just as long. The ferry makes 11 trips each day. At which animal is it after 7 days?
+  - picture: pictures/remainders-ferry-round-the-lake.png
+    alt: "A ring of 9 places, the first at the top. Clockwise from the top: a fox; an owl; a panda; a rabbit; a frog; an elephant; a penguin; a turtle; a giraffe. The start, ringed in red, is the rabbit. A jump of 2 places anticlockwise is drawn from the start: to the owl."
+    width: 285
+    height: 249
+givens:
+  - the arrow shows the first trip
+  - all the trips go the same way and are equally long
+  - the ferry makes 11 trips each day
+  - it goes on for 7 days
+unknown: The animal where the ferry is after 7 days.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Panda
+          - Fox
+          - Frog
+          - Elephant
+          - Giraffe
+        check:
+          kind: choice
+          key: Panda
+          trap_values:
+            - value: Fox
+              trap: off-by-one
+              text: The start itself is not a trip.
+            - value: Frog
+              trap: ignored-condition
+              text: Look again which way the arrow goes.
+            - value: Elephant
+              trap: quotient-for-rest
+              text: Go on by the trips left over.
+            - value: Giraffe
+              trap: ignored-condition
+              text: That counts one day only.
+    simpler_case: "A toy snail creeps round a ring of 7 stones with the numbers 1 to 7 in order. It begins on stone 1 and goes on 2 stones each minute: to stone 3, stone 5, stone 7, stone 2 and so on. It creeps for 5 minutes each morning. On which stone is it after 5 mornings?"
+leading_question: How many landing places are there, and how many does the ferry go on in one trip?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - at the panda
+  - to the panda
+solution:
+  - text: "There are 9 landing places, and one trip goes 2 places on. 9 trips go 18 places on, and that is twice round the lake. So after 9 trips the ferry is back at the rabbit, and whole nines of trips change nothing. 11 trips are 9 and 2 more, so each day counts as 2 trips. 7 days count as 7 × 2 = 14 trips, that is 9 and 5 more. 5 trips go 10 places on: once round the lake and 1 place more. The next animal the way of the arrow is the panda."
+  - picture: pictures/remainders-ferry-round-the-lake-solution.png
+    alt: "A ring of 9 places, the first at the top. Clockwise from the top: a fox; an owl; a panda on a yellow place; a rabbit; a frog; an elephant; a penguin; a turtle; a giraffe. The start, ringed in red, is the rabbit. A jump of 2 places anticlockwise is drawn from the start: to the owl."
+    width: 285
+    height: 249
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 2

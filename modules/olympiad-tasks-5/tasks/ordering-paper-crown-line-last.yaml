@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-paper-crown-line-last
+statement:
+  - text: Five friends wait in a line to try on a paper crown. The first friend stands next to the crown. Cal, Enzo, Suri and Tia stand at the question marks. Enzo stands right behind Suri. Cal stands somewhere behind Suri. Suri is not first. Who is last in the line?
+  - picture: pictures/ordering-paper-crown-line-last.png
+    alt: "6 things in a row, from left to right: a crown, a question mark, a question mark, a question mark, a boy (Rafi), a question mark."
+    width: 420
+    height: 108
+givens:
+  - Enzo stands right behind Suri
+  - Cal stands somewhere behind Suri
+  - Suri is not first
+unknown: The friend who is last in the line.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cal
+          - Enzo
+          - Rafi
+          - Suri
+          - Tia
+        check:
+          kind: choice
+          key: Cal
+          trap_values:
+            - value: Enzo
+              trap: one-clue-only
+              text: Find two places for Suri and Enzo together.
+            - value: Rafi
+              trap: answered-other-question
+              text: Rafi's place is seen. Is anyone behind him?
+            - value: Suri
+              trap: reversed-relation
+              text: Is Cal in front of Suri or behind?
+            - value: Tia
+              trap: ignored-condition
+              text: May Suri stand next to the crown?
+    simpler_case: A cow, a goat, a hen and a pig walk to a pond, one behind another. The goat walks right behind the cow. The hen is last. The cow is not first. Who is first?
+leading_question: Enzo stands right behind Suri. Where are two empty places side by side?
+techniques:
+  - chain
+  - start-where-one-fits
+leak_phrases:
+  - Cal is last
+  - Cal is the last
+  - Cal is fifth
+  - Cal stands behind Rafi
+solution:
+  - text: Enzo is right behind Suri, so they need two empty places side by side. Rafi has the fourth place. So Suri and Enzo are first and second, or second and third. Suri is not first. So Suri is second and Enzo is third. The first place and the last place are left for Cal and Tia. Cal is somewhere behind Suri, so Cal is last. Tia is first.
+  - picture: pictures/ordering-paper-crown-line-last-solution.png
+    alt: "6 things in a row, from left to right: a crown, a girl (Tia), a girl (Suri), a boy (Enzo), a boy (Rafi), a boy (Cal)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 1

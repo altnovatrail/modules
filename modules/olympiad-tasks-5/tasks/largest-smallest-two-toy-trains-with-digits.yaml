@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-two-toy-trains-with-digits
+statement:
+  - text: Rafe has two toy trains, and each one pulls three wagons. He puts one of the cards 0, 2, 3, 5, 7 and 8 on each wagon. So each train shows a number of three digits, and neither number starts with 0. Then Rafe adds the two numbers. What is the smallest sum that he can get?
+givens:
+  - Each train shows a number of three digits
+  - Each card is used once
+  - Neither number starts with 0
+unknown: The smallest sum of the two numbers on the trains.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "565"
+          trap_values:
+            - value: "781"
+              trap: first-found-not-best
+              text: Share the small digits between both trains.
+            - value: "207"
+              trap: stopped-early
+              text: That is one train. Add the other one.
+            - value: "628"
+              trap: first-found-not-best
+              text: Look at the tens of both numbers.
+            - value: "295"
+              trap: ignored-condition
+              text: Does one of the numbers start with zero?
+    simpler_case: Fay lays the cards 1, 2, 4 and 6 as two numbers of two digits each. Then she adds the two numbers. What is the smallest sum that she can get?
+leading_question: How much is the digit 5 worth in the tens place, and how much in the ones place?
+techniques:
+  - bound-then-example
+  - try
+leak_phrases:
+  - "565"
+  - "207 and 358"
+solution:
+  - text: "A digit counts most in the hundreds place, less in the tens place and least in the ones place. So the smallest digits go into the hundreds. A number may not start with 0, so these are 2 and 3, one for each train: 200 + 300 = 500. Of the cards 0, 5, 7 and 8, the two smallest go into the tens: 0 and 50 make 50. The cards 7 and 8 are left for the ones: 7 + 8 = 15. Any larger digit in a higher place would make the sum larger. So the smallest sum is 500 + 50 + 15 = 565. The numbers 207 and 358 show it: 207 + 358 = 565."
+  - picture: pictures/largest-smallest-two-toy-trains-with-digits-solution.png
+    alt: "6 things in a row, from left to right: a card \"2\", a card \"0\", a card \"7\", a card \"3\", a card \"5\", a card \"8\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 3

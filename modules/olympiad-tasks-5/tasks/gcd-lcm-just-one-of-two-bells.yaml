@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-just-one-of-two-bells
+statement:
+  - text: The bell of the clock tower rings once every 16 minutes. The bell of the town hall rings once every 20 minutes. At noon both bells ring together, but that time does not count. How many times in the next 480 minutes does just one of the two bells ring?
+givens:
+  - The clock tower rings every 16 minutes
+  - The town hall rings every 20 minutes
+  - The bells ring together at noon, which does not count
+unknown: How many times just one of the two bells rings.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "42"
+          units:
+            - time
+            - times
+          trap_values:
+            - value: "54"
+              trap: wrong-operation
+              text: Sometimes both bells ring at once.
+            - value: "6"
+              trap: answered-other-question
+              text: That counts when both ring together.
+            - value: "24"
+              trap: answered-other-question
+              text: That counts only the clock tower alone.
+            - value: "48"
+              trap: half-checked
+              text: Take the shared times off both bells.
+    simpler_case: Sofi goes swimming every 4 days, and she phones her aunt every 6 days. Today she does both, but today does not count. On how many of the next 36 days does she do just one of the two?
+leading_question: How many times does each bell ring in the 480 minutes, if you count it by itself?
+techniques:
+  - factor-tree
+  - count-in-steps
+leak_phrases:
+  - "42 times"
+  - forty-two
+solution:
+  - text: "In 480 minutes the clock tower rings 480 ÷ 16 = 30 times, and the town hall rings 480 ÷ 20 = 24 times. Both ring together when 16 and 20 both go into the time. Take both numbers apart: 16 = 2 × 2 × 2 × 2 and 20 = 2 × 2 × 5. The shortest product that holds each of them whole is 2 × 2 × 2 × 2 × 5 = 80. So they ring together 480 ÷ 80 = 6 times. The clock tower rings alone 30 − 6 = 24 times. The town hall rings alone 24 − 6 = 18 times. That makes 24 + 18 = 42 times when just one bell rings."
+  - picture: pictures/gcd-lcm-just-one-of-two-bells-solution.png
+    alt: "A tree diagram growing down from \"80\" at the top; lines join each node to the nodes below it. Below \"80\": \"16\", \"5\". Below \"16\": \"4\", \"4\". Below the first \"4\" from the left in row 3: \"2\", \"2\". Below the second \"4\" from the left in row 3: \"2\", \"2\"."
+    width: 292
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 4

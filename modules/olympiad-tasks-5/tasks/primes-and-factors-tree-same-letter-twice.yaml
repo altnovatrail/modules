@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.reference.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-tree-same-letter-twice
+statement:
+  - text: Dilan fills a tree of boxes from the bottom up. He multiplies the numbers in two boxes side by side and writes the product in the box just above them. Then he covers some numbers. The same number is under both letters A. What number is under the question mark?
+  - picture: pictures/primes-and-factors-tree-same-letter-twice.png
+    alt: "A tree diagram growing down from ? at the top; lines join each node to the nodes below it. Below ?: \"54\", \"A\". Below \"54\": \"A\", \"6\". Below \"6\": \"2\", \"3\"."
+    width: 236
+    height: 290
+givens:
+  - Each number is the product of the two numbers just under it.
+  - The same number is under both letters A.
+unknown: The number under the question mark, at the top of the tree.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "486"
+          trap_values:
+            - value: "162"
+              trap: factor-lost
+              text: One prime stands more than once here.
+            - value: "9"
+              trap: stopped-early
+              text: This is under the letter. Go on up.
+            - value: "972"
+              trap: factor-lost
+              text: Share by both small primes, not by one.
+            - value: "63"
+              trap: wrong-operation
+              text: Is a product made by adding?
+    simpler_case: Nia thinks of a secret number. When she multiplies it by 4, she gets 12. Then she multiplies that 12 by her secret number again. What does she get now?
+leading_question: Which two boxes stand just under the box with 54?
+techniques:
+  - factor-tree
+leak_phrases:
+  - "486"
+  - four hundred and eighty-six
+  - A is 9
+  - "54 × 9"
+  - "54 ÷ 6"
+solution:
+  - text: "First go down. 54 is the product of A and 6, so A is 54 ÷ 6 = 9. The other A is 9 too. Now go up. The box with the question mark stands just above 54 and A. Its number is their product, 54 × 9 = 486. So 486 is under the question mark."
+  - picture: pictures/primes-and-factors-tree-same-letter-twice-solution.png
+    alt: "A tree diagram growing down from \"486\" at the top; lines join each node to the nodes below it. Below \"486\": \"54\", \"9\". Below \"54\": \"9\", \"6\". Below \"6\": \"2\", \"3\"."
+    width: 236
+    height: 280
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 2

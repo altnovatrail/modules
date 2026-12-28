@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-lantern-two-liars-of-five
+statement:
+  - text: One of five friends has a lantern. In their game each is a knight, who always tells the truth, or a liar, who always lies. Exactly two of the five are liars. Eva says that Gus has the lantern. Gus says that Ida or Una has it. Ida says that Jin has it. Jin says that he does not have it. Una says that neither Gus nor she has it. Who has the lantern?
+givens:
+  - Exactly two of the five are liars.
+  - "Eva: Gus has the lantern."
+  - "Gus: Ida or Una has the lantern."
+  - "Ida: Jin has the lantern."
+  - "Jin: I do not have the lantern."
+  - "Una: neither Gus nor I have the lantern."
+unknown: Which of the five friends has the lantern.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ida
+          - Gus
+          - Jin
+          - Una
+          - Eva
+        check:
+          kind: choice
+          key: Ida
+          trap_values:
+            - value: Gus
+              trap: trusted-a-liar
+              text: Test Eva's words before you trust them.
+            - value: Jin
+              trap: one-clue-only
+              text: Only Ida says that. Count the liars.
+            - value: Una
+              trap: and-for-or
+              text: Una's words have two parts. Check both.
+            - value: Eva
+              trap: rule-unchecked
+              text: Count how many would be liars then.
+    simpler_case: A coin is under a red, a blue or a green cup. Four children speak about it, and exactly two of them are lying. Ann says that it is under the red cup. Ben says that it is under the blue cup. Cal says that it is under the green cup. Dan says that it is not under the red cup and not under the green one. Under which cup is the coin?
+leading_question: Can Eva, Gus and Ida all be right about the lantern?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - Ida has it
+  - Ida has the lantern
+  - the lantern is with Ida
+  - Ida's lantern
+solution:
+  - text: "Eva names Gus, Gus names Ida or Una, and Ida names Jin. Only one friend has the lantern, so at most one of these three is right. So at least two of the three are liars. There are exactly two liars, so both are among these three, and Jin and Una are knights. Jin does not have the lantern, so Ida's words are false. Una says that Gus does not have it, so Eva's words are false. These are the two liars, so Gus is right: Ida or Una has it. Una says that she does not have it. So the lantern is with Ida."
+  - picture: pictures/true-and-false-lantern-two-liars-of-five-solution.png
+    alt: "5 people in a row, left to right: Eva, a child; Gus, a child; Ida, a child; Jin, a child; Una, a child. One of them has the lantern. Each is a knight, who always tells the truth, or a liar, who always lies. Eva says: \"Gus has the lantern.\" Gus says: \"Ida or Una has the lantern.\" Ida says: \"Jin has the lantern.\" Jin says: \"I do not have the lantern.\" Una says: \"Gus does not have the lantern, and I do not have the lantern.\""
+    width: 424
+    height: 429
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 4

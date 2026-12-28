@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.tasks.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-die-rolled-many-times
+statement:
+  - text: The faces of a die show the numbers from 1 to 6. Erin rolls the die as many times as she likes. Then she multiplies all the numbers that she rolled. Five friends guess what her product is. One of the guesses is not possible, however often she rolls. Which one is it?
+givens:
+  - The die shows the numbers from 1 to 6.
+  - Erin may roll as many times as she likes.
+unknown: The guess that no rolls can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "126"
+          trap_values:
+            - value: "75"
+              trap: one-counted-as-prime
+              text: Try to share this odd number by five.
+            - value: "96"
+              trap: stopped-early
+              text: Split it further, into smaller numbers.
+            - value: "81"
+              trap: one-counted-as-prime
+              text: Try to share this odd number by three.
+            - value: "128"
+              trap: stopped-early
+              text: Go on splitting it in two.
+    simpler_case: Kwame multiplies some numbers. He may take only the numbers 1, 2, 3 and 4, each as often as he likes. Which of the products 18, 20 and 24 can he never get?
+leading_question: What product does Erin get when she rolls 5, 2 and 5?
+techniques:
+  - factor-tree
+leak_phrases:
+  - "126"
+  - hold a 7
+  - the prime 7
+solution:
+  - text: "Split each guess into primes. 75 = 3 × 5 × 5, so rolls of 3, 5 and 5 make it. 81 = 3 × 3 × 3 × 3 needs four rolls of 3. 128 = 2 × 2 × 2 × 2 × 2 × 2 × 2, so rolls of 2 make it. 96 = 6 × 4 × 4 needs three rolls. But 126 = 2 × 3 × 3 × 7. The prime 7 must be in one of the rolls, and 7, 14 and all other numbers that hold a 7 are larger than 6. So no rolls make 126. The guess that is not possible is 126."
+  - picture: pictures/primes-and-factors-die-rolled-many-times-solution.png
+    alt: "A tree diagram growing down from \"126\" at the top; lines join each node to the nodes below it. Below \"126\": \"6\", \"21\". Below \"6\": \"2\", \"3\". Below \"21\": \"3\", \"7\"."
+    width: 236
+    height: 206
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 3

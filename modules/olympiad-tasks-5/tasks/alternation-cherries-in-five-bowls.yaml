@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-cherries-in-five-bowls
+statement:
+  - text: Five bowls hold 1, 6, 7, 8 and 8 cherries. In one move Kenji puts one more cherry into each of two different bowls. He may choose any two bowls each time. He never takes a cherry out. In the end all five bowls hold the same number of cherries. Which of these can be the number in each bowl then?
+givens:
+  - the bowls hold 1, 6, 7, 8 and 8 cherries
+  - two different bowls get one cherry each in a move
+  - no cherry is taken out
+  - in the end all bowls hold the same number
+unknown: How many cherries each bowl can hold in the end.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - cherry
+            - cherries
+          trap_values:
+            - value: "8"
+              trap: ignored-condition
+              text: Look at the bowl with one cherry.
+            - value: "9"
+              trap: off-by-one
+              text: Count all the cherries again.
+            - value: "11"
+              trap: odd-for-even
+              text: How many cherries come in one move?
+            - value: "13"
+              trap: odd-for-even
+              text: Can the new cherries come two by two?
+    simpler_case: Three jars hold 1, 4 and 4 beads. In one move Mina puts one more bead into each of two different jars. She stops as soon as all three jars hold the same number. What is the smallest number of beads that can be in each jar then?
+leading_question: How many moves does the bowl with 1 cherry need at the least before it holds 6?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - ten cherries
+  - "10 cherries"
+solution:
+  - text: "At the start there are 1 + 6 + 7 + 8 + 8 = 30 cherries. Two cherries come in each move, so the number of new cherries is even. Five bowls of 9 hold 45, and 45 − 30 = 15 is odd. Five bowls of 11 hold 55, and 55 − 30 = 25 is odd. Five bowls of 13 hold 65, and 65 − 30 = 35 is odd. So 9, 11 and 13 cannot be. Five bowls of 8 hold 40, and that needs 10 new cherries, which is 5 moves. But the bowl with 1 cherry needs 7 more. It gets no more than one cherry in a move, so it needs 7 moves. So 8 cannot be. Five bowls of 10 hold 50, and that needs 20 new cherries, which is 10 moves. It can be done. In the first move Kenji puts a cherry into the bowls with 6 and 7. Then the bowls hold 1, 7, 8, 8 and 8. The first bowl needs 9 more, and the others need 3 + 2 + 2 + 2 = 9 together. In each of 9 moves he puts one cherry into the first bowl and one into another bowl. Each bowl can hold 10 cherries."
+  - picture: pictures/alternation-cherries-in-five-bowls-solution.png
+    alt: "5 things in a row, from left to right: a card \"10\", a card \"10\", a card \"10\", a card \"10\", a card \"10\"."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 5

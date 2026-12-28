@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-posts-by-the-path
+statement:
+  - text: Some posts stand along a straight path. Theo measures how far it is between every two of them, next to each other or not. He measures each distance only once. In the end he has made 66 measurements. How many posts are there?
+givens:
+  - Theo measures between every two posts once.
+  - He makes 66 measurements.
+unknown: How many posts stand along the path.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "12"
+          units:
+            - post
+            - posts
+          trap_values:
+            - value: "33"
+              trap: double-count
+              text: Each post is in many measurements.
+            - value: "67"
+              trap: only-small
+              text: He measures between far posts too.
+            - value: "11"
+              trap: missed-case
+              text: Count the post he starts from too.
+            - value: "132"
+              trap: pairs-not-halved
+              text: Each measurement has two ends. Count the posts.
+    simpler_case: Nadia marks some dots on a straight line. Every two dots are the ends of one segment, long or short. She counts 15 segments in all. How many dots are there?
+leading_question: "Theo stands at the first post: to which posts can he measure from there?"
+techniques:
+  - list-in-order
+  - count-in-order
+leak_phrases:
+  - "12 posts"
+  - twelve posts
+  - twelve
+solution:
+  - text: "From each post Theo can measure to every other post. So take the number of posts times the number that is one smaller. This counts every measurement twice, from both of its ends, so it must give 2 × 66 = 132. Which two numbers in a row make 132? 11 × 10 = 110 is too small, 12 × 11 = 132 is right, and 13 × 12 = 156 is too large. There are 12 posts."
+  - picture: pictures/figure-counting-posts-by-the-path-solution.png
+    alt: "A figure of 12 points joined by straight lines; each point is lettered and marked with a dot. The points, at (x, y) with x to the right and y downward: A (0, 0), B (1.6, 0), C (3.2, 0), D (4.8, 0), E (6.4, 0), F (8, 0), G (9.6, 0), H (11.2, 0), I (12.8, 0), J (14.4, 0), K (16, 0), L (17.6, 0). The straight lines: from A through B, C, D, E, F, G, H, I, J and K to L."
+    width: 555
+    height: 56
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 3

@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-pet-show-hamster-boots
+statement:
+  - text: Elin, Hugo, Nia and Tariq show their pets one after another. The pets are a hamster, a parrot, a rabbit and a turtle. The children's boots are blue, green, red and yellow. Elin comes just before the rabbit's owner. The turtle's owner comes somewhere before Elin. Hugo comes just before or just after the child in blue boots. Nia comes just before or just after the child in yellow boots. The child in green boots comes just before the child in yellow boots. The child in red boots comes somewhere before Tariq. The hamster's owner does not wear blue boots. What colour boots does the hamster's owner wear?
+givens:
+  - Elin comes just before the rabbit's owner
+  - The turtle's owner comes somewhere before Elin
+  - Hugo comes just before or just after the child in blue boots
+  - Nia comes just before or just after the child in yellow boots
+  - The child in green boots comes just before the child in yellow boots
+  - The child in red boots comes somewhere before Tariq
+  - The hamster's owner does not wear blue boots
+unknown: The colour of the boots of the hamster's owner.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - red
+          - green
+          - blue
+          - It cannot be told
+          - yellow
+        check:
+          kind: choice
+          key: yellow
+          trap_values:
+            - value: red
+              trap: reversed-relation
+              text: Does Elin come before the rabbit or after?
+            - value: green
+              trap: tables-not-joined
+              text: Check each pet's place against the green boots.
+            - value: blue
+              trap: ignored-condition
+              text: Read the clue about the hamster's owner again.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Write both orders. Do the hamster's boots change?
+    simpler_case: Gita, Otto and Zane sing one after another. Their hats are grey, pink and white. Gita sings just before Otto. The child in the grey hat sings just before the child in the white hat. Zane sings just before or just after the child in the white hat. Otto's hat is not pink. What colour is Zane's hat?
+leading_question: Which places can Elin have?
+techniques:
+  - suppose-and-check
+  - chain
+  - make-a-table
+leak_phrases:
+  - the boots are yellow
+  - hamster's owner are yellow
+  - hamster's owner wears yellow
+  - hamster goes with yellow
+solution:
+  - text: Elin comes after the turtle's owner and just before the rabbit's owner, so she is second or third. Now look at the boots of the fourth child. Green boots come just before yellow boots, and red boots come before Tariq. So the fourth boots are blue or yellow. If they are blue, Hugo is just before them, so he is third. If they are yellow, Nia is just before them, so she is third. Suppose Elin is third. Then neither Hugo nor Nia can be third, so the fourth boots are not blue and not yellow. This cannot be. So Elin is second, the turtle is first and the rabbit is third. The hamster is second or fourth. Hugo or Nia is third, and Tariq comes after the red boots, so he is not first. So Tariq is fourth. Suppose his boots are yellow. Then Nia is third and Hugo is first. The green boots are third, just before the yellow ones. The blue boots are next to Hugo, so they are second. The hamster's owner does not wear blue, so the hamster is fourth, with yellow boots. Suppose Tariq's boots are blue. Then Hugo is third and Nia is first. The yellow boots are next to Nia, so they are second. The hamster's owner does not wear blue, so the hamster is second, with yellow boots. Two orders are left, and the picture shows one of them. In both, the boots of the hamster's owner are yellow.
+  - picture: pictures/ordering-pet-show-hamster-boots-solution.png
+    alt: "Three tables, each of 4 rows and 4 columns. The rows of each are named on the left, from the top: Elin, Hugo, Nia, Tariq. Above the columns of the first table, from the left: a hamster, a parrot, a rabbit, a turtle. Above the columns of the second table, from the left: blue, green, red, yellow. Above the columns of the third table, from the left: first, second, third, fourth. Elin's row, from the left: in the first table a cross, a tick, a cross, a cross; in the second table a tick, a cross, a cross, a cross; in the third table a cross, a tick, a cross, a cross. Hugo's row, from the left: in the first table a cross, a cross, a cross, a tick; in the second table a cross, a cross, a tick, a cross; in the third table a tick, a cross, a cross, a cross. Nia's row, from the left: in the first table a cross, a cross, a tick, a cross; in the second table a cross, a tick, a cross, a cross; in the third table a cross, a cross, a tick, a cross. Tariq's row, from the left: in the first table a tick, a cross, a cross, a cross; in the second table a cross, a cross, a cross, a tick; in the third table a cross, a cross, a cross, a tick."
+    width: 279
+    height: 745
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 5

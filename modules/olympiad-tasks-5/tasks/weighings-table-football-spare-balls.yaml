@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-table-football-spare-balls
+statement:
+  - text: A club has ten spare balls for table football, marked A to J. One of them has a different weight, and all the others weigh the same. The club does not know whether that ball is lighter or heavier. Kenji puts some balls on a balance three times. The picture shows the three weighings. Ball I was never on the pans. Which ball has the different weight?
+  - picture: pictures/weighings-table-football-spare-balls.png
+    alt: "3 balances. Balance 1: on the left pan 1 blue ball A, 1 blue ball F and 1 blue ball J, on the right pan 1 blue ball B, 1 blue ball D and 1 blue ball H; the pans are level. Balance 2: on the left pan 1 blue ball C and 1 blue ball G, on the right pan 1 blue ball E and 1 blue ball F; the right pan is lower. Balance 3: on the left pan 1 blue ball E and 1 blue ball G, on the right pan 1 blue ball A and 1 blue ball H; the left pan is lower."
+    width: 401
+    height: 678
+givens:
+  - "10 balls"
+  - one ball has a different weight
+  - it may be lighter or heavier
+  - I was not weighed
+unknown: Which of the ten balls has a different weight.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Blue ball G
+          - Blue ball I
+          - It cannot be told
+          - Blue ball E
+          - Blue ball C
+        check:
+          kind: choice
+          key: Blue ball E
+          trap_values:
+            - value: Blue ball G
+              trap: missed-case
+              text: If that ball is lighter, which pan rises?
+            - value: Blue ball I
+              trap: misread-balance
+              text: The pans tilted without that ball.
+            - value: It cannot be told
+              trap: stopped-early
+              text: Try each ball in the third weighing.
+            - value: Blue ball C
+              trap: stopped-early
+              text: Is that ball in the last weighing?
+    simpler_case: "One of four kites, red, blue, green and white, has a different weight. Nobody knows whether it is lighter or heavier. The other three weigh the same. Red against blue: level. Red against green: green goes down. Which kite is the different one?"
+leading_question: Which balls are cleared by the first weighing, and which are still in doubt after the second?
+techniques:
+  - make-a-table
+  - mark-off
+leak_phrases:
+  - E is heavier
+  - heavier E
+  - the ball is E
+solution:
+  - text: "Weighing 1 is level, so A, B, D, F, H and J are usual balls. Weighing 2 tilts, so the ball is on its pans: C, E or G. I is not there, so it is usual. The right pan goes down. So E may be heavier, or C or G may be lighter. In weighing 3 the left pan goes down. A lighter G is on the left, so that pan would go up: it does not fit. A lighter C is not on the pans, so they would be level: it does not fit. A heavier E is on the left and pulls it down: it fits. The ball is E."
+  - picture: pictures/weighings-table-football-spare-balls-solution.png
+    alt: "3 balances. Balance 1: on the left pan 1 blue ball A, 1 blue ball F and 1 blue ball J, on the right pan 1 blue ball B, 1 blue ball D and 1 blue ball H; the pans are level. Balance 2: on the left pan 1 blue ball C and 1 blue ball G, on the right pan 1 blue ball E and 1 blue ball F; the right pan is lower. Balance 3: on the left pan 1 blue ball E and 1 blue ball G, on the right pan 1 blue ball A and 1 blue ball H; the left pan is lower."
+    width: 401
+    height: 678
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 3

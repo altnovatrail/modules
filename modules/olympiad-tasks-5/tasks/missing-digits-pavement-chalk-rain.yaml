@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.reference.json:
+# edit the source and build again, never this file.
+id: missing-digits-pavement-chalk-rain
+statement:
+  - text: Zoltan chalks a multiplication on the pavement and writes letters for the digits of the answer. The same letter is always the same digit, and different letters are different digits. A letter may also stand for a digit that you can see. Then rain washes three digits away. Stars show their places, and these digits may be alike or different. No number starts with 0. Which number does ABAB stand for?
+  - picture: pictures/missing-digits-pavement-chalk-rain.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: a star, a star, 5. The 2nd number: a star, 7. The product: the letter A, the letter B, the letter A, the letter B."
+    width: 254
+    height: 192
+unknown: The number of four digits under the line.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8585"
+          trap_values:
+            - value: "505"
+              trap: stopped-early
+              text: That is the top number.
+            - value: "3535"
+              trap: half-checked
+              text: The lower number has tens too.
+            - value: "5555"
+              trap: letter-two-ways
+              text: Can A and B be the same digit?
+            - value: "7575"
+              trap: half-checked
+              text: Now check the end of the lower number.
+    simpler_case: Cleo writes 36 twice in a row and gets 3636. Then she divides 3636 by 36. What number does she get?
+leading_question: How could you make the number ABAB out of the number AB?
+techniques:
+  - factor-tree
+  - last-digit-first
+  - try
+leak_phrases:
+  - "505 × 17"
+  - AB is 85
+  - A is 8
+  - "5 × 17"
+solution:
+  - text: "ABAB is AB hundreds and AB more, so it is AB × 101. The number 101 is prime, so one of the two numbers multiplied can be shared equally by 101. The lower number has only two digits, so it must be the top one. It has three digits and ends in 5. Of 101, 202, 303 and so on up to 909, only 505 ends in 5. And 505 = 5 × 101. So AB is 5 times the lower number, and AB has only two digits. The lower number ends in 7. 5 × 17 = 85 fits, and 5 × 27 = 135 is already too large. So AB is 85. Check: 505 × 17 = 8585. ABAB stands for 8585."
+  - picture: pictures/missing-digits-pavement-chalk-rain-solution.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: 5, 0, 5. The 2nd number: 1, 7. The product: 8, 5, 8, 5."
+    width: 254
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 5

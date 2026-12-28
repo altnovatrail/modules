@@ -1,0 +1,46 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-puzzle-box-green-yellow-lamps
+statement:
+  - text: The code of a puzzle box has three different digits and does not start with 0. After each try, a green lamp lights up for every digit that stands in its right place. A yellow lamp lights up for every digit that is in the code but at another place. At 761 two yellow lamps light up. At 468 just one lamp lights up, a green one. At 134 two yellow lamps light up. What is the code?
+givens:
+  - three different digits, and the first is not 0
+  - "761: two yellow lamps"
+  - "468: one green lamp"
+  - "134: two yellow lamps"
+unknown: The three digits of the code, in their order.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "417"
+          trap_values:
+            - value: "147"
+              trap: swapped-digits
+              text: Two digits have changed places.
+            - value: "178"
+              trap: half-checked
+              text: Check the last try as well.
+            - value: "413"
+              trap: half-checked
+              text: Check the first try once more.
+            - value: "471"
+              trap: swapped-digits
+              text: Two digits stand in each other's place.
+    simpler_case: Fen makes a number from two different digits of 1, 2 and 3. Bram says 12. Just one of its digits is in Fen's number, and it stands in the right place. Bram says 23. Again just one digit is in it, in the right place. What is Fen's number?
+leading_question: What does it tell you that 6 stands in the middle in two tries?
+techniques:
+  - try
+leak_phrases:
+  - "417"
+  - "4 stands first"
+solution:
+  - text: "At 468 one digit stands in its right place, and the other two are not in the code. That digit is not 6, because 6 stands in the middle of 761 too, and no green lamp lights up there. So 6 is not in the code, and from 761 the digits 7 and 1 are. From 134 two digits are in the code: 1 and one of 3 and 4. With 3 the code would be made of 7, 1 and 3, and then no lamp would light up at 468. So the digits are 7, 1 and 4. The 4 stands first, as in 468. The 1 is not last, as 761 shows, so it is in the middle. The code is 417."
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 3

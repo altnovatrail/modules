@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-old-oak-age-riddle
+statement:
+  - text: "An old oak stands in a park. The gardener Idris has made a riddle about its age. \"The age of the oak in years has two digits. Add them up and multiply the sum by 6. Then add 13, and you have the age again.\" How old is the oak?"
+givens:
+  - The age has two digits.
+  - Take the sum of the digits 6 times and add 13.
+  - That gives the age again.
+unknown: How old the oak is.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "73"
+          units:
+            - year
+            - years
+          trap_values:
+            - value: "37"
+              trap: swapped-digits
+              text: Which digit stands in the tens?
+            - value: "60"
+              trap: answered-other-question
+              text: Look at the last step of the riddle.
+            - value: "54"
+              trap: ignored-condition
+              text: Put this age into the whole riddle.
+            - value: "10"
+              trap: answered-other-question
+              text: That is the sum of the two digits.
+    simpler_case: Lola has a two-digit number of stamps. She adds up its two digits and doubles the sum. Then she adds 10 and gets the number of her stamps again. How many stamps does she have?
+leading_question: What is each of the two digits worth in the age?
+techniques:
+  - split-tens-ones
+  - list-in-order
+leak_phrases:
+  - "73"
+  - seventy-three
+  - "7 and 3"
+solution:
+  - text: "Call the tens digit A and the ones digit B. The age is ten As and one B. By the riddle it is also six As, six Bs and 13. Take six As and one B away from each. Four As are left on one side, and five Bs and 13 on the other. Four As are at most 36. Try each B: 0 gives 13, 1 gives 18, 2 gives 23, 3 gives 28 and 4 gives 33. A larger B gives more than 36. Only 28 is in the 4 times table, 28 = 4 × 7. So A is 7 and B is 3. The oak is 73 years old. Check: 7 + 3 = 10, 6 × 10 = 60 and 60 + 13 = 73."
+  - picture: pictures/digits-old-oak-age-riddle-solution.png
+    alt: A row of 2 cards, left to right worth 7 and 3. Every card lies face up.
+    width: 164
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-5
+difficulty: 2

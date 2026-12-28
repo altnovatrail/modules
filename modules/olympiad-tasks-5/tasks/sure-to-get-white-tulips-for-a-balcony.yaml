@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-white-tulips-for-a-balcony
+statement:
+  - text: "A sack holds 90 tulip bulbs. Some will have a white flower, and all the others a red one, but the bulbs look alike. Siti wants at least 3 white flowers on her balcony. The gardener knows what is in the sack. He says: \"Take 56 bulbs, and you can be sure. With 55 bulbs you cannot.\" How many bulbs in the sack will have a white flower?"
+givens:
+  - The sack holds 90 bulbs, with white or red flowers.
+  - Siti wants at least 3 white flowers.
+  - "56 bulbs are sure to be enough."
+  - "55 bulbs are not sure to be enough."
+unknown: The number of bulbs with a white flower in the sack.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "37"
+          units:
+            - bulb
+            - bulbs
+          trap_values:
+            - value: "34"
+              trap: stopped-early
+              text: These bulbs stay in the sack.
+            - value: "35"
+              trap: ignored-condition
+              text: Siti wants more than one white flower.
+            - value: "53"
+              trap: stopped-early
+              text: These bulbs have red flowers.
+            - value: "56"
+              trap: number-from-text
+              text: That is how many bulbs Siti takes.
+    simpler_case: A box holds 20 pencils, and some of them are sharp. Tomo needs 2 sharp ones and takes pencils without looking. The smallest number that is sure to be enough is 14. How many pencils in the box are sharp?
+leading_question: Which bulbs would Siti rather not take?
+techniques:
+  - worst-case
+  - try
+leak_phrases:
+  - "37 bulbs"
+  - thirty-seven
+  - "53 red"
+solution:
+  - text: "Think of Siti's worst luck: all the red bulbs come out first, and only then the white ones. With 56 bulbs she still gets 3 white ones, so at most 56 − 3 = 53 are red. With 55 bulbs she may get too few white ones, 2 or fewer, so at least 55 − 2 = 53 are red. So there are exactly 53 red bulbs in the sack. All the others are white: 90 − 53 = 37. Check: 53 red bulbs and then 3 white ones make 56. So 37 bulbs will have a white flower."
+  - picture: pictures/sure-to-get-white-tulips-for-a-balcony-solution.png
+    alt: "2 groups in 2 lines, one under another. Line 1 from the top, from left to right: a group with 5 packs of ten red balls and 3 loose red balls. Line 2 from the top, from left to right: a group with 3 packs of ten white balls and 7 loose white balls."
+    width: 578
+    height: 254
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 4

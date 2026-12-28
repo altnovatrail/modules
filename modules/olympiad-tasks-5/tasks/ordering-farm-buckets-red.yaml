@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-farm-buckets-red
+statement:
+  - text: Four friends help on a farm. Each friend feeds one animal and carries one bucket. The tables show the animals and the colours of the buckets. Samir carries the red bucket. The friend who feeds the sheep carries the green bucket. Mae feeds the goat or the sheep. Mae does not carry the green bucket. The friend who feeds the cow carries the blue or the green bucket. Which animal does the friend with the red bucket feed?
+  - picture: pictures/ordering-farm-buckets-red.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns, every place empty. The rows of both are named on the left, from the top: Chen, Mae, Samir, Wren. Above the columns of the upper table, from the left: a cow, a goat, a hen, a sheep. Above the columns of the lower table, from the left: blue, green, red, yellow."
+    width: 373
+    height: 721
+givens:
+  - Samir carries the red bucket
+  - The friend who feeds the sheep carries the green bucket
+  - Mae feeds the goat or the sheep
+  - Mae does not carry the green bucket
+  - The friend who feeds the cow carries the blue or the green bucket
+unknown: The animal that the friend with the red bucket feeds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cow
+          - Goat
+          - It cannot be told
+          - Sheep
+          - Hen
+        check:
+          kind: choice
+          key: Hen
+          trap_values:
+            - value: Cow
+              trap: ignored-condition
+              text: Which buckets may go with the cow?
+            - value: Goat
+              trap: tables-not-joined
+              text: Who feeds the goat? Which bucket is theirs?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Cross out the animals one at a time.
+            - value: Sheep
+              trap: answered-other-question
+              text: Which bucket goes with the sheep?
+    simpler_case: Lou, Nur and Pia each have one pet and one cup. The pets are a cat, a dog and a rabbit. The cups are black, grey and pink. Lou has the pink cup. The owner of the dog has the grey cup. Pia has the cat or the dog. Her cup is not grey. Which pet does Lou have?
+leading_question: Which animal goes with one bucket for sure?
+techniques:
+  - make-a-table
+  - start-where-one-fits
+leak_phrases:
+  - Samir feeds the hen
+  - the hen goes with
+  - red bucket feeds the hen
+  - the hen is left
+solution:
+  - text: The green bucket goes with the sheep. Mae does not carry the green bucket, so she does not feed the sheep. She feeds the goat. The cow goes with the blue or the green bucket, and the green one goes with the sheep. So the cow goes with the blue bucket. Now look at the red bucket. It is not with the sheep and not with the cow. It is Samir's, and Mae feeds the goat, so it is not with the goat either. Only the hen is left. The friend with the red bucket feeds the hen. Chen and Wren can feed the cow and the sheep either way, and the picture shows one way.
+  - picture: pictures/ordering-farm-buckets-red-solution.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Chen, Mae, Samir, Wren. Above the columns of the upper table, from the left: a cow, a goat, a hen, a sheep. Above the columns of the lower table, from the left: blue, green, red, yellow. Chen's row, from the left: in the upper table a tick, a cross, a cross, a cross; in the lower table a tick, a cross, a cross, a cross. Mae's row, from the left: in the upper table a cross, a tick, a cross, a cross; in the lower table a cross, a cross, a cross, a tick. Samir's row, from the left: in the upper table a cross, a cross, a tick, a cross; in the lower table a cross, a cross, a tick, a cross. Wren's row, from the left: in the upper table a cross, a cross, a cross, a tick; in the lower table a cross, a tick, a cross, a cross."
+    width: 373
+    height: 721
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 2

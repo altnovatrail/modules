@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.reference.json:
+# edit the source and build again, never this file.
+id: enumeration-worn-ticket-digits
+statement:
+  - text: "A machine prints tickets with the numbers from 2000 to 9999, one ticket for each number. Then Ravi sees that two digits of the machine are worn: its 3 and its 8 look the same. So he mends the machine and prints again every ticket that has a 3, an 8 or both. How many tickets does he print again?"
+givens:
+  - There is one ticket for each number from 2000 to 9999.
+  - A ticket is printed again if it has a 3, an 8 or both.
+unknown: How many tickets have a 3, an 8 or both.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4928"
+          units:
+            - ticket
+            - tickets
+          trap_values:
+            - value: "3072"
+              trap: ignored-condition
+              text: These are the tickets he keeps.
+            - value: "5794"
+              trap: double-count
+              text: A ticket with both worn digits counts once.
+            - value: "3904"
+              trap: missed-case
+              text: The first digit can be worn too.
+            - value: "4416"
+              trap: ignored-condition
+              text: Look at where the ticket numbers begin.
+    simpler_case: Fen takes one card from a red box and one card from a blue box. Each box holds five cards with the letters A, B, C, D and E. In how many ways can at least one of her two cards be an A or a B?
+leading_question: Ravi keeps some tickets and prints the others again. Which of the two kinds is easier to count?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "4928 tickets"
+  - four thousand nine hundred and twenty-eight
+  - "8000 − 3072"
+solution:
+  - text: "The numbers from 1 to 9999 without those from 1 to 1999 leave 9999 − 1999 = 8000 tickets. It is easier to count the tickets with no 3 and no 8. Their first digit is 2, 4, 5, 6, 7 or 9: 6 choices. Each of the other three digits may also be 0 or 1: 8 choices. 6 × 8 = 48, 48 × 8 = 384, and 384 × 8 = 3072 tickets are fine, such as 5062 in the picture. All the others have a 3, an 8 or both: 8000 − 3072 = 4928. Ravi prints 4928 tickets again."
+  - picture: pictures/enumeration-worn-ticket-digits-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"5\" on the branch \"× 6\". Below \"5\": \"0\" on the branch \"× 8\". Below \"0\": \"6\" on the branch \"× 8\". Below \"6\": \"2\" on the branch \"× 8\"."
+    width: 95
+    height: 442
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 5

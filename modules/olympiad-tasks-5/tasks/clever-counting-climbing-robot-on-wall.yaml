@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.reference.json:
+# edit the source and build again, never this file.
+id: clever-counting-climbing-robot-on-wall
+statement:
+  - text: A toy robot climbs a wall from the floor. It goes up 95 cm, up 92 cm, down 89 cm, down 86 cm, up 83 cm and so on. Two moves up and two moves down always take turns. Every move is 3 cm shorter than the move before it. The last move is 14 cm down. How many centimetres above the floor does the robot stop?
+givens:
+  - The robot starts on the floor.
+  - Two moves up and two moves down take turns.
+  - The first move is 95 cm.
+  - Every move is 3 cm shorter than the one before.
+  - The last move is 14 cm down.
+unknown: How many centimetres above the floor the robot stops.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "84"
+          units:
+            - centimetre
+            - centimetres
+            - cm
+          trap_values:
+            - value: "72"
+              trap: off-by-one
+              text: Count the moves once more, both ends too.
+            - value: "1526"
+              trap: minus-as-plus
+              text: Some of the moves go down.
+            - value: "96"
+              trap: off-by-one
+              text: Count again how often the moves repeat.
+            - value: "168"
+              trap: wrong-operation
+              text: One gain needs more than one move.
+    simpler_case: Mei starts a game with no points. She wins 30 points, wins 28, loses 26, loses 24, wins 22 and so on. Two wins and two losses always take turns, and each number is 2 less than the one before it. In the last round she loses 8 points. How many points does she have at the end?
+leading_question: After how many moves do the ups and downs start again?
+techniques:
+  - regroup
+  - look-for-pattern
+  - try
+leak_phrases:
+  - "84 cm"
+  - "84 centimetres"
+  - eighty-four
+solution:
+  - text: "Take the moves in fours: up, up, down, down. In the first four, 95 − 89 = 6 and 92 − 86 = 6, and together that lifts the robot 12 cm. A move is always 6 cm longer than the move two places after it, so every four moves lift the robot 12 cm. Now count the moves. From 95 down to 14 is 95 − 14 = 81, and 81 ÷ 3 = 27 steps, so there are 28 moves. They make 28 ÷ 4 = 7 fours, and no move is left over. The robot stops 7 × 12 = 84 cm above the floor."
+  - picture: pictures/clever-counting-climbing-robot-on-wall-solution.png
+    alt: "4 things in a row, from left to right: a card \"95\", a card \"92\", a card \"89\", a card \"86\"."
+    width: 286
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 4

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-tent-lamp-presses
+statement:
+  - text: "The lamp in Zola's tent goes out by itself. Each press of its button adds 50 minutes of light. At 6:45 in the evening the lamp is off, and Zola quickly presses the button 4 times. After that, nobody touches the lamp. At what time does it go out?"
+givens:
+  - Each press adds 50 minutes of light
+  - Zola presses the button 4 times
+  - "She does it at 6:45 in the evening"
+unknown: The time when the lamp goes out.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "9:65"
+          - "9:05"
+          - "8:45"
+          - "10:05"
+          - "3:25"
+        check:
+          kind: choice
+          key: "10:05"
+          trap_values:
+            - value: "9:65"
+              trap: past-sixty
+              text: A clock never shows so many minutes.
+            - value: "9:05"
+              trap: past-sixty
+              text: Past a whole hour, the hour changes.
+            - value: "8:45"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+            - value: "3:25"
+              trap: reversed-relation
+              text: Go on from the evening time, not back.
+    simpler_case: "A film has 2 parts of 40 minutes each, with no break between them. Bram starts the film at 3:10 in the afternoon. At what time does it end?"
+leading_question: How many minutes of light does Zola get from all her presses together?
+techniques:
+  - through-the-hour
+leak_phrases:
+  - "10:05"
+  - "5 past 10"
+  - five past ten
+  - "3 hours and 20 minutes"
+  - "3 hours 20 minutes"
+  - "200 minutes"
+solution:
+  - text: "Each press adds 50 minutes of light, so 4 presses give 4 × 50 = 200 minutes. An hour has 60 minutes, so 3 hours are 3 × 60 = 180 minutes. 200 − 180 = 20, so the lamp shines for 3 hours and 20 minutes. 3 hours after 6:45 it is 9:45. 15 of the 20 minutes take it to 10:00, and 20 − 15 = 5 minutes are left. 5 minutes after 10:00 it is 10:05. The lamp goes out at 10:05 in the evening."
+  - picture: pictures/clocks-tent-lamp-presses-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock 1: the minute hand points at 9, the hour hand is between 6 and 7. Clock 2: the minute hand points at 9, the hour hand is between 9 and 10. Clock 3: the minute hand points at 1, the hour hand is between 10 and 11."
+    width: 376
+    height: 386
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 1

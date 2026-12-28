@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.reference.json:
+# edit the source and build again, never this file.
+id: divisibility-stamp-machine-guesses
+statement:
+  - text: A machine prints stamps, always 25 on a sheet. Today it has printed only full sheets. Five friends guess how many stamps there are. Their guesses are 3265, 7540, 4175, 5410 and 2535. A number can be shared equally by 25 just when its last two digits make a number that can. Which of the guesses can be right?
+givens:
+  - Every sheet holds 25 stamps.
+  - All the sheets are full.
+  - The guesses are 3265, 7540, 4175, 5410 and 2535.
+unknown: The guess that can be the number of stamps.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4175"
+          units:
+            - stamp
+            - stamps
+          trap_values:
+            - value: "3265"
+              trap: ones-digit-decides
+              text: Look at more than the last digit.
+            - value: "7540"
+              trap: wrong-part
+              text: Which end of the number do you test?
+            - value: "5410"
+              trap: ones-digit-decides
+              text: Is the last digit alone enough?
+            - value: "2535"
+              trap: wrong-part
+              text: Look at the other end of the number.
+    simpler_case: Hana buys pens in full packs of 4. She has 322, 416 or 543 pens. A number can be shared equally by 4 just when its last two digits make a number that can. How many pens does Hana have?
+leading_question: Which part of each guess do you need for the test?
+techniques:
+  - last-digit-first
+leak_phrases:
+  - "4175 is right"
+  - four thousand one hundred and seventy-five
+  - ends in 75
+solution:
+  - text: "All the sheets are full, so the number of stamps can be shared equally by 25. Look at the last two digits of each guess. They are 65, 40, 75, 10 and 35. 75 = 3 × 25, so 75 can be shared equally by 25. 10 is less than 25. 35, 40 and 65 lie between 25, 50 and 75, so none of them can be shared equally by 25. Only 4175 ends in 75. The guess that can be right is 4175."
+  - picture: pictures/divisibility-stamp-machine-guesses-solution.png
+    alt: A row of 4 cards, left to right worth 4, 1, 7 and 5. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 1

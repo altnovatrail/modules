@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.tasks.json:
+# edit the source and build again, never this file.
+id: weighings-party-game-with-rings
+statement:
+  - text: Ilse plans a party game with rings that look alike. One ring has a different weight from all the others, but her friends are not told whether it is lighter or heavier. They get a balance without weights. The picture shows the first weighing of the game. The rings that were not weighed are in a bowl. Three weighings are still allowed, and then the friends must be sure which ring it is. They do not have to say whether it is lighter or heavier. What is the largest number of rings there can be, on the pans and in the bowl together?
+  - picture: pictures/weighings-party-game-with-rings.png
+    alt: "A balance: on the left pan 5 rings, on the right pan 5 rings; the pans are level."
+    width: 390
+    height: 211
+givens:
+  - one ring is lighter or heavier than the rest
+  - the first weighing is in the picture
+  - three more weighings
+  - they only have to find the ring
+unknown: The largest number of rings with which the friends are still sure to find the odd one.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "24"
+          units:
+            - ring
+            - rings
+          trap_values:
+            - value: "14"
+              trap: stopped-early
+              text: Count the rings on the pans as well.
+            - value: "37"
+              trap: missed-case
+              text: The odd ring may be lighter or heavier.
+            - value: "19"
+              trap: first-found-not-best
+              text: Could more rings wait in the bowl?
+            - value: "23"
+              trap: first-found-not-best
+              text: They need the ring only, not its kind.
+    simpler_case: One of some brushes that look alike has a different weight, lighter or heavier, and the rest weigh the same. Sami puts 1 brush on each pan of a balance, and the pans are level. One more weighing must be sure to find the different brush, and Sami need not say whether it is lighter or heavier. What is the largest number of brushes there can be, with the two on the pans?
+leading_question: What do level pans tell about the rings on them, and how can those rings still help?
+techniques:
+  - bound-then-example
+  - grow-a-tree
+leak_phrases:
+  - twenty-four
+  - "24 rings"
+  - "14 rings"
+solution:
+  - text: "The pans are level, so the 5 + 5 = 10 rings on them are usual. Now count how many new rings can go on the pans each time. If the pans tilt, every new ring on them is in doubt. After the next weighing two are left, with 3 × 3 = 9 outcomes, so at most 9 new rings may go on. If the pans are level, those are usual too. After the weighing that follows, one is left, with 3 outcomes: at most 3 new rings. In the last weighing it is at most 1 new ring. And one ring need never be weighed: if the pans are level every time, it is that one. So the bowl holds at most 9 + 3 + 1 + 1 = 14 rings. It can be done with 14. First weigh 5 new rings against 4 new ones and a usual one. If the pans tilt, put two of the five and one of the four on each pan. Then only 3 rings fit, and two of them are of one kind, both lighter or both heavier. Weigh these two against each other: a tilt shows the ring, and level pans mean the third one. If the first pans are level, weigh 2 new rings against 1 new and a usual one. A tilt leaves 3 rings, two of one kind, as before. If they are level, weigh 1 new ring against a usual one: a tilt means that ring, and level pans mean the last one. So there can be 10 + 14 = 24 rings."
+  - picture: pictures/weighings-party-game-with-rings-solution.png
+    alt: "A balance: on the left pan 5 rings, on the right pan 5 rings; the left pan is lower."
+    width: 401
+    height: 276
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 5

@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-eight-equal-answers
+statement:
+  - text: Bram shows a trick with an old cupboard. It has nine small doors in three rows of three. He hangs one of the nine cards on every door. A friend picks any row, any column or either line from corner to corner. Then the friend multiplies the three numbers of that line. Bram knows the answer before the friend begins, because it is the same for every line. What is this answer?
+  - picture: pictures/number-puzzles-eight-equal-answers.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: empty, empty, empty. Row 2, from left to right: empty, empty, empty. Row 3, from left to right: empty, empty, empty. Below are number cards: 1, 3, 5, 9, 15, 25, 45, 75 and 225."
+    width: 464
+    height: 270
+unknown: What the three numbers of each line multiply to.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3375"
+          trap_values:
+            - value: "15"
+              trap: stopped-early
+              text: That is only the card in the middle.
+            - value: "225"
+              trap: stopped-early
+              text: Two cards of a line make that already.
+            - value: "1125"
+              trap: half-checked
+              text: One line works. Do the others follow?
+            - value: "5625"
+              trap: one-clue-only
+              text: Can every line reach such a large answer?
+    simpler_case: Three straight sticks cross at one bead. Each stick has three beads, and seven beads are there in all. They have the numbers 1, 2, 3, 4, 5, 6 and 12. The three numbers on each stick multiply to the same answer. What is this answer?
+leading_question: Which door of the cupboard lies on the most lines?
+techniques:
+  - middle-first
+  - mark-off
+  - try
+leak_phrases:
+  - "225 × 15"
+  - "1 × 225"
+solution:
+  - text: "The door in the middle lies on four lines. On each of them the two other cards must multiply to the same number. So the eight cards round the middle make four pairs with one product. In such pairs the smallest card goes with the largest, the next smallest with the next largest, and so on. Can the 1 be in the middle? Then 3 × 225 = 675, but 5 × 75 = 375. Can the 225 be in the middle? Then 1 × 75 = 75, but 3 × 45 = 135. So 1 and 225 are both outside the middle, and they make a pair: 1 × 225 = 225. The other pairs with 225 are 3 × 75, 5 × 45 and 9 × 25. The 15 is left, so it is in the middle. Each line makes 225 × 15 = 3375. The picture shows a cupboard that works. The answer is 3375 for every line."
+  - picture: pictures/number-puzzles-eight-equal-answers-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 3, 25, 45. Row 2, from left to right: 225, 15 on yellow, 1. Row 3, from left to right: 5, 9, 75."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 4

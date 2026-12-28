@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.reference.json:
+# edit the source and build again, never this file.
+id: remainders-weather-station-in-the-ice
+statement:
+  - text: The sheet shows the day when a weather station in the ice sent its first message. That year was a leap year. On 5 July of the same year, a ship brought new people to the station. On which day of the week did the ship come?
+  - picture: pictures/remainders-weather-station-in-the-ice.png
+    alt: "A torn-off calendar sheet: February, 20, Tuesday."
+    width: 164
+    height: 210
+givens:
+  - the sheet shows the day of the first message
+  - the year was a leap year
+  - the ship came on 5 July of the same year
+unknown: The day of the week of 5 July.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Monday
+          - Thursday
+          - Saturday
+          - Sunday
+        check:
+          kind: choice
+          key: Friday
+          trap_values:
+            - value: Monday
+              trap: month-length
+              text: Not all these months are equally long.
+            - value: Thursday
+              trap: leap-day-forgotten
+              text: How long is February in a leap year?
+            - value: Saturday
+              trap: off-by-one
+              text: The first day itself does not count.
+            - value: Sunday
+              trap: quotient-for-rest
+              text: Go on by the days past whole weeks.
+    simpler_case: Joss borrows a book on Monday 3 March. He takes it back on 8 April of the same year. On which day of the week does he take it back?
+leading_question: How many days did each month from February to June have in that year?
+techniques:
+  - whole-parts-off
+  - work-with-rests
+leak_phrases:
+  - a Friday
+  - on Friday
+solution:
+  - text: "Whole weeks do not change the day of the week, so take from each month only the days past 4 weeks. In a leap year February has 29 days, that is 1 day past 4 weeks. March has 31 days, that is 3. April has 30, that is 2. May has 31, that is 3. Now it is 20 June. From 20 June to 5 July there are 10 + 5 = 15 days, that is 2 weeks and 1 day. Together: 1 + 3 + 2 + 3 + 1 = 10 days, one week and 3 days. The first message came on a Tuesday, and 3 days after Tuesday is Friday. The ship came on a Friday."
+  - picture: pictures/remainders-weather-station-in-the-ice-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: February, 20, Tuesday. Sheet 2: July, 5, Friday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 3
