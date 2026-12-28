@@ -1,0 +1,341 @@
+# The lesson of the topic work-rate of grade 5, new to the course, written by hand in the form of grade
+# 4's lesson of sharing in parts: the Riddle, the Key and the Fork on one job of the widget kind bars,
+# the four tasks of On your own, Recognize over cards of the kind cards, then the Box on the Riddle's
+# pumps again. The strip is the whole job, and nobody says how large it is: the child cuts it into
+# parts that every time told goes into, sees what an hour fills, lets the hours go by, and only then
+# asks how many there are. The times themselves are never added. The program judges the cut and the
+# hours by the widget's state at Check, the cut by a goal of the step's own, for the scene's goal is
+# the full tank, and the other steps by the option picked in the tutor's panel, with no AI; the pen is
+# the child's own and nothing reads it. The Key lies on one scene. Its counter of hours is shown on
+# every step, for the kind keeps the room of the hidden cards and buttons only while it stands under
+# them, and nothing jumps as they come and go; the "?" beside it is hidden, as the counter shows the
+# time. So the Key's last step asks for the way and not for the 4, which stands there. The Fork
+# supposes each time on the strip, which the kind draws to twice its length at most: 6, 11 and 33
+# look alike there, and no words ask to compare the pictures. Recognize has two cards of today's
+# class, and both are to be ringed. The scenes are those of the lesson of working together among the
+# vectors of the kinds in the release of widgets the module pins, and modules' gate proves the key of
+# each scene by its kind solver.
+id: work-rate
+title: Working together
+skills: [work-rate]
+class: work-together
+technique: one-minute-together
+for_adult:
+  idea: "Nobody can add the times of two who work together: with help a job takes less time, not more. What can be added is what each does in one hour. The size of the job is not told, so the child chooses it: a number of parts that every time goes into. Then the parts of an hour are added, and you see how many such hours the whole job takes."
+  drawing:
+    text: "Draw one long bar: that is the whole job. Cut it into 12 parts, for 6 and 12 both go into 12. Colour the parts of the first hour, 2 for the first pump and 1 for the second, and go on hour by hour to the end of the bar: 2 + 1 = 3 an hour, 12 ÷ 3 = 4."
+  ask:
+    - Will the two be quicker or slower than one?
+    - What is done when one hour has gone by?
+    - Into how many parts is it handy to cut the job?
+  mistakes:
+    - mistake: "Adds the times, 6 + 12 = 18"
+      say: "“Does a helper make it longer?”"
+    - mistake: "Takes the middle of the times, 9"
+      say: "“The first alone needs 6. And with help?”"
+    - mistake: Takes hours for parts
+      say: "“Is that how long it works, or how much it does in an hour?”"
+    - mistake: Forgets the drain or the helper
+      say: "“Who else is at work?”"
+  avoid:
+    - name the number of parts
+    - add 1/6 and 1/12 for the child
+    - teach a rule with letters
+  game: "Lay 12 beans in a row: that is a job. One of you takes 2 beans at each clap, the other 1. Guess first how many claps it takes together, then clap and count. Change the number of beans, or let one of you put a bean back at each clap, like a drain."
+  praise: "The way, not the answer — “You first looked at what is done in one hour.”"
+segments:
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            job:
+              label: Pool
+              workers:
+                - {label: First pump, alone: 4}
+                - {label: Second pump, alone: 4}
+              options:
+                - {id: "2", label: "2"}
+                - {id: "4", label: "4"}
+                - {id: "8", label: "8"}
+            goal: {together: {}}
+          key: 2
+        key:
+          scene:
+            job:
+              label: Tank
+              workers:
+                - {label: First pump, alone: 6}
+                - {label: Second pump, alone: 12}
+            operations:
+              slice: {into: [6, 9, 12, 18]}
+              hour: {}
+            goal: {together: {}}
+          key: 4
+        fork:
+          scene:
+            job:
+              label: Gym
+              unit: minute
+              workers:
+                - {label: First robot, alone: 6}
+                - {label: Second robot, alone: 9}
+                - {label: Third robot, alone: 18}
+            operations:
+              suppose: {}
+            goal: {together: {}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: Two pumps are just alike. Each of them alone fills a pool in 4 hours. Both are turned on together. In how many hours is the pool full?
+            instruction: Tap your guess.
+            lines:
+              - "The strip is the whole pool, and two pumps fill it at once. How many hours do they need? Just guess — there is no score."
+            leading_question: The pumps are alike and work at once. How much of the pool does each of them fill?
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [worker-1, worker-2]}}
+          - stage: key
+            role: try
+            statement:
+              - text: "The first pump alone fills a tank in 6 hours, the second alone in 12 hours. Both are turned on together. In how many hours is the tank full?"
+            instruction: Cut the tank into handy parts.
+            lines:
+              - "Nobody says how large the tank is, so the size is yours to choose. Cut it so that each pump fills a whole number of parts in one hour."
+            leading_question: It must be a number that can be shared equally by 6 and by 12.
+            praise: "12 can be shared equally by 6 and by 12. So in an hour each pump fills whole parts."
+            view: {scene: key, moves: [], hidden: [asked, hour-back, hour]}
+            hint: {handle: highlight, arguments: {parts: [worker-1, worker-2]}}
+            state:
+              goal: {rate: {into: 12}}
+              key: 3
+              state: {cut: 12, hours: 0}
+              wrong:
+                - {state: {cut: null, hours: 0}, text: "Tap a number under the strip: it cuts the tank into so many equal parts."}
+                - {state: {cut: 6, hours: 0}, text: "The first pump fills 1 part an hour, but the second only half a part. Cut it another way."}
+                - {state: {cut: 18, hours: 0}, text: "The first pump fills 3 parts an hour, but the second one and a half. We need whole parts."}
+                - {state: {cut: 9, hours: 0}, text: In an hour the first pump fills one part and a half. We need whole parts.}
+              otherwise: In an hour each pump must fill a whole number of parts.
+          - stage: key
+            role: notice
+            statement:
+              - text: "The first pump alone fills a tank in 6 hours, the second alone in 12 hours. Both are turned on together. In how many hours is the tank full?"
+            instruction: "First pump: parts an hour?"
+            lines:
+              - The tank is 12 parts now. The first pump alone fills them all in 6 hours. How many parts is that in one hour?
+            leading_question: Share the 12 parts equally among the 6 hours.
+            view: {scene: key, moves: [{slice: 12}], hidden: [asked, hour-back, hour, slice-6, slice-9, slice-12, slice-18]}
+            hint: {handle: highlight, arguments: {parts: [worker-1]}}
+            fork:
+              options:
+                - text: "2"
+                  right: true
+                  feedback: "12 ÷ 6 = 2 parts each hour. And the second pump fills 12 ÷ 12 = 1."
+                - text: "6"
+                  trap: true
+                  feedback: "6 is its hours, not its parts. How many of the 12 parts go to one hour?"
+                - text: "12"
+                  feedback: "12 is the whole tank. The pump needs 6 hours for all that."
+          - stage: key
+            role: notice
+            statement:
+              - text: "The first pump alone fills a tank in 6 hours, the second alone in 12 hours. Both are turned on together. In how many hours is the tank full?"
+            instruction: "Both pumps: parts an hour?"
+            lines:
+              - One hour has gone by. The frame on the strip shows what both pumps have filled. How many parts is that?
+            leading_question: "Count the coloured parts on the strip, of both pumps."
+            view: {scene: key, moves: [{slice: 12}, {hour: 1}], hidden: [asked, hour-back, hour, slice-6, slice-9, slice-12, slice-18]}
+            hint: {handle: highlight, arguments: {parts: [job]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "2 parts are the first pump’s. The second one works too."
+                - text: "3"
+                  right: true
+                  feedback: "2 + 1 = 3. The parts of one hour may be added: both pumps fill the same tank."
+                - text: "18"
+                  trap: true
+                  feedback: "6 + 12 adds the hours, as if the pumps worked in turn. Add the parts of one hour."
+          - stage: key
+            role: try
+            statement:
+              - text: "The first pump alone fills a tank in 6 hours, the second alone in 12 hours. Both are turned on together. In how many hours is the tank full?"
+            instruction: Let the hours go by until it is full.
+            lines:
+              - Every hour both pumps together fill 3 more parts. Tap + until all 12 are full.
+            leading_question: "3 parts are full after one hour. How many after two?"
+            praise: Full after 4 hours! That is less than the 6 hours of the first pump alone.
+            view: {scene: key, moves: [{slice: 12}, {hour: 1}], hidden: [asked, slice-6, slice-9, slice-12, slice-18]}
+            hint: {handle: highlight, arguments: {parts: [hour]}}
+            state:
+              state: {cut: 12, hours: 4}
+              wrong:
+                - {state: {cut: 12, hours: 1}, text: "Tap + under the strip: one more hour goes by."}
+                - {state: {cut: 12, hours: 2}, text: After 2 hours 6 parts of 12 are full. The pumps are still working.}
+                - {state: {cut: 12, hours: 3}, text: After 3 hours 9 parts of 12 are full. The pumps are still working.}
+              otherwise: The tank is not full yet. Tap + to go on.
+          - stage: key
+            role: conclude
+            statement:
+              - text: "The first pump alone fills a tank in 6 hours, the second alone in 12 hours. Both are turned on together. In how many hours is the tank full?"
+            instruction: How do you work out the 4 hours?
+            lines:
+              - You let the hours go by one at a time. And how do you find them with no strip?
+            leading_question: How many parts are there in all? And how many are filled each hour?
+            view: {scene: key, moves: [{slice: 12}, {hour: 4}], hidden: [asked, hour-back, hour, slice-6, slice-9, slice-12, slice-18]}
+            hint: {handle: highlight, arguments: {parts: [job]}}
+            fork:
+              options:
+                - text: "6 + 12"
+                  trap: true
+                  feedback: "That is 18. But two pumps are quicker than one, not slower."
+                - text: "12 ÷ 3"
+                  right: true
+                  feedback: "Yes: 12 parts, 3 each hour, 12 ÷ 3 = 4. Check: the first pump fills 8 parts, the second 4, and that is all 12."
+                - text: "12 − 6"
+                  feedback: "That is 6, as if the first pump worked alone. The second one helps it."
+          - stage: fork
+            statement:
+              - text: "Three robots sweep a gym. Alone the first needs 6 minutes, the second 9 and the third 18. They all start together. In how many minutes is the gym clean?"
+            instruction: In how many minutes is the gym clean?
+            lines:
+              - "Three of them now. Try each number: the strip shows how much of the gym they sweep in that time."
+            leading_question: "Which number can be shared equally by 6, by 9 and by 18? How many parts does each robot sweep in a minute?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [worker-1, worker-2, worker-3]}}
+            fork:
+              options:
+                - text: "11"
+                  move: {suppose: {asked: 11}}
+                  trap: true
+                  feedback: "11 is 6 + 9 + 18 shared by three. But the strip runs past its end: the gym is clean much sooner."
+                - text: "3"
+                  move: {suppose: {asked: 3}}
+                  right: true
+                  feedback: "It fits! Of 18 parts they sweep 3 + 2 + 1 = 6 a minute, and 18 ÷ 6 = 3."
+                - text: "33"
+                  move: {suppose: {asked: 33}}
+                  trap: true
+                  feedback: "6 + 9 + 18 is three gyms, swept one after another. Here there is one gym, and all sweep at once."
+                - text: "6"
+                  move: {suppose: {asked: 6}}
+                  feedback: In 6 minutes the first robot sweeps the whole gym alone. And two more are helping!
+          - stage: fork
+            statement:
+              - text: "Three robots sweep a gym. Alone the first needs 6 minutes, the second 9 and the third 18. They all start together. In how many minutes is the gym clean?"
+            instruction: Why must it be less than 6?
+            lines:
+              - "You can say it before you count: less than 6 minutes. Why?"
+            leading_question: What can the first robot do in 6 minutes with no help?
+            view: {scene: fork, moves: [{suppose: {asked: 3}}]}
+            hint: {handle: highlight, arguments: {parts: [worker-1]}}
+            fork:
+              options:
+                - text: "6 is the smallest number"
+                  feedback: "True, but it is also somebody’s time. Whose?"
+                - text: "The first needs 6, and two help"
+                  right: true
+                  feedback: "Yes! Help makes the time shorter, never longer. So look first: whose time is the smallest?"
+                - text: Each robot sweeps a third
+                  feedback: "Not so: in 3 minutes the first sweeps 9 parts of 18, and the third only 3."
+  - task: work-rate-bars-knitted-fair-blanket
+  - task: work-rate-bars-hay-for-the-horses
+  - task: work-rate-bars-elephants-stone-bath
+  - task: work-rate-bars-books-of-a-new-library
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: fractions, label: A part of the rest}, {id: work-rate, label: Working together}, {id: motion, label: Towards and after}]
+            groups:
+              - id: tasks_1
+                cards:
+                  - {id: th0, text: "A third of a barrel is used on Monday, then a quarter of the rest. 30 litres are left. How many were there?", signs: {class: fractions}}
+                  - {id: th1, text: "One painter paints a fence in 15 days, another in 30. In how many days do both paint it together?", signs: {class: work-rate}}
+              - id: tasks_2
+                cards:
+                  - {id: th2, text: "Two boats are 60 km apart. They sail towards each other, 8 km and 12 km in an hour. When do they meet?", signs: {class: motion}}
+                  - {id: th3, text: "A tap fills a tub in 15 minutes, and an open drain empties it in 20. Both are open. When is it full?", signs: {class: work-rate}}
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: Which two tasks are like today’s?
+            instruction: Tap both. No need to solve them.
+            lines:
+              - "Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."
+            leading_question: "Where is it told how long each one needs alone, for the whole?"
+            praise: "Yes! In both, each one’s own time for the whole is told, and they work at once. A drain works too, only the other way."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There a part of the rest is taken, and nobody works by the hour. That is “A part of the rest”."}
+                - {place: th2, mark: loop, text: "There the way is told in km, and two come nearer each other. That is “Towards and after”."}
+                - {place: th1, mark: none, text: There are two such tasks. Look for one more where each one’s own time is told.}
+                - {place: th3, mark: none, text: There are two such tasks. Look for one more where each one’s own time is told.}
+              otherwise: "Look for two that do one job, each with its own time."
+  - interactive:
+      kind: bars
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            job:
+              label: Pool
+              workers:
+                - {label: First pump, alone: 4}
+                - {label: Second pump, alone: 4}
+            operations:
+              slice: {into: [2, 4, 6, 10]}
+              hour: {}
+            goal: {together: {}}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: Two pumps are just alike. Each of them alone fills a pool in 4 hours. Both are turned on together. In how many hours is the pool full?
+            instruction: Cut the pool. Let the hours go by.
+            lines:
+              - The two pumps again! Cut the pool into handy parts. Then tap + until it is full.
+            leading_question: Each pump alone needs 4 hours. Which number can be shared equally by 4?
+            praise: "In an hour each pump fills 1 part of 4, both fill 2. Full after 2 hours!"
+            view: {scene: box, moves: [], hidden: [asked]}
+            hint: {handle: highlight, arguments: {parts: [worker-1, worker-2]}}
+            state:
+              state: {cut: 4, hours: 2}
+              wrong:
+                - {state: {cut: null, hours: 0}, text: "Tap a number under the strip first: it cuts the pool."}
+                - {state: {cut: 2, hours: 0}, text: In an hour each pump would fill only half a part. Cut the pool another way.}
+                - {state: {cut: 4, hours: 1}, text: After 1 hour 2 parts of 4 are full. The pumps are still working.}
+                - {state: {cut: 4, hours: 0}, text: "A good cut! Now tap +: an hour goes by."}
+              otherwise: In an hour a pump would not fill a whole number of parts. Cut the pool another way.
+          - stage: box
+            lines:
+              - Why 2? Tell your grown-up — or choose the reason.
+            view: {scene: box, moves: [{slice: 4}, {hour: 2}], hidden: [asked, hour-back, hour, slice-2, slice-4, slice-6, slice-10]}
+            fork:
+              options:
+                - text: "Two pumps, so 2 hours"
+                  feedback: Then three pumps would need 3 hours. But more pumps are quicker!
+                - text: In an hour they fill 2 parts of 4
+                  right: true
+                  feedback: That’s it! The two pumps’ own times are not added. What both do in one hour is.
+                - text: The hours of both are added
+                  trap: true
+                  feedback: "4 + 4 is 8, longer than one pump alone. What do they do in one hour?"
+                - text: My grown-up knows why now
+                  right: true
+                  feedback: That’s it! The two pumps’ own times are not added. What both do in one hour is.

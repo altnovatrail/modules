@@ -1298,4 +1298,6 @@
 
 - **Take the product apart.** The Riddle asks for one digit rather than for both numbers, since a guess on the kind is one tap. The Key's third step takes 37 or 74, and its praise rules 74 out, rather than let 37 stand alone, for 74 answers the question too. The Fork's second step asks how one sees that only 7 fits rather than for the other number's hundreds, which the digit tried has written. Two tasks of On your own speak of a first and a second number rather than of a top and a lower one, for the product stands in one line.
 
+- **Working together.** The Key ends by asking for the way, 12 ÷ 3, rather than for the 4: the counter of hours stands under the strip all the time, so that nothing jumps, and has shown it. The Fork tries each number on the strip and then asks why it is less than the quickest one’s time, rather than have the child cut again: that is the check a learner can make with no strip. Two tasks of On your own speak of a picture rather than of bars, as the panel writes the times beside samples of colour and draws one strip, the job.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.

@@ -259,6 +259,7 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["road", "unit"]), false, "what a road of moves is told in");
   const brace = ["strips", "braces", "2", "same"];
   assert.equal(isSceneWord(brace), false, "the strip a brace of bars takes the equal part of");
+  assert.equal(isSceneWord(["job", "unit"]), false, "what a job of bars is told in");
   const mark = ["sheet", "node_marks", "v1:h1", "letter"];
   assert.equal(isSceneWord(mark), true, "a letter of a word written on a card of cells");
   assert.equal(isSceneWord(["things", "red", "letter"]), false, "the letter that names a thing");
