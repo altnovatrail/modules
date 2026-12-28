@@ -124,7 +124,8 @@ small numbers.
 
 ## Pictures
 - calendar, style `sheets`: one sheet with its month, its day and its weekday. The words say what the sheet is, and whether the year
-  is a leap year, for a sheet shows no year. Style `strip` and two sheets are for the solution.
+  is a leap year, for a sheet shows no year. Style `strip` and two sheets are for the solution; the strip's `first` is the weekday
+  of its `start`, not of the 1st, and no gate sees a wrong one.
 - round: a ring of 5 to 24 places drawn whole, with `start`, `way` and the first jump alone, `jumps` with `count` 1. With
   `numbers` true the answer is a place's number, and labels are refused; without it every place bears a label or a thing of its own,
   which is the answer. The first jump is at most half the ring.

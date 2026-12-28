@@ -131,7 +131,7 @@ everything into pieces like it. If two shapes share a place, take it off both in
   where two lines meet, use `xy` only for a point inside, and never let that part be the key: a point "three eighths of the way" in a task whose answer is 3/8.
 - `dotgrid` draws squared paper, `look` lines or dots, at most 13 points across and 11 down; for a phone at most 9 by 8. A shape has 3 to 12 corners. The paper is larger than the box round the shape, or its edge
   gives the box away: with an empty square all round, 9 by 8 points leave a box of at most 6 by 5 squares. The writer chooses corners outside the shape that are whole numbers of squares each, 6 × 4 and not 5 × 3, since a half square in a sum is no whole number.
-- `rects` with `overlap` draws a floor and what lies on it, and two shapes that share a piece; `plane` a shape with steps.
+- `rects` with `overlap` draws a floor and what lies on it, and two shapes that share a piece; `plane` a shape with steps, here for a solution alone. Where yellow lies over blue the picture is grey, not green.
 - Never shown: the height of a triangle where it is the step, the box round a slanting shape, the size of a shared piece, how many small parts there are.
 - Two or three tasks of the 26 have no picture: a triangle told by its base and height, a strip cut in triangles. The hidden scene is the `shade` of the story.
 - Circles, arcs, hexagons and triangles with three equal sides, which `shade` draws too, stay out. Nothing is read off.

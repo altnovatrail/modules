@@ -123,12 +123,13 @@ with two colours, ask which colours one move or one tile touches. Then find a wa
 - `line`, style `row`: six to twelve cards with the numbers on a board, or up to 12 circles of two colours that are turned over. No labels, gaps, jumps or unseen middle in a scene that is asked.
 - About ten of the 26 tasks have a picture: the five of the knight, three or four with dominoes, one or two rows of cards; seven or eight of them are the pool's. Cuts, sums, machines and more than 12 things stand in words and have no scene.
 - The picture never counts the squares of each colour, marks a way or shows a domino laid; its words name the squares cut out, and never how many are left.
-- The solution's picture shows the knight's path, the board after one move, or one sum that comes out; a laid-out board of dominoes is told in words.
+- The solution's picture shows the knight's path, which comes to no square twice, so a walk back home is drawn without its last jump, the board after one move, or one sum that comes out; a laid-out board of dominoes is told in words.
 - Read-off: none.
 
 ## Questions
 - `can-it-be` (parity): which of the numbers offered can come out, or with `"not": true` which one never can; no scene; it answers among two or more number options from 0 to 10 000, of which exactly one
   may fit; answer {number}. Givens of the forms it has: `start`, 0 to 1000, `by`, one to six different steps from 1 to 100, `way` "up" or "either", and `moves`, 1 to 100, which "up" may leave out.
+  A count that falls, as things joined into one, is the same row read upwards from its smallest number.
   Paper cut into 3 is `{"start": 1, "by": [2], "way": "up"}`; the ring of numbers, as many steps up as down, is `{"start": 0, "by": [2], "way": "up"}`; two machines are `by` with two steps; `each`, a row of plus and minus, stays grade 4's.
 - `can-it-be` with `board` (parity), a third form of its givens, `{"board": [1, 2, 3, 4, 5, 6], "write": "difference"}`: 3 to 12 whole numbers from 1 to 100, any two of which are replaced by one, until
   one number is left; `write` is "difference", the larger less the smaller, or "sum" with one of `less` and `more`, 1 to 9: their sum less or more so many. The solver finds every last number that can come; it answers as

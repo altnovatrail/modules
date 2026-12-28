@@ -42,7 +42,7 @@ is enumeration's.
 - the shape of each of 5 or 6 equal parts (2 and 3)
 - which piece covers the board: the count leaves two of five (2) → it leaves three (3) → a board with a hole or a narrow end (4)
 - the fewest squares: 4 by 6, 4 by 7, 5 by 7, where the largest square first is best (2) → 5 by 6 and 6 by 7, where it is not, both used up by the example and a reference task, so for the pool a figure with a step
-  that takes 3: 1 row of 2 over 3 rows of 5, 2 rows of 3 over 4 rows of 7 (3) → a figure with a step: 2 rows of 4 over 3 rows of 6 take 4 and
+  that takes 3: 1 row of 2 over 3 rows of 5, 2 rows of 3 over 4 rows of 7, 2 rows of 7 over 3 rows of 8 (3) → a figure with a step: 2 rows of 4 over 3 rows of 6 take 4 and
   not 8, 2 rows of 5 over 4 rows of 7 take 4 and not 8, the reason by the corners and by which three squares could make the count (4)
 - the most copies cut out of a sheet: strips of 3 from 5 by 5 (2 and 3) → 2 by 3 from 7 by 7 (4) → a sheet with a square already gone (4)
 - three parts for a square: straight cuts (3) → a stair (4) → a figure with a hole (5)

@@ -44,7 +44,8 @@ the ratio 3 : 5 of two amounts is ratio-sharing's. Every step comes out whole he
   change (3) and two (4)
 - one part of a mixture stays while its percent changes: how much is left (5) → how much water must be poured in (5)
 - the 26, about: 7 of a pie or a hundred square, 7 of one percent with bars or words, 4 of "how many percent", 7 of
-  changes in a row and the way back, 1 of a part that stays.
+  changes in a row and the way back, 1 of a part that stays. Two wholes joined, the percent of the new whole asked (4),
+  counts among the "how many percent".
 - stories, each used once: a vote for a trip, how pupils come to school, the seats of a hall, a tent in spring and
   autumn, a barrel of rain water, copies of a school paper, apples that dry, a tank for fish, trees in an orchard, a
   puzzle partly done, pages of a book, visitors of a museum, wool that shrinks, a sale of plants, birds on a lake.

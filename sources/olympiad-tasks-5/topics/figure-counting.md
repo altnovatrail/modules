@@ -30,7 +30,7 @@ The learner thus counts CHOICES and multiplies, and checks on a small case. Grad
 
 ## Harder
 - segments on one line, 6 to 9 points (difficulty 1) → on two lines that cross (2) → in the lines of a grid, line by line (3) → how many points make so many segments (3 and 4)
-- triangles from one corner, one line across, 5 to 7 lines from the corner (1) → two or three lines across (2 to 4)
+- triangles from one corner, one line across, 5 to 7 lines from the corner, or two such fans (1) → two fans on one shared line, as a kite's frame (3) → two or three lines across (2 to 4)
 - rectangles of a strip of one or two rows (1 and 2) → of a grid of 3 to 5 rows (3) → without a corner square, or in a stair or an L of squares (4 and 5)
 - squares of a small grid by size (2) → of a long one, 4 by 7 (3) → of a grid with places left out (4)
 - figures of one size, 2 by 3, laid both ways (2 and 3) → rectangles or squares that hold the coloured square (3 and 4) → that do NOT hold it, by the whole less those (5)

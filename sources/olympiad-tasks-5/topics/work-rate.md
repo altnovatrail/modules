@@ -36,12 +36,13 @@ told as 3 : 5 with no time are ratio-sharing's.
 - say what part of the job is done after some hours.
 
 ## Harder
-- two times alone, the time together, drawn (1) → many like things, how long for all of them (2) → three workers (2, 3)
+- two times alone, the time together, or the part done by a time, drawn (1) → many like things, how long for all of them (2) → three workers (2, 3)
 - what part is done after so many hours: one alone, then a helper (2) → both and a drain (3)
-- one starts, the other joins: how long in all (3) → how long they work side by side, or the one asked who starts late (4)
+- one starts, the other joins: how long in all (3) → three who come one after another (4)
 - both start, one leaves (3, 4) → all alike, some leave (3, 4)
 - a pump and a drain, both from the start (2, 3) → the drain opened later, or found open after some hours (4) → a helper who comes, a drain that is shut, three stretches (5)
-- all together and all but one alone, the last one asked (3, 4) → three known two by two (5)
+- all together and all but one alone, the last one asked (3, 4) → three known two by two, with a turn of its own, as
+  one who joins later by `rates`, `job` and `late`, for the plain question is a stock exercise (5)
 - two times alone and what one does more in an hour, the whole asked (3, 4); two times alone and all the things made together, one's share (2, 3)
 - all 26, about: `work-time` 17 — 3 of two, 2 of three, 3 of many things, 3 of a late start, 3 of one or some who leave, 2 of a drain, 1 of three known two by two —,
   `work-alone` 3, `part-done` 3, `value` 3. Drawn: 9, all bars of the times alone. In the pool 14, 2, 2 and 3, seven of them drawn: no reference task asks

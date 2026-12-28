@@ -40,7 +40,7 @@ of one amount are excess-deficit's.
 - one follows another from the same place some minutes later, drawn: when (1) → by the clock (2) → where, from the start (2, 3) → how far apart an
   hour before (3) → when the second left, or how fast it must go to be there at a time (3, 4)
 - towards each other, one leaving later: how far apart then (2) → when, by the clock (3)
-- one stops on the way: caught after the stop (3) → caught in or after the stop, the child must see which (4)
+- one stops on the way: how far apart at a time (2) → caught after the stop (3) → caught in or after the stop, the child must see which (4)
 - turns: the faster one reaches the end of the road, turns and meets the slower (3) → both turn, the second meeting (4, 5)
 - a train overtakes a train: how long (3) → the length of one of them from the time (4)
 - the mean speed there and back, the way told (2, 3) → with a stop (3, 4) → the way not told (4) → three stretches (4)
@@ -133,7 +133,7 @@ and how long in all. A slow stretch lasts longer, so it counts for more.
   road asked. The value asked is "?". A mark tells only the FIRST time at its place, so the solution of a meeting after a turn is `bars`,
   the roads both have gone together.
 - Two trains are two locomotives with a `length` and a name each, "Fast" and "Goods", the faster behind, its front at A, the slower's front one length of its own ahead, on a
-  road open at both ends; a train is drawn at least as long as an engine and a carriage.
+  road open at both ends; a train is drawn at least as long as an engine and a carriage. For `pass-time` a span joins the two fronts, so that length stands twice (G4).
 - `bars` is the hidden scene and the solution of a gap told at the end: each bar as many units as the ways in one time are to each other,
   at most 20 units.
 - Never drawn: the gap at the second one's start, the place of the meeting, the sum or the difference, the roads of a second meeting.
@@ -150,7 +150,7 @@ and how long in all. A slow stretch lasts longer, so it counts for more.
   A lorry at 60 from 7:00, a car at 90, both 360 km away at 13:00: "9:00".
 - `speed` (motion): what the mover `of` goes in an hour, shown as "?", from a mark; member `of`; answers {number}. 12 km each hour from 8:00, the other from
   10:00, both at one place at 14:00: 18.
-- `distance` (motion): the span shown as "?", from marks of both; members `from`, `to`; answers {number}.
+- `distance` (motion): the span shown as "?", from marks of both; members `from`, `to`; answers {number}. Grade 4's step, so no task asks it.
 - member `stops` (kind `motion`): of a mover on a road, a list of one or two `{"at": <place>, "for": <1 to 100 of the scene's unit of
   time>}`, each place ahead of the mover on its way and not its end. The mover stands there so long, then goes on at the same speed. The picture writes "stops 1 h"
   at the place, and the words say it. Every question but those of a train reads it; `apart-at` in the stop counts from its place; two may meet in it.
@@ -173,7 +173,7 @@ and how long in all. A slow stretch lasts longer, so it counts for more.
   `way`, a `time` or a `stand`. 60 at 20 and 60 at 30: 24. The same way at 12 and at 4: 6. 40 at 20 and 60 at 30, `stand` 1: 20.
 - `value` (bars): the number the "?" stands for, from units and one brace; no members, no givens; answers {number}. That the units are as the two
   speeds, the solver does not prove: the writer does, by the hours.
-- What the words must tell: that each goes equally fast all the time, turns or starts "at once", and takes the same road.
+- What the words must tell: that "each of them" goes equally fast all the time, never "both", which reads as one speed, turns or starts "at once", and takes the same road.
 
 ## Not allowed
 - a chase with both off at once and the gap told, as the whole task: grade 3's; the plain meeting on a road, both off at once; a ring; a train past a post, over a bridge or in a tunnel: grade 4's;

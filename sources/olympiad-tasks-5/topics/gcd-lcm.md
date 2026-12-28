@@ -43,9 +43,9 @@ be shared by", "the first number both go into".
   packs of each kind (2) → three kinds, or how many pieces three ropes give (3) → amounts with a rest (4)
 - two boats that start together, their periods without a short list (1) → the first meeting after a told time
   (2) → three of them, or how often in a time (3) → how many times just one
-  of the two leaves (4)
+  of the two leaves (4) → how many times at least one of three leaves (5)
 - the side of the largest equal squares, told in words (1) → drawn (2) → how many squares (3) → a figure with
-  a corner, or tiles laid to a square (4) → bricks built to a cube (5)
+  a corner, or tiles laid to a square (4) → bricks built to a cube (5), used up by example 5
 - the one number in a range that three numbers go into (2) → the largest below 1000 (3)
 - rounds of two cogwheels until two marks meet again (3) → of three (4)
 - one of two numbers, by the other, their largest shared divisor and their first common multiple (4)
@@ -156,7 +156,7 @@ waiting.
 - `largest-number` (enumerate): with `goes-into` twice or three times, the largest number they can all be shared by; givens `from`, `to` and `keep`; reads no scene; the answer {number}. 36 and 60 give 12. With `leaves` it is the largest common multiple of a range: 24, 30 and 36 up to 1000 give 720.
 - `smallest-number` (enumerate): with `leaves` and `left` 0, the first number they all go into, the range far past the answer; with `goes-into` and a `from` above what is left over, the fewest children. The same givens; the answer {number}.
 - `only-number` (enumerate): the one common multiple of a range; `{"from": 301, "to": 500, "keep": [...]}` with 24, 30 and 36 gives 360; not proved where the range holds two.
-- `how-many-numbers` (enumerate): how many numbers of a range one or two of the numbers go into; `match` "all", "any" or "one", as "how many times does just one of the two boats leave"; the answer {number}.
+- `how-many-numbers` (enumerate): how many numbers of a range one, two or three of the numbers go into; `match` "all", "any" or "one", as "how many times does just one of the two boats leave"; the answer {number}.
 - `next-together` (timeline): the first time after `after` when all rows leave at once; members `after` and, for some rows alone, `of`; no givens; reads each row's `first` and `every`, and goes on past the line; the answer {number} of minutes. Rows of 10, 15 and 20 minutes give 60.
 - `count-together` (timeline): how many times they all leave at once; members `from` and `until`, both counted; no givens; the answer {number}: the same three rows from 0 to 180 give 4, the start among them, and the statement says whether the start counts.
 - `equal-squares` (rects): the largest squares, all equal, that a sheet or a figure can be cut into with nothing left over. Member `want`: "side", how long the side of a square is, or "count", how many squares there are. No givens. It reads the marks, areas and square signs shown, and they must fix every side of the outline, or it is not proved; the answer {number}, up to 10 000. The scene is a figure with no frame, of one part to four, or a frame cut into parts, whose outline alone counts. The side is the largest number that all the sides can be shared by, but larger where squares pass a step of the outline, as with two blocks shifted: take a plain sheet or a figure with one corner out. Refused: overlap, folds, a "?" in the picture, parts that leave a hole between them. A sheet of 108 by 60 gives the side 12 and the count 45; a figure of two parts, 45 by 75 and 60 by 30, with a common base of 105, gives 15 and 23.

@@ -318,13 +318,18 @@ export function countsAt(text: string, number: number, word: string): number {
   return count;
 }
 
-/** The words of a text that a map of American words holds, as they stand or in the singular, each with the British word. */
+/**
+ * The words of a text that a map of American words holds, as they stand or in the singular, each with
+ * the British word. A word the map gives as British is none, though its singular is American: maths.
+ */
 export function americanWords(
   text: string,
   american: Readonly<Record<string, string>>,
 ): { word: string; british: string }[] {
+  const british = new Set(Object.values(american));
   return words(text).flatMap((word) => {
     const lower = word.toLowerCase();
+    if (british.has(lower)) return [];
     const forms = [lower, lower.replace(/s$/, ""), lower.replace(/es$/, ""), singular(lower)];
     const form = forms.find((f) => Object.hasOwn(american, f));
     return form === undefined ? [] : [{ word, british: american[form]! }];

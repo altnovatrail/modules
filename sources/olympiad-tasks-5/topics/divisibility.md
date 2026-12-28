@@ -43,10 +43,11 @@ it, is primes-and-factors'; what is left over is remainders'.
 - a hidden digit, one test, its rule told: 4 or 9 (1), 11 or 8 (2) → two tests, one hidden digit in a number of six
   digits (3) → the same digit hidden twice (3) → two hidden digits (4)
 - cards: the largest number by 4 (1 and 2) → by 36 or 75 with one card too many (3) → by 72, or the smallest with a 0 (4)
-- how many digits fit at a star by 4 or 8 (3) → how many numbers to 1000 pass just one of two tests, 4 and 25 (4)
+- how many digits fit at a star by 4 or 8 (3) → how many numbers 58★★ pass two tests, 4 and 11 (4);
+  how many pass just one of two tests is primes-and-factors'
 - which of five sums can be shared by 9 or by 11 (2 and 3)
 - a number that stands wrong in circles of 4 and 9 (2) → of 8 and 11, or of three tests (3 and 4)
-- the smallest five-digit number by 45, all digits different (4) → three tests at once and a rule on the digits (5)
+- the smallest five-digit number by 25 and by 9, all digits different (4) → three tests at once and a rule on the digits (5)
 - the pool's 21, about: 5 `which-keeps`, two of them over sums (1 to 3), 5 `which-digit` (1 to 3), 3 `form` (1 to 3), 1 `misplaced` (2), 3 `how-many-numbers`
   (3 and 4), 2 `only-number` with two hidden digits (4), 2 `smallest-number` (4 and 5). No reference task asks a sum, how many,
   the smallest number or two hidden digits, so these are the pool's to bring
@@ -158,7 +159,8 @@ digits choose. Write down every end that fits before you take one.
 ## Not allowed
 - the largest number both can be shared by, the first number both go into, rows of two lengths: gcd-lcm; how many divisors, a prime: primes-and-factors;
 - something left over in the number that is asked: remainders; a sum, a product or a division written out with stars: missing-digits;
-- grade 4's steps alone: a task whose only tests are of 2, 3, 5, 9 and 10;
+- grade 4's steps alone: a task whose only tests are of 2, 3, 5, 9 and 10, but for a digit hidden by 9 at difficulty 1
+  and sums shared by 9;
 - the rule of a test in the statement above difficulty 2; at 1 and 2 a test for 4, 8, 11 or 25 is always told;
 - a question "how many" below difficulty 3, a number that stands wrong at difficulty 1;
 - a test for 7 or 13, or a check that needs a long division; more than three tests in one task;

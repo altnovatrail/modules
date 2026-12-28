@@ -30,10 +30,10 @@ Grade 4 keeps two balances that differ in one kind, one swap, a row taken two or
 
 ## Harder
 - three pairs told by letters or prices, all three together (1) → one of the three (2) → how much more one is than another, or two of one and one of another (3)
-- one of a kind and two of the next: in two sums, twice each (1, 2) → in a ring of three, three times each (3) → four things, each in three sums (3) → counts of 1 and 3 that add up to 4 each, no thing alone to be known (4, 5)
-- four things in a ring of pairs: all of them (2, 3) → the fourth pair from three told, no thing alone to be known (4)
+- one of a kind and two of the next: in two sums, twice each (1, 2) → in a ring of three, three times each (3) → four things, each in three sums (3) → counts of 1 and 3 that add up to 4 each, no thing alone to be known, told in words over a hidden `balance`, for a row of `shapes` has no room (4, 5)
+- three things two at a time, then those three with two more of a fourth kind, one of the fourth asked (4)
 - two rows with a letter, the difference one letter (1) → two or three of it (2) → the letter that is the same in both asked (2, 3)
-- things on one pan (1, 2) → the same thing and a number on both pans of one balance (2, 3) → such a balance beside a plain one (4)
+- things on one pan (1, 2) → the same thing and a number on both pans of one balance, more than one kind of thing or a weight on each pan (2, 3) → such a balance beside a plain one (4)
 - hundreds of grams (1 to 3) → kilograms on one balance and grams on another (3) → the sum is a step on the way, then a basket or a price (4, 5)
 - of the 26 tasks about 12 of adding all, 8 of line against line, 6 of both pans; 17 show a picture, 10 of them balances and 7 rows.
 - things to change the story: toys, parcels, fruit in a basket, jars, books and notebooks, prices of three things, lengths of three ribbons, points of three rounds, a number lock, a secret of a robot.
@@ -105,7 +105,7 @@ Do not hunt for one thing first. Put all the rows in one large heap and count: h
 - What no solver proves, the words tell: that the same letter is the same number, that things of one kind weigh or cost the same, that a basket is the same basket.
 
 ## Not allowed
-- grade 4's own tasks alone: two balances that differ by things of one kind with nothing on the other pan, one thing swapped for another, two rows of shapes of which one is taken several times; grade 3's three things weighed two at a time, all three asked, in grams and with nothing more;
+- grade 4's own tasks alone: two balances that differ by things of one kind with nothing on the other pan, one thing swapped for another, two rows of shapes of which one is taken several times; the fourth pair from three pairs told; grade 3's three things weighed two at a time, all three asked, in grams and with nothing more, and one kind of thing on both pans with one weight;
 - an equation solved by moving a term, "solve for x", a letter times a letter, a letter on both sides of one "=", brackets;
 - a letter for a digit, AB for a number of two digits: missing-digits'; the letters a, i, l and o, and more than three letters in a task;
 - a letter without the sentence that says what it stands for; "different letters are different numbers", which this topic does not need;

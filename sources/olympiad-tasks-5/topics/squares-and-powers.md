@@ -133,11 +133,12 @@ not forget the corner.
   area; or a square in the corner of a square, a `frame` with `overlap` and one part, `whole` with its area and
   `square`; beneath it stands "The floor is a square.", or what `base` names: a garden, a yard, a board, a sheet.
   One mark "?" on a side of the outline. Areas are squares from 16 to 400; a part's name is a letter. The facts give
-  each column of the grid its true width. A square takes one to four squares of the grid each way, six in a row at
+  each column of the grid its true width. A square takes one to four squares of the grid each way — with the unit cm two to five, or its area has no room —, six in a row at
   most: on a finer grid the areas come out small on a phone. The picture is not to scale, so no side can be measured.
 - In a solution about things, buttons or children, the next larger square is a plain `frame` cut into four parts: the smaller
   square, a row along each of two sides, and the corner 1. A square in the corner of a square would write beneath it that the
-  floor is a square of such an area, which is false of a count.
+  floor is a square of such an area, which is false of a count. One full square of things is one part marked `square`,
+  its number inside, two sides marked, no unit. How many squares lie between two numbers has no picture.
 - round: a ring of last digits, for the solution alone, four places with a label of one digit each, given by `at`
   and `label`. Never in the statement: it would show what has to be found. A ring has three places at least, so
   the digits 9 and 1 of a product of nines are written round it twice. A solution

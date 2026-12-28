@@ -127,8 +127,8 @@ a product, take from the larger part and give to the smaller one, and watch what
   fill the shelf; a shelf with every pack bought is refused, so the solution shows their prices as coins. Prices are whole numbers with no unit.
 - pyramid: three to five rows, `rule` "sum", `showRule` true, every brick empty (`null`); the cards are told in the statement, not drawn.
 - rects: for a fence the picture shows a rectangle with no number, which carries no fact, so it stays hidden; the solution marks both sides.
-- line, style row: number cards, up to 12, for the solution alone, except where the statement's numbers stand on cards to be laid.
-- 7 to 9 of the 26 tasks show a picture: about six of coins and goods, one or two walls, one row of cards.
+- line, style row: number cards, up to 12, for the solution alone.
+- 7 to 9 of the 26 tasks show a picture: about six of coins and goods, one or two walls.
 - Never drawn: the best rectangle, a row of numbers that are close together, the best coin alone.
 - `bins` and `cuts` speak English alone, so no lorry, box or pancake is drawn. No read-off question.
 
@@ -144,7 +144,7 @@ a product, take from the larger part and give to the smaller one, and watch what
 - `largest-by-perimeter` (rects): the largest area of a rectangle of whole sides; no members; givens `{"perimeter": n}`, even, 4 to 10 000; the scene is one part, no frame, with that perimeter in its `facts` and no number shown; the answer {number}.
 - `largest-by-perimeter` by a wall: givens `{"fence": n, "wall": true}` in the place of `perimeter`, n 3 to 10 000, odd or even: a wall is one side and the fence makes the other three. The scene is one part whose width and two heights make the fence; it shows no wall, so the statement tells it. Refused: `fence` without `wall` or beside `perimeter`. `{"fence": 32, "wall": true}`: 128, 8 by 16; 34: 144.
 - `fewest-coins` (coins): the fewest coins that make a price; members `price`, and `any` true for plenty of each value shown; no givens; the answer {number}. The solution says why one coin fewer cannot be.
-- `least-cost` (coins): the least money for exactly `things`, 2 to 100, of one thing sold in two or three ways; no givens; the answer {number}. No answer where more things cost the same or less.
+- `least-cost` (coins): the least money for exactly `things`, 2 to 100, of one thing sold in two or three ways; no givens; the answer {number}. No answer where more things cost the same or less. With packs of 1 to 4 only two rests are no trivial step, and grade 4, example 4 and the reference task have both, so a new task's story adds a step of its own.
 - `cannot-pay` (coins): the largest price that the coins cannot make, `{"of": "largest", "any": true}`; no givens; the answer {number}. Coins of 7 and 9: 47. Refused where all values stand in one times table.
 - `largest-top` (pyramid): the largest or the smallest number at the top of a wall of sums when cards are laid in its bottom row; member `which`, "most" or "least"; givens `cards`, three to five whole numbers, 0 to 1000, one for each brick of the bottom row, all used, not all alike; the scene has one brick at the top, three to five in the bottom row, the rule "sum" and every brick empty; the answer {number}, none above 10 000. Four rows, cards 3, 5, 6, 9: most 53, least 39.
 - No solver proves what a story adds: that a shelf may not be empty stands in the words, or `from` is 0.

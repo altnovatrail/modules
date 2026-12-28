@@ -40,7 +40,7 @@ are tournaments'; a position that moves change is alternation's.
 ## Harder
 - lines told at the dots: the same at each (1) → three kinds of dots, or one joined to all the others (3)
 - a company: each knows exactly 3, which size (2) → 5 or 7, and too few people offered too (3) → which size cannot be (3) → all numbers but one told (4, 5)
-- roads that may close: 6 or 7 places in one net (1) → 8 places with a road that must stay (2)
+- roads that may close: 6 or 7 places in one net (1) → 8 places, one of them reached by one road alone, which must stay (2)
 - the least net: 5 or 6 places (2) → 7 places (3, 4) → 8 places where the short pieces close two rings (4)
 - colours of a map: a ring of five, or of seven (2) → a country with a ring round it (2) → two such rings that share a border (3); the colour the last country must have (2, 3)
 - one stroke: which of five figures, 6 to 9 points (1, 2) → how many strokes a figure of 10 to 14 points needs (3) → the shortest round of all streets, 4 odd points (4) → 6 odd points, where joining the two nearest first is not best (5)

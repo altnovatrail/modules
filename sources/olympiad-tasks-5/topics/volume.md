@@ -28,7 +28,7 @@ How much a box holds is counted in layers. In a box 5 cm long, 4 cm wide and 3 c
 
 ## Harder
 - a box filled with cubes of 2 or 3 cm (1) → with bricks that lie one way (2) → with bricks that fit only when they are turned (3) → a box where a gap stays whatever one does (4, 5)
-- the volume of a box (1) → an edge from the volume (1, 2) → two boxes of one volume, a clay cube made into a bar (3) → an edge from the areas of three faces, then the volume (4)
+- the volume of a box (1) → an edge from the volume (1, 2) → two boxes of one volume, a clay cube made into a bar (3) → an edge from the areas of three faces, then the volume, or the height from the area of all six (4)
 - a stone and how far the water rises (2) → how many equal stones bring the water to the top (2, 3) → how much spills over (3) → a block with its three edges told goes under, and then a second one, until some water spills (4)
 - water poured into an empty tank (2, 3) → into a tank with water in it (3) → a closed box turned onto another face (3) → a tall block that sticks out (4, 5)
 - a hole right through a box (2, 3) → a tray folded from a sheet with its corners cut out (3, 4) → a swimming pool with two depths (3)
@@ -96,7 +96,7 @@ Fill the box in your head with little cubes, one centimetre each way. First cove
 - `blocks` with a ruled `box` of at most 8 along an edge and one brick beside it, ruled too (`cubes` true), its label of at most 3 characters, as "A": only for bricks that must be turned.
 - `tanks`: one tank, or two side by side, before and after, or two labelled tanks with a pouring arrow. Three in a row are too small on a phone, and a tank much smaller than the one beside it is refused. Two panels each need a label of at most 8 characters. The panel `after` names in `things` all that lies in the tank, what fell in too. Edges to 500, water whole centimetres deep, at most 12 stones. "Before" holds the `drop` itself, or a panel after it is refused. "Before" and "After" with two blocks waiting are mostly too wide for a phone and refused, and what lies in a tank stands side by side on its bottom: of stones of 120 cubic centimetres three fit in a tank 20 cm long, not four. So the solution of two blocks draws the tank after alone, and that of many stones the empty space above the water, as one box of `blocks`. A tank shows its edges, or, with a `lid` and no water, the areas of its faces, never both. The picture writes "48 cm²" on a face and "50 cm³" at a stone, so the statement says in words that they are areas or volumes.
 - Left out: the volume, the area of the bottom, the number of a layer, the level that is asked. The solution draws the tank after, or one layer in the box.
-- About four of the 26 have no picture, every tray among them: the statement tells every edge, and the scene is drawn in the solution. Such a statement says length, width and height in this order.
+- Four or five of the 26 have no picture, every tray among them: the statement tells every edge, and the scene is drawn in the solution. Such a statement says length, width and height in this order.
 - Nothing is read off: the picture's words tell lengths and levels, never a volume that is asked.
 
 ## Questions

@@ -42,8 +42,8 @@ The one catalogue of mistakes for olympiad-tasks-5: each id has one meaning, and
 - past-sixty: goes on past 60 minutes, as 4:75, or crosses the hour and keeps the old hour. Topics: clocks.
 - hour-numbers-only: counts a duration by the hour numbers alone, 10 to 12 as two hours, when the minutes differ. Topics: clocks, motion.
 - smaller-from-larger: takes away digit by digit, the smaller digit from the larger in each place: 72 − 45 gives 33. Topics: missing-digits.
-- swapped-digits: writes or reads a digit, or a letter of a code, in the place of another: 530 for 503, the hundreds for the tens, TOPS for STOP. Topics: digits.
-- leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: digits, enumeration, missing-digits.
+- swapped-digits: writes or reads a digit, or a letter of a code, in the place of another: 530 for 503, the hundreds for the tens, TOPS for STOP. Topics: digits, missing-digits.
+- leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: digits, enumeration.
 - missed-carry: leaves out a ten or a hundred made in one column or taken from the next: 347 + 85 as 322. Topics: missing-digits.
 - groups-for-things: gives the number of groups, or the things in one group, where the question asks for the things in all, or the other way round. Topics: excess-deficit, gcd-lcm.
 - unequal-parts: takes one of so many parts for that part of the whole though the parts are not equal: one of four strips for a quarter. Topics: area, cutting.

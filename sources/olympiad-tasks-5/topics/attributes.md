@@ -108,8 +108,8 @@ uses up.
 - A part holds a `count` or `ask`; three digits at most where two circles share it on a phone. A part the statement leaves open is drawn empty, and the statement then says "The picture shows some of the numbers". Where every
   part is empty, `regions` is left out: an empty list is refused.
 - A circle's total, a "no" total, the whole and "exactly two" are words of the statement and givens, never numbers in the picture; the picture carries a fact the words do not, the outside or a shared part.
-- features: six to nine loose cards alike but for three signs, as horns, spots and a hat; no rules beside them. Two tasks, difficulties 1 and 2.
-- About 14 of 26 tasks show a picture; those of difficulty 5 and most told by two totals and a rule have none. Their hidden scene is the empty circles.
+- features: six to nine loose cards alike but for three signs, as horns, spots and a hat; no rules beside them. Three tasks, one of them a reference task, difficulties 1 and 2.
+- About 13 of 26 tasks show a picture; those of difficulty 5 and most told by two totals and a rule have none. Their hidden scene is the empty circles.
 - The solution's picture is the example that reaches the bound, every part filled, so that the child can add up each circle. The statement's picture never shows a "no" number or a shared part worked out. Nothing is read off.
 
 ## Questions

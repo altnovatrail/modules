@@ -91,7 +91,7 @@ two, and so on; how much is missing on the scales names the bag.
 ## Mistakes
 - misread-balance: takes a level balance for one that shows the odd thing, or a tilt for one that tells nothing or clears the pans.
 - missed-case: leaves out a case: the lighter thing on the higher pan, the heap beside, a weight next to the thing.
-- stopped-early: reads one weighing alone, or gives what one step leaves.
+- stopped-early: reads one weighing alone, or gives what one step leaves, as the grams missing for the false bag's number.
 - lucky-case: counts on luck: the first weighing tells it at once.
 - two-heaps-only: puts all the things on the pans, half and half, with none beside.
 - unequal-heaps: puts more things on one pan than on the other, so that the tilt tells nothing.
@@ -104,6 +104,8 @@ two, and so on; how much is missing on the scales names the bag.
 - worst-case: asks which of the three ways leaves the most answers, and goes on with that one.
 - make-a-table: writes the balls with "may be heavy" and "may be light" beside each and crosses out after every weighing; for weights, the masses in order. Good for weighings drawn.
 - act-it-out: plays it with buttons, one of them marked underneath. Good for a first try with four.
+
+- suppose-all: for false-bag, supposes every coin real and looks at the grams missing.
 
 ## How to explain
 Ask what can still be true. Write "heavy" and "light" beside every coin, for each may be the one or the other. Now look at a tilted balance. A coin on the lower pan cannot be light, a coin on the higher

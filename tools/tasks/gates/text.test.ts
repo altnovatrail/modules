@@ -124,6 +124,9 @@ test("an American word is found in the singular and a regular plural, with its B
     { word: "gray", british: "grey" },
   ]);
   assert.deepEqual(americanWords("A constructor and toString", american), []);
+  assert.deepEqual(americanWords("Her maths book; a math lesson.", { math: "maths" }), [
+    { word: "math", british: "maths" },
+  ]);
 });
 
 test("a phrase stands in a text only as words of its own", () => {

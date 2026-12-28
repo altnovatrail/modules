@@ -32,7 +32,7 @@ neighbours are liars", and the most liars are found from the knights each liar m
 
 ## Harder
 - two who accuse each other, and one or two who speak of them, how many liars (1) → two such pairs, or a pair and a count (2) → five speakers, three counts, an "or" and an "and" (4)
-- a list of four lines, which are true (2) → five or six lines, counts of true and of false mixed (3) → ten lines told by a rule, "at least" (4)
+- a list of four lines, which are true (1, 2) → five or six lines, counts of true and of false mixed (2, 3) → ten lines told by a rule, "at least" (4)
 - exactly one of four is wrong, who has the thing (1, 2) → exactly one of five, a race (3) → exactly two of five (4)
 - five in a row, each "all my neighbours are liars", the most liars (3) → a ring of nine or twelve, "my neighbours are alike, both knights or both liars" (4) → rows of three, neighbours on every side (5)
 - one way fits (1 to 5) → the count is sure and the persons are not (1 to 3) → the most or the fewest (3 to 5)
@@ -97,7 +97,7 @@ there cannot be more, and then show a way with just so many. Take care: when "al
   four columns and two or three rows, every row full; a ring of up to twelve has one sentence, `all`.
 - Under `one-false` the banner says "Exactly one of them is lying.", with racers "Exactly one speaker is lying.", in the solution's picture too. So the statement says that one lies in a game, never that one is mistaken.
 - signs, look list: a sheet of four to six numbered lines, about four tasks. A list of more lines is told in words.
-- So 10 or 11 tasks of 26 show a picture. The statement then does not repeat the sentences, and the banner tells the rule. The others tell who says what in the statement, one short sentence for each; a hidden speaker has no `thing`.
+- So 10 or 11 tasks of 26 show a picture. The statement then does not repeat the sentences, and the banner tells the rule. The others tell who says what in the statement, one short sentence for each; a hidden speaker has no `thing`, so the solution draws children. Under `knights-liars` the banner never says how many are liars: the statement does.
 - The sentence "All my neighbours are liars." fits at most five in a row; six are refused.
 - Never drawn: `facts`, a tick, a K or an L, the racers in order. The words tell the rule and every sentence, and never which is true; the solution draws the same scene, and its steps name one way. Nothing is read off.
 

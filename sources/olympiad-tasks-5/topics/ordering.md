@@ -104,7 +104,7 @@ true. At the end read every clue again, one by one, against your order.
 - round: look table, 5 or 6 places, one friend with a `label` of at most six letters at the top, one place `{"ask": true}`, the others `{"empty": true}`. Three tasks show it.
 - puzzlegrid, rule match: the empty tables, the names at the left. Three or four tasks of difficulty 1 to 3 show them with one list or two; the statement then need not list the things. A name has at most 8 letters, a word of a list at most 8 small letters,
   and no word stands in two lists. On a phone three tables stand under one another by themselves; two come out side by side as small print, so stack those shown.
-- So 10 or 11 tasks of 26 have a picture. The hidden scene of the others is the row of question marks, the ring with one friend, or the empty tables.
+- So 10 or 11 tasks of 26 have a picture. The hidden scene of the others is the row of question marks, with a marker or a name of its own (G8), the ring with one friend, or the empty tables.
 - The picture never shows a tick, a cross, a tried case, or a finished row or ring. The solution's picture is the finished tables, row or ring; of two orders that fit it shows one, and the steps say so. Nothing is read off.
 
 ## Questions

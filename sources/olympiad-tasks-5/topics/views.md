@@ -28,11 +28,11 @@ A painted cube is sawn into small cubes, and the task tells what came out of the
 - one count told, another asked: one plain cube (1) → 8 or 27 plain cubes, or 24 and 36 edge cubes (2, 3) → 96 or more, the side worked out by a division first (3, 4)
 - what is asked: cubes along an edge (1, 2) → cubes with so many painted faces (1 to 4) → all the small cubes there were (3, 4) → two counts told only as equal (5)
 - a block of centimetres sawn into cubes of a told edge: two faces (2), one face (3), none, with three different sides (4)
-- a cube of 27 with its eight corners gone (2) → one hole (3) → two holes that cross (4) → three (5); a bar or a slab with two holes side by side (3, 4)
+- a block 4 by 3 by 2 with the four corner cubes of its top layer gone (2), never the cube of 27 with its eight corners gone, a known puzzle → one hole (3) → two holes that cross (4) → three (5); a slab 5 by 3 by 2 with two holes side by side, the one such block of at most 30 cubes, so once (3, 4)
 - the cubes left after a hole, sorted by their painted faces (4)
 - the largest sum round a corner of a net with a row of four (2) → a net with no row of four, or the smallest sum (3) → numbers of two digits (4)
 - which shape folds into a cube: a row of four (1, 2) → the longest row has three or two (3)
-- a die rolled three or four squares with a corner in the track (2) → back from the last square to the first (3) → the faces it prints added on seven squares or more (4)
+- a die rolled three or four squares with a corner in the track (2) → back from the last square to the first, with three turns or more, for the arrows drawn already lead back (3) → the faces it prints added on seven squares or more (4)
 - the most cubes by the front and the left (2, 3) → the fewest by these two, on a floor of 4 by 3 (3) → on 5 by 4, with two rows that need a stack of their own (4) → the fewest by three pictures, on 5 by 4 (4, 5)
 - a spread of the 26: ten back from the small cubes, three blocks of centimetres, five with holes or corners gone, three nets, two dice, three buildings
 - Stories, one a task: a toffee block in cocoa, a cube of cheese in wax, a lantern with holes, a sponge, a bird house, a paper cube on a string, a sandstone tower, a bar of soap, crates in the rain

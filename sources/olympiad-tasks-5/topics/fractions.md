@@ -45,7 +45,7 @@ of a job done in an hour is work-rate's.
 - what part stays: two steps (2) → three steps, or the part the last one takes (3, 4)
 - what is left of a number: a field of squares, two steps (1) → names over ten, three steps (3)
 - a part of one whole that grows by a count (3) → a chain, then so far past the middle, or short of it (5)
-- a part and some more: one step of several parts (2) → two such steps (3, 4)
+- a part and some more, or some fewer: one step of several parts (2) → two such steps (3, 4)
 - the largest of five parts that each lack one piece, 5/6, 7/8, 11/12 (3)
 - all 26, about: `value` 11, `whole-from-part` 5, `input` 4, `part-left` 3, `left-after` 2, `largest-share` 1.
   Drawn: nine or ten of `value` and both of `left-after`. In the pool 8, 4, 4, 2, 2 and 1 of these: no reference task asks `input`, `left-after` or

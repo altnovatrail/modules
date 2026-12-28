@@ -39,11 +39,11 @@ cutting's; the smallest perimeter of all is largest-smallest's.
 ## Harder
 - one cut, both sides of the sheet told, all the parts together (1) → a square with two cuts that cross, or two one way
   and one the other (2) → the parts' perimeters told, a side asked (3) → the same with a square, where the cuts are sides of it too (4)
-- two equal mats partly over each other, the shared place found first (2) → two mats of unlike sizes (3) → three strips each over the next (4)
+- two equal mats partly over each other, the shared place found first (2) → two mats of unlike sizes (3) → three strips each over the next, the way round told and a strip asked, by `width` (4)
 - pieces glued along their sides: the perimeters of the pieces told, the way round the figure asked (2 and 3)
 - a rectangle of five squares, the smallest told, its perimeter asked (1 and 2) → six or seven squares, the perimeter told, one square asked (3 and 4) →
   seven squares where the smallest and the next have to be compared first (5)
-- equal tiles, one row lying and one standing, 2 over 3 (2) → 3 over 4 (4)
+- equal tiles, one row lying and one standing, 2 over 3 (2) → 3 over 4, or three rows, 3 over 5 over 3 (4)
 - a cross or a comb with equal steps (1 and 2) → a stair, the perimeter told, one side asked (3)
 - three ribbons glued in a row, each over the next (1 and 2, no picture)
 - all the cuts of a sheet into equal strips, "how many metres of edge", no picture (3 and 4)
