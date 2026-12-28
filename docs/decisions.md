@@ -1260,4 +1260,6 @@
 
 - **Towards and after.** The time of the meeting is asked before the run to the end, rather than after it, for the log writes it beside the gap of 0. In the Fork the bus goes first, rather than the slower one, whose road would be the old bus's of On your own again. The statements of the Key, the Fork and the Box are cut to what the task needs, rather than the log to one line, which the Key's third step reads twice: on a phone the first lines went out of sight. The mean speed there and back is left out, as the kind tells none.
 
+- **The limit and an example.** The gate reads the heaps a learner lays as things given from the fullest box, rather than the kind's search tries every split: it goes only toward its own example, and any other that fits is as right. The steps that build an example only move things, rather than suppose a box too, which would answer for the child. Recognize says what its cards share in words of its own, rather than by the neighbours' titles: "The fullest box" is what the child has just filled.
+
 — *Consequence:* `modules/olympiad-tasks-5/` and its source, as for the lessons of the foundations.

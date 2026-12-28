@@ -696,9 +696,22 @@ const writes = (goal: Json | undefined): boolean =>
  * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
  * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
  * square of a square to fill by a tap on it, then on a thing of the options, after the candidates of
- * the cell the state names, which a fill keeps.
+ * the cell the state names, which a fill keeps;
+ * `boxes` searches heaps along one line to its answer alone, as every way to lay the things would
+ * pass its limits, and a learner puts one thing into any box, the fullest first, for no box may
+ * pass the next.
  */
 const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+  boxes: (state) => {
+    const { heaps } = state as { readonly heaps?: Json };
+    // A heap past any the kind lays, or no count at all, is no state of the widget.
+    const counts = (n: Json): n is number => typeof n === "number" && n >= 0 && n <= 100;
+    if (!Array.isArray(heaps) || !heaps.every(counts)) return undefined;
+    return heaps
+      .map((held, i) => Array.from({ length: held }, () => ({ give: { box: i + 1, count: 1 } })))
+      .reverse()
+      .flat();
+  },
   cells: (state) => {
     const { filled, candidates_at: shown } = state as {
       readonly filled?: Json;

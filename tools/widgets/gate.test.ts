@@ -983,6 +983,44 @@ test("a square filled square by square, which the search of cells never plays, i
   ]);
 });
 
+test("heaps off the one line the search of boxes tries are reached by their things given from the fullest box", async (t) => {
+  // The search gives only the next thing toward 1, 6, 7, 8 and 9.
+  const example = {
+    heaps: { total: 31, boxes: 5 },
+    moves: ["give"],
+    goal: { fullest: "least" },
+  };
+  const at = (heaps: number[]) => stateStep("example", { heaps });
+  const scenes = { example: { scene: example, key: 9 } };
+  const lessonOfHeaps = lessonOn(
+    "heaps",
+    "sure-to-get",
+    { kind: "boxes", scene_schema: 1, scenes },
+    [
+      at([1, 6, 7, 8, 9]),
+      at([4, 5, 6, 7, 9]),
+      // Laid by the learner, and not the example: two boxes alike.
+      at([4, 5, 7, 7, 8]),
+      // More than the things there are, a box fuller than the next, and too few boxes.
+      at([5, 6, 7, 8, 9]),
+      at([5, 4, 6, 7, 9]),
+      at([6, 7, 8, 10]),
+      stateStep("example", { chosen: null }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfHeaps), [
+    "lessons/heaps.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 5: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 5: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 6: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 7: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 7: widget.state: meets no goal",
+  ]);
+});
+
 test("the parts a step names are those of the state its view lays, as a tree lays a node only once its parent is grown", async (t) => {
   // A tree lays a leaf only once its ride is grown, so the parts of tree follow the state.
   const trips = {
