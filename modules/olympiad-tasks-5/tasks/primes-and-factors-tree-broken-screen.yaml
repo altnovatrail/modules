@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.tasks.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-tree-broken-screen
+statement:
+  - text: The picture shows number machines. Each machine takes the two numbers from just below it, multiplies them and shows the product. The screen of machine A is broken, so its number cannot be seen. Another number is missing too. Which number belongs at the question mark?
+  - picture: pictures/primes-and-factors-tree-broken-screen.png
+    alt: "A tree diagram growing down from \"972\" at the top; lines join each node to the nodes below it. Below \"972\": \"A\", ?. Below \"A\": \"4\", \"9\". Below \"4\": \"2\", \"2\"."
+    width: 236
+    height: 290
+givens:
+  - Each machine multiplies the two numbers just below it.
+unknown: The number at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          trap_values:
+            - value: "36"
+              trap: stopped-early
+              text: This is on screen A. Go on.
+            - value: "108"
+              trap: factor-lost
+              text: Share by both numbers under A.
+            - value: "936"
+              trap: wrong-operation
+              text: Do the machines add or multiply?
+            - value: "243"
+              trap: factor-lost
+              text: Share by all of A, not a part.
+    simpler_case: An egg box has 3 rows with 4 eggs in each row. Hugo fills some boxes like this with 84 eggs, and no egg is left. How many boxes does he fill?
+leading_question: Which two numbers go into machine A?
+techniques:
+  - factor-tree
+leak_phrases:
+  - "27"
+  - twenty-seven
+  - "972 ÷ 36"
+  - "4 × 9"
+solution:
+  - text: "First find A. Machine A takes 4 and 9 and shows 4 × 9 = 36. The top machine takes 36 and the missing number and shows 972. So share 972 equally by 36. You can do it in two steps: 972 ÷ 4 = 243, and 243 ÷ 9 = 27. Check: 36 × 27 = 972. The number 27 belongs at the question mark."
+  - picture: pictures/primes-and-factors-tree-broken-screen-solution.png
+    alt: "A tree diagram growing down from \"972\" at the top; lines join each node to the nodes below it. Below \"972\": \"36\", \"27\". Below \"36\": \"4\", \"9\". Below \"4\": \"2\", \"2\"."
+    width: 236
+    height: 280
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 2

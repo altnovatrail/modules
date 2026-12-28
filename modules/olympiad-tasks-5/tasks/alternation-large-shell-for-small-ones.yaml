@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-large-shell-for-small-ones
+statement:
+  - text: Taro has 6 large shells and no small ones. He finds a stall on the beach where children swap shells. For one large shell he gets 8 small shells. He can swap one large shell after another, as long as he has any. Which of these can be the number of all his shells, large and small together?
+givens:
+  - Taro has 6 large shells at the start
+  - one large shell goes in each swap
+  - "8 small shells come in each swap"
+unknown: Which number of shells Taro can have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          units:
+            - shell
+            - shells
+          trap_values:
+            - value: "28"
+              trap: ignored-condition
+              text: He had shells before the first swap too.
+            - value: "30"
+              trap: wrong-rule
+              text: Small shells come, but a large one goes.
+            - value: "32"
+              trap: wrong-rule
+              text: Count the shells he has not swapped too.
+            - value: "33"
+              trap: off-by-one
+              text: Count his shells at the start again.
+    simpler_case: Esme has 4 red tokens. In a game she gives one red token and gets 3 blue ones for it. She does this twice. How many tokens does she have then, red and blue together?
+leading_question: How many large shells and how many small ones does he have after one swap?
+techniques:
+  - look-for-pattern
+  - try
+leak_phrases:
+  - twenty-seven
+  - "27 shells"
+solution:
+  - text: In each swap 1 large shell goes and 8 small ones come. So he has 7 shells more than before. He starts with 6 shells. Then he has 13, 20, 27 and 34 shells, and so on. After 3 swaps he has 3 large shells and 24 small ones, and that is 27. The next number is 34, so 28, 30, 32 and 33 are not in the row. He can have 27 shells.
+  - picture: pictures/alternation-large-shell-for-small-ones-solution.png
+    alt: "5 things in a row, from left to right: a card \"6\", a card \"13\", a card \"20\", a card \"27\", a card \"34\"."
+    width: 353
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 1

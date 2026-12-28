@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-ice-hockey-everyone-drew-twice
+statement:
+  - text: Nine teams played ice hockey on a frozen pond. Each team met every other team once. The winner of a match took 3 points and the loser took nothing. After a draw both teams took 1 point. It turned out that every team had exactly two draws. How many points did the nine teams have together at the end?
+givens:
+  - "9 teams, each two meet once"
+  - "3 points for a win, 1 point each for a draw"
+  - Every team had exactly 2 draws
+unknown: The points of all nine teams together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "99"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "90"
+              trap: double-count
+              text: Two teams share one draw. Count it once.
+            - value: "108"
+              trap: draw-as-win
+              text: A draw gives fewer points than a win.
+            - value: "126"
+              trap: with-itself
+              text: No team plays against itself.
+            - value: "207"
+              trap: pairs-not-halved
+              text: Two teams share one match. Count it once.
+    simpler_case: Four penguins have a sliding cup. Each penguin slides once against every other penguin. A win gives 3 shells, and a draw gives 1 shell to each. Every penguin had exactly one draw. How many shells do the four penguins have together?
+leading_question: Two teams draw a match. For how many teams is it one of their two draws?
+techniques:
+  - points-of-all
+  - halve-the-pairs
+leak_phrases:
+  - "99 points"
+  - ninety-nine
+  - "9 draws"
+  - nine draws
+  - "108 points"
+solution:
+  - text: "Each of the 9 teams played 8 matches, and each match has two teams: 9 × 8 ÷ 2 = 36 matches. If every match had a winner, there would be 36 × 3 = 108 points. Now count the draws. Each of the 9 teams had 2 draws, which makes 9 × 2 = 18. But each draw has two teams, so it is counted twice there: 18 ÷ 2 = 9 draws. A draw gives 1 + 1 = 2 points in place of 3, so it takes 1 point off. The nine teams had 108 − 9 = 99 points together. The picture shows the same in a small cup of four teams with one draw each: 2 draws, and 18 − 2 = 16 points. There W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-ice-hockey-everyone-drew-twice-solution.png
+    alt: "A round-robin table of four teams, A, B, C and D: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: D against B, W against C and L against D. Row B: D against A, L against C and W against D. Row C: L against A, W against B and D against D. Row D: W against A, L against B and D against C. The column of points: A 4, B 4, C 4 and D 4."
+    width: 380
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

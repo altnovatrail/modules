@@ -1,0 +1,397 @@
+# The lesson of the topic weighings of grade 5, written by hand in the form of grade 4's: the Riddle
+# a guess among three friends on cards of the kind cards, the Key on six rings, the Fork on ten
+# lanterns and the Box on the Riddle's three rings, all of the kind balance in its mode of things
+# alike, of which one is odd and, but for the lanterns, nobody knows whether it is lighter or
+# heavier. The balance answers against the child, by the kind's own rules, so the Key has two
+# scenes: in the first the pans come out level, and the second gives the first weighing made and
+# tilted, which the child would never see. The program judges each step by the widget's state or by
+# the pick, at once and with no AI; the pen is the child's own and nothing reads it. A step expects
+# one state, compared whole, so the rings are taken by their letters, and every other weighing that
+# answers the question too has words of its own. The first step has a goal of its own, at most four
+# rings that can still be the odd one, for the scene's goal needs both weighings and the balance
+# answers to that goal as it does to the scene's. No scene asks the marks under the rings, since
+# they would write the answers of the steps. The scenes are the vectors weighings-5-* of the kinds
+# in the release of widgets the module pins, and modules' gate proves the key of each by its solver.
+id: weighings
+title: "Lighter or heavier?"
+skills: [weighings]
+class: follow-the-balances
+technique: grow-a-tree
+for_adult:
+  idea: "Things look alike, and nobody knows whether the odd one is lighter or heavier. So a pan that goes down says less than it seems: a heavy thing lies on it, or a light one on the other. Level says that all the things on the pans are ordinary, and they can help next time. Every way the balance can answer must lead to one conclusion. It has 3 answers, and 3 × 3 = 9 when it is used 2 times."
+  drawing:
+    text: "Three branches from a weighing, and at the end of each what can still be true — A C | B D: level → E or F; left lower → A, C heavy or B, D light; right lower → B, D heavy or A, C light."
+  ask:
+    - "What can still be true?"
+    - "Which rings are ordinary for sure now?"
+    - "How many answers can the balance give?"
+  mistakes:
+    - mistake: "Takes the ring on the lower pan for the odd one"
+      say: "“What if a light one lies on the higher pan?”"
+    - mistake: "Thinks that the balance told nothing"
+      say: "“Which rings are ordinary for sure now?”"
+    - mistake: "Hopes for luck"
+      say: "“And if it comes out another way?”"
+    - mistake: "Forgets the rings that are ordinary already"
+      say: "“Which of them could help?”"
+  avoid:
+    - "say which rings to weigh next"
+    - "explain for the child why a pan went down"
+    - "take luck for an answer"
+  game: "Six buttons. Write down in secret which is the odd one, and whether it is lighter or heavier. The child lays buttons on two sheets of paper, and you say “level” or “this one is lower”. In how few goes can the child tell lighter from heavier? Then swap."
+  praise: "The way, not the answer — “You asked what can still be true.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: advice
+                values: [{id: one, label: One}, {id: three, label: Three}, {id: two, label: Two}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: mia, text: "Mia: “1. The pan with the odd ring will move.”", signs: {says: one}}
+                  - {id: leo, text: "Leo: “3. Every ring against every other.”", signs: {says: three}}
+                  - {id: nora, text: "Nora: “2. The first one may not say it all.”", signs: {says: two}}
+            choose: {}
+            goal: {signs: {sign: says, is: two}}
+          key: [nora]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Of 3 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to find it?"
+            instruction: "Tap the friend you agree with."
+            lines: ["Nobody knows whether the odd ring is lighter or heavier. Which friend is right? Just guess — there is no score."]
+            leading_question: "If a pan goes down, where can the odd ring be: on it, or on the other pan?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            alike: {look: {picture: ring}, letters: [A, B, C, D, E, F], odd: unknown, log: 2}
+            goal: {kind: true}
+          key: 2
+        lower:
+          scene:
+            alike:
+              look: {picture: ring}
+              letters: [A, B, C, D, E, F]
+              odd: unknown
+              log: 2
+              made: [{left: [1, 3], right: [2, 4], tilt: left}]
+            goal: {kind: true}
+          key: 1
+        ten:
+          scene:
+            alike: {look: {picture: lantern}, letters: [A, B, C, D, E, F, G, H, I, J], odd: lighter, log: 4}
+            goal: {possible: 1}
+          key: 3
+        most:
+          scene:
+            alike: {look: {picture: lantern}, letters: [A, B, C, D, E, F, G, H, I, J], odd: lighter, log: 4}
+            goal: {most: 2}
+          key: 9
+      walkthrough:
+        steps:
+          - stage: key
+            role: try
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "Lay A, B, C, D. Then “Weigh”."
+            lines: ["Nobody knows whether the odd ring is lighter or heavier. Begin with three heaps of 2: two heaps on the pans, one beside."]
+            leading_question: "A tap lays a ring on the pan with fewer. Which two rings stay beside?"
+            praise: "Level! Now what does that say about the odd ring?"
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            state:
+              state: {left: [1, 3], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: level}]}
+              goal: {possible: 4}
+              key: 1
+              wrong:
+                - state: {left: [], right: [], weighed: false, log: []}
+                  text: "Tap ring A, then B, C and D. Each goes on a pan by itself."
+                - state: {left: [1], right: [], weighed: false, log: []}
+                  text: "One pan holds more rings than the other. Go on by the letters."
+                - state: {left: [1], right: [2], weighed: false, log: []}
+                  text: "1, 1 and 4 beside: the heaps are not equal yet. Take C and D too."
+                - state: {left: [1], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: level}]}
+                  text: "Level, but 4 rings are beside: too many. “Start again”, and lay two on each pan."
+                - state: {left: [1, 3], right: [2], weighed: false, log: []}
+                  text: "One pan holds more rings than the other. Go on by the letters."
+                - state: {left: [1, 3], right: [2, 4], weighed: false, log: []}
+                  text: "They lie on the pans. Now tap “Weigh”."
+                - state: {left: [1, 3, 5], right: [2, 4], weighed: false, log: []}
+                  text: "Leave two rings beside. Tap E to take it off."
+                - state: {left: [1, 3, 5], right: [2, 4, 6], weighed: false, log: []}
+                  text: "All 6 are on the pans, and none is beside. Tap E and F to take them off."
+                - state: {left: [1, 3, 5], right: [2, 4, 6], weighed: true, log: [{left: [1, 3, 5], right: [2, 4, 6], tilt: left}]}
+                  text: "With all 6 on the pans, one had to go down. Any ring may be the odd one still. “Start again”, two on each pan."
+              otherwise: "Two on each pan, by the letters: A, B, C, D, then “Weigh”. “Start again” clears it all."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "Where can the odd ring be now?"
+            lines: ["The pans are level. Where can the odd ring be now?"]
+            leading_question: "What would the pans do if the odd ring lay on one of them?"
+            view: {scene: key, moves: [{weigh: {left: [1, 3], right: [2, 4]}}]}
+            hint: {handle: highlight, arguments: {parts: [b1]}}
+            fork:
+              options:
+                - text: "On a pan"
+                  feedback: "With the odd ring on it, a pan would go down or up. Did either of them move?"
+                - text: "E or F"
+                  right: true
+                  feedback: "Yes! A, B, C and D are ordinary rings. The odd one is E or F. But is it lighter or heavier?"
+                - text: "Any of 6"
+                  feedback: "Level is an answer too! It says that all the rings on the pans are ordinary."
+          - stage: key
+            role: record
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "Is the odd ring lighter or heavier?"
+            lines: ["A and C are ordinary now, so they can help. We weigh E and F against them, and E and F go down. Is the odd ring lighter or heavier?"]
+            leading_question: "On the higher pan both rings are ordinary. So why did the other pan go down?"
+            view: {scene: key, moves: [{weigh: {left: [1, 3], right: [2, 4]}}, {weigh: {left: [5, 6], right: [1, 3]}}]}
+            hint: {handle: highlight, arguments: {parts: [b1-right]}}
+            fork:
+              options:
+                - text: "Lighter"
+                  feedback: "A lighter ring would send its pan up. Which way did the pan with E and F go?"
+                - text: "Heavier"
+                  right: true
+                  feedback: "Heavier! A and C are ordinary, so E or F pulls the pan down. Which of the two? Nobody asked us that."
+                - text: "Not clear"
+                  feedback: "True, it may be E or F. But which ring pulls a pan down, a lighter one or a heavier one?"
+          - stage: key
+            role: try
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "Weigh A against C."
+            lines: ["And what if the first weighing had come out like this, the left pan lower? Weigh the two rings of the lower pan, A against C."]
+            leading_question: "The next tap clears the pans. Which two rings lay on the lower one?"
+            praise: "Level! So what does this say about the odd ring?"
+            view: {scene: lower, moves: []}
+            hint: {handle: highlight, arguments: {parts: [b1-left]}}
+            state:
+              state: {left: [1], right: [3], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1], right: [3], tilt: level}]}
+              wrong:
+                - state: {left: [1, 3], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}]}
+                  text: "Tap A, then C: the pans clear by themselves, and each ring goes on a pan."
+                - state: {left: [1], right: [], weighed: false, log: [{left: [1, 3], right: [2, 4], tilt: left}]}
+                  text: "One pan is empty. C goes there."
+                - state: {left: [1], right: [3], weighed: false, log: [{left: [1, 3], right: [2, 4], tilt: left}]}
+                  text: "They lie on the pans. Now tap “Weigh”."
+                - state: {left: [2], right: [4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2], right: [4], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [4], right: [2], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4], right: [2], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [3], right: [1], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3], right: [1], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [2, 4], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 4], right: [5, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [2, 5], right: [4, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 5], right: [4, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [2, 6], right: [4, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 6], right: [4, 5], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [4, 5], right: [2, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 5], right: [2, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [4, 6], right: [2, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 6], right: [2, 5], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [5, 6], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [2, 4], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [1, 3], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 3], right: [5, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [1, 5], right: [3, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 5], right: [3, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [1, 6], right: [3, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 6], right: [3, 5], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [3, 5], right: [1, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 5], right: [1, 6], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [3, 6], right: [1, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 6], right: [1, 5], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+                - state: {left: [5, 6], right: [1, 3], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [1, 3], tilt: level}]}
+                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
+              otherwise: "Take only the two rings of the lower pan, A and C. “Start again” goes back to the first weighing."
+          - stage: key
+            role: notice
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "Is the odd ring lighter or heavier?"
+            lines: ["First the left pan was lower. Now A and C are level. Is the odd ring lighter or heavier?"]
+            leading_question: "The first line of the log: A and C went down, B and D went up. Which two are ordinary now?"
+            view: {scene: lower, moves: [{weigh: {left: [1], right: [3]}}]}
+            hint: {handle: highlight, arguments: {parts: [log-1]}}
+            fork:
+              options:
+                - text: "Lighter"
+                  right: true
+                  feedback: "Lighter! The left pan was lower because a light ring lay on the right one: B or D."
+                - text: "Heavier"
+                  feedback: "A heavier ring would send its pan down. But A and C are level."
+                - text: "Not clear"
+                  feedback: "First the left pan was lower, and now A and C are ordinary. So why was it lower?"
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
+            instruction: "How few are always enough?"
+            lines: ["We could tell every time: level, or one pan lower, left or right alike. How few weighings are always enough?"]
+            leading_question: "Every line of the log is one weighing. What did the first line alone tell?"
+            view: {scene: lower, moves: [{weigh: {left: [1], right: [3]}}]}
+            hint: {handle: highlight, arguments: {parts: [log-1, log-2]}}
+            fork:
+              options:
+                - text: "1"
+                  trap: true
+                  feedback: "One pan is lower. But why: a heavy ring on it, or a light one on the other? One look does not say."
+                - text: "2"
+                  right: true
+                  feedback: "2! A tilt alone does not say why, so 1 is too few. And the second weighing always says it."
+                - text: "3"
+                  feedback: "3 are enough, but fewer will do. How many lines does the log have?"
+          - stage: fork
+            statement:
+              - text: "Of 10 lanterns that look alike, one is a little lighter. How few weighings are sure to find it?"
+            instruction: "Pick a number of weighings."
+            lines: ["This time we know it is lighter. How many weighings does it take? Each number shows its first one, with no luck."]
+            leading_question: "Think of the unluckiest answer each time. How many lanterns can still be the light one?"
+            view: {scene: ten, moves: []}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            fork:
+              options:
+                - text: "2"
+                  move: {weigh: {left: [1, 2, 3], right: [4, 5, 6]}}
+                  trap: true
+                  feedback: "Level: 4 lanterns are left. The next time the balance has only 3 answers, too few for 4. It takes luck."
+                - text: "3"
+                  move: {weigh: {left: [1, 2, 3], right: [4, 5, 6]}}
+                  right: true
+                  feedback: "3! After 3 and 3, no more than 4 are left. Then 1 and 1: no more than 2. And once more: found!"
+                - text: "5"
+                  move: {weigh: {left: [1], right: [2]}}
+                  feedback: "Pair after pair: level, and 8 are still left. 5 are sure, but fewer will do."
+          - stage: fork
+            statement:
+              - text: "Of 10 lanterns that look alike, one is a little lighter. How few weighings are sure to find it?"
+            instruction: "For how many are 2 times enough?"
+            lines: ["So 2 times are too few for 10 lanterns. What is the most lanterns that 2 times are sure for?"]
+            leading_question: "The first time the balance has 3 answers. And after each of them?"
+            view: {scene: most, moves: [{weigh: {left: [1, 2, 3], right: [4, 5, 6]}}]}
+            hint: {handle: highlight, arguments: {parts: [log-1]}}
+            fork:
+              options:
+                - text: "6"
+                  feedback: "3 and 3 more make 6. But after each of the first 3 answers the balance has 3 new ones."
+                - text: "9"
+                  right: true
+                  feedback: "9! The balance can answer in 3 × 3 = 9 ways, one way for each lantern."
+                - text: "27"
+                  feedback: "3 × 3 × 3 = 27 is for using the balance 3 times. Here it is only 2."
+  - task: weighings-balance-rubber-ball-machine
+  - task: weighings-balance-balls-of-soap
+  - task: weighings-balance-table-football-spare-balls
+  - task: weighings-balance-crowns-for-a-play
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: shape-sums, label: "One of each"}, {id: weighings, label: "Lighter or heavier?"}, {id: true-and-false, label: "How many of us lie?"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "7 keys look alike, one weighs less or more. 2 lie on each pan, and the pans are level. Which keys can still be the odd one?", signs: {class: weighings}}
+                  - {id: th1, text: "A plum and a fig weigh 50 g, a fig and a lime 90 g, a plum and a lime 80 g. How much do all three weigh?", signs: {class: shape-sums}}
+                  - {id: th2, text: "10 buttons look alike. How few weighings are sure to tell whether the odd one is lighter or heavier?", signs: {class: weighings}}
+                  - {id: th3, text: "Ida: “Leo lies.” Leo: “Nora lies.” Nora: “They both lie.” Who tells the truth?", signs: {class: true-and-false}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: weighings}}
+          key: [th0, th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both. No need to solve them."
+            lines: ["Two of the four are like today’s. Tap both, then Check. Don’t solve them — just find them."]
+            leading_question: "Where do things look alike, with one lighter or heavier?"
+            praise: "Yes! Things look alike, and nobody knows whether the odd one is lighter or heavier."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th0, mark: loop}
+                - {place: th2, mark: loop}
+              wrong:
+                - {place: th1, mark: loop, text: "There you know what each pair weighs, and you add the pairs. It is “One of each”."}
+                - {place: th3, mark: loop, text: "There you ask whose words can be true, and nothing is weighed. It is “How many of us lie?”."}
+              otherwise: "One is found! One more is like it."
+  - interactive:
+      kind: balance
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            alike: {look: {picture: ring}, letters: [A, B, C], odd: unknown, log: 2}
+            goal: {possible: 1}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Of 3 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to find it?"
+            instruction: "Weigh C against A."
+            lines: ["The riddle again! A went down and B went up: A is heavier, or B is lighter. C lay beside, so it is ordinary. Let it help."]
+            leading_question: "C is ordinary. If A is ordinary too, what will the balance show?"
+            praise: "Level, so A is ordinary too. The odd ring is B, and it is lighter!"
+            view: {scene: box, moves: [{weigh: {left: [1], right: [2]}}]}
+            hint: {handle: highlight, arguments: {parts: [beside]}}
+            state:
+              state: {left: [3], right: [1], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [3], right: [1], tilt: level}]}
+              wrong:
+                - state: {left: [1], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: left}]}
+                  text: "Tap C, then A: the pans clear by themselves."
+                - state: {left: [3], right: [], weighed: false, log: [{left: [1], right: [2], tilt: left}]}
+                  text: "One pan is empty. A goes there."
+                - state: {left: [3], right: [1], weighed: false, log: [{left: [1], right: [2], tilt: left}]}
+                  text: "They lie on the pans. Now tap “Weigh”."
+                - state: {left: [2], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [2], right: [3], tilt: level}]}
+                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
+                - state: {left: [3], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [3], right: [2], tilt: level}]}
+                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
+                - state: {left: [1], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [1], right: [3], tilt: level}]}
+                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
+              otherwise: "Put C on one pan and A on the other. Then tap “Weigh”."
+          - stage: box
+            statement:
+              - text: "Of 3 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to find it?"
+            instruction: "Why are 2 always enough?"
+            lines: ["So Nora is right: 2. Tell your grown-up why — or choose the reason."]
+            leading_question: "What if A and B had been level? What if B had been lower?"
+            view: {scene: box, moves: [{weigh: {left: [1], right: [2]}}, {weigh: {left: [3], right: [1]}}]}
+            fork:
+              options:
+                - text: "The first weighing finds it at once"
+                  trap: true
+                  feedback: "Only with luck, when A and B are level. Look at the log: was it so this time?"
+                - text: "Every way the balance answers leads to 1 ring"
+                  right: true
+                  feedback: "That’s it! A and B level: it is C. A tilt: ring C helps to tell A from B."
+                - text: "The odd ring is on the lower pan"
+                  feedback: "A was lower, and yet the odd ring is B: it is lighter."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it! A and B level: it is C. A tilt: ring C helps to tell A from B."

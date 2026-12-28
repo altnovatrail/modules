@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-three-watches-one-right
+statement:
+  - text: Taro, Kemi and Nia meet at a lake and hold up their watches. One of the watches is right. Another one is wrong by 15 minutes, and the third is wrong by 35 minutes. Nobody remembers whose watch is the right one. A wrong watch may be fast or slow. The picture shows all three watches now. What is the real time?
+  - picture: pictures/clocks-three-watches-one-right.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Taro: the minute hand points at 12, the hour hand points at 2. Clock Kemi: the minute hand points at 7, the hour hand is between 2 and 3. Clock Nia: the minute hand points at 10, the hour hand is between 2 and 3."
+    width: 376
+    height: 454
+givens:
+  - One watch is right
+  - One watch is wrong by 15 minutes
+  - One watch is wrong by 35 minutes
+unknown: The real time when the watches look like this.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2:50"
+          - "3:35"
+          - "2:00"
+          - "2:15"
+          - "2:35"
+        check:
+          kind: choice
+          key: "2:35"
+          trap_values:
+            - value: "2:50"
+              trap: one-mover-only
+              text: Then Taro's watch is too far off.
+            - value: "3:35"
+              trap: misread-hands
+              text: The short hand has not reached this hour.
+            - value: "2:00"
+              trap: one-mover-only
+              text: Then Nia's watch is too far off.
+            - value: "2:15"
+              trap: reversed-relation
+              text: One of the watches shows the real time.
+    simpler_case: "Three toy clocks show 6:10, 6:15 and 6:35 at the same moment. One of them is right, one is wrong by 5 minutes and one is wrong by 20 minutes. What is the real time?"
+leading_question: How many minutes is each watch apart from each of the other two?
+techniques:
+  - make-a-table
+leak_phrases:
+  - "2:35"
+  - "25 to 3"
+  - twenty-five to three
+  - Kemi's watch is right
+  - Kemi is right
+solution:
+  - text: "Taro's watch shows 2:00, Kemi's shows 2:35 and Nia's shows 2:50. One of them is right, so try each. If Taro's watch were right, Nia's would be wrong by 50 minutes, and no watch is so wrong. If Nia's watch were right, Taro's would be wrong by 50 minutes, and that cannot be either. So Kemi's watch is right. Check: Taro's watch is 35 minutes slow, and Nia's is 15 minutes fast. The real time is 2:35."
+  - picture: pictures/clocks-three-watches-one-right-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Taro: the minute hand points at 12, the hour hand points at 2. Clock Real: the minute hand points at 7, the hour hand is between 2 and 3. Clock Nia: the minute hand points at 10, the hour hand is between 2 and 3."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 2

@@ -1,0 +1,617 @@
+[
+  {
+    "id": "digits-mill-wheel-counter",
+    "topic": "digits",
+    "difficulty": 1,
+    "statement": "An old mill has a counter that shows how many times its wheel has turned. Now it shows 6987, and these four digits are all different. The wheel turns on. What is the next number on the counter with four different digits?",
+    "show_picture": false,
+    "question": {
+      "ask": "smallest-number"
+    },
+    "givens": {
+      "from": 6988,
+      "to": 10000,
+      "keep": [
+        {
+          "different": true
+        }
+      ]
+    },
+    "facts": [
+      "The counter shows 6987 now.",
+      "It goes up by 1 with each turn.",
+      "The four digits must all be different."
+    ],
+    "options": [
+      {
+        "number": 7123
+      },
+      {
+        "number": 6989
+      },
+      {
+        "number": 7012
+      },
+      {
+        "number": 7021
+      },
+      {
+        "number": 7010
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "missed-case",
+        "text": "The nought is a digit too."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Does a digit stand there twice?"
+      },
+      null,
+      {
+        "trap": "swapped-digits",
+        "text": "Look at the tens and the ones again."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Compare the hundreds and the ones."
+      }
+    ],
+    "solution": "Look first for a number that still begins with 6. In 6988 the 8 stands twice, and in 6989 the 9 stands twice. All the numbers from 6990 to 6999 have at least two 9s. So the first digit must change to 7. Now each other place takes the smallest digit that is not used yet: 0 in the hundreds, 1 in the tens and 2 in the ones. The next number with four different digits is 7012.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 7
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 1
+        },
+        {
+          "value": 2
+        }
+      ]
+    },
+    "unknown": "The next number on the counter with four different digits.",
+    "leading_question": "Can the next number with four different digits still begin with 6?",
+    "simpler_case": "A gate at a zoo counts the visitors. It shows 298, a number with three different digits. What is the next number it shows with three different digits?",
+    "techniques": [
+      "first-place-first"
+    ],
+    "leak_phrases": [
+      "7012",
+      "seven thousand and twelve",
+      "7, 0, 1 and 2"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "82c6f50b599ee8880c48910fab6f1af0efa4f6c60d12be4346cf78f48cf7d975",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3e23c09418b87f56576cdef4306816715b647ef1c18549f4fb29f7fd93fe636",
+        "note": "the simpler case's answer: 301"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3e23c09418b87f56576cdef4306816715b647ef1c18549f4fb29f7fd93fe636",
+        "note": "chose C, the key is C: 6988 and 6989 repeat a digit, 6990 to 6999 have two 9s, 7000 to 7011 repeat a digit; 7012 is the first with four different digits.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3e23c09418b87f56576cdef4306816715b647ef1c18549f4fb29f7fd93fe636",
+        "note": "original; tone: ok; The next year or counter reading with all digits different is a common type; the mill wheel, 6987 and the options are its own."
+      }
+    }
+  },
+  {
+    "id": "digits-shell-necklaces-sum",
+    "topic": "digits",
+    "difficulty": 2,
+    "statement": "Suri has a two-digit number of shells. She adds the two digits of this number together. The sum tells her how many shells to put on each necklace. She makes 8 necklaces like this, and then all her shells are used up. How many shells does Suri have?",
+    "show_picture": false,
+    "question": {
+      "ask": "only-number"
+    },
+    "givens": {
+      "places": 2,
+      "keep": [
+        {
+          "times-digit-sum": 8
+        }
+      ]
+    },
+    "facts": [
+      "The number of shells has two digits.",
+      "Each necklace gets as many shells as the digits add up to.",
+      "All the shells make 8 necklaces."
+    ],
+    "options": [
+      {
+        "number": 56
+      },
+      {
+        "number": 9
+      },
+      {
+        "number": 27
+      },
+      {
+        "number": 64
+      },
+      {
+        "number": 72
+      }
+    ],
+    "key": 4,
+    "units": [
+      "shell",
+      "shells"
+    ],
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Add up the digits of this number."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "That is how many one necklace gets."
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Which digit stands in the tens?"
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "How many shells does each necklace get here?"
+      },
+      null
+    ],
+    "solution": "Call the tens digit A and the ones digit B. Then the number of shells is ten As and one B. Each necklace gets A + B shells, so 8 necklaces take eight As and eight Bs. Both are the same number of shells. Take eight As and one B away from each. Two As are left on one side and seven Bs on the other, so these are equal. A is not 0, so B is not 0 either. Two As are at most 18, so B can only be 1 or 2. Seven Bs are then 7 or 14. Two As cannot make 7, so they make 14. Then A is 7 and B is 2. Suri has 72 shells. Check: 7 + 2 = 9, and 8 × 9 = 72.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 7
+        },
+        {
+          "value": 2
+        }
+      ]
+    },
+    "unknown": "How many shells Suri has.",
+    "leading_question": "Call the tens digit A and the ones digit B. How many shells is that, in As and Bs?",
+    "simpler_case": "Hugo has a two-digit number of stickers. He adds the two digits together. His number is just twice as large as this sum. How many stickers does Hugo have?",
+    "techniques": [
+      "split-tens-ones",
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "72",
+      "seventy-two",
+      "7 and 2"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "82c6f50b599ee8880c48910fab6f1af0efa4f6c60d12be4346cf78f48cf7d975",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e31fa94ac6c17d6a88800fb0cfe335b727b272130967534568d679f5b568f8e5",
+        "note": "the simpler case's answer: 18"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e31fa94ac6c17d6a88800fb0cfe335b727b272130967534568d679f5b568f8e5",
+        "note": "chose E, the key is E: The number is 8 times the sum of its digits: 72 = 8 x (7 + 2). Among the two-digit multiples of 8 no other works (56 needs 88, 64 needs 80).; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e31fa94ac6c17d6a88800fb0cfe335b727b272130967534568d679f5b568f8e5",
+        "note": "original; tone: ok; A two-digit number that is 8 times its digit sum is a common textbook type; the necklaces that give the 8 a meaning are its own. The idea shows 7 times, another number and no story."
+      }
+    }
+  },
+  {
+    "id": "digits-toy-owl-hoots",
+    "topic": "digits",
+    "difficulty": 3,
+    "statement": "Juno has a toy owl that can count. It shows the numbers one by one, from 1 on, and leaves none out. For each digit of a number the owl hoots once, so for 47 it hoots twice. Juno turns the owl off right after its last hoot for a number. By then it has hooted 936 times in all. What is the last number the owl shows?",
+    "show_picture": false,
+    "question": {
+      "ask": "written-to"
+    },
+    "givens": {
+      "from": 1,
+      "count": 936
+    },
+    "facts": [
+      "The first number is 1.",
+      "No number is left out.",
+      "The owl hoots once for each digit.",
+      "It hoots 936 times in all."
+    ],
+    "options": [
+      {
+        "number": 312
+      },
+      {
+        "number": 348
+      },
+      {
+        "number": 936
+      },
+      {
+        "number": 249
+      },
+      {
+        "number": 349
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "missed-case",
+        "text": "Do the first numbers need three hoots each?"
+      },
+      null,
+      {
+        "trap": "digit-for-value",
+        "text": "That counts the hoots, not the numbers."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "That counts only numbers with three digits."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Which is the first number with three digits?"
+      }
+    ],
+    "solution": "For each number from 1 to 9 the owl hoots once, so 9 hoots. From 10 to 99 there are 90 numbers with two digits each: 90 × 2 = 180 hoots. Up to 99 that makes 9 + 180 = 189 hoots. 936 − 189 = 747 hoots are left. The 900 numbers with three digits would need 2700 hoots, so 747 hoots do not reach the numbers with four. 747 ÷ 3 = 249, so the owl shows 249 numbers with three digits. They come after 99, and 99 + 249 = 348. The last number the owl shows is 348.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        9,
+        180,
+        747
+      ],
+      "result": 936
+    },
+    "unknown": "The last number the owl shows.",
+    "leading_question": "For which numbers does the owl hoot just once, and for which does it hoot twice?",
+    "simpler_case": "Priya numbers the pages of her notebook from 1 on. She writes 31 digits in all. What is the number of her last page?",
+    "techniques": [
+      "mark-off"
+    ],
+    "leak_phrases": [
+      "348",
+      "three hundred and forty-eight",
+      "99 + 249"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "82c6f50b599ee8880c48910fab6f1af0efa4f6c60d12be4346cf78f48cf7d975",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d1561868fb7223a90688a3e778445ff4e5365eb5a355aa0f10cb742811bab3b1",
+        "note": "the simpler case's answer: 20"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d1561868fb7223a90688a3e778445ff4e5365eb5a355aa0f10cb742811bab3b1",
+        "note": "chose B, the key is B: The numbers 1 to 9 give 9 hoots and 10 to 99 give 90 x 2 = 180, together 189. 936 - 189 = 747 hoots are left for three-digit numbers, 747 : 3 = 249 of them, so the last one is 99 + 249 = 348.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "d1561868fb7223a90688a3e778445ff4e5365eb5a355aa0f10cb742811bab3b1",
+        "note": "original; tone: ok; Going back from the count of digits to the last number is a common type, mostly told of a book's pages; the toy owl that hoots once for each digit, 936 and the options are its own, and the lockers with metal digits are gone. Grade 4 counts forward only; grade 3's squeaky key hears one digit alone."
+      }
+    }
+  },
+  {
+    "id": "digits-children-sit-down",
+    "topic": "digits",
+    "difficulty": 4,
+    "statement": "Eight children stand side by side, and each child holds up one of these cards. Then four children sit down. The others stay in their order and close the gaps. Now their cards show an even number that is larger than 5000. What is the smallest number it can be?",
+    "scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 2
+        },
+        {
+          "value": 7
+        },
+        {
+          "value": 4
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 5
+        },
+        {
+          "value": 1
+        },
+        {
+          "value": 8
+        },
+        {
+          "value": 3
+        }
+      ]
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "smallest-left",
+      "strike": 4,
+      "keep": [
+        {
+          "more-than": 5000
+        },
+        {
+          "parity": "even"
+        }
+      ]
+    },
+    "options": [
+      {
+        "number": 7018
+      },
+      {
+        "number": 5183
+      },
+      {
+        "number": 7418
+      },
+      {
+        "number": 2018
+      },
+      {
+        "number": 5018
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "Look at the last digit once more."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Look at every card behind the first one."
+      },
+      {
+        "trap": "ignored-condition",
+        "text": "Is this number large enough?"
+      },
+      {
+        "trap": "last-place-first",
+        "text": "Do these cards stand in this order?"
+      }
+    ],
+    "solution": "The number is larger than 5000, so its first card is 5, 7 or 8. Three more cards must follow it. Behind the 8 there is only one card. Behind the 5 there are just 1, 8 and 3. They give 5183, and that is odd. So the first card is 7. The smallest card behind it is 0, and there are enough cards after the 0, so 0 comes next. The last card must be even. Behind the 0 only 8 is even, so 8 is last. Between the 0 and the 8 stand 5 and 1. Take the smaller, 1. The smallest number is 7018.",
+    "solution_scene": {
+      "kind": "bits",
+      "look": "cards",
+      "places": [
+        {
+          "value": 7
+        },
+        {
+          "value": 0
+        },
+        {
+          "value": 1
+        },
+        {
+          "value": 8
+        }
+      ]
+    },
+    "unknown": "The smallest number the four cards can show.",
+    "leading_question": "Which cards have at least three more cards behind them?",
+    "simpler_case": "Five tins stand in a row on a shelf. Their numbers are 3, 8, 1, 6 and 5. Otto takes two tins away and leaves the others in their order. The three digits make an odd number larger than 400. What is the smallest number it can be?",
+    "techniques": [
+      "first-place-first",
+      "try"
+    ],
+    "leak_phrases": [
+      "7018",
+      "seven thousand and eighteen",
+      "7, 0, 1 and 8"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "82c6f50b599ee8880c48910fab6f1af0efa4f6c60d12be4346cf78f48cf7d975",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "961ab6f29dd8ae6de284c42d5fa0e138fc408f7ffa14e6bc90232187bb7cafea",
+        "note": "the simpler case's answer: 815"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "961ab6f29dd8ae6de284c42d5fa0e138fc408f7ffa14e6bc90232187bb7cafea",
+        "note": "chose A, the key is A: The number must end in 8, since the other even cards have fewer than three cards before them. 5 at the front leaves only 5, 1, 8, so the front is 7; the smallest after it are 0 and 1: 7018.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "961ab6f29dd8ae6de284c42d5fa0e138fc408f7ffa14e6bc90232187bb7cafea",
+        "note": "original; tone: ok; Striking digits out of a row is a common type; the children who sit down, the row and the two rules are its own. The idea's example asks for the largest, odd, from another row."
+      }
+    }
+  },
+  {
+    "id": "digits-robot-types-backwards",
+    "topic": "digits",
+    "difficulty": 5,
+    "statement": "Omar has a toy robot that types numbers. It has a funny fault: it always starts with the last digit and ends with the first. Omar tells it a three-digit number. The robot types a number that is 198 larger. In Omar's number the middle digit is 2 more than the last digit. The product of his three digits is 48. What number does Omar tell the robot?",
+    "show_picture": false,
+    "question": {
+      "ask": "only-number"
+    },
+    "givens": {
+      "places": 3,
+      "keep": [
+        {
+          "turned": {
+            "more": 198
+          }
+        },
+        {
+          "place": "tens",
+          "more": 2,
+          "of": "ones"
+        },
+        {
+          "digit-product": 48
+        }
+      ]
+    },
+    "facts": [
+      "The robot types the digits from the last to the first.",
+      "The robot's number is 198 larger.",
+      "The middle digit is 2 more than the last.",
+      "The product of the three digits is 48."
+    ],
+    "options": [
+      {
+        "number": 426
+      },
+      {
+        "number": 642
+      },
+      {
+        "number": 462
+      },
+      {
+        "number": 264
+      },
+      {
+        "number": 186
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "ignored-condition",
+        "text": "Compare the middle digit with the last."
+      },
+      {
+        "trap": "swapped-digits",
+        "text": "Whose number is larger, Omar's or the robot's?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Which number does the robot type?"
+      },
+      null,
+      {
+        "trap": "ignored-condition",
+        "text": "How much larger is the turned number?"
+      }
+    ],
+    "solution": "The robot changes the first and the last digit round, and the middle digit keeps its place. If the last digit is 1 more than the first, the hundreds grow by 1 and the ones fall by 1. So the number grows by 100 − 1 = 99. Here it grows by 198 = 2 × 99, so the last digit is 2 more than the first. The middle digit is 2 more than the last, so it is 4 more than the first. That leaves 153, 264, 375, 486 and 597. The products are 1 × 5 × 3 = 15, 2 × 6 × 4 = 48 and 3 × 7 × 5 = 105. The other two are larger still. Only 264 has the product 48, so Omar tells the robot 264.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "-",
+      "operands": [
+        462,
+        264
+      ],
+      "result": 198
+    },
+    "unknown": "The number Omar tells the robot.",
+    "leading_question": "Which digit keeps its place when the robot types the number?",
+    "simpler_case": "Bea writes a two-digit number on a ticket. When she turns its digits round, the number is 36 larger. The product of the two digits is 12. What number does she write on the ticket?",
+    "techniques": [
+      "split-tens-ones",
+      "list-in-order",
+      "try"
+    ],
+    "leak_phrases": [
+      "264",
+      "two hundred and sixty-four",
+      "2, 6 and 4"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "82c6f50b599ee8880c48910fab6f1af0efa4f6c60d12be4346cf78f48cf7d975",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "de593dde9d2e51afe8a1d8af97cd6fa13c92b99474cde9836ea1ec2c9fa3af22",
+        "note": "the simpler case's answer: 26"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "de593dde9d2e51afe8a1d8af97cd6fa13c92b99474cde9836ea1ec2c9fa3af22",
+        "note": "chose D, the key is D: The reversed number is 198 larger, so the last digit is 2 more than the first; the middle is 2 more than the last; the product 48 = 2 x 6 x 4 gives 264, and 462 - 264 = 198.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "de593dde9d2e51afe8a1d8af97cd6fa13c92b99474cde9836ea1ec2c9fa3af22",
+        "note": "original; tone: ok; A three-digit number turned round with a product of digits is a common type; the robot, 198, 48 and the clue of the middle digit are its own. The idea's fifth example has a sum in that clue's place."
+      }
+    }
+  }
+]

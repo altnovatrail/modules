@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.reference.json:
+# edit the source and build again, never this file.
+id: tournaments-robot-boats-before-and-after-lunch
+statement:
+  - text: "Robot boats have the pond for a day: 6 red, 4 blue and 3 yellow. A race is always between two boats, and one of them wins. Before lunch each boat races once against every other boat of its own colour. After lunch only the two best boats of each colour are still in the water. Now a boat that loses a race has finished for the day. The last boat still racing takes the cup. How many races are there that day?"
+givens:
+  - "6 red boats, 4 blue, 3 yellow"
+  - "Before lunch: once against each boat of its own colour"
+  - "After lunch: the 2 best of each colour"
+  - After lunch a boat that loses has finished
+unknown: The number of all the races of the day, before and after lunch.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "29"
+          units:
+            - race
+            - races
+          trap_values:
+            - value: "53"
+              trap: pairs-not-halved
+              text: One race has two boats. Count it once.
+            - value: "27"
+              trap: one-clue-only
+              text: The winners after lunch race again.
+            - value: "39"
+              trap: one-clue-only
+              text: After lunch a boat that loses stops racing.
+            - value: "24"
+              trap: answered-other-question
+              text: The day goes on after lunch.
+    simpler_case: Six friends play dominoes at two tables, three at each. At a table each friend plays every other friend once. The best two of each table play on. Now whoever loses a game stops, until one friend is left. No game is drawn. How many games are there?
+leading_question: What happens to a boat that loses before lunch, and what to one that loses after lunch?
+techniques:
+  - halve-the-pairs
+  - draw
+leak_phrases:
+  - "29 races"
+  - twenty-nine
+  - "5 more races"
+  - five more races
+  - "5 races after lunch"
+  - five races after lunch
+solution:
+  - text: "Before lunch each of the 6 red boats has 5 races, and each race has two boats: 6 × 5 ÷ 2 = 15 races. The blue boats have 4 × 3 ÷ 2 = 6 races, and the yellow boats have 3 × 2 ÷ 2 = 3 races. That makes 15 + 6 + 3 = 24 races before lunch. Two boats of each of the 3 colours go on, so 3 × 2 = 6 boats race after lunch. Now each race stops one boat, the one that loses. Only the last boat never loses, so 6 − 1 = 5 boats must lose, and that takes 5 races. The picture shows one way these 5 races could go: A and B are red, C and D are blue, E and F are yellow. In the whole day there are 24 + 5 = 29 races."
+  - picture: pictures/tournaments-robot-boats-before-and-after-lunch-solution.png
+    alt: "A knockout bracket of 6 players, from the top: \"A\" (red), \"D\" (blue), \"E\" (yellow), \"C\" (blue), \"F\" (yellow), \"B\" (red). Each match joins two players, and the winner stands to the right of them, the champion at the right. Round 1: \"A\" (red) against \"D\" (blue), won by \"A\" (red); \"C\" (blue) against \"F\" (yellow), won by \"C\" (blue). Round 2: \"A\" (red) against \"E\" (yellow), won by \"A\" (red); \"C\" (blue) against \"B\" (red), won by \"C\" (blue). The final: \"A\" (red) against \"C\" (blue), won by \"A\" (red)."
+    width: 338
+    height: 288
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 2

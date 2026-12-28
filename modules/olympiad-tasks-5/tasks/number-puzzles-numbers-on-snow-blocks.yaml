@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-numbers-on-snow-blocks
+statement:
+  - text: Anouk builds a small wall of snow blocks in three rows, like bricks. She draws a number in the snow on every block. For each block above the bottom row she multiplies the numbers of the two blocks right under it. The picture does not show all her numbers. Which number is on the block with the question mark?
+  - picture: pictures/number-puzzles-numbers-on-snow-blocks.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 3, ?, 5. The 2nd row from the bottom: empty, empty. The top brick: 540. A key at the top left shows the rule: the brick on two bricks a and b holds a × b."
+    width: 350
+    height: 162
+unknown: The number on the block with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          trap_values:
+            - value: "4"
+              trap: half-checked
+              text: Do both blocks above use the same number?
+            - value: "9"
+              trap: half-checked
+              text: One side works. Check the other side too.
+            - value: "36"
+              trap: shared-once
+              text: Two blocks above use the number you want.
+            - value: "18"
+              trap: stopped-early
+              text: That number belongs one row higher.
+    simpler_case: A toy shop has some shelves. On each shelf there are as many boxes as the shop has shelves. Every box holds 2 balls. The boxes hold 98 balls in all. How many shelves does the shop have?
+leading_question: Which blocks lie right on top of the one with the question mark?
+techniques:
+  - all-against-lines
+  - work-backwards
+leak_phrases:
+  - "6 × 6"
+  - the number six
+solution:
+  - text: "The left block in the middle row has 3 times the number we want. The right block has 5 times the number we want. The block on top has these two numbers multiplied together. The number we want is in both of them. So 540 is 3 times 5 times the number we want, and then times this number again. Now go back from the top: 540 ÷ 3 = 180 and 180 ÷ 5 = 36. So the number we want, multiplied by itself, makes 36. That is 6, because 6 × 6 = 36. Check: 3 × 6 = 18, 6 × 5 = 30 and 18 × 30 = 540. The number is 6."
+  - picture: pictures/number-puzzles-numbers-on-snow-blocks-solution.png
+    alt: "A wall of 6 bricks in 3 rows, from 3 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 3, 6 on yellow, 5. The 2nd row from the bottom: 18, 30. The top brick: 540. A key at the top left shows the rule: the brick on two bricks a and b holds a × b."
+    width: 350
+    height: 162
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 2

@@ -1,0 +1,427 @@
+# The lesson of the topic tournaments of grade 5, new to the course, written by hand in the form of
+# grade 4's lesson of ways: the Riddle on three teams, the Key on the five of a forest cup, the Fork on
+# four, all of the widget kind tree in its mode of a table of matches, the four tasks of On your own,
+# Recognize over cards of the kind cards, then the Box on the Riddle's teams again. The child counts the
+# points of all the teams as if every match had a winner, makes a match a draw by the widget's own tap
+# and sees that a point is gone, and tells by what is missing how many were drawn; the program judges
+# each step by the pick or by the widget's state, at once and with no AI; the pen is the child's own and
+# nothing reads it. A step by state expects one table, so its words name the matches to draw, and each
+# other single draw has words of its own, since there too a point is gone; the two such steps of the
+# Key name goals of their own, as the goal of their scene is a number that no table meets. The Fork's
+# options lay whole tables, where a red ring is the widget's sign of a number told that the table does
+# not keep. The scenes of tree are those of the lesson among the vectors of the kind in the release of
+# widgets the module pins, and modules' gate proves the key of each scene, and of a step's own goal, by
+# its kind solver.
+id: tournaments
+title: "Points of all the teams"
+skills: [tournaments]
+class: count-all-the-points
+technique: points-of-all
+for_adult:
+  idea: "In a tournament, count the points of all the teams at once. Five teams play 10 matches. If each has a winner, that is 10 × 3 = 30 points. A draw gives only 1 + 1 = 2, one point less. The teams have 27, so there were 30 − 27 = 3 draws. You need not know who won."
+  drawing:
+    text: "Write a number for each match: 3 where there is a winner, 2 for a draw. Begin with ten threes, 10 × 3 = 30, and change threes to twos until the sum is right."
+  ask:
+    - "How many matches were there? How can you count each of them once?"
+    - "How many points does one match give both teams together? And a draw?"
+    - "The sum is right. But is there such a table?"
+  mistakes:
+    - mistake: "Counts 20 matches for 10"
+      say: "“Show me the match of the Foxes and the Bees. Where is it once more?”"
+    - mistake: "Gives 3 points to a draw"
+      say: "“How many did each team get? And together?”"
+    - mistake: "Begins with one team and gets lost"
+      say: "“What do we know about all of them at once?”"
+    - mistake: "Thinks that the last team has 0"
+      say: "“Could it have had a draw?”"
+    - mistake: "Takes 2 points off for a draw"
+      say: "“It was 3, now it is 1 and 1. How many fewer?”"
+  avoid:
+    - "begin with one team"
+    - "fill in the table for the child"
+    - "say the answer"
+  game: "Three of you play rock, paper, scissors, each with each once: 3 points for a win, 1 each for a draw. One looks away and hears only the sum of the points, then says how many draws there were. Then change places."
+  praise: "The way, not the answer — “You counted the points of all at once, though we did not know who won.”"
+segments:
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            things:
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+            matches:
+              teams: [bees, cats, dogs]
+              win: 3
+              told: {draws: 0}
+            options:
+              - {id: "3", label: "3"}
+              - {id: "6", label: "6"}
+              - {id: "9", label: "9"}
+              - {id: "18", label: "18"}
+            moves: [choose]
+            goal: {matches: {ask: total}}
+          key: 9
+        count:
+          scene:
+            things:
+              foxes: {picture: fox}
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+              ducks: {picture: duck}
+            matches:
+              teams: [foxes, bees, cats, dogs, ducks]
+              win: 3
+              told: {total: 27}
+            options:
+              - {id: "10", label: "10"}
+              - {id: "15", label: "15"}
+              - {id: "20", label: "20"}
+              - {id: "25", label: "25"}
+            goal: {matches: {ask: matches}}
+          key: 10
+        suppose:
+          scene:
+            things:
+              foxes: {picture: fox}
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+              ducks: {picture: duck}
+            matches:
+              teams: [foxes, bees, cats, dogs, ducks]
+              win: 3
+              won: true
+              told: {total: 27}
+            options:
+              - {id: "20", label: "20"}
+              - {id: "27", label: "27"}
+              - {id: "30", label: "30"}
+              - {id: "60", label: "60"}
+            goal: {matches: {ask: total, draws: 0}}
+          key: 30
+        key:
+          scene:
+            things:
+              foxes: {picture: fox}
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+              ducks: {picture: duck}
+            matches:
+              teams: [foxes, bees, cats, dogs, ducks]
+              win: 3
+              won: true
+              told: {total: 27}
+            options:
+              - {id: "2", label: "2"}
+              - {id: "3", label: "3"}
+              - {id: "7", label: "7"}
+              - {id: "9", label: "9"}
+            moves: [turn]
+            goal: {matches: {ask: draws}}
+          key: 3
+        fork:
+          scene:
+            things:
+              foxes: {picture: fox}
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+            matches:
+              teams: [foxes, bees, cats, dogs]
+              win: 3
+              told: {draws: 3, points: {foxes: 7, bees: 4, cats: 3}}
+            options:
+              - {id: "4", label: "4"}
+              - {id: "1", label: "1"}
+              - {id: "0", label: "0"}
+            moves: [lay]
+            goal: {matches: {ask: points, team: dogs}}
+          key: 1
+        fill:
+          scene:
+            things:
+              foxes: {picture: fox}
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+            matches:
+              teams: [foxes, bees, cats, dogs]
+              win: 3
+              results: {foxes.bees: foxes, foxes.cats: draw, foxes.dogs: foxes}
+              told: {draws: 3, points: {foxes: 7, bees: 4, cats: 3, dogs: 1}}
+            moves: [turn]
+            goal: {matches: {ask: fill}}
+          key: 5
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Three teams play football: the Bees, the Cats and the Dogs. Each team plays every other team once. A win gives 3 points, and a loss gives nothing. There will be no draws. How many points will the three teams have together?"
+            instruction: "What do you think? Tap a number."
+            lines: ["The table is still empty: nobody has played yet. How many points will all three have at the end? Just guess, nobody checks it."]
+            leading_question: "Start with one match. How many points does it give both teams together?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [bees.cats, cats.bees]}}
+          - stage: key
+            role: record
+            statement:
+              - text: "Five teams played for the forest cup, each against every other once. A win gave 3 points, a draw gave 1 point to each team, and a loss gave nothing. At the end the five teams had 27 points together. How many matches ended in a draw?"
+            instruction: "How many matches? Tap a number."
+            lines: ["Here is the empty table. A row is for the matches of one team. How many matches did the five teams play?"]
+            leading_question: "These two cells are one match, the Foxes with the Bees. How many white cells are there in all?"
+            praise: "10! Each of the 5 teams played 4 matches, and each match has two teams: 5 × 4 ÷ 2 = 10."
+            view: {scene: count, moves: []}
+            hint: {handle: highlight, arguments: {parts: [foxes.bees, bees.foxes]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-10, option-15, option-20, option-25]
+              places:
+                - {place: option-10, mark: loop}
+              wrong:
+                - {place: option-20, mark: loop, trap: true, text: "That is all the white cells. But each match has two of them, as the Foxes with the Bees."}
+                - {place: option-25, mark: loop, text: "That counts the grey cells too. But a team does not play itself."}
+                - {place: option-15, mark: loop, text: "That is 5 + 4 + 3 + 2 + 1. But the first team has 4 matches, not 5: it does not play itself."}
+              otherwise: "Count the white cells. Each match has two of them."
+          - stage: key
+            role: try
+            statement:
+              - text: "Five teams played for the forest cup, each against every other once. A win gave 3 points, a draw gave 1 point to each team, and a loss gave nothing. At the end the five teams had 27 points together. How many matches ended in a draw?"
+            instruction: "How many points? Tap a number."
+            lines: ["We do not know the draws yet. So suppose there were none: every match has a winner. How many points would all have together?"]
+            leading_question: "Here the Foxes got 3 and the Bees got 0. How many points does one match give?"
+            praise: "30! Each match gives 3 + 0 = 3 points, whoever wins: 10 × 3 = 30."
+            view: {scene: suppose, moves: []}
+            hint: {handle: highlight, arguments: {parts: [foxes.bees, bees.foxes]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-20, option-27, option-30, option-60]
+              others: ignored
+              places:
+                - {place: option-30, mark: loop}
+              wrong:
+                - {place: option-60, mark: loop, trap: true, text: "That is 3 points for each of 20 matches. But there were 10 matches."}
+                - {place: option-20, mark: loop, text: "That is 2 points for each match. But a match with a winner gives 3 and 0."}
+                - {place: option-27, mark: loop, text: "That is how many they really had. And how many would there be with no draw?"}
+              otherwise: "How many matches are there, and how many points does each give?"
+          - stage: key
+            role: notice
+            statement:
+              - text: "Five teams played for the forest cup, each against every other once. A win gave 3 points, a draw gave 1 point to each team, and a loss gave nothing. At the end the five teams had 27 points together. How many matches ended in a draw?"
+            instruction: "Foxes and Bees: make it a draw."
+            lines: ["30 is too many: the teams had 27. So there were draws. What does a draw change? Tap the match of the Foxes and the Bees and see."]
+            leading_question: "Here is the Foxes’ row. Which cell in it is under the Bees?"
+            praise: "29! This match gave 3 + 0 = 3 points, and now it gives 1 + 1 = 2. A draw takes 1 point off."
+            view: {scene: key, moves: [], hidden: [option-2, option-3, option-7, option-9]}
+            hint: {handle: highlight, arguments: {parts: [team-foxes]}}
+            state:
+              state: {results: {foxes.bees: draw, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}
+              goal: {matches: {ask: fill, draws: 1}}
+              key: 1
+              wrong:
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "Find the Foxes’ row and the cell under the Bees. Tap it once."}
+                - {state: {results: {foxes.bees: bees, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "Now the Bees have won, and all have 30 again. Tap on until both teams have 1."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: draw, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: draw, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: draw, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: draw, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: draw, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: draw, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: draw, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: draw, dogs.ducks: dogs}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+                - {state: {results: {foxes.bees: foxes, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: draw}}, text: "All together have 29 here too: any draw takes 1 point off! Now undo this one and make the match of the Foxes and the Bees a draw."}
+              otherwise: "Only the match of the Foxes and the Bees changes. Tap each other one on until the team of the upper row has its 3 again."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Five teams played for the forest cup, each against every other once. A win gave 3 points, a draw gave 1 point to each team, and a loss gave nothing. At the end the five teams had 27 points together. How many matches ended in a draw?"
+            instruction: "How many draws? Tap a number."
+            lines: ["One draw, and all have 29. But they really had 27. How many draws were there in all?"]
+            leading_question: "With no draw it was 30. How many points must the draws take off?"
+            praise: "3! 30 − 27 = 3, and each draw takes 1 point off."
+            view: {scene: key, moves: [{turn: foxes.bees}]}
+            hint: {handle: highlight, arguments: {parts: [total, told]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-2, option-3, option-7, option-9]
+              others: ignored
+              places:
+                - {place: option-3, mark: loop}
+              wrong:
+                - {place: option-2, mark: loop, text: "That many are still missing. But one draw is in the table already. Count it too."}
+                - {place: option-7, mark: loop, text: "That many matches had a winner. And how many were draws?"}
+                - {place: option-9, mark: loop, text: "That many matches have a winner in the table now. But all together must have 27."}
+              otherwise: "How far is it from 30 to 27? Each draw takes 1 point off."
+          - stage: key
+            role: try
+            statement:
+              - text: "Five teams played for the forest cup, each against every other once. A win gave 3 points, a draw gave 1 point to each team, and a loss gave nothing. At the end the five teams had 27 points together. How many matches ended in a draw?"
+            instruction: "Make two more draws for the Foxes."
+            lines: ["Let us check. Suppose the Foxes drew with the Cats and with the Dogs too. Will all have 27?"]
+            leading_question: "Here is the Foxes’ row. Which cells in it are under the Cats and the Dogs?"
+            praise: "27, just as the task says! Three draws, and each took 1 point off."
+            view: {scene: key, moves: [{turn: foxes.bees}]}
+            hint: {handle: highlight, arguments: {parts: [team-foxes]}}
+            state:
+              state: {results: {foxes.bees: draw, foxes.cats: draw, foxes.dogs: draw, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}
+              goal: {matches: {ask: fill, total: 27}}
+              key: 3
+              wrong:
+                - {state: {results: {foxes.bees: draw, foxes.cats: foxes, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "Stay in the Foxes’ row. Tap the cells under the Cats and under the Dogs."}
+                - {state: {results: {foxes.bees: draw, foxes.cats: draw, foxes.dogs: foxes, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 28 now. The match of the Foxes and the Dogs is left."}
+                - {state: {results: {foxes.bees: draw, foxes.cats: foxes, foxes.dogs: draw, foxes.ducks: foxes, bees.cats: bees, bees.dogs: bees, bees.ducks: bees, cats.dogs: cats, cats.ducks: cats, dogs.ducks: dogs}}, text: "All together have 28 now. The match of the Foxes and the Cats is left."}
+              otherwise: "Only three are draws: the Foxes with the Bees, with the Cats and with the Dogs. In every other match the team of the upper row has 3."
+          - stage: fork
+            statement:
+              - text: "Next day four teams played, each against every other once. Again 3 points for a win, and 1 to each team for a draw. There were three draws. The Foxes got 7 points, the Bees 4 and the Cats 3. How many points did the Dogs get?"
+            instruction: "Foxes, Bees and Cats: 14. Choose."
+            lines: ["The Foxes, the Bees and the Cats have 7 + 4 + 3 = 14 together. How many points did the Dogs get?"]
+            leading_question: "How many points would six matches give with no draw? And what do these draws take off?"
+            view: {scene: fork, moves: [], hidden: [option-4, option-1, option-0]}
+            hint: {handle: highlight, arguments: {parts: [draws]}}
+            fork:
+              options:
+                - text: "4: six matches give 18, and 18 − 14 = 4"
+                  move: {lay: {foxes.bees: foxes, foxes.cats: draw, foxes.dogs: foxes, bees.cats: draw, bees.dogs: dogs, cats.dogs: draw}}
+                  trap: true
+                  feedback: "Look at the red ring: with 4 for the Dogs, the Bees have 1. A draw gives only 1 + 1 = 2, not 3."
+                - text: "1: the draws take 3 off, and 15 − 14 = 1"
+                  move: {lay: {foxes.bees: foxes, foxes.cats: draw, foxes.dogs: foxes}}
+                  right: true
+                  feedback: "Yes! Six matches are 18, and three draws take 3 off. That makes 15 in all, and 15 − 14 = 1."
+                - text: "0: the other teams took all the points"
+                  move: {lay: {foxes.bees: foxes, foxes.cats: draw, foxes.dogs: foxes, bees.cats: draw, bees.dogs: bees, cats.dogs: cats}}
+                  feedback: "Look at the red rings: the Cats have more than 3, and a draw is missing."
+          - stage: fork
+            statement:
+              - text: "Next day four teams played, each against every other once. Again 3 points for a win, and 1 to each team for a draw. There were three draws. The Foxes got 7 points, the Bees 4 and the Cats 3. How many points did the Dogs get?"
+            instruction: "Tap the white cells: make it fit."
+            lines: ["But is there such a table? The matches of the Foxes are filled in. Tap the white cells and find the other three."]
+            leading_question: "The Cats have 3, and 1 of them is from the Foxes. How did they play the Bees and the Dogs?"
+            praise: "It fits! The Cats drew every match, and the Bees beat the Dogs. So the Dogs have just 1 point, from the Cats."
+            view: {scene: fill, moves: []}
+            hint: {handle: highlight, arguments: {parts: [told-cats]}}
+            state:
+              state: {results: {bees.cats: draw, bees.dogs: bees, cats.dogs: draw}}
+              wrong:
+                - {state: {results: {}}, text: "Tap a white cell: first you see 3 and 0, then 1 and 1, then 0 and 3."}
+                - {state: {results: {bees.cats: draw, bees.dogs: bees, cats.dogs: cats}}, text: "The Bees fit. But the Cats have too many now. How else could their match with the Dogs end?"}
+                - {state: {results: {bees.cats: draw, bees.dogs: dogs, cats.dogs: draw}}, text: "The Cats fit. But the Bees have too few now. Who won the match of the Bees and the Dogs?"}
+              otherwise: "Fill in all three matches. Then compare: in each row the points must be as given."
+  - task: tournaments-tree-beach-football-points-of-the-otters
+  - task: tournaments-tree-chess-afternoon-count-the-draws
+  - task: tournaments-tree-snowball-cup-champion-without-a-draw
+  - task: tournaments-tree-washed-out-number-of-the-marbles-cup
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: enumeration, label: "Place by place"}, {id: tournaments, label: "Points of all the teams"}, {id: paths, label: "Every line has two ends"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Seven friends choose a captain and a goalkeeper. In how many ways can they do it?", signs: {class: enumeration}}
+                  - {id: th1, text: "Six teams play, each with each once. A win is 3 points, a draw is 1 each. All have 40. How many draws?", signs: {class: tournaments}}
+                  - {id: th2, text: "There are 8 villages, and 3 roads lead from each. How many roads are there in all?", signs: {class: paths}}
+            choose: {}
+            goal: {signs: {sign: class, is: tournaments}}
+          key: [th1]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap it. Don’t solve it — just find it."
+            lines: ["Which task is like today’s? No need to solve it — just tap it."]
+            leading_question: "Which task tells how many points all the teams have together?"
+            praise: "Yes! The points of all the teams are told. Count them as if nobody drew, and look what is missing."
+            view: {scene: recognize, moves: []}
+            state:
+              state: {chosen: [th1]}
+              wrong:
+                - {state: {chosen: [th0]}, text: "That one asks in how many ways. Nobody plays there, and there are no points. It is “Place by place”."}
+                - {state: {chosen: [th2]}, text: "There too each road is counted from both ends. But there are no points to add. It is “Every line has two ends”."}
+              otherwise: "Look again: where do teams play for points?"
+  - interactive:
+      kind: tree
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            things:
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+            matches:
+              teams: [bees, cats, dogs]
+              win: 3
+              told: {draws: 0}
+            options:
+              - {id: "3", label: "3"}
+              - {id: "6", label: "6"}
+              - {id: "9", label: "9"}
+              - {id: "18", label: "18"}
+            goal: {matches: {ask: total}}
+          key: 9
+        why:
+          scene:
+            things:
+              bees: {picture: bee}
+              cats: {picture: cat}
+              dogs: {picture: dog}
+            matches:
+              teams: [bees, cats, dogs]
+              win: 3
+              won: true
+              told: {draws: 0}
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Three teams play football: the Bees, the Cats and the Dogs. Each team plays every other team once. A win gives 3 points, and a loss gives nothing. There will be no draws. How many points will the three teams have together?"
+            instruction: "How many points? Tap a number."
+            lines: ["Back to the three teams. There are no draws. How many points will all three have together?"]
+            leading_question: "Here is one match. How many points does it give? And how many matches are there?"
+            praise: "9! There are 3 matches, and each gives 3 points: 3 × 3 = 9."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [bees.cats, cats.bees]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [option-3, option-6, option-9, option-18]
+              places:
+                - {place: option-9, mark: loop}
+              wrong:
+                - {place: option-18, mark: loop, trap: true, text: "That is 6 white cells, 3 points each. But each match has two cells."}
+                - {place: option-6, mark: loop, text: "A team that wins both its matches has that many. But the other two teams play as well."}
+                - {place: option-3, mark: loop, text: "That is how many matches there are. And how many points do they give?"}
+              otherwise: "Count the matches first, then the points of each."
+          - stage: box
+            lines: ["Why 9? Tell your grown-up — or choose the reason."]
+            view: {scene: why, moves: []}
+            fork:
+              options:
+                - text: "3 matches, and any match gives 3 points, a draw too."
+                  trap: true
+                  feedback: "A draw gives only 1 + 1 = 2. It is 9 because there was no draw."
+                - text: "One team wins twice, and that is all."
+                  feedback: "The Bees have 3 + 3 here. But the Cats and the Dogs play too, and their match gives 3 more."
+                - text: "3 matches with no draw, 3 points in each."
+                  right: true
+                  feedback: "That’s it: count the points of all the matches at once. You need not know who won."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: count the points of all the matches at once. You need not know who won."

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/squares-and-powers.reference.json:
+# edit the source and build again, never this file.
+id: squares-and-powers-one-digit-lock
+statement:
+  - text: "Juno's wooden box has a lock that opens with one digit. A card tells how to find it. Take 17 as a factor 42 times: 17 × 17 × … × 17. Take 28 as a factor 35 times: 28 × 28 × … × 28. Then multiply these two very long products together. The last digit of the result opens the lock. Which digit opens the lock?"
+givens:
+  - "17 is taken as a factor 42 times"
+  - "28 is taken as a factor 35 times"
+  - The two products are multiplied together
+  - The last digit of the result opens the lock
+unknown: The last digit of the product of the two long products.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "9"
+              trap: stopped-early
+              text: That comes from the first long product alone.
+            - value: "1"
+              trap: wrong-operation
+              text: What does the card do with the products?
+            - value: "6"
+              trap: wrong-rule
+              text: Do the last digits stay the same throughout?
+            - value: "2"
+              trap: stopped-early
+              text: That comes from the second long product alone.
+    simpler_case: Take 2 as a factor 5 times. Take 3 as a factor 3 times. Multiply the two products together. What is the last digit of the result?
+leading_question: How does the last digit change when you multiply by 17 again and again?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+  - work-with-rests
+leak_phrases:
+  - ends in 8
+  - the digit 8
+  - ends in eight
+  - eight opens
+solution:
+  - text: "Only the last digits matter. For 17 multiply by 7 each time: 7, then 7 × 7 = 49, 9 × 7 = 63, 3 × 7 = 21, and 1 × 7 = 7 again. The last digits go round 7, 9, 3, 1. 42 factors are 10 whole rounds and 2 more, so the first product ends in 9. For 28 multiply by 8 each time: 8, then 8 × 8 = 64, 4 × 8 = 32, 2 × 8 = 16, and 6 × 8 = 48. The last digits go round 8, 4, 2, 6, as the picture shows. 35 factors are 8 whole rounds and 3 more, so the second product ends in 2. Now 9 × 2 = 18, so the result ends in 8. The digit 8 opens the lock."
+  - picture: pictures/squares-and-powers-one-digit-lock-solution.png
+    alt: "A ring of 4 places, the first at the top. Clockwise from the top: 8; 4; 2, a yellow place; 6. An arrow in the middle points the way round: clockwise."
+    width: 289
+    height: 302
+skills:
+  primary:
+    - squares-and-powers
+band: grade-5
+difficulty: 4

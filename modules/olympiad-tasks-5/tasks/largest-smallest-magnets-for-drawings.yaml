@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.reference.json:
+# edit the source and build again, never this file.
+id: largest-smallest-magnets-for-drawings
+statement:
+  - text: Esra wants to put 21 drawings on a metal door, and each needs one magnet. She buys exactly 21 magnets, so that none is left over. The shop sells magnets only in the three packs of the picture and never opens a pack. It has plenty of each. The tag shows how many coins the whole pack costs. What is the smallest number of coins that Esra can pay?
+  - picture: pictures/largest-smallest-magnets-for-drawings.png
+    alt: "Goods on a shelf, each with a price tag: 2 magnets together: price 22; 3 magnets together: price 28; 4 magnets together: price 36."
+    width: 478
+    height: 138
+givens:
+  - Esra buys exactly 21 magnets
+  - The shop never opens a pack
+unknown: The smallest number of coins that pays for exactly 21 magnets.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "192"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "196"
+              trap: first-found-not-best
+              text: One kind of pack works. Try mixing packs.
+            - value: "189"
+              trap: bound-without-example
+              text: Do these packs make the right number?
+            - value: "180"
+              trap: ignored-condition
+              text: Count the magnets in all these packs.
+            - value: "194"
+              trap: greedy-coin
+              text: Try one large pack fewer.
+    simpler_case: Olu needs exactly 8 pencils. A shop sells them only in packs of three for 6 coins and packs of two for 5 coins, and it never opens a pack. What is the smallest number of coins that Olu can pay?
+leading_question: In which pack does one magnet cost the least?
+techniques:
+  - bound-then-example
+  - list-in-order
+leak_phrases:
+  - "192 coins"
+  - three packs of three
+  - three packs of four
+solution:
+  - text: "In a pack of four, a magnet costs 36 ÷ 4 = 9 coins. A pack of three costs 28, which is 1 more than 3 × 9 = 27. A pack of two costs 22, which is 4 more than 2 × 9 = 18. So 21 magnets cost 21 × 9 = 189 coins, and 1 more for each pack of three, and 4 more for each pack of two. With a pack of two, she pays 189 + 4 = 193 or more. Now leave the packs of two out. With no pack of three, 21 magnets are left for packs of four; with one, 18; with two, 15. None of these can be shared equally into fours. With three packs of three, 12 magnets are left, and that is three packs of four. So she pays 189 + 3 = 192. Check: 3 × 28 + 3 × 36 = 84 + 108 = 192. The smallest number is 192 coins."
+  - picture: pictures/largest-smallest-magnets-for-drawings-solution.png
+    alt: "Money: 3 yellow coins of 28 and 3 yellow coins of 36."
+    width: 338
+    height: 78
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 4

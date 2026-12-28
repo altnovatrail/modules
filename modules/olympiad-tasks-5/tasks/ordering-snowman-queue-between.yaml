@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-snowman-queue-between
+statement:
+  - text: Five friends queue to give a snowman a hug, and the front of the queue is next to him. The picture shows where Fern stands. Ivy, Lior, Sam and Zoe are at the question marks. Sam is next to Ivy. Lior is somewhere in front of Fern. Lior is not next to Ivy. How many friends stand between Sam and Zoe?
+  - picture: pictures/ordering-snowman-queue-between.png
+    alt: "6 things in a row, from left to right: a snowman, a question mark, a question mark, a question mark, a girl (Fern), a question mark."
+    width: 420
+    height: 108
+givens:
+  - Sam is next to Ivy
+  - Lior is somewhere in front of Fern
+  - Lior is not next to Ivy
+unknown: How many friends stand between Sam and Zoe.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          trap_values:
+            - value: "0"
+              trap: reversed-relation
+              text: Is Lior in front of Fern or behind?
+            - value: "1"
+              trap: ignored-condition
+              text: May Lior stand next to Ivy?
+            - value: "3"
+              trap: half-checked
+              text: Check who stands next to Lior.
+            - value: "5"
+              trap: answered-other-question
+              text: Count only the friends between the two.
+    simpler_case: Dan, Eli, Kim and Pia sit in a row of four seats. Kim has the third seat. Dan sits next to Eli. Who has the last seat?
+leading_question: In which places can Lior stand?
+techniques:
+  - chain
+  - start-where-one-fits
+leak_phrases:
+  - two friends
+  - "2 friends"
+  - two between
+  - Sam is second and Zoe
+solution:
+  - text: Fern is fourth. Sam and Ivy are next to each other, so they take two of the first three places. Lior is in front of Fern, so he takes the other one of the first three. The last place is left for Zoe. Lior is not next to Ivy. So Ivy and Lior are first and third, one or the other, and Sam is second between them. Sam is second and Zoe is fifth. The third friend and Fern stand between them. That makes 2 friends.
+  - picture: pictures/ordering-snowman-queue-between-solution.png
+    alt: "6 things in a row, from left to right: a snowman, a girl (Ivy), a boy (Sam), a boy (Lior), a girl (Fern), a girl (Zoe)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 2

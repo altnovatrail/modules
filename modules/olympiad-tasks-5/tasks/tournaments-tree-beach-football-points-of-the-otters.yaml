@@ -1,0 +1,72 @@
+# A task of On your own of the lesson tournaments, written by hand on the widget kind tree in its
+# mode of a table of matches, the twin of the topic's task
+# tournaments-beach-football-points-of-the-otters, whose words it keeps: the widget draws the table
+# of its picture, a row for each team with the points told. It has no option and no move, so a touch
+# on the sheet goes to the pen, and nothing of the child's table is checked. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: tournaments-tree-beach-football-points-of-the-otters
+statement:
+  - text: "Five teams have played football on the beach, each team once against every other team. The winner of a match got 2 points and the loser got nothing. After a draw both teams got 1 point. All the matches are over, and the table shows the points. How many points belong in place of the question mark?"
+unknown: "The points of the Otters."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      crabs: {name: Crabs}
+      toads: {name: Toads}
+      swans: {name: Swans}
+      otters: {name: Otters}
+      goats: {name: Goats}
+    matches:
+      teams: [crabs, toads, swans, otters, goats]
+      win: 2
+      told: {points: {crabs: 4, toads: 8, swans: 0, goats: 3}}
+    goal: {matches: {ask: points, team: otters}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["8", "5", "10", "15", "25"]
+        check:
+          kind: choice
+          key: "5"
+          option_keys:
+            - {option: "8", key: 8}
+            - {option: "5", key: 5}
+            - {option: "10", key: 10}
+            - {option: "15", key: 15}
+            - {option: "25", key: 25}
+          trap_values:
+            - value: "8"
+              trap: one-clue-only
+              text: "Look at the other teams' points too."
+            - value: "10"
+              trap: answered-other-question
+              text: "That counts matches. The question asks for points."
+            - value: "15"
+              trap: answered-other-question
+              text: "Those are the other teams' points together."
+            - value: "25"
+              trap: pairs-not-halved
+              text: "Two teams share one match. Count it once."
+    simpler_case: "Three friends play noughts and crosses. Each friend plays every other friend once. A win gives 2 points, and a draw gives 1 point to each. Ada has 3 points and Ben has none. How many points has Chen?"
+leading_question: "How many points did each match bring to its two teams together?"
+techniques: [points-of-all, halve-the-pairs]
+class: count-all-the-points
+leak_phrases:
+  - "5 points"
+  - "five points"
+  - "20 points"
+  - "twenty"
+solution:
+  - text: "Each of the 5 teams played 4 matches. Each match has two teams, so there were 5 × 4 ÷ 2 = 10 matches. A match with a winner gives 2 + 0 = 2 points, and a draw gives 1 + 1 = 2 points. So the 10 matches gave 10 × 2 = 20 points. The other four teams have 4 + 8 + 0 + 3 = 15 points. The rest belongs to the Otters: 20 − 15 = 5 points. The picture shows one way the matches could end: W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-beach-football-points-of-the-otters-solution.png
+    alt: "A round-robin table of five teams, Crabs, Toads, Swans, Otters and Goats: each team played each other team once. A win gives 2 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Crabs: L against Toads, W against Swans, D against Otters and D against Goats. Row Toads: W against Crabs, W against Swans, W against Otters and W against Goats. Row Swans: L against Crabs, L against Toads, L against Otters and L against Goats. Row Otters: D against Crabs, L against Toads, W against Swans and W against Goats. Row Goats: D against Crabs, L against Toads, W against Swans and L against Otters. The column of points: Crabs 4, Toads 8, Swans 0, Otters 5 and Goats 3."
+    width: 380
+    height: 310
+skills: {primary: [tournaments]}
+band: grade-5
+difficulty: 1

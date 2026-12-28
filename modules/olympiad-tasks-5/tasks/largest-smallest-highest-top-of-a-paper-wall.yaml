@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-highest-top-of-a-paper-wall
+statement:
+  - text: Wren draws a wall of bricks on a long sheet of paper. In the bottom row she writes 2, 3, 5, 6 and 8, one number on each brick. She may choose their order. Then she fills in the other bricks by the rule in the picture. What is the largest number that the top brick can get?
+  - picture: pictures/largest-smallest-highest-top-of-a-paper-wall.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, empty, empty, empty, empty. The 2nd row from the bottom: empty, empty, empty, empty. The 3rd row from the bottom: empty, empty, empty. The 4th row from the bottom: empty, empty. The top brick: empty. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 430
+    height: 254
+givens:
+  - The bottom bricks get 2, 3, 5, 6 and 8, in any order
+  - Each brick above is the sum of the two bricks under it
+unknown: The largest number that the top brick can get.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "97"
+          trap_values:
+            - value: "91"
+              trap: first-found-not-best
+              text: Nearly. Which bottom bricks count the most?
+            - value: "24"
+              trap: stopped-early
+              text: That is only the bottom row added up.
+            - value: "76"
+              trap: first-found-not-best
+              text: Move the numbers of the bottom row about.
+            - value: "58"
+              trap: ignored-condition
+              text: Wren wants a large number at the top.
+    simpler_case: Tomo writes the numbers 1, 4 and 7 in a row, in any order he likes. He adds the first and the second number. He adds the second and the third number. Then he adds these two sums. What is the largest result that he can get?
+leading_question: Into how many bricks of the next row does the middle bottom brick go, and into how many an end one?
+techniques:
+  - bound-then-example
+  - try
+leak_phrases:
+  - "97"
+  - ninety-seven
+solution:
+  - text: "See how often each bottom brick counts at the top. Call the bottom numbers p, q, r, s and t. The row above has p + q, q + r, r + s and s + t. The next row has p + 2 × q + r, then q + 2 × r + s, then r + 2 × s + t. Above it stand p + 3 × q + 3 × r + s and q + 3 × r + 3 × s + t. So the top brick is p + 4 × q + 6 × r + 4 × s + t. The middle brick counts 6 times, its neighbours 4 times, and the ends once. So the largest number, 8, goes into the middle, 6 and 5 go beside it, and 2 and 3 go to the ends. Any other order gives a large number fewer times and a small one more often. The top is 6 × 8 + 4 × 6 + 4 × 5 + 2 + 3 = 48 + 24 + 20 + 5 = 97. The largest number is 97."
+  - picture: pictures/largest-smallest-highest-top-of-a-paper-wall-solution.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 2, 5 on yellow, 8 on yellow, 6 on yellow, 3. The 2nd row from the bottom: 7, 13, 14, 9. The 3rd row from the bottom: 20, 27, 23. The 4th row from the bottom: 47, 50. The top brick: 97 on yellow. A key at the top left shows the rule: the brick on two bricks a and b holds a + b."
+    width: 430
+    height: 254
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 3

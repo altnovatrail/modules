@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-picture-on-a-tiled-wall
+statement:
+  - text: Two corner tiles have come off a wall of square tiles. Priya will hang up a picture that exactly covers a rectangle of tiles. The rectangle can be of any size, and a square is a rectangle too. The picture must not cover a place where a tile is missing. How many different rectangles can it cover?
+  - picture: pictures/figure-counting-picture-on-a-tiled-wall.png
+    alt: A grid of 5 rows and 5 columns, 2 of its places left out of the board (row 1, column 1; row 5, column 5). Every cell is empty.
+    width: 351
+    height: 351
+unknown: How many rectangles of every size need no missing tile.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "176"
+          units:
+            - rectangle
+            - rectangles
+          trap_values:
+            - value: "225"
+              trap: wrong-shape
+              text: No tile may be missing behind the picture.
+            - value: "23"
+              trap: only-small
+              text: The picture can cover many tiles.
+            - value: "175"
+              trap: double-count
+              text: One rectangle was taken off twice.
+            - value: "223"
+              trap: missed-case
+              text: Large rectangles can need a missing tile too.
+    simpler_case: A bar of chocolate had 3 rows of 3 square pieces. The top left piece and the bottom right piece have been eaten. A square is a rectangle too. How many rectangles of every size are left in the bar?
+leading_question: If no tile were missing, how many tiles high could a rectangle be that begins in the top left corner?
+techniques:
+  - two-lines-each-way
+  - mark-off
+leak_phrases:
+  - "176 rectangles"
+  - one hundred and seventy-six rectangles
+  - one hundred and seventy-six
+solution:
+  - text: "First think of the whole wall, 5 rows of 5 tiles. It has 6 level lines, 6 × 5 ÷ 2 = 15 pairs, and 6 upright lines, 15 pairs: 15 × 15 = 225 rectangles. Now take off those that need a missing tile. A rectangle with the top left tile begins in that corner. It can be 1 to 5 tiles high and 1 to 5 tiles wide: 5 × 5 = 25. For the bottom right tile there are 25 as well. The whole wall needs both tiles, so it is in both groups, and it is the only one. The two groups hold 25 + 25 − 1 = 49 different rectangles. 225 − 49 = 176 rectangles."
+  - picture: pictures/figure-counting-picture-on-a-tiled-wall-solution.png
+    alt: "A grid of 5 rows and 5 columns, 2 of its places left out of the board (row 1, column 1; row 5, column 5). Row 1 from the left: no cell, empty, empty, empty, empty. Row 2 from the left: orange, orange, orange, empty, empty. Row 3 from the left: orange, orange, orange, empty, empty. Row 4 from the left: orange, orange, orange, empty, empty. Row 5 from the left: empty, empty, empty, empty, no cell. Coloured cells: 9 orange; 14 not coloured."
+    width: 351
+    height: 351
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 5

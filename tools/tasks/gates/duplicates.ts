@@ -17,11 +17,13 @@ import { shownAlts } from "./task.ts";
 import {
   askedWord,
   countPhrases,
+  isSigned,
   jaccard,
   longestRun,
-  numberWord,
+  numberOf,
   singular,
   trigrams,
+  ungrouped,
   words,
 } from "./text.ts";
 
@@ -101,15 +103,16 @@ const ORDINALS = [
 ];
 
 /**
- * The numbers a text names, in digits or in words, and as places, 3rd or third, in the order it
- * names them: "5 cats and the third dog", 5, 3.
+ * The numbers a text names, in digits or in words, the digits of 3/4, 3 : 5 and 7★32 each a number,
+ * and as places, 3rd or third, in the order it names them: "5 cats and the third dog", 5, 3.
  */
 export function orderedNumbers(text: string): number[] {
   return words(text).flatMap((word) => {
     const lower = word.toLowerCase();
-    const digits = /^(\d+)(?:st|nd|rd|th)?$/.exec(lower);
+    if (isSigned(word)) return (ungrouped(word).match(/\d+/gu) ?? []).map(Number);
+    const digits = /^(\d+)(?:st|nd|rd|th)$/.exec(lower);
     const place = ORDINALS.indexOf(lower);
-    const value = digits ? Number(digits[1]) : place >= 0 ? place + 1 : numberWord(lower);
+    const value = digits ? Number(digits[1]) : place >= 0 ? place + 1 : numberOf(lower);
     return value === undefined ? [] : [value];
   });
 }

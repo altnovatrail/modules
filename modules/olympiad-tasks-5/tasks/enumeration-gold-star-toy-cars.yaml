@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-gold-star-toy-cars
+statement:
+  - text: A factory makes one toy car for each number from 1000 to 9999 and paints the number on it. A car gets a gold star if its four digits are all different and its number can be shared equally by 5. How many cars get a gold star?
+givens:
+  - There is one car for each number from 1000 to 9999.
+  - The four digits must all be different.
+  - The number can be shared equally by 5.
+unknown: How many cars get a gold star.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "952"
+          units:
+            - car
+            - cars
+          trap_values:
+            - value: "504"
+              trap: missed-case
+              text: The last digit can be a five too.
+            - value: "1800"
+              trap: ignored-condition
+              text: All four digits must be different.
+            - value: "448"
+              trap: missed-case
+              text: The last digit can be a zero too.
+            - value: "1008"
+              trap: leading-zero
+              text: No car number starts with zero.
+    simpler_case: Hana looks at the numbers from 10 to 99. She wants those that can be shared equally by 5 and have two different digits. How many are there?
+leading_question: Which of the four digits tells you whether a number can be shared equally by 5?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "952 cars"
+  - nine hundred and fifty-two
+  - "504 + 448"
+solution:
+  - text: "A number can be shared equally by 5 only if it ends in 0 or in 5. These are two cases with no car in common. The number ends in 0: the first digit has 9 choices, the second 8 and the third 7, for all are different: 9 × 8 = 72, and 72 × 7 = 504. The number ends in 5: the first digit cannot be 5, and it cannot be 0, so it has 8 choices. The second can be 0, but neither the first digit nor 5: 8 choices. The third has 7 choices: 8 × 8 = 64, and 64 × 7 = 448. Add the two cases: 504 + 448 = 952. So 952 cars get a gold star. The picture begins with the last digit, for that one has a rule."
+  - picture: pictures/enumeration-gold-star-toy-cars-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"0\", \"5\". Below \"0\" in row 2: \"3\" on the branch \"× 9\". Below \"5\": \"6\" on the branch \"× 8\". Below \"3\": \"8\" on the branch \"× 8\". Below \"6\": \"0\" on the branch \"× 8\". Below \"8\": \"1\" on the branch \"× 7\". Below \"0\" in row 4: \"2\" on the branch \"× 7\"."
+    width: 178
+    height: 420
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 4

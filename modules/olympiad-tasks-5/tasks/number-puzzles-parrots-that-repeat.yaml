@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.reference.json:
+# edit the source and build again, never this file.
+id: number-puzzles-parrots-that-repeat
+statement:
+  - text: Five parrots sit on the lowest bar of a tall stand and talk. Ten more sit on the bars above them. Each of these ten repeats every word of the two parrots right below it, and says nothing else. Each box in the picture is one parrot, and a number in it shows how many words that parrot said today. What number should stand in place of the question mark?
+  - picture: pictures/number-puzzles-parrots-that-repeat.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 13, ?, 8, empty, 11. The 2nd row from the bottom: empty, empty, empty, empty. The 3rd row from the bottom: empty, empty, 33. The 4th row from the bottom: empty, empty. The top brick: 160."
+    width: 424
+    height: 254
+unknown: How many words the parrot with the question mark said.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          units:
+            - word
+            - words
+          trap_values:
+            - value: "7"
+              trap: stopped-early
+              text: That is another parrot on the lowest bar.
+            - value: "19"
+              trap: shared-once
+              text: The middle parrot is heard more often.
+            - value: "20"
+              trap: shared-once
+              text: Count again how often the top repeats it.
+            - value: "60"
+              trap: stopped-early
+              text: The top says those words several times over.
+    simpler_case: "Nia writes three numbers in a row: 4, a secret number and 3. She adds the first two, and then she adds the last two. In the end she adds these two sums together and gets 19. What is the secret number?"
+leading_question: By which ways do the words of the parrot with the question mark reach the top?
+techniques:
+  - all-against-lines
+  - work-backwards
+leak_phrases:
+  - "15 words"
+  - fifteen
+  - four times the number
+solution:
+  - text: "Look at the parrot with 33. It repeats the 8 and the 11 once each, and the empty place between them twice. 33 − 8 − 11 = 14, so that place has 14 ÷ 2 = 7. Now see how often a parrot higher up repeats the words from the lowest bar. A parrot two bars up says the words of three of them 1, 2 and 1 times, just as we saw. A parrot three bars up repeats two such parrots side by side, so it says the words of four of them 1, 1 + 2 = 3, 2 + 1 = 3 and 1 times. In the same way the top says the words of all five 1, 1 + 3 = 4, 3 + 3 = 6, 3 + 1 = 4 and 1 times. So the top says 13 once, 8 six times, 7 four times and 11 once: 13 + 48 + 28 + 11 = 100 words. The other 160 − 100 = 60 words are four times the number we want. 60 ÷ 4 = 15. Check, bar by bar: 28, 23, 15, 18, then 51, 38, 33, then 89, 71, then 160. The number is 15."
+  - picture: pictures/number-puzzles-parrots-that-repeat-solution.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 13, 15 on yellow, 8, 7, 11. The 2nd row from the bottom: 28, 23, 15, 18. The 3rd row from the bottom: 51, 38, 33. The 4th row from the bottom: 89, 71. The top brick: 160."
+    width: 424
+    height: 254
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 4

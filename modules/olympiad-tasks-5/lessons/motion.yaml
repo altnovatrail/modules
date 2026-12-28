@@ -1,0 +1,353 @@
+# The lesson of the topic motion of grade 5, written by hand in the form of grade 4's: the Riddle on a
+# walker and a runner who sets off an hour later, the Key on a lorry and a car two hours behind it,
+# the Fork on a bus and a tractor towards each other, all of the widget kind moves in its mode of a
+# road, the four tasks of On your own, then Recognize over cards of tasks and the Box on the Riddle's
+# two again. The step it adds is that one of the two sets off later, so the child watches the gap: how
+# large it is once both are on the way, and what one hour does to it. The time of the meeting is asked
+# before the run to the end, for the log writes it beside the gap of 0. The program judges a run by
+# the widget's state at Check, the first of them by a goal of the step's own, and the answers of the
+# other steps by the option picked in the tutor's panel, some of which run the road, with no AI; the
+# pen is the child's own and nothing reads it. The Riddle's scene has no goal, for nothing judges a
+# guess. The log keeps two lines, for a third would make the panel too tall for a phone. The scenes are
+# those of the lesson among the vectors of the kind moves in the release of widgets the module pins,
+# and modules' gate proves each key by the kind solver.
+id: motion
+title: Towards and after
+skills: [motion]
+class: close-the-gap
+technique: close-the-gap
+for_adult:
+  idea: "Don’t watch the two, watch the gap between them. While one is alone on the road, the gap changes by what that one goes. When both are on the way, it changes by the difference if one follows the other, and by the sum if they go towards each other. So find the gap at the moment the second one sets off, and count the hours from that moment."
+  drawing:
+    text: "Draw the road and mark both at the moment the second one sets off. Write the gap between them, and after it the gap after each hour, until it is 0. For the lorry and the car of the lesson: 8:00: 120 km → 90 → 60 → 30 → 0: 12:00."
+  ask:
+    - "Who is alone on the road at first?"
+    - "How large is the gap when the second one sets off?"
+    - "What does the next hour do to the gap?"
+    - "From which moment do you count these hours?"
+  mistakes:
+    - mistake: Adds the two when one follows the other
+      say: “Does the first one come nearer or go away?”
+    - mistake: Lets the first one stand still
+      say: “What does the lorry do in that hour?”
+    - mistake: Counts the hours from the first start
+      say: “Who was on the way then?”
+    - mistake: Takes the whole road for the gap
+      say: “How large is it when both are on the way?”
+  avoid:
+    - give a formula with “add” or “take away”
+    - work out each one’s place for the child, hour by hour
+    - say the answer
+  game: "Lay a row of 20 buttons as a road. One toy goes 1 button a turn. After 4 turns a second toy starts from the same end, 3 buttons a turn. Guess first after how many turns it catches up, then play. What if they start from the two ends?"
+  praise: The way, not the answer — “You asked first how large the gap was at 8:00.”
+segments:
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            road:
+              length: 24
+              unit: km
+              movers:
+                - {id: walker, picture: boy, name: Walker, at: 0, speed: 6, goes: right}
+                - {id: runner, picture: girl, name: Runner, at: 0, speed: 12, goes: right, waits: 1}
+            box: [1, 2, 3, 6]
+        key:
+          scene:
+            road:
+              length: 420
+              unit: km
+              clock: 6
+              gap: true
+              movers:
+                - {id: lorry, picture: lorry, at: 0, speed: 60, goes: right}
+                - {id: car, picture: car, at: 0, speed: 90, goes: right, waits: 2}
+            moves: [minute]
+            log: 1
+            goal: {meet: true}
+          key: 6
+        fork:
+          scene:
+            road:
+              length: 480
+              unit: km
+              clock: 8
+              gap: true
+              movers:
+                - {id: bus, picture: bus, at: 0, speed: 80, goes: right}
+                - {id: tractor, picture: tractor, at: 480, speed: 40, goes: left, waits: 3}
+            moves: [minute]
+            log: 1
+            goal: {meet: true}
+          key: 5
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A walker sets off and goes 6 km in an hour. One hour later a runner follows from the same place, 12 km in an hour. How many hours does the runner run to catch up?"
+            instruction: "Tap your guess in the row."
+            lines: ["The walker left a whole hour earlier! How many hours does the runner need? Just guess — there is no score for this one."]
+            leading_question: "Where is the walker when the runner sets off?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: [mover-walker]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "A lorry leaves at 6:00 and goes 60 km in an hour. At 8:00 a car follows from the same place, 90 km in an hour. When does it catch up?"
+            instruction: "Run the hours until the car sets off."
+            lines: ["At first the lorry is alone on the road. Run the hours until the car sets off, and watch the gap between them."]
+            leading_question: "When does the car set off? The table shows what time it is now."
+            praise: "It is 8:00, and the lorry is 120 km ahead: 2 hours of 60 km."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [mover-car]}}
+            state:
+              goal: {apart: {at: 2}}
+              key: 120
+              state: {minute: 2}
+              wrong:
+                - {state: {minute: 0}, text: "Tap the button “+1 hour”: one tap is one hour."}
+                - {state: {minute: 1}, text: "It is 7:00. The car sets off at 8:00: one hour more."}
+              otherwise: "That is too late: the car is on its way already. Go back to 8:00 with Undo."
+          - stage: key
+            role: try
+            statement:
+              - text: "A lorry leaves at 6:00 and goes 60 km in an hour. At 8:00 a car follows from the same place, 90 km in an hour. When does it catch up?"
+            instruction: "Tap what the next hour does to the gap."
+            lines: ["It is 8:00, and now both are on the way. What will the next hour do to the gap?"]
+            leading_question: "How far does the car go? And the lorry?"
+            view: {scene: key, moves: [{minute: 2}]}
+            hint: {handle: highlight, arguments: {parts: [mover-lorry, mover-car]}}
+            fork:
+              options:
+                - text: "60 km more"
+                  feedback: "That was while the car stood still. Now it goes too."
+                - text: "30 km less"
+                  move: {minute: 1}
+                  right: true
+                  feedback: "Yes! The car comes 90 km nearer, and the lorry goes 60 km away: 90 − 60 = 30."
+                - text: "90 km less"
+                  feedback: "That is the car alone. The lorry does not wait: it goes on."
+                - text: "150 km less"
+                  trap: true
+                  feedback: "They go the same way! You add 90 and 60 when two go towards each other."
+          - stage: key
+            role: try
+            statement:
+              - text: "A lorry leaves at 6:00 and goes 60 km in an hour. At 8:00 a car follows from the same place, 90 km in an hour. When does it catch up?"
+            instruction: "Tap the hours the car needs in all."
+            lines: ["At 8:00 the gap was 120 km, and each hour it gets 30 km less. How many hours does the car need in all?"]
+            leading_question: "After one hour 90 km are left. And after two?"
+            view: {scene: key, moves: [{minute: 3}]}
+            hint: {handle: highlight, arguments: {parts: [log.0.gap, log.1.gap]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "In 2 hours the gap gets 60 km less. 60 km are still left."
+                - text: "3"
+                  feedback: "After 3 hours 30 km are still left. One hour more!"
+                - text: "4"
+                  right: true
+                  feedback: "Yes! 120, 90, 60, 30, 0: that is 4 times 30."
+                - text: "6"
+                  feedback: "That is how long the lorry goes. The car sets off 2 hours later."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A lorry leaves at 6:00 and goes 60 km in an hour. At 8:00 a car follows from the same place, 90 km in an hour. When does it catch up?"
+            instruction: "Tap the time when it catches up."
+            lines: ["The car needs 4 hours. At what time does it catch up?"]
+            leading_question: "When does the first of these 4 hours begin?"
+            view: {scene: key, moves: [{minute: 3}]}
+            hint: {handle: highlight, arguments: {parts: [log.0]}}
+            fork:
+              options:
+                - text: "10:00"
+                  trap: true
+                  feedback: "That is 4 hours from 6:00. But at 6:00 the car was not on its way yet."
+                - text: "12:00"
+                  right: true
+                  feedback: "Yes! The 4 hours begin at 8:00, when the car sets off."
+                - text: "13:00"
+                  feedback: "That is 4 hours from 9:00. By then the car has been going for an hour."
+          - stage: key
+            role: record
+            statement:
+              - text: "A lorry leaves at 6:00 and goes 60 km in an hour. At 8:00 a car follows from the same place, 90 km in an hour. When does it catch up?"
+            instruction: "Run the hours until the gap is 0."
+            lines: ["In your notebook it is three short lines: 2 × 60 = 120, 90 − 60 = 30, 120 ÷ 30 = 4. Now run the hours and see."]
+            leading_question: "Watch the number between the two. When is it 0?"
+            praise: "Together at 12:00! From 8:00 on the gap was 120, 90, 60, 30, 0."
+            view: {scene: key, moves: [{minute: 3}]}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            state:
+              state: {minute: 6}
+              wrong:
+                - {state: {minute: 3}, text: "Tap the button “+1 hour”: one tap is one hour."}
+                - {state: {minute: 4}, text: "It is 10:00, and there are 60 km between them. Run on."}
+                - {state: {minute: 5}, text: "It is 11:00, and there are 30 km between them. One hour more."}
+              otherwise: "The car is not there yet. Run on until the gap is 0."
+          - stage: fork
+            statement:
+              - text: "A road is 480 km long. At 8:00 a bus leaves one end, 80 km in an hour. At 11:00 a tractor leaves the other, 40 km in an hour. When do they meet?"
+            instruction: "Tap the time, and look at the road."
+            lines: ["Now two go towards each other, and one of them starts later. At what time do they meet? Choose, and watch."]
+            leading_question: "Let the bus go alone first. How large is the gap at 11:00?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [mover-bus]}}
+            fork:
+              options:
+                - text: "12:00"
+                  move: {minute: 4}
+                  feedback: "Look: at 12:00 there are still 120 km between them. Until 11:00 the bus was alone."
+                - text: "13:00"
+                  move: {minute: 5}
+                  right: true
+                  feedback: "Yes! At 11:00 the gap was 240 km. Both together take 120 km off it each hour: 2 hours."
+                - text: "15:00"
+                  move: {minute: 3}
+                  trap: true
+                  feedback: "That shares out all 480 km from 11:00 on. But look: at 11:00 only 240 km are left."
+                - text: "17:00"
+                  move: {minute: 4}
+                  feedback: "That takes 40 km off each hour. But look: from 11:00 to 12:00 the gap gets 120 km less."
+          - stage: fork
+            statement:
+              - text: "A road is 480 km long. At 8:00 a bus leaves one end, 80 km in an hour. At 11:00 a tractor leaves the other, 40 km in an hour. When do they meet?"
+            instruction: "Before 11:00: how much less each hour?"
+            lines: ["The gap did not change by the same all the time. By how many km did it get smaller each hour before 11:00?"]
+            leading_question: "Who was on the road before 11:00?"
+            view: {scene: fork, moves: [{minute: 5}]}
+            hint: {handle: highlight, arguments: {parts: [mover-bus]}}
+            fork:
+              options:
+                - text: "40"
+                  feedback: "That is the tractor. Before 11:00 it was not on its way yet."
+                - text: "80"
+                  right: true
+                  feedback: "Yes! First 80 km less each hour, for the bus was alone. Then 120 km, both together."
+                - text: "120"
+                  feedback: "That is both together, after 11:00. Before that the bus was alone."
+  - task: motion-moves-hat-left-at-home
+  - task: motion-moves-elephant-and-camel-carry-tents
+  - task: motion-moves-filming-the-old-bus
+  - task: motion-moves-how-long-is-the-goods-train
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: gap, label: "Towards and after"}, {id: work, label: "Working together"}, {id: clocks, label: "Two wrong clocks"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "One tap fills a tub in 6 minutes, another in 12. How long do both need together?", signs: {class: work}}
+                  - {id: th1, text: "A boat leaves at 9:00, 10 km in an hour. A ship follows at 11:00, 30 km in an hour. When does it catch up?", signs: {class: gap}}
+                  - {id: th2, text: "A right clock shows 12:00, a wrong one 12:20. It gains 5 minutes each hour. When was it right?", signs: {class: clocks}}
+                  - {id: th3, text: "A path is 26 km long. Ada starts at one end, 5 km in an hour. 2 hours later Ben starts at the other, 3 km in an hour. When do they meet?", signs: {class: gap}}
+            goal: {signs: {sign: class, is: gap}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both. No need to solve them."
+            lines: ["Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."]
+            leading_question: "In which tasks are two on the move?"
+            praise: "Yes! In both, one goes alone at first. How large is the gap when the second one sets off?"
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There nobody goes along a road: two taps do one job. It is “Working together”."}
+                - {place: th2, mark: loop, text: "There nobody goes along a road: a clock runs ahead. It is “Two wrong clocks”."}
+                - {place: th1, mark: none, text: "There are two such tasks. Look for one more where two are on the move."}
+                - {place: th3, mark: none, text: "There are two such tasks. Look for one more where two are on the move."}
+              otherwise: "Look for two on the move, and one of them starts later."
+  - interactive:
+      kind: moves
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            road:
+              length: 24
+              unit: km
+              gap: true
+              movers:
+                - {id: walker, picture: boy, name: Walker, at: 0, speed: 6, goes: right}
+                - {id: runner, picture: girl, name: Runner, at: 0, speed: 12, goes: right, waits: 1}
+            moves: [minute]
+            log: 1
+            goal: {meet: true}
+          key: 2
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A walker sets off and goes 6 km in an hour. One hour later a runner follows from the same place, 12 km in an hour. How many hours does the runner run to catch up?"
+            instruction: "Tap how many km ahead the walker is."
+            lines: ["The runner from the riddle! How many km ahead is the walker when the runner sets off?"]
+            leading_question: "The walker goes alone for one hour. How far is that?"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [mover-walker]}}
+            fork:
+              options:
+                - text: "0"
+                  trap: true
+                  feedback: "That was at the start. But the runner sets off an hour later."
+                - text: "6"
+                  move: {minute: 1}
+                  right: true
+                  feedback: "Yes! One hour alone makes a gap of 6 km."
+                - text: "12"
+                  feedback: "That is how far the runner goes in an hour. But who goes in the first hour?"
+          - stage: box
+            statement:
+              - text: "A walker sets off and goes 6 km in an hour. One hour later a runner follows from the same place, 12 km in an hour. How many hours does the runner run to catch up?"
+            instruction: "Tap how many hours the runner runs."
+            lines: ["The gap is 6 km, and now both go. How many hours does the runner need to catch up?"]
+            leading_question: "How much nearer does the runner come in one hour?"
+            view: {scene: box, moves: [{minute: 1}]}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            fork:
+              options:
+                - text: "1"
+                  move: {minute: 1}
+                  right: true
+                  feedback: "Yes! 12 − 6 = 6: one hour takes all 6 km off the gap."
+                - text: "2"
+                  trap: true
+                  feedback: "That is how long the walker goes. The runner sets off one hour later."
+                - text: "6"
+                  feedback: "Those are the km between them. How much less is it after an hour?"
+          - stage: box
+            statement:
+              - text: "A walker sets off and goes 6 km in an hour. One hour later a runner follows from the same place, 12 km in an hour. How many hours does the runner run to catch up?"
+            instruction: "Choose why in the tutor’s panel."
+            lines: ["Why 1? Tell your grown-up — or choose the reason."]
+            leading_question: "What does one hour do to the gap when both go?"
+            view: {scene: box, moves: [{minute: 2}]}
+            hint: {handle: highlight, arguments: {parts: [gap]}}
+            fork:
+              options:
+                - text: "Both go now, so you add 12 and 6"
+                  feedback: "They go the same way, so one goes away from the other. Do you add then?"
+                - text: "The gap is 6 km, and an hour makes it 6 km less"
+                  right: true
+                  feedback: "That’s it — look at the gap when both are on the way, and at what one hour does to it."
+                - text: "The walker stops and waits"
+                  feedback: "The walker goes on all the time: 6 km more in that hour too."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it — look at the gap when both are on the way, and at what one hour does to it."

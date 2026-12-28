@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-music-room-no-windows
+statement:
+  - text: "A band plays all day in a room with no windows. The clock over the door gains 7 minutes each hour, and the clock on the piano gains 2. Both were set right early in the morning, at the same moment. Now it is the afternoon. The door clock shows 3:26, and the piano clock shows 2:46. What is the real time?"
+givens:
+  - The door clock gains 7 minutes each hour
+  - The piano clock gains 2 minutes each hour
+  - "The door clock shows 3:26 now"
+  - "The piano clock shows 2:46 now"
+unknown: The real time in the afternoon.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2:46"
+          - "3:02"
+          - "2:44"
+          - "2:30"
+          - "6:30"
+        check:
+          kind: choice
+          key: "2:30"
+          trap_values:
+            - value: "2:46"
+              trap: one-mover-only
+              text: The piano clock is not right either.
+            - value: "3:02"
+              trap: reversed-relation
+              text: The piano clock is ahead, not behind.
+            - value: "2:44"
+              trap: drift-once
+              text: The piano clock gains this in each hour.
+            - value: "6:30"
+              trap: now-for-then
+              text: Find the time now, not in the morning.
+    simpler_case: "Two toy watches were set right at the same moment. One gains 5 minutes each hour, and the other gains 1. Now they show 3:15 and 3:03. What is the real time?"
+leading_question: Which of the two clocks is nearer to the real time?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "2:30"
+  - half past 2
+  - half past two
+  - "8 hours"
+  - eight hours
+  - "16 minutes fast"
+solution:
+  - text: "Both clocks run ahead, the door clock faster. So they come 7 − 2 = 5 minutes further apart each hour. From 2:46 to 3:26 it is 40 minutes. 40 ÷ 5 = 8, so 8 hours have gone since the morning. In 8 hours the piano clock has gained 8 × 2 = 16 minutes. 16 minutes before 2:46 it is 2:30. Check: the door clock has gained 8 × 7 = 56 minutes, and 56 minutes after 2:30 it is 3:26. The real time is 2:30."
+  - picture: pictures/clocks-music-room-no-windows-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 6, the hour hand is halfway between 2 and 3. Clock Piano: the minute hand points between 9 and 10, at minute 46, the hour hand is between 2 and 3. Clock Door: the minute hand points between 5 and 6, at minute 26, the hour hand is between 3 and 4."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

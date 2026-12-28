@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-knight-brings-a-key
+statement:
+  - text: In chess, a knight jumps two squares along a row or a column and then one square to the side. This knight has to bring a key to square B. It may take any way it likes, and it may land on a square more than once. Its last jump ends on square B. Which of these can be the number of its jumps?
+  - picture: pictures/alternation-knight-brings-a-key.png
+    alt: "A board of 4 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 4 from the bottom; a cell is named by its column and its row, as b3. On the board stands a black knight on e1. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. Cell e4 is marked B."
+    width: 326
+    height: 272
+unknown: Which number of jumps can bring the knight to square B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - jump
+            - jumps
+          trap_values:
+            - value: "3"
+              trap: ignored-condition
+              text: Does each jump follow the knight's rule?
+            - value: "4"
+              trap: odd-for-even
+              text: What colour is the square after four jumps?
+            - value: "8"
+              trap: odd-for-even
+              text: Compare the colours of the two squares.
+            - value: "10"
+              trap: off-by-one
+              text: Count the jumps again, one by one.
+    simpler_case: "A tram goes to and fro on one straight line. It stops at a mill, then at a lake, then at a wood. Each ride takes Omid to the next stop, one way or the other. He starts at the mill, and in the end he is at the wood. Which number of rides can it be: 1, 5 or 6?"
+leading_question: From which squares can the knight jump straight to square B?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - eleven
+  - "11 jumps"
+  - number of jumps is odd
+solution:
+  - text: "Each jump takes the knight from a grey square to a white one, or from a white one to a grey one. It starts on grey, and square B is white. So the number of jumps is odd, and 4, 8 and 10 cannot be. Now look at 3 jumps. The first jump can go to two squares only. The last jump into B can come from two squares only. These four squares make a block of two by two in the middle of the board. A knight cannot jump from one square of such a block to another. So the second jump cannot be done, and 3 cannot be. The picture shows a way with 5 jumps. If the knight then jumps away and back 3 times, that is 6 jumps more, and 5 + 6 = 11. It can be 11 jumps."
+  - picture: pictures/alternation-knight-brings-a-key-solution.png
+    alt: "A board of 4 rows and 5 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to e from the left, and its rows numbered 1 to 4 from the bottom; a cell is named by its column and its row, as b3. On the board stands a black knight on e4. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. A blue line shows the path the knight came along, move by move: e1, c2, a1, b3, d2, e4, where it stands now; it started on e1, which holds a ring."
+    width: 326
+    height: 272
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 4

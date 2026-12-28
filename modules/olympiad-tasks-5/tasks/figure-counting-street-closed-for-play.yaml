@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-street-closed-for-play
+statement:
+  - text: This is a map of the streets of a small town. Each dot is a crossing. For one day, a part of one street will be closed to cars, so that children can play there. The part goes from one crossing to another crossing of the same street. It may pass other crossings on its way. How many different parts can the town choose from?
+  - picture: pictures/figure-counting-street-closed-for-play.png
+    alt: "A figure of 20 points joined by straight lines; each point is marked with a dot. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A1 (0, 0), A2 (4, 0), A3 (7, 0), A4 (12, 0), A5 (16, 0), B1 (0, 3), B2 (4, 3), B3 (7, 3), B4 (12, 3), B5 (16, 3), C1 (0, 8), C2 (4, 8), C3 (7, 8), C4 (12, 8), C5 (16, 8), D1 (0, 12), D2 (4, 12), D3 (7, 12), D4 (12, 12), D5 (16, 12). The straight lines: from A1 through A2, A3 and A4 to A5; from B1 through B2, B3 and B4 to B5; from C1 through C2, C3 and C4 to C5; from D1 through D2, D3 and D4 to D5; from A1 through B1 and C1 to D1; from A2 through B2 and C2 to D2; from A3 through B3 and C3 to D3; from A4 through B4 and C4 to D4; from A5 through B5 and C5 to D5."
+    width: 487
+    height: 373
+unknown: How many pairs of crossings lie on the same street.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "70"
+          units:
+            - part
+            - parts
+          trap_values:
+            - value: "190"
+              trap: wrong-shape
+              text: Both ends must be on the same street.
+            - value: "31"
+              trap: only-small
+              text: The closed part may pass other crossings.
+            - value: "140"
+              trap: pairs-not-halved
+              text: Each part has two ends. Count it once.
+            - value: "40"
+              trap: missed-case
+              text: Some streets go down the map too.
+    simpler_case: Nadia draws 2 level lines and 3 upright lines that cross them both. She puts a dot on every crossing. She will colour a part of one line, from one dot to another dot. How many different parts can she choose from?
+leading_question: How many crossings are there on a street across the map, and how many on a street down the map?
+techniques:
+  - list-in-order
+  - count-in-order
+leak_phrases:
+  - "70 parts"
+  - seventy parts
+  - seventy
+solution:
+  - text: "A part is made by the two crossings at its ends, as the part from A2 to A5 is. So count the pairs of crossings street by street. 4 streets go across the map, and each has 5 crossings. Each crossing goes with 4 others, and every pair comes twice: 5 × 4 ÷ 2 = 10 pairs. These streets give 4 × 10 = 40 parts. 5 streets go down the map, and each has 4 crossings: 4 × 3 ÷ 2 = 6 pairs. These streets give 5 × 6 = 30 parts. Two streets share one crossing at most, so no part is counted twice. 40 + 30 = 70. The town can choose from 70 parts."
+  - picture: pictures/figure-counting-street-closed-for-play-solution.png
+    alt: "A figure of 20 points joined by straight lines; each point is lettered and marked with a dot. The points, at (x, y) with x to the right and y downward: A1 (0, 0), A2 (4, 0), A3 (7, 0), A4 (12, 0), A5 (16, 0), B1 (0, 3), B2 (4, 3), B3 (7, 3), B4 (12, 3), B5 (16, 3), C1 (0, 8), C2 (4, 8), C3 (7, 8), C4 (12, 8), C5 (16, 8), D1 (0, 12), D2 (4, 12), D3 (7, 12), D4 (12, 12), D5 (16, 12). The straight lines: from A1 through A2, A3 and A4 to A5; from B1 through B2, B3 and B4 to B5; from C1 through C2, C3 and C4 to C5; from D1 through D2, D3 and D4 to D5; from A1 through B1 and C1 to D1; from A2 through B2 and C2 to D2; from A3 through B3 and C3 to D3; from A4 through B4 and C4 to D4; from A5 through B5 and C5 to D5."
+    width: 550
+    height: 414
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 3

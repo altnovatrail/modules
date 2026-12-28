@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-greenhouse-at-school
+statement:
+  - text: A school opened its new greenhouse on Friday 25 September. The children had drawn the first plan of it on 25 February of the same year. That year was not a leap year. On which day of the week did they draw the plan?
+givens:
+  - the greenhouse was opened on Friday 25 September
+  - the plan was drawn on 25 February of the same year
+  - the year was not a leap year
+unknown: The day of the week of 25 February.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Tuesday
+          - Sunday
+          - Friday
+          - Thursday
+          - Wednesday
+        check:
+          kind: choice
+          key: Wednesday
+          trap_values:
+            - value: Tuesday
+              trap: leap-day-forgotten
+              text: This February has no extra day.
+            - value: Sunday
+              trap: ignored-condition
+              text: The plan came before the opening.
+            - value: Friday
+              trap: month-length
+              text: Not all these months are equally long.
+            - value: Thursday
+              trap: off-by-one
+              text: Add up the days past whole weeks again.
+    simpler_case: Pita's cat had kittens on Thursday 14 June. The cat had come to her on 14 April of the same year. On which day of the week had it come?
+leading_question: Which months from February to August are longer than four whole weeks?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - a Wednesday
+  - on Wednesday
+solution:
+  - text: "Whole weeks do not change the day of the week, so take from each month only the days past 4 weeks. February has none, for it has 28 days. March has 3, April 2, May 3, June 2, July 3 and August 3. Together that is 3 + 2 + 3 + 2 + 3 + 3 = 16 days, two weeks and 2 days. So go back 2 days from Friday. The children drew the plan on a Wednesday."
+  - picture: pictures/remainders-greenhouse-at-school-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: February, 25, Wednesday. Sheet 2: September, 25, Friday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 3

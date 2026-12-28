@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-frogs-that-play-catch
+statement:
+  - text: In a wide river 40 stones lie in one straight row. Frogs hop onto the stones, never two onto the same stone. Two frogs can play catch only if exactly 3 stones lie between them. It does not matter whether frogs sit on these 3 stones. What is the smallest number of frogs that makes it sure that some two of them can play catch?
+givens:
+  - There are 40 stones in a row.
+  - At most one frog sits on a stone.
+  - Two frogs play catch if exactly 3 stones lie between them.
+unknown: The smallest number of frogs that makes a game of catch sure.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "21"
+          units:
+            - frog
+            - frogs
+          trap_values:
+            - value: "5"
+              trap: lucky-case
+              text: The next frog may hop much farther.
+            - value: "20"
+              trap: stopped-early
+              text: Is there a way with no such two?
+            - value: "22"
+              trap: off-by-one
+              text: Count the stones between two frogs again.
+            - value: "40"
+              trap: number-from-text
+              text: Must there be a frog on every stone?
+    simpler_case: Twelve chairs stand in a row. Cats jump onto them, never two onto one chair. What is the smallest number of cats that makes it sure that two of them sit on chairs next to each other?
+leading_question: A frog sits on the first stone. On which stone must another frog sit to play catch with it?
+techniques:
+  - worst-case
+  - boxes-evenly
+  - draw
+leak_phrases:
+  - "21 frogs"
+  - twenty-one
+  - "20 frogs"
+solution:
+  - text: "Number the stones from 1 to 40. A frog on stone 1 can play with a frog on stone 5, because stones 2, 3 and 4 lie between them. So look at the first 8 stones in twos: 1 and 5, 2 and 6, 3 and 7, 4 and 8. The next 8 stones go in the same way, and so on. There are 40 ÷ 8 = 5 such parts with 4 twos in each, so 5 × 4 = 20 twos, and every stone is in exactly one. If 21 frogs come, some two of them sit on the stones of one two, and they can play. Are 20 frogs enough? No: they can sit on the first 4 stones of each part. The picture shows two of the parts. Two frogs of one part have at most 2 stones between them, and frogs of different parts at least 4. So 21 frogs are the smallest number."
+  - picture: pictures/sure-to-get-frogs-that-play-catch-solution.png
+    alt: "4 groups, from left to right: group 1–4 with 4 frogs, in 2 rows of 2; group 5–8 with 4 rocks, in 2 rows of 2; group 9–12 with 4 frogs, in 2 rows of 2; group 13–16 with 4 rocks, in 2 rows of 2."
+    width: 462
+    height: 154
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 5

@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-clockmaker-will-not-tell
+statement:
+  - text: "Sami stops at a shop window with a red, a blue and a green clock. \"None of my clocks is right,\" says the clockmaker. \"They are wrong by 10, 20 and 35 minutes. Each may be fast or slow. Which is wrong by how much is my secret!\" The picture shows the clocks at this moment. What is the real time?"
+  - picture: pictures/clocks-clockmaker-will-not-tell.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Red: the minute hand points at 2, the hour hand is between 11 and 12. Clock Blue: the minute hand points at 5, the hour hand is between 11 and 12. Clock Green: the minute hand points at 12, the hour hand points at 11."
+    width: 376
+    height: 454
+givens:
+  - The clocks are wrong by 10, 20 and 35 minutes
+  - Each clock may be fast or slow
+unknown: The real time when the three clocks look like this.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "11:35"
+          - "11:00"
+          - "11:15"
+          - "10:50"
+          - "11:50"
+        check:
+          kind: choice
+          key: "10:50"
+          trap_values:
+            - value: "11:35"
+              trap: reversed-relation
+              text: Check this time against the red clock too.
+            - value: "11:00"
+              trap: one-mover-only
+              text: None of the three clocks is right.
+            - value: "11:15"
+              trap: reversed-relation
+              text: Check this time against the green clock too.
+            - value: "11:50"
+              trap: past-sixty
+              text: Back past the whole hour, the hour changes.
+    simpler_case: "Three toy clocks show 4:00, 4:05 and 4:15 at the same moment. They are wrong by 5, 10 and 20 minutes, but nobody knows which clock by how much. Each may be fast or slow. What is the real time?"
+leading_question: How many minutes lie between the clock that shows the earliest time and the one that shows the latest?
+techniques:
+  - work-backwards
+leak_phrases:
+  - "10:50"
+  - "10 to 11"
+  - ten to eleven
+  - all three are fast
+  - "10 minutes fast"
+solution:
+  - text: "The green clock shows 11:00 and the blue clock shows 11:25. They are the furthest apart, by 25 minutes. If the real time lay between them, two of the errors would make 25 together. But even the two smallest make 10 + 20 = 30. So the real time is not between them: all three clocks are slow, or all three are fast. If all were slow, the blue clock would be 10 minutes slow, and it would be 11:35. Then the red clock, at 11:10, would be 25 minutes slow, and no clock is. So all are fast, and the green clock is 10 minutes fast. 10 minutes before 11:00 it is 10:50. Check: the red clock is 20 minutes fast, and the blue clock is 35 minutes fast. The real time is 10:50."
+  - picture: pictures/clocks-clockmaker-will-not-tell-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Real: the minute hand points at 10, the hour hand is between 10 and 11. Clock Green: the minute hand points at 12, the hour hand points at 11. Clock Red: the minute hand points at 2, the hour hand is between 11 and 12. Clock Blue: the minute hand points at 5, the hour hand is between 11 and 12."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 2

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.tasks.json:
+# edit the source and build again, never this file.
+id: clever-counting-pages-read-day-by-day
+statement:
+  - text: Kenji reads a thick book. He reads 11 pages on the first day, 15 on the second, 19 on the third and 23 on the fourth. Every day he reads 4 pages more than the day before. On the last day he reads 67 pages, and the book is finished. How many pages does the book have?
+givens:
+  - Kenji reads 11 pages on the first day.
+  - Every day he reads 4 pages more.
+  - On the last day he reads 67 pages.
+unknown: How many pages the book has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "585"
+          units:
+            - page
+            - pages
+          trap_values:
+            - value: "518"
+              trap: off-by-one
+              text: Did you count the last day too?
+            - value: "1170"
+              trap: wrong-operation
+              text: Count the pairs of days, not the days.
+            - value: "546"
+              trap: middle-unpaired
+              text: One day in the middle has no partner.
+            - value: "624"
+              trap: middle-unpaired
+              text: Does every day really have a partner?
+    simpler_case: The lowest shelf in a cellar holds 4 jars. Each shelf above it holds 3 jars more than the shelf below. The top shelf holds 16 jars. How many jars are there on all the shelves?
+leading_question: On how many days does Kenji read?
+techniques:
+  - pair-the-ends
+leak_phrases:
+  - "585 pages"
+  - five hundred and eighty-five
+solution:
+  - text: "First count the days. From 11 to 67 is 56, and 56 ÷ 4 = 14 steps, so Kenji reads for 15 days. The first and the last day make 11 + 67 = 78 pages. The second day and the last but one make 15 + 63 = 78 too. The 15 days make 7 such pairs, and day 8 in the middle stays alone. On day 8 he reads 11 + 7 × 4 = 39 pages. The pairs give 7 × 78 = 546, and 546 + 39 = 585. The book has 585 pages."
+  - picture: pictures/clever-counting-pages-read-day-by-day-solution.png
+    alt: "4 things in a row, from left to right: a card \"11\", a card \"15\", a card \"19\", a card \"23\"."
+    width: 286
+    height: 76
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 3

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-bridge-traffic-fourth
+statement:
+  - text: A bus, a car, a lorry, a scooter and a tractor cross a narrow bridge to a castle, one behind another. The car is right in front of the lorry. The bus is somewhere in front of the lorry. The scooter is somewhere behind the lorry. The tractor is right behind the scooter. Which of them is fourth on the bridge?
+givens:
+  - The car is right in front of the lorry
+  - The bus is somewhere in front of the lorry
+  - The scooter is somewhere behind the lorry
+  - The tractor is right behind the scooter
+unknown: What is fourth on the bridge, counting from the front.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bus
+          - Car
+          - Lorry
+          - Tractor
+          - Scooter
+        check:
+          kind: choice
+          key: Scooter
+          trap_values:
+            - value: Bus
+              trap: one-clue-only
+              text: Is the bus in front of the car?
+            - value: Car
+              trap: wrong-end
+              text: Count the places from the front.
+            - value: Lorry
+              trap: answered-other-question
+              text: How many are in front of the lorry?
+            - value: Tractor
+              trap: reversed-relation
+              text: Which comes first, the scooter or the tractor?
+    simpler_case: Ana, Bo, Cy and Di go through a gate, one after another. Bo goes right before Cy. Ana goes somewhere before Bo. Di goes somewhere after Cy. Who goes third?
+leading_question: Which of the five is named in three of the clues?
+techniques:
+  - chain
+leak_phrases:
+  - the scooter is fourth
+  - the scooter is the fourth
+  - the scooter is right behind the lorry
+  - the scooter is next after the lorry
+solution:
+  - text: "Write the car and the lorry together: car, lorry. The bus is somewhere in front of the lorry. Nothing is between the car and the lorry, so the bus is in front of the car: bus, car, lorry. The scooter is behind the lorry, and the tractor is right behind the scooter. So the whole line is bus, car, lorry, scooter, tractor. The fourth is the scooter."
+  - picture: pictures/ordering-bridge-traffic-fourth-solution.png
+    alt: "6 things in a row, from left to right: a castle, a bus, a car, a lorry, a scooter, a tractor."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 1

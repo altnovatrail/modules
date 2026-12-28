@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-tubes-between-hamster-houses
+statement:
+  - text: The circles are houses for hamsters, and the lines show where a tube can join two houses. The number on a line is the price of that tube in coins. The hamsters want to run from every house to every other. They may run through other houses on the way. How many coins do the tubes cost at least?
+  - picture: pictures/paths-tubes-between-hamster-houses.png
+    alt: "7 points: A, B, C, D, E, F and G. 12 lines: between A and B, marked 7; between A and C, marked 13; between A and D, marked 6; between B and D, marked 2; between B and E, marked 4; between C and F, marked 5; between C and D, marked 10; between D and E, marked 3; between D and F, marked 9; between D and G, marked 11; between E and G, marked 12; between F and G, marked 8."
+    width: 418
+    height: 320
+unknown: The lowest price of tubes that join all the houses.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "33"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "24"
+              trap: stopped-early
+              text: Can the hamsters get from A to F?
+            - value: "34"
+              trap: first-found-not-best
+              text: Compare the tubes that end at D.
+            - value: "43"
+              trap: first-found-not-best
+              text: Must the tubes make one long line?
+            - value: "90"
+              trap: ignored-condition
+              text: Do the hamsters need every tube?
+    simpler_case: A goose wants paths between a pond, a barn, a well and a tree. To dig a path takes 1 hour from pond to barn, 2 hours from barn to well, 3 hours from pond to well, 5 hours from well to tree and 6 hours from pond to tree. The goose must be able to walk from each place to every other. How many hours of digging are needed at least?
+leading_question: Look at the three cheapest tubes. Does each of them bring in a new house?
+techniques:
+  - mark-off
+  - draw
+leak_phrases:
+  - "33 coins"
+  - thirty-three
+solution:
+  - text: "Take the cheapest tubes first, and leave out a tube if its two houses are joined already. B–D costs 2 and D–E costs 3. B–E would cost 4, but B and E are joined past D. C–F costs 5 and A–D costs 6. A–B would cost 7, but A and B are joined past D. F–G costs 8. Now there are two groups: A, B, D, E and C, F, G. The cheapest tube from one group to the other is D–F with 9. Now all the houses are joined. Each tube that was left out would close a ring, and it is the dearest tube of that ring. So nothing can be saved. 2 + 3 + 5 + 6 + 8 + 9 = 33. The tubes cost 33 coins at least."
+  - picture: pictures/paths-tubes-between-hamster-houses-solution.png
+    alt: "7 points: A, B, C, D, E, F and G. 12 lines: between A and B, marked 7; between A and C, marked 13; between A and D, marked 6; between B and D, marked 2; between B and E, marked 4; between C and F, marked 5; between C and D, marked 10; between D and E, marked 3; between D and F, marked 9; between D and G, marked 11; between E and G, marked 12; between F and G, marked 8. Highlighted, the edges between A and D, B and D, C and F, D and E, D and F, and F and G."
+    width: 418
+    height: 320
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 3

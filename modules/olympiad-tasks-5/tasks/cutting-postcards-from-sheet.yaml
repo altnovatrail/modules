@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/cutting.tasks.json:
+# edit the source and build again, never this file.
+id: cutting-postcards-from-sheet
+statement:
+  - text: Milo cuts postcards like the green one out of this large sheet of card, always along the lines. A postcard may be turned round on the sheet. The rest of the sheet goes into the box for scraps. What is the largest number of postcards he can cut out?
+  - picture: pictures/cutting-postcards-from-sheet.png
+    alt: "1 piece cut from squared paper, drawn apart in a row. Piece 1: green, a 2 by 3 rectangle of 6 squares (2 rows of 3). Below them, a board to cover: a 5 by 7 rectangle of 35 squares (5 rows of 7)."
+    width: 276
+    height: 317
+unknown: The largest number of postcards that fit on the sheet.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - postcard
+            - postcards
+          trap_values:
+            - value: "3"
+              trap: turned-is-different
+              text: Could some postcards lie the other way?
+            - value: "4"
+              trap: turned-is-different
+              text: Turn a postcard. Does one more fit?
+            - value: "6"
+              trap: squares-not-counted
+              text: Count the squares that so many would take.
+            - value: "35"
+              trap: squares-not-counted
+              text: One postcard takes more than one square.
+    simpler_case: A tray has 3 rows of 5 squares. Lina puts biscuits on it, and each long biscuit covers 2 squares side by side. No biscuit lies on another. What is the largest number of biscuits she can put on the tray?
+leading_question: How many squares of the sheet does one postcard take?
+techniques:
+  - count-in-order
+  - draw
+leak_phrases:
+  - five postcards
+  - "5 postcards"
+solution:
+  - text: "The sheet has 5 rows of 7 squares, so 35 squares. A postcard takes 6. Five postcards take 30 squares, and six would take 36, so there cannot be more than 5. Try them all lying the same way, as in the picture: 2 side by side and 2 rows of them, so only 4. All standing upright: 3 side by side, but only one row of them, so only 3. Now mix the two ways. Two postcards lie side by side in the top two rows. The other three rows are just high enough for upright ones, and 3 of them fit side by side. That makes 2 + 3 = 5, and only the last column is left over. The largest number is 5 postcards."
+  - picture: pictures/cutting-postcards-from-sheet-solution.png
+    alt: "A rectangle on squared paper of 35 squares, 5 rows of 7, its rows and columns counted from the top left. Cuts may run along the grid lines. A thick line cuts the figure into 6 parts, A to F. Part A: row 1: columns 1 to 3; row 2: columns 1 to 3. Part B: row 1: columns 4 to 6; row 2: columns 4 to 6. Part C: row 3: columns 1 and 2; row 4: columns 1 and 2; row 5: columns 1 and 2. Part D: row 3: columns 3 and 4; row 4: columns 3 and 4; row 5: columns 3 and 4. Part E: row 3: columns 5 and 6; row 4: columns 5 and 6; row 5: columns 5 and 6. Part F: row 1: column 7; row 2: column 7; row 3: column 7; row 4: column 7; row 5: column 7."
+    width: 416
+    height: 307
+skills:
+  primary:
+    - cutting
+band: grade-5
+difficulty: 3

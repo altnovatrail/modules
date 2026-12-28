@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.tasks.json:
+# edit the source and build again, never this file.
+id: divisibility-ants-in-equal-lines
+statement:
+  - text: "All the ants of a hill go on a trip. They walk in 99 equal lines, and no ant is left out. The queen has written down the number of ants, but rain has washed away two digits. Now her note says 3★★5. The two hidden digits may be alike or different. How many ants go on the trip?"
+givens:
+  - "The note says 3★★5."
+  - The ants walk in 99 equal lines.
+unknown: The number of ants on the trip.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3465"
+          units:
+            - ant
+            - ants
+          trap_values:
+            - value: "46"
+              trap: answered-other-question
+              text: These are only the hidden digits.
+            - value: "3555"
+              trap: one-clue-only
+              text: Now test every second digit too.
+            - value: "3135"
+              trap: one-clue-only
+              text: Now add up all the digits too.
+            - value: "3645"
+              trap: wrong-part
+              text: Which digits belong to each sum?
+    simpler_case: "Ivo lays tiles in 99 equal rows. The number of tiles is 4★★, and the two stars hide two digits. How many tiles are there?"
+leading_question: What do the two digits that you can see add up to?
+techniques:
+  - add-the-digits
+  - list-in-order
+leak_phrases:
+  - "3465"
+  - three thousand four hundred and sixty-five
+  - "4 and 6"
+solution:
+  - text: "99 = 9 × 11, and only 1 can share both 9 and 11. So the number must pass the test for 9 and the test for 11. For 9, all the digits must add up to 9 or 18, for 27 is too much. 3 + 5 = 8, so the hidden digits add up to 1 or 10. For 11, one sum is 3 and the third digit, and the other is the second digit and 5. The two sums must be equal or 11 apart. If all the digits make 9, the number is 3015 or 3105. 3015 gives 4 and 5, and 3105 gives 3 and 6, so neither fits. If all the digits make 18, the two sums are 9 and 9, for no two whole numbers that make 18 are 11 apart. Then the third digit is 9 − 3 = 6, and the second is 9 − 5 = 4. The number is 3465, and 4 + 6 = 10 is right. 3465 ants go on the trip."
+  - picture: pictures/divisibility-ants-in-equal-lines-solution.png
+    alt: A row of 4 cards, left to right worth 3, 4, 6 and 5. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 4

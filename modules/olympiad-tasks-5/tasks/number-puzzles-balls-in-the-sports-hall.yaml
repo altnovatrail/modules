@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-balls-in-the-sports-hall
+statement:
+  - text: The lockers of a sports hall stand in five rows, like bricks in a wall. A locker above the bottom row holds as many balls as the two lockers right under it together. A few lockers show how many balls they hold. How many balls are in the locker with the question mark?
+  - picture: pictures/number-puzzles-balls-in-the-sports-hall.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: empty, 12, ?, 14, empty. The 2nd row from the bottom: empty, empty, empty, empty. The 3rd row from the bottom: 38, empty, 45. The 4th row from the bottom: empty, empty. The top brick: 171."
+    width: 424
+    height: 254
+unknown: How many balls are in the locker with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "9"
+          units:
+            - ball
+            - balls
+          trap_values:
+            - value: "13"
+              trap: one-clue-only
+              text: Look higher up in the wall too.
+            - value: "18"
+              trap: shared-once
+              text: Those balls go up by two ways.
+            - value: "31"
+              trap: shared-once
+              text: The middle locker of a row counts twice.
+            - value: "44"
+              trap: stopped-early
+              text: That is the locker in the middle row.
+    simpler_case: Six tins stand in three rows like bricks. Each tin above the bottom row holds as many beans as the two tins under it together. The top tin holds 40 beans. In the bottom row, the left tin holds 6 beans and the right tin holds 10. How many beans does the middle tin of the bottom row hold?
+leading_question: Which locker of the middle row shows no number?
+techniques:
+  - work-backwards
+  - all-against-lines
+leak_phrases:
+  - "9 balls"
+  - nine balls
+solution:
+  - text: "Look at the middle row: 38, an empty locker and 45. The two lockers under the top one stand on these three. The left one holds 38 and the empty one. The right one holds the empty one and 45. So the top holds 38, 45 and the empty one twice. 171 − 38 − 45 = 88, and 88 ÷ 2 = 44. The empty locker holds 44 balls. In the same way it stands over three lockers of the bottom row: 12, the question mark and 14. It holds 12, 14 and the question mark twice. 44 − 12 − 14 = 18, and 18 ÷ 2 = 9. Check from the bottom up: 5, 12, 9, 14 and 8, then 17, 21, 23 and 22, then 38, 44 and 45, then 82 and 89, then 171. The locker holds 9 balls."
+  - picture: pictures/number-puzzles-balls-in-the-sports-hall-solution.png
+    alt: "A wall of 15 bricks in 5 rows, from 5 at the bottom to 1 at the top; each brick rests on two bricks of the row below. The bottom row, from left to right: 5, 12, 9 on yellow, 14, 8. The 2nd row from the bottom: 17, 21, 23, 22. The 3rd row from the bottom: 38, 44, 45. The 4th row from the bottom: 82, 89. The top brick: 171."
+    width: 424
+    height: 254
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 4

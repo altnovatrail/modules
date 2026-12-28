@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-show-days-maya-thing
+statement:
+  - text: Kian, Lupe, Maya and Omid each show one thing to their club. One friend comes on each of four days. The things are a cactus, a kite, a lantern and a shell. Lupe's day is just before Kian's day. Omid's day is somewhere before Kian's day. The kite comes on the day just before or just after Kian's day. The cactus comes on the second day. If Maya's day is before Lupe's day, then the lantern comes on the third day. What does Maya show?
+givens:
+  - Lupe's day is just before Kian's day
+  - Omid's day is somewhere before Kian's day
+  - The kite comes on the day just before or just after Kian's day
+  - The cactus comes on the second day
+  - If Maya's day is before Lupe's day, then the lantern comes on the third day
+unknown: The thing that Maya shows.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Lantern
+          - Kite
+          - Cactus
+          - Shell
+          - It cannot be told
+        check:
+          kind: choice
+          key: Kite
+          trap_values:
+            - value: Lantern
+              trap: one-clue-only
+              text: That clue speaks only when Maya comes early.
+            - value: Cactus
+              trap: ignored-condition
+              text: Suppose Maya comes before Lupe. What follows?
+            - value: Shell
+              trap: tables-not-joined
+              text: Which day is left for the kite?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try every order. Does Maya's thing change?
+    simpler_case: Abi, Ben and Cleo come to tea, one after another. Ben comes right after Abi. If Cleo comes before Abi, then Ben comes second. Who comes last?
+leading_question: Which clue is the only one that names Maya?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - Maya shows the kite
+  - Maya shows a kite
+  - the kite is Maya's
+  - the kite comes on the fourth day
+solution:
+  - text: "Suppose Maya's day is before Lupe's day. Lupe's day is just before Kian's day, and Omid comes before Kian, so Omid comes before Lupe too. Then Lupe has the third day and Kian has the fourth. By the clue with \"if\", the lantern comes on the third day. But the kite is just before or just after Kian's day. Nothing comes after the fourth day, so the kite is on the third day too. Two things on one day cannot be. So Maya's day is not before Lupe's day. Kian comes just after Lupe, so Maya comes after Kian. The order is Omid, Lupe, Kian, Maya. Kian has the third day, so the kite comes on the second or the fourth day. The cactus has the second day, so the kite comes on the fourth. The lantern and the shell can go either way for Omid and Kian. Maya shows the kite."
+  - picture: pictures/ordering-show-days-maya-thing-solution.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Kian, Lupe, Maya, Omid. Above the columns of the upper table, from the left: a cactus, a kite, a lantern, a shell. Above the columns of the lower table, from the left: first, second, third, fourth. Kian's row, from the left: in the upper table a cross, a cross, a cross, a tick; in the lower table a cross, a cross, a tick, a cross. Lupe's row, from the left: in the upper table a tick, a cross, a cross, a cross; in the lower table a cross, a tick, a cross, a cross. Maya's row, from the left: in the upper table a cross, a tick, a cross, a cross; in the lower table a cross, a cross, a cross, a tick. Omid's row, from the left: in the upper table a cross, a cross, a tick, a cross; in the lower table a tick, a cross, a cross, a cross."
+    width: 361
+    height: 721
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

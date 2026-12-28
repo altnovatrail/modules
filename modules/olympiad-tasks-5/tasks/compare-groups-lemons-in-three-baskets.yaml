@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/compare-groups.tasks.json:
+# edit the source and build again, never this file.
+id: compare-groups-lemons-in-three-baskets
+statement:
+  - text: The picture shows Ilse's three baskets of lemons at noon. Her last job was to put 9 lemons from basket C into basket A. Earlier in the morning she had taken 4 lemons out of basket A and put them into basket B. She moved no other lemons. How many lemons did basket A hold when she began?
+  - picture: pictures/compare-groups-lemons-in-three-baskets.png
+    alt: "3 groups in 2 lines, one under another. Line 1 from the top, from left to right: basket A with 20 lemons; basket B with 13 lemons. Line 2 from the top, from left to right: basket C with 10 lemons."
+    width: 538
+    height: 542
+givens:
+  - Last, 9 lemons went from basket C into basket A.
+  - Earlier, 4 lemons went from basket A into basket B.
+unknown: How many lemons basket A held before both moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "15"
+          units:
+            - lemon
+            - lemons
+          trap_values:
+            - value: "7"
+              trap: reversed-relation
+              text: Did the earlier lemons come in or leave?
+            - value: "11"
+              trap: stopped-early
+              text: Ilse did one more thing before that.
+            - value: "19"
+              trap: answered-other-question
+              text: That is how many basket C had.
+            - value: "20"
+              trap: answered-other-question
+              text: That is how many it holds at noon.
+    simpler_case: There are 10 ducks on a pond now. A minute ago 3 of them flew in from a field. An hour before that, 2 other ducks had left the pond. No more ducks came or left. How many ducks were on the pond at first?
+leading_question: Which of the two moves came just before noon, and which came earlier?
+techniques:
+  - work-backwards
+  - log-moves
+leak_phrases:
+  - "15 lemons"
+  - fifteen
+solution:
+  - text: "Basket A holds 20 lemons at noon: count them in the picture. The story tells the last move first. In that move 9 lemons came into basket A, so just before it the basket held 20 − 9 = 11 lemons. The other move was earlier. In it 4 lemons left basket A, so before it the basket held 11 + 4 = 15 lemons. Check in the order of the morning: 15 − 4 = 11, and then 11 + 9 = 20. Basket A held 15 lemons when Ilse began."
+  - picture: pictures/compare-groups-lemons-in-three-baskets-solution.png
+    alt: "A bar model in two pictures, before and after, drawn to scale, the bars of each lying one under another, across from the left. Before: 3 bars. The bar A is blue; it is a part marked 15. The bar B is orange; it is a part marked 9. The bar C is green; it is a part marked 19. Then 4 goes from A to B and 9 goes from C to A. After: 3 bars. The bar A is blue; it is a part marked 20. The bar B is orange; it is a part marked 13. The bar C is green; it is a part marked 10."
+    width: 424
+    height: 376
+skills:
+  primary:
+    - compare-groups
+band: grade-5
+difficulty: 2

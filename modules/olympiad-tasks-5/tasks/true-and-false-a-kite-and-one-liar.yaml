@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-a-kite-and-one-liar
+statement:
+  - text: Four friends play a game. One of them has a kite, and exactly one of the four is lying. Cy says that Dot or Bao has the kite. Dot says that Bao or Cy has it. Abi says that Bao has it. Bao says that he does not have it. Who is lying?
+givens:
+  - Exactly one of the four is lying.
+  - "Cy: Dot or Bao has the kite."
+  - "Dot: Bao or Cy has the kite."
+  - "Abi: Bao has the kite."
+  - "Bao: I do not have the kite."
+unknown: Which of the four friends is lying.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cy
+          - Dot
+          - Abi
+          - Bao
+          - It cannot be told
+        check:
+          kind: choice
+          key: Bao
+          trap_values:
+            - value: Cy
+              trap: rule-unchecked
+              text: Can Abi and Bao both be right?
+            - value: Dot
+              trap: one-clue-only
+              text: Look for two who say opposite things.
+            - value: Abi
+              trap: trusted-a-liar
+              text: Can Cy and Dot both be right then?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Two quarrel. Now read the other two.
+    simpler_case: A coin is under a red, a blue or a green cup. Una says that it is under the red cup. Raj says that it is not under the red cup. Kim says that it is under the green cup. Exactly one of the three is lying. Who is lying?
+leading_question: Which two of the friends say opposite things?
+techniques:
+  - sure-first
+leak_phrases:
+  - Bao is lying
+  - Bao lies
+  - Bao is the liar
+  - Bao tells a lie
+solution:
+  - text: Abi says that Bao has the kite, and Bao says that he does not have it. One of these two is right, and the other is lying. Only one of the four is lying, so Cy and Dot tell the truth. Cy says that Dot or Bao has the kite. Dot says that Bao or Cy has it. Both are right, and only one friend has the kite, so it must be the friend whom both of them name. That is Bao. So Abi is right. Bao has the kite but says that he does not. The one who is lying is Bao.
+  - picture: pictures/true-and-false-a-kite-and-one-liar-solution.png
+    alt: "4 people in a row, left to right: Cy, a child; Dot, a child; Abi, a child; Bao, a child. One of them has the kite. Exactly one of them is lying. Cy says: \"Dot or Bao has the kite.\" Dot says: \"Bao or Cy has the kite.\" Abi says: \"Bao has the kite.\" Bao says: \"I do not have the kite.\""
+    width: 424
+    height: 328
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 1

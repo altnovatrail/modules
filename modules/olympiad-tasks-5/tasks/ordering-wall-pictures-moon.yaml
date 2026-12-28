@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-wall-pictures-moon
+statement:
+  - text: Four friends paint one picture each and hang the pictures in a row. The tables show what they paint and the places, counted from the left. The moon is just to the left of Ari's picture. The moon is somewhere to the left of Sana's picture. Sana's picture is just to the left of the rainbow. Kit does not paint the rainbow. Who paints the moon?
+  - picture: pictures/ordering-wall-pictures-moon.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns, every place empty. The rows of both are named on the left, from the top: Ari, Bea, Kit, Sana. Above the columns of the upper table, from the left: a moon, a rainbow, a star, a sun. Above the columns of the lower table, from the left: first, second, third, fourth."
+    width: 361
+    height: 721
+givens:
+  - The moon is just to the left of Ari's picture
+  - The moon is somewhere to the left of Sana's picture
+  - Sana's picture is just to the left of the rainbow
+  - Kit does not paint the rainbow
+unknown: The friend who paints the moon.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ari
+          - Kit
+          - Bea
+          - Sana
+          - It cannot be told
+        check:
+          kind: choice
+          key: Kit
+          trap_values:
+            - value: Ari
+              trap: answered-other-question
+              text: Is the moon beside Ari's picture, or his?
+            - value: Bea
+              trap: ignored-condition
+              text: Then who paints the rainbow?
+            - value: Sana
+              trap: one-clue-only
+              text: Read both clues about the moon.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Who cannot paint the moon? Cross them out.
+    simpler_case: Cem, Dot and Ola park three toy cars in a row. The black car is just to the left of Dot's car. The black car is somewhere to the left of Ola's car too. Whose car is black?
+leading_question: Which two clues name the moon?
+techniques:
+  - make-a-table
+  - suppose-and-check
+leak_phrases:
+  - Kit paints the moon
+  - the moon is Kit's
+  - Bea paints the rainbow
+solution:
+  - text: The moon is to the left of Ari's picture and to the left of Sana's picture. So Ari and Sana do not paint the moon. It is Bea's or Kit's. The rainbow is just to the right of Sana's picture, so it is not Sana's. Can the rainbow be Ari's? Then Sana's picture is just to the left of Ari's. But the moon is just to the left of Ari's picture, and Sana does not paint the moon. So the rainbow is not Ari's. It is not Kit's either, so Bea paints the rainbow. Kit paints the moon. The star and the sun can go either way for Ari and Sana, and the picture shows one way.
+  - picture: pictures/ordering-wall-pictures-moon-solution.png
+    alt: "Two tables, one below the other, each of 4 rows and 4 columns. The rows of both are named on the left, from the top: Ari, Bea, Kit, Sana. Above the columns of the upper table, from the left: a moon, a rainbow, a star, a sun. Above the columns of the lower table, from the left: first, second, third, fourth. Ari's row, from the left: in the upper table a cross, a cross, a tick, a cross; in the lower table a cross, a tick, a cross, a cross. Bea's row, from the left: in the upper table a cross, a tick, a cross, a cross; in the lower table a cross, a cross, a cross, a tick. Kit's row, from the left: in the upper table a tick, a cross, a cross, a cross; in the lower table a tick, a cross, a cross, a cross. Sana's row, from the left: in the upper table a cross, a cross, a cross, a tick; in the lower table a cross, a cross, a tick, a cross."
+    width: 361
+    height: 721
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 2

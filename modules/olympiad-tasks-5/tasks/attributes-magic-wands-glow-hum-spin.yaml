@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-magic-wands-glow-hum-spin
+statement:
+  - text: Kwame tests 50 toy wands. 9 of the wands do not glow, 12 do not hum and 8 do not spin. The picture shows how many wands do none of these things. What is the smallest possible number of wands that glow, hum and spin?
+  - picture: pictures/attributes-magic-wands-glow-hum-spin.png
+    alt: "A diagram of 3 circles in a box: a yellow circle \"glow\", a green circle \"hum\" and a purple circle \"spin\", overlapping so that each two share a part and all three share the middle. Outside every circle, in the box: the number 3. In all three circles: a question mark. Every other part is empty."
+    width: 367
+    height: 361
+givens:
+  - There are 50 wands.
+  - "9 wands do not glow."
+  - "12 wands do not hum."
+  - "8 wands do not spin."
+unknown: The fewest wands that can do all three things.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          units:
+            - wand
+            - wands
+          trap_values:
+            - value: "23"
+              trap: stopped-early
+              text: Those wands may miss something.
+            - value: "38"
+              trap: answered-other-question
+              text: Those are all the wands that hum.
+            - value: "30"
+              trap: neither-forgotten
+              text: Wands that do nothing miss something too.
+            - value: "21"
+              trap: double-count
+              text: Some wands were taken off more than once.
+    simpler_case: There are 10 cakes. 3 of them have no cream, 4 have no nuts, and 2 have neither cream nor nuts. How many cakes have both cream and nuts?
+leading_question: What can you say about the wands outside all the circles?
+techniques:
+  - count-those-without
+  - draw
+leak_phrases:
+  - "27 wands"
+  - twenty-seven wands
+solution:
+  - text: "3 wands do none of the things, so they are among the 9, among the 12 and among the 8. Without them, 9 − 3 = 6 wands do not glow, 12 − 3 = 9 do not hum and 8 − 3 = 5 do not spin. Count the 3 wands once: 3 + 6 + 9 + 5 = 23. So at most 23 wands miss something, and at least 50 − 23 = 27 do all three things. It can be just 27, when the 6, the 9 and the 5 are all different wands. The picture shows this. So the smallest possible number is 27."
+  - picture: pictures/attributes-magic-wands-glow-hum-spin-solution.png
+    alt: "A diagram of 3 circles in a box: a yellow circle \"glow\", a green circle \"hum\" and a purple circle \"spin\", overlapping so that each two share a part and all three share the middle. In \"glow\" but outside \"hum\" and \"spin\": the number 0. In \"hum\" but outside \"glow\" and \"spin\": the number 0. In \"spin\" but outside \"glow\" and \"hum\": the number 0. In \"glow\" and \"hum\" but outside \"spin\": the number 5. In \"glow\" and \"spin\" but outside \"hum\": the number 9. In \"hum\" and \"spin\" but outside \"glow\": the number 6. In all three circles: the number 27. Outside every circle, in the box: the number 3."
+    width: 367
+    height: 361
+skills:
+  primary:
+    - attributes
+band: grade-5
+difficulty: 4

@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.reference.json:
+# edit the source and build again, never this file.
+id: weighings-tea-gram-by-gram
+statement:
+  - text: Arjun has found four old weights in a trunk, marked in grams. He tries them out with tea leaves. The tea always goes on the left pan. First he weighs out 1 gram of tea, then 2 grams, then 3 grams, and so on. Each amount takes one weighing with level pans. Weights may stand on the right pan and also next to the tea. What is the smallest number of grams that he cannot weigh out?
+  - picture: pictures/weighings-tea-gram-by-gram.png
+    alt: "A balance with 4 weights, each marked in grams: on the left pan, nothing; on the right pan, nothing; beside the balance, weights of 1 g, 2 g, 7 g and 23 g. The pans are level."
+    width: 332
+    height: 258
+givens:
+  - one of each weight
+  - weights may stand on both pans
+  - each amount takes one weighing
+unknown: The smallest whole number of grams that the weights cannot weigh.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - gram
+            - grams
+            - g
+          trap_values:
+            - value: "34"
+              trap: first-found-not-best
+              text: Too much, yes. Is there a smaller one?
+            - value: "4"
+              trap: missed-case
+              text: A weight may stand next to the tea.
+            - value: "12"
+              trap: first-found-not-best
+              text: Check the amount just before that one too.
+            - value: "3"
+              trap: stopped-early
+              text: Two weights may stand on one pan together.
+    simpler_case: "Nell has three weights: 1 kg, 3 kg and 13 kg. She weighs out flour in one weighing, and weights may stand next to the flour too. What is the smallest whole number of kilograms that she cannot weigh out?"
+leading_question: How can he weigh out an amount that is a little less than one of his weights?
+techniques:
+  - make-a-table
+  - list-in-order
+leak_phrases:
+  - eleven
+  - "11 g"
+  - "11 grams"
+  - eleven grams
+solution:
+  - text: "Weights on the right pan are added, and weights next to the tea are taken away. The 1 g and 2 g weights give 1, 2 and 1 + 2 = 3 g. Now put 7 g on the right. With small weights next to the tea he gets 7 − 3 = 4, 7 − 2 = 5 and 7 − 1 = 6 g. The 7 g weight alone gives 7 g. With small weights on the right as well he gets 7 + 1 = 8, 7 + 2 = 9 and 7 + 3 = 10 g. So every amount from 1 to 10 g can be weighed. These three weights make 1 + 2 + 7 = 10 g at most, so more tea needs the 23 g weight on the right. The least he can weigh with it has all the others next to the tea: 23 − 10 = 13 g. So 11 g cannot be weighed out, and it is the smallest such amount."
+  - picture: pictures/weighings-tea-gram-by-gram-solution.png
+    alt: "A balance with 4 weights, each marked in grams: on the left pan, a leaf with a label reading 13 g, and weights of 1 g, 2 g and 7 g; on the right pan, a weight of 23 g; nothing beside the balance. The pans are level."
+    width: 516
+    height: 186
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 3

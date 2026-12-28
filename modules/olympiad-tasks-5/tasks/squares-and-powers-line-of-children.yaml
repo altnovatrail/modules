@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/squares-and-powers.tasks.json:
+# edit the source and build again, never this file.
+id: squares-and-powers-line-of-children
+statement:
+  - text: "35 children stand in a long line and play a number game. The first child writes 62. Each next child multiplies the number of the child before by 62. The numbers soon fill whole pages. What is the last digit of the number that the last child gets?"
+givens:
+  - "35 children stand in a line"
+  - The first child writes 62
+  - Each next child multiplies by 62
+unknown: The last digit of the last child's number.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "4"
+              trap: off-by-one
+              text: The last child stands one place further on.
+            - value: "2"
+              trap: wrong-rule
+              text: Does the last digit stay the same?
+            - value: "6"
+              trap: stopped-early
+              text: A few children come after the whole rounds.
+            - value: "0"
+              trap: wrong-operation
+              text: Each child multiplies again, not only one.
+    simpler_case: A row of nine boxes stands on a shelf. The first box says 3. The number on each next box is 3 times as large as the one before. What is the last digit of the number on the last box?
+leading_question: What are the last digits of the numbers of the first five children?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+leak_phrases:
+  - ends in 8
+  - ends in eight
+solution:
+  - text: "The last child's number is 62 taken as a factor 35 times. Only the last digit, 2, matters for the end. Multiply by 2 each time: 2, then 2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16, which ends in 6, and 6 × 2 = 12, which ends in 2 again. So the last digits go round 2, 4, 8, 6. Four children make one round. 4 × 8 = 32, so 32 children make 8 whole rounds, and 35 − 32 = 3 children are left. The third digit of the round is 8. So the last child's number ends in 8."
+  - picture: pictures/squares-and-powers-line-of-children-solution.png
+    alt: "A ring of 4 places, the first at the top. Clockwise from the top: 2; 4; 8, a yellow place; 6. An arrow in the middle points the way round: clockwise."
+    width: 289
+    height: 302
+skills:
+  primary:
+    - squares-and-powers
+band: grade-5
+difficulty: 2

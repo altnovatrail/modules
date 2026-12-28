@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/weighings.reference.json:
+# edit the source and build again, never this file.
+id: weighings-rubber-ball-machine
+statement:
+  - text: A machine has made five rubber balls, marked A to E. One ball came out wrong, so it has a different weight. Nobody knows whether it is lighter or heavier. The other four weigh the same. The picture shows two weighings. Balls B and E have not been on the balance. Which ball came out wrong?
+  - picture: pictures/weighings-rubber-ball-machine.png
+    alt: "2 balances. Balance 1: on the left pan 1 orange ball C, on the right pan 1 orange ball A; the right pan is lower. Balance 2: on the left pan 1 orange ball D, on the right pan 1 orange ball C; the left pan is lower."
+    width: 212
+    height: 396
+givens:
+  - "5 balls"
+  - one ball has a different weight
+  - it may be lighter or heavier
+  - B and E were not weighed
+unknown: Which ball has a different weight.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Orange ball A
+          - Orange ball C
+          - Orange ball D
+          - It cannot be told
+          - Orange ball E
+        check:
+          kind: choice
+          key: Orange ball C
+          trap_values:
+            - value: Orange ball A
+              trap: stopped-early
+              text: Does that ball explain the second weighing too?
+            - value: Orange ball D
+              trap: stopped-early
+              text: Does that ball explain the first weighing too?
+            - value: It cannot be told
+              trap: misread-balance
+              text: Say what each tilt can mean, then compare.
+            - value: Orange ball E
+              trap: missed-case
+              text: Can a ball beside the balance tilt it?
+    simpler_case: "A red, a blue and a green cup look alike but for their colour. One of them has a different weight, and nobody knows whether it is lighter or heavier. The other two weigh the same. The red cup against the blue cup: the red one goes down. The red cup against the green cup: the red one goes down again. Which cup has the different weight?"
+leading_question: In the first weighing, which balls could make the pans tilt, and in what way could each do it?
+techniques:
+  - make-a-table
+leak_phrases:
+  - C is lighter
+  - C came out wrong
+  - the wrong ball is C
+solution:
+  - text: "In weighing 1 the pan with A goes down. So A is heavier, or C is lighter. In weighing 2 the pan with D goes down. So D is heavier, or C is lighter. Only one ball is wrong, and it must explain both weighings. If it were A, then C and D would weigh the same, and weighing 2 would be level. If it were D, then A and C would weigh the same, and weighing 1 would be level. B and E were not on the balance, so they cannot tilt it. A lighter C explains both weighings: its pan goes up each time. The wrong ball is C."
+  - picture: pictures/weighings-rubber-ball-machine-solution.png
+    alt: "2 balances. Balance 1: on the left pan 1 orange ball C, on the right pan 1 orange ball A; the right pan is lower. Balance 2: on the left pan 1 orange ball D, on the right pan 1 orange ball C; the left pan is lower."
+    width: 212
+    height: 396
+skills:
+  primary:
+    - weighings
+band: grade-5
+difficulty: 1

@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.reference.json:
+# edit the source and build again, never this file.
+id: clocks-hill-hut-two-slow
+statement:
+  - text: Two clocks hang in an empty hut on a hill. The wooden clock loses 2 minutes each hour, and the glass clock loses 5. One morning Kofi climbed up, set both clocks right at the same moment and went home. In the evening of the same day, Mina looks in and sees what the picture shows. At what time did Kofi set the clocks?
+  - picture: pictures/clocks-hill-hut-two-slow.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Wooden: the minute hand points at 10, the hour hand is between 6 and 7. Clock Glass: the minute hand points at 4, the hour hand is between 6 and 7."
+    width: 376
+    height: 236
+givens:
+  - The wooden clock loses 2 minutes each hour
+  - The glass clock loses 5 minutes each hour
+  - Both were set right in the morning
+  - The picture shows them in the evening
+unknown: The time in the morning when both clocks were set right.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "9:10"
+          - "7:10"
+          - "8:50"
+          - "8:30"
+          - "8:10"
+        check:
+          kind: choice
+          key: "9:10"
+          trap_values:
+            - value: "7:10"
+              trap: now-for-then
+              text: Go back to the morning now.
+            - value: "8:50"
+              trap: one-mover-only
+              text: The wooden clock is not right either.
+            - value: "8:30"
+              trap: reversed-relation
+              text: Both clocks lose, so both are behind.
+            - value: "8:10"
+              trap: past-sixty
+              text: Past a whole hour, the hour changes.
+    simpler_case: "Two toy robots have clocks that were set right at the same moment. One clock loses 1 minute each hour, and the other loses 4. Now, on the same afternoon, they show 3:58 and 3:52. At what time were they set right?"
+leading_question: Is the real time in the evening earlier or later than what the two clocks show?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "9:10"
+  - "10 past 9"
+  - ten past nine
+  - "10 hours"
+  - ten hours
+solution:
+  - text: "Both clocks fall behind, the glass one faster. So they come 5 − 2 = 3 minutes further apart each hour. Now they show 6:50 and 6:20, and that is 30 minutes apart. 30 ÷ 3 = 10, so 10 hours have gone. In 10 hours the wooden clock has lost 10 × 2 = 20 minutes. So the real time is 20 minutes after 6:50, and that is 7:10 in the evening. 10 hours before that it was 9:10 in the morning. Kofi set the clocks at 9:10."
+  - picture: pictures/clocks-hill-hut-two-slow-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Start: the minute hand points at 2, the hour hand is between 9 and 10. Clock Real: the minute hand points at 2, the hour hand is between 7 and 8. Clock Wooden: the minute hand points at 10, the hour hand is between 6 and 7. Clock Glass: the minute hand points at 4, the hour hand is between 6 and 7."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 4

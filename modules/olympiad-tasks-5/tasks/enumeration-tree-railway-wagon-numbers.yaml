@@ -1,0 +1,81 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of places, the twin of the topic's task enumeration-railway-wagon-numbers, whose words it
+# keeps: the widget draws the four digits as four places of cards, the first from 4 to 7, a card
+# taken struck through below. It has no option and no move, so a touch on the sheet goes to the pen,
+# and nothing of the child's drawing is checked. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+# Its options stand in another order than the topic's task has them, the right one first, so that no
+# right answer of the lesson's four stands last.
+id: enumeration-tree-railway-wagon-numbers
+statement:
+  - text: "A railway has numbered its wagons from 4000 to 7999, one wagon for each number. Jonas likes the wagons whose four digits are all different. How many such wagons are there?"
+givens:
+  - "There is one wagon for each number from 4000 to 7999."
+  - "Jonas likes numbers with four different digits."
+unknown: "How many wagon numbers have four different digits."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      c0: {card: 0}
+      c1: {card: 1}
+      c2: {card: 2}
+      c3: {card: 3}
+      c4: {card: 4}
+      c5: {card: 5}
+      c6: {card: 6}
+      c7: {card: 7}
+      c8: {card: 8}
+      c9: {card: 9}
+    choices:
+      from: [c0, c1, c2, c3, c4, c5, c6, c7, c8, c9]
+      once: true
+      places: [{from: [c4, c5, c6, c7]}, {}, {}, {}]
+    goal: {choices: {ask: ends}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2016", "28", "2880", "1344", "2916"]
+        check:
+          kind: choice
+          key: "2016"
+          option_keys:
+            - {option: "2016", key: 2016}
+            - {option: "28", key: 28}
+            - {option: "2880", key: 2880}
+            - {option: "1344", key: 1344}
+            - {option: "2916", key: 2916}
+          trap_values:
+            - value: "28"
+              trap: choices-added
+              text: "Multiply the choices, do not add them."
+            - value: "2880"
+              trap: ignored-condition
+              text: "The first digit must not come again."
+            - value: "1344"
+              trap: missed-case
+              text: "Zero may stand in the later places."
+            - value: "2916"
+              trap: ignored-condition
+              text: "All four digits differ, not only neighbours."
+    simpler_case: "Pia writes down the numbers from 30 to 59. She underlines each one that has two different digits. How many numbers does she underline?"
+leading_question: "Which digits can stand first in the number of a wagon?"
+techniques: [multiply-by-places, grow-a-tree]
+class: count-the-ways
+leak_phrases:
+  - "2016 wagons"
+  - "two thousand and sixteen"
+  - "288 × 7"
+  - "4 × 9 × 8 × 7"
+solution:
+  - text: "Begin with the first digit, for it has a rule: it is 4, 5, 6 or 7, so 4 choices. The second digit can be any of the ten digits, 0 too, but not the first one: 9 choices. The third digit differs from the two before it: 8 choices. The last digit differs from the three before it: 7 choices. 4 × 9 = 36, 36 × 8 = 288, and 288 × 7 = 2016. There are 2016 such wagons. The picture shows one of them, 5072."
+  - picture: pictures/enumeration-railway-wagon-numbers-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"5\" on the branch \"× 4\". Below \"5\": \"0\" on the branch \"× 9\". Below \"0\": \"7\" on the branch \"× 8\". Below \"7\": \"2\" on the branch \"× 7\"."
+    width: 95
+    height: 442
+skills: {primary: [enumeration]}
+band: grade-5
+difficulty: 3

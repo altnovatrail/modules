@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-desert-camp-rides
+statement:
+  - text: Rides through the sand start at a desert camp, some on horses and some on camels. The picture shows when they leave. They go on in the same way all day. At 0 minutes both kinds of ride leave together. After how many minutes do both next leave together?
+  - picture: pictures/gcd-lcm-desert-camp-rides.png
+    alt: "A line of time from 0 to 132 min, marked every 12 min. Rows, from the top: Horses (a horse): leaves at 0 min and then every 48 min; Camels (a camel): leaves at 0 min and then every 60 min."
+    width: 424
+    height: 170
+givens:
+  - At 0 minutes both leave together
+  - The rides go on in the same way all day
+unknown: After how many minutes horses and camels next leave together.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "240"
+          units:
+            - minute
+            - minutes
+          trap_values:
+            - value: "120"
+              trap: half-checked
+              text: Do the horses leave then too?
+            - value: "12"
+              trap: factor-for-multiple
+              text: Nobody leaves so soon after the start.
+            - value: "2880"
+              trap: product-not-least
+              text: They leave together long before that.
+            - value: "480"
+              trap: first-found-not-best
+              text: There is an earlier time like that.
+    simpler_case: A small bell rings every 6 minutes, and a big bell rings every 8 minutes. Both bells have just rung together. After how many minutes do they next ring together?
+leading_question: How long is it from one ride on horses to the next, and from one ride on camels to the next?
+techniques:
+  - factor-tree
+  - list-in-order
+leak_phrases:
+  - "240 minutes"
+  - "240 min"
+solution:
+  - text: "The horses leave every 48 minutes and the camels every 60 minutes. Both left at 0 minutes, so they leave together when 48 and 60 both go into the time. Take both numbers apart: 48 = 2 × 2 × 2 × 2 × 3 and 60 = 2 × 2 × 3 × 5. The shortest product that holds each of them whole is 2 × 2 × 2 × 2 × 3 × 5 = 240. Check: 5 × 48 = 240 and 4 × 60 = 240. Before that the camels leave at 60, 120 and 180 minutes, and the horses leave at none of these times. Both next leave together after 240 minutes."
+  - picture: pictures/gcd-lcm-desert-camp-rides-solution.png
+    alt: "A line of time from 96 to 240 min, marked every 12 min. Rows, from the top: Horses (a horse): leaves at 96 min and then every 48 min; Camels (a camel): leaves at 120 min and then every 60 min."
+    width: 424
+    height: 170
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 1

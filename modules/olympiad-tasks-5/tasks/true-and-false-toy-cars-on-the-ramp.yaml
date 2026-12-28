@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-toy-cars-on-the-ramp
+statement:
+  - text: "Five toy cars rolled down a ramp: a red, a blue, a green, a white and a yellow one. No two came to the end together. Jun says that the blue car was first. Fay says that the green car was first or second. Ola says that the blue car was fifth. Teo says that the yellow car was third or fifth. Gus says that the red car was second. It is a game: four of these children tell the truth, and exactly one is lying. Which car was third?"
+givens:
+  - Five cars, each in a place of its own.
+  - "Jun: the blue car was first."
+  - "Fay: the green car was first or second."
+  - "Ola: the blue car was fifth."
+  - "Teo: the yellow car was third or fifth."
+  - "Gus: the red car was second."
+  - Exactly one of the five children is lying.
+unknown: Which car was third.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Yellow
+          - Green
+          - Red
+          - White
+          - Blue
+        check:
+          kind: choice
+          key: Yellow
+          trap_values:
+            - value: Green
+              trap: answered-other-question
+              text: Which place did the green car take?
+            - value: Red
+              trap: answered-other-question
+              text: Which place does the question ask about?
+            - value: White
+              trap: rule-unchecked
+              text: Count how many would be lying then.
+            - value: Blue
+              trap: rule-unchecked
+              text: Then would Jun or Ola tell the truth?
+    simpler_case: Three robots, Bop, Fip and Tup, ran a race. No two came in together. Three girls watched, and in a game exactly one of them is lying. Ada says that Bop was first. Mei says that Bop was last. Una says that Tup was first. Which robot was second?
+leading_question: Which car do two of the children speak about, and can both of them tell the truth?
+techniques:
+  - sure-first
+  - make-a-table
+leak_phrases:
+  - the yellow car was third.
+  - yellow was third
+  - third was yellow
+  - third place was the yellow car's
+  - Jun is lying
+  - Ola tells the truth
+solution:
+  - text: "Jun says that the blue car was first, and Ola says that it was fifth. One car cannot have two places, so Jun or Ola is lying. Only one of the five children is lying, so Fay, Teo and Gus all tell the truth. Gus says that the red car was second. Fay says that the green car was first or second. The second place is taken, so the green car was first. Then the blue car was not first, so Jun is lying and Ola tells the truth: the blue car was fifth. Teo says that the yellow car was third or fifth. The fifth place is taken, so it was third. The white car is left for the fourth place. The yellow car was third."
+  - picture: pictures/true-and-false-toy-cars-on-the-ramp-solution.png
+    alt: "5 people in a row, left to right: Jun, a child; Fay, a child; Ola, a child; Teo, a child; Gus, a child. Red, Blue, Green, White and Yellow took places 1 to 5 in some order. Exactly one speaker is lying. Jun says: \"Blue was first.\" Fay says: \"Green was first or second.\" Ola says: \"Blue was fifth.\" Teo says: \"Yellow was third or fifth.\" Gus says: \"Red was second.\""
+    width: 424
+    height: 345
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 3

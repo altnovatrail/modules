@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-snowball-cup-champion-without-a-draw
+statement:
+  - text: Four teams threw snowballs at a target. Each team threw once against every other team. If both hit it equally often, it was a draw, and each team got 1 point. Otherwise the better team got 3 points and the other team got nothing. The wind has blown the number of one team off the board. How many points did the Toads have?
+  - picture: pictures/tournaments-snowball-cup-champion-without-a-draw.png
+    alt: "A round-robin table of four teams, Crabs, Toads, Wasps and Goats: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows the points the team of its row got against the team of its column. Every cell of the games is empty. The column of points: Crabs 1, Toads a question mark, Wasps 9 and Goats 1."
+    width: 418
+    height: 234
+unknown: The points of the Toads.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "2"
+              trap: one-clue-only
+              text: Look at the Crabs against the Goats.
+            - value: "5"
+              trap: double-count
+              text: Two teams share one draw. Count it once.
+            - value: "7"
+              trap: draw-as-win
+              text: A draw gives fewer points than a win.
+            - value: "11"
+              trap: answered-other-question
+              text: Those are the other teams' points together.
+    simpler_case: Three owls have a hooting cup. Each owl hoots once against every other owl. A win gives 3 points, a draw gives 1 point to each, and a loss gives nothing. The first owl has 2 points and the second owl has 1 point. How many points has the third owl?
+leading_question: What do 9 points in three matches tell you about the draws of the Wasps?
+techniques:
+  - points-of-all
+  - make-a-table
+leak_phrases:
+  - "6 points"
+  - six points
+  - "17 points"
+  - seventeen
+solution:
+  - text: "Each team had 3 matches. The Wasps have 9 points, so they won all three, with no draw. The Crabs have 1 point: that is 1 + 0 + 0, one draw and two losses. The same holds for the Goats. How did the Crabs and the Goats end against each other? If one of them had won, it would have 3 points at least. So they drew, and that is the only draw of both. There were 4 × 3 ÷ 2 = 6 matches. With winners only they give 6 × 3 = 18 points, and one draw takes 1 point off: 17 points. The other three teams have 1 + 9 + 1 = 11 points. So the Toads had 17 − 11 = 6 points. The picture shows all the matches: W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-snowball-cup-champion-without-a-draw-solution.png
+    alt: "A round-robin table of four teams, Crabs, Toads, Wasps and Goats: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Crabs: L against Toads, L against Wasps and D against Goats. Row Toads: W against Crabs, L against Wasps and W against Goats. Row Wasps: W against Crabs, W against Toads and W against Goats. Row Goats: D against Crabs, L against Toads and L against Wasps. The column of points: Crabs 1, Toads 6, Wasps 9 and Goats 1."
+    width: 418
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 3

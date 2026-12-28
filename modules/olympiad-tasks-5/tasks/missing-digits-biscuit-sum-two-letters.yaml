@@ -1,0 +1,51 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-biscuit-sum-two-letters
+statement:
+  - text: Idris bakes biscuits in the shape of digits and letters. On the table he lays out a sum with them. The same letter is always the same digit, and different letters are different digits. Which digit is the letter B?
+  - picture: pictures/missing-digits-biscuit-sum-two-letters.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: the letter A, the letter B. The 2nd number: 4, the letter A. The sum: 1, 0, 3."
+    width: 208
+    height: 192
+unknown: The digit that the letter B stands for.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          trap_values:
+            - value: "5"
+              trap: stopped-early
+              text: That digit belongs to the other letter.
+            - value: "6"
+              trap: letter-two-ways
+              text: Is A one digit in both numbers?
+            - value: "7"
+              trap: missed-carry
+              text: Something is carried over from the ones.
+            - value: "9"
+              trap: letter-two-ways
+              text: Put the same digit for both As.
+    simpler_case: "Tara writes 1C + C7 = 61. Both letters C are the same digit. Which digit is C?"
+leading_question: What do the ones tell you about B and A together?
+techniques:
+  - ones-first
+  - try
+leak_phrases:
+  - B is 8
+  - "58 + 45"
+  - B is eight
+solution:
+  - text: "In the ones, B and A together end in 3, so they make 3 or 13. In the tens, A and 4 and what is carried make 10. If nothing is carried, A is 6. But then B and A make more than 3, so something is carried. So B and A make 13, and 1 is carried. Then A + 4 + 1 = 10, so A is 5. And B + 5 = 13, so B is 8. Check: 58 + 45 = 103. The letter B is 8."
+  - picture: pictures/missing-digits-biscuit-sum-two-letters-solution.png
+    alt: "An addition in columns, the units lined up on the right: 2 numbers one under another with a plus sign at the left, a line, and the sum under it. The 1st number: 5, 8. The 2nd number: 4, 5. The sum: 1, 0, 3."
+    width: 208
+    height: 192
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 1

@@ -1,0 +1,50 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/digits.tasks.json:
+# edit the source and build again, never this file.
+id: digits-ship-flags-lucky-one
+statement:
+  - text: Eight flags hang in a row on a ship. The cards show their digits, in the order of the flags. Tariq takes four flags down. The flag with the 1 brings good luck, so it stays. He slides the other flags together and does not change their order. The four flags must make an even number. What is the largest number they can make?
+  - picture: pictures/digits-ship-flags-lucky-one.png
+    alt: A row of 8 cards, left to right worth 4, 8, 2, 7, 1, 9, 6 and 3. Every card lies face up.
+    width: 584
+    height: 142
+unknown: The largest number the four flags can make.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8716"
+          trap_values:
+            - value: "8719"
+              trap: ignored-condition
+              text: Is this number even?
+            - value: "8796"
+              trap: ignored-condition
+              text: Is the lucky flag still there?
+            - value: "8216"
+              trap: missed-case
+              text: Is there a better flag for second place?
+            - value: "8761"
+              trap: swapped-digits
+              text: Do the flags hang in this order?
+    simpler_case: Nur has five stickers in a row, with the digits 2, 7, 9, 4 and 1. She peels two off, and the others stay in their order. They make an even number. What is the largest number it can be?
+leading_question: Can the flag with the 9 stand first?
+techniques:
+  - first-place-first
+  - try
+leak_phrases:
+  - "8716"
+  - "8, 7, 1 and 6"
+solution:
+  - text: The largest digit is 9. Behind it hang only 6 and 3, and that is too few for four flags. So 9 cannot stand first. The next largest digit is 8, so 8 stands first. If the 9 came next, the flag with the 1 would be gone. So the best flag for second place is 7. The 1 must stay, so it comes next. Behind it hang 9, 6 and 3, and only 6 makes the number even. The largest number is 8716.
+  - picture: pictures/digits-ship-flags-lucky-one-solution.png
+    alt: A row of 4 cards, left to right worth 8, 7, 1 and 6. Every card lies face up.
+    width: 304
+    height: 142
+skills:
+  primary:
+    - digits
+band: grade-5
+difficulty: 3

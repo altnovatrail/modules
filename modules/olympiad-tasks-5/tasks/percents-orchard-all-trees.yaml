@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/percents.tasks.json:
+# edit the source and build again, never this file.
+id: percents-orchard-all-trees
+statement:
+  - text: "Only apple, pear and cherry trees grow in an orchard. The picture shows what part of all the trees each kind is. For the cherry trees it tells the number of trees, not the percent. 1 % is one of a hundred equal parts. How many trees grow in the orchard?"
+  - picture: pictures/percents-orchard-all-trees.png
+    alt: "A pie chart cut from its centre into 3 sectors, the first starting at the top; going clockwise: red \"Apple\", 48%; green \"Pear\", 32%; purple \"Cherry\", 180. Under it: \"Total: ?\", with a question mark for the total."
+    width: 347
+    height: 278
+givens:
+  - only apple, pear and cherry trees grow there
+  - for the cherry trees the picture tells the number
+unknown: How many trees grow in the whole orchard.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "900"
+          units:
+            - tree
+            - trees
+          trap_values:
+            - value: "1800"
+              trap: one-part-for-several
+              text: How many percent are the cherry trees?
+            - value: "720"
+              trap: answered-other-question
+              text: These are the apple and pear trees.
+            - value: "260"
+              trap: wrong-operation
+              text: Percents and trees cannot be added together.
+            - value: "20"
+              trap: stopped-early
+              text: That is the percent of the cherry trees.
+    simpler_case: "A box holds red, green and blue pencils. 40 % of the pencils are red and 35 % are green. The other 50 pencils are blue. How many pencils does the box hold?"
+leading_question: Which part of the circle tells you a number of trees?
+techniques:
+  - one-hundredth-first
+  - make-a-table
+leak_phrases:
+  - "900 trees"
+  - nine hundred
+solution:
+  - text: "The whole circle is 100 %. The apple and pear trees together are 48 + 32 = 80 percent. So the cherry trees are 100 − 80 = 20 percent of all the trees, and the picture says that they are 180 trees. 20 % is a fifth of the whole, because 5 × 20 = 100. So all the trees together are 5 × 180 = 900. The orchard has 900 trees."
+  - picture: pictures/percents-orchard-all-trees-solution.png
+    alt: "A pie chart cut from its centre into 3 sectors, the first starting at the top; going clockwise: red \"Apple\", 432; green \"Pear\", 288; purple \"Cherry\", 180. Under it: \"Total: 900\"."
+    width: 347
+    height: 278
+skills:
+  primary:
+    - percents
+band: grade-5
+difficulty: 2

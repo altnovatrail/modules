@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/squares-and-powers.tasks.json:
+# edit the source and build again, never this file.
+id: squares-and-powers-stuck-key
+statement:
+  - text: "A key of Ada's toy computer is stuck. So the computer goes on multiplying 43 × 43 × 43 × 43 all by itself. When Ada frees the key at last, 43 has been taken as a factor 215 times. The product fills the whole screen. What is its last digit?"
+givens:
+  - "43 is taken as a factor 215 times"
+unknown: The last digit of the product.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "7"
+          trap_values:
+            - value: "5"
+              trap: wrong-operation
+              text: The number is multiplied many times, not once.
+            - value: "9"
+              trap: off-by-one
+              text: Count the places in the last round again.
+            - value: "3"
+              trap: wrong-rule
+              text: Does every product end like the first number?
+            - value: "1"
+              trap: stopped-early
+              text: Some factors come after the whole rounds.
+    simpler_case: "Take 8 as a factor 10 times: 8 × 8 × 8 and so on. What is the last digit of the product?"
+leading_question: What are the last digits of the products with one, two, three, four and five factors?
+techniques:
+  - look-for-pattern
+  - whole-parts-off
+leak_phrases:
+  - ends in 7
+  - ends in seven
+solution:
+  - text: "Only the last digit of 43 matters for the end of the product. Multiply by 3 each time: 3, then 3 × 3 = 9, 9 × 3 = 27, 7 × 3 = 21, and 1 × 3 = 3 again. So the last digits go round 3, 9, 7, 1, and one round has four factors. 4 × 53 = 212, so 212 factors make 53 whole rounds. 215 − 212 = 3 factors are left over. The third digit of the round is 7. So the product ends in 7."
+  - picture: pictures/squares-and-powers-stuck-key-solution.png
+    alt: "A ring of 4 places, the first at the top. Clockwise from the top: 3; 9; 7, a yellow place; 1. An arrow in the middle points the way round: clockwise."
+    width: 289
+    height: 302
+skills:
+  primary:
+    - squares-and-powers
+band: grade-5
+difficulty: 3

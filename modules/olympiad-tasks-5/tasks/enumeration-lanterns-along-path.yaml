@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-lanterns-along-path
+statement:
+  - text: Mei hangs a row of four paper lanterns along the path from the gate to the house. She has lanterns of 5 colours, plenty of each. Two lanterns side by side never have the same colour, but others may. How many different rows can she hang?
+givens:
+  - The row has four lanterns.
+  - There are 5 colours, plenty of each.
+  - Two lanterns side by side have different colours.
+unknown: How many different rows of four lanterns there are.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "320"
+          units:
+            - row
+            - rows
+          trap_values:
+            - value: "80"
+              trap: missed-case
+              text: One of the four lanterns is left out.
+            - value: "625"
+              trap: ignored-condition
+              text: Neighbours never have the same colour.
+            - value: "120"
+              trap: missed-case
+              text: Lanterns further apart may be alike.
+            - value: "17"
+              trap: choices-added
+              text: Multiply the choices, do not add them.
+    simpler_case: Theo builds a tower of three blocks. He has red, blue and green blocks, plenty of each. Two blocks that touch never have the same colour. How many different towers can he build?
+leading_question: Mei is about to hang the next lantern. Which lantern must she look at to choose its colour?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "320 rows"
+  - "320 different rows"
+  - three hundred and twenty
+  - "80 × 4"
+solution:
+  - text: "Hang the lanterns one by one, from the gate on. The first can have any of the 5 colours. The second must differ from the first: 4 colours. The third must differ only from the second, and may be like the first: 4 colours again. In the same way there are 4 colours for the last. 5 × 4 = 20, 20 × 4 = 80, and 80 × 4 = 320. Mei can hang 320 different rows."
+  - picture: pictures/enumeration-lanterns-along-path-solution.png
+    alt: "A tree diagram growing down from house at the top; lines join each node to the nodes below it. Below house: \"red\" (red) on the branch \"× 5\". Below \"red\" (red) in row 2: \"blue\" (blue) on the branch \"× 4\". Below \"blue\" (blue): \"red\" (red) on the branch \"× 4\". Below \"red\" (red) in row 4: \"green\" (green) on the branch \"× 4\"."
+    width: 95
+    height: 454
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 3

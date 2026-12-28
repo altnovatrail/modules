@@ -1,0 +1,92 @@
+# A task of On your own of the lesson primes-and-factors, written by hand on the widget kind cells,
+# the twin of the topic's task primes-and-factors-bottle-tops-never-rows, whose words it keeps: the
+# widget draws the numbers from 91 to 99 as a table of three rows of three, and its solver crosses
+# out every number that 2, 3, 5 or 7 goes into. The one left is prime, and it is the key. The child
+# writes with the pen for their own work, which nothing checks, and taps the answer beside the
+# sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver and maps
+# the proof to the option whose option key it is.
+id: primes-and-factors-cells-bottle-tops-never-rows
+statement:
+  - text: Kofi has some bottle tops, more than 90 but fewer than 100. He wants to lay them all in equal rows. There must be at least 2 rows and at least 2 tops in each row. Whatever he tries, he never manages it. How many bottle tops does Kofi have?
+givens:
+  - Kofi has more than 90 but fewer than 100 bottle tops.
+  - They cannot be laid in equal rows.
+unknown: How many bottle tops Kofi has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 3
+      cols: 3
+      numbers:
+        first: 91
+    operations:
+      sieve:
+        by:
+          - 2
+          - 3
+          - 5
+          - 7
+        primes: true
+    goal:
+      sieve_least:
+        above: 90
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "91"
+          - "93"
+          - "95"
+          - "97"
+          - "99"
+        check:
+          kind: choice
+          key: "97"
+          option_keys:
+            - option: "91"
+              key: 91
+            - option: "93"
+              key: 93
+            - option: "95"
+              key: 95
+            - option: "97"
+              key: 97
+            - option: "99"
+              key: 99
+          trap_values:
+            - value: "93"
+              trap: one-counted-as-prime
+              text: It looks prime. Try three equal rows.
+            - value: "99"
+              trap: missed-case
+              text: Did you try nine equal rows?
+            - value: "91"
+              trap: missed-case
+              text: Did you try seven equal rows?
+            - value: "95"
+              trap: one-counted-as-prime
+              text: Look at the last digit again.
+    simpler_case: Zara has more than 24 but fewer than 30 beads. She tries to put them in equal bags, with at least 2 bags and at least 2 beads in each. It never works. How many beads does she have?
+leading_question: If Kofi had 92 bottle tops, how many would lie in each of 2 equal rows?
+techniques:
+  - mark-off
+  - try
+class: split-into-factors
+leak_phrases:
+  - "97"
+  - ninety-seven
+solution:
+  - text: "Kofi cannot make equal rows, so his number is prime. Go through the numbers from 91 to 99. The even ones, 92, 94, 96 and 98, make 2 equal rows. 93 = 3 × 31 and 99 = 3 × 33 make 3 equal rows. 95 = 5 × 19 makes 5 equal rows. 91 = 7 × 13 makes 7 equal rows. Only 97 is left. 2, 3, 5 and 7 do not go into 97, and 11 × 11 = 121 is already too large. So 97 is prime, and Kofi has 97 bottle tops."
+  - picture: pictures/primes-and-factors-bottle-tops-never-rows-solution.png
+    alt: "A tree diagram growing down from \"99\" at the top; lines join each node to the nodes below it. Below \"99\": \"9\", \"11\". Below \"9\": \"3\", \"3\"."
+    width: 180
+    height: 206
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 2

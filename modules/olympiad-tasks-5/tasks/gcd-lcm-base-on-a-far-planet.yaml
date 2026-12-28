@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-base-on-a-far-planet
+statement:
+  - text: A big screen shows a base on a far planet. A rocket, a balloon and a robot leave the base again and again. The picture shows when. They go on in the same way all day. Lars starts to watch the screen when 400 minutes have gone by. He draws a gold star in his notebook each time he sees all three leave together. At how many minutes does he draw his first star?
+  - picture: pictures/gcd-lcm-base-on-a-far-planet.png
+    alt: "A line of time from 0 to 60 min, marked every 5 min. Rows, from the top: Rocket (a rocket): leaves at 0 min and then every 15 min; Balloon (a balloon): leaves at 0 min and then every 20 min; Robot (a robot): leaves at 0 min and then every 25 min."
+    width: 424
+    height: 216
+givens:
+  - Lars starts to watch at 400 minutes
+  - He draws a star when all three leave together
+unknown: At how many minutes Lars draws his first star.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "600"
+          units:
+            - minute
+            - minutes
+          trap_values:
+            - value: "420"
+              trap: missed-case
+              text: Does the robot leave then too?
+            - value: "300"
+              trap: answered-other-question
+              text: Lars was not watching the screen yet.
+            - value: "450"
+              trap: missed-case
+              text: Does the balloon leave then too?
+            - value: "900"
+              trap: first-found-not-best
+              text: There is an earlier star.
+    simpler_case: Mina, Hugo and Petra are all at the pool today. From now on Mina comes every 2 days, Hugo every 3 days and Petra every 4 days. The pool wants a photo of all three, but the camera will be there only when 20 days have gone by. After how many days from today can the photo first be taken?
+leading_question: At 60 minutes, which of the three leave the base?
+techniques:
+  - factor-tree
+  - count-in-steps
+leak_phrases:
+  - "600 minutes"
+  - "600 min"
+solution:
+  - text: "The rocket leaves every 15 minutes, the balloon every 20 minutes and the robot every 25 minutes. All three left at 0 minutes, so they leave together when 15, 20 and 25 all go into the time. Take the numbers apart: 15 = 3 × 5, 20 = 2 × 2 × 5 and 25 = 5 × 5. The shortest product that holds each of them whole is 2 × 2 × 3 × 5 × 5 = 300. So all three leave together every 300 minutes. At 300 minutes Lars was not watching yet. The next time is 300 + 300 = 600. Lars draws his first star at 600 minutes."
+  - picture: pictures/gcd-lcm-base-on-a-far-planet-solution.png
+    alt: "A line of time from 540 to 600 min, marked every 5 min. Rows, from the top: Rocket (a rocket): leaves at 540 min and then every 15 min; Balloon (a balloon): leaves at 540 min and then every 20 min; Robot (a robot): leaves at 550 min and then every 25 min."
+    width: 424
+    height: 216
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 3

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-letters-in-the-postboxes
+statement:
+  - text: Twenty-five small postboxes hang on a wall. Every box holds from 1 to 5 letters. Boxes in the same row never hold equally many, and neither do boxes in the same column. The number in a dashed frame tells how many letters its boxes hold together. How many letters are in the box with the question mark?
+  - picture: pictures/number-puzzles-letters-in-the-postboxes.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: empty, 2, empty, empty, empty. Row 2 from the left: empty, empty, empty, empty, 2. Row 3 from the left: empty, empty, empty, ?, empty. Row 4 from the left: empty, empty, empty, empty, 1. Row 5 from the left: empty, empty, empty, empty, empty. 2 dashed cages, each with its sum in its top left corner: 9 round row 2 and columns 1 to 2; 7 round (2, 3), (2, 4) and (3, 4)."
+    width: 370
+    height: 370
+unknown: How many letters are in the box with the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - letter
+            - letters
+          trap_values:
+            - value: "1"
+              trap: half-checked
+              text: One box of that row has no frame.
+            - value: "2"
+              trap: one-clue-only
+              text: One frame works. Does the row work too?
+            - value: "4"
+              trap: ignored-condition
+              text: That puts one number twice in the row.
+            - value: "5"
+              trap: ignored-condition
+              text: Then two boxes of one row are alike.
+    simpler_case: Four cups stand in a row. They hold 1, 2, 3 and 4 beans, in some order. The four cups and a mug hold 16 beans in all. How many beans does the mug hold?
+leading_question: Which boxes inside the frames stand in one row?
+techniques:
+  - all-against-lines
+leak_phrases:
+  - "3 letters"
+  - three letters
+solution:
+  - text: "Look at the second row. Its five boxes have 1, 2, 3, 4 and 5 letters, and that is 15 letters. The first frame holds two of these boxes. The other frame holds the next two and also the box with the question mark. The last box of the row has 2 letters. So the frames and this box make 9 + 7 + 2 = 18 letters. That is the whole row and the box with the question mark. 18 − 15 = 3. The box has 3 letters."
+  - picture: pictures/number-puzzles-letters-in-the-postboxes-solution.png
+    alt: "A puzzle grid of 5 rows and 5 columns. Places are (row, column), counted from 1 at the top left. Row 1 from the left: 1, 2, 5, 4, 3. Row 2 from the left: 4, 5, 3, 1, 2. Row 3 from the left: 2, 4, 1, 3, 5. Row 4 from the left: 5, 3, 4, 2, 1. Row 5 from the left: 3, 1, 2, 5, 4. 2 dashed cages, each with its sum in its top left corner: 9 round row 2 and columns 1 to 2; 7 round (2, 3), (2, 4) and (3, 4)."
+    width: 370
+    height: 370
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 2

@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-puppet-show-helpers
+statement:
+  - text: Una gives a puppet show every Sunday. For each show she needs three helpers, who all do the same job. Ten of her friends like to help. Una wants a new group of three every time, though a friend may help in many groups. How many shows can she give before a group must come again?
+givens:
+  - There are ten friends who like to help.
+  - Each show has three helpers.
+  - The helpers all do the same job.
+  - No group of three comes twice.
+unknown: How many different groups of three helpers there are.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "120"
+          units:
+            - show
+            - shows
+          trap_values:
+            - value: "360"
+              trap: order-counted
+              text: Three helpers have more than two orders.
+            - value: "720"
+              trap: order-counted
+              text: All the helpers do the same job.
+            - value: "27"
+              trap: choices-added
+              text: Multiply first, then think about the order.
+            - value: "45"
+              trap: missed-case
+              text: Una needs one more helper than that.
+    simpler_case: Ada makes a fruit salad from three different fruits. She can choose from 6 fruits. Which one she cuts first makes no difference to the salad. How many different salads can she make?
+leading_question: Una asks the same three friends, but in another order. Is that a new group?
+techniques:
+  - multiply-by-places
+  - halve-the-pairs
+leak_phrases:
+  - "120 shows"
+  - "120 groups"
+  - one hundred and twenty
+  - "720 ÷ 6"
+solution:
+  - text: "Ask for the helpers one after another. There are 10 friends for the first place, then 9 for the second and 8 for the third: 10 × 9 = 90, and 90 × 8 = 720. But all three do the same job, so the order in which Una asks them makes no new group. The same three friends can be asked in 3 × 2 × 1 = 6 orders, so each group was counted 6 times. 720 ÷ 6 = 120. There are 120 groups, so Una can give 120 shows."
+  - picture: pictures/enumeration-puppet-show-helpers-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"first\" on the branch \"× 10\". Below \"first\": \"second\" on the branch \"× 9\". Below \"second\": \"third\" on the branch \"× 8\"."
+    width: 112
+    height: 346
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 3

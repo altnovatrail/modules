@@ -1,0 +1,76 @@
+# A task of On your own of the lesson fractions, written by hand on the widget kind bars. It is no
+# twin of a task of the topic, for none of them lies on a bar cut one time after another; its story
+# and its numbers are its own: the widget draws all the logs as one bar cut three times, each time
+# what is left, 1/4, 1/2, 2/3 and the 16 over their parts and the "?" under the whole. Which part is
+# of what is the work still to do. The bar plays no move: the child draws on the sheet for their own
+# work, nothing of it is checked, and the answer is an option tapped beside the sheet. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: fractions-bars-logs-three-evenings
+statement:
+  - text: A summer camp has a stack of logs for its evening fires. On the first evening the children burn 1/4 of all the logs. On the second evening they burn 1/2 of the logs that are left. On the third evening they burn 2/3 of the logs that are left then. Now 16 logs are in the stack. How many logs were there at first?
+givens:
+  - on the first evening 1/4 of all the logs
+  - on the second evening 1/2 of the logs that are left
+  - on the third evening 2/3 of the logs that are left then
+  - "16 logs are in the stack now"
+unknown: How many logs were in the stack at first.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: logs, label: All the logs, into: [{parts: 4}, {parts: 2}, {parts: 3, taken: 2}]}
+      braces:
+        - {taken: logs, cut: 1, number: share}
+        - {taken: logs, cut: 2, number: share}
+        - {taken: logs, cut: 3, number: share}
+        - {left: logs, number: 16}
+        - {over: logs, number: "?"}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["128", "64", "384", "48", "96"]
+        check:
+          kind: choice
+          key: "128"
+          option_keys:
+            - {option: "128", key: 128}
+            - {option: "64", key: 64}
+            - {option: "384", key: 384}
+            - {option: "48", key: 48}
+            - {option: "96", key: 96}
+          trap_values:
+            - value: "64"
+              trap: skipped-a-step
+              text: They burn logs on the second evening too.
+            - value: "384"
+              trap: went-for-stayed
+              text: What part stays after the first evening?
+            - value: "48"
+              trap: rest-taken-as-whole
+              text: The first two fires took logs too.
+            - value: "96"
+              trap: stopped-early
+              text: The first fire took some logs too.
+    simpler_case: "Rosa picks a bowl of cherries. She eats 1/2 of all the cherries. Then she gives Tom 1/2 of the cherries that are left. Last, she eats 1/3 of the cherries that are left then. Now 6 cherries are in the bowl. How many cherries does Rosa pick?"
+leading_question: On the second evening the children burn 1/2 of which logs?
+techniques:
+  - work-backwards
+  - draw-bars
+  - one-first
+class: take-a-part
+leak_phrases:
+  - "128 logs"
+  - a hundred and twenty-eight
+solution:
+  - text: "On the third evening 2/3 of the logs that were left then burn, so 1/3 of them stays, and it is 16 logs. Before the third evening there were 3 × 16 = 48 logs. On the second evening 1/2 of the logs burn, so these 48 logs are the other 1/2. Before the second evening there were 2 × 48 = 96 logs. On the first evening 1/4 of all the logs burn, so these 96 logs are 3/4 of all. 1/4 of all the logs is 96 ÷ 3 = 32 logs. So there were 4 × 32 = 128 logs at first."
+skills:
+  primary:
+    - fractions
+band: grade-5
+difficulty: 4

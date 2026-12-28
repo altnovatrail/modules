@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-numbers-that-climb
+statement:
+  - text: The numbers from 10 to 99 stand on 90 cards, one on each card. A number climbs if its second digit is larger than its first, as in 27. The cards lie face down, and Juan takes some of them. What is the smallest number of cards he must take to be sure of three numbers that climb?
+givens:
+  - The cards hold the numbers from 10 to 99.
+  - A number climbs if its second digit is larger than its first.
+  - Juan needs three numbers that climb.
+unknown: The smallest number of cards that is sure to hold three climbing numbers.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "57"
+          units:
+            - card
+            - cards
+          trap_values:
+            - value: "3"
+              trap: lucky-case
+              text: Other numbers may come first.
+            - value: "48"
+              trap: ignored-condition
+              text: Does a number with equal digits climb?
+            - value: "54"
+              trap: stopped-early
+              text: Perhaps none of these numbers climbs.
+            - value: "55"
+              trap: ignored-condition
+              text: Juan needs more than one such card.
+    simpler_case: The numbers from 10 to 39 stand on 30 cards, one on each. Ana wants a number with two equal digits, such as 22. She takes cards without looking. What is the smallest number of cards she must take to be sure of one?
+leading_question: Which of the numbers from 10 to 19 climb?
+techniques:
+  - worst-case
+leak_phrases:
+  - "57 cards"
+  - fifty-seven
+  - "36 numbers"
+  - "54 cards"
+solution:
+  - text: "First count the numbers that climb. With the first digit 1 they are 12 to 19, 8 numbers. With 2 they are 23 to 29, 7 numbers. Each time there is one fewer, down to 89 alone. That makes 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 36 numbers. The other 90 − 36 = 54 do not climb. In the unluckiest way these 54 cards come first, and only then the ones that climb. With 54 + 2 = 56 cards Juan may have only two that climb. So he must take 54 + 3 = 57 cards. In the picture the numbers that climb are red."
+  - picture: pictures/sure-to-get-numbers-that-climb-solution.png
+    alt: "2 groups, from left to right: a group with 5 packs of ten white balls and 4 loose white balls; group next with 3 red balls."
+    width: 640
+    height: 165
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 4

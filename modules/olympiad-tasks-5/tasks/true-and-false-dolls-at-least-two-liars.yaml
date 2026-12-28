@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-dolls-at-least-two-liars
+statement:
+  - text: Four dolls on a shelf talk when nobody looks. Each doll is a knight or a liar. A knight always tells the truth, and a liar always lies. Nur says that at least two of the four are liars. Pia says that Nur is a liar. Eda says that Pia is a knight. Hoa says that Eda is a liar. Which of the dolls are liars?
+givens:
+  - Each doll is a knight or a liar.
+  - "Nur: at least two of the four are liars."
+  - "Pia: Nur is a liar."
+  - "Eda: Pia is a knight."
+  - "Hoa: Eda is a liar."
+unknown: Which of the four dolls are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Nur and Hoa
+          - Pia
+          - Pia and Hoa
+          - It cannot be told
+          - Pia and Eda
+        check:
+          kind: choice
+          key: Pia and Eda
+          trap_values:
+            - value: Nur and Hoa
+              trap: answered-other-question
+              text: The question asks who lies. Look again.
+            - value: Pia
+              trap: one-clue-only
+              text: Now judge what Eda says about Pia.
+            - value: Pia and Hoa
+              trap: rule-unchecked
+              text: Is what Hoa says true or false?
+            - value: It cannot be told
+              trap: one-clue-only
+              text: Count the liars. Then read Nur's words.
+    simpler_case: Three robots, Bop, Fip and Mip, play a game. Each of them always tells the truth or always lies. Bop says that at least one of the three lies. Fip says that Bop lies. Mip says that Fip lies. Which robot lies?
+leading_question: Can Nur and Pia both be right? And can Eda and Hoa?
+techniques:
+  - sure-first
+leak_phrases:
+  - Pia and Eda
+  - Eda and Pia
+  - Nur and Hoa are knights
+  - Nur is a knight
+solution:
+  - text: Pia calls Nur a liar. If that is true, Nur is a liar. If it is false, Pia is a liar. So exactly one of Pia and Nur is a liar. Hoa calls Eda a liar, so in the same way exactly one of Hoa and Eda is a liar. That makes exactly two liars, whoever they are. So Nur, who says at least two, is right, and Nur is a knight. Pia calls Nur a liar, so Pia is a liar. Eda calls Pia a knight, so Eda is a liar. Hoa is right about Eda, so Hoa is a knight. The liars are Pia and Eda.
+  - picture: pictures/true-and-false-dolls-at-least-two-liars-solution.png
+    alt: "4 people in a row, left to right: Nur, a child; Pia, a child; Eda, a child; Hoa, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Nur says: \"At least 2 of us are liars.\" Pia says: \"Nur is a liar.\" Eda says: \"Pia is a knight.\" Hoa says: \"Eda is a liar.\""
+    width: 424
+    height: 307
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

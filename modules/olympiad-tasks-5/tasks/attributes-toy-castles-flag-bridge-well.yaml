@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-toy-castles-flag-bridge-well
+statement:
+  - text: "52 toy castles stand in a hall. Each castle has at least one of these things: a flag, a bridge and a well. 21 of the castles have no flag, 22 have no bridge and 24 have no well. The picture shows some of the numbers. How many castles have all three things?"
+  - picture: pictures/attributes-toy-castles-flag-bridge-well.png
+    alt: "A diagram of 3 circles: a red circle \"flag\", an orange circle \"bridge\" and a blue circle \"well\", overlapping so that each two share a part and all three share the middle. In \"flag\" but outside \"bridge\" and \"well\": the number 8. In \"bridge\" but outside \"flag\" and \"well\": the number 5. In \"well\" but outside \"flag\" and \"bridge\": the number 7. In all three circles: a question mark. Every other part is empty."
+    width: 341
+    height: 321
+givens:
+  - There are 52 castles.
+  - Each castle has at least one of the things.
+  - "21 castles have no flag."
+  - "22 castles have no bridge."
+  - "24 castles have no well."
+unknown: How many castles have a flag, a bridge and a well.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - castle
+            - castles
+          trap_values:
+            - value: "27"
+              trap: answered-other-question
+              text: Those castles have exactly two things.
+            - value: "32"
+              trap: three-counted-in-two
+              text: Some of those have only two things.
+            - value: "11"
+              trap: answered-other-question
+              text: Those castles have no well.
+            - value: "20"
+              trap: stopped-early
+              text: Those castles have only one thing.
+    simpler_case: Each of 12 cakes has cream, nuts or both. 4 of the cakes have no cream, and 5 have no nuts. How many cakes have both cream and nuts?
+leading_question: In which parts of the picture do the castles with no flag stand?
+techniques:
+  - count-those-without
+  - mark-off
+leak_phrases:
+  - "5 castles"
+  - five castles
+solution:
+  - text: "The 21 castles with no flag have only a bridge, only a well, or both of these. So 21 − 5 − 7 = 9 castles have a bridge and a well, but no flag. In the same way 22 − 8 − 7 = 7 have a flag and a well, but no bridge. And 24 − 8 − 5 = 11 have a flag and a bridge, but no well. 9 + 7 + 11 = 27 castles have exactly two things, and 8 + 5 + 7 = 20 have only one. All the others have three: 52 − 27 − 20 = 5. So 5 castles have all three things."
+  - picture: pictures/attributes-toy-castles-flag-bridge-well-solution.png
+    alt: "A diagram of 3 circles: a red circle \"flag\", an orange circle \"bridge\" and a blue circle \"well\", overlapping so that each two share a part and all three share the middle. In \"flag\" but outside \"bridge\" and \"well\": the number 8. In \"bridge\" but outside \"flag\" and \"well\": the number 5. In \"well\" but outside \"flag\" and \"bridge\": the number 7. In \"flag\" and \"bridge\" but outside \"well\": the number 11. In \"flag\" and \"well\" but outside \"bridge\": the number 7. In \"bridge\" and \"well\" but outside \"flag\": the number 9. In all three circles: the number 5."
+    width: 341
+    height: 321
+skills:
+  primary:
+    - attributes
+band: grade-5
+difficulty: 3

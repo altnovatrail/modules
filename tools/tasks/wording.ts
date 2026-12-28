@@ -4,7 +4,7 @@
 // heuristic only where its comment says so; each finds a fault the module format cannot see.
 
 import { creatures, names } from "@altnovatrail/picture-kit";
-import { numberWord, words } from "./gates/text.ts";
+import { numberWord, wordedNumbers, words } from "./gates/text.ts";
 import type { Dictionary } from "./translation.ts";
 
 /** A rule a text of a translation breaks, and why. */
@@ -120,6 +120,9 @@ const RU_UNITS: Readonly<Record<string, number>> = {
   тысячу: 1000,
   тысяч: 1000,
   тысячей: 1000,
+  миллион: 1_000_000,
+  миллиона: 1_000_000,
+  миллионов: 1_000_000,
   девяносто: 90,
   девяноста: 90,
 };
@@ -202,55 +205,15 @@ function russianOrdinal(w: string): number | undefined {
   return stem === undefined ? undefined : RU_ORDINALS[stem];
 }
 
-/** The place of a round number's last figure that is not 0: 1000 of 2000, 10 of 20, 1 of 25. */
-function placeOf(n: number): number {
-  let place = 1;
-  while (n !== 0 && n % (place * 10) === 0) place *= 10;
-  return place;
-}
-
 /**
  * The numbers a text names in words, in the language of lang; a compound counts as its parts' sum,
- * «сто двадцать пять» as 125, and hundreds and thousands as a product, «две тысячи» as 2000.
+ * «сто двадцать пять» as 125, and hundreds, thousands and millions as a product, «две тысячи» as
+ * 2000. English joins the tens to the hundreds by "and": one hundred and fifty-four.
  */
 export function numbersInWords(text: string, lang: string): number[] {
-  const out: number[] = [];
-  for (const piece of text.split(/[,.;:!?…—–()«»"“”„]/u)) out.push(...numbersInRun(piece, lang));
-  return out;
-}
-
-/** The numbers a stretch of a text with no mark of punctuation names in words. */
-function numbersInRun(text: string, lang: string): number[] {
-  const out: number[] = [];
-  let run: number | undefined;
-  for (const word of words(text)) {
-    const value = lang === "ru" ? russianNumber(word) : numberWord(word);
-    // English joins the tens to the hundreds by "and": one hundred and fifty-four.
-    if (
-      value === undefined &&
-      lang !== "ru" &&
-      word.toLowerCase() === "and" &&
-      run !== undefined &&
-      run % 100 === 0
-    )
-      continue;
-    if (value === undefined) {
-      if (run !== undefined) out.push(run);
-      run = undefined;
-      continue;
-    }
-    if (run !== undefined && (value === 100 || value === 1000) && run < value) run *= value;
-    // The hundreds after the thousands: in two thousand six hundred only the six is multiplied.
-    else if (run !== undefined && value === 100 && run % 1000 > 0 && run % 1000 < 10)
-      run += (run % 1000) * 99;
-    else if (run !== undefined && value < placeOf(run)) run += value;
-    else {
-      if (run !== undefined) out.push(run);
-      run = value;
-    }
-  }
-  if (run !== undefined) out.push(run);
-  return out;
+  return lang === "ru"
+    ? wordedNumbers(text, russianNumber)
+    : wordedNumbers(text, numberWord, "and");
 }
 
 /**
@@ -359,6 +322,8 @@ export function wordingOf(
     const people = base.replaceAll("Dot paper", "dot paper");
     for (const [name, entry] of Object.entries(names)) {
       if (!named(people, name)) continue;
+      // Jun alone, as a box among the months, and worded as the month, is no child named Jun.
+      if (name === "Jun" && base === "Jun" && given === "Июн") continue;
       if (!says(given, stemsOf(entry.ru.nom, entry.ru.gen)))
         add(
           "translation.names",
@@ -468,8 +433,9 @@ export function wordsOf(
 // or says. Every other string of a scene is an ID, a reference or a value the kind reads, which the
 // translation keeps, so that its parts and its key stay the base's. A kind that draws words under
 // another member needs it here before its scene is translated; a letter of a node's mark, one of a
-// word written on a card, and the letters written on balance's things alike, which the kind reads by
-// their places, are words too, and any other letter names a thing.
+// word written on a card, the letters written on balance's things alike, which the kind reads by
+// their places, the names of the boxes things are shared out among, given by place too, and who gets
+// and what is shared out in the plans of bars, are words as well, and any other letter names a thing.
 export const SCENE_WORDS = new Set([
   "label",
   "name",
@@ -492,8 +458,10 @@ export const SCENE_WORDS = new Set([
 export const SCENE_IDS = new Set(["clues"]);
 
 // The values a kind reads under a member that holds a word elsewhere, by the member above: a road of
-// moves is told in m or km, which the kind words itself, while a unit of dots is the word it draws.
-export const SCENE_VALUES = new Set(["road.unit"]);
+// moves is told in m or km, and a job of bars in hours or minutes, which the kinds word themselves,
+// while a unit of dots is the word it draws; a brace of bars names under same the strip whose equal
+// part it takes.
+export const SCENE_VALUES = new Set(["road.unit", "job.unit", "braces.same"]);
 
 // The members that hold a map of words, each of its strings a word whatever its key: views' words,
 // {arrow: Front}.
@@ -504,7 +472,9 @@ const WORD_MAPS = new Set(["words"]);
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
  * node's mark, {node_marks: {"v1:h1": {letter: O}}}, or one of the letters of things alike, {alike:
- * {letters: [A, B, C]}}, and no member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
+ * {letters: [A, B, C]}}, or the name of a box things are shared out among, {spread: {boxes: [Mon,
+ * Tue]}}, or who gets or what is shared out in plans, {plans: {who: Vases, what: Flowers}}, and no
+ * member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
@@ -515,7 +485,9 @@ export function isSceneWord(at: readonly string[]): boolean {
     ((member !== undefined && SCENE_WORDS.has(member)) ||
       keys.some((key) => WORD_MAPS.has(key)) ||
       (member === "letter" && keys.includes("node_marks")) ||
-      (member === "letters" && keys.includes("alike")))
+      (member === "letters" && keys.includes("alike")) ||
+      (member === "boxes" && keys.includes("spread")) ||
+      ((member === "who" || member === "what") && keys.at(-2) === "plans"))
   );
 }
 

@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.reference.json:
+# edit the source and build again, never this file.
+id: figure-counting-wall-lamp
+statement:
+  - text: Square tiles cover a bathroom wall, and a lamp sits on the yellow one. Dario wants to stick a frame of blue tape along the edges of the tiles. The frame must be a rectangle of any size, and a square is a rectangle too. The yellow tile must not be inside the frame. Two frames of the same size in different places are different. How many frames can Dario choose from?
+  - picture: pictures/figure-counting-wall-lamp.png
+    alt: "A grid of 5 rows and 4 columns. Row 1 from the left: empty, empty, empty, empty. Row 2 from the left: empty, empty, yellow, empty. Row 3 from the left: empty, empty, empty, empty. Row 4 from the left: empty, empty, empty, empty. Row 5 from the left: empty, empty, empty, empty. Coloured cells: 1 yellow; 19 not coloured."
+    width: 287
+    height: 351
+unknown: How many rectangles of every size do not hold the yellow tile.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "102"
+          units:
+            - frame
+            - frames
+          trap_values:
+            - value: "149"
+              trap: missed-case
+              text: Larger frames can hold the yellow tile too.
+            - value: "48"
+              trap: wrong-shape
+              text: These frames all hold the yellow tile.
+            - value: "19"
+              trap: only-small
+              text: A frame can go round several tiles.
+            - value: "73"
+              trap: kind-too-narrow
+              text: Square frames are rectangles too.
+    simpler_case: A garden path is 4 square stones in a row, and the second stone is red. A rectangle is one stone or several side by side. How many rectangles do not hold the red stone?
+leading_question: "Think of a frame that does hold the yellow tile: on which lines can its top edge lie?"
+techniques:
+  - two-lines-each-way
+  - list-in-order
+leak_phrases:
+  - "102 frames"
+  - a hundred and two
+  - one hundred and two
+solution:
+  - text: "Count all the rectangles first, then take off those that hold the yellow tile. A rectangle needs two of the 6 level lines, 6 × 5 ÷ 2 = 15 choices, and two of the 5 upright lines, 5 × 4 ÷ 2 = 10 choices. 15 × 10 = 150 rectangles. The solution picture shows one that holds the yellow tile. To hold it, the top edge must lie on one of the 2 level lines above it and the bottom edge on one of the 4 below it: 2 × 4 = 8 choices. The left edge must lie on one of the 3 upright lines to its left and the right edge on one of the 2 to its right: 3 × 2 = 6 choices. 8 × 6 = 48 rectangles hold the yellow tile. 150 − 48 = 102 frames."
+  - picture: pictures/figure-counting-wall-lamp-solution.png
+    alt: "A grid of 5 rows and 4 columns. Row 1 from the left: empty, blue, blue, empty. Row 2 from the left: empty, blue, yellow, empty. Row 3 from the left: empty, blue, blue, empty. Row 4 from the left: empty, blue, blue, empty. Row 5 from the left: empty, empty, empty, empty. Coloured cells: 7 blue, 1 yellow; 12 not coloured."
+    width: 287
+    height: 351
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 5

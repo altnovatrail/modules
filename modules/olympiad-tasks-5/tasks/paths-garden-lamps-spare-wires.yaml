@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-garden-lamps-spare-wires
+statement:
+  - text: The circles are lamps in a garden, and the lines are wires. Lamp A is plugged in. Power goes from A along the wires, and it can pass through one lamp to the next. Yara wants to take away as many wires as she can. All the lamps must still glow. How many wires can she take away?
+  - picture: pictures/paths-garden-lamps-spare-wires.png
+    alt: "7 points: A, B, C, D, E, F and G. 10 lines: between A and B; between B and C; between C and D; between D and E; between E and F; between F and A; between G and A; between G and C; between G and D; between G and F."
+    width: 418
+    height: 339
+unknown: The largest number of wires that are not needed.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - wire
+            - wires
+          trap_values:
+            - value: "3"
+              trap: first-found-not-best
+              text: Is there still a ring of wires?
+            - value: "5"
+              trap: missed-case
+              text: Does every lamp still glow?
+            - value: "6"
+              trap: stopped-early
+              text: Are these the wires that stay?
+            - value: "7"
+              trap: ignored-condition
+              text: Power must find a way to each lamp.
+    simpler_case: Four ponds are joined by 5 ditches, and a duck can swim from every pond to every other. A digger fills in as many ditches as it can. The duck must still be able to swim to every pond. How many ditches does the digger fill in?
+leading_question: Think of all the wires gone, so that only lamp A glows. Which wire would you put back first, and what does it bring?
+techniques:
+  - mark-off
+  - draw
+leak_phrases:
+  - "4 wires"
+  - four wires
+solution:
+  - text: "Think of all the wires gone. Then only lamp A glows. Each wire that is put back can bring power to one new lamp at most. There are 6 lamps beside A, so at least 6 wires must stay. And 6 are enough: A–B, A–F, A–G, G–C, G–D and D–E. With these every lamp glows. Now count all the wires: 6 go round the outside and 4 go to G, and that is 10. 10 − 6 = 4. Yara can take away 4 wires."
+  - picture: pictures/paths-garden-lamps-spare-wires-solution.png
+    alt: "7 points: A, B, C, D, E, F and G. 10 lines: between A and B; between B and C; between C and D; between D and E; between E and F; between F and A; between G and A; between G and C; between G and D; between G and F. Highlighted, the edges between A and B, D and E, F and A, G and A, G and C, and G and D."
+    width: 418
+    height: 339
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 1

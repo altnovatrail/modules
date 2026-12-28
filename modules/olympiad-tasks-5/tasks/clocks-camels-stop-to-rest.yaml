@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-camels-stop-to-rest
+statement:
+  - text: "Some camels carry tents, food and two old clocks through a desert. The brass clock gains 3 minutes each hour, and the copper clock loses 9. When the camels set off in the morning, both clocks are right. When they stop to rest, the brass clock shows 12:32 and the copper clock shows 11:44. What is the real time then?"
+givens:
+  - The brass clock gains 3 minutes each hour
+  - The copper clock loses 9 minutes each hour
+  - Both are right when the camels set off
+  - "At the stop they show 12:32 and 11:44"
+unknown: The real time when the camels stop.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "12:29"
+          - "11:20"
+          - "12:44"
+          - "11:44"
+          - "12:20"
+        check:
+          kind: choice
+          key: "12:20"
+          trap_values:
+            - value: "12:29"
+              trap: drift-once
+              text: The brass clock gains this in each hour.
+            - value: "11:20"
+              trap: past-sixty
+              text: Past a whole hour, the hour changes.
+            - value: "12:44"
+              trap: reversed-relation
+              text: The brass clock is ahead, not behind.
+            - value: "11:44"
+              trap: one-mover-only
+              text: The copper clock is not right either.
+    simpler_case: "A toy fox and a toy bear have clocks that were set right at the same moment. The fox's clock gains 2 minutes each hour, and the bear's clock loses 4. Now they show 2:06 and 1:48. What is the real time?"
+leading_question: Does the real time lie between the times on the two clocks, or not?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "12:20"
+  - "20 past 12"
+  - twenty past twelve
+  - "4 hours"
+  - four hours
+  - "12 minutes fast"
+solution:
+  - text: "In one hour the brass clock runs 3 minutes ahead, and the copper clock falls 9 minutes behind. So they come 3 + 9 = 12 minutes further apart each hour. From 11:44 to 12:32 it is 48 minutes. 48 ÷ 12 = 4, so 4 hours have gone. In 4 hours the brass clock has gained 4 × 3 = 12 minutes. 12 minutes before 12:32 it is 12:20. Check: the copper clock has lost 4 × 9 = 36 minutes, and 36 minutes after 11:44 it is 12:20 too. The real time is 12:20."
+  - picture: pictures/clocks-camels-stop-to-rest-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Brass: the minute hand points between 6 and 7, at minute 32, the hour hand is between 12 and 1. Clock Real: the minute hand points at 4, the hour hand is between 12 and 1. Clock Copper: the minute hand points between 8 and 9, at minute 44, the hour hand is between 11 and 12."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

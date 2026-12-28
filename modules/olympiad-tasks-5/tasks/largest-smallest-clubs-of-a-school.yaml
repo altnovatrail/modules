@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-clubs-of-a-school
+statement:
+  - text: A school starts some new clubs, and 40 children join in. Each child goes to exactly one club. A club must have at least 3 children. No two clubs have the same number of children. What is the largest number of clubs that the school can start?
+givens:
+  - "40 children join, and each goes to exactly one club"
+  - A club has at least 3 children
+  - No two clubs have the same number of children
+unknown: The largest number of clubs for 40 children.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - club
+            - clubs
+          trap_values:
+            - value: "8"
+              trap: ignored-condition
+              text: How many children must a club have?
+            - value: "13"
+              trap: ignored-condition
+              text: Do two clubs have the same number?
+            - value: "7"
+              trap: off-by-one
+              text: Are there enough children for the last club?
+            - value: "5"
+              trap: first-found-not-best
+              text: That works. Can there be one club more?
+    simpler_case: Ada threads 17 beads onto some strings and uses all of them. Every string gets at least 2 beads, and no two strings get the same number. What is the largest number of strings that she can use?
+leading_question: How many children do the three smallest clubs have at least?
+techniques:
+  - bound-then-example
+  - boxes-evenly
+leak_phrases:
+  - "6 clubs"
+  - six clubs
+  - six
+solution:
+  - text: "There are many clubs when each club is as small as it can be. The numbers are different and start at 3. Add them up: 3 + 4 = 7, 7 + 5 = 12, 12 + 6 = 18, 18 + 7 = 25 and 25 + 8 = 33. So six clubs need at least 33 children, and seven clubs need at least 33 + 9 = 42. There are only 40 children, so seven clubs are too many. Six clubs do work: 3, 4, 5, 6, 7 and 15 children make 40, and all the numbers are different. The largest number is 6 clubs."
+  - picture: pictures/largest-smallest-clubs-of-a-school-solution.png
+    alt: "6 things in a row, from left to right: a card \"3\", a card \"4\", a card \"5\", a card \"6\", a card \"7\", a card \"15\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 2

@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-tram-tracks-under-repair
+statement:
+  - text: The circles are tram stops, and the lines are tracks between them. The town wants to repair tracks, and it closes as many at once as it can. People must still be able to go by tram from every stop to every other. They may pass other stops on the way. How many tracks does the town close?
+  - picture: pictures/paths-tram-tracks-under-repair.png
+    alt: "8 points: A, B, C, D, E, F, G and H. 12 lines: between A and B; between B and C; between A and D; between B and E; between C and F; between D and E; between E and F; between B and D; between C and E; between D and G; between E and G; between F and H."
+    width: 418
+    height: 361
+unknown: The largest number of tracks that can close at the same time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - track
+            - tracks
+          trap_values:
+            - value: "2"
+              trap: first-found-not-best
+              text: More tracks can close at once.
+            - value: "3"
+              trap: first-found-not-best
+              text: Look for rings of open tracks.
+            - value: "4"
+              trap: missed-case
+              text: Is one ring of tracks still open?
+            - value: "7"
+              trap: stopped-early
+              text: Do these tracks close, or stay open?
+    simpler_case: Five caves are joined by tunnels, one between every two caves. That makes 10 tunnels. Mice fill in as many tunnels as they can. They must still be able to get from every cave to every other, past other caves if need be. How many tunnels do they fill in?
+leading_question: Which track must stay open, whatever else the town closes?
+techniques:
+  - mark-off
+  - point
+leak_phrases:
+  - "5 tracks"
+  - five tracks
+solution:
+  - text: "Look at the five small rings: A, B, D and B, D, E and B, C, E and C, E, F and D, E, G. In a ring one track can close, for the trams can go round the other way. Close A–B, D–E, B–C, C–F and D–G, one after another. Each time the stops stay joined, and one ring is gone. Now 5 tracks are closed, and A–D, B–D, B–E, C–E, E–F, E–G and F–H are open. Can one more close? Start at one stop. Each open track can bring in one new stop at most. There are 7 other stops, so at least 7 tracks must stay open, and just 7 are left. The town closes 5 tracks."
+  - picture: pictures/paths-tram-tracks-under-repair-solution.png
+    alt: "8 points: A, B, C, D, E, F, G and H. 12 lines: between A and B; between B and C; between A and D; between B and E; between C and F; between D and E; between E and F; between B and D; between C and E; between D and G; between E and G; between F and H. Highlighted, the edges between A and D, B and E, E and F, B and D, C and E, E and G, and F and H."
+    width: 418
+    height: 361
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 2

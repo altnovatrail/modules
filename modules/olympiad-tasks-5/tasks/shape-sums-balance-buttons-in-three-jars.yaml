@@ -1,0 +1,74 @@
+# A task of On your own of the lesson shape-sums, written by hand on the widget kind balance, the
+# twin of the topic's task shape-sums-buttons-in-three-jars, whose sums are rows of letters here
+# too, with no place for a new row: the way is the child's. The child writes with the pen for their
+# own work, which nothing checks, and taps the answer beside the sheet. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: shape-sums-balance-buttons-in-three-jars
+statement:
+  - text: "Nadia keeps buttons in three jars. The red jar holds x buttons, the blue jar y buttons and the green jar n buttons. The same letter is always the same number. She counts the jars two at a time: x + y = 53, y + n = 68 and x + n = 59. How many buttons are in all three jars together?"
+givens:
+  - "Red and blue jars: x + y = 53"
+  - "Blue and green jars: y + n = 68"
+  - "Red and green jars: x + n = 59"
+unknown: "How many buttons the three jars hold together."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: balance
+  scene_schema: 1
+  scene:
+    things:
+      x: {letter: x}
+      "y": {letter: "y"}
+      "n": {letter: "n"}
+    balances:
+      - {left: [{thing: x}, {thing: "y"}], right: [{number: 53}], tilt: level}
+      - {left: [{thing: "y"}, {thing: "n"}], right: [{number: 68}], tilt: level}
+      - {left: [{thing: x}, {thing: "n"}], right: [{number: 59}], tilt: level}
+    box: [60, 68, 90, 121, 180]
+    goal: {together: true}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["60", "68", "90", "121", "180"]
+        check:
+          kind: choice
+          key: "90"
+          option_keys:
+            - {option: "60", key: 60}
+            - {option: "68", key: 68}
+            - {option: "90", key: 90}
+            - {option: "121", key: 121}
+            - {option: "180", key: 180}
+          trap_values:
+            - value: "60"
+              trap: parts-miscounted
+              text: "Look how often each letter is there."
+            - value: "68"
+              trap: answered-other-question
+              text: "That is only two of the jars."
+            - value: "121"
+              trap: pairs-not-halved
+              text: "The blue jar is in both of those."
+            - value: "180"
+              trap: pairs-not-halved
+              text: "Every jar is counted more than once there."
+    simpler_case: "Mei, Juno and Sami pick up shells. Mei and Juno have 5 shells together. Juno and Sami have 7 shells together. Mei and Sami have 6 shells together. How many shells do the three children have together?"
+leading_question: "In how many of the three sums does the letter x stand?"
+techniques: [add-all-pairs]
+class: shapes-stand-for-numbers
+leak_phrases:
+  - "ninety"
+  - "90 buttons"
+  - "n = 90"
+solution:
+  - text: "The three sums together make 53 + 68 + 59 = 180. In them x stands twice, y stands twice and n stands twice. So 180 buttons are all three jars counted two times. Counted once, they hold 180 ÷ 2 = 90 buttons. There are 90 buttons in the three jars together."
+  - picture: pictures/shape-sums-buttons-in-three-jars-solution.png
+    alt: "Row 1: 53 plus 68 plus 59 equals 180. Row 2: 2 times 90 equals 180. Row 3: x plus y plus n equals 90."
+    width: 408
+    height: 232
+skills:
+  primary: [shape-sums]
+band: grade-5
+difficulty: 1

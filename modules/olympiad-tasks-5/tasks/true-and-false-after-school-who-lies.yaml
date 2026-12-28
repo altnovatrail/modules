@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-after-school-who-lies
+statement:
+  - text: Four friends play a game after school. Which of the four are liars?
+  - picture: pictures/true-and-false-after-school-who-lies.png
+    alt: "4 people in a row, left to right: Ren, a boy; Liv, a girl; Sia, a girl; Ugo, a boy. Each is a knight, who always tells the truth, or a liar, who always lies. Ren says: \"Sia is a liar.\" Liv says: \"Ugo is a liar.\" Sia says: \"Ren is a liar.\" Ugo says: \"At least 1 of us is a liar.\""
+    width: 424
+    height: 307
+unknown: Which of the four friends are liars, or whether it can be told at all.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Ren and Liv
+          - Liv and Sia
+          - Liv
+          - Ren and Sia
+          - It cannot be told
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Ren and Liv
+              trap: guessed-undecided
+              text: Could it be Sia in place of Ren?
+            - value: Liv and Sia
+              trap: guessed-undecided
+              text: Could it be Ren in place of Sia?
+            - value: Liv
+              trap: one-clue-only
+              text: Two others quarrel. Read their words too.
+            - value: Ren and Sia
+              trap: rule-unchecked
+              text: Can two who quarrel both be liars?
+    simpler_case: Ana, Ben and Cal play a game. Each of them always tells the truth or always lies. Ana says that Ben lies. Ben says that Ana lies. Cal says that all three of them tell the truth. Of which of the three can you surely say that he or she lies?
+leading_question: Start with the two who speak about each other. What do you know about them?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - cannot be told
+  - either Ren or Sia
+  - nobody can tell
+  - no way to tell
+solution:
+  - text: "Ren and Sia each call the other a liar. If one of them is a knight, the other is a liar. If one of them is a liar, the other is a knight. So exactly one of these two is a liar. Ugo says that at least 1 of them all is a liar. That is true, so Ugo is a knight. Liv calls Ugo a liar. That is false, so Liv is a liar. So there are two liars: Liv, and one of Ren and Sia. Now try both. With Ren a knight and Sia a liar, everybody's words fit. With Sia a knight and Ren a liar, everybody's words fit too. So it cannot be told who the liars are."
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

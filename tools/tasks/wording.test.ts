@@ -73,9 +73,11 @@ test("each rule finds its fault", () => {
     "translation.length",
   ]);
   assert.deepEqual(rules("Tom counts.", "Пётр считает."), ["translation.names"]);
-  assert.deepEqual(rules("Two Pibs sing.", "Две зопы поют."), ["translation.names"]);
+  assert.deepEqual(rules("Two Pibs sing.", "Две зебы поют."), ["translation.names"]);
   assert.deepEqual(rules("Dot paper: two bags.", "Бумага: два мешка."), []);
   assert.deepEqual(rules("Dot has two bags.", "У Тома два мешка."), ["translation.names"]);
+  assert.deepEqual(rules("Jun", "Июн"), []);
+  assert.deepEqual(rules("Jun", "Том"), ["translation.names"]);
   assert.deepEqual(rules("Two Pibs sing.", "Два пиба поют."), []);
   assert.deepEqual(rules("Ты нашёл.", "Ты нашёл."), ["translation.gender"]);
 });
@@ -163,6 +165,17 @@ test("Russian quotation marks inside «» are „“, and numbers in words take 
     numbersInWords("ten thousand and five, two hundred thousand", "en"),
     [10005, 200000],
   );
+  assert.deepEqual(
+    numbersInWords("миллион, два миллиона и сто двадцать пять тысяч", "ru"),
+    [1_000_000, 2_000_000, 125_000],
+  );
+  assert.deepEqual(numbersInWords("a million and three hundred thousand", "en"), [1_300_000]);
+  assert.deepEqual(rules("A city has 1 000 000 people.", "В городе миллион человек."), []);
+  assert.deepEqual(rules("Take 3/4 or 20 % of 3 : 5.", "Возьми 3/4 или 20 % от 3 : 5."), []);
+  assert.deepEqual(rules("Eat 3/4 of 7★32.", "Съешь 3/5 от 7★32."), [
+    "translation.numbers",
+    "translation.numbers",
+  ]);
   assert.deepEqual(numbersInDigits("1 000 и 2,5", "ru"), [1000, 2.5]);
   assert.deepEqual(numbersInDigits("1,000 and 2.5"), [1000, 2.5]);
   assert.deepEqual(rules("The price is 1,000 coins.", "Цена 1 000 монет."), []);
@@ -244,9 +257,17 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["sheets", "0", "tag"]), true, "the words on a sheet of cycle");
   assert.equal(isSceneWord(["plane", "unit"]), true, "the unit dots writes after a length");
   assert.equal(isSceneWord(["road", "unit"]), false, "what a road of moves is told in");
+  const brace = ["strips", "braces", "2", "same"];
+  assert.equal(isSceneWord(brace), false, "the strip a brace of bars takes the equal part of");
+  assert.equal(isSceneWord(["job", "unit"]), false, "what a job of bars is told in");
   const mark = ["sheet", "node_marks", "v1:h1", "letter"];
   assert.equal(isSceneWord(mark), true, "a letter of a word written on a card of cells");
   assert.equal(isSceneWord(["things", "red", "letter"]), false, "the letter that names a thing");
   assert.equal(isSceneWord(["alike", "letters", "0"]), true, "a letter written on a thing alike");
   assert.equal(isSceneWord(["letters", "0"]), false, "letters that are no things alike");
+  assert.equal(isSceneWord(["spread", "boxes", "0"]), true, "the name of a box things go into");
+  assert.equal(isSceneWord(["boxes", "0"]), false, "boxes that no things are shared out among");
+  assert.equal(isSceneWord(["plans", "who"]), true, "who gets in two plans of bars");
+  assert.equal(isSceneWord(["plans", "what"]), true, "what two plans of bars share out");
+  assert.equal(isSceneWord(["clue", "who"]), false, "who a clue is about");
 });

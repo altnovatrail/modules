@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-two-choirs-in-rows
+statement:
+  - text: Two choirs stand in rows on a big stage. The morning choir has 84 singers, and the evening choir has 132. All the rows are equally long, and nobody is left over. In each row stand singers of only one choir. The rows are as long as they can be. How many rows does the evening choir make?
+givens:
+  - The morning choir has 84 singers
+  - The evening choir has 132 singers
+  - All the rows are equally long
+  - The rows are as long as they can be
+unknown: How many rows the evening choir makes.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "11"
+          units:
+            - row
+            - rows
+          trap_values:
+            - value: "7"
+              trap: answered-other-question
+              text: Those are the rows of the morning choir.
+            - value: "12"
+              trap: answered-other-question
+              text: That counts the singers in one row.
+            - value: "18"
+              trap: wrong-operation
+              text: Count the rows of one choir only.
+            - value: "22"
+              trap: first-found-not-best
+              text: Longer rows are possible, so there are fewer.
+    simpler_case: Arlo has 20 red bricks and 30 yellow bricks. He lays them all in rows, and all the rows have the same number of bricks. In each row the bricks have one colour. The rows are as long as they can be. How many yellow rows does he lay?
+leading_question: Could there be 10 singers in every row, with nobody left over?
+techniques:
+  - factor-tree
+leak_phrases:
+  - "11 rows"
+  - eleven rows
+solution:
+  - text: "All the rows are equally long, so the number of singers in a row goes into 84 and into 132. Take both numbers apart: 84 = 2 × 2 × 3 × 7 and 132 = 2 × 2 × 3 × 11. Both hold 2 × 2 × 3 and nothing more, so the longest rows have 12 singers. The evening choir makes 132 ÷ 12 = 11 rows."
+  - picture: pictures/gcd-lcm-two-choirs-in-rows-solution.png
+    alt: "A tree diagram growing down from \"132\" at the top; lines join each node to the nodes below it. Below \"132\": \"12\", \"11\". Below \"12\": \"4\", \"3\". Below \"4\": \"2\", \"2\"."
+    width: 236
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 2

@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/attributes.tasks.json:
+# edit the source and build again, never this file.
+id: attributes-snow-globes-only-a-house
+statement:
+  - text: A shop has 60 snow globes. 52 of the globes have a house inside, 49 have a tree and 47 have a star. The picture shows one more number. What is the smallest possible number of globes that have a house, a tree and a star?
+  - picture: pictures/attributes-snow-globes-only-a-house.png
+    alt: "A diagram of 3 circles in a box: an orange circle \"house\", a green circle \"tree\" and a yellow circle \"star\", overlapping so that each two share a part and all three share the middle. In \"house\" but outside \"tree\" and \"star\": the number 5. In all three circles: a question mark. Every other part is empty."
+    width: 376
+    height: 361
+givens:
+  - There are 60 globes.
+  - "52 globes have a house."
+  - "49 globes have a tree."
+  - "47 globes have a star."
+unknown: The fewest globes that can have a house, a tree and a star.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "33"
+          units:
+            - globe
+            - globes
+          trap_values:
+            - value: "27"
+              trap: stopped-early
+              text: Those globes may miss something.
+            - value: "41"
+              trap: kind-too-narrow
+              text: Some of those may have no star.
+            - value: "28"
+              trap: double-count
+              text: The globes in the picture miss two things.
+            - value: "47"
+              trap: answered-other-question
+              text: So many is the most, not the fewest.
+    simpler_case: There are 15 lorries. 13 of them have a lamp, and 12 have a horn. 2 of the lorries have no lamp and no horn. How many lorries have both a lamp and a horn?
+leading_question: Which globes does the number in the picture count?
+techniques:
+  - count-those-without
+  - make-a-table
+leak_phrases:
+  - "33 globes"
+  - thirty-three globes
+solution:
+  - text: "60 − 52 = 8 globes have no house, 60 − 49 = 11 have no tree and 60 − 47 = 13 have no star. The 5 globes in the picture have only a house. They have no tree and no star, so they are among the 11 and among the 13. 8 + 11 + 13 = 32 counts them twice, so at most 32 − 5 = 27 globes miss something. At least 60 − 27 = 33 globes have all three things. It can be just 33, when no other globe misses two things. The picture shows this. So the smallest possible number is 33."
+  - picture: pictures/attributes-snow-globes-only-a-house-solution.png
+    alt: "A diagram of 3 circles in a box: an orange circle \"house\", a green circle \"tree\" and a yellow circle \"star\", overlapping so that each two share a part and all three share the middle. In \"house\" but outside \"tree\" and \"star\": the number 5. In \"tree\" but outside \"house\" and \"star\": the number 0. In \"star\" but outside \"house\" and \"tree\": the number 0. In \"house\" and \"tree\" but outside \"star\": the number 8. In \"house\" and \"star\" but outside \"tree\": the number 6. In \"tree\" and \"star\" but outside \"house\": the number 8. In all three circles: the number 33. Outside every circle, in the box: the number 0."
+    width: 376
+    height: 361
+skills:
+  primary:
+    - attributes
+band: grade-5
+difficulty: 4

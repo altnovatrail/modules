@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.reference.json:
+# edit the source and build again, never this file.
+id: ordering-canoes-third-two-orders
+statement:
+  - text: Eda, Jonas, Mina, Ravi and Tala paddle down a river in five canoes, one behind another. Tala and Ravi are next to each other in the line. Eda and Mina are not next to each other. Eda is somewhere in front of Jonas. Ravi is somewhere in front of Mina. If Eda is somewhere in front of Ravi, then Tala is first. Who is third in the line?
+givens:
+  - Tala and Ravi are next to each other
+  - Eda and Mina are not next to each other
+  - Eda is somewhere in front of Jonas
+  - Ravi is somewhere in front of Mina
+  - If Eda is somewhere in front of Ravi, then Tala is first
+unknown: The friend who is third in the line.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Jonas
+          - Mina
+          - Eda
+          - Ravi
+          - It cannot be told
+        check:
+          kind: choice
+          key: Eda
+          trap_values:
+            - value: Jonas
+              trap: one-clue-only
+              text: Where do Tala and Ravi fit together?
+            - value: Mina
+              trap: half-checked
+              text: Are Eda and Mina next to each other?
+            - value: Ravi
+              trap: ignored-condition
+              text: Look again at the clue with an if.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Is the third place different in both orders?
+    simpler_case: A duck, a goat and a pig cross a bridge, one behind another. The goat and the duck are next to each other. If the pig is in front of the duck, then the goat is first. Who is last?
+leading_question: Which two friends are always together in the line?
+techniques:
+  - suppose-and-check
+  - chain
+leak_phrases:
+  - Eda is third
+  - Eda is the third
+  - Eda is in the middle
+  - the third is Eda
+solution:
+  - text: Suppose Eda is in front of Ravi. Then Tala is first. Ravi is next to Tala, so he is second. No place is left for Eda in front of Ravi, so this cannot be. So Ravi is in front of Eda. Tala is next to Ravi, so Tala is in front of Eda too. Jonas is behind Eda. Mina is behind Ravi, but nobody is between Ravi and Tala. So Mina is behind both of them. Suppose Mina is in front of Eda. Then Mina comes just after Ravi and Tala, and Eda comes just after Mina. But Eda and Mina are not next to each other. So Mina is behind Eda, and Jonas is between them. The order is Tala, Ravi, Eda, Jonas, Mina, or Ravi, Tala, Eda, Jonas, Mina. The picture shows one of the two. In both, Eda is third.
+  - picture: pictures/ordering-canoes-third-two-orders-solution.png
+    alt: "5 things in a row, from left to right: a girl (Tala), a boy (Ravi), a girl (Eda), a boy (Jonas), a girl (Mina)."
+    width: 353
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 4

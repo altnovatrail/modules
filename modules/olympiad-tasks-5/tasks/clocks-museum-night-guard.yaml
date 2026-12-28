@@ -1,0 +1,64 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-museum-night-guard
+statement:
+  - text: A guard looks after a museum at night. Two old clocks there go wrong. The purple clock gains 10 minutes each hour, and the green clock gains 5. In the evening, at the moment when his work begins, the guard puts both clocks right. His work ends after midnight, in the same night. The picture shows the two clocks when his work ends. At what time did his work begin?
+  - picture: pictures/clocks-museum-night-guard.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Purple: the minute hand points at 12, the hour hand points at 4. Clock Green: the minute hand points at 5, the hour hand is between 3 and 4."
+    width: 376
+    height: 236
+givens:
+  - The purple clock gains 10 minutes each hour
+  - The green clock gains 5 minutes each hour
+  - Both are put right in the evening, when his work begins
+  - The picture shows them after midnight, when his work ends
+unknown: The time in the evening when the guard's work began.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "8:25"
+          - "7:50"
+          - "2:50"
+          - "5:50"
+          - "9:00"
+        check:
+          kind: choice
+          key: "7:50"
+          trap_values:
+            - value: "8:25"
+              trap: one-mover-only
+              text: The green clock is not right either.
+            - value: "2:50"
+              trap: now-for-then
+              text: This is when the guard's work ends.
+            - value: "5:50"
+              trap: past-twelve
+              text: Before one o'clock comes twelve o'clock.
+            - value: "9:00"
+              trap: reversed-relation
+              text: Both clocks gain, so both are ahead.
+    simpler_case: "One afternoon, Maya puts two toy clocks right at the moment when she begins a puzzle. One clock gains 4 minutes each hour, and the other gains 1. When the puzzle is done, the clocks show 6:12 and 6:03. At what time did she begin the puzzle?"
+leading_question: When the guard's work ends, are the two clocks ahead of the real time or behind it?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "7:50"
+  - "10 to 8"
+  - ten to eight
+  - "7 hours"
+  - seven hours
+solution:
+  - text: "Both clocks run ahead, the purple one faster. So they come 10 − 5 = 5 minutes further apart each hour. The purple clock shows 4:00 and the green clock shows 3:25. They are 35 minutes apart. 35 ÷ 5 = 7, so 7 hours have gone. In 7 hours the green clock has gained 7 × 5 = 35 minutes. 35 minutes before 3:25 it is 2:50, so the guard's work ends at 2:50. From midnight to 2:50 it is 2 hours 50 minutes, and 4 hours 10 minutes of the 7 hours are left. 4 hours 10 minutes before midnight it was 7:50. The guard's work began at 7:50 in the evening."
+  - picture: pictures/clocks-museum-night-guard-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Start: the minute hand points at 10, the hour hand is between 7 and 8. Clock Real: the minute hand points at 10, the hour hand is between 2 and 3. Clock Green: the minute hand points at 5, the hour hand is between 3 and 4. Clock Purple: the minute hand points at 12, the hour hand points at 4."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 4

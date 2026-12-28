@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-wells-for-far-villages
+statement:
+  - text: "A crew digs wells for far villages. It begins its first well on the day on the sheet. Each well takes 16 days, and the crew never stops for a rest day. It digs 27 wells, one after another. So the crew is free 27 × 16 days after the day on the sheet. On which day of the week is that?"
+  - picture: pictures/remainders-wells-for-far-villages.png
+    alt: "A torn-off calendar sheet: October, 9, Monday."
+    width: 164
+    height: 210
+givens:
+  - the sheet shows the day when the crew begins
+  - each well takes 16 days
+  - the crew digs 27 wells one after another
+  - "the crew is free 27 × 16 days after the day on the sheet"
+unknown: The day of the week when the crew is free.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Wednesday
+          - Friday
+          - Sunday
+          - Saturday
+          - Tuesday
+        check:
+          kind: choice
+          key: Saturday
+          trap_values:
+            - value: Wednesday
+              trap: ignored-condition
+              text: That counts one well only.
+            - value: Friday
+              trap: off-by-one
+              text: Count the last few days once more.
+            - value: Sunday
+              trap: off-by-one
+              text: The first day itself does not count.
+            - value: Tuesday
+              trap: quotient-for-rest
+              text: Go on by the days past whole weeks.
+    simpler_case: "Kit paints 6 model ships, one after another, and each takes him 10 days. He begins the first one on a Thursday. On which day of the week is it 6 × 10 days after that Thursday?"
+leading_question: On which day of the week is it one whole week after the day on the sheet?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - a Saturday
+  - on Saturday
+solution:
+  - text: "Whole weeks do not change the day of the week. 16 days are 2 weeks and 2 days, so each well moves the day on by 2. 7 wells move it on by 14 days, and that is two whole weeks. So 7 wells change nothing. 27 wells are 21 wells and 6 more. 6 × 2 = 12 days, and that is one week and 5 days. 5 days after Monday is Saturday."
+  - picture: pictures/remainders-wells-for-far-villages-solution.png
+    alt: "A strip of 6 days in a row, from the left: Monday 9, Tuesday 10, Wednesday 11, Thursday 12, Friday 13, Saturday 14. The 14th is coloured yellow."
+    width: 456
+    height: 110
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 2

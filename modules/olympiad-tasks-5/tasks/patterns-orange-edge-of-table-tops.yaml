@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/patterns.tasks.json:
+# edit the source and build again, never this file.
+id: patterns-orange-edge-of-table-tops
+statement:
+  - text: Tariq covers square table tops with tiles. Each one has orange tiles at the edge and white tiles in the middle. The table tops grow in the same way from stage to stage. One of them has exactly 100 orange tiles. Which stage is it?
+  - picture: pictures/patterns-orange-edge-of-table-tops.png
+    alt: "Growing figures of orange tiles and white tiles, side by side, each stage built from the one before by the same rule. Stage 1: 9 tiles, a square of 3 rows of 3 tiles, 1 white tile in the middle and a border of 8 orange tiles round it. Stage 2: 16 tiles, a square of 4 rows of 4 tiles, a square of 2 rows of 2 white tiles in the middle and a border of 12 orange tiles round it. Stage 3: 25 tiles, a square of 5 rows of 5 tiles, a square of 3 rows of 3 white tiles in the middle and a border of 16 orange tiles round it."
+    width: 432
+    height: 210
+givens:
+  - Only the tiles at the edge are orange.
+  - The table tops grow in the same way.
+  - One table top has exactly 100 orange tiles.
+unknown: Which stage has exactly 100 orange tiles.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "24"
+          trap_values:
+            - value: "23"
+              trap: off-by-one
+              text: That stage has too few orange tiles.
+            - value: "25"
+              trap: off-by-one
+              text: That stage has too many orange tiles.
+            - value: "26"
+              trap: answered-other-question
+              text: That is how long one side is.
+            - value: "576"
+              trap: answered-other-question
+              text: That counts the white tiles in the middle.
+    simpler_case: Lina makes a paper chain. It has 6 rings on day 1, and she adds 5 rings on each day after that. On which day does the chain have 41 rings?
+leading_question: Which tiles do you have to count, and which can you leave out?
+techniques:
+  - look-for-pattern
+  - count-in-steps
+leak_phrases:
+  - stage 24
+  - twenty-four
+solution:
+  - text: "Count only the orange tiles: stage 1 has 8, stage 2 has 12 and stage 3 has 16. Each stage has 4 orange tiles more than the last, one for each side of the square. From 8 to 100 there are 100 − 8 = 92 more tiles. Each step adds 4, so that takes 92 ÷ 4 = 23 steps. Stage 1 and 23 steps after it bring you to stage 24."
+  - picture: pictures/patterns-orange-edge-of-table-tops-solution.png
+    alt: "Growing figures of orange tiles and white tiles, side by side, each stage built from the one before by the same rule. Stage 3: 25 tiles, a square of 5 rows of 5 tiles, a square of 3 rows of 3 white tiles in the middle and a border of 16 orange tiles round it. Stage 4: 36 tiles, a square of 6 rows of 6 tiles, a square of 4 rows of 4 white tiles in the middle and a border of 20 orange tiles round it."
+    width: 370
+    height: 238
+skills:
+  primary:
+    - patterns
+band: grade-5
+difficulty: 2

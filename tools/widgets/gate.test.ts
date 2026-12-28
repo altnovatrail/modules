@@ -873,6 +873,60 @@ test("a wall filled place by place, which the search of sums never plays, is rea
   ]);
 });
 
+test("a product of letters filled, its result taken apart, which the search of sums never plays, is reached by its button and its fills", async (t) => {
+  const product = {
+    product: {
+      factors: [
+        ["A", "B"],
+        ["C", "B"],
+      ],
+      result: ["D", "D", "D"],
+      apart: true,
+      smaller: 1,
+    },
+    box: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    choose: false,
+    goal: { fill: true },
+  };
+  const state = ([a, b, c, d]: readonly number[], apart: boolean) => ({
+    filled: {
+      "cell-1-2": a,
+      "cell-1-1": b,
+      "cell-2-2": c,
+      "cell-2-1": b,
+      "cell-3-3": d,
+      "cell-3-2": d,
+      "cell-3-1": d,
+    },
+    chosen: null,
+    apart,
+  });
+  const right = state([2, 7, 3, 9], true);
+  const scenes = { product: { scene: product, key: [2, 7, 3, 7, 9, 9, 9] } };
+  const lessonOfProduct = lessonOn(
+    "product",
+    "missing-digits",
+    { kind: "sums", scene_schema: 1, scenes },
+    [
+      stateStep(
+        "product",
+        { filled: {}, chosen: null, apart: true },
+        { goal: { apart: true }, key: 1 },
+      ),
+      stateStep("product", right),
+      stateStep("product", state([2, 7, 3, 9], false)),
+      // Reached, and the first factor is the larger one.
+      stateStep("product", state([3, 7, 2, 9], true)),
+      // One letter with two digits, which no fill lays.
+      stateStep("product", { ...right, filled: { ...right.filled, "cell-3-1": 8 } }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfProduct), [
+    "lessons/product.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/product.yaml segment 1 step 5: widget.state: never reaches",
+  ]);
+});
+
 test("copies kept out of the count's order, which the search of dots never plays, are reached by their picks and keeps played from the start", async (t) => {
   // The search of dots keeps the figures of the count in its order alone, small ones first.
   const triangle = {
@@ -933,6 +987,54 @@ test("copies kept out of the count's order, which the search of dots never plays
   ]);
 });
 
+test("a sheet of dots drawn apart, a triangle's height drawn and its top slid, which its search never plays, are reached by their moves", async (t) => {
+  const box = [9, 12, 21];
+  const sheet = {
+    sheet: { across: 12, down: 9, cuts: [{ down: 4 }] },
+    box,
+    operations: { apart: {}, choose: {} },
+    goal: { cut: { of: 1 } },
+  };
+  const triangle = {
+    triangle: { base: 7, height: 6, tops: [3] },
+    box: [21, 42],
+    operations: { height: {}, choose: {} },
+    goal: { area: {} },
+  };
+  const slid = { ...triangle, operations: { height: {}, slide: {}, choose: {} } };
+  const scenes = {
+    sheet: { scene: sheet, key: 9 },
+    triangle: { scene: triangle, key: 21 },
+    slid: { scene: slid, key: 21 },
+  };
+  const at = (apart: boolean, chosen: number | null) => stateStep("sheet", { apart, chosen });
+  const lessonOfSheet = lessonOn("sheet", "lengths", { kind: "dots", scene_schema: 1, scenes }, [
+    at(true, 9),
+    at(false, 9),
+    // Reached, and the goal not met; then a number the box lacks.
+    at(true, null),
+    at(true, 10),
+    stateStep("triangle", { height: true, chosen: 21 }),
+    // A sheet draws no height.
+    stateStep("sheet", { height: true, chosen: 9 }),
+    stateStep("slid", { height: true, top: 0, chosen: 21 }),
+    stateStep("slid", { height: false, top: 7, chosen: 21 }),
+    // The height drawn, the top where it stood.
+    stateStep("slid", { height: true, top: 3, chosen: 21 }),
+    // No place of the side across, and a triangle whose top stays.
+    stateStep("slid", { height: false, top: 8, chosen: 21 }),
+    stateStep("triangle", { height: false, top: 0, chosen: 21 }),
+  ]);
+  assert.deepEqual(await gistsOf(t, lessonOfSheet), [
+    "lessons/sheet.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/sheet.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/sheet.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 10: widget.state: never reaches",
+    "lessons/sheet.yaml segment 1 step 11: widget.state: never reaches",
+  ]);
+});
+
 test("a square filled square by square, which the search of cells never plays, is reached by its fills played from the start", async (t) => {
   // The search of cells fills the "?" alone and tries no candidates, so a square filled whole is in
   // no graph.
@@ -980,6 +1082,44 @@ test("a square filled square by square, which the search of cells never plays, i
     "lessons/square.yaml segment 1 step 6: widget.state: never reaches",
     "lessons/square.yaml segment 1 step 7: widget.state: never reaches",
     "lessons/square.yaml segment 1 step 7: widget.state: meets no goal",
+  ]);
+});
+
+test("heaps off the one line the search of boxes tries are reached by their things given from the fullest box", async (t) => {
+  // The search gives only the next thing toward 1, 6, 7, 8 and 9.
+  const example = {
+    heaps: { total: 31, boxes: 5 },
+    moves: ["give"],
+    goal: { fullest: "least" },
+  };
+  const at = (heaps: number[]) => stateStep("example", { heaps });
+  const scenes = { example: { scene: example, key: 9 } };
+  const lessonOfHeaps = lessonOn(
+    "heaps",
+    "sure-to-get",
+    { kind: "boxes", scene_schema: 1, scenes },
+    [
+      at([1, 6, 7, 8, 9]),
+      at([4, 5, 6, 7, 9]),
+      // Laid by the learner, and not the example: two boxes alike.
+      at([4, 5, 7, 7, 8]),
+      // More than the things there are, a box fuller than the next, and too few boxes.
+      at([5, 6, 7, 8, 9]),
+      at([5, 4, 6, 7, 9]),
+      at([6, 7, 8, 10]),
+      stateStep("example", { chosen: null }),
+    ],
+  );
+  assert.deepEqual(await gistsOf(t, lessonOfHeaps), [
+    "lessons/heaps.yaml segment 1 step 3: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 4: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 4: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 5: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 5: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 6: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 6: widget.state: meets no goal",
+    "lessons/heaps.yaml segment 1 step 7: widget.state: never reaches",
+    "lessons/heaps.yaml segment 1 step 7: widget.state: meets no goal",
   ]);
 });
 

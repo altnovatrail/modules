@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-puppet-shows-octopus
+statement:
+  - text: Iris, Malik, Olu and Siti give one puppet show each, one after another. The puppets are a crab, a dolphin, an octopus and a whale. The curtains are blue, green, red and yellow. The show with the whale is third. The octopus comes just before or just after Malik's show. The crab comes just before Iris's show. The red curtain comes just before Malik's show. The blue curtain comes just before Olu's show. If Iris has the red curtain, then the whale has the green curtain. Whose puppet is the octopus?
+givens:
+  - The show with the whale is third
+  - The octopus comes just before or just after Malik's show
+  - The crab comes just before Iris's show
+  - The red curtain comes just before Malik's show
+  - The blue curtain comes just before Olu's show
+  - If Iris has the red curtain, then the whale has the green curtain
+unknown: The friend whose puppet is the octopus.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Siti
+          - Iris
+          - Malik
+          - Olu
+          - It cannot be told
+        check:
+          kind: choice
+          key: Siti
+          trap_values:
+            - value: Iris
+              trap: reversed-relation
+              text: Which comes first, the red curtain or Malik?
+            - value: Malik
+              trap: answered-other-question
+              text: The octopus is beside Malik's show, not his.
+            - value: Olu
+              trap: ignored-condition
+              text: Check which curtain Iris has.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Look for the friend who can be first.
+    simpler_case: "Abi, Bo and Cy show one toy each, one after another: a ball, a car and a doll. The doll is third. The ball comes just before Bo's toy. If Abi has the ball, then the doll is first. Who has the ball?"
+leading_question: Which clue tells you a place for sure?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - the octopus is Siti's
+  - Siti has the octopus
+  - Siti is first
+  - Siti's puppet is the octopus
+solution:
+  - text: Something comes just before Iris's, just before Malik's and just before Olu's show. So none of them is first, and Siti is first. The crab comes just before Iris, and the third show has the whale, not the crab. So Iris is not fourth. She is second or third. Malik is not fourth, for then the octopus would be third, with the whale. So Malik is second or third, and Olu is fourth. Suppose Malik is third. Then Iris is second, and the red curtain, just before Malik, is hers. So the whale, in the third show, has the green curtain. But the blue curtain comes just before Olu, so it is in the third show too. This cannot be. So Malik is second and Iris is third. The octopus is first or third. The whale is third, so the octopus is first. The first show is Siti's, so the octopus is Siti's. The picture shows one way for the other things.
+  - picture: pictures/ordering-puppet-shows-octopus-solution.png
+    alt: "Three tables, each of 4 rows and 4 columns. The rows of each are named on the left, from the top: Iris, Malik, Olu, Siti. Above the columns of the first table, from the left: a crab, a dolphin, an octopus, a whale. Above the columns of the second table, from the left: blue, green, red, yellow. Above the columns of the third table, from the left: first, second, third, fourth. Iris's row, from the left: in the first table a cross, a cross, a cross, a tick; in the second table a tick, a cross, a cross, a cross; in the third table a cross, a cross, a tick, a cross. Malik's row, from the left: in the first table a tick, a cross, a cross, a cross; in the second table a cross, a tick, a cross, a cross; in the third table a cross, a tick, a cross, a cross. Olu's row, from the left: in the first table a cross, a tick, a cross, a cross; in the second table a cross, a cross, a cross, a tick; in the third table a cross, a cross, a cross, a tick. Siti's row, from the left: in the first table a cross, a cross, a tick, a cross; in the second table a cross, a cross, a tick, a cross; in the third table a tick, a cross, a cross, a cross."
+    width: 279
+    height: 745
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 4

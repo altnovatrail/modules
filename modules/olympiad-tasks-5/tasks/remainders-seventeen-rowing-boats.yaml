@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-seventeen-rowing-boats
+statement:
+  - text: "Liv builds rowing boats out of wood, one after another. Each boat takes her 20 days. Today is Saturday 6 November, and Liv has just finished her 17th boat. She began her first boat 17 × 20 days before today. On which day of the week was that?"
+givens:
+  - each boat takes 20 days
+  - today is Saturday 6 November
+  - "Liv began her first boat 17 × 20 days before today"
+unknown: The day of the week when Liv began her first boat.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Monday
+          - Wednesday
+          - Tuesday
+          - Thursday
+          - Sunday
+        check:
+          kind: choice
+          key: Tuesday
+          trap_values:
+            - value: Monday
+              trap: off-by-one
+              text: Today itself does not count.
+            - value: Wednesday
+              trap: ignored-condition
+              text: She began before today, not after.
+            - value: Thursday
+              trap: quotient-for-rest
+              text: Go back by the days past whole weeks.
+            - value: Sunday
+              trap: ignored-condition
+              text: That counts one boat only.
+    simpler_case: "Mateo has read 4 long books, one after another, and each took him 11 days. Today is Sunday, and he has just finished the last one. He began the first book 4 × 11 days before today. On which day of the week was that?"
+leading_question: Which day of the week was it exactly one week before today?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - a Tuesday
+  - on Tuesday
+solution:
+  - text: "Whole weeks do not change the day of the week. 20 days are 2 weeks and 6 days, so for each boat only 6 days count. For 7 boats that is 7 × 6 days, 6 whole weeks, so 7 boats change nothing. 17 boats are 14 boats and 3 more. 3 × 6 = 18 days, and that is 2 weeks and 4 days. 4 days before Saturday is Tuesday."
+  - picture: pictures/remainders-seventeen-rowing-boats-solution.png
+    alt: "A strip of 5 days in a row, from the left: Tuesday 2, Wednesday 3, Thursday 4, Friday 5, Saturday 6. The 2nd is coloured yellow."
+    width: 384
+    height: 110
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 2

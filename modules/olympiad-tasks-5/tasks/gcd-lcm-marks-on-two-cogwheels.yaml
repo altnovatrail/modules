@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-marks-on-two-cogwheels
+statement:
+  - text: Kenji has put two cogwheels together for a toy mill. The small wheel has 28 teeth, and the large wheel has 40. When one wheel moves on by a tooth, so does the other. Each wheel has a white mark, and right now the two marks touch. After how many full turns of the small wheel do the marks touch again for the first time?
+givens:
+  - The small wheel has 28 teeth
+  - The large wheel has 40 teeth
+  - Both wheels move on by the same number of teeth
+unknown: After how many full turns of the small wheel the marks touch again.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          units:
+            - turn
+            - turns
+          trap_values:
+            - value: "7"
+              trap: answered-other-question
+              text: Those are the turns of the large wheel.
+            - value: "280"
+              trap: answered-other-question
+              text: That counts teeth, not turns.
+            - value: "40"
+              trap: product-not-least
+              text: The marks touch before that.
+            - value: "4"
+              trap: factor-for-multiple
+              text: Where is the large wheel's mark then?
+    simpler_case: Ruby lays yellow tiles in a row, and each is 6 cm long. Beside them Lio lays green tiles, each 9 cm long. Both rows start at the same line. How many tiles has Ruby laid when both rows are equally long for the first time?
+leading_question: When the small wheel has made one full turn, has the large wheel made a full turn too?
+techniques:
+  - factor-tree
+  - two-lists
+leak_phrases:
+  - "10 turns"
+  - ten turns
+  - "10 full turns"
+solution:
+  - text: "The small mark is back at its place each time 28 teeth have gone by. The large mark is back each time 40 teeth have gone by. So the marks touch when 28 and 40 both go into the number of teeth. Take both numbers apart: 28 = 2 × 2 × 7 and 40 = 2 × 2 × 2 × 5. The shortest product that holds each of them whole is 2 × 2 × 2 × 5 × 7 = 280. So the marks first touch again after 280 teeth. By then the small wheel has made 280 ÷ 28 = 10 full turns, and the large wheel has made 280 ÷ 40 = 7. The marks touch again after 10 turns of the small wheel."
+  - picture: pictures/gcd-lcm-marks-on-two-cogwheels-solution.png
+    alt: "A tree diagram growing down from \"280\" at the top; lines join each node to the nodes below it. Below \"280\": \"28\", \"10\". Below \"28\": \"4\", \"7\". Below \"10\": \"2\", \"5\". Below \"4\": \"2\", \"2\"."
+    width: 292
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 3

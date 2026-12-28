@@ -1,0 +1,2870 @@
+[
+  {
+    "id": "primes-and-factors-robot-guard-gate",
+    "topic": "primes-and-factors",
+    "difficulty": 1,
+    "statement": "A toy robot guards the gate of a maze. It opens the gate only for a prime number. A prime number is larger than 1 and can be shared equally only by 1 and by itself. Five children each call out one number. The gate opens for just one of them. Which number opens the gate?",
+    "show_picture": false,
+    "question": {
+      "ask": "which-keeps"
+    },
+    "givens": {
+      "keep": [
+        {
+          "prime": true
+        }
+      ]
+    },
+    "facts": [
+      "The gate opens only for a prime number.",
+      "It opens for just one of the five numbers."
+    ],
+    "options": [
+      {
+        "number": 87
+      },
+      {
+        "number": 91
+      },
+      {
+        "number": 73
+      },
+      {
+        "number": 69
+      },
+      {
+        "number": 49
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Try to make three equal groups."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Try to share it by seven too."
+      },
+      null,
+      {
+        "trap": "one-counted-as-prime",
+        "text": "It looks prime. Try three equal groups."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Did you try seven equal groups?"
+      }
+    ],
+    "solution": "Try the small primes 2, 3, 5 and 7 on each number. 87 = 3 × 29, 69 = 3 × 23, 91 = 7 × 13 and 49 = 7 × 7, so these four are not prime. Now try 73. It is odd, so 2 does not go into it. 3 × 24 = 72 leaves 1 over, 5 × 14 = 70 leaves 3 over, and 7 × 10 = 70 leaves 3 over. The next prime is 11, but 11 × 11 = 121 is already more than 73. So no other number goes into 73. It is prime, and 73 opens the gate.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "91",
+        "children": [
+          {
+            "label": "7"
+          },
+          {
+            "label": "13"
+          }
+        ]
+      }
+    },
+    "unknown": "The one prime number among the five.",
+    "leading_question": "Would the gate open for the number 15?",
+    "simpler_case": "Four boxes hold 21, 22, 23 and 25 beads. From three of the boxes you can make equal groups, with at least 2 groups and at least 2 beads in each group. From one box you cannot. How many beads are in that box?",
+    "techniques": [
+      "try"
+    ],
+    "leak_phrases": [
+      "73",
+      "seventy-three"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "3ea63ccdd2df1775915c04c193862e8cbd9ff872bff2700acf9b37dccf83b988",
+        "note": "the simpler case's answer: 23"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "3ea63ccdd2df1775915c04c193862e8cbd9ff872bff2700acf9b37dccf83b988",
+        "note": "chose C, the key is C: 87=3x29, 91=7x13, 69=3x23, 49=7x7; only 73 has no factors but 1 and itself.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "3ea63ccdd2df1775915c04c193862e8cbd9ff872bff2700acf9b37dccf83b988",
+        "note": "original; tone: ok; The common type of finding the one prime among five numbers, the first step of the idea's ladder; its own story and numbers, of the idea's five only 91 stands among them. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-tree-under-a-leaf",
+    "topic": "primes-and-factors",
+    "difficulty": 1,
+    "statement": "This is a tree of factors. When two numbers stand just under a number, they are multiplied and make it. A leaf has fallen on one of the numbers and hides it. Which number is hidden at the question mark?",
+    "scene": {
+      "kind": "branches",
+      "root": {
+        "label": "1020",
+        "children": [
+          {
+            "label": "15",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "5"
+              }
+            ]
+          },
+          {
+            "label": "68",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "ask": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "tree-number"
+    },
+    "options": [
+      {
+        "number": 34
+      },
+      {
+        "number": 272
+      },
+      {
+        "number": 15
+      },
+      {
+        "number": 17
+      },
+      {
+        "number": 64
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "factor-lost",
+        "text": "Share by the whole number beside it."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Go down the tree by sharing."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This is another number of the tree."
+      },
+      null,
+      {
+        "trap": "wrong-operation",
+        "text": "Do the two factors add or multiply?"
+      }
+    ],
+    "solution": "The question mark and 4 stand just under 68. So 4 times the hidden number makes 68. Share 68 equally by 4: 40 ÷ 4 = 10 and 28 ÷ 4 = 7, and 10 + 7 = 17. Check: 4 × 17 = 68. The hidden number is 17.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "1020",
+        "children": [
+          {
+            "label": "15",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "5"
+              }
+            ]
+          },
+          {
+            "label": "68",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "label": "17"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The number hidden at the question mark.",
+    "leading_question": "Which number stands just above the question mark?",
+    "simpler_case": "Ida lays 42 shells in 3 equal rows. How many shells are in each row?",
+    "techniques": [
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "17",
+      "seventeen",
+      "68 ÷ 4",
+      "4 × 17"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "bba3737854cc65c712794f7d633d9429191546ba4637493490587f2984730c73",
+        "note": "the simpler case's answer: 14"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "bba3737854cc65c712794f7d633d9429191546ba4637493490587f2984730c73",
+        "note": "chose D, the key is D: 68 is 4 times the hidden number, and 68:4=17.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "bba3737854cc65c712794f7d633d9429191546ba4637493490587f2984730c73",
+        "note": "original; tone: ok; The common type of a factor tree with one hidden number, one step of sharing. Differs from the reference tree, where a letter stands twice and the top is asked. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-cable-car-cabins",
+    "topic": "primes-and-factors",
+    "difficulty": 1,
+    "statement": "A cable car takes 90 children up a hill in small cabins. Every cabin takes the same number of children, and nobody is left behind. A cabin has room for 16 children at most. What is the largest number of children that can ride in each cabin?",
+    "show_picture": false,
+    "question": {
+      "ask": "largest-number"
+    },
+    "givens": {
+      "from": 1,
+      "to": 16,
+      "keep": [
+        {
+          "goes-into": 90
+        }
+      ]
+    },
+    "facts": [
+      "There are 90 children.",
+      "Every cabin takes the same number of children.",
+      "A cabin has room for 16 children at most."
+    ],
+    "options": [
+      {
+        "number": 15
+      },
+      {
+        "number": 16
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 6
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "half-checked",
+        "text": "Would every cabin be equally full?"
+      },
+      {
+        "trap": "half-checked",
+        "text": "Check the room in one cabin."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Can a few more children fit in?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This counts the cabins, not the children."
+      }
+    ],
+    "solution": "The number in each cabin must share 90 equally. Write such numbers in pairs that make 90: 1 × 90, 2 × 45, 3 × 30, 5 × 18, 6 × 15 and 9 × 10. A cabin has room for 16 children at most, so 18, 30, 45 and 90 are too many. The largest number left is 15. Then 6 cabins with 15 children each take all 90. So 15 children ride in each cabin.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "90",
+        "children": [
+          {
+            "label": "6",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          },
+          {
+            "label": "15",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The largest number of children in each cabin.",
+    "leading_question": "If 2 children ride in each cabin, how many cabins are needed?",
+    "simpler_case": "At a party 40 cups stand on trays, the same number on each tray. No cup is left over, and a tray holds 9 cups at most. What is the largest number of cups that can stand on each tray?",
+    "techniques": [
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "15",
+      "fifteen",
+      "6 × 15"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "71a69e5c73f741b0dde28d2022a91dec68d2bf97b53042b94ef2e870379cc96c",
+        "note": "the simpler case's answer: 8"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "71a69e5c73f741b0dde28d2022a91dec68d2bf97b53042b94ef2e870379cc96c",
+        "note": "chose A, the key is A: The number in a cabin is a factor of 90 not above 16; 16 does not divide 90, 15 does (6 cabins).; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "71a69e5c73f741b0dde28d2022a91dec68d2bf97b53042b94ef2e870379cc96c",
+        "note": "original; tone: ok; The common type of the largest divisor under a bound; the references count divisors or ask for a side. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-bottle-tops-never-rows",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "Kofi has some bottle tops, more than 90 but fewer than 100. He wants to lay them all in equal rows. There must be at least 2 rows and at least 2 tops in each row. Whatever he tries, he never manages it. How many bottle tops does Kofi have?",
+    "show_picture": false,
+    "question": {
+      "ask": "only-number"
+    },
+    "givens": {
+      "from": 91,
+      "to": 99,
+      "keep": [
+        {
+          "prime": true
+        }
+      ]
+    },
+    "facts": [
+      "Kofi has more than 90 but fewer than 100 bottle tops.",
+      "They cannot be laid in equal rows."
+    ],
+    "options": [
+      {
+        "number": 93
+      },
+      {
+        "number": 99
+      },
+      {
+        "number": 91
+      },
+      {
+        "number": 95
+      },
+      {
+        "number": 97
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "one-counted-as-prime",
+        "text": "It looks prime. Try three equal rows."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Did you try nine equal rows?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "Did you try seven equal rows?"
+      },
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Look at the last digit again."
+      },
+      null
+    ],
+    "solution": "Kofi cannot make equal rows, so his number is prime. Go through the numbers from 91 to 99. The even ones, 92, 94, 96 and 98, make 2 equal rows. 93 = 3 × 31 and 99 = 3 × 33 make 3 equal rows. 95 = 5 × 19 makes 5 equal rows. 91 = 7 × 13 makes 7 equal rows. Only 97 is left. 2, 3, 5 and 7 do not go into 97, and 11 × 11 = 121 is already too large. So 97 is prime, and Kofi has 97 bottle tops.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "99",
+        "children": [
+          {
+            "label": "9",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          },
+          {
+            "label": "11"
+          }
+        ]
+      }
+    },
+    "unknown": "How many bottle tops Kofi has.",
+    "leading_question": "If Kofi had 92 bottle tops, how many would lie in each of 2 equal rows?",
+    "simpler_case": "Zara has more than 24 but fewer than 30 beads. She tries to put them in equal bags, with at least 2 bags and at least 2 beads in each. It never works. How many beads does she have?",
+    "techniques": [
+      "mark-off",
+      "try"
+    ],
+    "leak_phrases": [
+      "97",
+      "ninety-seven"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fd0ada3474a680ec1a58abb30d335beb96e48078e8b74d8b3890c36b5c5921c6",
+        "note": "the simpler case's answer: 29"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fd0ada3474a680ec1a58abb30d335beb96e48078e8b74d8b3890c36b5c5921c6",
+        "note": "chose E, the key is E: A number that makes no equal rows is prime; 93, 99, 91 and 95 split (3x31, 9x11, 7x13, 5x19), 97 does not.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fd0ada3474a680ec1a58abb30d335beb96e48078e8b74d8b3890c36b5c5921c6",
+        "note": "original; tone: ok; The common type of the only prime between two bounds, told as rows that never come out even. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-tree-broken-screen",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "The picture shows number machines. Each machine takes the two numbers from just below it, multiplies them and shows the product. The screen of machine A is broken, so its number cannot be seen. Another number is missing too. Which number belongs at the question mark?",
+    "scene": {
+      "kind": "branches",
+      "root": {
+        "label": "972",
+        "children": [
+          {
+            "label": "A",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "label": "9"
+              }
+            ]
+          },
+          {
+            "ask": true
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "tree-number"
+    },
+    "facts": [
+      "Each machine multiplies the two numbers just below it."
+    ],
+    "options": [
+      {
+        "number": 36
+      },
+      {
+        "number": 27
+      },
+      {
+        "number": 108
+      },
+      {
+        "number": 936
+      },
+      {
+        "number": 243
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "This is on screen A. Go on."
+      },
+      null,
+      {
+        "trap": "factor-lost",
+        "text": "Share by both numbers under A."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Do the machines add or multiply?"
+      },
+      {
+        "trap": "factor-lost",
+        "text": "Share by all of A, not a part."
+      }
+    ],
+    "solution": "First find A. Machine A takes 4 and 9 and shows 4 × 9 = 36. The top machine takes 36 and the missing number and shows 972. So share 972 equally by 36. You can do it in two steps: 972 ÷ 4 = 243, and 243 ÷ 9 = 27. Check: 36 × 27 = 972. The number 27 belongs at the question mark.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "972",
+        "children": [
+          {
+            "label": "36",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "label": "9"
+              }
+            ]
+          },
+          {
+            "label": "27"
+          }
+        ]
+      }
+    },
+    "unknown": "The number at the question mark.",
+    "leading_question": "Which two numbers go into machine A?",
+    "simpler_case": "An egg box has 3 rows with 4 eggs in each row. Hugo fills some boxes like this with 84 eggs, and no egg is left. How many boxes does he fill?",
+    "techniques": [
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "27",
+      "twenty-seven",
+      "972 ÷ 36",
+      "4 × 9"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fc2c70a450ade84da8ee0f61f08347b24f29def4aaf08efa3c6c65dfe5cc84af",
+        "note": "the simpler case's answer: 7"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fc2c70a450ade84da8ee0f61f08347b24f29def4aaf08efa3c6c65dfe5cc84af",
+        "note": "chose B, the key is B: A = 4x9 = 36, and 972:36 = 27.; reading: ok; the picture shows plain boxes, not machines with screens, but the words \"from just below it\" and the letter A make it clear"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fc2c70a450ade84da8ee0f61f08347b24f29def4aaf08efa3c6c65dfe5cc84af",
+        "note": "original; tone: ok; A factor tree in two steps, up by a letter and across by sharing, near the idea's second example in type, with another shape, story and numbers. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-coat-hooks-side-by-side",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "The coat hooks on a long wall are numbered in order, starting with 1. Zuri and Pablo hang their coats on two hooks side by side. Zuri multiplies the numbers of the two hooks and gets 702. What do the two numbers add up to?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "sum"
+    },
+    "givens": {
+      "product": 702,
+      "count": 2,
+      "in-a-row": true
+    },
+    "facts": [
+      "The two hooks are side by side.",
+      "The two numbers multiplied make 702."
+    ],
+    "options": [
+      {
+        "number": 57
+      },
+      {
+        "number": 53
+      },
+      {
+        "number": 26
+      },
+      {
+        "number": 27
+      },
+      {
+        "number": 87
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Are these two hooks side by side?"
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "You found one hook. What comes next?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Read again what is asked for."
+      },
+      {
+        "trap": "half-checked",
+        "text": "The product fits. Are they neighbours?"
+      }
+    ],
+    "solution": "The two numbers are next to each other, so they are almost equal. 20 × 20 = 400 is too small and 30 × 30 = 900 is too large, so look between 20 and 30. Split 702 into primes: 702 = 2 × 351 = 2 × 3 × 3 × 3 × 13. The 13 must go into one of the numbers. Between 20 and 30 that number can only be 2 × 13 = 26. Then 3 × 3 × 3 = 27 is left for the other, and 26 and 27 are side by side. 26 + 27 = 53, so the two numbers add up to 53.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "702",
+        "children": [
+          {
+            "label": "26",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "13"
+              }
+            ]
+          },
+          {
+            "label": "27",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "9",
+                "children": [
+                  {
+                    "label": "3"
+                  },
+                  {
+                    "label": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The sum of the two hook numbers.",
+    "leading_question": "What would the product be for the hooks 20 and 21?",
+    "simpler_case": "Kai is just one year older than his sister Una. Their ages multiplied make 132. What do their two ages add up to?",
+    "techniques": [
+      "factor-tree",
+      "try"
+    ],
+    "leak_phrases": [
+      "53",
+      "fifty-three",
+      "26 and 27",
+      "26 + 27"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "94bc2663ecf6f22b3e1955d966f4d6a1e23e683501227b3c3fa2d320121b06be",
+        "note": "the simpler case's answer: 23"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "94bc2663ecf6f22b3e1955d966f4d6a1e23e683501227b3c3fa2d320121b06be",
+        "note": "chose B, the key is B: Neighbours near 26x27=702; 26+27=53.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "94bc2663ecf6f22b3e1955d966f4d6a1e23e683501227b3c3fa2d320121b06be",
+        "note": "original; tone: ok; The common type of two numbers in a row told by their product, with their sum asked; its own story and numbers. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-paper-lanterns-on-strings",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "Fumi hangs up 120 paper lanterns for a garden party. Every string gets the same number of lanterns, and she uses them all. There must be at least 5 lanterns on a string, but no more than 20. How many different numbers of lanterns can she choose for one string?",
+    "show_picture": false,
+    "question": {
+      "ask": "how-many-numbers"
+    },
+    "givens": {
+      "from": 5,
+      "to": 20,
+      "keep": [
+        {
+          "goes-into": 120
+        }
+      ]
+    },
+    "facts": [
+      "There are 120 lanterns.",
+      "Every string gets the same number.",
+      "A string has at least 5 and no more than 20 lanterns."
+    ],
+    "options": [
+      {
+        "number": 16
+      },
+      {
+        "number": 11
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 12
+      },
+      {
+        "number": 7
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "answered-other-question",
+        "text": "Keep both rules for a string."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Is every string long enough?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "The smallest and largest allowed count too."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Did you leave out strings too full?"
+      },
+      null
+    ],
+    "solution": "The number on a string must share 120 equally. Write such numbers in pairs that make 120: 1 × 120, 2 × 60, 3 × 40, 4 × 30, 5 × 24, 6 × 20, 8 × 15 and 10 × 12. No pair is missing, for 7, 9 and 11 do not go into 120. Now keep only the numbers from 5 to 20: 5, 6, 8, 10, 12, 15 and 20. The 5 and the 20 are allowed too. So Fumi can choose 7 different numbers.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "120",
+        "children": [
+          {
+            "label": "10",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "5"
+              }
+            ]
+          },
+          {
+            "label": "12",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "How many numbers of lanterns fit both rules.",
+    "leading_question": "If there are 20 lanterns on each string, how many strings does Fumi use?",
+    "simpler_case": "Remy puts 36 buns on plates, the same number on each plate, and no bun is left. He wants at least 3 buns on a plate, but no more than 10. How many different numbers of buns can he choose for one plate?",
+    "techniques": [
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "7 different",
+      "seven"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "8d51564b4769a8b620fa576e058c87f1e56b115bfca590bccd94bc617b9513b9",
+        "note": "the simpler case's answer: 4"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "8d51564b4769a8b620fa576e058c87f1e56b115bfca590bccd94bc617b9513b9",
+        "note": "chose E, the key is E: Factors of 120 from 5 to 20: 5, 6, 8, 10, 12, 15, 20 - seven.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "8d51564b4769a8b620fa576e058c87f1e56b115bfca590bccd94bc617b9513b9",
+        "note": "original; tone: ok; The common type of counting divisors between two bounds. Paper lanterns at a garden party stand in two tasks of other topics of the grade too, with other questions. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-two-kites-prime-bows",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "A prime number is larger than 1 and can be shared equally only by 1 and by itself. Rosa and Teo each tie bows to the tail of a kite. The number of bows on each kite is prime. Together the two kites have 63 bows. What do you get when you multiply the two numbers of bows?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "product"
+    },
+    "givens": {
+      "sum": 63,
+      "count": 2,
+      "prime": true
+    },
+    "facts": [
+      "Both numbers of bows are prime.",
+      "The two numbers add up to 63."
+    ],
+    "options": [
+      {
+        "number": 122
+      },
+      {
+        "number": 62
+      },
+      {
+        "number": 61
+      },
+      {
+        "number": 290
+      },
+      {
+        "number": 126
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Read again what a prime number is."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "This is one kite. Now multiply."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Are both of your numbers prime?"
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Multiply the two numbers, not their sum."
+      }
+    ],
+    "solution": "The sum 63 is odd. Two odd numbers add up to an even number, so one of the two numbers must be even. The only even prime is 2, for every larger even number can be shared by 2. So one kite has 2 bows, and the other has 63 − 2 = 61. Is 61 prime? 2, 3, 5 and 7 do not go into it, and 11 × 11 = 121 is already too large, so it is. 2 × 61 = 122. The product is 122.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "122",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "61"
+          }
+        ]
+      }
+    },
+    "unknown": "The product of the two numbers of bows.",
+    "leading_question": "Is 63 an odd or an even number?",
+    "simpler_case": "Two boats have prime numbers painted on their sails. The two numbers add up to 21. What is their product?",
+    "techniques": [
+      "try"
+    ],
+    "leak_phrases": [
+      "122",
+      "2 and 61",
+      "2 × 61",
+      "one of them is 2"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "b99440e8f0a0915433b7ab63d85c889a27634e5de4bd43940c331fe3c88d961b",
+        "note": "the simpler case's answer: 38"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "b99440e8f0a0915433b7ab63d85c889a27634e5de4bd43940c331fe3c88d961b",
+        "note": "chose A, the key is A: 63 is odd, so one prime is 2 and the other 61; 2x61=122.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "b99440e8f0a0915433b7ab63d85c889a27634e5de4bd43940c331fe3c88d961b",
+        "note": "original; tone: ok; The common type of two primes with an odd sum, one of them 2; its own story and numbers, not the idea's 45. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-two-balls-one-product",
+    "topic": "primes-and-factors",
+    "difficulty": 2,
+    "statement": "A bag holds balls with the numbers from 2 to 80, each number just once. Lukas takes out two balls and multiplies their numbers. The product is 144. It does not matter which ball he takes first. How many different pairs of balls can Lukas have?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "ways"
+    },
+    "givens": {
+      "product": 144,
+      "count": 2,
+      "from": 2,
+      "to": 80,
+      "different": true
+    },
+    "facts": [
+      "The balls have the numbers from 2 to 80, each just once.",
+      "The two numbers multiplied make 144.",
+      "The order does not matter."
+    ],
+    "options": [
+      {
+        "number": 12
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 15
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "order-counted",
+        "text": "Does it matter which ball comes first?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "List the pairs in order from two."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Can both balls have the same number?"
+      },
+      null,
+      {
+        "trap": "answered-other-question",
+        "text": "Count pairs of balls, not single numbers."
+      }
+    ],
+    "solution": "Look for pairs of numbers that make 144, the smaller number first. 2 × 72, 3 × 48, 4 × 36, 6 × 24, 8 × 18 and 9 × 16 all fit. 5, 7, 10 and 11 do not go into 144. 1 × 144 is not possible, for there is no ball 1. 12 × 12 is not possible either, for there is only one ball 12. After 12 the same pairs come again the other way round. So Lukas can have 6 different pairs of balls.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "144",
+        "children": [
+          {
+            "label": "9",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          },
+          {
+            "label": "16",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "How many different pairs of balls make the product.",
+    "leading_question": "If one of the balls has the number 2, what number does the other ball have?",
+    "simpler_case": "Mina has cards with the numbers from 2 to 20, each just once. She picks two cards that make 36 when they are multiplied. The order does not matter. How many different pairs of cards can she pick?",
+    "techniques": [
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "6 different",
+      "six pairs",
+      "6 pairs"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "64443b5ffd6afcb43e2ef21d1e615a260fc777bc9fdfc4d3027a65332c11e366",
+        "note": "the simpler case's answer: 3"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "64443b5ffd6afcb43e2ef21d1e615a260fc777bc9fdfc4d3027a65332c11e366",
+        "note": "chose D, the key is D: 2x72, 3x48, 4x36, 6x24, 8x18, 9x16; 12x12 needs the same ball twice and 1x144 is out: six.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "64443b5ffd6afcb43e2ef21d1e615a260fc777bc9fdfc4d3027a65332c11e366",
+        "note": "original; tone: ok; The common type of counting factor pairs, with the square's pair ruled out by balls that stand once; its own numbers. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-dragon-swallows-cards",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "A toy dragon swallows a number card and gives back two cards with smaller whole numbers. The two new numbers multiplied make the old number. Then it does the same with each new card, again and again, as long as this is possible. Sela feeds it one card with the number 1026. At the end the dragon can change no card any more. What is the largest number on the cards now?",
+    "show_picture": false,
+    "question": {
+      "ask": "largest-number"
+    },
+    "givens": {
+      "from": 1,
+      "to": 1026,
+      "keep": [
+        {
+          "prime": true
+        },
+        {
+          "goes-into": 1026
+        }
+      ]
+    },
+    "facts": [
+      "The two new numbers are smaller, and multiplied they make the old one.",
+      "The dragon starts with the card 1026.",
+      "It goes on as long as it can."
+    ],
+    "options": [
+      {
+        "number": 27
+      },
+      {
+        "number": 19
+      },
+      {
+        "number": 57
+      },
+      {
+        "number": 171
+      },
+      {
+        "number": 3
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "stopped-early",
+        "text": "Can the dragon change this card again?"
+      },
+      null,
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Try to share this odd number by three."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "This card can still be changed."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Is there a larger number at the end?"
+      }
+    ],
+    "solution": "The dragon can change a card as long as its number is a product of two smaller numbers. So only primes are left at the end. Split 1026: it is even, so 1026 = 2 × 513. Then 513 = 3 × 171, 171 = 9 × 19 and 9 = 3 × 3. So 1026 = 2 × 3 × 3 × 3 × 19. None of these can be changed any more. It does not matter how the dragon begins, the same primes always come out. The largest of them is 19.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "1026",
+        "children": [
+          {
+            "label": "2"
+          },
+          {
+            "label": "513",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "171",
+                "children": [
+                  {
+                    "label": "9",
+                    "children": [
+                      {
+                        "label": "3"
+                      },
+                      {
+                        "label": "3"
+                      }
+                    ]
+                  },
+                  {
+                    "label": "19"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The largest number on the cards at the end.",
+    "leading_question": "Which two cards does the dragon give back for a card with the number 10?",
+    "simpler_case": "Ines writes 84 as a product of two smaller numbers. Then she splits each new number in the same way, again and again, as long as she can. What is the largest number she has at the end?",
+    "techniques": [
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "19",
+      "nineteen",
+      "9 × 19"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "371b3e1356420870f272b244df471b614af1080142cd165e74cc5b67a5f9fb22",
+        "note": "the simpler case's answer: 7"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "371b3e1356420870f272b244df471b614af1080142cd165e74cc5b67a5f9fb22",
+        "note": "chose B, the key is B: 1026 = 2x3x3x3x19; the cards end as primes, the largest is 19.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "371b3e1356420870f272b244df471b614af1080142cd165e74cc5b67a5f9fb22",
+        "note": "original; tone: ok; The largest prime of a number, told as a card split again and again; a story of its own for the common type. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-grandpa-three-trees",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "Grandpa planted one apple tree every spring, three years in a row. Today Jonah multiplies the ages of the three trees, in whole years. He gets 3360. How many years old are the three trees altogether?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "sum"
+    },
+    "givens": {
+      "product": 3360,
+      "count": 3,
+      "in-a-row": true
+    },
+    "facts": [
+      "Each tree is one year older than the next.",
+      "The three ages multiplied make 3360."
+    ],
+    "options": [
+      {
+        "number": 45
+      },
+      {
+        "number": 42
+      },
+      {
+        "number": 15
+      },
+      {
+        "number": 46
+      },
+      {
+        "number": 16
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "half-checked",
+        "text": "Now check the product of the ages."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "This is one tree. Add all three."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Is each tree one year older?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This is the oldest tree only."
+      }
+    ],
+    "solution": "The three ages are numbers in a row. 10 × 10 × 10 = 1000 is too small and 20 × 20 × 20 = 8000 is too large, so the ages lie around 15. Split 3360 into primes: 3360 = 2 × 2 × 2 × 2 × 2 × 3 × 5 × 7. The 7 goes into one of the ages. That age is not 7, for 7 × 8 × 9 = 504 is too small. It is not 21, for 19 × 20 × 21 = 7980 is too large. So one age is 14. 13 does not go into 3360, so the other two are 15 and 16. Check: 14 × 15 × 16 = 3360. Together the trees are 14 + 15 + 16 = 45 years old.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "3360",
+        "children": [
+          {
+            "label": "14",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "7"
+              }
+            ]
+          },
+          {
+            "label": "240",
+            "children": [
+              {
+                "label": "15",
+                "children": [
+                  {
+                    "label": "3"
+                  },
+                  {
+                    "label": "5"
+                  }
+                ]
+              },
+              {
+                "label": "16"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The sum of the ages of the three trees.",
+    "leading_question": "What would the product be if the trees were 10, 11 and 12 years old?",
+    "simpler_case": "Three parcels weigh a whole number of kilograms each. The second weighs 1 kg more than the first, and the third 1 kg more than the second. The three numbers multiplied make 504. How many kilograms do the parcels weigh altogether?",
+    "techniques": [
+      "factor-tree",
+      "try"
+    ],
+    "leak_phrases": [
+      "45",
+      "forty-five",
+      "14, 15"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fa0471c2b66b785ce9b9dee978279fcc619c54319b1328da66b458b17bf9d7b5",
+        "note": "the simpler case's answer: 24"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fa0471c2b66b785ce9b9dee978279fcc619c54319b1328da66b458b17bf9d7b5",
+        "note": "chose A, the key is A: The ages are three numbers in a row: 14x15x16=3360, sum 45.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fa0471c2b66b785ce9b9dee978279fcc619c54319b1328da66b458b17bf9d7b5",
+        "note": "original; tone: ok; The common type of three ages in a row by their product, as the idea says with 210, here trees with 3360 and the sum asked. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-jam-jars-on-shelves",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "Olga puts 504 jars of jam on shelves in a cellar, the same number on every shelf. There are more jars on one shelf than there are shelves. Olga adds the number of shelves and the number of jars on one shelf. She gets 50. How many jars stand on each shelf?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "largest"
+    },
+    "givens": {
+      "product": 504,
+      "sum": 50,
+      "count": 2
+    },
+    "facts": [
+      "There are 504 jars, the same number on every shelf.",
+      "There are more jars on one shelf than there are shelves.",
+      "The two numbers add up to 50."
+    ],
+    "options": [
+      {
+        "number": 28
+      },
+      {
+        "number": 14
+      },
+      {
+        "number": 42
+      },
+      {
+        "number": 454
+      },
+      {
+        "number": 36
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Now add the number of shelves."
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "Is this the shelves or the jars?"
+      },
+      {
+        "trap": "half-checked",
+        "text": "Check the sum as well."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "The jars are shared, not taken away."
+      },
+      null
+    ],
+    "solution": "The number of shelves times the number of jars on one shelf makes 504. Split 504 into primes: 504 = 2 × 2 × 2 × 3 × 3 × 7. The two numbers add up to 50, so the larger one is less than 50. Then there are more than 10 shelves. Put the primes together to such pairs: 12 × 42, 14 × 36, 18 × 28 and 21 × 24. Their sums are 54, 50, 46 and 45. Only 14 and 36 add up to 50. There are more jars than shelves, so 14 shelves hold 36 jars each. The answer is 36.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "504",
+        "children": [
+          {
+            "label": "14",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "7"
+              }
+            ]
+          },
+          {
+            "label": "36",
+            "children": [
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              },
+              {
+                "label": "9",
+                "children": [
+                  {
+                    "label": "3"
+                  },
+                  {
+                    "label": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "How many jars stand on each shelf.",
+    "leading_question": "If there were 4 shelves, how many jars would stand on each shelf?",
+    "simpler_case": "For a game 60 children make equal teams. There are more children in a team than there are teams. The number of teams and the number of children in one team add up to 17. How many children are in each team?",
+    "techniques": [
+      "factor-tree",
+      "try"
+    ],
+    "leak_phrases": [
+      "36",
+      "thirty-six",
+      "14 shelves"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "9120c8c5bab3475ecd47bba396be3719ed50cdabf6069672f11b0f36fe50727d",
+        "note": "the simpler case's answer: 12"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "9120c8c5bab3475ecd47bba396be3719ed50cdabf6069672f11b0f36fe50727d",
+        "note": "chose E, the key is E: Factor pair of 504 with sum 50 is 14 and 36; more jars than shelves, so 36 jars.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "9120c8c5bab3475ecd47bba396be3719ed50cdabf6069672f11b0f36fe50727d",
+        "note": "original; tone: ok; The common type of two numbers by product and sum; the reference of four numbers with a product and a sum is a longer task with another story. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-tree-rain-washed-away",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "Long ago somebody drew this number tree on a stone. When two numbers stand just below a number, their product is that number. The rain has washed three numbers away. Tala has written the letters A and B in place of two of them. Which number stood at the question mark?",
+    "scene": {
+      "kind": "branches",
+      "root": {
+        "label": "2160",
+        "children": [
+          {
+            "label": "B",
+            "children": [
+              {
+                "label": "5"
+              },
+              {
+                "label": "9"
+              }
+            ]
+          },
+          {
+            "label": "A",
+            "children": [
+              {
+                "ask": true
+              },
+              {
+                "label": "6",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "tree-number"
+    },
+    "facts": [
+      "Each number is the product of the two numbers just below it."
+    ],
+    "options": [
+      {
+        "number": 24
+      },
+      {
+        "number": 48
+      },
+      {
+        "number": 42
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 16
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "factor-lost",
+        "text": "Share by the whole number, not a part."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "This is A. Go one step down."
+      },
+      {
+        "trap": "wrong-operation",
+        "text": "Numbers in this tree are multiplied."
+      },
+      null,
+      {
+        "trap": "factor-lost",
+        "text": "One prime of the neighbour is still inside."
+      }
+    ],
+    "solution": "Begin where both numbers below are known. B is 5 × 9 = 45. The top number 2160 is the product of B and A, so A is 2160 ÷ 45. Do it in two steps: 2160 ÷ 5 = 432, and 432 ÷ 9 = 48. So A is 48. Now go down. 48 is the product of the hidden number and 6, and 48 ÷ 6 = 8. Check: 8 × 6 = 48 and 45 × 48 = 2160. The number at the question mark was 8.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "2160",
+        "children": [
+          {
+            "label": "45",
+            "children": [
+              {
+                "label": "5"
+              },
+              {
+                "label": "9"
+              }
+            ]
+          },
+          {
+            "label": "48",
+            "children": [
+              {
+                "label": "8"
+              },
+              {
+                "label": "6",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "3"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The number that stood at the question mark.",
+    "leading_question": "Which two numbers stand just below the letter B?",
+    "simpler_case": "In every crate there are 2 rows of 5 melons. A farmer has 120 melons in such full crates. He puts the crates on 4 carts, the same number on each. How many crates are on one cart?",
+    "techniques": [
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "A is 48",
+      "B is 45",
+      "48 ÷ 6",
+      "5 × 9"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3fcd414067cba41125c683fcc9e6f647615f98dc17cd97ec880e5b0aee85484",
+        "note": "the simpler case's answer: 3"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3fcd414067cba41125c683fcc9e6f647615f98dc17cd97ec880e5b0aee85484",
+        "note": "chose D, the key is D: B=45, A=2160:45=48, 48:6=8.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e3fcd414067cba41125c683fcc9e6f647615f98dc17cd97ec880e5b0aee85484",
+        "note": "original; tone: ok; A factor tree in three steps, up, across and down, with two letters; differs in shape from the topic's other trees. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-marbles-exactly-eight-ways",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "Idris fills a bag with marbles for a party. The children will share all the marbles equally, and no marble may be left over. Idris does not know yet how many children will come. He wants a bag that works for exactly 8 different numbers of children. One child alone counts as one of them. What is the smallest number of marbles he can put in?",
+    "show_picture": false,
+    "question": {
+      "ask": "smallest-number"
+    },
+    "givens": {
+      "from": 1,
+      "to": 100,
+      "keep": [
+        {
+          "divisors": 8
+        }
+      ]
+    },
+    "facts": [
+      "All the marbles are shared equally.",
+      "It works for exactly 8 different numbers of children.",
+      "One child alone counts too."
+    ],
+    "options": [
+      {
+        "number": 30
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 24
+      },
+      {
+        "number": 36
+      },
+      {
+        "number": 40
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "It works. Is there a smaller number?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This counts the ways, not the marbles."
+      },
+      null,
+      {
+        "trap": "missed-case",
+        "text": "Find all the numbers that share it."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Does a smaller bag work too?"
+      }
+    ],
+    "solution": "Numbers that share the marbles equally come in pairs, such as 1 and 24. Exactly 8 of them make 4 pairs. Try 24: 1 × 24, 2 × 12, 3 × 8 and 4 × 6 are 4 pairs, and 5 does not go into 24. So 24 works. Can a smaller number work? Below 24 the smaller number of a pair is at most 4, for 5 × 5 = 25 is already too large. So 1, 2, 3 and 4 would have to be in 4 different pairs. Below 24, both 3 and 4 go only into 12, and there 3 and 4 stand in one pair. So no smaller number works, and the answer is 24.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "24",
+        "children": [
+          {
+            "label": "4",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "2"
+              }
+            ]
+          },
+          {
+            "label": "6",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The smallest number of marbles that works.",
+    "leading_question": "For how many different numbers of children do 12 marbles work?",
+    "simpler_case": "Nadia wants to lay all her cards in equal rows. One single row counts, and so do rows of just one card. She can do it with exactly 4 different numbers of rows. What is the smallest number of cards she can have?",
+    "techniques": [
+      "list-in-order",
+      "try"
+    ],
+    "leak_phrases": [
+      "24",
+      "twenty-four",
+      "4 × 6"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "24429f849ec1344836ff1ed606849f31703cb5d4a427ea00e12501240dd59276",
+        "note": "the simpler case's answer: 6"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "24429f849ec1344836ff1ed606849f31703cb5d4a427ea00e12501240dd59276",
+        "note": "chose C, the key is C: The number needs exactly 8 factors: 24 has 1, 2, 3, 4, 6, 8, 12, 24, and no smaller number has 8.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "24429f849ec1344836ff1ed606849f31703cb5d4a427ea00e12501240dd59276",
+        "note": "original; tone: ok; The common type of the smallest number with exactly so many divisors; the idea names 4, 6, 10 and 12, this one 8. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-die-rolled-many-times",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "The faces of a die show the numbers from 1 to 6. Erin rolls the die as many times as she likes. Then she multiplies all the numbers that she rolled. Five friends guess what her product is. One of the guesses is not possible, however often she rolls. Which one is it?",
+    "show_picture": false,
+    "question": {
+      "ask": "which-keeps"
+    },
+    "givens": {
+      "keep": [
+        {
+          "leaves": {
+            "by": 7,
+            "left": 0
+          }
+        }
+      ]
+    },
+    "facts": [
+      "The die shows the numbers from 1 to 6.",
+      "Erin may roll as many times as she likes."
+    ],
+    "options": [
+      {
+        "number": 75
+      },
+      {
+        "number": 96
+      },
+      {
+        "number": 81
+      },
+      {
+        "number": 128
+      },
+      {
+        "number": 126
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Try to share this odd number by five."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Split it further, into smaller numbers."
+      },
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Try to share this odd number by three."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Go on splitting it in two."
+      },
+      null
+    ],
+    "solution": "Split each guess into primes. 75 = 3 × 5 × 5, so rolls of 3, 5 and 5 make it. 81 = 3 × 3 × 3 × 3 needs four rolls of 3. 128 = 2 × 2 × 2 × 2 × 2 × 2 × 2, so rolls of 2 make it. 96 = 6 × 4 × 4 needs three rolls. But 126 = 2 × 3 × 3 × 7. The prime 7 must be in one of the rolls, and 7, 14 and all other numbers that hold a 7 are larger than 6. So no rolls make 126. The guess that is not possible is 126.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "126",
+        "children": [
+          {
+            "label": "6",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "3"
+              }
+            ]
+          },
+          {
+            "label": "21",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "7"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The guess that no rolls can make.",
+    "leading_question": "What product does Erin get when she rolls 5, 2 and 5?",
+    "simpler_case": "Kwame multiplies some numbers. He may take only the numbers 1, 2, 3 and 4, each as often as he likes. Which of the products 18, 20 and 24 can he never get?",
+    "techniques": [
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "126",
+      "hold a 7",
+      "the prime 7"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fea9412a4c346f0948407f9d9489db53d549b39a7491bec920668a7ad496ad2e",
+        "note": "the simpler case's answer: 20"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fea9412a4c346f0948407f9d9489db53d549b39a7491bec920668a7ad496ad2e",
+        "note": "chose E, the key is E: 126=2x7x9 needs a 7, which no face gives; the other four are made of 2, 3 and 5.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "fea9412a4c346f0948407f9d9489db53d549b39a7491bec920668a7ad496ad2e",
+        "note": "original; tone: ok; The common type of a product that a die cannot make because of the prime 7, from the idea's list of stories, with its own five numbers. No single known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-tulip-bulbs-in-crates",
+    "topic": "primes-and-factors",
+    "difficulty": 3,
+    "statement": "A gardener packs 1235 flower bulbs into crates. Every crate gets the same number of bulbs, and no bulb is left over. She wants more than 20 bulbs in each crate. What is the smallest number of bulbs that she can put in each crate?",
+    "show_picture": false,
+    "question": {
+      "ask": "smallest-number"
+    },
+    "givens": {
+      "from": 21,
+      "to": 1235,
+      "keep": [
+        {
+          "goes-into": 1235
+        }
+      ]
+    },
+    "facts": [
+      "There are 1235 bulbs, the same number in every crate.",
+      "There are more than 20 bulbs in each crate."
+    ],
+    "options": [
+      {
+        "number": 19
+      },
+      {
+        "number": 21
+      },
+      {
+        "number": 65
+      },
+      {
+        "number": 95
+      },
+      {
+        "number": 247
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Are there enough bulbs in a crate?"
+      },
+      {
+        "trap": "half-checked",
+        "text": "Would any bulbs be left over?"
+      },
+      null,
+      {
+        "trap": "missed-case",
+        "text": "Put the primes together in other ways."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Split this number further."
+      }
+    ],
+    "solution": "Split 1235 into primes. It ends in 5, so 1235 = 5 × 247. Try small primes on 247: 13 × 19 = 247. So 1235 = 5 × 13 × 19. The number in a crate is put together from these primes. One prime alone gives 5, 13 or 19, and none of them is more than 20. Two primes give 5 × 13 = 65, 5 × 19 = 95 or 13 × 19 = 247. All three give 1235. The smallest of these is 65. So she can put 65 bulbs in each crate, and there are 19 crates.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "1235",
+        "children": [
+          {
+            "label": "65",
+            "children": [
+              {
+                "label": "5"
+              },
+              {
+                "label": "13"
+              }
+            ]
+          },
+          {
+            "label": "19"
+          }
+        ]
+      }
+    },
+    "unknown": "The smallest number of bulbs in each crate.",
+    "leading_question": "What does the last digit of 1235 tell you?",
+    "simpler_case": "Mira cuts a rope of 105 metres into equal pieces. Each piece is a whole number of metres long, and longer than 10 metres. No rope is left. How long is the shortest piece she can choose?",
+    "techniques": [
+      "factor-tree",
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "65",
+      "sixty-five",
+      "5 × 13"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "45b74a6ad1e5aa63dcdaead8c1058b90583dd14b31f96815bfa60234f07189fd",
+        "note": "the simpler case's answer: 15"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "45b74a6ad1e5aa63dcdaead8c1058b90583dd14b31f96815bfa60234f07189fd",
+        "note": "chose C, the key is C: 1235=5x13x19; its factors are 1, 5, 13, 19, 65, 95, 247, 1235; the smallest above 20 is 65.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "45b74a6ad1e5aa63dcdaead8c1058b90583dd14b31f96815bfa60234f07189fd",
+        "note": "original; tone: ok; The common type of the smallest divisor above a bound, put together from three primes; its own story and numbers. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-three-friends-birth-months",
+    "topic": "primes-and-factors",
+    "difficulty": 4,
+    "statement": "Amara, Finn and Yuki were born in three different months. Each of them writes down the number of the month. January is 1, February is 2, and so on up to December, which is 12. The three numbers multiplied make 120. The order of the three months does not matter. How many different sets of three months are possible?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "ways"
+    },
+    "givens": {
+      "product": 120,
+      "count": 3,
+      "to": 12,
+      "different": true
+    },
+    "facts": [
+      "The three months are different.",
+      "Their numbers multiplied make 120.",
+      "The order does not matter."
+    ],
+    "options": [
+      {
+        "number": 36
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 14
+      },
+      {
+        "number": 5
+      },
+      {
+        "number": 4
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "order-counted",
+        "text": "Does the order of the months count?"
+      },
+      null,
+      {
+        "trap": "half-checked",
+        "text": "How large can a month's number be?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "Can one of them be January?"
+      },
+      {
+        "trap": "missed-case",
+        "text": "Begin with December and list in order."
+      }
+    ],
+    "solution": "List the sets by their largest number, so that none is missed. With 12 as the largest, the other two make 10: 1 and 10, or 2 and 5. With 10 as the largest, they make 12: 2 and 6, or 3 and 4. With 8, they make 15: 3 and 5. With 6, they make 20: 4 and 5. 11, 9 and 7 do not go into 120. If the largest is 5, the most is 5 × 4 × 3 = 60, too little. That is 2 + 2 + 1 + 1 = 6. So 6 different sets of months are possible.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "120",
+        "children": [
+          {
+            "label": "12",
+            "children": [
+              {
+                "label": "3"
+              },
+              {
+                "label": "4",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "2"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "label": "10",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "5"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "How many sets of three months have the product 120.",
+    "leading_question": "If one of them was born in August, what do the other two numbers make when multiplied?",
+    "simpler_case": "Uma takes three different cards from cards with the numbers from 1 to 10. The three numbers multiplied make 40. The order does not matter. How many different sets of three cards are possible?",
+    "techniques": [
+      "list-in-order",
+      "factor-tree"
+    ],
+    "leak_phrases": [
+      "6 different",
+      "six sets",
+      "6 sets"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f562de4544c9dd869eba2bbdcceac7efd94f4fa6f3be79420f27e7f3d6e81997",
+        "note": "the simpler case's answer: 3"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f562de4544c9dd869eba2bbdcceac7efd94f4fa6f3be79420f27e7f3d6e81997",
+        "note": "chose B, the key is B: 1-10-12, 2-5-12, 2-6-10, 3-4-10, 3-5-8, 4-5-6: six sets.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "f562de4544c9dd869eba2bbdcceac7efd94f4fa6f3be79420f27e7f3d6e81997",
+        "note": "original; tone: ok; The common type of sets of three different numbers with a told product, bounded by the twelve months; its own story. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-three-tins-of-buttons",
+    "topic": "primes-and-factors",
+    "difficulty": 4,
+    "statement": "Three tins stand on a shelf. The number of buttons in each tin is a prime number, and no two tins hold the same number. There are 40 buttons altogether. Freya multiplies the three numbers of buttons. What product does she get?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "product"
+    },
+    "givens": {
+      "sum": 40,
+      "count": 3,
+      "prime": true,
+      "different": true
+    },
+    "facts": [
+      "Each tin holds a prime number of buttons.",
+      "No two tins hold the same number.",
+      "There are 40 buttons altogether."
+    ],
+    "options": [
+      {
+        "number": 722
+      },
+      {
+        "number": 330
+      },
+      {
+        "number": 217
+      },
+      {
+        "number": 434
+      },
+      {
+        "number": 74
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "May two tins hold the same number?"
+      },
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Check that each number is prime."
+      },
+      {
+        "trap": "factor-lost",
+        "text": "One of the three tins is missing."
+      },
+      null,
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Is one button a prime number?"
+      }
+    ],
+    "solution": "Three odd numbers add up to an odd number, but 40 is even. So one of the primes is even, and the only even prime is 2. The other two tins hold 40 − 2 = 38 buttons. Try each odd prime with its partner: 3 + 35, 5 + 33, 7 + 31, 11 + 27, 13 + 25, 17 + 21 and 19 + 19. The numbers 35, 33, 27, 25 and 21 are not prime, and 19 + 19 would be two equal tins. Only 7 and 31 are left. The tins hold 2, 7 and 31 buttons. 2 × 7 = 14, and 14 × 31 = 434. The product is 434.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "434",
+        "children": [
+          {
+            "label": "14",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "7"
+              }
+            ]
+          },
+          {
+            "label": "31"
+          }
+        ]
+      }
+    },
+    "unknown": "The product of the three numbers of buttons.",
+    "leading_question": "Could one of the tins hold just 1 button?",
+    "simpler_case": "Three toy trains have different numbers of carriages, and each number is prime. There are 14 carriages altogether. How many carriages does the longest train have?",
+    "techniques": [
+      "try",
+      "list-in-order"
+    ],
+    "leak_phrases": [
+      "434",
+      "2, 7 and 31",
+      "7 and 31",
+      "one tin holds 2"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "c6b5d940c247393cbb8142c651321040f77f57f675001606313e872a46078491",
+        "note": "the simpler case's answer: 7"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "c6b5d940c247393cbb8142c651321040f77f57f675001606313e872a46078491",
+        "note": "chose D, the key is D: Three odd primes make an odd sum, so one is 2; the other two make 38, only 7+31 with different primes; 2x7x31=434.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "c6b5d940c247393cbb8142c651321040f77f57f675001606313e872a46078491",
+        "note": "original; tone: ok; The common type of three different primes with an even sum, one of them 2; its own story and numbers. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-stations-with-three-trains",
+    "topic": "primes-and-factors",
+    "difficulty": 4,
+    "statement": "The stations of a toy railway are numbered from 1 to 130, and there are 130 trains. Train 1 stops at every station. Train 3 stops at stations 3, 6, 9 and so on to the end of the line. Every other train goes by the same rule as train 3. At how many stations do exactly 3 trains stop?",
+    "show_picture": false,
+    "question": {
+      "ask": "how-many-numbers"
+    },
+    "givens": {
+      "from": 1,
+      "to": 130,
+      "keep": [
+        {
+          "divisors": 3
+        }
+      ]
+    },
+    "facts": [
+      "The stations and the trains are numbered from 1 to 130.",
+      "A train stops where the station number can be shared equally by its own."
+    ],
+    "options": [
+      {
+        "number": 5
+      },
+      {
+        "number": 6
+      },
+      {
+        "number": 11
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 43
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "one-counted-as-prime",
+        "text": "Which trains stop at the first station?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Count the trains at station sixteen."
+      },
+      {
+        "trap": "missed-case",
+        "text": "Is there one more near the end?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This is where train three stops."
+      }
+    ],
+    "solution": "A train stops where its number goes into the station number. Such numbers come in pairs whose product is the station number, as 1 × 6 and 2 × 3 for station 6. Exactly 3 trains can stop only if one number is its own partner, as in 9 = 3 × 3. So the station is a number multiplied by itself. If that number is a prime, just 3 trains stop: at station 9 these are trains 1, 3 and 9. If it can be split, more trains stop: at 16 = 4 × 4 also train 2. At station 1 only one train stops. So take the primes: 2 × 2 = 4, 3 × 3 = 9, 5 × 5 = 25, 7 × 7 = 49 and 11 × 11 = 121. The next one, 13 × 13 = 169, is more than 130. Exactly 3 trains stop at 5 stations.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "121",
+        "children": [
+          {
+            "label": "11"
+          },
+          {
+            "label": "11"
+          }
+        ]
+      }
+    },
+    "unknown": "How many stations have exactly 3 trains that stop.",
+    "leading_question": "Which trains stop at station 6?",
+    "simpler_case": "Petra writes the numbers from 1 to 30 on cards. Under each number she writes all the numbers that go into it. Under 6 she writes 1, 2, 3 and 6. How many of the cards have exactly three numbers written under the top one?",
+    "techniques": [
+      "list-in-order",
+      "try"
+    ],
+    "leak_phrases": [
+      "5 stations",
+      "five stations",
+      "4, 9, 25"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "577ebb2a14c52de618c4048b534e09ac7154ab2daefd9af641641fdda347d430",
+        "note": "the simpler case's answer: 3"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "577ebb2a14c52de618c4048b534e09ac7154ab2daefd9af641641fdda347d430",
+        "note": "chose A, the key is A: Exactly 3 factors: squares of primes up to 130 - 4, 9, 25, 49, 121: five.; reading: ok; \"Every other train\" may at first be heard as \"every second train\", though the sense \"all the rest\" is the only one that tells how all trains go"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "577ebb2a14c52de618c4048b534e09ac7154ab2daefd9af641641fdda347d430",
+        "note": "original; tone: ok; Numbers with exactly three divisors, told as trains that stop at multiples; kin to the well-known type of lockers opened by multiples, but with another question, story and bound."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-choir-in-three-buses",
+    "topic": "primes-and-factors",
+    "difficulty": 4,
+    "statement": "A choir goes to a concert in three buses. No bus carries more than 20 singers. Sanna multiplies the numbers of singers in the three buses and gets 4032. How many singers go to the concert altogether?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "sum"
+    },
+    "givens": {
+      "product": 4032,
+      "count": 3,
+      "to": 20
+    },
+    "facts": [
+      "No bus carries more than 20 singers.",
+      "The three numbers multiplied make 4032."
+    ],
+    "options": [
+      {
+        "number": 49
+      },
+      {
+        "number": 34
+      },
+      {
+        "number": 50
+      },
+      {
+        "number": 18
+      },
+      {
+        "number": 48
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Is there a seat for every singer?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "Add the singers of all three buses."
+      },
+      {
+        "trap": "half-checked",
+        "text": "Is one of the buses too full?"
+      },
+      {
+        "trap": "answered-other-question",
+        "text": "This is only the fullest bus."
+      },
+      null
+    ],
+    "solution": "Split 4032 into primes: 4032 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3 × 7. The 7 goes into one of the numbers. Up to 20 that number is 7 or 14. With 7, the other two would make 4032 ÷ 7 = 576. But they make 20 × 20 = 400 at most, so 7 is not possible. So one bus carries 14 singers, and the other two numbers make 4032 ÷ 14 = 288. Neither is more than 20, so each is at least 15, for 14 × 20 = 280 is too little. Of the numbers from 15 to 20 only 16 and 18 go into 288, and 16 × 18 = 288. 14 + 16 + 18 = 48, so 48 singers go to the concert.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "4032",
+        "children": [
+          {
+            "label": "14",
+            "children": [
+              {
+                "label": "2"
+              },
+              {
+                "label": "7"
+              }
+            ]
+          },
+          {
+            "label": "288",
+            "children": [
+              {
+                "label": "16",
+                "children": [
+                  {
+                    "label": "4"
+                  },
+                  {
+                    "label": "4"
+                  }
+                ]
+              },
+              {
+                "label": "18",
+                "children": [
+                  {
+                    "label": "2"
+                  },
+                  {
+                    "label": "9"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "How many singers go to the concert altogether.",
+    "leading_question": "What is the largest product that two of the three numbers can have?",
+    "simpler_case": "Three vases stand on a table. No vase holds more than 10 roses. The three numbers of roses multiplied make 378. How many roses are there altogether?",
+    "techniques": [
+      "factor-tree",
+      "try"
+    ],
+    "leak_phrases": [
+      "48",
+      "forty-eight",
+      "14, 16"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "47e8e9b7ba053b2d61857891ad2e0c4397b353ce09c4e05bbb4069f297d4babd",
+        "note": "the simpler case's answer: 22"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "47e8e9b7ba053b2d61857891ad2e0c4397b353ce09c4e05bbb4069f297d4babd",
+        "note": "chose E, the key is E: 4032=2x2x2x2x2x2x3x3x7 as three numbers up to 20: only 14x16x18; sum 48.; reading: ok; a long search for a child, the words are clear"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "47e8e9b7ba053b2d61857891ad2e0c4397b353ce09c4e05bbb4069f297d4babd",
+        "note": "original; tone: ok; The common type of three numbers by their product under a bound; its own story and numbers, the sum asked. No known problem recognised."
+      }
+    }
+  },
+  {
+    "id": "primes-and-factors-five-skittles-fall",
+    "topic": "primes-and-factors",
+    "difficulty": 5,
+    "statement": "Twelve skittles have the numbers from 1 to 12, each number just once. Ezra rolls a ball, and exactly five skittles fall. He multiplies the numbers of the five fallen skittles. The product is 8910. What do the numbers of the fallen skittles add up to?",
+    "show_picture": false,
+    "question": {
+      "ask": "factors-of",
+      "want": "sum"
+    },
+    "givens": {
+      "product": 8910,
+      "count": 5,
+      "to": 12,
+      "different": true
+    },
+    "facts": [
+      "The skittles have the numbers from 1 to 12, each just once.",
+      "Exactly five skittles fall.",
+      "Their numbers multiplied make 8910."
+    ],
+    "options": [
+      {
+        "number": 36
+      },
+      {
+        "number": 30
+      },
+      {
+        "number": 34
+      },
+      {
+        "number": 23
+      },
+      {
+        "number": 40
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "half-checked",
+        "text": "Did you use one skittle twice?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "These are primes. Put them together first."
+      },
+      null,
+      {
+        "trap": "factor-lost",
+        "text": "Did you add all five skittles?"
+      },
+      {
+        "trap": "half-checked",
+        "text": "Are your five skittles all different?"
+      }
+    ],
+    "solution": "Split 8910 into primes: 8910 = 2 × 3 × 3 × 3 × 3 × 5 × 11. Up to 12, only the skittle 11 holds the prime 11, so 11 fell. The other four numbers make 8910 ÷ 11 = 810. The prime 5 is in 5 or in 10. With 10, the last three would make 81, so only 1, 3 and 9 could fall. But 1 × 3 × 9 = 27 is too little. So 5 fell, and the last three make 810 ÷ 5 = 162. Up to 12, only 1, 2, 3, 6 and 9 go into 162. The three largest make 3 × 6 × 9 = 162, and any other three make less. So 3, 5, 6, 9 and 11 fell. 3 + 5 + 6 + 9 + 11 = 34. The numbers add up to 34.",
+    "solution_scene": {
+      "kind": "branches",
+      "root": {
+        "label": "8910",
+        "children": [
+          {
+            "label": "11"
+          },
+          {
+            "label": "810",
+            "children": [
+              {
+                "label": "5"
+              },
+              {
+                "label": "162",
+                "children": [
+                  {
+                    "label": "9"
+                  },
+                  {
+                    "label": "18",
+                    "children": [
+                      {
+                        "label": "3"
+                      },
+                      {
+                        "label": "6"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "unknown": "The sum of the numbers of the five fallen skittles.",
+    "leading_question": "Can the skittle with the number 7 be one of the five?",
+    "simpler_case": "The keys of a toy piano are numbered from 1 to 9. Nur presses three different keys. Their numbers multiplied make 189. What do the three numbers add up to?",
+    "techniques": [
+      "factor-tree",
+      "try"
+    ],
+    "leak_phrases": [
+      "34",
+      "thirty-four",
+      "3, 5, 6",
+      "162"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "8a5f8d6e760777e04d88a04d6f18a8e222cc4d1099b66da31336b60581d5cea8",
+      "idea": "45dbf772bc2fc7bc30a274228e9e216b9cb256e89519fbf882af5cdd12748a89",
+      "date": "2026-12-28"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e6a96fd742464248ec337c59040fbae69c2bb62671b934f96af07e614f35f030",
+        "note": "the simpler case's answer: 19"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e6a96fd742464248ec337c59040fbae69c2bb62671b934f96af07e614f35f030",
+        "note": "chose C, the key is C: 8910=2x3x3x3x3x5x11: 11 fell, and 3, 5, 6, 9 make 810; sum 3+5+6+9+11=34.; reading: ok"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2026-12-28",
+        "digest": "e6a96fd742464248ec337c59040fbae69c2bb62671b934f96af07e614f35f030",
+        "note": "original; tone: ok; Five different numbers up to 12 by their product, with the sum asked; near no example of the idea in story or numbers. No known problem recognised."
+      }
+    }
+  }
+]

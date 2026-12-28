@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/remainders.tasks.json:
+# edit the source and build again, never this file.
+id: remainders-sailing-round-the-world
+statement:
+  - text: The sheet shows the day when Sanna and her crew set off to sail round the world. The next year was a leap year. They came home on 5 March of the year after that leap year. On which day of the week did they come home?
+  - picture: pictures/remainders-sailing-round-the-world.png
+    alt: "A torn-off calendar sheet: October, 17, Thursday."
+    width: 164
+    height: 210
+givens:
+  - the sheet shows the day when the crew set off
+  - the next year was a leap year
+  - the crew came home on 5 March of the year after the leap year
+unknown: The day of the week when the crew came home.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Friday
+          - Thursday
+          - Wednesday
+          - Saturday
+          - Tuesday
+        check:
+          kind: choice
+          key: Friday
+          trap_values:
+            - value: Thursday
+              trap: leap-day-forgotten
+              text: How many days does a leap year have?
+            - value: Wednesday
+              trap: ignored-condition
+              text: A whole year lies between them too.
+            - value: Saturday
+              trap: quotient-for-rest
+              text: Go on by the days past whole weeks.
+            - value: Tuesday
+              trap: month-length
+              text: Not all these months are equally long.
+    simpler_case: Yara moved into a new house on Monday 3 May. The next year was a leap year. On 11 June of that leap year she gave a garden party. On which day of the week was that?
+leading_question: How many times did 17 October come round while the crew was at sea?
+techniques:
+  - work-with-rests
+  - whole-parts-off
+leak_phrases:
+  - a Friday
+  - on Friday
+solution:
+  - text: "First go one year on, to 17 October of the leap year. 29 February lies between, so these are 366 days, 52 weeks and 2 days. Then go on to 17 February. Past 4 weeks October has 3 days, November 2, December 3 and January 3, together 11. This new year is no leap year, so February has 28 days. From 17 February to 5 March there are 11 + 5 = 16 days. Together 2 + 11 + 16 = 29 days, four weeks and 1 day. One day after Thursday is Friday. They came home on a Friday."
+  - picture: pictures/remainders-sailing-round-the-world-solution.png
+    alt: "2 torn-off calendar sheets in a row. Sheet 1: October, 17, Thursday. Sheet 2: March, 5, Friday."
+    width: 322
+    height: 210
+skills:
+  primary:
+    - remainders
+band: grade-5
+difficulty: 4

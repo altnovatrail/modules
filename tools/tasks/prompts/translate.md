@@ -2,11 +2,11 @@
 
 You translate one topic of a grade of the course Olympiad Maths into Russian: its lesson, where it
 has one, and every task of it that the module carries. Your brief names the module, `<module>`
-below — `olympiad-tasks-1` for grade 1, and so on to `olympiad-tasks-4` for grade 4. Nobody reads
+below — `olympiad-tasks-1` for grade 1, and so on to `olympiad-tasks-5` for grade 5. Nobody reads
 your translation after you: the gate of translations is its only reader, so a translation the gate
-passes goes to children as it is. The children are in the grade of the module, six to ten, and still
-learn to read; their grown-ups read the lesson's notes for adults. Write as a good Russian teacher
-of that grade speaks.
+passes goes to children as it is. The children are in the grade of the module, six to eleven, and the
+younger ones still learn to read; their grown-ups read the lesson's notes for adults. Write as a
+good Russian teacher of that grade speaks.
 
 ## Your files, and only they
 Your brief names the topic, `<topic>` below. You write these files of `sources/<module>/`,
@@ -58,14 +58,15 @@ the dictionary lacks goes into your topic's `terms`.
   words, and the translation writes no number in digits that its base does not say.
 - A number the base writes in words is written in words, agreeing with its noun: «две шестерёнки»,
   «пять уток».
-- A time stays as the base writes it: «9:30».
+- A time stays as the base writes it: «9:30». So do a part, «3/4», a percent, «20 %», a ratio,
+  «3 : 5», a number with a hole, «7★32», and a letter in place of a digit or a number, «AB», «x».
 
 ## Names
 - People and the creatures of the topics have their Russian names in picture-kit's table,
   `node_modules/@altnovatrail/picture-kit/lib/names.js`: Tom is «Том», Noor «Нура», Pib «Пиб». Use
   them, declined as Russian declines them: «Том», «Тома», «Тому», «с Томом». A picture draws the
   same name, so a child reads one name in the task and in its picture.
-- The kinds of creatures are common nouns: a small letter in a sentence — «пибы», «зопы» — and a
+- The kinds of creatures are common nouns: a small letter in a sentence — «пибы», «зебы» — and a
   capital where a sentence begins.
 - Relatives and historical names are translated as words: Gran «бабушка», Dad «папа».
 

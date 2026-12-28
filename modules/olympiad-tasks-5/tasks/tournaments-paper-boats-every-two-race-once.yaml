@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-paper-boats-every-two-race-once
+statement:
+  - text: Ten children fold a paper boat each. Every two boats race against each other once on the stream. The boat that wins a race gets 2 points, and the slower boat gets none. When both boats arrive together, each of them gets 1 point. How many points will all the boats have together after the last race?
+givens:
+  - "10 boats, every two race once"
+  - The winner of a race gets 2 points
+  - "Both boats together: 1 point each"
+unknown: The points of all ten boats together after the last race.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "90"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "18"
+              trap: one-clue-only
+              text: One boat alone can get that many.
+            - value: "45"
+              trap: answered-other-question
+              text: That counts races. The question asks for points.
+            - value: "110"
+              trap: with-itself
+              text: A boat never races against itself.
+            - value: "180"
+              trap: pairs-not-halved
+              text: One race has two boats. Count it once.
+    simpler_case: Four friends play a card game, two at a time. Every two friends play one game. The winner gets 2 shells. After a draw both friends get 1 shell. How many shells do they give out in all the games?
+leading_question: How many points do two boats get together from one race?
+techniques:
+  - points-of-all
+  - halve-the-pairs
+leak_phrases:
+  - "90 points"
+  - ninety
+  - "45 races"
+  - forty-five
+solution:
+  - text: "Each of the 10 boats has 9 races. That is 10 × 9 = 90, but each race is counted there for both its boats. So there are 90 ÷ 2 = 45 races. A race with a winner gives 2 + 0 = 2 points. A race with no winner gives 1 + 1 = 2 points. So each of the 45 races gives 2 points, and all the boats have 45 × 2 = 90 points together. The picture shows the same with four boats: 6 races give 6 × 2 = 12 points. There W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-paper-boats-every-two-race-once-solution.png
+    alt: "A round-robin table of four teams, A, B, C and D: each team played each other team once. A win gives 2 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row A: W against B, D against C and L against D. Row B: L against A, W against C and W against D. Row C: D against A, L against B and D against D. Row D: W against A, L against B and D against C. The column of points: A 3, B 4, C 2 and D 3."
+    width: 380
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 1

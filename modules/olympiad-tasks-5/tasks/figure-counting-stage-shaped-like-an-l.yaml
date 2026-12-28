@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-stage-shaped-like-an-l
+statement:
+  - text: A stage in the shape of an L is made of square boards. For a play, Davi marks out one rectangle with chalk along the edges of the boards. It can be of any size, but it must lie wholly on the stage. A square is a rectangle too. Rectangles of the same size in different places are different. How many different rectangles can he choose from?
+  - picture: pictures/figure-counting-stage-shaped-like-an-l.png
+    alt: A grid of 5 rows and 6 columns, 12 of its places left out of the board (row 1, column 3; row 1, column 4; row 1, column 5; row 1, column 6; row 2, column 3; row 2, column 4; row 2, column 5; row 2, column 6; row 3, column 3; row 3, column 4; row 3, column 5; row 3, column 6). Every cell is empty.
+    width: 415
+    height: 351
+unknown: How many rectangles of every size lie wholly on the stage.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "99"
+          units:
+            - rectangle
+            - rectangles
+          trap_values:
+            - value: "108"
+              trap: double-count
+              text: Some rectangles lie in both arms.
+            - value: "18"
+              trap: only-small
+              text: A rectangle can hold many boards.
+            - value: "90"
+              trap: missed-case
+              text: Look at the corner of the L too.
+            - value: "315"
+              trap: wrong-shape
+              text: The rectangle must not leave the stage.
+    simpler_case: Square stones make a path in the shape of an L. Each arm has 3 stones, and the corner stone belongs to both arms. A rectangle is one stone or several in a straight row. How many rectangles are there on the path?
+leading_question: What is the largest rectangle that lies wholly on the stage?
+techniques:
+  - two-lines-each-way
+  - mark-off
+leak_phrases:
+  - "99 rectangles"
+  - ninety-nine rectangles
+  - ninety-nine
+solution:
+  - text: "The L has two arms: one of 5 rows with 2 boards, and one of 2 rows with 6 boards. Every rectangle on the stage lies wholly in one of the arms, or it would need boards that are not there. In the first arm there are 6 level lines, 15 pairs, and 3 upright lines, 3 pairs: 15 × 3 = 45 rectangles. In the second arm there are 3 level lines, 3 pairs, and 7 upright lines, 21 pairs: 3 × 21 = 63 rectangles. The arms share the corner of 2 by 2 boards. Its 3 × 3 = 9 rectangles were counted twice, so take them off once. 45 + 63 − 9 = 99 rectangles."
+  - picture: pictures/figure-counting-stage-shaped-like-an-l-solution.png
+    alt: "A grid of 5 rows and 6 columns, 12 of its places left out of the board (row 1, column 3; row 1, column 4; row 1, column 5; row 1, column 6; row 2, column 3; row 2, column 4; row 2, column 5; row 2, column 6; row 3, column 3; row 3, column 4; row 3, column 5; row 3, column 6). Row 1 from the left: empty, empty, no cell, no cell, no cell, no cell. Row 2 from the left: empty, empty, no cell, no cell, no cell, no cell. Row 3 from the left: empty, empty, no cell, no cell, no cell, no cell. Row 4 from the left: empty, orange, orange, orange, orange, empty. Row 5 from the left: empty, orange, orange, orange, orange, empty. Coloured cells: 8 orange; 10 not coloured."
+    width: 415
+    height: 351
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 4

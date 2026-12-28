@@ -1,0 +1,78 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of places, the twin of the topic's task enumeration-sailing-club-flags, whose words it keeps:
+# the widget draws the four stripes as four places of six colours, a colour taken struck through
+# below. It has no option and no move, so a touch on the sheet goes to the pen, and nothing of the
+# child's drawing is checked. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: enumeration-tree-sailing-club-flags
+statement:
+  - text: "A sailing club makes flags for its boats. Each flag has four stripes, one under another, and the four stripes all have different colours. The club has cloth in 6 colours. The same colours in a new order make a new flag. How many different flags can the club make?"
+givens:
+  - "A flag has four stripes, one under another."
+  - "The four stripes all have different colours."
+  - "There are 6 colours of cloth."
+  - "A new order makes a new flag."
+unknown: "How many different flags of four stripes there are."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    things:
+      red: {shape: square, color: red}
+      green: {shape: square, color: green}
+      blue: {shape: square, color: blue}
+      yellow: {shape: square, color: yellow}
+      white: {shape: square, color: white}
+      orange: {shape: square, color: orange}
+    choices:
+      from: [red, green, blue, yellow, white, orange]
+      once: true
+      places: [{}, {}, {}, {}]
+    goal: {choices: {ask: ends}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["18", "360", "120", "1296", "24"]
+        check:
+          kind: choice
+          key: "360"
+          option_keys:
+            - {option: "18", key: 18}
+            - {option: "360", key: 360}
+            - {option: "120", key: 120}
+            - {option: "1296", key: 1296}
+            - {option: "24", key: 24}
+          trap_values:
+            - value: "18"
+              trap: choices-added
+              text: "Every top stripe goes with many second stripes."
+            - value: "120"
+              trap: missed-case
+              text: "The bottom stripe has a choice too."
+            - value: "1296"
+              trap: ignored-condition
+              text: "No colour is on one flag twice."
+            - value: "24"
+              trap: missed-case
+              text: "There are more colours than stripes."
+    simpler_case: "Noor paints two doors, a left one and a right one, in two different colours. She has 5 colours. In how many different ways can she paint the two doors?"
+leading_question: "The top stripe has its colour. Can the stripe under it have the same colour?"
+techniques: [multiply-by-places, grow-a-tree]
+class: count-the-ways
+leak_phrases:
+  - "360 flags"
+  - "360 different flags"
+  - "three hundred and sixty"
+  - "120 × 3"
+  - "6 × 5 × 4 × 3"
+solution:
+  - text: "Choose the stripes from the top down. The top stripe can have any of the 6 colours. The second stripe can have any of the 5 colours that are left, the third any of 4, and the bottom one any of 3. Every choice goes with every choice of the next stripe, so multiply: 6 × 5 = 30, 30 × 4 = 120, and 120 × 3 = 360. The club can make 360 different flags."
+  - picture: pictures/enumeration-sailing-club-flags-solution.png
+    alt: "A tree diagram growing down from sailing boat at the top; lines join each node to the nodes below it. Below sailing boat: \"red\" (red) on the branch \"× 6\". Below \"red\" (red): \"white\" (white) on the branch \"× 5\". Below \"white\" (white): \"blue\" (blue) on the branch \"× 4\". Below \"blue\" (blue): \"yellow\" (yellow) on the branch \"× 3\"."
+    width: 98
+    height: 454
+skills: {primary: [enumeration]}
+band: grade-5
+difficulty: 1

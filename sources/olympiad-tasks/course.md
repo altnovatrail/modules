@@ -51,21 +51,21 @@ task and no module.
 | 2 | 15 | 50 | 100 | 4 |
 | 3 | 18 | 70 | 1000 | 5 |
 | 4 | 20 | 90 | 10 000 | 6 |
-| 5 | 22 | 110 | none | 7 |
+| 5 | 22 | 110 | 1 000 000 | 7 |
 | 6 | 25 | 130 | none | 8 |
 
 - The reading grade is Flesch–Kincaid's, with the words of the topic's list counted as one syllable.
-- Grades 1 to 4 are decided, and the `gates.json` of each holds them. Grades 5 and 6 are a proposal,
-  which the author confirms or changes when the grade's module is planned; its `gates.json` then
-  holds the figures.
+- Grades 1 to 5 are decided, and the `gates.json` of each holds them. Grade 6 is a proposal, which
+  the author confirms or changes when the grade's module is planned; its `gates.json` then holds the
+  figures.
 - How many tasks a topic has is each grade's `module.md`: 21 in grade 3, 5 of them reference tasks,
-  and 26 in grade 4, 5 and a pool of 21. Grades 5 and 6 are to be decided.
+  and 26 in grades 4 and 5, 5 and a pool of 21. Grade 6 is to be decided.
 - A topic may raise the largest number for a fact it reads off, as a calendar's dates up to 31, by
   its entry under `topics` of `gates.json`; never a count the child works out.
 
 ## Pictures fall with the grade
 - At least this share of a grade's tasks shows a picture in the statement: grade 1 85 %, grade 2
-  70 %, grades 3 and 4 55 %, grade 5 35 %, grade 6 25 %. A child learns to draw a task.
+  70 %, grades 3 and 4 55 %, grade 5 45 %, grade 6 25 %. A child learns to draw a task.
 - Each topic's idea sets its own share, `picture:` of its header, and its tasks keep within
   `picture_spread` points of it; the module's share holds once every skill has tasks.
 - A task with no picture keeps its scene: the solver reads it, the statement gives every fact in

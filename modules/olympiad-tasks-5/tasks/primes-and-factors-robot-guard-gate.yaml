@@ -1,0 +1,48 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/primes-and-factors.tasks.json:
+# edit the source and build again, never this file.
+id: primes-and-factors-robot-guard-gate
+statement:
+  - text: A toy robot guards the gate of a maze. It opens the gate only for a prime number. A prime number is larger than 1 and can be shared equally only by 1 and by itself. Five children each call out one number. The gate opens for just one of them. Which number opens the gate?
+givens:
+  - The gate opens only for a prime number.
+  - It opens for just one of the five numbers.
+unknown: The one prime number among the five.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "73"
+          trap_values:
+            - value: "87"
+              trap: one-counted-as-prime
+              text: Try to make three equal groups.
+            - value: "91"
+              trap: missed-case
+              text: Try to share it by seven too.
+            - value: "69"
+              trap: one-counted-as-prime
+              text: It looks prime. Try three equal groups.
+            - value: "49"
+              trap: missed-case
+              text: Did you try seven equal groups?
+    simpler_case: Four boxes hold 21, 22, 23 and 25 beads. From three of the boxes you can make equal groups, with at least 2 groups and at least 2 beads in each group. From one box you cannot. How many beads are in that box?
+leading_question: Would the gate open for the number 15?
+techniques:
+  - try
+leak_phrases:
+  - "73"
+  - seventy-three
+solution:
+  - text: "Try the small primes 2, 3, 5 and 7 on each number. 87 = 3 × 29, 69 = 3 × 23, 91 = 7 × 13 and 49 = 7 × 7, so these four are not prime. Now try 73. It is odd, so 2 does not go into it. 3 × 24 = 72 leaves 1 over, 5 × 14 = 70 leaves 3 over, and 7 × 10 = 70 leaves 3 over. The next prime is 11, but 11 × 11 = 121 is already more than 73. So no other number goes into 73. It is prime, and 73 opens the gate."
+  - picture: pictures/primes-and-factors-robot-guard-gate-solution.png
+    alt: "A tree diagram growing down from \"91\" at the top; lines join each node to the nodes below it. Below \"91\": \"7\", \"13\"."
+    width: 124
+    height: 132
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 1

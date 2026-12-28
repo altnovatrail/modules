@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.reference.json:
+# edit the source and build again, never this file.
+id: true-and-false-actors-in-masks
+statement:
+  - text: "Nine actors in masks stand on a stage in three rows of three. Neighbours stand side by side, or one right behind the other. Each actor plays a knight, who always tells the truth, or a liar, who always lies. Each actor in the front row says: \"At least one of my neighbours is a knight\". Each of the other six says: \"All my neighbours are liars\". What is the largest number of knights there can be?"
+givens:
+  - Nine actors in three rows of three.
+  - Neighbours stand side by side, or one right behind the other.
+  - "Each in the front row: at least one of my neighbours is a knight."
+  - "Each of the other six: all my neighbours are liars."
+unknown: The largest number of knights there can be among the nine actors.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "5"
+          units:
+            - knight
+            - knights
+          trap_values:
+            - value: "3"
+              trap: one-clue-only
+              text: Can there be knights behind the front row?
+            - value: "4"
+              trap: first-found-not-best
+              text: That can be. Try another back row.
+            - value: "6"
+              trap: rule-unchecked
+              text: Look at the middle of the back row.
+            - value: "9"
+              trap: trusted-a-liar
+              text: Would everybody's words be true then?
+    simpler_case: Three robots stand in a row. Each robot always tells the truth or always lies. The robot on the left says that the one next to it tells the truth. The robot in the middle says that both the others lie. The robot on the right says that the one next to it lies. How many of the three robots tell the truth?
+leading_question: Suppose an actor in the middle row is a knight. What must the actor right in front be?
+techniques:
+  - suppose-and-check
+  - mark-off
+leak_phrases:
+  - five knights
+  - "5 knights"
+  - four liars
+  - "4 liars"
+  - the front row is all knights
+solution:
+  - text: "The picture shows the front row at the top. Suppose an actor in the middle row is a knight. Then all the neighbours of this knight are liars, also the one right in front. But the one in front has a knight for a neighbour, so those words are true, and a liar never says a true thing. So all three in the middle row are liars. Their words are false, so each of them has a knight for a neighbour, and it must stand right in front or right behind. Now look at the front row. If one actor there is a knight, the next one has a knight for a neighbour, tells the truth and is a knight too. So the front row is all knights or all liars. If it were all liars, all three in the back row would have to be knights. But a knight in the back row has only liars for neighbours, so two knights cannot stand side by side there. So the front row is not all liars. It is all knights, and that makes 3. In the back row no two knights stand side by side, so there are at most 2, one at each end. That can be: the one between them has two knights for neighbours and is a liar, and all the words fit. So the largest number of knights is 3 + 2 = 5."
+  - picture: pictures/true-and-false-actors-in-masks-solution.png
+    alt: "9 people in 3 rows of 3. Top row, left to right: Ada, a child; Bo, a child; Cy, a child. Middle row, left to right: Dan, a child; Eva, a child; Fin, a child. Bottom row, left to right: Gus, a child; Hoa, a child; Ivo, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Ada says: \"At least one of my neighbours is a knight.\" Bo says: \"At least one of my neighbours is a knight.\" Cy says: \"At least one of my neighbours is a knight.\" Dan says: \"All my neighbours are liars.\" Eva says: \"All my neighbours are liars.\" Fin says: \"All my neighbours are liars.\" Gus says: \"All my neighbours are liars.\" Hoa says: \"All my neighbours are liars.\" Ivo says: \"All my neighbours are liars.\" Neighbours are those who share a side."
+    width: 423
+    height: 668
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 5

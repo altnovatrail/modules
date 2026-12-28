@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-five-counts-on-a-sheet
+statement:
+  - text: Zoe finds a sheet of paper in an old book. The five sentences on it speak about the sheet itself. Which of the five sentences are false?
+  - picture: pictures/true-and-false-five-counts-on-a-sheet.png
+    alt: "A sheet of paper with 5 sentences one under another, numbered 1 to 5. Each sentence is true or false. Sentence 1: \"Exactly 5 of these sentences are false.\" Sentence 2: \"Exactly 1 of these sentences is false.\" Sentence 3: \"Sentence 5 is true.\" Sentence 4: \"Exactly 2 of these sentences are false.\" Sentence 5: \"Exactly 3 of these sentences are false.\""
+    width: 424
+    height: 357
+unknown: Which of the five sentences are false.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "3 and 5"
+          - "1, 2, 3, 4 and 5"
+          - "1, 2, 3 and 5"
+          - "1, 2, 3 and 4"
+          - "1, 2 and 4"
+        check:
+          kind: choice
+          key: "1, 2 and 4"
+          trap_values:
+            - value: "3 and 5"
+              trap: answered-other-question
+              text: The question asks for the false ones.
+            - value: "1, 2, 3, 4 and 5"
+              trap: trusted-a-liar
+              text: Would the first sentence be false then?
+            - value: "1, 2, 3 and 5"
+              trap: rule-unchecked
+              text: Count these. Is the fourth sentence right then?
+            - value: "1, 2, 3 and 4"
+              trap: one-clue-only
+              text: Read again what the third sentence says.
+    simpler_case: Three kites hang on a wall, and each has a note. The red kite's note says that exactly one of the three notes is false. The blue kite's note says that all three notes are false. The green kite's note says that the red kite's note is true. Which kite's note is false?
+leading_question: Which of the sentences speaks about another sentence?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - sentences 1, 2 and 4
+  - "3 and 5 are true"
+  - sentences 3 and 5
+  - three are false
+  - two are true
+solution:
+  - text: "Sentences 1, 2, 4 and 5 each give another number of false sentences. Only one number can be right, so at least three of these four are false. Sentence 3 is true only when sentence 5 is true. Suppose that sentence 5 is false. Then sentence 3 is false too, and that makes at least 4 false sentences. So sentences 2 and 4, which say 1 and 2, are false. Only sentence 1 is left. If it is false, all 5 are false, and that is just what it says. If it is true, not all 5 are false, but it says that they are. Neither can be. So sentence 5 is true, and sentence 3 is true with it. The other three are false: exactly 3, as sentence 5 says. The false sentences are 1, 2 and 4."
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

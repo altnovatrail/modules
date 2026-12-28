@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/paths.tasks.json:
+# edit the source and build again, never this file.
+id: paths-last-country-on-the-story-map
+statement:
+  - text: This is a map from a story book. The circles are countries, and a line joins two countries that share a border. Countries that share a border must have different colours. Raj has only red, blue, green and yellow. He has begun already, and he finishes the map without changing a colour. Which colour does country G get?
+  - picture: pictures/paths-last-country-on-the-story-map.png
+    alt: "8 points: A (red), B (blue), C (red), D, E, F (green), G and H (blue). 15 lines: between A and B; between B and C; between A and D; between B and D; between B and E; between C and E; between D and E; between D and F; between D and G; between E and G; between E and H; between F and G; between G and H; between C and H; between A and F."
+    width: 418
+    height: 361
+unknown: The colour of country G.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - red
+          - blue
+          - green
+          - yellow
+          - orange
+        check:
+          kind: choice
+          key: red
+          trap_values:
+            - value: blue
+              trap: ignored-condition
+              text: Look at the colour of H.
+            - value: green
+              trap: missed-case
+              text: Look at both E and F.
+            - value: yellow
+              trap: missed-case
+              text: Find the colour of D first.
+            - value: orange
+              trap: ignored-condition
+              text: Raj has only four colours.
+    simpler_case: Four cups stand in a row. Each cup is pink, white or black. Cups side by side are never alike, and cups with just one cup between them are never alike either. The first cup is pink and the second is white. Which colour is the fourth cup?
+leading_question: Which white country touches three different colours already?
+techniques:
+  - point
+  - mark-off
+leak_phrases:
+  - G is red
+  - red is left
+solution:
+  - text: Begin with D. It touches A, which is red, B, which is blue, and F, which is green. Only yellow is left for D. Now look at E. It touches B, which is blue, C, which is red, and D, which is yellow. Only green is left for E. Now G touches D, which is yellow, E and F, which are green, and H, which is blue. Only one colour is left. Country G gets red.
+  - picture: pictures/paths-last-country-on-the-story-map-solution.png
+    alt: "8 points: A (red), B (blue), C (red), D (yellow), E (green), F (green), G (red) and H (blue). 15 lines: between A and B; between B and C; between A and D; between B and D; between B and E; between C and E; between D and E; between D and F; between D and G; between E and G; between E and H; between F and G; between G and H; between C and H; between A and F."
+    width: 418
+    height: 361
+skills:
+  primary:
+    - paths
+band: grade-5
+difficulty: 2

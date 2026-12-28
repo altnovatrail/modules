@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-folding-seats-in-a-hall
+statement:
+  - text: "A school hall has 23 folding seats. Now 6 of them are down, and all the others are folded up. In one move Lupe must change exactly 5 different seats. A seat that was up goes down, and a seat that was down goes up. She wants all the seats to be down. What is the smallest number of moves she needs? If it can never be done, the answer is \"never\"."
+givens:
+  - there are 23 seats
+  - "6 seats are down at the start"
+  - exactly 5 different seats change in each move
+unknown: The smallest number of moves until all the seats are down.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "5"
+          - "6"
+          - "7"
+          - never
+        check:
+          kind: choice
+          key: "5"
+          trap_values:
+            - value: "4"
+              trap: ignored-condition
+              text: Exactly five seats change in every move.
+            - value: "6"
+              trap: off-by-one
+              text: Count the moves again, one by one.
+            - value: "7"
+              trap: first-found-not-best
+              text: Look for a shorter way.
+            - value: never
+              trap: few-tries-enough
+              text: Try to fold up one seat too.
+    simpler_case: Five tiles lie on a table, blue on one side and yellow on the other. All of them show blue. In one move Jonas turns over exactly 3 different tiles. What is the smallest number of moves until all of them show yellow?
+leading_question: How many seats are up at the start?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - five moves
+  - "5 moves"
+solution:
+  - text: "At the start 23 − 6 = 17 seats are up. Three moves change at most 15 seats, so 3 moves are not enough. Now look at 4 moves, with 4 × 5 = 20 changes. A seat that is up must change an odd number of times to be down in the end. A seat that is down must change an even number of times, or not at all. The sum of 17 odd numbers is odd, and even numbers do not alter that. So the number of all changes is odd. But 20 is even, so 4 moves cannot do it. And 5 moves can. In each of the first four moves Lupe puts 4 seats down and folds 1 seat up. Then 14, 11, 8 and 5 seats are up. In the fifth move she puts the last 5 seats down. She needs 5 moves."
+  - picture: pictures/alternation-folding-seats-in-a-hall-solution.png
+    alt: "6 things in a row, from left to right: a card \"17\", a card \"14\", a card \"11\", a card \"8\", a card \"5\", a card \"0\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 4

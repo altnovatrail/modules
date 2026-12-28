@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-ski-tracks-to-valley
+statement:
+  - text: The map shows the ski tracks from the hut H down to the valley V. Where a track has arrows, everyone must ski the way they point. Lars skis from H to V and comes to no place twice. In how many different ways can he do it?
+  - picture: pictures/enumeration-ski-tracks-to-valley.png
+    alt: "A map with 11 places: H, M, L, V, a, b, c, d, e, f, g. 17 roads: between H and M; between H and a; between a and M; between H and b; between b and M; between M and L; between M and c; between c and L; between M and d; between d and L; from L to e, one way only; from e to M, one way only; between L and V; between L and f; between f and V; between L and g; between g and V."
+    width: 214
+    height: 410
+givens:
+  - A track with arrows goes only the way they point.
+  - Lars comes to no place twice.
+unknown: How many different ways lead from H to V.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "27"
+          units:
+            - way
+            - ways
+          trap_values:
+            - value: "36"
+              trap: ignored-condition
+              text: Look which way the arrows point.
+            - value: "9"
+              trap: choices-added
+              text: Each track goes with every next track.
+            - value: "18"
+              trap: missed-case
+              text: Count all the tracks of each part.
+            - value: "12"
+              trap: choices-added
+              text: Multiply for the last part too.
+    simpler_case: Two paths lead from a gate to a pond, and five paths lead from the pond to a mill. Bea walks from the gate to the pond and on to the mill. In how many different ways can she go?
+leading_question: Which places does Lars pass on every way from H to V?
+techniques:
+  - multiply-by-places
+  - grow-a-tree
+leak_phrases:
+  - "27 ways"
+  - "27 different ways"
+  - twenty-seven
+  - "9 × 3"
+  - "3 × 3 × 3"
+solution:
+  - text: "Every way from H to V goes through M and then through L. From H to M there are 3 tracks. Between M and L there are 4 tracks, but the arrows of one of them point back up to M, so only 3 lead down. From L to V there are 3 tracks. Each first track goes with each second one: 3 × 3 = 9. Each of these goes with each of the last 3 tracks: 9 × 3 = 27. Lars can ski in 27 different ways. The picture shows one of them."
+  - picture: pictures/enumeration-ski-tracks-to-valley-solution.png
+    alt: "A map with 11 places: H, M, L, V, a, b, c, d, e, f, g. 17 roads: between H and M; between H and a; between a and M; between H and b; between b and M; between M and L; between M and c; between c and L; between M and d; between d and L; from L to e, one way only; from e to M, one way only; between L and V; between L and f; between f and V; between L and g; between g and V. The highlighted way goes H – a – M – L – g – V."
+    width: 214
+    height: 410
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 1

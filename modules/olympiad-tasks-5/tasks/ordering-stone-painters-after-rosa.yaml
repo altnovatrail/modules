@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-stone-painters-after-rosa
+statement:
+  - text: Bao, Fay, Nadia, Rosa and Taro paint stones at a round table with five seats. Going clockwise, Rosa sits right after Nadia. Bao sits next to Fay. Taro does not sit next to Nadia. Who sits right after Rosa, going clockwise?
+givens:
+  - Going clockwise, Rosa sits right after Nadia
+  - Bao sits next to Fay
+  - Taro does not sit next to Nadia
+unknown: The friend who sits right after Rosa, going clockwise.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bao
+          - Fay
+          - Nadia
+          - Taro
+          - It cannot be told
+        check:
+          kind: choice
+          key: Taro
+          trap_values:
+            - value: Bao
+              trap: ignored-condition
+              text: Who sits next to Nadia then?
+            - value: Fay
+              trap: half-checked
+              text: Do Bao and Fay still sit together?
+            - value: Nadia
+              trap: reversed-relation
+              text: Is Nadia before Rosa or after her?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try each seat for Taro.
+    simpler_case: A bear, a fox, an owl and a rabbit sit round a rug, one at each side. Going clockwise, the bear sits right after the fox. The owl does not sit next to the fox. Who sits right after the bear, going clockwise?
+leading_question: Which friend sits next to Rosa for sure?
+techniques:
+  - suppose-and-check
+  - chain
+leak_phrases:
+  - Taro sits right after
+  - Taro sits next to Rosa
+  - Taro has seat 2
+  - Taro is right after Rosa
+solution:
+  - text: Number the seats clockwise, with Rosa in seat 1. Rosa sits right after Nadia, so Nadia has seat 5. Seats 2, 3 and 4 are left for Bao, Fay and Taro. Taro does not sit next to Nadia, so he does not have seat 4. Suppose he has seat 3. Then Bao and Fay have seats 2 and 4, and they do not sit next to each other. That cannot be. So Taro has seat 2. Bao and Fay take seats 3 and 4, one way or the other, and the picture shows one way. Going clockwise, Taro sits right after Rosa.
+  - picture: pictures/ordering-stone-painters-after-rosa-solution.png
+    alt: "5 seats round a round table, the first at the top. Clockwise from the top: Rosa, a girl; Taro, a boy; Bao, a boy; Fay, a girl; Nadia, a girl."
+    width: 344
+    height: 283
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 2

@@ -1,0 +1,351 @@
+# The lesson of the topic area of grade 5, written by hand in the form of grade 4's: the Riddle, the
+# Key, the Fork and the Box on a triangle in its rectangle, of the widget kind dots; the four tasks
+# of On your own on a triangle and on figures of squared paper; and Recognize over cards of the kind
+# cards. The step it adds is that a triangle on a whole side of a rectangle, its tip on the side
+# across, is half of it wherever the tip stands. The child draws the height, slides the tip and taps
+# numbers; the program judges each step at once and with no AI, and the pen is the child's own. The
+# Key lays one frame at one place in five scenes, a row of numbers each. All five steps are judged by
+# the widget's state: on a step of marks every touch goes to the sheet, and the button of the height
+# would stand there dead. So the height may be taken away again, and a right number without it is
+# told that it is right. The first step asks the left part of the frame with the height, as a height
+# drawn alone meets no goal. The third option of the Fork tints the frames and slides nothing: that
+# the two are equal the child knows, and what the frame holds besides glass is the mistake. The
+# scenes are the vectors area-5-* of the kind in the release of widgets the module pins; modules'
+# gate proves the key of each.
+id: area
+title: "A triangle in a frame"
+skills: [area]
+class: count-the-squares
+technique: half-the-rectangle
+for_adult:
+  idea: "Put a triangle in a rectangle: one side on the whole lower side, the tip on the side across. The height cuts the rectangle in two, and the triangle is half of each part. So it is half of the whole rectangle, wherever the tip stands."
+  drawing:
+    text: "Draw the frame and the triangle in it. Draw the height from the tip straight down, shade the half of each part, and write one line: 10 × 6 ÷ 2 = 30."
+  ask:
+    - "What rectangle does this triangle just fit into?"
+    - "Where does the line from the tip straight down go?"
+    - "How much of this part does the triangle cover?"
+    - "What changes when the tip slides? What stays the same?"
+  mistakes:
+    - mistake: "Gives the whole rectangle"
+      say: "“Does the triangle fill all of it?”"
+    - mistake: "Halves both sides"
+      say: "“How many times did you take half?”"
+    - mistake: "Says that the triangle that leans is larger or smaller"
+      say: "“What is its lower side? What is its height?”"
+    - mistake: "Adds the sides"
+      say: "“Is that a way round, or what lies inside?”"
+  avoid:
+    - "give a formula before the two halves are seen"
+    - "draw the height for the child"
+    - "say the answer"
+  game: "Take two equal sheets of paper. Each of you marks a point anywhere on the long upper side of a sheet, joins it to the two lower corners and cuts along the lines. Lay the two corner pieces on the triangle: they cover it exactly. Did it matter where the point was?"
+  praise: "The way, not the answer — “You looked for the rectangle first.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            triangle: {base: 6, height: 4, tops: [4], unit: cm}
+            box: [6, 10, 12, 24]
+            operations: {choose: {}}
+            goal: {area: {}}
+          key: 12
+        key_left:
+          scene:
+            triangle: {base: 10, height: 6, tops: [4], unit: cm}
+            box: [20, 24, 36, 60]
+            operations: {height: {}, choose: {}}
+            goal: {area: {of: left}}
+          key: 24
+        key_left_half:
+          scene:
+            triangle: {base: 10, height: 6, tops: [4], unit: cm}
+            box: [10, 12, 18, 24]
+            operations: {height: {}, choose: {}}
+            goal: {area: {of: left-half}}
+          key: 12
+        key_right_half:
+          scene:
+            triangle: {base: 10, height: 6, tops: [4], unit: cm}
+            box: [12, 18, 24, 36]
+            operations: {height: {}, choose: {}}
+            goal: {area: {of: right-half}}
+          key: 18
+        key_triangle:
+          scene:
+            triangle: {base: 10, height: 6, tops: [4], unit: cm}
+            box: [24, 30, 36, 60]
+            operations: {height: {}, choose: {}}
+            goal: {area: {}}
+          key: 30
+        key_slide:
+          scene:
+            triangle: {base: 10, height: 6, tops: [4], unit: cm}
+            box: [24, 30, 36, 60]
+            operations: {slide: {}, choose: {}}
+            goal: {area: {}}
+          key: 30
+        fork:
+          scene:
+            triangle: {base: 12, height: 7, tops: [0, 4], unit: cm}
+            box: [19, 38, 42, 84]
+            operations: {slide: {}, suppose: {}, choose: {}}
+            goal: {area: {}}
+          key: 42
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "A triangle is drawn on a sheet of paper 6 by 4 centimetres. It stands on the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "Tap your guess in the row."
+            lines: ["Two slanting sides, and no squares to count! How much of the sheet does the triangle cover? Just guess — there is no score for this one."]
+            leading_question: "How many square centimetres does the whole sheet cover? Does the triangle fill it?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["rectangle-1"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "A glass triangle in a frame of 10 by 6 centimetres takes up the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "Draw the height. Then tap the area of the frame to its left."
+            lines: ["A line from the tip straight down is the height. The button draws it, and it cuts the frame in two. How many square centimetres are in the left part of the frame?"]
+            leading_question: "Press the button first. Then read how long the left part is, and how high."
+            praise: "24: the left part is 4 by 6. The right part is a rectangle too."
+            view: {scene: key_left, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["button-height"]}}
+            state:
+              state: {height: true, chosen: 24}
+              wrong:
+                - {state: {height: false, chosen: null}, text: "Press the button under the picture: it draws the height."}
+                - {state: {height: true, chosen: null}, text: "The height is there. Now tap how many square centimetres lie to its left."}
+                - {state: {height: false, chosen: 24}, text: "24 is right. Draw the height too: it shows where the left part ends."}
+                - {state: {height: true, chosen: 60}, text: "That is the whole frame. Take only the part to the left of the height."}
+                - {state: {height: true, chosen: 36}, text: "That is the part to the right, 6 by 6. Look to the left of the height."}
+                - {state: {height: true, chosen: 20}, text: "That is the way round the left part. Look for the area inside it."}
+              otherwise: "Draw the height first. Then multiply the two lengths of the part to its left."
+          - stage: key
+            role: try
+            statement:
+              - text: "A glass triangle in a frame of 10 by 6 centimetres takes up the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "A slanting side cuts the left part. Tap how much of it is glass."
+            lines: ["The left part of the frame is 24. A slanting side cuts it from corner to corner. How much of it is glass?"]
+            leading_question: "The slanting side goes from corner to corner. Are the two pieces equal?"
+            praise: "12: the slanting side cuts 24 into two equal halves."
+            view: {scene: key_left_half, moves: [{height: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["triangle-1"]}}
+            state:
+              state: {height: true, chosen: 12}
+              wrong:
+                - {state: {height: true, chosen: null}, text: "Tap a number under the picture."}
+                - {state: {height: false, chosen: 12}, text: "12 is right. Draw the height again, so that both pieces are in sight."}
+                - {state: {height: true, chosen: 24}, trap: true, text: "That is the whole left part of the frame. Is all of it glass?"}
+                - {state: {height: false, chosen: 24}, trap: true, text: "That is the whole left part of the frame. Is all of it glass?"}
+                - {state: {height: true, chosen: 18}, text: "That is more than half of 24. The slanting side cuts it into two equal pieces."}
+                - {state: {height: false, chosen: 18}, text: "That is more than half of 24. The slanting side cuts it into two equal pieces."}
+                - {state: {height: true, chosen: 10}, text: "That adds the lengths, 4 and 6. Take half of the area, 24."}
+                - {state: {height: false, chosen: 10}, text: "That adds the lengths, 4 and 6. Take half of the area, 24."}
+              otherwise: "Draw the height again, and take half of the left part."
+          - stage: key
+            role: try
+            statement:
+              - text: "A glass triangle in a frame of 10 by 6 centimetres takes up the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "The right part is 6 by 6. Tap how much of it is glass."
+            lines: ["The right part is 6 by 6. A slanting side cuts it from corner to corner too. How much of it is glass?"]
+            leading_question: "First find the whole right part, 6 by 6. Then look how the slanting side cuts it."
+            praise: "18: half of 36."
+            view: {scene: key_right_half, moves: [{height: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["triangle-1"]}}
+            state:
+              state: {height: true, chosen: 18}
+              wrong:
+                - {state: {height: true, chosen: null}, text: "Tap a number under the picture."}
+                - {state: {height: false, chosen: 18}, text: "18 is right. Draw the height again, so that both pieces are in sight."}
+                - {state: {height: true, chosen: 36}, trap: true, text: "That is the whole right part of the frame. Is all of it glass?"}
+                - {state: {height: false, chosen: 36}, trap: true, text: "That is the whole right part of the frame. Is all of it glass?"}
+                - {state: {height: true, chosen: 24}, text: "That is the left part of the frame. Look to the right of the height."}
+                - {state: {height: true, chosen: 12}, text: "That is the glass on the left. Look to the right of the height."}
+              otherwise: "Draw the height again, and take half of the right part."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A glass triangle in a frame of 10 by 6 centimetres takes up the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "Glass on the left 12, on the right 18. Tap the area of the triangle."
+            lines: ["Now look at the whole frame. How much of it does the triangle cover?"]
+            leading_question: "Put the glass of the two parts together."
+            praise: "30: half of the whole frame, 10 × 6 ÷ 2."
+            view: {scene: key_triangle, moves: [{height: {}}]}
+            hint: {handle: highlight, arguments: {parts: ["triangle-1"]}}
+            state:
+              state: {height: true, chosen: 30}
+              wrong:
+                - {state: {height: true, chosen: null}, text: "Tap a number under the picture."}
+                - {state: {height: false, chosen: 30}, text: "30 is right. Draw the height again, so that both parts are in sight."}
+                - {state: {height: true, chosen: 60}, trap: true, text: "That is the whole frame, 10 × 6. Does the triangle fill all of it?"}
+                - {state: {height: false, chosen: 60}, trap: true, text: "That is the whole frame, 10 × 6. Does the triangle fill all of it?"}
+                - {state: {height: true, chosen: 24}, text: "That is the left part of the frame, glass or not. Add the glass on both sides."}
+                - {state: {height: false, chosen: 24}, text: "That is the left part of the frame, glass or not. Add the glass on both sides."}
+                - {state: {height: true, chosen: 36}, text: "That is the right part of the frame, glass or not. Add the glass on both sides."}
+                - {state: {height: false, chosen: 36}, text: "That is the right part of the frame, glass or not. Add the glass on both sides."}
+              otherwise: "Draw the height again, and add the glass on both sides of it."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "A glass triangle in a frame of 10 by 6 centimetres takes up the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "Slide the tip to the left corner. Then tap the area now."
+            lines: ["The dots are places for the tip. The lower side and the height stay the same. Will the area change?"]
+            leading_question: "What part of the frame was the triangle before? And now?"
+            praise: "30 again! It is half of the same frame, wherever the tip stands."
+            view: {scene: key_slide, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["top:0"]}}
+            state:
+              state: {top: 0, chosen: 30}
+              wrong:
+                - {state: {top: 4, chosen: null}, text: "Tap the dot in the left corner, on the upper side: the tip slides there."}
+                - {state: {top: 4, chosen: 30}, text: "30 was the area before. Slide the tip to the left corner, and look again."}
+                - {state: {top: 0, chosen: null}, text: "The tip is in the corner. Now tap the area."}
+                - {state: {top: 10, chosen: 30}, text: "It is 30 with the tip in the right corner too. Now try the left one."}
+                - {state: {top: 0, chosen: 60}, trap: true, text: "That is the whole frame. The triangle fills only half of it."}
+                - {state: {top: 4, chosen: 60}, trap: true, text: "That is the whole frame. The triangle fills only half of it."}
+                - {state: {top: 10, chosen: 60}, trap: true, text: "That is the whole frame. The triangle fills only half of it."}
+                - {state: {top: 0, chosen: 24}, text: "It only looks smaller. The lower side is still 10, and the height is still 6."}
+                - {state: {top: 10, chosen: 24}, text: "It only looks smaller. The lower side is still 10, and the height is still 6."}
+                - {state: {top: 0, chosen: 36}, text: "It only looks larger. The lower side is still 10, and the height is still 6."}
+                - {state: {top: 10, chosen: 36}, text: "It only looks larger. The lower side is still 10, and the height is still 6."}
+              otherwise: "Slide the tip to the left corner. Then take half of the frame."
+          - stage: fork
+            statement:
+              - text: "Two equal frames are 12 by 7 centimetres. In each a triangle stands on the whole lower side, and its tip touches the upper side. Which triangle has the larger area?"
+            instruction: "Choose an answer in the tutor’s panel."
+            lines: ["Two equal frames, and a triangle in each. Which one is larger? Choose, and watch the picture."]
+            leading_question: "What part of its frame does each triangle fill?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: ["triangle-1"]}}
+            fork:
+              options:
+                - text: "The second: it looks bigger."
+                  move: {slide: 4}
+                  trap: true
+                  feedback: "Look: the tip of the first slid over, and now the two are the same. Its lower side and its height never changed."
+                - text: "Equal: each is half of 12 × 7."
+                  move: {slide: 4}
+                  right: true
+                  feedback: "Yes! Each is half of its frame, so the tip may stand anywhere."
+                - text: "Equal: each is 12 × 7."
+                  move: {suppose: {area: rectangle}}
+                  trap: true
+                  feedback: "They are equal, but 12 × 7 is the whole frame, tinted in the picture. A triangle does not fill it."
+          - stage: fork
+            statement:
+              - text: "Two equal frames are 12 by 7 centimetres. In each a triangle stands on the whole lower side, and its tip touches the upper side. Which triangle has the larger area?"
+            instruction: "Tap the area of one of them."
+            lines: ["Your turn to work it out: each triangle is half of 12 × 7."]
+            leading_question: "First find the whole frame, 12 by 7. Then take half of it."
+            praise: "42: half of 84. And the other triangle has the same area."
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["rectangle-1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-19, box-38, box-42, box-84]
+              places:
+                - {place: "box-42", mark: loop}
+              wrong:
+                - {place: "box-84", mark: loop, trap: true, text: "That is the whole frame. The triangle fills only half of it."}
+                - {place: "box-19", mark: loop, text: "That adds the two lengths. Multiply them, and then take half."}
+                - {place: "box-38", mark: loop, text: "That is the way round the frame. Look for the area inside."}
+              otherwise: "Take half of 12 × 7."
+  - task: area-dots-costume-shark-fin
+  - task: area-dots-teddy-yellow-scarf
+  - task: area-dots-pond-on-garden-plan
+  - task: area-dots-purple-gem-for-crown
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: area, label: "A triangle in a frame"}, {id: lengths, label: "What a cut adds"}, {id: volume, label: "Volume in layers"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "A sail is a triangle 5 metres wide and 4 metres high. How many square metres of cloth are in it?", signs: {class: area}}
+                  - {id: th1, text: "A rope goes all the way round a flower bed with three corners. How many metres long is the rope?", signs: {class: lengths}}
+                  - {id: th2, text: "A box is filled with small cubes, layer on layer. How many cubes fit in it?", signs: {class: volume}}
+                  - {id: th3, text: "The end of a tent is a triangle 4 metres wide and 3 metres high. How many square metres does it cover?", signs: {class: area}}
+            goal: {signs: {sign: class, is: area}}
+          key: [th0, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap two tasks. Don’t solve them — just find them."
+            lines: ["Two of these tasks are like today’s. No need to solve them — just tap both."]
+            leading_question: "Which two ask how much a triangle covers?"
+            praise: "Yes, both! Each asks how much a triangle covers, and each is half of a rectangle."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: "th0", mark: loop}
+                - {place: "th3", mark: loop}
+              wrong:
+                - {place: "th1", mark: loop, text: "The rope goes along the edge, and its length is asked. It is “What a cut adds”."}
+                - {place: "th2", mark: loop, text: "The cubes fill a box, layer on layer. It is “Volume in layers”."}
+                - {place: "th0", mark: none, text: "That one is like today’s. One more is like it — find it too."}
+                - {place: "th3", mark: none, text: "That one is like today’s. One more is like it — find it too."}
+              otherwise: "Look again: which two ask how much a triangle covers?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            triangle: {base: 6, height: 4, tops: [4], unit: cm}
+            box: [6, 10, 12, 24]
+            operations: {choose: {}}
+            goal: {area: {}}
+          key: 12
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "A triangle is drawn on a sheet of paper 6 by 4 centimetres. It stands on the whole lower side, and its tip touches the upper side. How many square centimetres does it cover?"
+            instruction: "Tap how many square centimetres the triangle covers."
+            lines: ["The sheet from the riddle! What part of it does the triangle cover?"]
+            leading_question: "First find the whole sheet, 6 by 4. What part of it is the triangle?"
+            praise: "12: half of 6 × 4."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["rectangle-1"]}}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [box-6, box-10, box-12, box-24]
+              places:
+                - {place: "box-12", mark: loop}
+              wrong:
+                - {place: "box-24", mark: loop, trap: true, text: "That is the whole sheet. Does the triangle fill all of it?"}
+                - {place: "box-6", mark: loop, text: "That is 3 × 2, with both sides halved. Take half only once."}
+                - {place: "box-10", mark: loop, text: "That adds the two lengths. Multiply them, and then take half."}
+              otherwise: "Take half of the whole sheet."
+          - stage: box
+            lines: ["Why 12? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: []}
+            fork:
+              options:
+                - text: "It looks like about half."
+                  feedback: "So it looks, but a look can trick you. Draw the height in your mind. What is on each side of it?"
+                - text: "The height cuts the sheet in two, and the triangle is half of each part."
+                  right: true
+                  feedback: "That’s it — half of the rectangle, wherever the tip stands."
+                - text: "Half of 6 is 3, and half of 4 is 2."
+                  feedback: "That makes 3 × 2 = 6, only a quarter of the sheet. Take half only once."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it — half of the rectangle, wherever the tip stands."

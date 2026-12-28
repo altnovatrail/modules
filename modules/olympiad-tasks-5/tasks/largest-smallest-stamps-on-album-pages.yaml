@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-stamps-on-album-pages
+statement:
+  - text: Elif has a new album for her 36 stamps. She sticks in all of them. Every page that she uses gets at least one stamp, and no two of these pages get the same number. Elif wants to use as many pages as she can. How many pages does she use?
+givens:
+  - Elif sticks in all 36 stamps
+  - Every page that she uses gets at least one stamp
+  - No two of these pages get the same number of stamps
+unknown: The largest number of pages with different numbers of stamps.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "8"
+          units:
+            - page
+            - pages
+          trap_values:
+            - value: "7"
+              trap: first-found-not-best
+              text: That works. Can she use one page more?
+            - value: "36"
+              trap: ignored-condition
+              text: Can two pages get the same number?
+            - value: "9"
+              trap: off-by-one
+              text: Does every page get a stamp?
+            - value: "6"
+              trap: ignored-condition
+              text: How many different numbers do you have?
+    simpler_case: Remy puts 10 marbles into bags. Every bag gets at least one marble, and no two bags get the same number. What is the largest number of bags that he can fill in this way?
+leading_question: How many stamps do four such pages need at least?
+techniques:
+  - bound-then-example
+  - boxes-evenly
+leak_phrases:
+  - "8 pages"
+  - eight pages
+  - eight
+solution:
+  - text: "Elif uses many pages when each page gets as few stamps as it can. The numbers must be different, so begin with 1, 2, 3 and go on. Add them up one by one: 1 + 2 = 3, then 3 + 3 = 6, 6 + 4 = 10, 10 + 5 = 15, 15 + 6 = 21, 21 + 7 = 28 and 28 + 8 = 36. So eight pages with 1 to 8 stamps take all 36 stamps. Nine pages with different numbers need at least 36 + 9 = 45 stamps, and she has not got so many. Elif uses 8 pages."
+  - picture: pictures/largest-smallest-stamps-on-album-pages-solution.png
+    alt: "8 things in a row, from left to right: a card \"1\", a card \"2\", a card \"3\", a card \"4\", a card \"5\", a card \"6\", a card \"7\", a card \"8\"."
+    width: 456
+    height: 76
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 1

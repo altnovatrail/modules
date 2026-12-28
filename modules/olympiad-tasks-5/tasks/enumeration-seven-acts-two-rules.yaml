@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-seven-acts-two-rules
+statement:
+  - text: "Children show seven acts: a song, a dance, a poem, a magic trick, juggling, a drum solo and a puppet play. The acts come one after another. The song and the poem are both quiet, so one never comes straight after the other. The juggling is neither first nor last. In how many different orders can the seven acts come?"
+givens:
+  - There are seven acts, one after another.
+  - The song and the poem never come straight after each other.
+  - The juggling is neither first nor last.
+unknown: In how many orders the seven acts can come.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2640"
+          units:
+            - order
+            - orders
+          trap_values:
+            - value: "2160"
+              trap: double-count
+              text: "Some orders break both rules: count them once."
+            - value: "3600"
+              trap: ignored-condition
+              text: The show has two rules, not one.
+            - value: "960"
+              trap: ignored-condition
+              text: In these the song meets the poem.
+            - value: "3120"
+              trap: missed-case
+              text: The poem can also come before the song.
+    simpler_case: "Four toys stand in a row: a car, a ball, a doll and a bear. The car and the ball never stand side by side. In how many different orders can the four toys stand?"
+leading_question: "Which is easier to count: the orders with the song and the poem together, or those with them apart?"
+techniques:
+  - multiply-by-places
+  - list-in-order
+leak_phrases:
+  - "2640 orders"
+  - "2640 different orders"
+  - two thousand six hundred and forty
+  - "3600 − 960"
+solution:
+  - text: "Keep the rule of the juggling first. It has 5 places, from the second to the sixth. The other six acts fill the rest in 6 × 5 × 4 × 3 × 2 × 1 = 720 orders. That gives 5 × 720 = 3600 orders. Now take off those in which the song and the poem come together. Tie these two into one act: then there are 6 acts. The juggling has 4 places that are neither first nor last, and the other five fill the rest in 5 × 4 × 3 × 2 × 1 = 120 orders: 4 × 120 = 480. The song can come before the poem or after it: 480 × 2 = 960. 3600 − 960 = 2640. The seven acts can come in 2640 different orders. The left branch of the picture counts the 3600, the right one the 960."
+  - picture: pictures/enumeration-seven-acts-two-rules-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"juggling\" on the branch \"× 5\", \"juggling\" on the branch \"× 4\". Below the first \"juggling\" from the left in row 2: \"others\" on the branch \"× 720\". Below the second \"juggling\" from the left in row 2: \"others\" on the branch \"× 120\". Below the second \"others\" from the left in row 3: \"swap\" on the branch \"× 2\"."
+    width: 245
+    height: 346
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 5

@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-domino-table-opposite-olga
+statement:
+  - text: Finn, Gaby, Jun, Mei, Olga and Sid play dominoes at a round table with six seats. Finn sits next to Olga. Finn sits opposite Gaby. Going clockwise, Sid sits right after Jun. Jun does not sit next to Finn. Who sits opposite Olga?
+givens:
+  - Finn sits next to Olga
+  - Finn sits opposite Gaby
+  - Going clockwise, Sid sits right after Jun
+  - Jun does not sit next to Finn
+unknown: The friend who sits opposite Olga.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Gaby
+          - Mei
+          - Sid
+          - Jun
+          - It cannot be told
+        check:
+          kind: choice
+          key: Jun
+          trap_values:
+            - value: Gaby
+              trap: answered-other-question
+              text: Gaby sits opposite another friend.
+            - value: Mei
+              trap: half-checked
+              text: Are Jun and Sid still side by side?
+            - value: Sid
+              trap: ignored-condition
+              text: Who may not sit next to Finn?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Try Finn on each side of Olga.
+    simpler_case: Ana, Ben, Dot and Gus sit at a square table, one at each side. Ben sits next to Ana. Going clockwise, Dot sits right after Ana. Who sits opposite Ana?
+leading_question: Which seats can Finn have?
+techniques:
+  - suppose-and-check
+  - chain
+leak_phrases:
+  - Jun sits opposite
+  - Jun is opposite
+  - Olga sits opposite Jun
+  - Jun has seat 4
+solution:
+  - text: Number the seats clockwise, with Olga in seat 1. Seat 4 is opposite her. Finn sits next to Olga, so he has seat 2 or seat 6. Suppose he has seat 2. Gaby sits opposite him, in seat 5. Seats 3, 4 and 6 are left. Sid sits right after Jun, so Jun has seat 3 and Sid has seat 4. But then Jun sits next to Finn, and that cannot be. So Finn has seat 6 and Gaby has seat 3. Seats 2, 4 and 5 are left. Sid sits right after Jun, so Jun has seat 4 and Sid has seat 5. Mei has seat 2. Jun sits opposite Olga.
+  - picture: pictures/ordering-domino-table-opposite-olga-solution.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Olga, a girl; Mei, a girl; Gaby, a girl; Jun, a boy; Sid, a boy; Finn, a boy."
+    width: 311
+    height: 302
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

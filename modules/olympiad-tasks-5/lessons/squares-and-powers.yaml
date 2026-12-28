@@ -1,0 +1,317 @@
+# The lesson of the topic squares-and-powers of grade 5, written by hand in the form of grade 4's:
+# the Riddle a choice among three friends on the widget kind cards; the Key, the Fork and the Box
+# on the kind cycle, a ring of last digits; the four tasks of On your own, on rings not yet
+# written; and Recognize over cards of tasks. Grade 4 took whole repeats off a row that was given;
+# here the child makes the row: only the last digit is multiplied on, the digits go round, and the
+# whole rounds come off. The Riddle is no ring, since a ring shows its answer as soon as it is
+# counted and keeps no guess. The Key lays one ring for its five steps, so that nothing moves
+# between them. Its second step has a goal of its own, how many digits the ring has, and its
+# expected state has nothing counted yet, the count written beside the digits because a state is
+# compared whole. Its last step counts all the factors after the answer is known: that shows each
+# whole round coming back to its last digit. In the Fork each option is the widget's supposition:
+# the ring counts every factor beside the digit tried. The program judges each step by the widget's
+# state, by the rings or by the option picked, at once and with no AI; the pen is the child's own
+# and nothing reads it. The scenes are those of the lesson among the vectors of the kinds in the
+# release of widgets the module pins, and modules' gate proves the key of each by its kind solver.
+id: squares-and-powers
+title: The last digit
+skills: [squares-and-powers]
+class: follow-the-last-digit
+technique: whole-parts-off
+for_adult:
+  idea: "The last digit of a long product needs no long product. Only the last digit is multiplied on, and the last digits go round in a ring: threes give 3, 9, 7, 1 and then 3 again. Whole rounds change nothing, so take them off and see how many factors are left. When nothing is left over, it is the last digit of the ring, not the first."
+  drawing:
+    text: "Write the last digits round a ring until the first one comes again. Beside it write how many factors there are and how many whole rounds they hold: 3 → 9 → 7 → 1 → 3 … · 34 = 8 × 4 + 2."
+  ask:
+    - "Which digit of the factor decides the last one?"
+    - "Which digit has come again?"
+    - "How many factors are there in one round?"
+    - "How many whole rounds fit, and how many are left?"
+  mistakes:
+    - mistake: "Multiplies the factor by how many there are, 53 × 34"
+      say: "“Is 53 added again and again, or multiplied?”"
+    - mistake: "Thinks that the last digit never changes"
+      say: "“What is 3 × 3?”"
+    - mistake: "Nothing is left over, and gives the first digit of the ring"
+      say: "“Where does one whole round end?”"
+    - mistake: "Goes one place too far"
+      say: "“Which digit does the first of the left-over factors stand on?”"
+  avoid:
+    - "work the product out on a calculator"
+    - "say how long the ring is, let the child write until a digit comes again"
+    - "memorize a table of rings"
+  game: "One names a digit from 2 to 9 and a number of factors up to 40. The other writes the ring and finds the last digit. Then swap. Fives and sixes have a ring of one digit, fours and nines a ring of two: who notices it first?"
+  praise: "The way, not the answer — “You never worked out the whole product. The last digits and what was left over were enough.”"
+segments:
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            signs:
+              - id: says
+                label: opinion
+                values: [{id: same, label: Like every factor}, {id: tens, label: Like ten times}, {id: changes, label: It keeps changing}]
+            groups:
+              - id: friends
+                cards:
+                  - {id: ida, text: "Ida: “It is 2. Every factor is a 2.”", signs: {says: same}}
+                  - {id: bruno, text: "Bruno: “It is 0. Ten times anything ends in 0.”", signs: {says: tens}}
+                  - {id: lena, text: "Lena: “Neither. The last digit keeps changing.”", signs: {says: changes}}
+            choose: {}
+            goal: {signs: {sign: says, is: changes}}
+          key: [lena]
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Ten twos are multiplied: 2 × 2 × 2 × … × 2. What is the last digit of the product?"
+            instruction: "Tap the friend you agree with."
+            lines: ["Three friends argue about the last digit. Who is right? Just guess — there is no score."]
+            leading_question: "What is 2 × 2 × 2 × 2? Which digit is the last?"
+            view: {scene: riddle, moves: []}
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        key:
+          scene:
+            ring: {times: 3, taken: 34}
+            operations: {times: {}, jump: {}}
+            goal: {last-digit: {}}
+          key: 9
+        fork:
+          scene:
+            ring: {times: 7, taken: 40}
+            operations: {jump: {}, suppose: {}}
+            goal: {last-digit: {}}
+          key: 1
+        fork_next:
+          scene:
+            ring: {times: 7, taken: 41}
+            operations: {jump: {}}
+            goal: {last-digit: {}}
+          key: 7
+      walkthrough:
+        steps:
+          - stage: key
+            role: notice
+            statement:
+              - text: "The product 53 × 53 × … × 53 has 34 factors and 59 digits. Which digit is the last?"
+            instruction: "Choose why × 3 is enough."
+            lines: ["We will multiply by 3 only, not by 53. Why?"]
+            leading_question: "53 is 50 and 3. Multiply any number by 50: which digit is last?"
+            view: {scene: key, moves: []}
+            fork:
+              options:
+                - text: "3 is less than 50."
+                  feedback: "It is less, but that does not help yet. What does the 50 put in the last place?"
+                - text: "The 50 part always ends in 0."
+                  right: true
+                  feedback: "Yes! The 50 gives 0 in the last place. Only the 3 decides it."
+                - text: "We can add the 50 part later."
+                  feedback: "Nothing is added later: 53 is multiplied by 53. What does the 50 give in the last place?"
+          - stage: key
+            role: try
+            statement:
+              - text: "The product 53 × 53 × … × 53 has 34 factors and 59 digits. Which digit is the last?"
+            instruction: "Press × 3 until the first 3 comes again."
+            lines: ["Let’s write only last digits. The first press writes the 3 of 53. Then 3 × 3 = 9. Next, 9 × 3 = 27: only the 7 is written. Go on!"]
+            leading_question: "Each press multiplies the last digit by 3. Only the new last digit is written."
+            praise: "3, 9, 7, 1, and 3 again! These four digits go round and round."
+            view: {scene: key, moves: []}
+            hint: {handle: highlight, arguments: {parts: [times]}}
+            state:
+              state: {times: 5, count: 0}
+              goal: {length: {}}
+              key: 4
+              wrong:
+                - {state: {times: 0, count: 0}, text: "The ring is empty. Press × 3: the first press writes 3."}
+                - {state: {times: 1, count: 0}, text: "That is the 3 of 53. What is 3 × 3? Press × 3."}
+                - {state: {times: 2, count: 0}, text: "The first 3 has not come again yet. Press × 3 again."}
+                - {state: {times: 3, count: 0}, text: "The first 3 has not come again yet. Press × 3 again."}
+                - {state: {times: 4, count: 0}, text: "There are four digits. Which one comes after the 1? Press × 3 once more."}
+              otherwise: "The ring is ready, but you have begun to count too. Press Undo until the middle shows 0."
+          - stage: key
+            role: try
+            statement:
+              - text: "The product 53 × 53 × … × 53 has 34 factors and 59 digits. Which digit is the last?"
+            instruction: "How many factors do the whole rounds leave over?"
+            lines: ["One round takes 4 factors, and then the same digits begin again. There are 34 factors. Take off all the whole rounds."]
+            leading_question: "How many times does 4 go into 34? And what is left?"
+            view: {scene: key, moves: [{times: 1}, {times: 1}, {times: 1}, {times: 1}, {times: 1}]}
+            hint: {handle: highlight, arguments: {parts: [place-1, place-4]}}
+            fork:
+              options:
+                - text: "8"
+                  feedback: "8 is the number of whole rounds: 8 × 4 = 32. How many factors are left after them?"
+                - text: "2"
+                  right: true
+                  feedback: "Yes! 34 = 8 × 4 + 2. Eight whole rounds change nothing, and 2 factors are left."
+                - text: "6"
+                  feedback: "6 factors hold one more whole round. Take it off too."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "The product 53 × 53 × … × 53 has 34 factors and 59 digits. Which digit is the last?"
+            instruction: "Choose the last digit of the product."
+            lines: ["The whole rounds are off, and 2 factors are left. So which digit is the last?"]
+            leading_question: "The first of the two stands here. Where does the second one stand?"
+            view: {scene: key, moves: [{times: 1}, {times: 1}, {times: 1}, {times: 1}, {times: 1}]}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            fork:
+              options:
+                - text: "3"
+                  feedback: "The count stops on 3 when one factor is left. But 2 are left."
+                - text: "7"
+                  trap: true
+                  feedback: "That is one place too far. The first of the two stands on the 3 itself."
+                - text: "9"
+                  right: true
+                  feedback: "Yes, 9! The two factors that are left stand on 3 and 9."
+                - text: "1"
+                  feedback: "The whole rounds end on the 1. There are 2 more factors."
+          - stage: key
+            role: record
+            statement:
+              - text: "The product 53 × 53 × … × 53 has 34 factors and 59 digits. Which digit is the last?"
+            instruction: "Count all 34 factors on the ring."
+            lines: ["Let’s check it. Under “Rounds”, 1 counts a whole round: 4 factors. And +1 counts one factor."]
+            leading_question: "Each whole round stops here, on the 1. Count rounds while they fit into 34. Then go on by ones."
+            praise: "It fits! Each whole round came back to the 1. Then 3, 9: the count stops on the 9."
+            view: {scene: key, moves: [{times: 1}, {times: 1}, {times: 1}, {times: 1}, {times: 1}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            state:
+              state: {times: 5, count: 34}
+              wrong:
+                - {state: {times: 5, count: 0}, text: "Nothing is counted yet. Press 1 under “Rounds”."}
+                - {state: {times: 5, count: 32}, text: "32 is all the whole rounds. Count the 2 factors that are left too."}
+              otherwise: "In the middle you see how many are counted. It must be 34."
+          - stage: fork
+            statement:
+              - text: "The product 47 × 47 × … × 47 has 40 factors in all. Which digit is the last?"
+            instruction: "Choose the last digit, and the ring counts to 40."
+            lines: ["The ring for 47 is ready: 7, 9, 3, 1. Try an answer, and the ring counts all 40 factors."]
+            leading_question: "Count one round from here: 4 factors. Which digit do they stop on?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: [place-1]}}
+            fork:
+              options:
+                - text: "7"
+                  move: {suppose: {answer: 7}}
+                  trap: true
+                  feedback: "40 is ten whole rounds, and nothing is left over. Is the end of a round its first digit or its last?"
+                - text: "1"
+                  move: {suppose: {answer: 1}}
+                  right: true
+                  feedback: "Yes! Nothing is left over, so the count stops at the end of a round: on the last digit of the ring."
+                - text: "0"
+                  move: {suppose: {answer: 0}}
+                  feedback: "There is no 0 on the ring. 47 × 40 has a 0 in the last place, but here 47 is multiplied by 47."
+          - stage: fork
+            statement:
+              - text: "One more 47 is multiplied on: now there are 41 factors. What is the last digit?"
+            instruction: "Choose the last digit now."
+            lines: ["The count stands on the 1, at the end of a round. One more factor: where does the count stop?"]
+            leading_question: "Take the last digit, 1, times 7."
+            view: {scene: fork_next, moves: [{jump: {rounds: 10}}]}
+            hint: {handle: highlight, arguments: {parts: [place-4]}}
+            fork:
+              options:
+                - text: "7"
+                  right: true
+                  feedback: "Yes! 1 × 7 = 7. A new round begins with the first digit."
+                - text: "8"
+                  feedback: "8 is 1 + 7. But the 7 is not added here: we multiply by it."
+                - text: "1"
+                  feedback: "1 was the last digit for 40 factors. Now there is one more."
+  - task: squares-and-powers-cycle-list-of-fours
+  - task: squares-and-powers-cycle-splitting-bubbles
+  - task: squares-and-powers-cycle-one-digit-lock
+  - task: squares-and-powers-cycle-three-magic-pots
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: class
+                values: [{id: patterns, label: The row of the steps}, {id: squares-and-powers, label: The last digit}, {id: remainders, label: The remainder is enough}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Squares are laid of tiles: 1, 4, 9, 16. How many new tiles does the next square take?", signs: {class: patterns}}
+                  - {id: th1, text: "The number 19 is a factor 75 times. What is the last digit of the product?", signs: {class: squares-and-powers}}
+                  - {id: th2, text: "Nuts are packed in sevens. One heap leaves 3 over, another 5. How many do both leave together?", signs: {class: remainders}}
+                  - {id: th3, text: "A screen shows 1. Each beep multiplies the number by 14. What is its last digit after 90 beeps?", signs: {class: squares-and-powers}}
+            choose: {many: true}
+            goal: {signs: {sign: class, is: squares-and-powers}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both. Don’t solve them, just find them."
+            lines: ["Two of these four are like today’s. A tap puts a ring on a task. Ring both, then check."]
+            leading_question: "Look for one number that is multiplied again and again."
+            praise: "Yes! In both, one number is multiplied very many times, and only the last digit is asked."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th1, mark: loop}
+                - {place: th3, mark: loop}
+              wrong:
+                - {place: th0, mark: loop, text: "There you look at how much each square adds. It is “The row of the steps”."}
+                - {place: th2, mark: loop, text: "There you add what the two heaps leave over. It is “The remainder is enough”."}
+                - {place: th1, mark: none, text: "There are two such tasks. Find one more with a last digit in it."}
+                - {place: th3, mark: none, text: "There are two such tasks. Find one more with a last digit in it."}
+              otherwise: "Look for the last digit of a very long product."
+  - interactive:
+      kind: cycle
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            ring: {times: 2, taken: 10}
+            operations: {times: {}, jump: {}}
+            goal: {last-digit: {}}
+          key: 4
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Ten twos are multiplied: 2 × 2 × 2 × … × 2. What is the last digit of the product?"
+            instruction: "Write the ring, then count 10 factors on it."
+            lines: ["The ten twos again! Now you know the way. First write the last digits, then count."]
+            leading_question: "Press × 2 until the first 2 comes again. Then count the whole rounds."
+            praise: "4! Lena was right: the last digit keeps changing. The whole product is 1024."
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: [times]}}
+            state:
+              state: {times: 5, count: 10}
+              wrong:
+                - {state: {times: 0, count: 0}, text: "The ring is empty. Press × 2: the first press writes 2."}
+                - {state: {times: 5, count: 0}, text: "The ring is ready. Now count 10 factors on it, whole rounds first."}
+                - {state: {times: 5, count: 8}, text: "8 is two whole rounds. Count the factors that are left too."}
+              otherwise: "The first 2 must come again, and the middle must show 10."
+          - stage: box
+            lines: ["Ten factors, and a 4 at the end. Why? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{times: 1}, {times: 1}, {times: 1}, {times: 1}, {times: 1}, {jump: {rounds: 1}}, {jump: {rounds: 1}}, {jump: {by: 1}}, {jump: {by: 1}}]}
+            fork:
+              options:
+                - text: "2 × 2 is 4."
+                  feedback: "Yes, but those are only two of the twos. Why may we forget the other eight?"
+                - text: "The digits go round by fours. Two rounds change nothing, and two factors are left."
+                  right: true
+                  feedback: "That’s it! Only the last digit is multiplied on. Take the whole rounds off, and look at what is left."
+                - text: "Nothing is left over, so it is the end of a round."
+                  feedback: "The end of this round is another digit. How many factors do two whole rounds leave over?"
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it! Only the last digit is multiplied on. Take the whole rounds off, and look at what is left."

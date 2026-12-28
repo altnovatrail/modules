@@ -1,0 +1,57 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/divisibility.reference.json:
+# edit the source and build again, never this file.
+id: divisibility-museum-shells-drawing
+statement:
+  - text: "Every shell in a small museum has a number. Leila sorts six of the shells in this drawing. A label tells which numbers belong in its circle: those that can be shared equally by the number it names. The middle part is for numbers that fit both labels. The space around the circles is for numbers that fit neither. Leila has put one shell in the wrong part. Which number should she move?"
+  - picture: pictures/divisibility-museum-shells-drawing.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 8\" and a yellow circle \"shared by 11\", overlapping. In \"shared by 8\" but outside \"shared by 11\": 7164 and 5120. In both \"shared by 8\" and \"shared by 11\": 2728. In \"shared by 11\" but outside \"shared by 8\": 6182 and 473. Outside every circle, in the box: 4738."
+    width: 399
+    height: 286
+unknown: The number that stands in the wrong part.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "7164"
+          - "4738"
+          - "5120"
+          - "2728"
+          - "6182"
+        check:
+          kind: choice
+          key: "7164"
+          trap_values:
+            - value: "4738"
+              trap: ones-digit-decides
+              text: Is the last digit enough for this test?
+            - value: "5120"
+              trap: wrong-part
+              text: Look at more digits at the end.
+            - value: "2728"
+              trap: one-clue-only
+              text: Test this number for the other circle too.
+            - value: "6182"
+              trap: missed-case
+              text: The two sums need not be equal.
+    simpler_case: Bruno makes a list of numbers that can be shared equally by 8. He writes 1064, 3148 and 5200. One of them does not belong on his list. Which one is it?
+leading_question: Which digits of a number do you use to test for 8, and which to test for 11?
+techniques:
+  - last-digit-first
+  - add-the-digits
+leak_phrases:
+  - move 7164
+  - "7164 is wrong"
+  - "7164 fits neither"
+solution:
+  - text: "For 8, look at the last three digits. 120 = 8 × 15 and 728 = 8 × 91, so 5120 and 2728 fit. 164 is 4 more than 8 × 20, 182 is 6 more than 8 × 22, 473 is odd, and 738 is 2 more than 8 × 92. So 7164, 6182, 473 and 4738 do not fit. For 11, add every second digit, and then the others. The two sums must be equal or 11 apart. 2728 gives 4 and 15, 6182 gives 14 and 3, and 473 gives 7 and 7, so these three fit. 7164 gives 13 and 5, 5120 gives 7 and 1, and 4738 gives 7 and 15, so these do not. 7164 fits neither label, but it stands in the circle for 8. It belongs outside both circles. Leila should move 7164."
+  - picture: pictures/divisibility-museum-shells-drawing-solution.png
+    alt: "A diagram of 2 circles in a box: a blue circle \"shared by 8\" and a yellow circle \"shared by 11\", overlapping. In \"shared by 8\" but outside \"shared by 11\": 5120. In both \"shared by 8\" and \"shared by 11\": 2728. In \"shared by 11\" but outside \"shared by 8\": 6182 and 473. Outside every circle, in the box: 4738 and 7164."
+    width: 399
+    height: 286
+skills:
+  primary:
+    - divisibility
+band: grade-5
+difficulty: 3

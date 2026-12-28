@@ -1,0 +1,49 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clever-counting.tasks.json:
+# edit the source and build again, never this file.
+id: clever-counting-tiled-floor-of-three-colours
+statement:
+  - text: Square tiles in three colours cover the whole floor of a dance hall. The picture is not drawn to scale. Its numbers tell how many tiles lie along each part of the edge. How many tiles are there on the whole floor?
+  - picture: pictures/clever-counting-tiled-floor-of-three-colours.png
+    alt: "A rectangle, not drawn to scale, cut into 3 parts. Its cuts make a grid of 3 columns and 1 row, which keeps their order and where they touch, not their sizes; columns are counted from the left and rows from the top. A blue rectangle at column 1, row 1; a yellow rectangle at column 2, row 1; a green rectangle at column 3, row 1. Brackets mark lengths: along the bottom edge of row 1, over column 1: 35; along the bottom edge of row 1, over column 2: 40; along the bottom edge of row 1, over column 3: 25; along the left edge of column 1, over row 1: 18. Written beneath: the area of the whole rectangle is \"?\"."
+    width: 326
+    height: 264
+unknown: How many tiles cover the whole floor.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "1800"
+          units:
+            - tile
+            - tiles
+          trap_values:
+            - value: "630"
+              trap: stopped-early
+              text: The floor has more than one colour.
+            - value: "118"
+              trap: wrong-operation
+              text: Every row has the same number of tiles.
+            - value: "180"
+              trap: lost-zero
+              text: Count the zeros in your answer again.
+            - value: "100"
+              trap: stopped-early
+              text: The floor has more than one row.
+    simpler_case: A garden has 5 rows of tulips. In every row grow 4 red, 3 white and 3 pink tulips. How many tulips grow in the garden?
+leading_question: Which length is the same for all three colours?
+techniques:
+  - regroup
+leak_phrases:
+  - "1800 tiles"
+  - eighteen hundred
+  - one thousand eight hundred
+solution:
+  - text: "Every row of tiles runs through all three colours. So one row has 35 + 40 + 25 = 100 tiles. The number at the side, 18, tells that there are 18 rows. That makes 18 × 100 = 1800 tiles on the whole floor."
+skills:
+  primary:
+    - clever-counting
+band: grade-5
+difficulty: 1

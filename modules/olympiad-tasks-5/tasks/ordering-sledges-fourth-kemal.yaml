@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-sledges-fourth-kemal
+statement:
+  - text: Bisi, Femi, Kemal, Priya and Sven ride sledges past a fir tree, one after another. Kemal rides just before or just after Bisi. Femi rides somewhere after Bisi. Kemal rides somewhere after Sven. Sven is not first. If exactly one friend rides between Bisi and Sven, then Femi is second. Who rides fourth?
+givens:
+  - Kemal rides just before or just after Bisi
+  - Femi rides somewhere after Bisi
+  - Kemal rides somewhere after Sven
+  - Sven is not first
+  - If exactly one friend rides between Bisi and Sven, then Femi is second
+unknown: The friend who rides fourth.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Bisi
+          - Femi
+          - Kemal
+          - Priya
+          - It cannot be told
+        check:
+          kind: choice
+          key: Kemal
+          trap_values:
+            - value: Bisi
+              trap: ignored-condition
+              text: Count the friends between Bisi and Sven.
+            - value: Femi
+              trap: half-checked
+              text: Do Bisi and Kemal ride one after another?
+            - value: Priya
+              trap: ignored-condition
+              text: Who rides first then?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Swap Bisi and Kemal. Is every clue kept?
+    simpler_case: Ana, Ben, Cy and Dot sing one after another. Ben sings right after Ana. Ana is not first. If Dot sings before Cy, then Ben is first. Who sings first?
+leading_question: Who rides somewhere before Femi?
+techniques:
+  - suppose-and-check
+  - chain
+leak_phrases:
+  - Kemal is fourth
+  - Kemal rides fourth
+  - the fourth is Kemal
+  - Kemal has the fourth
+solution:
+  - text: Suppose Femi is second. Femi rides after Bisi, so Bisi is first. Kemal rides just before or just after Bisi, so he needs the second place too. This cannot be. So Femi is not second. If exactly one friend rode between Bisi and Sven, Femi would be second. So it is not true that exactly one friend rides between them. Kemal rides after Sven, and Bisi is just beside Kemal, so Bisi rides after Sven too. Femi rides after Bisi, so he is later still. Bisi, Femi and Kemal are all after Sven. Sven is not first, so Priya is first and Sven is second. Bisi, Femi and Kemal have the last three places. Femi is after Bisi, and Kemal is just beside Bisi, so Femi is last. Bisi is third or fourth. Suppose she is fourth. Then exactly one friend, Kemal, rides between Sven and Bisi. This cannot be. So Bisi is third and Kemal is fourth.
+  - picture: pictures/ordering-sledges-fourth-kemal-solution.png
+    alt: "6 things in a row, from left to right: a fir tree, a girl (Priya), a boy (Sven), a girl (Bisi), a boy (Kemal), a boy (Femi)."
+    width: 420
+    height: 108
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 4

@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-door-plants-arlo-open
+statement:
+  - text: "Arlo, Fumi, Pete and Zane live in four houses in a row, counted from the left. Beside each door grows one plant: a cactus, a rose, a sunflower or a tulip, all different. The doors are blue, green, red and white. Zane has the first house. His door is white. The blue door is just to the left of the rose. The green door is on a house next to the tulip's house. Arlo does not have the tulip. Fumi's house is somewhere to the left of the sunflower. Which plant does Arlo have?"
+givens:
+  - Zane has the first house
+  - Zane's door is white
+  - The blue door is just to the left of the rose
+  - The green door is on a house next to the tulip's house
+  - Arlo does not have the tulip
+  - Fumi's house is somewhere to the left of the sunflower
+unknown: The plant that Arlo has.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cactus
+          - Rose
+          - It cannot be told
+          - Sunflower
+          - Tulip
+        check:
+          kind: choice
+          key: It cannot be told
+          trap_values:
+            - value: Cactus
+              trap: tables-not-joined
+              text: Which house has the cactus? Whose is it?
+            - value: Rose
+              trap: guessed-undecided
+              text: Try the sunflower for Arlo too.
+            - value: Sunflower
+              trap: guessed-undecided
+              text: Try the rose for Arlo too.
+            - value: Tulip
+              trap: ignored-condition
+              text: Read the clue about Arlo again.
+    simpler_case: "Bo, Cy and Dot sit in a row. They have one cup each: a black, a grey and a pink one. Bo sits first. The pink cup is second. Bo does not have the grey cup. What colour is Bo's cup?"
+leading_question: What do you know about the first house?
+techniques:
+  - suppose-and-check
+  - make-a-table
+leak_phrases:
+  - cannot be told
+  - the rose or the sunflower
+  - Arlo and Pete can swap
+  - two ways
+solution:
+  - text: Zane has the first house, with the white door. The blue door is just to the left of the rose, so it is on the second or the third house. Try the second. Then the rose is at the third house. The sunflower is to the right of Fumi's house, and the first house is Zane's, so the sunflower is at the fourth house. The tulip is at the first or the second house. The green door is on the third or the fourth house and next to the tulip. So the tulip is at the second house and the green door is on the third. The cactus is at the first house, and the red door is on the fourth. Arlo does not have the tulip, so he does not have the second house. Give it to Fumi. Then Arlo can have the third house, with the rose, and Pete the fourth. Every clue is kept. Now let Arlo and Pete change places. Then Arlo has the sunflower, and every clue is kept again. The picture shows the first of these ways. So it cannot be told which plant Arlo has.
+  - picture: pictures/ordering-door-plants-arlo-open-solution.png
+    alt: "Three tables, each of 4 rows and 4 columns. The rows of each are named on the left, from the top: Arlo, Fumi, Pete, Zane. Above the columns of the first table, from the left: a cactus, a rose, a sunflower, a tulip. Above the columns of the second table, from the left: blue, green, red, white. Above the columns of the third table, from the left: first, second, third, fourth. Arlo's row, from the left: in the first table a cross, a tick, a cross, a cross; in the second table a cross, a tick, a cross, a cross; in the third table a cross, a cross, a tick, a cross. Fumi's row, from the left: in the first table a cross, a cross, a cross, a tick; in the second table a tick, a cross, a cross, a cross; in the third table a cross, a tick, a cross, a cross. Pete's row, from the left: in the first table a cross, a cross, a tick, a cross; in the second table a cross, a cross, a tick, a cross; in the third table a cross, a cross, a cross, a tick. Zane's row, from the left: in the first table a tick, a cross, a cross, a cross; in the second table a cross, a cross, a cross, a tick; in the third table a tick, a cross, a cross, a cross."
+    width: 267
+    height: 745
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 4

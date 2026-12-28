@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-harbour-office-how-long
+statement:
+  - text: Two clocks hang in a harbour office. The blue clock gains 5 minutes each hour, and the orange clock loses 1 minute each hour. Dilan set both of them right this morning, at the same moment. Then he went out to sea. The picture shows the clocks when he comes back in the evening. How many hours ago did he set them?
+  - picture: pictures/clocks-harbour-office-how-long.png
+    alt: "2 clocks in a row, each with the numbers 1 to 12. Clock Blue: the minute hand points at 4, the hour hand is between 9 and 10. Clock Orange: the minute hand points at 4, the hour hand is between 8 and 9."
+    width: 376
+    height: 236
+givens:
+  - The blue clock gains 5 minutes each hour
+  - The orange clock loses 1 minute each hour
+  - Dilan set both right this morning
+unknown: The number of hours since the clocks were set right.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "10"
+          trap_values:
+            - value: "15"
+              trap: reversed-relation
+              text: One runs ahead, the other falls behind.
+            - value: "12"
+              trap: one-mover-only
+              text: The orange clock goes wrong too.
+            - value: "54"
+              trap: drift-once
+              text: The gap grows again in each hour.
+            - value: "60"
+              trap: one-mover-only
+              text: The blue clock goes wrong too.
+    simpler_case: "Two toy clocks were set right at the same moment. One gains 3 minutes each hour, and the other loses 1. Now they show 6:06 and 5:58. How many hours ago were they set?"
+leading_question: How many minutes apart are the two clocks in the evening?
+techniques:
+  - one-minute-together
+  - make-a-table
+leak_phrases:
+  - "10 hours"
+  - ten hours
+  - "6 minutes further apart"
+  - "6 minutes each hour"
+solution:
+  - text: "In one hour the blue clock runs 5 minutes ahead, and the orange clock falls 1 minute behind. So they come 5 + 1 = 6 minutes further apart each hour. The blue clock shows 9:20 and the orange clock shows 8:20. They are 1 hour apart, and that is 60 minutes. 60 ÷ 6 = 10. Check: in 10 hours the blue clock gains 50 minutes and the orange clock loses 10, so by both it is really 8:30. Dilan set the clocks 10 hours ago."
+  - picture: pictures/clocks-harbour-office-how-long-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Blue: the minute hand points at 4, the hour hand is between 9 and 10. Clock Real: the minute hand points at 6, the hour hand is halfway between 8 and 9. Clock Orange: the minute hand points at 4, the hour hand is between 8 and 9."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

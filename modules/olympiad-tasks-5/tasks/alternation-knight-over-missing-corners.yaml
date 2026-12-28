@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-knight-over-missing-corners
+statement:
+  - text: In chess, a knight jumps two squares along a row or a column and then one square to the side. This small board has lost four of its squares. The knight can jump over a gap, but it must always land on a square. It wants to eat the apple on square B. What is the smallest number of jumps it needs?
+  - picture: pictures/alternation-knight-over-missing-corners.png
+    alt: "A board of 4 rows and 4 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to d from the left, and its rows numbered 1 to 4 from the bottom; a cell is named by its column and its row, as b3. Cells a1, a2, d3 and d4 are cut out of the board. On the board stands a black knight on c1. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. Cell b4 is marked B."
+    width: 270
+    height: 272
+unknown: The smallest number of jumps to square B.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "6"
+          units:
+            - jump
+            - jumps
+          trap_values:
+            - value: "3"
+              trap: odd-for-even
+              text: Compare the colours of the two squares.
+            - value: "4"
+              trap: ignored-condition
+              text: Did it land where a square is missing?
+            - value: "5"
+              trap: odd-for-even
+              text: On which colour does it land then?
+            - value: "7"
+              trap: off-by-one
+              text: Count the jumps, not the squares.
+    simpler_case: Lia stands on stair 1 of a long staircase. With each hop she goes 3 stairs up or 1 stair down. How many hops does she need at the least to get to stair 3?
+leading_question: From which squares of this board can the knight jump straight to square B?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - six jumps
+  - "6 jumps"
+solution:
+  - text: Each jump changes the colour of the square. The knight stands on grey, and square B is grey too. So the number of jumps is even, and 3 and 5 cannot be. Now try to jump. There is only one square for the first jump, and only one new square for the second jump. It is at the right edge. Then go back from square B in the same way. Two jumps before the end, the knight must be on a square at the left edge. So after 2 jumps it is at the right edge, and it still has to get to the left edge. That is why 4 jumps are not enough. The picture shows a way with 6 jumps. The knight needs 6 jumps.
+  - picture: pictures/alternation-knight-over-missing-corners-solution.png
+    alt: "A board of 4 rows and 4 columns, shaded like a chessboard: cell a1, in the bottom left corner, is grey, and grey and white cells take turns along every row and column. Its columns are lettered a to d from the left, and its rows numbered 1 to 4 from the bottom; a cell is named by its column and its row, as b3. Cells a1, a2, d3 and d4 are cut out of the board. On the board stands a black knight on b4. A knight jumps two cells along a row or a column and then one cell across, over anything in between. A piece attacks every cell it could move to were that cell empty; the colours of the pieces do not change what they attack. A blue line shows the path the knight came along, move by move: c1, b3, d2, b1, a3, c2, b4, where it stands now; it started on c1, which holds a ring."
+    width: 270
+    height: 272
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 3

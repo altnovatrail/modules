@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.tasks.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-three-cyclists-round-the-lake
+statement:
+  - text: Ines, Tomo and Dario ride their bicycles round a lake. They start together at a boathouse. Ines needs 12 minutes for each round, Tomo needs 16 minutes and Dario needs 18. They ride on until all three are at the boathouse together for the first time. How many rounds have they ridden then, if you add up the rounds of all three?
+givens:
+  - All three start together
+  - Ines needs 12 minutes for a round
+  - Tomo needs 16 minutes for a round
+  - Dario needs 18 minutes for a round
+unknown: How many rounds the three have ridden, added up.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "29"
+          units:
+            - round
+            - rounds
+          trap_values:
+            - value: "144"
+              trap: answered-other-question
+              text: That tells minutes, not rounds.
+            - value: "12"
+              trap: answered-other-question
+              text: Add the rounds of the other two.
+            - value: "46"
+              trap: wrong-operation
+              text: That adds minutes, not rounds.
+            - value: "7"
+              trap: missed-case
+              text: Is Dario at the boathouse then too?
+    simpler_case: Two toy trains leave a toy station together. The red train needs 10 minutes for each round, and the blue train needs 4 minutes. They go on until both are at the station together for the first time. How many rounds have they made then, if you add up the rounds of both?
+leading_question: Who is at the boathouse after 48 minutes, and who is not?
+techniques:
+  - factor-tree
+leak_phrases:
+  - "29 rounds"
+  - twenty-nine
+solution:
+  - text: "Ines is at the boathouse every 12 minutes, Tomo every 16 minutes and Dario every 18 minutes. All three are there when 12, 16 and 18 all go into the time. Take the numbers apart: 12 = 2 × 2 × 3, 16 = 2 × 2 × 2 × 2 and 18 = 2 × 3 × 3. The shortest product that holds each of them whole is 2 × 2 × 2 × 2 × 3 × 3 = 144. So they first meet there after 144 minutes. By then Ines has ridden 144 ÷ 12 = 12 rounds, Tomo 144 ÷ 16 = 9 and Dario 144 ÷ 18 = 8. That makes 12 + 9 + 8 = 29 rounds."
+  - picture: pictures/gcd-lcm-three-cyclists-round-the-lake-solution.png
+    alt: "A tree diagram growing down from \"144\" at the top; lines join each node to the nodes below it. Below \"144\": \"16\", \"9\". Below \"16\": \"4\", \"4\". Below \"9\": \"3\", \"3\". Below the first \"4\" from the left in row 3: \"2\", \"2\". Below the second \"4\" from the left in row 3: \"2\", \"2\"."
+    width: 348
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 3

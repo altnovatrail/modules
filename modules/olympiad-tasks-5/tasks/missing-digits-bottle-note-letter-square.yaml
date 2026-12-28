@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-bottle-note-letter-square
+statement:
+  - text: Ravi finds a bottle on the beach with a note in signs. Two signs side by side stand for one letter of the table. A blue square and then a red circle stand for T. What does the note say?
+  - picture: pictures/missing-digits-bottle-note-letter-square.png
+    alt: "A code square of 3 rows and 3 columns. The rows are marked red circle, blue square and green triangle from the top, and the columns red circle, blue square and green triangle from the left; row red circle holds A, M and O; row blue square holds T, S and R; row green triangle holds E, L and N. A letter's code is its row's mark, then its column's mark. A message of 4 codes, with gaps between them: red circle, blue square; red circle, green triangle; red circle, green triangle; green triangle, green triangle."
+    width: 296
+    height: 226
+unknown: The word in the note.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - MOON
+          - TEEN
+          - MOO
+          - NOON
+          - SOON
+        check:
+          kind: choice
+          key: MOON
+          trap_values:
+            - value: TEEN
+              trap: swapped-digits
+              text: Which sign gives the row?
+            - value: MOO
+              trap: stopped-early
+              text: Read the note to its very end.
+            - value: NOON
+              trap: half-checked
+              text: Check the first letter once more.
+            - value: SOON
+              trap: half-checked
+              text: Which row is the first letter in?
+    simpler_case: Ada writes letters in two rows. The first row is C, U, P, and the second row is S, E, A. She writes 2-1 for S. Which word is 1-1, 2-3, 1-3?
+leading_question: In which row and in which column of the table does T stand?
+techniques:
+  - try
+leak_phrases:
+  - MOON
+solution:
+  - text: "A blue square and then a red circle stand for T. In the table, T is in the row of the blue square and in the column of the red circle. So the first sign gives the row, and the second sign gives the column. Now read the note. Red circle, blue square: go along the row of the circle to the column of the square. There stands M. Red circle, green triangle: the row of the circle, the column of the triangle. There stands O. The next two signs are the same, so this is O again. Green triangle, green triangle: the row of the triangle, the column of the triangle. There stands N. The note says MOON."
+  - picture: pictures/missing-digits-bottle-note-letter-square-solution.png
+    alt: "A code square of 3 rows and 3 columns. The rows are marked red circle, blue square and green triangle from the top, and the columns red circle, blue square and green triangle from the left; row red circle holds A, M and O; row blue square holds T, S and R; row green triangle holds E, L and N. A letter's code is its row's mark, then its column's mark. A message of 4 codes, with gaps between them: red circle, blue square; red circle, green triangle; red circle, green triangle; green triangle, green triangle."
+    width: 296
+    height: 226
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 2

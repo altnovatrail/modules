@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-chess-afternoon-count-the-draws
+statement:
+  - text: Four teams spent an afternoon playing chess. Each team met every other team once. The winner of a match got 3 points and the loser got none. If there was no winner, it was a draw, and each team got a point. The table shows the points at the end, but not the results. How many of the matches were draws?
+  - picture: pictures/tournaments-chess-afternoon-count-the-draws.png
+    alt: "A round-robin table of four teams, Storks, Crabs, Swans and Toads: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows the points the team of its row got against the team of its column. Every cell of the games is empty. The column of points: Storks 4, Crabs 1, Swans 6 and Toads 5."
+    width: 468
+    height: 234
+unknown: The number of drawn matches.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - match
+            - matches
+          trap_values:
+            - value: "4"
+              trap: double-count
+              text: One draw belongs to two teams.
+            - value: "6"
+              trap: answered-other-question
+              text: That counts all the matches.
+            - value: "14"
+              trap: with-itself
+              text: No team plays against itself.
+            - value: "20"
+              trap: pairs-not-halved
+              text: Two teams share one match. Count it once.
+    simpler_case: Three cats have a purring cup. Each cat purrs once against every other cat. A win gives 3 fish, and a draw gives 1 fish to each cat. At the end the cats have 4, 3 and 1 fish. How many times was there a draw?
+leading_question: How many points do two teams get together from a win, and how many from a draw?
+techniques:
+  - points-of-all
+  - suppose-all
+leak_phrases:
+  - "2 draws"
+  - two draws
+  - two matches
+  - "18 points"
+solution:
+  - text: "Each of the 4 teams played 3 matches, and each match has two teams: 4 × 3 ÷ 2 = 6 matches. If every match had a winner, the teams would have 6 × 3 = 18 points together. A draw gives only 1 + 1 = 2 points, so each draw takes 1 point off. The teams have 4 + 1 + 6 + 5 = 16 points together. That is 18 − 16 = 2 points fewer, so 2 matches were draws. The picture shows one way the matches could end: W is a win, D is a draw and L is a loss."
+  - picture: pictures/tournaments-chess-afternoon-count-the-draws-solution.png
+    alt: "A round-robin table of four teams, Storks, Crabs, Swans and Toads: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Storks: W against Crabs, L against Swans and D against Toads. Row Crabs: L against Storks, L against Swans and D against Toads. Row Swans: W against Storks, W against Crabs and L against Toads. Row Toads: D against Storks, D against Crabs and W against Swans. The column of points: Storks 4, Crabs 1, Swans 6 and Toads 5."
+    width: 468
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 2

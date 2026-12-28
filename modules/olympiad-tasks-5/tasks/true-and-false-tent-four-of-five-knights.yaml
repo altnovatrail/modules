@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-tent-four-of-five-knights
+statement:
+  - text: Five friends sit in a tent and play a game. Each of them is a knight or a liar. A knight always tells the truth, and a liar always lies. Una says that Raj is a liar. Raj says that Una is a liar. Fay says that at least four of the five are knights. Ike says that Fay is a knight. Mei says that at least two of the five are liars. How many of the five are liars?
+givens:
+  - Each friend is a knight or a liar.
+  - "Una: Raj is a liar."
+  - "Raj: Una is a liar."
+  - "Fay: at least four of the five are knights."
+  - "Ike: Fay is a knight."
+  - "Mei: at least two of the five are liars."
+unknown: How many of the five friends are liars.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "2"
+          - "3"
+          - "4"
+          - "5"
+          - It cannot be told
+        check:
+          kind: choice
+          key: "3"
+          trap_values:
+            - value: "2"
+              trap: answered-other-question
+              text: Count the liars, not the knights.
+            - value: "4"
+              trap: rule-unchecked
+              text: Are Mei's words true or false then?
+            - value: "5"
+              trap: rule-unchecked
+              text: Can two who quarrel both be liars?
+            - value: It cannot be told
+              trap: answered-other-question
+              text: The question is how many, not who.
+    simpler_case: Ana, Bo and Cal play a game. Each of them always tells the truth or always lies. Ana says that Bo tells the truth. Bo says that Ana tells the truth. Cal says that at least one of the three lies. How many of the three children tell the truth?
+leading_question: What do Una and Raj say about each other, and what does Ike say about Fay?
+techniques:
+  - sure-first
+  - suppose-and-check
+leak_phrases:
+  - three liars
+  - "3 liars"
+  - three are liars
+  - two knights
+  - "2 knights"
+solution:
+  - text: Una and Raj call each other liars, so exactly one of them is a liar. Suppose Mei is a liar too. Then there are at least two liars, and Mei's words are true. But a liar never says a true thing. So Mei is a knight, and there are at least two liars. One of them is Una or Raj, so another is Fay or Ike. Ike calls Fay a knight, so Fay and Ike are both knights or both liars. So they are both liars. Now at most two friends are knights, so Fay's words are false, as they should be. The liars are Fay, Ike and one of Una and Raj. That makes 3 liars.
+  - picture: pictures/true-and-false-tent-four-of-five-knights-solution.png
+    alt: "5 people in a row, left to right: Una, a child; Raj, a child; Fay, a child; Ike, a child; Mei, a child. Each is a knight, who always tells the truth, or a liar, who always lies. Una says: \"Raj is a liar.\" Raj says: \"Una is a liar.\" Fay says: \"At least 4 of us are knights.\" Ike says: \"Fay is a knight.\" Mei says: \"At least 2 of us are liars.\""
+    width: 424
+    height: 325
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 3

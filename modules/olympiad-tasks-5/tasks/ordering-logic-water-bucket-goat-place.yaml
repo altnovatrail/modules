@@ -1,0 +1,76 @@
+# A task of On your own of the lesson ordering, written by hand on the widget kind logic, the twin
+# of the topic's task ordering-water-bucket-goat-place, whose words it keeps: the widget draws the
+# five places of the queue, each with a flag, and the row of the task's options, the numbers of the
+# places. The child writes the animals at the flags with the pen for their own work, which nothing
+# checks, and taps the answer beside the sheet. The clues leave two orders, and the place asked is
+# one in both. It writes no key of its scene: modules' gate proves the scene by the kind solver and
+# maps the proof to the option whose option key it is.
+id: ordering-logic-water-bucket-goat-place
+statement:
+  - text: "A cow, a goat, a horse, a pig and a sheep queue at a bucket of water. The front of the queue is next to the bucket. The cow is somewhere in front of the sheep. The sheep is somewhere in front of the pig. The sheep and the pig are not next to each other. The horse is next to the cow. In which place is the goat?"
+givens:
+  - "The cow is somewhere in front of the sheep"
+  - "The sheep is somewhere in front of the pig"
+  - "The sheep and the pig are not next to each other"
+  - "The horse is next to the cow"
+unknown: "The place of the goat, counted from the front."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    who: [{id: cow, name: "Cow"}, {id: goat, name: "Goat"}, {id: horse, name: "Horse"}, {id: pig, name: "Pig"}, {id: sheep, name: "Sheep"}]
+    what: {row: {picture: flag, count: 5}}
+    clues:
+      - {id: sheep-behind-cow, who: sheep, after: cow}
+      - {id: pig-behind-sheep, who: pig, after: sheep}
+      - {id: sheep-not-by-pig, who: sheep, not-next-to: pig}
+      - {id: horse-by-cow, who: horse, next-to: cow}
+    box: ["1", "2", "3", "4", "5"]
+    goal: {match: {place-of: goat}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "2", "3", "4", "5"]
+        check:
+          kind: choice
+          key: "4"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "2", key: 2}
+            - {option: "3", key: 3}
+            - {option: "4", key: 4}
+            - {option: "5", key: 5}
+          trap_values:
+            - value: "1"
+              trap: half-checked
+              text: "Which animal is next to the cow?"
+            - value: "2"
+              trap: wrong-end
+              text: "Count the places from the front."
+            - value: "3"
+              trap: answered-other-question
+              text: "Which animal has that place?"
+            - value: "5"
+              trap: ignored-condition
+              text: "May the sheep and the pig be neighbours?"
+    simpler_case: "A black, a blue, a red and a white car drive in a line. The white car is first. The red car is somewhere in front of the blue car. The red car and the blue car are not next to each other. Which car is third?"
+leading_question: "Which two animals are not next to each other?"
+techniques: [suppose-and-check, chain]
+class: put-in-order
+leak_phrases:
+  - "the goat is fourth"
+  - "goat is in place 4"
+  - "fourth"
+  - "the goat is between the sheep and the pig"
+solution:
+  - text: "The order of three animals is cow, sheep, pig, with others somewhere among them. The sheep and the pig are not next to each other, so the horse or the goat is between them. Suppose the horse is between them. Then the sheep is between the cow and the horse, so the horse is not next to the cow. This cannot be. So the goat is between the sheep and the pig. The horse is next to the cow, just in front of it or just behind it. So the cow and the horse take the first two places, one way or the other. The sheep is third, the goat is fourth and the pig is fifth. The picture shows one of the two orders. The goat is in place 4."
+  - picture: pictures/ordering-water-bucket-goat-place-solution.png
+    alt: "6 things in a row, from left to right: a bucket, a horse, a cow, a sheep, a goat, a pig."
+    width: 420
+    height: 76
+skills:
+  primary: [ordering]
+band: grade-5
+difficulty: 3

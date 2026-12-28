@@ -1,0 +1,59 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/true-and-false.tasks.json:
+# edit the source and build again, never this file.
+id: true-and-false-blackboard-how-many-false
+statement:
+  - text: "Five sentences stand on a blackboard. They speak only about these five, and each is true or false. The first says: \"Exactly 1 of these sentences is false\". The second says that the first is false. The third says: \"Exactly 4 of these sentences are true\". The fourth says that the third is false. The fifth says that the second and the fourth are both true. How many of the five sentences are false?"
+givens:
+  - "First: exactly 1 of these sentences is false."
+  - "Second: the first is false."
+  - "Third: exactly 4 of these sentences are true."
+  - "Fourth: the third is false."
+  - "Fifth: the second and the fourth are both true."
+unknown: How many of the five sentences are false.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "2"
+          units:
+            - sentence
+            - sentences
+          trap_values:
+            - value: "0"
+              trap: rule-unchecked
+              text: Can the first two sentences both be true?
+            - value: "1"
+              trap: trusted-a-liar
+              text: Test the first sentence before you trust it.
+            - value: "3"
+              trap: answered-other-question
+              text: Count the false sentences, not the true ones.
+            - value: "4"
+              trap: answered-other-question
+              text: The third counts true ones, not false ones.
+    simpler_case: Three boxes stand in a row, and each has a note. The red box's note says that all three notes are true. The blue box's note says that the red box's note is false. The green box's note says that the blue box's note is true. Which box's note is false?
+leading_question: What does the third sentence tell you about the number of false ones?
+techniques:
+  - suppose-and-check
+  - sure-first
+  - make-a-table
+leak_phrases:
+  - two are false
+  - two false sentences
+  - "2 are false"
+  - three are true
+  - the first and the third are false
+solution:
+  - text: "There are five sentences. If exactly 1 is false, then exactly 4 are true, so the first and the third say the same thing. They are both true or both false. Suppose they are both true. Then the second, which calls the first false, is false. The fourth, which calls the third false, is false too. That is already two false sentences, but the first says exactly 1. So the first and the third are both false. Then the second and the fourth are true, and so the fifth is true. The false ones are the first and the third: 2 sentences."
+  - picture: pictures/true-and-false-blackboard-how-many-false-solution.png
+    alt: "A sheet of paper with 5 sentences one under another, numbered 1 to 5. Each sentence is true or false. Sentence 1: \"Exactly 1 of these sentences is false.\" Sentence 2: \"Sentence 1 is false.\" Sentence 3: \"Exactly 4 of these sentences are true.\" Sentence 4: \"Sentence 3 is false.\" Sentence 5: \"Sentences 2 and 4 are true.\""
+    width: 424
+    height: 311
+skills:
+  primary:
+    - true-and-false
+band: grade-5
+difficulty: 2

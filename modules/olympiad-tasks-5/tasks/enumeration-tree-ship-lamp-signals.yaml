@@ -1,0 +1,70 @@
+# A task of On your own of the lesson enumeration, written by hand on the widget kind tree in its
+# mode of places, the twin of the topic's task enumeration-ship-lamp-signals, whose words it keeps:
+# the widget draws the three lamps as three places of nine choices, one branch for all like it, and
+# says that a set in another order is no new way. It has no option and no move, so a touch on the
+# sheet goes to the pen, and nothing of the child's drawing is checked. It writes no key of its
+# scene: modules' gate proves the scene by the kind solver and maps the proof to the option whose
+# option key it is.
+id: enumeration-tree-ship-lamp-signals
+statement:
+  - text: "A ship has 9 lamps, each of a different colour. To send a signal, Zola lights three of the lamps at the same moment and leaves the others dark. She can choose any three. How many different signals can she send in this way?"
+givens:
+  - "The ship has 9 lamps, all of different colours."
+  - "For a signal three lamps are lit at the same moment."
+unknown: "How many different signals three lit lamps can make."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: tree
+  scene_schema: 1
+  scene:
+    choices:
+      count: 9
+      once: true
+      ways: sets
+      places: [{}, {}, {}]
+    goal: {choices: {ask: count}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["504", "729", "36", "84", "252"]
+        check:
+          kind: choice
+          key: "84"
+          option_keys:
+            - {option: "504", key: 504}
+            - {option: "729", key: 729}
+            - {option: "36", key: 36}
+            - {option: "84", key: 84}
+            - {option: "252", key: 252}
+          trap_values:
+            - value: "504"
+              trap: order-counted
+              text: "The lamps are lit together, in no order."
+            - value: "729"
+              trap: ignored-condition
+              text: "Three different lamps are lit each time."
+            - value: "36"
+              trap: missed-case
+              text: "A signal needs one more lamp."
+            - value: "252"
+              trap: order-counted
+              text: "Three lamps have more than two orders."
+    simpler_case: "Ola has 5 different books. She packs three of them for a journey. Which book goes into the bag first does not matter. In how many ways can she choose the three books?"
+leading_question: "Think of one signal. If you name its three lamps in another order, is it another signal?"
+techniques: [multiply-by-places, halve-the-pairs]
+class: count-the-ways
+leak_phrases:
+  - "84 signals"
+  - "84 different signals"
+  - "eighty-four"
+  - "504 ÷ 6"
+solution:
+  - text: "Choose the lamps one after another first. There are 9 choices for the first lamp, 8 for the second and 7 for the third: 9 × 8 = 72, and 72 × 7 = 504. But the lamps are lit at the same moment, so the order makes no new signal. The same three lamps can be chosen in 3 × 2 × 1 = 6 orders, so every signal was counted 6 times. 504 ÷ 6 = 84. Zola can send 84 different signals."
+  - picture: pictures/enumeration-ship-lamp-signals-solution.png
+    alt: "A tree diagram growing down from \"start\" at the top; lines join each node to the nodes below it. Below \"start\": \"first\" on the branch \"× 9\". Below \"first\": \"second\" on the branch \"× 8\". Below \"second\": \"third\" on the branch \"× 7\"."
+    width: 98
+    height: 346
+skills: {primary: [enumeration]}
+band: grade-5
+difficulty: 3

@@ -1,0 +1,342 @@
+# The lesson of the topic paths of grade 5, written by hand in the form of grade 4's: the Riddle, the
+# Key, the Fork and the Box on a ring of points of the widget kind dots, each point with the number of
+# lines it is to have; the four tasks of On your own; and Recognize over cards of the kind cards. The
+# child picks in the tutor's panel and, on two steps, joins points by taps; the program judges each
+# step at once and with no AI, and the pen is the child's own. The Key keeps its ring in one place on
+# all its steps. Its first scene plays no move, so the circles write the five numbers that are added;
+# the next lays the line B–D from the start, for step 2 counts it, and for the numbers 4, 3, 3, 2 and
+# 2 have two right drawings where a step expects one: only one of them has that line, and the child who
+# finds the other is told that its numbers are right. The words for one line missing are given to each
+# of the seven drawings a line short. The options of the Fork are laid as the lines they stand for.
+# The Box is a scene of its own with no row, so that the ring stands still from step to step. The
+# scenes are the vectors paths-5-* of the kind in the release of widgets the module pins; modules'
+# gate proves the key of each.
+id: paths
+title: "Every line has two ends"
+skills: [paths]
+class: follow-the-way
+technique: halve-the-pairs
+for_adult:
+  idea: "Every line has two ends. So when we add up how many lines meet at each point, each line is in the sum twice, and half the sum is the number of lines. That is also why the sum is never odd: seven children cannot each shake hands with exactly 3 others, for 7 × 3 = 21 has no half. If the sum is even, a drawing still has to show that it can be done."
+  drawing:
+    text: "Draw a circle for each child, and write beside it how many hands that child shook. Add up the numbers and take half. Then draw the lines and see whether every number comes out. So 4 + 3 + 3 + 2 + 2 = 14 → 7 lines."
+  ask:
+    - "How many ends has one line?"
+    - "Who else counted this handshake?"
+    - "Is the sum odd or even?"
+    - "Can you draw it?"
+  mistakes:
+    - mistake: "Gives the sum as the answer"
+      say: "“How often is one handshake in your sum?”"
+    - mistake: "Says it must work, for there are enough others to choose from"
+      say: "“How many ends do they all need?”"
+    - mistake: "Leaves out one of two equal numbers"
+      say: "“Is every circle in your sum?”"
+    - mistake: "Tries a drawing or two and says “never”"
+      say: "“Can the sum tell you for sure?”"
+  avoid:
+    - "say “divide it by two”"
+    - "draw the lines for the child"
+    - "say that an even sum always works"
+  game: "Lay 5 coins in a ring. One of you writes a number from 1 to 4 beside each coin. The other adds up and says “never” if the sum is odd. If it is even, draw the lines together and see. Take care: 4, 4, 4, 1 and 1 make 14, and still it can’t be drawn. Then swap."
+  praise: "The way, not the answer — “You asked how often each handshake was counted.”"
+segments:
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            degrees: [2, 2, 2]
+            box: [2, 3, 6]
+            operations: {choose: {}}
+            goal: {lines: {}}
+          key: 3
+        key_sum:
+          scene:
+            degrees: [4, 3, 3, 2, 2]
+            goal: {lines: {}}
+          key: 7
+        key_lines:
+          scene:
+            degrees: [4, 3, 3, 2, 2]
+            operations: {link: {}}
+            goal: {possible: {}}
+          key: 7
+        key_never:
+          scene:
+            degrees: [4, 3, 3, 2, 1]
+            operations: {link: {}}
+            goal: {possible: {}}
+          key: unreachable
+        fork:
+          scene:
+            degrees: [3, 3, 3, 3, 3, 3, 3]
+            operations: {link: {}, suppose: {}}
+            goal: {possible: {}}
+          key: unreachable
+        fork_eight:
+          scene:
+            degrees: [3, 3, 3, 3, 3, 3, 3, 3]
+            operations: {link: {}, suppose: {}}
+            goal: {possible: {}}
+          key: 12
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Three friends meet. Each of them shakes hands with both of the others. How many handshakes are there?"
+            instruction: "Tap the number of handshakes."
+            lines: ["Each friend shakes two hands. So how many handshakes are there? Just guess — there is no score for this one."]
+            leading_question: "Two friends shake hands. Is that one handshake or two?"
+            view: {scene: riddle, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:B", "point:C"]}}
+          - stage: key
+            role: notice
+            statement:
+              - text: "Five children met. Some of them shook hands, but no pair twice. A had 4 handshakes, B and C had 3 each, D and E had 2 each. How many handshakes were there?"
+            instruction: "Choose the sum of the five numbers."
+            lines: ["A circle is a child, with their number of handshakes beside it. Add up all five."]
+            leading_question: "Go round the ring from A: 4, then 3 more, then 3 more …"
+            view: {scene: key_sum, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:C"]}}
+            fork:
+              options:
+                - text: "12"
+                  feedback: "Two of the children have a 2, D and E. Are both in your sum?"
+                - text: "14"
+                  right: true
+                  feedback: "4 + 3 + 3 + 2 + 2 = 14. So they counted 14. But 14 of what?"
+                - text: "20"
+                  feedback: "20 is 5 × 4. But only A has a 4: add the numbers beside the circles."
+          - stage: key
+            role: try
+            statement:
+              - text: "Five children met. Some of them shook hands, but no pair twice. A had 4 handshakes, B and C had 3 each, D and E had 2 each. How many handshakes were there?"
+            instruction: "Choose in how many numbers."
+            lines: ["The line B–D is one handshake. In how many of the numbers is it counted?"]
+            leading_question: "Run a finger along the line. Which circles does it touch?"
+            view: {scene: key_lines, moves: [{link: [B, D]}]}
+            hint: {handle: highlight, arguments: {parts: ["point:B"]}}
+            fork:
+              options:
+                - text: "In one"
+                  feedback: "One of the two counted it. And the other? A handshake takes two."
+                - text: "In all five"
+                  feedback: "A, C and E still have 0: this line does not come to them."
+                - text: "In two"
+                  right: true
+                  feedback: "B counted it, and D counted it too. A line has two ends, so it is in the sum twice."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Five children met. Some of them shook hands, but no pair twice. A had 4 handshakes, B and C had 3 each, D and E had 2 each. How many handshakes were there?"
+            instruction: "Choose the number of handshakes."
+            lines: ["The sum of the five numbers is 14. So how many handshakes were there?"]
+            leading_question: "The line from B to D is counted at B and at D. How often is it in the 14?"
+            view: {scene: key_lines, moves: [{link: [B, D]}]}
+            hint: {handle: highlight, arguments: {parts: ["point:B", "point:D"]}}
+            fork:
+              options:
+                - text: "7"
+                  right: true
+                  feedback: "7! Each line is in the 14 twice, once at each end: take half."
+                - text: "10"
+                  feedback: "10 lines join each child to all the others. But D and E had only 2."
+                - text: "14"
+                  trap: true
+                  feedback: "14 counts the line from B to D twice, at B and at D. The others too."
+          - stage: key
+            role: record
+            statement:
+              - text: "Five children met. Some of them shook hands, but no pair twice. A had 4 handshakes, B and C had 3 each, D and E had 2 each. How many handshakes were there?"
+            instruction: "Tap two circles to join them."
+            lines: ["But can there be such a meeting? Draw the other lines: tap one circle, then another. Each child needs their number."]
+            leading_question: "Start with A: it needs 4 lines, and there are just 4 other children."
+            praise: "7 lines, and every number is right. So there can be such a meeting!"
+            view: {scene: key_lines, moves: [{link: [B, D]}]}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            state:
+              state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-C", "seg:B-D", "seg:C-E"]}
+              wrong:
+                - {state: {links: ["seg:B-D"]}, text: "One line is there already. Tap A, then another circle: a line joins them."}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-D"]}, text: "A has all 4 lines. Now look at C: how many does it still need?"}
+                - {state: {links: ["seg:A-C", "seg:A-D", "seg:A-E", "seg:B-C", "seg:B-D", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-D", "seg:A-E", "seg:B-C", "seg:B-D", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-E", "seg:B-C", "seg:B-D", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:B-C", "seg:B-D", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-D", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-C", "seg:C-E"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-C", "seg:B-D"]}, text: "Just one line is missing. Which two circles still need one?"}
+                - {state: {links: ["seg:A-B", "seg:A-C", "seg:A-D", "seg:A-E", "seg:B-C", "seg:B-E", "seg:C-D"]}, text: "Every number is right this way too! But in this step the line from B to D stays. Take off B–E and C–D, then draw B–D and C–E."}
+              otherwise: "Not every number is right yet. To take a line off, tap both its ends again."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "Another five met, and again no pair shook hands twice. A had 4 handshakes, B and C had 3 each, D had 2, and E had 1. Can that be?"
+            instruction: "Can that be? Choose the answer."
+            lines: ["Now E has 1, not 2. Add up the numbers first. Can that be?"]
+            leading_question: "Add up the five numbers. Can you take half of the sum?"
+            view: {scene: key_never, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:E"]}}
+            fork:
+              options:
+                - text: "Yes, 6 lines"
+                  trap: true
+                  feedback: "6 lines have 12 ends. But the sum is 13: one end is left over."
+                - text: "Yes, 7 lines"
+                  feedback: "7 lines have 14 ends. But the sum is only 13: one end is missing."
+                - text: "No, never"
+                  right: true
+                  feedback: "13 is odd. But every line brings 2 ends, so the sum must be even."
+          - stage: fork
+            statement:
+              - text: "Seven children want to shake hands, each with exactly 3 of the others, and no pair twice. Can they do it?"
+            instruction: "Choose, and see your answer drawn."
+            lines: ["There are 6 others to choose from. Can all 7 children get exactly 3?"]
+            leading_question: "Each of the 7 needs 3 ends of lines. How many ends is that? Can you take half?"
+            view: {scene: fork, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            fork:
+              options:
+                - text: "Yes, there are enough"
+                  move: {suppose: {links: [[A, B], [B, C], [C, D], [D, E], [E, F], [F, G], [A, G], [A, D], [B, E], [C, F]]}}
+                  trap: true
+                  feedback: "10 lines, and six children have their 3. But G has only 2, and nobody else is free. Count the ends first."
+                - text: "No, never"
+                  right: true
+                  feedback: "Right! 7 × 3 = 21 ends, an odd number. A line takes two ends, so one is always left over."
+                - text: "Yes, 21 lines"
+                  move: {suppose: {links: [[A, B], [A, C], [A, D], [A, E], [A, F], [A, G], [B, C], [B, D], [B, E], [B, F], [B, G], [C, D], [C, E], [C, F], [C, G], [D, E], [D, F], [D, G], [E, F], [E, G], [F, G]]}}
+                  trap: true
+                  feedback: "With 21 lines each child is joined to all 6 others: 6 each, not 3. 21 is the number of ends they need."
+          - stage: fork
+            statement:
+              - text: "An eighth child comes along. Now each of the 8 wants to shake hands with exactly 3 of the others, and no pair twice. How many handshakes will there be?"
+            instruction: "Choose the number of handshakes."
+            lines: ["Now there are 8 children. Count the ends first. How many handshakes will there be?"]
+            leading_question: "8 children need 3 ends each. How many ends is that? And how many ends has one line?"
+            view: {scene: fork_eight, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            fork:
+              options:
+                - text: "12"
+                  move: {suppose: {links: [[A, B], [B, C], [C, D], [D, E], [E, F], [F, G], [G, H], [A, H], [A, E], [B, F], [C, G], [D, H]]}}
+                  right: true
+                  feedback: "8 × 3 = 24 ends, and half of 24 is 12 lines. Here is one way to draw them."
+                - text: "24"
+                  move: {suppose: {links: [[A, B], [A, C], [A, D], [A, F], [A, G], [A, H], [B, C], [B, D], [B, E], [B, G], [B, H], [C, D], [C, E], [C, F], [C, H], [D, E], [D, F], [D, G], [E, F], [E, G], [E, H], [F, G], [F, H], [G, H]]}}
+                  trap: true
+                  feedback: "24 is the number of ends. With 24 lines each child has 6, not 3."
+                - text: "It can’t be"
+                  feedback: "3 is odd, but 8 × 3 = 24 is even: you can take half of it."
+  - task: paths-dots-globe-of-sticks-and-clay
+  - task: paths-dots-airline-with-a-big-airport
+  - task: paths-dots-shining-star-of-glass-tubes
+  - task: paths-dots-cables-of-the-eighth-robot
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: tournaments, label: "Points of all the teams"}, {id: paths, label: "Every line has two ends"}, {id: enumeration, label: "Place by place"}]
+            groups:
+              - id: tasks
+                cards:
+                  - {id: th0, text: "Six teams play each other once. A win gives 3 points, a draw 1 to each team. All together they have 43. How many draws were there?", signs: {class: tournaments}}
+                  - {id: th1, text: "From each of 9 villages 4 roads lead to other villages. How many roads are there?", signs: {class: paths}}
+                  - {id: th2, text: "Six friends choose a captain and a helper. In how many ways can they do it?", signs: {class: enumeration}}
+                  - {id: th3, text: "Eleven children want to play chess, each with exactly 3 of the others. Can they?", signs: {class: paths}}
+            goal: {signs: {sign: class, is: paths}}
+          key: [th1, th3]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which task is like today’s?"
+            instruction: "Tap one. Don’t solve it — just find it."
+            lines: ["Two of these tasks are like today’s. Tap one of them. No need to solve it."]
+            leading_question: "Look for things joined in pairs, where you know how many each one has."
+            praise: "Yes! Each one has its number, and two share every line: add up, then look for half. One more task here is like it."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              pick: one
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: "th1", mark: loop}
+                - {place: "th3", mark: loop}
+              wrong:
+                - {place: "th0", mark: loop, text: "There you count points, not lines. It is “Points of all the teams”."}
+                - {place: "th2", mark: loop, text: "There you count ways to choose, and nothing is joined. It is “Place by place”."}
+              otherwise: "Look again: where are things joined in pairs, and each has its number?"
+  - interactive:
+      kind: dots
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            degrees: [2, 2, 2]
+            operations: {link: {}}
+            goal: {possible: {}}
+          key: 3
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Three friends meet. Each of them shakes hands with both of the others. How many handshakes are there?"
+            instruction: "Choose the number of handshakes."
+            lines: ["The three friends from the riddle! Now you can count the ends. How many handshakes are there?"]
+            leading_question: "2 at A, 2 at B and 2 at C. How often is each handshake in this sum?"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            fork:
+              options:
+                - text: "2"
+                  feedback: "2 is the number of just one friend. Count the ends at all three."
+                - text: "3"
+                  right: true
+                  feedback: "2 + 2 + 2 = 6 ends, and half of 6 is 3."
+                - text: "6"
+                  trap: true
+                  feedback: "6 counts every handshake twice, once for each of the two friends."
+          - stage: box
+            statement:
+              - text: "Three friends meet. Each of them shakes hands with both of the others. How many handshakes are there?"
+            instruction: "Tap two circles to join them."
+            lines: ["Now draw the handshakes. Each friend needs 2."]
+            leading_question: "Join A with both of the others. Who still needs a line?"
+            praise: "3 lines, and each friend has 2. 6 ends, 3 handshakes!"
+            view: {scene: box, moves: []}
+            hint: {handle: highlight, arguments: {parts: ["point:A"]}}
+            state:
+              state: {links: ["seg:A-B", "seg:A-C", "seg:B-C"]}
+              wrong:
+                - {state: {links: []}, text: "Tap A, then another circle: a line joins them."}
+                - {state: {links: ["seg:A-B"]}, text: "That is one handshake. Which friend has none yet?"}
+                - {state: {links: ["seg:A-C"]}, text: "That is one handshake. Which friend has none yet?"}
+                - {state: {links: ["seg:B-C"]}, text: "That is one handshake. Which friend has none yet?"}
+                - {state: {links: ["seg:A-B", "seg:A-C"]}, text: "Two of the friends still have only 1. Join them."}
+                - {state: {links: ["seg:A-B", "seg:B-C"]}, text: "Two of the friends still have only 1. Join them."}
+                - {state: {links: ["seg:A-C", "seg:B-C"]}, text: "Two of the friends still have only 1. Join them."}
+              otherwise: "Each friend needs 2 lines. Tap one circle, then another."
+          - stage: box
+            instruction: "Choose the reason."
+            lines: ["Why 3, and not 6? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{link: [A, B]}, {link: [A, C]}, {link: [B, C]}]}
+            fork:
+              options:
+                - text: "Three friends make three handshakes."
+                  feedback: "Four friends, each with each, make 6 handshakes, not 4. Friends and handshakes are not the same number."
+                - text: "Every handshake is counted at both its ends, so take half."
+                  right: true
+                  feedback: "That’s it: every line has two ends."
+                - text: "Each friend shook 2 hands, and 2 + 2 + 2 is the answer."
+                  feedback: "That sum is 6. But count the lines: there are only 3."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: every line has two ends."

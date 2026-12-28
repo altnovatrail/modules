@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/digits.reference.json:
+# edit the source and build again, never this file.
+id: digits-robot-types-backwards
+statement:
+  - text: "Omar has a toy robot that types numbers. It has a funny fault: it always starts with the last digit and ends with the first. Omar tells it a three-digit number. The robot types a number that is 198 larger. In Omar's number the middle digit is 2 more than the last digit. The product of his three digits is 48. What number does Omar tell the robot?"
+givens:
+  - The robot types the digits from the last to the first.
+  - The robot's number is 198 larger.
+  - The middle digit is 2 more than the last.
+  - The product of the three digits is 48.
+unknown: The number Omar tells the robot.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "264"
+          trap_values:
+            - value: "426"
+              trap: ignored-condition
+              text: Compare the middle digit with the last.
+            - value: "642"
+              trap: swapped-digits
+              text: Whose number is larger, Omar's or the robot's?
+            - value: "462"
+              trap: answered-other-question
+              text: Which number does the robot type?
+            - value: "186"
+              trap: ignored-condition
+              text: How much larger is the turned number?
+    simpler_case: Bea writes a two-digit number on a ticket. When she turns its digits round, the number is 36 larger. The product of the two digits is 12. What number does she write on the ticket?
+leading_question: Which digit keeps its place when the robot types the number?
+techniques:
+  - split-tens-ones
+  - list-in-order
+  - try
+leak_phrases:
+  - "264"
+  - two hundred and sixty-four
+  - "2, 6 and 4"
+solution:
+  - text: "The robot changes the first and the last digit round, and the middle digit keeps its place. If the last digit is 1 more than the first, the hundreds grow by 1 and the ones fall by 1. So the number grows by 100 − 1 = 99. Here it grows by 198 = 2 × 99, so the last digit is 2 more than the first. The middle digit is 2 more than the last, so it is 4 more than the first. That leaves 153, 264, 375, 486 and 597. The products are 1 × 5 × 3 = 15, 2 × 6 × 4 = 48 and 3 × 7 × 5 = 105. The other two are larger still. Only 264 has the product 48, so Omar tells the robot 264."
+  - picture: pictures/digits-robot-types-backwards-solution.png
+    alt: "A subtraction in columns, the units lined up on the right: 2 numbers one under another with a minus sign at the left, a line, and the difference under it. The number on top: 4, 6, 2. The number taken away: 2, 6, 4. The difference: 1, 9, 8."
+    width: 208
+    height: 192
+skills:
+  primary:
+    - digits
+band: grade-5
+difficulty: 5

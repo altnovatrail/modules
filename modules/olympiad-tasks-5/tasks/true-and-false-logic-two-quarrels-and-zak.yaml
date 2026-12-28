@@ -1,0 +1,74 @@
+# A task of On your own of the lesson true-and-false, written by hand on the widget kind logic, the
+# twin of the topic's task true-and-false-two-quarrels-and-zak, whose words it keeps: the widget
+# draws the five friends with their words, a square by each, and the row of the task's options, in
+# place of the task's picture. Its rule says in full what a knight and a liar are, as that picture
+# does, since the statement leaves it there. Four ways fit, and the number asked is one in all. The
+# child puts ticks and crosses in the squares with the pen for their own work, which nothing checks,
+# and taps the answer beside the sheet. It writes no key of its scene: modules' gate proves the
+# scene by the kind solver and maps the proof to the option whose option key it is.
+id: true-and-false-logic-two-quarrels-and-zak
+statement:
+  - text: "Five friends wait for a bus and play a game. How many of the five are knights?"
+unknown: "How many of the five friends are knights."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: logic
+  scene_schema: 1
+  scene:
+    truth:
+      look: people
+      tellers:
+        - {id: kim, label: "Kim", picture: girl, text: "Oz is a liar.", says: {is: liar, of: oz}}
+        - {id: rae, label: "Rae", picture: girl, text: "Tom is a liar.", says: {is: liar, of: tom}}
+        - {id: zak, label: "Zak", picture: boy, text: "At least 2 of us are liars.", says: {at-least: {liars: 2}}}
+        - {id: oz, label: "Oz", picture: boy, text: "Kim is a liar.", says: {is: liar, of: kim}}
+        - {id: tom, label: "Tom", picture: boy, text: "Rae is a liar.", says: {is: liar, of: rae}}
+      rule: {is: knights-liars, text: "Each is a knight, who always tells the truth, or a liar, who always lies."}
+      marks: true
+    words: {untold: "It cannot be told"}
+    box: ["1", "3", "2", "4", untold]
+    goal: {how-many: knights}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "3", "2", "4", "It cannot be told"]
+        check:
+          kind: choice
+          key: "3"
+          option_keys:
+            - {option: "1", key: 1}
+            - {option: "3", key: 3}
+            - {option: "2", key: 2}
+            - {option: "4", key: 4}
+            - {option: "It cannot be told", key: untold}
+          trap_values:
+            - value: "1"
+              trap: one-clue-only
+              text: "Look for a second pair who quarrel."
+            - value: "2"
+              trap: rule-unchecked
+              text: "Suppose Zak lies. Count the liars then."
+            - value: "4"
+              trap: rule-unchecked
+              text: "Can two who quarrel both be right?"
+            - value: "It cannot be told"
+              trap: answered-other-question
+              text: "The question is how many, not who."
+    simpler_case: "Ana, Bea and Gus play a game. Each of them always tells the truth or always lies. Ana says that Bea lies. Bea says that Ana lies. Gus says that at least one of the three lies. Does Gus tell the truth, or does he lie?"
+leading_question: "Who of the five speak about each other?"
+techniques: [sure-first]
+class: find-who-tells-the-truth
+leak_phrases:
+  - "three knights"
+  - "3 knights"
+  - "three are knights"
+  - "two liars"
+  - "2 liars"
+  - "Zak is a knight"
+solution:
+  - text: "Kim and Oz each call the other a liar. If one of them is a knight, the other is a liar. If one of them is a liar, those words are false, so the other is a knight. So exactly one of Kim and Oz is a knight, and the other is a liar. Rae and Tom call each other liars too, so one of them is a knight and the other is a liar. That makes 2 liars already. Zak says that at least 2 of the five are liars. If Zak were a liar, there would be 3 liars, and Zak's words would be true. A liar cannot say that. So Zak is a knight. We cannot tell who the other knights are, but we can count them: one of Kim and Oz, one of Rae and Tom, and Zak. That makes 3 knights."
+skills:
+  primary: [true-and-false]
+band: grade-5
+difficulty: 2

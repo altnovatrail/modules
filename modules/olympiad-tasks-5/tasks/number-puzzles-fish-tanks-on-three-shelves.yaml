@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/number-puzzles.tasks.json:
+# edit the source and build again, never this file.
+id: number-puzzles-fish-tanks-on-three-shelves
+statement:
+  - text: Nine fish tanks stand on three shelves, three on each shelf. Every shelf holds the same number of fish. Each column of three tanks holds this number too, and so does each line from corner to corner. Only two tanks have their labels yet. How many fish does each shelf hold?
+  - picture: pictures/number-puzzles-fish-tanks-on-three-shelves.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 14, empty, empty. Row 2, from left to right: empty, empty, empty. Row 3, from left to right: empty, empty, 32."
+    width: 198
+    height: 198
+unknown: How many fish each shelf holds.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "69"
+          units:
+            - fish
+          trap_values:
+            - value: "23"
+              trap: stopped-early
+              text: That is only the tank in the middle.
+            - value: "46"
+              trap: stopped-early
+              text: One tank of that line is still missing.
+            - value: "60"
+              trap: diagonal-forgotten
+              text: Think of the other corner line too.
+            - value: "78"
+              trap: one-clue-only
+              text: Must the middle tank equal a corner one?
+    simpler_case: Three jars stand in a row. All three together hold three times as many plums as the middle jar. The two outer jars hold 5 and 11 plums. How many plums do the three jars hold together?
+leading_question: Which lines of three tanks go through the middle tank?
+techniques:
+  - all-against-lines
+  - middle-first
+leak_phrases:
+  - "69 fish"
+  - sixty-nine
+solution:
+  - text: "Look at the four lines through the middle tank: a shelf, a column and the two lines from corner to corner. Together they hold every tank once, and the middle tank three times more. All nine tanks are three full shelves. So four lines make as many fish as three lines and three middle tanks. That means one line is three times the middle tank. The line with 14 and 32 has the middle tank in it as well. So 14 + 32 = 46 is twice the middle tank, and the middle tank has 46 ÷ 2 = 23 fish. The whole line has 14 + 23 + 32 = 69. The picture shows one way to fill all the tanks. Each shelf holds 69 fish."
+  - picture: pictures/number-puzzles-fish-tanks-on-three-shelves-solution.png
+    alt: "A grid of cells, 3 rows of 3. Row 1, from left to right: 14, 29, 26. Row 2, from left to right: 35, 23 on yellow, 11. Row 3, from left to right: 20, 17, 32."
+    width: 198
+    height: 198
+skills:
+  primary:
+    - number-puzzles
+band: grade-5
+difficulty: 2

@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/sure-to-get.tasks.json:
+# edit the source and build again, never this file.
+id: sure-to-get-robot-sorts-toy-cars
+statement:
+  - text: A little robot will put each of these toy cars into one of the boxes. Nobody knows how it chooses a box. Before it starts, Kwame says how many cars, at least, will end up together in some box. What is the largest number he can say and surely be right?
+  - picture: pictures/sure-to-get-robot-sorts-toy-cars.png
+    alt: A group with 23 cars; under it, 7 empty boxes.
+    width: 424
+    height: 343
+unknown: The largest number of cars that some box is sure to hold.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - car
+            - cars
+          trap_values:
+            - value: "3"
+              trap: rest-left-out
+              text: Some cars are still on the floor.
+            - value: "2"
+              trap: stopped-early
+              text: These cars must go into boxes too.
+            - value: "7"
+              trap: number-from-text
+              text: Count the cars, not the boxes.
+            - value: "23"
+              trap: lucky-case
+              text: The robot may use more than one box.
+    simpler_case: Eleven leaves fall from a tree, and each lands on one of 2 benches. Nobody knows which leaf lands where. What is the largest number of leaves that are sure to lie together on one bench?
+leading_question: Suppose Kwame said ten. Could the robot make him wrong?
+techniques:
+  - boxes-evenly
+  - try
+leak_phrases:
+  - "4 cars"
+  - four cars
+  - fourth car
+  - at least four
+solution:
+  - text: "There are 23 cars and 7 boxes. Think of the robot that keeps every box as empty as it can. It puts 3 cars into each box, and that is 7 × 3 = 21 cars. In the picture each column is one box. The other 23 − 21 = 2 cars must go into boxes too, so some box gets a fourth car. So Kwame can say 4. Can he say 5? No: the last two cars may go into two different boxes, and then no box holds 5. The largest number is 4."
+  - picture: pictures/sure-to-get-robot-sorts-toy-cars-solution.png
+    alt: "2 groups, from left to right: a group with 21 cars, in 3 rows of 7; group next with 2 cars."
+    width: 454
+    height: 198
+skills:
+  primary:
+    - sure-to-get
+band: grade-5
+difficulty: 1

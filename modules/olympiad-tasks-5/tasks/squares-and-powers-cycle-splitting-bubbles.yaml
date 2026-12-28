@@ -1,0 +1,67 @@
+# The second task of On your own of the lesson squares-and-powers, written by hand on the widget
+# kind cycle, the twin of the topic's task squares-and-powers-splitting-bubbles, whose words it
+# keeps: bubbles that split every minute, whole rounds of four last digits with nothing left over.
+# The widget draws a ring with nothing written, so that it tells neither the digits nor how many
+# they are. The child draws with the pen for their own work, which nothing checks, and taps the
+# answer beside the sheet. It writes no key of its scene: modules' gate proves the scene by the
+# kind solver and maps the proof to the option whose option key it is.
+id: squares-and-powers-cycle-splitting-bubbles
+statement:
+  - text: "In Theo's story a wizard blows one magic bubble. Every minute, each bubble splits into 12 new bubbles, and none of them ever bursts. Soon the number of bubbles is far too long to write down. What is the last digit of the number of bubbles after 300 minutes?"
+givens:
+  - "There is one bubble at the start"
+  - "Every minute each bubble splits into 12 new bubbles"
+  - "300 minutes go by"
+unknown: "The last digit of the number of bubbles after 300 minutes."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    ring: {times: 2, taken: 300}
+    operations: {times: {}, jump: {}, suppose: {}}
+    goal: {last-digit: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["2", "0", "8", "6", "4"]
+        check:
+          kind: choice
+          key: "6"
+          option_keys:
+            - {option: "2", key: 2}
+            - {option: "0", key: 0}
+            - {option: "8", key: 8}
+            - {option: "6", key: 6}
+            - {option: "4", key: 4}
+          trap_values:
+            - value: "2"
+              trap: no-rest-is-first
+              text: "Nothing is left over. Where do rounds end?"
+            - value: "0"
+              trap: wrong-operation
+              text: "Are the bubbles multiplied only once?"
+            - value: "8"
+              trap: off-by-one
+              text: "Count the steps in the last round again."
+            - value: "4"
+              trap: wrong-rule
+              text: "Write a few more last digits first."
+    simpler_case: "Maya types 1 on a calculator. Then she multiplies by 3, and does this 8 times in all. What is the last digit of the number she gets?"
+leading_question: "What are the last digits of the numbers of bubbles after 1 minute, 2 minutes and 3 minutes?"
+techniques: [look-for-pattern, whole-parts-off]
+class: follow-the-last-digit
+leak_phrases:
+  - "ends in 6"
+  - "ends in six"
+solution:
+  - text: "Every minute the number of bubbles is multiplied by 12. Its new last digit comes from its old last digit times 2. After the first minute the last digit is 2. Then 2 × 2 = 4, 4 × 2 = 8, 8 × 2 = 16, which ends in 6, and 6 × 2 = 12, which ends in 2 again. So the last digits go round in a ring of four: 2, 4, 8, 6. Now 300 ÷ 4 = 75, so 300 minutes are 75 whole rounds and nothing is left over. Every whole round ends on the last digit of the ring, which is 6."
+  - picture: pictures/squares-and-powers-splitting-bubbles-solution.png
+    alt: "A ring of 4 places, the first at the top. Clockwise from the top: 2; 4; 8; 6, a yellow place. An arrow in the middle points the way round: clockwise."
+    width: 289
+    height: 302
+skills:
+  primary: [squares-and-powers]
+band: grade-5
+difficulty: 3

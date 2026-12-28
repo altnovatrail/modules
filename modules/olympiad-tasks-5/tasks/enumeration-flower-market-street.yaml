@@ -1,0 +1,58 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/enumeration.tasks.json:
+# edit the source and build again, never this file.
+id: enumeration-flower-market-street
+statement:
+  - text: Tess walks from the park at A to her home at B. The tulip marks a flower market. The market fills the piece of street between two crossings. Tess wants to walk along this whole piece. Her whole walk must be one of the shortest from A to B. How many different walks can she choose from?
+  - picture: pictures/enumeration-flower-market-street.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (6, 5) and B at (1, 1). A tulip on the street between (3, 2) and (3, 3)."
+    width: 384
+    height: 320
+givens:
+  - The walk goes along the whole piece of street with the market.
+  - The whole walk is one of the shortest from A to B.
+unknown: How many shortest walks from A to B go along the market.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "30"
+          units:
+            - walk
+            - walks
+          trap_values:
+            - value: "60"
+              trap: ignored-condition
+              text: She walks through the market, not past it.
+            - value: "126"
+              trap: ignored-condition
+              text: Some of these walks miss the market.
+            - value: "13"
+              trap: choices-added
+              text: Each way there has several ways on.
+            - value: "10"
+              trap: missed-case
+              text: There are several ways on to B.
+    simpler_case: One bridge crosses a river. Four paths lead from a tent to the bridge, and three paths lead from its other side to a hill. Rafe walks from the tent over the bridge to the hill. In how many different ways can he go?
+leading_question: At which end does Tess come into the market?
+techniques:
+  - multiply-by-places
+  - make-a-table
+leak_phrases:
+  - "30 walks"
+  - "30 different walks"
+  - thirty
+  - "10 × 3"
+solution:
+  - text: "A shortest walk goes only left and up, so Tess comes to the lower end of the market and leaves by its upper end. Count the ways to the lower end. Write 1 at each crossing straight left of A and straight above A. Every other crossing gets the number on its right plus the number below it. The row of the lower end then reads 1, 3, 6, 10, so 10 ways lead there. Along the market there is one way. From the upper end Tess goes 2 pieces left and 1 piece up. She can go up at once, or after 1 or 2 pieces: 3 ways. 10 × 3 = 30, so she can choose from 30 different walks. The picture shows one of them."
+  - picture: pictures/enumeration-flower-market-street-solution.png
+    alt: "A grid of streets round 5 by 4 square blocks, 6 crossings across and 5 down. A crossing is written (column, row), each counted from 1 at the top left. Named places at crossings: A at (6, 5) and B at (1, 1). A tulip on the street between (3, 2) and (3, 3). A route is drawn along the streets through (6, 5), (5, 5), (5, 4), (4, 4), (3, 4), (3, 3), (3, 2), (2, 2), (1, 2), (1, 1)."
+    width: 384
+    height: 320
+skills:
+  primary:
+    - enumeration
+band: grade-5
+difficulty: 3

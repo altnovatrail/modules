@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.tasks.json:
+# edit the source and build again, never this file.
+id: tournaments-skittles-how-low-can-blue-be
+statement:
+  - text: Teams of four colours played skittles, and each team met every other team once. The team that won a match took 3 points and the loser took none. After a draw the two teams took 1 point each. All the matches have been played. Nobody has written down the points of the Blue team yet. What is the smallest number of points it can have?
+  - picture: pictures/tournaments-skittles-how-low-can-blue-be.png
+    alt: "A round-robin table of four teams, Yellow, Black, Blue and White: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows the points the team of its row got against the team of its column. Every cell of the games is empty. The column of points: Yellow 7, Black 2, Blue empty and White 2."
+    width: 468
+    height: 234
+unknown: The smallest number of points the Blue team can have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "3"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "0"
+              trap: one-clue-only
+              text: Look at the draws of the other teams.
+            - value: "2"
+              trap: double-count
+              text: Two teams share one draw. Count it once.
+            - value: "4"
+              trap: answered-other-question
+              text: That is the largest, not the smallest.
+            - value: "7"
+              trap: draw-as-win
+              text: A draw gives fewer points than a win.
+    simpler_case: Ivo, Nia and Sam play chess. Each plays every other once. A win gives 3 points, a draw gives 1 point to each, and a loss gives nothing. Ivo has 2 points. What is the smallest number of points Sam can have?
+leading_question: What do 2 points in three matches tell you about the results of a team?
+techniques:
+  - points-of-all
+  - make-a-table
+leak_phrases:
+  - "3 is the smallest"
+  - three points
+  - "4 draws"
+  - four draws
+solution:
+  - text: "There were 4 × 3 ÷ 2 = 6 matches. If each had a winner, they would give 6 × 3 = 18 points, and each draw takes 1 point off. So Blue has the fewest points when there are the most draws. 7 points in three matches are 3 + 3 + 1, one draw. 2 points are 1 + 1 + 0, two draws. So Yellow, Black and White have 1 + 2 + 2 = 5 draws, counted team by team. Blue has 3 matches, so 3 draws at most. That makes 5 + 3 = 8 at most, and each draw is counted there for two teams. So there are at most 8 ÷ 2 = 4 draws, and all the teams have at least 18 − 4 = 14 points. The other three have 7 + 2 + 2 = 11 points, so Blue has at least 14 − 11 = 3. The picture shows that it can be: Blue draws all its matches (D), and Yellow wins the other two (W). The smallest number is 3."
+  - picture: pictures/tournaments-skittles-how-low-can-blue-be-solution.png
+    alt: "A round-robin table of four teams, Yellow, Black, Blue and White: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row Yellow: W against Black, D against Blue and W against White. Row Black: L against Yellow, D against Blue and D against White. Row Blue: D against Yellow, D against Black and D against White. Row White: L against Yellow, D against Black and D against Blue. The column of points: Yellow 7, Black 2, Blue 3 and White 2."
+    width: 468
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 4

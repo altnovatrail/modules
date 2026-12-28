@@ -74,12 +74,14 @@ export const NO = "No";
 
 /**
  * The language a task is converted in other than the source's own: picture-kit's language, the
- * texts its scenes write of their own in it, and the phrases of the options the converter words
- * itself — UNDECIDED, YES and NO — each by its English text.
+ * texts its scenes write of their own in it, those of one kind of scene that say them otherwise, by
+ * the kind, and the phrases of the options the converter words itself — UNDECIDED, YES and NO —
+ * each by its English text.
  */
 export type Speech = {
   lang: Lang;
   texts: Readonly<Record<string, string>>;
+  scenes?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   phrases: Readonly<Record<string, string>>;
 };
 
@@ -178,6 +180,12 @@ export function alike(a: string, b: string): boolean {
   return normal(a) === normal(b);
 }
 
+/** textsOf is what the texts of a scene are in the language of speech, those of its kind first. */
+function textsOf(scene: unknown, { texts, scenes }: Speech): Readonly<Record<string, string>> {
+  const own = scenes?.[String((scene as { kind?: unknown } | null)?.kind)];
+  return own === undefined ? texts : { ...texts, ...own };
+}
+
 function drawn(
   path: string,
   scene: unknown,
@@ -188,7 +196,7 @@ function drawn(
 ): Drawn | undefined {
   try {
     const picture = draw(scene, {
-      ...(speech && { lang: speech.lang, texts: speech.texts }),
+      ...(speech && { lang: speech.lang, texts: textsOf(scene, speech) }),
       ...(sheet && { sheet }),
     });
     return { path, ...picture };

@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/missing-digits.tasks.json:
+# edit the source and build again, never this file.
+id: missing-digits-number-tiles-on-the-floor
+statement:
+  - text: Dario lays a multiplication with number tiles. The cat jumps onto the table, and four tiles fall to the floor. Each star shows the place of one of them. The four digits may be alike or different. What do they add up to?
+  - picture: pictures/missing-digits-number-tiles-on-the-floor.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: 8, a star. The 2nd number: a star, 7. Under the line, the partial products, each one column further left, with a plus sign at the left: the 1st: 5, a star, 5; the 2nd: 3, 4, a star; then another line. The product: 3, 9, 9, 5."
+    width: 254
+    height: 308
+unknown: The sum of the four digits on the tiles that fell.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "18"
+          trap_values:
+            - value: "9"
+              trap: stopped-early
+              text: The middle rows have stars too.
+            - value: "14"
+              trap: stopped-early
+              text: One star is still left out.
+            - value: "15"
+              trap: missed-carry
+              text: Something is carried over from the ones.
+            - value: "16"
+              trap: times-slip
+              text: Say the seven times table once more.
+    simpler_case: "Suki writes 1★ × 7 = ★4. Each star hides one digit. What do the two hidden digits add up to?"
+leading_question: Which middle row was made with a digit that you can see?
+techniques:
+  - last-digit-first
+  - try
+leak_phrases:
+  - "85"
+  - "595"
+  - make 18
+  - eighteen
+solution:
+  - text: "The first middle row is 7 times the top number, and it ends in 5. Only 7 × 5 = 35 ends in 5, so the top number is 85. Then the first row is 7 × 85 = 595, and its star hides 9. The second row is 85 times the other digit, and it starts with 34. 85 × 3 = 255 is too small, 85 × 5 = 425 is too large, and 85 × 4 = 340 fits. So the lower number is 47, and the last star hides 0. Check: 595 + 3400 = 3995. The four digits are 5, 4, 9 and 0. Together they make 18."
+  - picture: pictures/missing-digits-number-tiles-on-the-floor-solution.png
+    alt: "A multiplication in columns, the units lined up on the right: 2 numbers one under another with a times sign at the left, a line, and the product under it. The 1st number: 8, 5. The 2nd number: 4, 7. Under the line, the partial products, each one column further left, with a plus sign at the left: the 1st: 5, 9, 5; the 2nd: 3, 4, 0; then another line. The product: 3, 9, 9, 5."
+    width: 254
+    height: 308
+skills:
+  primary:
+    - missing-digits
+band: grade-5
+difficulty: 2

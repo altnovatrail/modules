@@ -1,0 +1,61 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-letters-plane-one-way
+statement:
+  - text: A plane takes letters to a far town, waits there and flies home. Each way takes the same time. The clocks in the far town are ahead of the clocks at home. The plane leaves home at time A, by the clocks at home. It lands at time B and leaves again at time C, both by the clocks in the far town. It lands at home at time D, by the clocks at home. It leaves in the morning and is back in the evening of the same day. The picture shows these four times. How long does one way take?
+  - picture: pictures/clocks-letters-plane-one-way.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock A: the minute hand points at 4, the hour hand is between 11 and 12. Clock B: the minute hand points at 2, the hour hand is between 6 and 7. Clock C: the minute hand points at 2, the hour hand is between 8 and 9. Clock D: the minute hand points at 12, the hour hand points at 9."
+    width: 376
+    height: 454
+givens:
+  - Each way takes the same time
+  - The clocks in the far town are ahead
+  - A and D are times by the clocks at home
+  - B and C are times by the clocks in the far town
+unknown: How long the plane really flies one way.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "6 hours 50 minutes"
+          - "3 hours 50 minutes"
+          - "3 hours"
+          - "50 minutes"
+          - "3 hours 30 minutes"
+        check:
+          kind: choice
+          key: "3 hours 50 minutes"
+          trap_values:
+            - value: "6 hours 50 minutes"
+              trap: one-mover-only
+              text: Look at the way home as well.
+            - value: "3 hours"
+              trap: reversed-relation
+              text: Put the two ways together, not apart.
+            - value: "50 minutes"
+              trap: one-mover-only
+              text: Look at the way there as well.
+            - value: "3 hours 30 minutes"
+              trap: hour-as-hundred
+              text: An hour has sixty minutes, not a hundred.
+    simpler_case: A boat sails to an island and back, and each way takes the same time. The clocks on the island are ahead. By the clocks, the way there seems to take 3 hours and the way back 1 hour. How long does one way really take?
+leading_question: How long does the way there seem to take, and how long the way home?
+techniques:
+  - through-the-hour
+leak_phrases:
+  - "3 hours 50 minutes"
+  - "3 hours and 50 minutes"
+  - "7 hours 40 minutes"
+solution:
+  - text: "From 11:20 to 6:10 the way there seems to take 6 hours 50 minutes. From 8:10 to 9:00 the way home seems to take 50 minutes. The clocks in the far town are ahead. So the way there seems longer than it is, and the way home seems shorter by just as much. Put together, the two ways come out right: 6 hours 50 minutes and 50 minutes make 7 hours 40 minutes. Half of 7 hours is 3 hours 30 minutes, and half of 40 minutes is 20 minutes. One way takes 3 hours 50 minutes."
+  - picture: pictures/clocks-letters-plane-one-way-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock A: the minute hand points at 4, the hour hand is between 11 and 12. Clock Home: the minute hand points at 2, the hour hand is between 3 and 4. Clock B: the minute hand points at 2, the hour hand is between 6 and 7."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

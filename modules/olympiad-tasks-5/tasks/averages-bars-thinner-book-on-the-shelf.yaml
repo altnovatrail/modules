@@ -1,0 +1,75 @@
+# A task of On your own of the lesson averages, written by hand on the widget kind bars, for the lesson
+# itself: no task of the topic lies on strips without the picture telling its first step. The widget
+# draws the eight books at first as 35 each and, under them, the eight books now in equal parts, the
+# 24 over what they had more at first, the "?" over the first part. A tap crosses out a part and
+# changes no answer: the child draws on the sheet for their own work, nothing of it is checked, and
+# the answer is an option tapped beside the sheet. It writes no key of its scene: modules' gate proves
+# the scene by the kind solver and maps the proof to the option whose option key it is.
+id: averages-bars-thinner-book-on-the-shelf
+statement:
+  - text: "Eight storybooks stand on a shelf, and the mean is 35 pages in a book. The mean is how many pages each book would have if all the pages were shared out evenly. Tess swaps one of these books for a thinner one, with 24 pages fewer. What is the mean number of pages in the eight books now?"
+givens:
+  - The mean for the 8 books is 35 pages.
+  - One book is swapped for a book with 24 pages fewer.
+unknown: The mean number of pages in the eight books now.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: before, label: "8 books at first", units: 8}
+        - {id: after, label: "8 books now", into: [{parts: 8}]}
+      unit: 35
+      braces:
+        - {more: before, than: after, number: 24}
+        - {one: after, number: "?"}
+    operations:
+      take: {}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["3", "11", "32", "38", "256"]
+        check:
+          kind: choice
+          key: "32"
+          option_keys:
+            - {option: "3", key: 3}
+            - {option: "11", key: 11}
+            - {option: "32", key: 32}
+            - {option: "38", key: 38}
+            - {option: "256", key: 256}
+          trap_values:
+            - value: "3"
+              trap: answered-other-question
+              text: That is only how much the mean goes down.
+            - value: "11"
+              trap: parts-miscounted
+              text: "Only one book is thinner, not all eight."
+            - value: "38"
+              trap: wrong-operation
+              text: "There are fewer pages now, not more."
+            - value: "256"
+              trap: stopped-early
+              text: These are all the pages. Share them out.
+    simpler_case: Four boxes hold a mean of 9 pencils. One box is swapped for a box with 8 pencils fewer. What is the mean number of pencils for the four boxes now?
+leading_question: "What changes in the sum of all the pages, and what stays the same?"
+techniques:
+  - sum-from-mean
+  - one-first
+  - draw-bars
+class: level-the-amounts
+leak_phrases:
+  - "32 pages"
+  - thirty-two
+  - mean is 32
+solution:
+  - text: "The 8 books have 8 × 35 = 280 pages together. The new book has 24 pages fewer than the old one, and the other 7 books stay the same. So now there are 280 − 24 = 256 pages. There are still 8 books. Shared out evenly, that is 256 ÷ 8 = 32 pages for a book. Check: 24 pages fewer, shared by 8 books, is 24 ÷ 8 = 3 fewer for each, and 35 − 3 = 32. The mean is 32 pages."
+skills:
+  primary:
+    - averages
+band: grade-5
+difficulty: 3

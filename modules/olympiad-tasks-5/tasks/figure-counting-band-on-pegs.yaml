@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.reference.json:
+# edit the source and build again, never this file.
+id: figure-counting-band-on-pegs
+statement:
+  - text: Nia has one rubber band and this peg board. She stretches the band round four pegs, one at each corner, to make a square. Its sides may run straight along the rows of pegs, or they may slant. Two squares are different if even one of their corner pegs is different. How many different squares can Nia make?
+  - picture: pictures/figure-counting-band-on-pegs.png
+    alt: "A geoboard: pegs in a square lattice, 5 across and 4 down, each 1 unit from the next; a peg is (x, y), x counted from 0 at the left and y from 0 at the top. Nothing is drawn on the pegs."
+    width: 279
+    height: 227
+unknown: How many squares, straight and slanting, have their corners on the pegs.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "30"
+          units:
+            - square
+            - squares
+          trap_values:
+            - value: "20"
+              trap: turned-is-different
+              text: Squares that slant count here too.
+            - value: "12"
+              trap: only-small
+              text: The band can make larger squares too.
+            - value: "60"
+              trap: wrong-shape
+              text: A long rectangle is not a square.
+            - value: "26"
+              trap: missed-case
+              text: Look for larger squares that slant.
+    simpler_case: Amir has a tiny board with 3 rows of 3 pegs. His band makes squares, straight or slanting, with a peg at each corner. Two squares are different if even one of their corner pegs is different. How many different squares can he make?
+leading_question: "Find one square that slants: how large is the straight square that just fits round it?"
+techniques:
+  - count-in-order
+  - mark-off
+leak_phrases:
+  - "30 squares"
+  - thirty squares
+  - thirty
+solution:
+  - text: "Go by size, one step being from a peg to the next. Straight squares: 4 × 3 = 12 with a side of 1 step, 3 × 2 = 6 with 2 steps and 2 × 1 = 2 with 3 steps, 12 + 6 + 2 = 20 in all. Each slanting square just fits inside a straight one, with one corner on each side of it. A straight square of 1 step has no pegs between its corners, so nothing slants in it. In one of 2 steps there is 1 slanting square, 6 × 1 = 6. In one of 3 steps there are 2, leaning left and leaning right, 2 × 2 = 4. No larger square fits on the board. 20 + 6 + 4 = 30 squares."
+  - picture: pictures/figure-counting-band-on-pegs-solution.png
+    alt: "A geoboard: pegs in a square lattice, 5 across and 4 down, each 1 unit from the next; a peg is (x, y), x counted from 0 at the left and y from 0 at the top. A shape: an orange rubber band stretched round 4 pegs, in order round it: (1, 0), (3, 1), (2, 3) and (0, 2)."
+    width: 279
+    height: 227
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 4

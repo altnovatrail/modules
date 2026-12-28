@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-clouds-that-meet
+statement:
+  - text: In a computer game five clouds carry 3, 5, 6, 8 and 40 drops of water. When two clouds meet, they become one cloud. The new cloud carries the difference of their two numbers of drops. All their other drops fall as rain. The clouds go on meeting until there is only one. Which of these can be the number of drops that it carries?
+givens:
+  - the clouds carry 3, 5, 6, 8 and 40 drops
+  - two clouds become one cloud
+  - the new cloud carries the difference
+unknown: Which number of drops the last cloud can carry.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "30"
+          units:
+            - drop
+            - drops
+          trap_values:
+            - value: "12"
+              trap: ignored-condition
+              text: How much can the largest cloud lose?
+            - value: "21"
+              trap: odd-for-even
+              text: How many drops fall as rain each time?
+            - value: "27"
+              trap: odd-for-even
+              text: Add up the drops of all five clouds.
+            - value: "37"
+              trap: ignored-condition
+              text: Have all five clouds met?
+    simpler_case: Three heaps have 2, 3 and 20 leaves. In one move Noam takes two heaps and makes one heap out of them, with the difference of their leaves. The wind takes the other leaves. After two moves there is one heap. What is the smallest number of leaves it can have?
+leading_question: The clouds with 8 and 5 drops meet. How many drops stay, and how many fall?
+techniques:
+  - odd-or-even
+  - try
+leak_phrases:
+  - thirty
+  - "30 drops"
+  - stays even
+solution:
+  - text: "At the start the clouds carry 3 + 5 + 6 + 8 + 40 = 62 drops, an even number. When 8 and 5 meet, 3 drops stay and 10 fall, twice the smaller number. It is so each time, so an even number of drops falls. The sum stays even to the end, and 21, 27 and 37 cannot be. Now look at 12, which is even too. The four small clouds carry 3 + 5 + 6 + 8 = 22 drops together. They can take no more than 22 drops from the cloud with 40. So at least 40 − 22 = 18 drops stay, and 12 is too small. And 30 can be: 8 − 6 = 2, then 40 − 2 = 38, then 38 − 5 = 33, and then 33 − 3 = 30. The last cloud can carry 30 drops."
+  - picture: pictures/alternation-clouds-that-meet-solution.png
+    alt: "4 things in a row, from left to right: a card \"3\", a card \"5\", a card \"2\", a card \"40\"."
+    width: 286
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 4

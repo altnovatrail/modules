@@ -1,0 +1,53 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/gcd-lcm.reference.json:
+# edit the source and build again, never this file.
+id: gcd-lcm-two-box-towers
+statement:
+  - text: Efe builds a tower of red boxes, and each box is 36 cm high. Beside it, Zuri builds a tower of blue boxes, each 60 cm high. They stop when both towers have the same height for the first time. How many centimetres high is each tower then?
+givens:
+  - Each red box is 36 cm high
+  - Each blue box is 60 cm high
+  - Both towers have the same height for the first time
+unknown: How many centimetres high each tower is when both are equally high for the first time.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "180"
+          units:
+            - cm
+            - centimetres
+          trap_values:
+            - value: "120"
+              trap: half-checked
+              text: Can the red boxes reach that height too?
+            - value: "12"
+              trap: factor-for-multiple
+              text: A tower is at least one box high.
+            - value: "2160"
+              trap: product-not-least
+              text: The towers are equally high before that too.
+            - value: "96"
+              trap: wrong-operation
+              text: That puts both boxes into one tower.
+    simpler_case: Rosa lays dominoes in a row, and each is 8 cm long. Under them Ken lays matchboxes in a row, each 12 cm long. Both rows begin at the same line. How many centimetres long are the rows when they are equally long for the first time?
+leading_question: How high is the blue tower after each new box?
+techniques:
+  - factor-tree
+  - list-in-order
+leak_phrases:
+  - "180 cm"
+  - "180 centimetres"
+solution:
+  - text: "The height of the red tower is a number that 36 goes into. The height of the blue tower is a number that 60 goes into. So look for the first number both go into. Take both numbers apart: 36 = 2 × 2 × 3 × 3 and 60 = 2 × 2 × 3 × 5. The shortest product that holds each of them whole is 2 × 2 × 3 × 3 × 5 = 180. Check: 5 red boxes make 5 × 36 = 180, and 3 blue boxes make 3 × 60 = 180. The blue tower is 60 cm and then 120 cm high before that, and red boxes make neither of these heights. Each tower is 180 cm high."
+  - picture: pictures/gcd-lcm-two-box-towers-solution.png
+    alt: "A tree diagram growing down from \"180\" at the top; lines join each node to the nodes below it. Below \"180\": \"36\", \"5\". Below \"36\": \"4\", \"9\". Below \"4\": \"2\", \"2\". Below \"9\": \"3\", \"3\"."
+    width: 292
+    height: 280
+skills:
+  primary:
+    - gcd-lcm
+band: grade-5
+difficulty: 1

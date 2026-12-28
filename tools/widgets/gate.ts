@@ -9,7 +9,8 @@
 // just widgets-verify holds them to the release's signature; the gate reads no network. With
 // --write it writes the scene vectors of each task whose answer is its widget's state, which it
 // otherwise holds to those it would write. shown.yaml beside it keeps the parts a step shows on
-// purpose though a later step takes them, by the rule it opens with. It exits with 0 when every
+// purpose though a later step takes them, by the rule it opens with. It holds the size of each
+// picture a lesson or a task shows to its file too, since a file written by hand holds it typed. It exits with 0 when every
 // module passes, 1 when one is refused, each finding with the ID of its rule, and 2 when it could
 // not do its work.
 
@@ -23,6 +24,7 @@ import { proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse, stringify } from "yaml";
 import { type Item, mapsToItem } from "./keys.ts";
+import { pictureSizes } from "./pictures.ts";
 
 /** What the gate could not do: a status 2, not a refusal of the module. */
 export class GateError extends Error {}
@@ -686,19 +688,38 @@ const writes = (goal: Json | undefined): boolean =>
       Object.hasOwn(options, "written"),
   );
 
+/** The moves that lay a state from a scene's start; undefined where none are written for it. */
+type Written = (state: Json, start: Json) => readonly Json[] | undefined;
+
 /**
  * The moves that write a state of a kind whose search does not play them, in the order they lay
  * it: `sums` searches the fill of the "?" alone, as every fill of every place would pass its
- * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card;
+ * limits, and a learner fills each place of a wall or a figure by a tap on it, then on a card, a
+ * letter's every cell at once; a product's result is taken apart by its button, first;
  * `dots` searches the copies of the count in its order alone, small figures first, and a learner
  * keeps any figure on a copy by its pieces shaded, then the empty copy; the thing chosen beside the
  * copies is played after them. A scene that keeps copies draws its pieces, so it lays no stick and
- * checks no band: a state of copies with sticks laid or bands checked is none the widget reports;
+ * checks no band: a state of copies with sticks laid or bands checked is none the widget reports; its
+ * search presses no button that only draws and slides no top, so a sheet drawn apart, a triangle's
+ * height drawn or its top slid is reached by those moves, then by the number chosen;
  * `cells` searches the fill of the "?" alone and tries no candidates, and a learner fills any empty
  * square of a square to fill by a tap on it, then on a thing of the options, after the candidates of
- * the cell the state names, which a fill keeps.
+ * the cell the state names, which a fill keeps;
+ * `boxes` searches heaps along one line to its answer alone, as every way to lay the things would
+ * pass its limits, and a learner puts one thing into any box, the fullest first, for no box may
+ * pass the next.
  */
-const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefined>> = {
+const WRITTEN: Readonly<Record<string, Written>> = {
+  boxes: (state) => {
+    const { heaps } = state as { readonly heaps?: Json };
+    // A heap past any the kind lays, or no count at all, is no state of the widget.
+    const counts = (n: Json): n is number => typeof n === "number" && n >= 0 && n <= 100;
+    if (!Array.isArray(heaps) || !heaps.every(counts)) return undefined;
+    return heaps
+      .map((held, i) => Array.from({ length: held }, () => ({ give: { box: i + 1, count: 1 } })))
+      .reverse()
+      .flat();
+  },
   cells: (state) => {
     const { filled, candidates_at: shown } = state as {
       readonly filled?: Json;
@@ -711,27 +732,37 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
     ];
   },
   sums: (state) => {
-    const filled = (state as { readonly filled?: Json }).filled;
+    const { filled, apart } = state as { readonly filled?: Json; readonly apart?: Json };
     if (filled === null || typeof filled !== "object" || Array.isArray(filled)) return undefined;
-    return Object.entries(filled).map(([at, number]) => ({ fill: { at, number } }));
+    return [
+      ...(apart === true ? [{ "take-apart": true }] : []),
+      ...Object.entries(filled).map(([at, number]) => ({ fill: { at, number } })),
+    ];
   },
-  dots: (state) => {
-    const { picked, kept, chosen } = state as {
+  dots: (state, start) => {
+    const { picked, kept, chosen, apart, height, top } = state as {
       readonly picked?: Json;
       readonly kept?: Json;
       readonly chosen?: Json;
+      readonly apart?: Json;
+      readonly height?: Json;
+      readonly top?: Json;
     };
+    const choice = chosen === undefined || chosen === null ? [] : [{ choose: chosen }];
+    if (apart === true) return [{ apart: {} }, ...choice];
+    const drawn = height === true ? [{ height: {} }] : [];
+    // A top slides to no place it stands at already.
+    const stands = (start as { readonly top?: Json }).top;
+    if (typeof top === "number")
+      return [...(top === stands ? [] : [{ slide: top }]), ...drawn, ...choice];
+    if (height === true) return [...drawn, ...choice];
     const pieces = (list: Json | undefined) =>
       Array.isArray(list) ? list.map((piece) => ({ pick: piece })) : undefined;
     if (!Array.isArray(kept)) return undefined;
     const copies = kept.map((copy) => pieces(copy));
     const shaded = pieces(picked);
     if (shaded === undefined || copies.some((moves) => moves === undefined)) return undefined;
-    return [
-      ...copies.flatMap((moves) => [...moves!, { keep: {} }]),
-      ...shaded,
-      ...(chosen === undefined || chosen === null ? [] : [{ choose: chosen }]),
-    ];
+    return [...copies.flatMap((moves) => [...moves!, { keep: {} }]), ...shaded, ...choice];
   },
 };
 
@@ -740,9 +771,10 @@ const WRITTEN: Readonly<Record<string, (state: Json) => readonly Json[] | undefi
  * the widget reports it whole — a choice, a supposition or a fill it never makes is no such state.
  */
 function writtenReaches(kind: string, loaded: LoadedKind, scene: Proven, state: Json): boolean {
-  const moves = Object.hasOwn(WRITTEN, kind) ? WRITTEN[kind]?.(state) : undefined;
+  const start = loaded.kind.start(scene.scene) as Json;
+  const moves = Object.hasOwn(WRITTEN, kind) ? WRITTEN[kind]?.(state, start) : undefined;
   if (moves === undefined) return false;
-  const laid = play(loaded, scene, loaded.kind.start(scene.scene) as Json, moves, "", []);
+  const laid = play(loaded, scene, start, moves, "", []);
   return (
     laid !== undefined && canonical(laid) !== undefined && canonical(laid) === canonical(state)
   );
@@ -896,7 +928,7 @@ export async function checkModule(
   write = false,
   shown: readonly Shown[] = [],
 ): Promise<Finding[]> {
-  const out: Finding[] = [];
+  const out: Finding[] = pictureSizes(folder).map((found) => ({ rule: "picture.size", ...found }));
   const mine = shown.filter((entry) => entry.module === basename(resolve(folder)));
   const used = new Map<Shown, Set<string>>();
   const unread = new Set<string>();

@@ -1,0 +1,74 @@
+# A task of On your own of the lesson fractions, written by hand on the widget kind bars. It is no
+# twin of a task of the topic, for none of them lies on a bar cut one time after another; its story
+# and its numbers are its own: the widget draws all the umbrellas as one bar, the third taken and
+# the rest cut in four, 1/3, 3/4 and the 26 over their parts and the "?" under the whole. Which part
+# is of what is the work still to do. The bar plays no move: the child draws on the sheet for their
+# own work, nothing of it is checked, and the answer is an option tapped beside the sheet. It writes
+# no key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: fractions-bars-umbrellas-lost-things
+statement:
+  - text: A big station has an office for lost things. Many umbrellas wait there. In the first week people come for 1/3 of all the umbrellas. In the second week people come for 3/4 of the umbrellas that are left. Now 26 umbrellas are still in the office. How many umbrellas were there at first?
+givens:
+  - in the first week 1/3 of all the umbrellas go
+  - in the second week 3/4 of the umbrellas that are left go
+  - "26 umbrellas are still in the office"
+unknown: How many umbrellas were in the office at first.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: umbrellas, label: All the umbrellas, into: [{parts: 3}, {parts: 4, taken: 3}]}
+      braces:
+        - {taken: umbrellas, cut: 1, number: share}
+        - {taken: umbrellas, cut: 2, number: share}
+        - {left: umbrellas, number: 26}
+        - {over: umbrellas, number: "?"}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["104", "156", "39", "312", "52"]
+        check:
+          kind: choice
+          key: "156"
+          option_keys:
+            - {option: "104", key: 104}
+            - {option: "156", key: 156}
+            - {option: "39", key: 39}
+            - {option: "312", key: 312}
+            - {option: "52", key: 52}
+          trap_values:
+            - value: "104"
+              trap: rest-taken-as-whole
+              text: Some umbrellas had gone before that.
+            - value: "39"
+              trap: skipped-a-step
+              text: People came in the second week too.
+            - value: "312"
+              trap: went-for-stayed
+              text: What part stays after the first week?
+            - value: "52"
+              trap: stopped-early
+              text: These umbrellas went in the first week.
+    simpler_case: Many plums hang on a tree. Omar picks 1/2 of all the plums. Then he picks 2/3 of the plums that are left. Now 4 plums hang on the tree. How many plums were there at first?
+leading_question: In the second week people come for 3/4 of which umbrellas?
+techniques:
+  - work-backwards
+  - draw-bars
+  - one-first
+class: take-a-part
+leak_phrases:
+  - "156 umbrellas"
+  - a hundred and fifty-six
+solution:
+  - text: "In the second week people come for 3/4 of the umbrellas that were left. So 1/4 of those umbrellas stays, and it is 26 umbrellas. After the first week there were 4 × 26 = 104 umbrellas. In the first week people come for 1/3 of all the umbrellas, so these 104 umbrellas are 2/3 of all. 1/3 of all the umbrellas is 104 ÷ 2 = 52 umbrellas. So there were 3 × 52 = 156 umbrellas at first."
+skills:
+  primary:
+    - fractions
+band: grade-5
+difficulty: 2

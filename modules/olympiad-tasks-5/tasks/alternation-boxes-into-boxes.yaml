@@ -1,0 +1,52 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/alternation.tasks.json:
+# edit the source and build again, never this file.
+id: alternation-boxes-into-boxes
+statement:
+  - text: Three empty boxes stand on the floor. In one move Sanna takes any empty box and puts 5 smaller empty boxes into it. She makes as many moves as she likes. Then she counts all the boxes, large and small, full and empty. Which of these numbers can she get?
+givens:
+  - there are 3 empty boxes at the start
+  - in each move 5 smaller boxes go into one empty box
+  - every box is counted
+unknown: Which number of boxes there can be.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          units:
+            - box
+            - boxes
+          trap_values:
+            - value: "19"
+              trap: wrong-rule
+              text: A full box is still a box.
+            - value: "25"
+              trap: ignored-condition
+              text: Which boxes were there at the start?
+            - value: "26"
+              trap: off-by-one
+              text: How many boxes stood there at first?
+            - value: "27"
+              trap: wrong-rule
+              text: Did you leave out the full boxes?
+    simpler_case: A wall has 2 empty hooks. In one move Nils hangs a board with 4 new hooks on any empty hook. He does this 3 times. How many hooks are there then, the used ones too?
+leading_question: Is a box still counted after Sanna has put smaller boxes into it?
+techniques:
+  - look-for-pattern
+leak_phrases:
+  - twenty-eight
+  - "28 boxes"
+solution:
+  - text: In each move 5 new boxes come, and no box goes away, for a full box still counts. So the number of boxes grows by 5 at each move. It starts with 3 boxes. Then there are 8, 13, 18, 23 and 28 boxes, and so on. The row jumps from 18 to 23 and from 23 to 28. So 19, 25, 26 and 27 are not in it. After 5 moves she can count 28 boxes.
+  - picture: pictures/alternation-boxes-into-boxes-solution.png
+    alt: "6 things in a row, from left to right: a card \"3\", a card \"8\", a card \"13\", a card \"18\", a card \"23\", a card \"28\"."
+    width: 420
+    height: 76
+skills:
+  primary:
+    - alternation
+band: grade-5
+difficulty: 1

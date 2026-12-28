@@ -1,0 +1,89 @@
+# A task of On your own of the lesson primes-and-factors, written by hand on the widget kind cells,
+# the twin of the topic's task primes-and-factors-museum-shells-four-numbers, told in
+# fewer words, so that a phone shows it whole: the widget draws the number to split, the row of
+# primes and four places, whose numbers add up to 34. The goal of the scene asks the largest of the
+# four. The child writes with the pen for their own work, which nothing checks, and taps the answer
+# beside the sheet. It writes no key of its scene: modules' gate proves the scene by the kind solver
+# and maps the proof to the option whose option key it is.
+id: primes-and-factors-cells-museum-shells-four-numbers
+statement:
+  - text: "A museum has 3080 shells, and all of them are in cabinets. Every cabinet has the same number of drawers, every drawer the same number of boxes, and every box the same number of shells. Ravi writes down four numbers: how many cabinets there are, drawers in a cabinet, boxes in a drawer and shells in a box. They add up to 34. Which of them is the largest?"
+givens:
+  - All the cabinets, all the drawers and all the boxes are filled alike.
+  - There are 3080 shells altogether.
+  - The four numbers add up to 34.
+unknown: The largest of Ravi's four numbers.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cells
+  scene_schema: 3
+  scene:
+    sheet:
+      rows: 1
+      cols: 4
+    view: flat
+    operations:
+      factors:
+        number: 3080
+        sum: 34
+    goal:
+      factors_gather:
+        number: largest
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "4"
+          - "11"
+          - "14"
+          - "20"
+          - "22"
+        check:
+          kind: choice
+          key: "14"
+          option_keys:
+            - option: "4"
+              key: 4
+            - option: "11"
+              key: 11
+            - option: "14"
+              key: 14
+            - option: "20"
+              key: 20
+            - option: "22"
+              key: 22
+          trap_values:
+            - value: "22"
+              trap: half-checked
+              text: Now check the sum of the four numbers.
+            - value: "4"
+              trap: answered-other-question
+              text: Read which of the numbers is asked for.
+            - value: "20"
+              trap: half-checked
+              text: The product fits. Does the sum fit too?
+            - value: "11"
+              trap: stopped-early
+              text: Can some primes together make a larger number?
+    simpler_case: A solid block is built from 60 small cubes. Count in small cubes how long, how wide and how high it is. These three numbers add up to 13. What is the largest of the three?
+leading_question: What do you get when you multiply Ravi's four numbers?
+techniques:
+  - factor-tree
+  - try
+class: split-into-factors
+leak_phrases:
+  - "14"
+  - fourteen
+  - "4, 5, 11"
+solution:
+  - text: "The four numbers multiplied make 3080. Split it: 3080 = 2 × 2 × 2 × 5 × 7 × 11. Start with the largest prime, 11. It goes into one of the numbers, and that number is 11 or 22, for 33 does not go into 3080 and 44 is above 34. With 22 the other three numbers make 140 and add up to 12. But 4, 5 and 7, the three closest numbers that make 140, already add up to 16. So one number is 11. The other three make 280 and add up to 23. The 7 goes into one of them: it is 7 or 14, for 21 does not go into 280, and 28 is above 23. With 7 the last two make 40 and add up to 16. 5 and 8 add up to 13, 4 and 10 to 14, 2 and 20 to 22, 1 and 40 to 41, so none fits. With 14 the last two make 20 and add up to 9, so they are 4 and 5. The four numbers are 4, 5, 11 and 14. The largest is 14."
+  - picture: pictures/primes-and-factors-museum-shells-four-numbers-solution.png
+    alt: "A tree diagram growing down from \"3080\" at the top; lines join each node to the nodes below it. Below \"3080\": \"20\", \"154\". Below \"20\": \"4\", \"5\". Below \"154\": \"11\", \"14\". Below \"4\": \"2\", \"2\". Below \"14\": \"2\", \"7\"."
+    width: 348
+    height: 280
+skills:
+  primary:
+    - primes-and-factors
+band: grade-5
+difficulty: 5

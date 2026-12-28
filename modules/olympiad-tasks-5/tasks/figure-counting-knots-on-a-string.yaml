@@ -1,0 +1,54 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/figure-counting.tasks.json:
+# edit the source and build again, never this file.
+id: figure-counting-knots-on-a-string
+statement:
+  - text: Omar ties knots in a string and pulls it straight. Each dot is a knot. He will colour one piece of the string red, from any knot to any other knot. The piece may have more knots inside it. How many different pieces can he choose from?
+  - picture: pictures/figure-counting-knots-on-a-string.png
+    alt: "A figure of 8 points joined by straight lines; each point is marked with a dot. The picture shows no letters; the names here only tell the points apart. The points, at (x, y) with x to the right and y downward: A (0, 0), B (2, 0), C (5, 0), D (7, 0), E (10, 0), F (12, 0), G (15, 0), H (18, 0). The straight lines: from A through B, C, D, E, F and G to H."
+    width: 513
+    height: 33
+unknown: How many pairs of knots can be the ends of the red piece.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "28"
+          units:
+            - piece
+            - pieces
+          trap_values:
+            - value: "7"
+              trap: only-small
+              text: A piece can go past the next knot.
+            - value: "56"
+              trap: pairs-not-halved
+              text: Each piece has two ends. Count it once.
+            - value: "27"
+              trap: missed-case
+              text: The piece from end to end counts too.
+            - value: "13"
+              trap: missed-case
+              text: Look for longer pieces too.
+    simpler_case: A straight fence has 5 posts. Mei paints one part of it, from any post to any other post. How many different parts can she choose from?
+leading_question: "Show one piece with a knot inside it: at which two knots does it begin and end?"
+techniques:
+  - list-in-order
+  - count-in-order
+leak_phrases:
+  - "28 pieces"
+  - twenty-eight pieces
+  - twenty-eight
+solution:
+  - text: "A piece is made by the two knots at its ends. There are 8 knots, and each one goes with 7 others: 8 × 7 = 56. That counts every piece twice, once from each end. 56 ÷ 2 = 28. Going along the string gives the same: 7 + 6 + 5 + 4 + 3 + 2 + 1 = 28. Omar can choose from 28 pieces."
+  - picture: pictures/figure-counting-knots-on-a-string-solution.png
+    alt: "A figure of 8 points joined by straight lines; each point is lettered and marked with a dot. The points, at (x, y) with x to the right and y downward: A (0, 0), B (2, 0), C (5, 0), D (7, 0), E (10, 0), F (12, 0), G (15, 0), H (18, 0). The straight lines: from A through B, C, D, E, F and G to H."
+    width: 555
+    height: 56
+skills:
+  primary:
+    - figure-counting
+band: grade-5
+difficulty: 1

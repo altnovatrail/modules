@@ -1,0 +1,331 @@
+# The lesson of the topic volume of grade 5, written by hand in the form of the lesson views: the
+# Riddle, the Key and the Fork on the widget kind solids, the four tasks of On your own, then
+# Recognize over cards of tasks and the Box on the Riddle's tank again. The topic is new to the
+# course, and its step is the first one: a box is counted by layers, one layer on its bottom taken as
+# many times as the height has layers, and a thing that sinks is worth the layers of water it lifts.
+# In the Key the child lets a stone down and lifts one layer of the water out, each by the one button
+# its step shows, and picks the other numbers in the tutor's panel; in the Fork a pick lays so many of
+# the first cube in the larger one. The program judges each step by the option or by the widget's
+# state, at once and with no AI; the pen is the child's own and nothing reads it. The Key's last step
+# has a scene of its own, whose goal is the stone: only there does the layer lifted out say how many
+# cubes it holds, which the step before asks. The Riddle opens with the stone down and no button, for
+# a layer lifted out would give the guess away. The right number of the Fork's first step lays no
+# cube: eight of the first would show the answer of the second. The scenes are those of the lesson
+# among the vectors of the kind solids in the release of widgets the module pins, and modules' gate
+# proves each key by the kind solver.
+id: volume
+title: Volume in layers
+skills: [volume]
+class: fill-by-layers
+technique: layer-by-layer
+for_adult:
+  idea: "What a box holds is counted in layers: one layer on the bottom, then how many such layers the height takes. A stone under the water lifts it, and the new layers take as much room as the stone. A cube with an edge twice as long holds 8 times as much, not twice as much."
+  drawing:
+    text: "Draw the new water alone, as a low box. Write its length, its width and how far the water rose: 40, 20 and 5. Find one layer, 40 × 20 = 800, then take it as many times as there are layers: 800 × 5 = 4000."
+  ask:
+    - "What changed when the stone went under the water?"
+    - "How many cubes cover the bottom once?"
+    - "How many such layers are there?"
+    - "The edge is twice as long. And the width? And the height?"
+  mistakes:
+    - mistake: "Gives one layer for the whole"
+      say: "“How many such layers are there?”"
+    - mistake: "Takes the whole depth, not the rise"
+      say: "“How deep was the water before?”"
+    - mistake: "Adds the sides instead of counting rows"
+      say: "“How many cubes are in one row? How many rows?”"
+    - mistake: "Thinks that twice the edge holds twice as much"
+      say: "“Lay the small cubes in. Is it full?”"
+  avoid:
+    - "give a formula with letters: a layer and the number of layers are enough"
+    - "multiply for the child"
+    - "hurry past the drawing: the layer must be seen first"
+  game: "Take a lunch box with straight sides, a ruler and a potato. Pour in some water and mark its line. Put the potato in and mark the new line. Each of you guesses how many cubes with edges of 1 cm the potato is worth. Then measure the box and work it out."
+  praise: "The way, not the answer — “You found one layer first, and then you asked how many there were.”"
+segments:
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        riddle:
+          scene:
+            tank: {size: [10, 10, 10], water: 6, after: 7}
+            box: [{number: 1}, {number: 10}, {number: 100}, {number: 700}]
+            goal: {stone: true}
+          key: 100
+        key:
+          scene:
+            tank: {size: [40, 20, 20], water: 7, after: 12}
+            box: [{number: 60}, {number: 120}, {number: 800}, {number: 8000}]
+            goal: {layer: true}
+          key: 800
+        key_stone:
+          scene:
+            tank: {size: [40, 20, 20], water: 7, after: 12}
+            box: [{number: 800}, {number: 4000}, {number: 5600}, {number: 9600}]
+            goal: {stone: true}
+          key: 4000
+        fork:
+          scene:
+            pair:
+              first: {size: [2, 2, 2], label: "Edge 2"}
+              second: {size: [4, 4, 4], label: "Edge 4"}
+            suppose: true
+            box: [{number: 16}, {number: 32}, {number: 64}, {number: 128}]
+            goal: {cubes: second}
+          key: 64
+        fork_fits:
+          scene:
+            pair:
+              first: {size: [2, 2, 2], label: "Edge 2"}
+              second: {size: [4, 4, 4], label: "Edge 4"}
+            suppose: true
+            box: [{number: 2}, {number: 4}, {number: 6}, {number: 8}]
+            goal: {fits: true}
+          key: 8
+      walkthrough:
+        steps:
+          - stage: riddle
+            statement:
+              - text: "Dana’s tank has a bottom 10 cm long and 10 cm wide. She lets a stone down, and it lies under the water. The water rises by 1 cm. How many small cubes with edges of 1 cm take as much room as the stone?"
+            instruction: "Guess: tap a number."
+            lines: ["Nobody can lay a ruler along a stone. But the water tells how large it is. Just guess — there is no score for this one."]
+            leading_question: "The water stands 1 cm higher over the whole bottom. How many cubes cover the bottom?"
+            view: {scene: riddle, moves: [{sink: true}], hidden: [sink, lift-out]}
+          - stage: key
+            role: try
+            statement:
+              - text: "The bottom of a tank is 40 cm long and 20 cm wide. The water is 7 cm deep. Bram lets a stone down, and it lies under the water. Now the water is 12 cm deep. What is the volume of the stone in cubic centimetres?"
+            instruction: "Let the stone down, then Check."
+            lines: ["Volume is how much room a thing takes. A cube with edges of 1 cm is 1 cubic centimetre. Let the stone down and watch the water."]
+            leading_question: "The stone is still dry. Which button moves it?"
+            praise: "The stone took some room, and the water moved up. The dashed line shows where it stood before."
+            view: {scene: key, moves: [], hidden: [box, lift-out]}
+            hint: {handle: highlight, arguments: {parts: [stone]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, sunk: true, out: false}
+              goal: {sunk: true}
+              key: 1
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, sunk: false, out: false}
+                  text: "The stone is still beside the tank. Press the button under the tank."
+              otherwise: "The stone is still beside the tank. Press the button under the tank."
+          - stage: key
+            role: notice
+            statement:
+              - text: "The bottom of a tank is 40 cm long and 20 cm wide. The water is 7 cm deep. Bram lets a stone down, and it lies under the water. Now the water is 12 cm deep. What is the volume of the stone in cubic centimetres?"
+            instruction: "How far did the water rise?"
+            lines: ["Look at the two numbers beside the tank. How far did the water rise?"]
+            leading_question: "Look at the dashed line and at the water now. How far apart are they?"
+            view: {scene: key, moves: [{sink: true}], hidden: [box, sink, lift-out]}
+            fork:
+              options:
+                - text: "5 cm"
+                  right: true
+                  feedback: "5! It was 7 cm deep, now it is 12: 12 − 7 = 5."
+                - text: "7 cm"
+                  feedback: "7 cm is how deep the water was before the stone."
+                - text: "12 cm"
+                  feedback: "12 cm is the whole depth now. How much of it is new?"
+                - text: "19 cm"
+                  feedback: "19 is 7 and 12 together. How far is it from the old line to the new one?"
+          - stage: key
+            role: try
+            statement:
+              - text: "The bottom of a tank is 40 cm long and 20 cm wide. The water is 7 cm deep. Bram lets a stone down, and it lies under the water. Now the water is 12 cm deep. What is the volume of the stone in cubic centimetres?"
+            instruction: "Lift one layer out, then Check."
+            lines: ["The water is higher by 5 layers, each 1 cm thick. Lift one layer out and look at it."]
+            leading_question: "Which button lifts a layer out?"
+            praise: "One layer is 1 cm thick and covers the whole bottom: 40 cm by 20 cm."
+            view: {scene: key, moves: [{sink: true}], hidden: [box, sink]}
+            hint: {handle: highlight, arguments: {parts: [lift-out]}}
+            state:
+              state: {painted: {}, chosen: null, eye: null, sunk: true, out: true}
+              goal: {out: true}
+              key: 1
+              wrong:
+                - state: {painted: {}, chosen: null, eye: null, sunk: true, out: false}
+                  text: "The layer is still in the tank. Press the button under the picture."
+              otherwise: "The layer is still in the tank. Press the button under the picture."
+          - stage: key
+            role: conclude
+            statement:
+              - text: "The bottom of a tank is 40 cm long and 20 cm wide. The water is 7 cm deep. Bram lets a stone down, and it lies under the water. Now the water is 12 cm deep. What is the volume of the stone in cubic centimetres?"
+            instruction: "How many cubes fill the layer?"
+            lines: ["The layer is 1 cm thick. How many cubes with edges of 1 cm fill it?"]
+            leading_question: "How many cubes lie in one row along the 40 cm? How many such rows are there?"
+            view: {scene: key, moves: [{sink: true}, {layer: true}], hidden: [box, sink, lift-out]}
+            hint: {handle: highlight, arguments: {parts: [water-layer]}}
+            fork:
+              options:
+                - text: "60"
+                  feedback: "60 is 40 + 20. But the cubes lie in rows, 40 in each."
+                - text: "120"
+                  feedback: "120 cm is the way round the edge. Count the whole layer."
+                - text: "800"
+                  right: true
+                  feedback: "800! 20 rows of 40 cubes: 40 × 20 = 800. One layer is 800 cubic centimetres."
+                - text: "8000"
+                  feedback: "One zero too many. 40 × 2 is 80, and 40 × 20 is ten times as much."
+          - stage: key
+            role: record
+            statement:
+              - text: "The bottom of a tank is 40 cm long and 20 cm wide. The water is 7 cm deep. Bram lets a stone down, and it lies under the water. Now the water is 12 cm deep. What is the volume of the stone in cubic centimetres?"
+            instruction: "What is the volume of the stone?"
+            lines: ["Write it in your notebook: one layer is 800, and the water rose by 5 layers. What is the volume of the stone?"]
+            leading_question: "The stone pushed up only the new layers. How much do they hold together?"
+            view: {scene: key_stone, moves: [{sink: true}, {layer: true}], hidden: [box, sink, lift-out]}
+            hint: {handle: highlight, arguments: {parts: [stone]}}
+            fork:
+              options:
+                - text: "800"
+                  trap: true
+                  feedback: "800 is one layer. How many such layers are new?"
+                - text: "4000"
+                  right: true
+                  feedback: "4000! 5 new layers of 800. The stone takes as much room as they do."
+                - text: "5600"
+                  feedback: "5600 is the water alone, 7 layers. It was there before the stone."
+                - text: "9600"
+                  feedback: "9600 is everything under the new line: the water and the stone together."
+          - stage: fork
+            statement:
+              - text: "Eva builds a cube from 8 small cubes. Its edge is 2 small cubes long. Then she builds a larger cube with an edge twice as long. How many small cubes are in the larger one?"
+            instruction: "How many small cubes are in it?"
+            lines: ["The edge of the larger cube is 4 small cubes. How many small cubes are in it?"]
+            leading_question: "How many small cubes are in its lowest layer? How many layers are there?"
+            view: {scene: fork, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [block-second]}}
+            fork:
+              options:
+                - text: "16"
+                  move: {suppose: {copies: 2}}
+                  trap: true
+                  feedback: "16 is only 2 cubes like the first one. Look how much room is left."
+                - text: "32"
+                  move: {suppose: {copies: 4}}
+                  feedback: "32 is 4 cubes like the first one. They cover the bottom, but reach only half the height."
+                - text: "64"
+                  right: true
+                  feedback: "64! One layer is 4 × 4 = 16 small cubes, and there are 4 layers."
+                - text: "128"
+                  feedback: "128 is too many. Count one layer, then the layers."
+          - stage: fork
+            statement:
+              - text: "Eva builds a cube from 8 small cubes. Its edge is 2 small cubes long. Then she builds a larger cube with an edge twice as long. How many small cubes are in the larger one?"
+            instruction: "How many like the first one?"
+            lines: ["The edge is twice as long. How many cubes like the first one fill the larger one?"]
+            leading_question: "How many such cubes stand along the edge? How many across, and how many up?"
+            view: {scene: fork_fits, moves: [], hidden: [box]}
+            hint: {handle: highlight, arguments: {parts: [block-second]}}
+            fork:
+              options:
+                - text: "2"
+                  move: {suppose: {copies: 2}}
+                  trap: true
+                  feedback: "2 make one row along one edge. The larger cube is wider and higher too."
+                - text: "4"
+                  move: {suppose: {copies: 4}}
+                  feedback: "4 make the lower half. There is room on top of them."
+                - text: "6"
+                  move: {suppose: {copies: 6}}
+                  feedback: "6 is 2 + 2 + 2. Look at the top: some room is left."
+                - text: "8"
+                  move: {suppose: {copies: 8}}
+                  right: true
+                  feedback: "8! 2 along, 2 across and 2 up: 2 × 2 × 2. Twice the edge holds 8 times as much."
+  - task: volume-solids-play-cubes-in-chest
+  - task: volume-solids-water-rises-by
+  - task: volume-solids-pour-into-narrow-tank
+  - task: volume-solids-pour-onto-water
+  - interactive:
+      kind: cards
+      scene_schema: 1
+      scenes:
+        recognize:
+          scene:
+            signs:
+              - id: class
+                label: "class"
+                values: [{id: volume, label: "Volume in layers"}, {id: area, label: "A triangle in a frame"}, {id: views, label: "From the inside out"}]
+            groups:
+              - id: tasks_1
+                cards:
+                  - {id: th0, text: "A closed carton of juice stands up. Then it is laid on its side. How deep is the juice now?", signs: {class: volume}}
+                  - {id: th1, text: "A triangular flag is cut out of a rectangle of cloth. What is its area?", signs: {class: area}}
+              - id: tasks_2
+                cards:
+                  - {id: th2, text: "Equal boxes of tea fill a crate to the top. How many boxes are in it?", signs: {class: volume}}
+                  - {id: th3, text: "A cube is painted on every side and sawn into small cubes. How many have no paint?", signs: {class: views}}
+            goal: {signs: {sign: class, is: volume}}
+          key: [th0, th2]
+      walkthrough:
+        steps:
+          - stage: recognize
+            statement:
+              - text: "Which two tasks are like today’s?"
+            instruction: "Tap both, then press Check."
+            lines: ["Which two tasks are like today’s? No need to solve them — just find them."]
+            leading_question: "Look for a thing that is filled inside."
+            praise: "Yes, both! Each asks how much is inside: one layer, and then how many layers."
+            view: {scene: recognize, moves: []}
+            marks:
+              tap: loop
+              tap_on: [th0, th1, th2, th3]
+              places:
+                - {place: th0, mark: loop}
+                - {place: th2, mark: loop}
+              wrong:
+                - {place: th1, mark: loop, text: "Cloth is flat, and nothing fills it. It is “A triangle in a frame”."}
+                - {place: th3, mark: loop, text: "That one sorts small cubes by their paint. It is “From the inside out”."}
+                - {place: th0, mark: none, text: "One more task is like today’s. What else is filled inside?"}
+                - {place: th2, mark: none, text: "One more task is like today’s. What else is filled inside?"}
+              otherwise: "Look again: what is filled inside?"
+  - interactive:
+      kind: solids
+      scene_schema: 1
+      scenes:
+        box:
+          scene:
+            tank: {size: [10, 10, 10], water: 6, after: 7}
+            box: [{number: 1}, {number: 10}, {number: 100}, {number: 700}]
+            goal: {stone: true}
+          key: 100
+      walkthrough:
+        steps:
+          - stage: box
+            statement:
+              - text: "Dana’s tank again: its bottom is 10 cm long and 10 cm wide, and the stone lifts the water by 1 cm. What is the volume of the stone in cubic centimetres?"
+            instruction: "What is the volume of the stone?"
+            lines: ["Now you know the way. How many cubes with edges of 1 cm take as much room as the stone?"]
+            leading_question: "How many cubes lie in one row along the bottom? How many rows make the new layer?"
+            view: {scene: box, moves: [{sink: true}], hidden: [box, sink, lift-out]}
+            fork:
+              options:
+                - text: "1"
+                  feedback: "1 cm is how far the water rose. The new layer covers the whole bottom."
+                - text: "10"
+                  feedback: "10 is one row of the layer. How many rows are there?"
+                - text: "100"
+                  right: true
+                  feedback: "100! One new layer, 10 rows of 10 cubes. The stone takes as much room."
+                - text: "700"
+                  trap: true
+                  feedback: "700 is everything under the new line, the water too. What is new?"
+          - stage: box
+            statement:
+              - text: "Dana’s tank again: its bottom is 10 cm long and 10 cm wide, and the stone lifts the water by 1 cm. What is the volume of the stone in cubic centimetres?"
+            lines: ["Why 100? Tell your grown-up — or choose the reason."]
+            view: {scene: box, moves: [{sink: true}, {layer: true}], hidden: [box, sink, lift-out]}
+            fork:
+              options:
+                - text: "The stone is 10 cm long and 10 cm wide"
+                  feedback: "10 and 10 are the sides of the bottom of the tank. Nobody measured the stone."
+                - text: "The stone took the room of one layer"
+                  right: true
+                  feedback: "That’s it: one layer is 10 × 10 cubes, and the water rose by just one layer."
+                - text: "All under the new line is 100"
+                  feedback: "Under the new line there are 7 layers. The stone lifted only 1."
+                - text: "My grown-up knows why already"
+                  right: true
+                  feedback: "That’s it: one layer is 10 × 10 cubes, and the water rose by just one layer."

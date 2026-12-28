@@ -1,0 +1,69 @@
+# The fourth task of On your own of the lesson squares-and-powers, written by hand on the widget
+# kind cycle, the twin of the topic's task squares-and-powers-three-magic-pots, whose words it
+# keeps: three long products added. The widget draws a ring with nothing written, for the red pot
+# alone, 13 taken 75 times; the blue pot and the green one give 5 together, so each option's key is
+# the digit of the red pot that would give it. The child draws with the pen for their own work,
+# which nothing checks, and taps the answer beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: squares-and-powers-cycle-three-magic-pots
+statement:
+  - text: "In Zeki's story there are three magic pots, with one pea in each. At every stir of the red pot, each pea in it turns into 13 peas. In the blue pot each pea turns into 28 peas, and in the green pot into 19 peas. The red pot is stirred 75 times, the blue pot 50 times and the green pot 100 times. Then all the peas go into one huge sack. What is the last digit of the number of peas in the sack?"
+givens:
+  - "Each pot has one pea at first"
+  - "Red pot: each stir makes 13 peas of each pea, 75 stirs"
+  - "Blue pot: each stir makes 28 peas of each pea, 50 stirs"
+  - "Green pot: each stir makes 19 peas of each pea, 100 stirs"
+unknown: "The last digit of the number of peas in the sack."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cycle
+  scene_schema: 1
+  scene:
+    ring: {times: 3, taken: 75}
+    operations: {times: {}, jump: {}, suppose: {}}
+    goal: {last-digit: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["1", "0", "8", "2", "4"]
+        check:
+          kind: choice
+          key: "2"
+          option_keys:
+            - {option: "1", key: 6}
+            - {option: "0", key: 5}
+            - {option: "8", key: 3}
+            - {option: "2", key: 7}
+            - {option: "4", key: 9}
+          trap_values:
+            - value: "1"
+              trap: stopped-early
+              text: "Are the peas of all three pots there?"
+            - value: "0"
+              trap: wrong-rule
+              text: "The last digit changes with every stir."
+            - value: "8"
+              trap: wrong-operation
+              text: "Peas tipped together are added, not multiplied."
+            - value: "4"
+              trap: stopped-early
+              text: "That is for the blue pot alone."
+    simpler_case: "Take 3 as a factor 5 times. Take 4 as a factor 3 times. Take 9 as a factor 3 times. Add the three products. What is the last digit of the sum?"
+leading_question: "What is the last digit of the number of peas in the red pot after one, two and three stirs?"
+techniques: [look-for-pattern, whole-parts-off, work-with-rests]
+class: follow-the-last-digit
+leak_phrases:
+  - "ends in 2"
+  - "ends in two"
+solution:
+  - text: "Follow the last digit in each pot. In the red pot multiply by 3 each time: 3, 9, then 27, which ends in 7, then 21, which ends in 1, and then 3 again. The round is 3, 9, 7, 1, as the picture shows. 4 × 18 = 72, so 75 stirs are 18 whole rounds and 3 more, and the red pot ends in 7. In the blue pot multiply by 8: 8, then 64, 32, 16, and then 48, which ends in 8 again. The round is 8, 4, 2, 6. 4 × 12 = 48, so 50 stirs are 12 whole rounds and 2 more, and the blue pot ends in 4. In the green pot multiply by 9: 9, then 81, and then 9 again. The round is 9, 1. 100 is even, so the green pot ends in 1. Now add: 7 + 4 + 1 = 12. So the number of peas in the sack ends in 2."
+  - picture: pictures/squares-and-powers-three-magic-pots-solution.png
+    alt: "A ring of 4 places, the first at the top. Clockwise from the top: 3; 9; 7, a yellow place; 1. An arrow in the middle points the way round: clockwise."
+    width: 289
+    height: 302
+skills:
+  primary: [squares-and-powers]
+band: grade-5
+difficulty: 5

@@ -1,0 +1,62 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-pancake-table-not-opposite
+statement:
+  - text: Six friends eat pancakes at a round table. The picture shows where Lila sits. Cem, Hoa, Paulo, Rae and Tom have the other five seats. Going clockwise, Paulo sits right after Cem. Hoa sits next to Paulo. Hoa does not sit next to Lila. Paulo does not sit opposite Lila. Who sits at the question mark?
+  - picture: pictures/ordering-pancake-table-not-opposite.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Lila, a girl; an empty seat; a question mark; an empty seat; an empty seat; an empty seat."
+    width: 234
+    height: 280
+givens:
+  - Going clockwise, Paulo sits right after Cem
+  - Hoa sits next to Paulo
+  - Hoa does not sit next to Lila
+  - Paulo does not sit opposite Lila
+unknown: The friend who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Paulo
+          - Cem
+          - Hoa
+          - Rae
+          - It cannot be told
+        check:
+          kind: choice
+          key: Paulo
+          trap_values:
+            - value: Cem
+              trap: ignored-condition
+              text: Who sits opposite Lila then?
+            - value: Hoa
+              trap: one-clue-only
+              text: Where must Cem sit then? Is it free?
+            - value: Rae
+              trap: half-checked
+              text: Look at the seats next to Lila.
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Rae and Tom may swap. Who else may?
+    simpler_case: A bear, a cat, a duck and a robot sit round a toy table, one at each side. Going clockwise, the cat sits right after the bear. The cat does not sit opposite the duck. Which toy sits right after the cat, going clockwise?
+leading_question: Which two friends sit next to Paulo?
+techniques:
+  - chain
+  - suppose-and-check
+leak_phrases:
+  - Paulo sits at the question mark
+  - Paulo has seat 3
+  - the question mark is Paulo
+solution:
+  - text: Number the seats clockwise, with Lila in seat 1. The question mark is at seat 3. Paulo sits right after Cem, and Hoa sits next to Paulo on his other side. So Cem, Paulo and Hoa sit in this order, going clockwise. They have seats 2, 3 and 4, or seats 3, 4 and 5, or seats 4, 5 and 6. Suppose they have seats 4, 5 and 6. Then Hoa sits next to Lila, and that cannot be. Suppose they have seats 3, 4 and 5. Then Paulo has seat 4, opposite Lila, and that cannot be. So they have seats 2, 3 and 4. Rae and Tom take the last two seats, and the picture shows one way. Paulo sits at the question mark.
+  - picture: pictures/ordering-pancake-table-not-opposite-solution.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Lila, a girl; Cem, a boy; Paulo, a boy; Hoa, a girl; Rae, a girl; Tom, a boy."
+    width: 311
+    height: 302
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 3

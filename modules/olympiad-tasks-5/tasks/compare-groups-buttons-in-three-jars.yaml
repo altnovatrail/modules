@@ -1,0 +1,56 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/compare-groups.reference.json:
+# edit the source and build again, never this file.
+id: compare-groups-buttons-in-three-jars
+statement:
+  - text: Tala keeps her buttons in three jars. First she moves 8 buttons from jar A to jar B. Then she moves 6 buttons from jar B to jar C. The picture shows the jars after that. How many buttons were in jar B at first?
+  - picture: pictures/compare-groups-buttons-in-three-jars.png
+    alt: "3 groups in 2 lines, one under another. Line 1 from the top, from left to right: jar A with 15 buttons; jar B with 15 buttons. Line 2 from the top, from left to right: jar C with 15 buttons."
+    width: 530
+    height: 406
+givens:
+  - First 8 buttons go from jar A to jar B.
+  - Then 6 buttons go from jar B to jar C.
+unknown: How many buttons were in jar B before both moves.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "13"
+          units:
+            - button
+            - buttons
+          trap_values:
+            - value: "7"
+              trap: one-side-undone
+              text: Jar B also gave some buttons away.
+            - value: "17"
+              trap: reversed-relation
+              text: Undo the moves, do not make them again.
+            - value: "21"
+              trap: stopped-early
+              text: There is one more move to undo.
+            - value: "23"
+              trap: answered-other-question
+              text: That is how many jar A had.
+    simpler_case: Arjun has a red bag, a blue bag and a green bag. He moves 3 marbles from the red bag to the blue bag. Then he moves 1 marble from the blue bag to the green bag. Now the blue bag holds 6 marbles. How many marbles were in the blue bag at first?
+leading_question: Which of the two moves changed the number of buttons in jar B?
+techniques:
+  - work-backwards
+  - log-moves
+leak_phrases:
+  - "13 buttons"
+  - thirteen
+solution:
+  - text: "Count the buttons in jar B in the picture: there are 15. Now undo the moves, the last one first. In the last move jar B gave 6 buttons to jar C. Before it jar B had 15 + 6 = 21 buttons. In the first move jar B got 8 buttons from jar A. Before it jar B had 21 − 8 = 13 buttons. Check: 13 + 8 = 21, and 21 − 6 = 15. There were 13 buttons in jar B at first."
+  - picture: pictures/compare-groups-buttons-in-three-jars-solution.png
+    alt: "3 groups in 2 lines, one under another. Line 1 from the top, from left to right: jar A with 23 buttons; jar B with 13 buttons. Line 2 from the top, from left to right: jar C with 9 buttons."
+    width: 530
+    height: 542
+skills:
+  primary:
+    - compare-groups
+band: grade-5
+difficulty: 2

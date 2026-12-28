@@ -1,0 +1,55 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/tournaments.reference.json:
+# edit the source and build again, never this file.
+id: tournaments-draughts-evening-guess-the-points
+statement:
+  - text: Four teams met for a draughts evening. Each team played every other team once. A draw brought 1 point to each of the two teams, a win 3 points and a loss nothing. All the matches are over. The Blue team has left its number out of the table and lets the others guess. What is the largest number of points the Blue team can have?
+  - picture: pictures/tournaments-draughts-evening-guess-the-points.png
+    alt: "A round-robin table of four teams, White, Black, Blue and Grey: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows the points the team of its row got against the team of its column. Every cell of the games is empty. The column of points: White 5, Black 1, Blue empty and Grey 5."
+    width: 418
+    height: 234
+unknown: The largest number of points the Blue team can have.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "4"
+          units:
+            - point
+            - points
+          trap_values:
+            - value: "7"
+              trap: bound-without-example
+              text: Try to fill in a table with that.
+            - value: "5"
+              trap: one-clue-only
+              text: Look for the draws of every team.
+            - value: "9"
+              trap: one-clue-only
+              text: Use the points of the other teams too.
+            - value: "2"
+              trap: double-count
+              text: One draw belongs to two teams.
+    simpler_case: Three friends play chess, each with every other friend once. A win gives 3 points, a draw gives 1 point to each, and a loss gives nothing. The first friend won one game and drew one. The second drew one game and lost one. What is the largest number of points the third friend can have?
+leading_question: What do 5 points in three matches tell you about the results of that team?
+techniques:
+  - points-of-all
+  - make-a-table
+leak_phrases:
+  - "4 points"
+  - four points
+  - at least 3 draws
+  - three draws
+solution:
+  - text: "There were 4 × 3 ÷ 2 = 6 matches. If each had a winner, they would give 6 × 3 = 18 points. Each draw gives 2 points in place of 3, so it takes 1 point off. In three matches 5 points are 3 + 1 + 1, a win and two draws. One point is 1 + 0 + 0, a draw and two losses. So White has 2 draws, Grey has 2 and Black has 1. Count them team by team: 2 + 2 + 1 = 5. One draw is counted there at most twice, once for each of its teams. So 2 draws would make 4 at most, and there are at least 3 draws. Then all the teams have at most 18 − 3 = 15 points. White, Black and Grey have 5 + 1 + 5 = 11 points, so Blue has at most 15 − 11 = 4. The picture shows that it can be: Blue beats Black (W), draws with White (D) and loses to Grey (L). The largest number is 4 points."
+  - picture: pictures/tournaments-draughts-evening-guess-the-points-solution.png
+    alt: "A round-robin table of four teams, White, Black, Blue and Grey: each team played each other team once. A win gives 3 points, a draw 1 and a loss 0. Each cell shows how the team of its row did against the team of its column: W for a win, D for a draw, L for a loss. Row White: W against Black, D against Blue and D against Grey. Row Black: L against White, L against Blue and D against Grey. Row Blue: D against White, W against Black and L against Grey. Row Grey: D against White, D against Black and W against Blue. The column of points: White 5, Black 1, Blue 4 and Grey 5."
+    width: 418
+    height: 234
+skills:
+  primary:
+    - tournaments
+band: grade-5
+difficulty: 5

@@ -1,0 +1,65 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-snow-station-marks
+statement:
+  - text: Two clocks hang in a small house in the snow. They have marks but no numbers. The yellow clock gains 1 minute in every 12 minutes. The blue clock loses 1 minute in every 6 minutes. One evening Lupe set both clocks right at the same moment and went to bed. The picture shows the clocks when she gets up, very early the next morning. At what time did she set them?
+  - picture: pictures/clocks-snow-station-marks.png
+    alt: "2 clocks in a row, each with marks but no numbers. Clock Yellow: the minute hand points at 4, the hour hand is between 5 and 6. Clock Blue: the minute hand points at 1, the hour hand is between 3 and 4."
+    width: 376
+    height: 236
+givens:
+  - The yellow clock gains 1 minute in every 12 minutes
+  - The blue clock loses 1 minute in every 6 minutes
+  - Lupe set both right in the evening
+  - The picture shows them early the next morning
+unknown: The time in the evening when both clocks were set right.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "5:35"
+          - "8:20"
+          - "9:05"
+          - "4:35"
+          - "7:35"
+        check:
+          kind: choice
+          key: "7:35"
+          trap_values:
+            - value: "5:35"
+              trap: past-twelve
+              text: Before one o'clock comes twelve o'clock.
+            - value: "8:20"
+              trap: one-mover-only
+              text: The yellow clock is not right either.
+            - value: "9:05"
+              trap: reversed-relation
+              text: The yellow clock is ahead, not behind.
+            - value: "4:35"
+              trap: now-for-then
+              text: Go back to the evening now.
+    simpler_case: "Two toy clocks were set right this afternoon, at the same moment. One gains 1 minute in every 30 minutes. The other loses 1 minute in every 20 minutes. Now they show 6:08 and 5:48. At what time were they set right?"
+leading_question: How many minutes does each clock go wrong in one whole hour?
+techniques:
+  - one-minute-together
+  - work-backwards
+leak_phrases:
+  - "7:35"
+  - "25 to 8"
+  - twenty-five to eight
+  - "9 hours"
+  - nine hours
+  - "135 minutes"
+solution:
+  - text: "An hour has 60 minutes. 60 ÷ 12 = 5, so the yellow clock gains 5 minutes each hour. 60 ÷ 6 = 10, so the blue clock loses 10 minutes each hour. They come 5 + 10 = 15 minutes further apart each hour. The yellow clock shows 5:20 and the blue clock shows 3:05. They are 2 hours 15 minutes apart, and that is 120 + 15 = 135 minutes. 135 ÷ 15 = 9, so 9 hours have gone. In 9 hours the yellow clock has gained 9 × 5 = 45 minutes, so it is really 4:35. Check: the blue clock has lost 9 × 10 = 90 minutes, and 90 minutes after 3:05 it is 4:35 too. From midnight to 4:35 it is 4 hours 35 minutes, and 4 hours 25 minutes of the 9 hours are left. 4 hours 25 minutes before midnight it was 7:35. Lupe set the clocks at 7:35 in the evening."
+  - picture: pictures/clocks-snow-station-marks-solution.png
+    alt: "4 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Start: the minute hand points at 7, the hour hand is between 7 and 8. Clock Blue: the minute hand points at 1, the hour hand is between 3 and 4. Clock Real: the minute hand points at 7, the hour hand is between 4 and 5. Clock Yellow: the minute hand points at 4, the hour hand is between 5 and 6."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 5

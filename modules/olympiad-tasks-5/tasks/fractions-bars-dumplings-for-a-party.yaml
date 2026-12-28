@@ -1,0 +1,73 @@
+# A task of On your own of the lesson fractions, written by hand on the widget kind bars. It is no
+# twin of a task of the topic, for none of them lies on a bar cut one time after another; its story
+# and its numbers are its own: the widget draws all the dumplings as one bar, two fifths taken and
+# the rest cut in four, 2/5 and the 99 over their parts and the "?" under the whole. Which part is
+# of what is the work still to do. The bar plays no move: the child draws on the sheet for their own
+# work, nothing of it is checked, and the answer is an option tapped beside the sheet. It writes no
+# key of its scene: modules' gate proves the scene by the kind solver and maps the proof to the
+# option whose option key it is.
+id: fractions-bars-dumplings-for-a-party
+statement:
+  - text: "Mei folds dumplings for a big family party. She puts 2/5 of all the dumplings in the freezer. Of the dumplings that are left, she cooks 3/4 at once. She cooks 99 dumplings. How many dumplings does Mei fold?"
+givens:
+  - "2/5 of all the dumplings go in the freezer"
+  - Mei cooks 3/4 of the dumplings that are left
+  - she cooks 99 dumplings
+unknown: How many dumplings Mei folds.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    strips:
+      bars:
+        - {id: dumplings, label: All the dumplings, into: [{parts: 5, taken: 2}, {parts: 4, taken: 3}]}
+      braces:
+        - {taken: dumplings, cut: 1, number: share}
+        - {taken: dumplings, cut: 2, number: 99}
+        - {over: dumplings, number: "?"}
+    goal: {value: {}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["88", "330", "132", "220", "165"]
+        check:
+          kind: choice
+          key: "220"
+          option_keys:
+            - {option: "88", key: 88}
+            - {option: "330", key: 330}
+            - {option: "132", key: 132}
+            - {option: "220", key: 220}
+            - {option: "165", key: 165}
+          trap_values:
+            - value: "88"
+              trap: stopped-early
+              text: These are only the dumplings in the freezer.
+            - value: "330"
+              trap: went-for-stayed
+              text: What part does not go in the freezer?
+            - value: "132"
+              trap: rest-taken-as-whole
+              text: The dumplings in the freezer count too.
+            - value: "165"
+              trap: skipped-a-step
+              text: Does Mei cook all the dumplings left?
+    simpler_case: "Pedro bakes rolls. He puts 1/3 of all the rolls in a basket. Of the rolls that are left, he butters 1/2. He butters 6 rolls. How many rolls does Pedro bake?"
+leading_question: Mei cooks 3/4 of which dumplings?
+techniques:
+  - work-backwards
+  - draw-bars
+  - one-first
+class: take-a-part
+leak_phrases:
+  - "220 dumplings"
+  - two hundred and twenty
+solution:
+  - text: "The 99 dumplings that Mei cooks are 3/4 of the dumplings left after the freezer. So 1/4 of the dumplings left is 99 ÷ 3 = 33 dumplings. All the dumplings left are 4 × 33 = 132 dumplings. 2/5 of all the dumplings go in the freezer, so these 132 dumplings are 3/5 of all. 1/5 of all the dumplings is 132 ÷ 3 = 44 dumplings. So Mei folds 5 × 44 = 220 dumplings."
+skills:
+  primary:
+    - fractions
+band: grade-5
+difficulty: 2

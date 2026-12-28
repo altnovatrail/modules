@@ -1,0 +1,60 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/largest-smallest.tasks.json:
+# edit the source and build again, never this file.
+id: largest-smallest-lanterns-for-a-garden-path
+statement:
+  - text: Gita hangs lanterns along a garden path 54 metres long. The first one hangs at the start of the path, and the last one at its end. From each lantern to the next it is 2 metres. The picture shows the three kinds of pack that the shop sells. The tags give the prices in coins. The shop never opens a pack, and Gita buys no lantern too many. What is the smallest number of coins that she can pay?
+  - picture: pictures/largest-smallest-lanterns-for-a-garden-path.png
+    alt: "Goods on a shelf, each with a price tag: 2 lanterns together: price 17; 3 lanterns together: price 24; 4 lanterns together: price 35."
+    width: 478
+    height: 138
+givens:
+  - The path is 54 metres long
+  - A lantern hangs at the start and at the end
+  - From each lantern to the next it is 2 metres
+  - The shop never opens a pack
+  - Gita buys no lantern too many
+unknown: The smallest number of coins that pays for all the lanterns.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: anywhere
+        check:
+          kind: number
+          key: "226"
+          units:
+            - coin
+            - coins
+          trap_values:
+            - value: "245"
+              trap: greedy-coin
+              text: Is the largest pack really the cheapest?
+            - value: "224"
+              trap: bound-without-example
+              text: Do these packs make the right number?
+            - value: "216"
+              trap: off-by-one
+              text: Is there a lantern at both ends?
+            - value: "227"
+              trap: first-found-not-best
+              text: Can the last few lanterns cost less?
+    simpler_case: Bo needs exactly 10 ropes for his boat. A pack of two costs 7 coins, a pack of three costs 9 coins and a pack of four costs 15 coins. No pack is opened. What is the smallest number of coins that Bo can pay?
+leading_question: How many lanterns does Gita need for the whole path?
+techniques:
+  - bound-then-example
+  - list-in-order
+leak_phrases:
+  - "226 coins"
+  - eight packs of three
+  - two packs of two
+solution:
+  - text: "The path has 54 ÷ 2 = 27 gaps of 2 metres. A lantern hangs at the end of each gap, and one more hangs at the start, so Gita needs 27 + 1 = 28 lanterns. In a pack of three, one lantern costs 24 ÷ 3 = 8 coins. In the other packs, each lantern costs more. The pack of two costs 17, which is 1 more than 2 × 8 = 16. The largest pack costs 35, which is 3 more than 4 × 8 = 32. So 28 lanterns cost 28 × 8 = 224 coins or more. Can she pay 224? Only with packs of three alone, but 28 cannot be shared equally into threes. Can she pay 225? That is 1 coin more, so she buys one pack of two and all the rest in threes. But 26 lanterns are left, and they cannot be shared equally into threes. Can she pay 226? Now she may buy two packs of two. Then 24 lanterns are left, and that is eight packs of three. Check: 2 × 17 + 8 × 24 = 34 + 192 = 226. The smallest number is 226 coins."
+  - picture: pictures/largest-smallest-lanterns-for-a-garden-path-solution.png
+    alt: "Money: 8 yellow coins of 24 and 2 yellow coins of 17."
+    width: 286
+    height: 130
+skills:
+  primary:
+    - largest-smallest
+band: grade-5
+difficulty: 4

@@ -1,0 +1,65 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/clocks.tasks.json:
+# edit the source and build again, never this file.
+id: clocks-baby-elephant-milk
+statement:
+  - text: "The clock in the elephant house gains 10 minutes each hour. One morning, the keeper sets it back to 7:45 on purpose. The picture shows the real time at that moment. Later that day, there is one moment when the clock is right. Just then the baby elephant gets its milk. At what time does the baby elephant get its milk?"
+  - picture: pictures/clocks-baby-elephant-milk.png
+    alt: A clock with the numbers 1 to 12, the minute hand points at 1, the hour hand is between 9 and 10.
+    width: 196
+    height: 202
+givens:
+  - The clock gains 10 minutes each hour
+  - "The keeper sets it to 7:45 in the morning"
+  - The picture shows the real time at that moment
+  - The elephant gets its milk when the clock is right
+unknown: The time when the clock is right and the elephant gets its milk.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - "1:05"
+          - "9:05"
+          - "5:05"
+          - "7:05"
+          - "11:05"
+        check:
+          kind: choice
+          key: "5:05"
+          trap_values:
+            - value: "1:05"
+              trap: reversed-relation
+              text: Go on from the real time, not back.
+            - value: "9:05"
+              trap: now-for-then
+              text: This is when the keeper sets the clock.
+            - value: "7:05"
+              trap: past-twelve
+              text: After twelve o'clock comes one o'clock.
+            - value: "11:05"
+              trap: past-sixty
+              text: The gap is longer than an hour.
+    simpler_case: "A toy clock gains 5 minutes each hour. When it is really 2:00 in the afternoon, Rosa sets the toy clock to 1:45. At what time is the toy clock first right?"
+leading_question: Just after the keeper sets the clock, how many minutes is it behind the real time?
+techniques:
+  - one-minute-together
+  - through-the-hour
+leak_phrases:
+  - "5:05"
+  - "5 past 5"
+  - five past five
+  - "8 hours"
+  - eight hours
+  - "80 minutes"
+solution:
+  - text: "It is really 9:05 when the keeper sets the clock to 7:45. From 7:45 to 8:45 it is 1 hour, and from 8:45 to 9:05 it is 20 minutes. So the clock is 60 + 20 = 80 minutes behind the real time. It gains 10 minutes each hour, so each hour it comes 10 minutes nearer to the real time. 80 ÷ 10 = 8, so it is right after 8 hours. 3 hours after 9:05 it is 12:05, and 5 hours after that it is 5:05. The baby elephant gets its milk at 5:05 in the afternoon."
+  - picture: pictures/clocks-baby-elephant-milk-solution.png
+    alt: "3 clocks in 2 rows, read row by row, from the left, each with the numbers 1 to 12. Clock Elephant: the minute hand points at 9, the hour hand is between 7 and 8. Clock Real: the minute hand points at 1, the hour hand is between 9 and 10. Clock Milk: the minute hand points at 1, the hour hand is between 5 and 6."
+    width: 376
+    height: 454
+skills:
+  primary:
+    - clocks
+band: grade-5
+difficulty: 3

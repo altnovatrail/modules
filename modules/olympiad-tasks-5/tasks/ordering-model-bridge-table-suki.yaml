@@ -1,0 +1,63 @@
+# Written by tools/tasks/convert.ts from sources/olympiad-tasks-5/topics/ordering.tasks.json:
+# edit the source and build again, never this file.
+id: ordering-model-bridge-table-suki
+statement:
+  - text: Six friends build a model bridge at a round table. The picture shows where Yara sits. Cai, Davi, Ella, Lev and Suki have the other seats. Davi sits opposite Lev. Yara does not sit next to Davi. Suki does not sit next to Lev. Cai does not sit next to Ella. Who sits at the question mark?
+  - picture: pictures/ordering-model-bridge-table-suki.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Yara, a girl; an empty seat; an empty seat; a question mark; an empty seat; an empty seat."
+    width: 234
+    height: 280
+givens:
+  - Davi sits opposite Lev
+  - Yara does not sit next to Davi
+  - Suki does not sit next to Lev
+  - Cai does not sit next to Ella
+unknown: The friend who sits at the question mark.
+canvas:
+  kind: handwriting_sheet
+items:
+  - answer_slots:
+      - binding: choice
+        options:
+          - Cai
+          - Davi
+          - Ella
+          - It cannot be told
+          - Suki
+        check:
+          kind: choice
+          key: Suki
+          trap_values:
+            - value: Cai
+              trap: ignored-condition
+              text: Who may not sit next to Cai?
+            - value: Davi
+              trap: one-clue-only
+              text: Who sits opposite Davi?
+            - value: Ella
+              trap: half-checked
+              text: Who sits next to Ella then?
+            - value: It cannot be told
+              trap: guessed-undecided
+              text: Turn the seats the other way and compare.
+    simpler_case: Abi, Ben, Dan and Ola sit at a square table, one at each side. Ben does not sit next to Dan. Who sits opposite Abi?
+leading_question: Which two friends sit opposite each other?
+techniques:
+  - suppose-and-check
+  - start-where-one-fits
+leak_phrases:
+  - Suki sits at the question mark
+  - Suki has seat 4
+  - Suki sits opposite Yara
+  - Suki is opposite Yara
+solution:
+  - text: Number the seats clockwise, with Yara in seat 1. The question mark is at seat 4. Davi does not sit next to Yara, so he does not have seat 2 or seat 6. He does not have seat 4 either, for then Lev, opposite him, would have Yara's seat. So Davi has seat 3 or seat 5. Suppose he has seat 3. Then Lev has seat 6. Suki does not sit next to Lev, so she does not have seat 5. She has seat 2 or seat 4. In seat 2 she leaves seats 4 and 5 for Cai and Ella, side by side, and that cannot be. So Suki has seat 4. Now suppose Davi has seat 5. Then Lev has seat 2, and Suki has seat 4 or seat 6. In seat 6 she leaves seats 3 and 4 for Cai and Ella, side by side again. So Suki has seat 4 here too. The picture shows one of the ways. In all of them Suki sits at the question mark.
+  - picture: pictures/ordering-model-bridge-table-suki-solution.png
+    alt: "6 seats round a round table, the first at the top. Clockwise from the top: Yara, a girl; Cai, a boy; Davi, a boy; Suki, a girl; Ella, a girl; Lev, a boy."
+    width: 311
+    height: 302
+skills:
+  primary:
+    - ordering
+band: grade-5
+difficulty: 4
