@@ -322,6 +322,8 @@ export function wordingOf(
     const people = base.replaceAll("Dot paper", "dot paper");
     for (const [name, entry] of Object.entries(names)) {
       if (!named(people, name)) continue;
+      // Jun alone, as a box among the months, and worded as the month, is no child named Jun.
+      if (name === "Jun" && base === "Jun" && given === "Июн") continue;
       if (!says(given, stemsOf(entry.ru.nom, entry.ru.gen)))
         add(
           "translation.names",
@@ -431,8 +433,9 @@ export function wordsOf(
 // or says. Every other string of a scene is an ID, a reference or a value the kind reads, which the
 // translation keeps, so that its parts and its key stay the base's. A kind that draws words under
 // another member needs it here before its scene is translated; a letter of a node's mark, one of a
-// word written on a card, and the letters written on balance's things alike, which the kind reads by
-// their places, are words too, and any other letter names a thing.
+// word written on a card, the letters written on balance's things alike, which the kind reads by
+// their places, and the names of the boxes things are shared out among, given by place too, are words
+// as well, and any other letter names a thing.
 export const SCENE_WORDS = new Set([
   "label",
   "name",
@@ -467,7 +470,8 @@ const WORD_MAPS = new Set(["words"]);
  * SCENE_WORDS, or a member above it holds a map of words — so {words: {arrow: Front}} is a word,
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
  * node's mark, {node_marks: {"v1:h1": {letter: O}}}, or one of the letters of things alike, {alike:
- * {letters: [A, B, C]}}, and no member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
+ * {letters: [A, B, C]}}, or the name of a box things are shared out among, {spread: {boxes: [Mon,
+ * Tue]}}, and no member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
@@ -478,7 +482,8 @@ export function isSceneWord(at: readonly string[]): boolean {
     ((member !== undefined && SCENE_WORDS.has(member)) ||
       keys.some((key) => WORD_MAPS.has(key)) ||
       (member === "letter" && keys.includes("node_marks")) ||
-      (member === "letters" && keys.includes("alike")))
+      (member === "letters" && keys.includes("alike")) ||
+      (member === "boxes" && keys.includes("spread")))
   );
 }
 

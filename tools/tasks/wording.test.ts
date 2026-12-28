@@ -76,6 +76,8 @@ test("each rule finds its fault", () => {
   assert.deepEqual(rules("Two Pibs sing.", "Две зопы поют."), ["translation.names"]);
   assert.deepEqual(rules("Dot paper: two bags.", "Бумага: два мешка."), []);
   assert.deepEqual(rules("Dot has two bags.", "У Тома два мешка."), ["translation.names"]);
+  assert.deepEqual(rules("Jun", "Июн"), []);
+  assert.deepEqual(rules("Jun", "Том"), ["translation.names"]);
   assert.deepEqual(rules("Two Pibs sing.", "Два пиба поют."), []);
   assert.deepEqual(rules("Ты нашёл.", "Ты нашёл."), ["translation.gender"]);
 });
@@ -260,4 +262,6 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["things", "red", "letter"]), false, "the letter that names a thing");
   assert.equal(isSceneWord(["alike", "letters", "0"]), true, "a letter written on a thing alike");
   assert.equal(isSceneWord(["letters", "0"]), false, "letters that are no things alike");
+  assert.equal(isSceneWord(["spread", "boxes", "0"]), true, "the name of a box things go into");
+  assert.equal(isSceneWord(["boxes", "0"]), false, "boxes that no things are shared out among");
 });
