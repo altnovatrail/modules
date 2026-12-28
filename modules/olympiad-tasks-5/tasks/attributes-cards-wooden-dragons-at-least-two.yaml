@@ -1,0 +1,72 @@
+# The fourth task of On your own of the lesson attributes, written by hand on the widget kind cards,
+# the twin of the topic's task attributes-wooden-dragons-at-least-two, whose words it keeps: the
+# fewest with two signs or three, where one that lacks two of them is counted by what it lacks. The
+# pool's task hides its picture; the widget draws the circles with the numbers of the statement and
+# no "?", since four parts together are asked. The child draws with the pen for their own count,
+# which nothing checks, and taps a number beside the sheet. It writes no key of its scene: modules' gate
+# proves the scene by the kind solver and maps the proof to the option whose option key it is.
+id: attributes-cards-wooden-dragons-at-least-two
+statement:
+  - text: "Zola has carved 45 wooden dragons. 38 of them have wings, 34 have horns and 32 have a curly tail. She wants to know how many dragons have at least two of these things, so two or all three. What is the smallest possible number of such dragons?"
+givens:
+  - "There are 45 dragons."
+  - "38 dragons have wings."
+  - "34 dragons have horns."
+  - "32 dragons have a curly tail."
+unknown: "The fewest dragons that can have two or three of the things."
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: cards
+  scene_schema: 1
+  scene:
+    circles:
+      sets:
+        - {label: wings, total: 38}
+        - {label: horns, total: 34}
+        - {label: curly tail, total: 32}
+      outside: {label: "45 dragons", total: 45}
+    goal: {regions: [in-1-2, in-1-3, in-2-3, in-1-2-3], bound: least}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["27", "15", "30", "14", "29"]
+        check:
+          kind: choice
+          key: "30"
+          option_keys:
+            - {option: "27", key: 27}
+            - {option: "15", key: 15}
+            - {option: "30", key: 30}
+            - {option: "14", key: 14}
+            - {option: "29", key: 29}
+          trap_values:
+            - value: "27"
+              trap: kind-too-narrow
+              text: "Dragons with a curly tail can count too."
+            - value: "15"
+              trap: stopped-early
+              text: "Those dragons may have one thing only."
+            - value: "14"
+              trap: answered-other-question
+              text: "Dragons with exactly two things count too."
+            - value: "29"
+              trap: bound-without-example
+              text: "Can you draw it with so few dragons?"
+    simpler_case: "There are 10 paper hats. 8 of them have a bow, 7 have a feather and 8 have a button. What is the smallest possible number of hats that have at least two of these things?"
+leading_question: "Which dragons are not among those with at least two of the things?"
+techniques: [count-those-without, draw]
+class: find-by-signs
+leak_phrases:
+  - "30 dragons"
+  - "thirty dragons"
+solution:
+  - text: "Count what the dragons miss. 45 − 38 = 7 dragons have no wings, 45 − 34 = 11 have no horns, and 45 − 32 = 13 have no curly tail. That makes 7 + 11 + 13 = 31 missing things. A dragon with one of the things, or with none, misses at least two. 15 such dragons miss at least 30 things, and 16 would miss at least 32, which is too many. So there are at most 15 of them, and at least 45 − 15 = 30 dragons have two or three things. It can be just 30, as the picture shows: 8 dragons have only wings, 4 only horns and 3 only a curly tail, 1 has wings and horns, and 29 have all three things. So the smallest possible number is 30."
+  - picture: pictures/attributes-wooden-dragons-at-least-two-solution.png
+    alt: "A diagram of 3 circles in a box: a blue circle \"wings\", an orange circle \"horns\" and a purple circle \"curly tail\", overlapping so that each two share a part and all three share the middle. In \"wings\" but outside \"horns\" and \"curly tail\": the number 8. In \"horns\" but outside \"wings\" and \"curly tail\": the number 4. In \"curly tail\" but outside \"wings\" and \"horns\": the number 3. In \"wings\" and \"horns\" but outside \"curly tail\": the number 1. In \"wings\" and \"curly tail\" but outside \"horns\": the number 0. In \"horns\" and \"curly tail\" but outside \"wings\": the number 0. In all three circles: the number 29. Outside every circle, in the box: the number 0."
+    width: 381
+    height: 361
+skills:
+  primary: [attributes]
+band: grade-5
+difficulty: 5
