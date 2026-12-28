@@ -1,0 +1,77 @@
+# A task of On your own of the lesson excess-deficit, written by hand on the widget kind bars, the
+# twin of the topic's task
+# excess-deficit-squirrel-hides-nuts: the widget draws the two plans one under
+# the other, 5 nuts in a hole and the 22 left over, 9 in a hole and the 14 missing dashed, the
+# middle of each strip left out, and asks for the nuts, not the holes.
+# Its strips play no move: the child draws on the sheet for their own work, nothing of it is
+# checked, and the answer is an option tapped beside the sheet. It writes no key of its scene:
+# modules' gate proves the scene by the kind solver and maps the proof to the option whose option
+# key it is.
+id: excess-deficit-bars-squirrel-hides-nuts
+statement:
+  - text: "A squirrel wants to hide its nuts in some holes under the trees. With 5 nuts in each hole, 22 nuts are left over. With 9 nuts in each hole, 14 nuts are missing. How many nuts does the squirrel have?"
+givens:
+  - "With 5 nuts in each hole, 22 nuts are left over"
+  - "With 9 nuts in each hole, 14 nuts are missing"
+  - The holes and the nuts are the same both times
+unknown: How many nuts the squirrel has.
+canvas:
+  kind: handwriting_sheet
+widget:
+  kind: bars
+  scene_schema: 1
+  scene:
+    plans:
+      who: Holes
+      what: Nuts
+      shares:
+        - {each: 5, left: 22}
+        - {each: 9, short: 14}
+    goal: {plan: {of: what}}
+items:
+  - answer_slots:
+      - binding: choice
+        options: ["9", "32", "36", "67", "81"]
+        check:
+          kind: choice
+          key: "67"
+          option_keys:
+            - {option: "9", key: 9}
+            - {option: "32", key: 32}
+            - {option: "36", key: 36}
+            - {option: "67", key: 67}
+            - {option: "81", key: 81}
+          trap_values:
+            - value: "9"
+              trap: answered-other-question
+              text: "Those are the holes, not the nuts."
+            - value: "32"
+              trap: rest-taken-from-short
+              text: "One plan leaves some, the other needs more."
+            - value: "36"
+              trap: stopped-early
+              text: That is what all the holes gain.
+            - value: "81"
+              trap: answered-other-question
+              text: That is what the second plan would need.
+    simpler_case: "Fay sews buttons onto coats. With 3 buttons on each coat, 6 buttons are left over. With 5 buttons on each coat, 2 buttons are missing. How many buttons does Fay have?"
+leading_question: "What can you find out first, the number of holes or the number of nuts?"
+techniques:
+  - compare-two-plans
+  - draw-bars
+  - make-a-table
+class: compare-two-plans
+leak_phrases:
+  - "67 nuts"
+  - sixty-seven
+solution:
+  - text: "The holes and the nuts are the same in both plans. Going from 5 to 9, each hole gets 9 − 5 = 4 more nuts. All the holes together take the 22 nuts that were left over and 14 more that are missing: 22 + 14 = 36 nuts. So there are 36 ÷ 4 = 9 holes. In the first plan they hold 9 × 5 = 45 nuts, and 22 are left over: 45 + 22 = 67 nuts. Check the second plan: 9 × 9 = 81 and 81 − 14 = 67. The squirrel has 67 nuts."
+  - picture: pictures/excess-deficit-squirrel-hides-nuts-solution.png
+    alt: "A bar model of 2 bars, drawn to scale, one under another, each lying across from the left. The bar By five holds 5 blue equal units and a yellow part marked 22, in that order. The bar By nine is orange; it is 9 equal units. A brace above spans all of the bar By five and shows a question mark. A brace below the bars runs from the end of the bar By five to the end of the bar By nine and shows 14."
+    width: 616
+    height: 180
+skills:
+  primary:
+    - excess-deficit
+band: grade-5
+difficulty: 2

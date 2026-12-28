@@ -434,8 +434,8 @@ export function wordsOf(
 // translation keeps, so that its parts and its key stay the base's. A kind that draws words under
 // another member needs it here before its scene is translated; a letter of a node's mark, one of a
 // word written on a card, the letters written on balance's things alike, which the kind reads by
-// their places, and the names of the boxes things are shared out among, given by place too, are words
-// as well, and any other letter names a thing.
+// their places, the names of the boxes things are shared out among, given by place too, and who gets
+// and what is shared out in the plans of bars, are words as well, and any other letter names a thing.
 export const SCENE_WORDS = new Set([
   "label",
   "name",
@@ -473,7 +473,8 @@ const WORD_MAPS = new Set(["words"]);
  * and {arrow: left} and the group IDs of {same: {a: guests}} are none —, or it is the letter of a
  * node's mark, {node_marks: {"v1:h1": {letter: O}}}, or one of the letters of things alike, {alike:
  * {letters: [A, B, C]}}, or the name of a box things are shared out among, {spread: {boxes: [Mon,
- * Tue]}}, and no member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
+ * Tue]}}, or who gets or what is shared out in plans, {plans: {who: Vases, what: Flowers}}, and no
+ * member above it is one of SCENE_IDS, nor is it one of SCENE_VALUES.
  */
 export function isSceneWord(at: readonly string[]): boolean {
   const keys = at.filter((key) => !/^\d+$/.test(key));
@@ -485,7 +486,8 @@ export function isSceneWord(at: readonly string[]): boolean {
       keys.some((key) => WORD_MAPS.has(key)) ||
       (member === "letter" && keys.includes("node_marks")) ||
       (member === "letters" && keys.includes("alike")) ||
-      (member === "boxes" && keys.includes("spread")))
+      (member === "boxes" && keys.includes("spread")) ||
+      ((member === "who" || member === "what") && keys.at(-2) === "plans"))
   );
 }
 

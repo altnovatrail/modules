@@ -267,4 +267,7 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["letters", "0"]), false, "letters that are no things alike");
   assert.equal(isSceneWord(["spread", "boxes", "0"]), true, "the name of a box things go into");
   assert.equal(isSceneWord(["boxes", "0"]), false, "boxes that no things are shared out among");
+  assert.equal(isSceneWord(["plans", "who"]), true, "who gets in two plans of bars");
+  assert.equal(isSceneWord(["plans", "what"]), true, "what two plans of bars share out");
+  assert.equal(isSceneWord(["clue", "who"]), false, "who a clue is about");
 });
