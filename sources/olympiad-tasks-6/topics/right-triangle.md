@@ -58,8 +58,8 @@ figure-counting, one counts rectangles.
 
 ## Examples
 1. **Difficulty 1, `pinwheel`.** "Four equal right triangles of wood lie round a square tile. Together they make one large square. The picture shows how long the short sides are. What is the area of the large square in square centimetres?"
-   Picture: shade — unit cm, `frame` {"rectangle": [14, 12]}, the table top; E [6, 1], F [12, 5], G [8, 11], H [2, 7], K [6, 5], L [8, 5], M [8, 7], N [6, 7]; orange regions E F K, F G L, G H M, H E N, a yellow region K L M N; lengths F to K 6, G to M 4. With the frame `polygon` the table top goes.
-   Solution picture: two triangles pushed together to a rectangle of 4 by 6, twice, and the tile.
+   Picture: shade — unit cm, `frame` {"polygon": [[4, 0], [10, 4], [6, 10], [0, 6]]}, its corners A to D; K [4, 4], L [6, 4], M [6, 6], N [4, 6]; orange regions A B K, B C L, C D M, D A N, a yellow region K L M N; lengths B to K 6, C to M 4.
+   Solution picture: shade with `sheet`, `frame` {"rectangle": [18, 4]} — two triangles pushed together to a rectangle of 6 by 4, twice, and the tile of 2 by 2.
    Answer: 52 (two triangles make a rectangle of 4 × 6 = 24, four make 48; the tile has the side 6 − 4 = 2 and covers 4; 48 + 4).
    Options: 52, 100, 48, 50, 4.
    Trap: 100 (legs-added: takes 4 + 6 for the side of the large square); 48 (stopped-early: leaves the tile out); 50 (judged-by-look: takes the large square for half of a square of 10 by 10 round it); 4 (stopped-early: gives the tile).
@@ -71,20 +71,20 @@ figure-counting, one counts rectangles.
    Trap: 21 (legs-added: adds all four pieces); 225 (square-not-undone: gives the square on the straight way); 12 (judged-by-look: takes the longer side for the straight way); 9 (stopped-early: gives how far east it is).
    Given: `{"ask": "length"}` (shade), no givens; number options.
 3. **Difficulty 3, `half-of-equilateral`.** "Lena cuts an orange wing for a paper plane out of a sheet. The wing is the triangle PQR. Its angle at Q is 150°. What is the area of the wing in square centimetres?"
-   Picture: shade — unit cm, `frame` {"rectangle": [26, 10]}, `letters` P, Q, R; P [1, 8], Q [17, 8], R round Q, radius 10, angle 30; one orange region P R Q "?"; lengths P to Q 16, Q to R 10.
+   Picture: shade — unit cm, `frame` {"rectangle": [26, 8]}, `sheet` true, `letters` P, Q, R; P [0, 6], Q [16, 6], R round Q, radius 10, angle 30; one orange region P R Q "?"; lengths P to Q 16, Q to R 10.
    Solution picture: the side PQ made longer beyond Q, the height from R dashed, and the same small triangle below the line, so that three equal sides show.
    Answer: 40 (beyond Q the side PQ makes an angle of 180° − 150° = 30° with QR; the height from R is across from 30°, so it is half of QR, 5; 16 × 5 ÷ 2).
    Options: 40, 80, 64, 160, 5.
    Trap: 80 (slanted-for-height: half of 16 × 10); 64 (wrong-side-halved: takes half of PQ for the height, 16 × 8 ÷ 2); 160 (triangle-not-halved: multiplies the two sides); 5 (stopped-early: gives the height).
    Given: `{"ask": "area"}` (shade), no givens; number options.
-4. **Difficulty 4, `area-told-twice`.** "ABCD is a yard in the form of a rectangle, and E is the middle of the side CD. A straight path runs from A to E. What is the shortest way from B to this path, in metres?"
-   Picture: shade — unit m, `frame` {"rectangle": [30, 20]}, `letters` true; E the middle of C to D, F on A to E at 18/25; line A–E, dashed line B–F; one green region A B C D; lengths A to B 30, B to C 20, A to E 25, B to F "?". The statement may say that the dashed line meets the path at a right angle. Solution picture: the triangle A B E coloured.
+4. **Difficulty 4, `area-told-twice`.** "ABCD is a yard in the form of a rectangle, and E is the middle of the side CD. A straight path of 25 m runs from A to E. What is the shortest way from B to this path, in metres?"
+   Picture: shade — unit m, `frame` {"rectangle": [30, 20]}, `letters` true; E the middle of C to D, F on A to E at 18/25; line A–E, dashed line B–F; one green region A B C D; lengths A to B 30, B to C 20, B to F "?". The 25 m stands in words, for beside the line it would read as the way from A to F. The statement may say that the dashed line meets the path at a right angle. Solution picture: the triangle A B E coloured.
    Answer: 24 (the triangle ABE stands on AB, and E lies on the side across, so its area is 30 × 20 ÷ 2 = 300; on the base AE it is 25 × h ÷ 2, so h = 600 ÷ 25).
    Options: 24, 12, 48, 20, 30.
    Trap: 12 (triangle-not-halved: writes 300 = 25 × h); 48 (triangle-not-halved: takes the whole yard for the triangle); 20 (judged-by-look: thinks B is as far from the path as from C); 30 (slanted-for-height: gives the side AB).
-   Given: `{"ask": "length"}` (shade), no givens; number options.
+   Given: `{"ask": "length"}` (shade), givens `{"known": [{"ask": "length", "of": ["A", "E"], "is": 25}]}`; number options.
 5. **Difficulty 5, `other-diagonal`.** "A flower bed is a right triangle with sides of 15 m, 20 m and 25 m. From a point P on the longest side, two straight paths run to the two short sides. They meet them at right angles, in K and L. A string is stretched from K to L. P can be anywhere on the longest side. How short can the string be, in metres?"
-   No picture. Hidden scene: shade — unit m, `frame` {"triangle": [25, 12], "apex": "9/25"}; P on C to B at 9/25, K on C to A at 9/25, L on A to B at 9/25; lines P–K, P–L, K–L; one white region A K L; lengths A to B 20, K to L "?". Solution picture: the same with the line from A to P.
+   No picture. Hidden scene: shade — unit m, `frame` {"triangle": [25, 12], "apex": "9/25"}; P on C to B at 9/25, K on C to A at 9/25, L on A to B at 9/25; lines P–K, P–L, K–L; one white region A K L; lengths A to B 20, K to L "?". Solution picture: the same with letters, the rectangle A L P K coloured, a dashed line A–P and no lengths.
    Answer: 12 (there are right angles at K, at L and in the corner A of the bed, so AKPL is a rectangle, and KL = AP; the shortest way from A to the longest side is the height; 15 × 20 = 25 × h, so h = 300 ÷ 25).
    Options: 12, 15, 6, 24, 35.
    Trap: 15 (judged-by-look: puts P in the end of the longest side, where the string lies along the short side); 6 (triangle-not-halved: writes 150 = 25 × h); 24 (triangle-not-halved: takes the whole rectangle of 15 by 20 for the bed); 35 (legs-added: adds the two short sides).
@@ -113,19 +113,24 @@ mirror picture beside it, and you see three equal sides. Is it a shortest way to
 
 ## Pictures
 - shade: a figure to scale, with points, lines, coloured regions and marked lengths. Every scene holds at least one region, white if need be, and a list of points that is not empty or is left out; at most 16 points, 10 lines, 10 regions and 8 lengths; on a phone at most seven letters, six lines and four lengths. The corners of the frame take the letters A to D, A to C for a triangle, clockwise from the top; other
-  points have other letters. O is the centre of the other frames.
+  points have other letters. O is the centre of every frame but a triangle and a polygon; in a triangle no point is named O.
+- `frame` {"polygon": [[4, 0], …]} is a shape of three to eight corners told in order round it, its least across and least down 0, lettered from A in that order: a slanted square stands alone in it. A corner takes two decimals or a part "p/q", so one at 30° is never exact there: it stands round a centre, on a sheet.
+- `sheet`: true beside a frame "rectangle" or "square" leaves the frame undrawn; its corners have no names, so A to D are free, and O is its centre. For a wing, a roof, strips, a quarter or a half circle with a rectangle in it.
 - 17 to 22 of the 30 tasks show a picture. `pinwheel` nearly always needs one. A way with turns, a ladder and example 5 are told in words.
-- A frame is always drawn. So a slanted square or a wing lies on a table top or a sheet, clearly larger than itself: a box that just fits gives the way by its corners away.
+- Any other frame is drawn. So no slanted square stands in a box that just fits, unless the frame is the task's own: it gives the way by its corners away.
+- A length has no line of its own from end to end: with a point between its ends it reads as one of its parts. Mark it where no point lies between, or say it in words and give it in `known`. In the pinwheel of example 1 no harm is done: read either way, the short sides are 6 and 4.
 - Never shown: the height that the child is to draw, the triangle with three equal sides, the other diagonal, the pieces pushed together. The solution shows them. In `three-four-five` a picture shows the turns and no right triangle.
 - A region is coloured as a whole, or so that no triangle of the solution stands out. The picture marks no angle: the statement tells 30° or 150°, and right angles where they do not belong to a rectangle.
 - The picture's words say where a point stands. In example 4 they say that F is 18/25 of the way: no harm, but no point of the key's own size is named so.
 
 ## Questions
-- `area` (shade): the region marked "?", or `of`, by index or letter; for `pinwheel` and `half-of-equilateral`. No givens; {number}. Refused without a label of size, a length or an area. Two regions never lie one over the other: the area of a whole that is cut is `shaded`.
-- `shaded` (shade): all coloured regions together, or those of `color`; for the large square of example 1. No givens; {number}.
-- `length` (shade): the length marked "?", along a line that is drawn; for the other three types. No givens; {number}. The kind writes only lengths that are whole, a fraction or such a number of roots of 3 or 2, so the numbers are chosen that the slanted side is whole. Points round a centre stand at whole 30° or, in a figure with no 30°, at 45°.
-- `perimeter` (shade): the way round a region whose sides are all whole or parts; for `other-diagonal`, the ring through the middles of a rectangle and the triangle that the line cuts off. No givens; {number}.
-- lacks frame `polygon` (shade): told in full in the idea of area; here for the slanted square of `pinwheel` and the wing of example 3, which then need no table top. The topic can be written without it.
+- `area` (shade): the region marked "?", or `of`, by index or letter; for `pinwheel` and `half-of-equilateral`. {number}. Two regions never lie one over the other: the area of a whole that is cut is `shaded`.
+- `shaded` (shade): all coloured regions together, or those of `color`; for the large square of example 1. {number}.
+- `length` (shade): the length marked "?", along a line that is drawn, or `of`, two points with or without a line between them, which answers a number alone and is refused where it holds a root; for the other three types. {number}. The kind writes only lengths that are whole, a fraction or such a number of roots of 3 or 2, so the numbers are chosen that the slanted side is whole. Points round a centre stand at whole 30° or, in a figure with no 30°, at 45°.
+- `perimeter` (shade): the way round a region whose sides are all whole or parts; for `other-diagonal`, the ring through the middles of a rectangle and the triangle that the line cuts off. {number}.
+- Givens of all four: none, or `known`, one to four facts that the statement tells in words and the picture does not write: a question of `area`, `shaded`, `perimeter`, `length` or `path-length` with its members, and `is`, a number or "p/q". A label or `known` must tell the size, else the question is refused, and so is a fact that does not hold in the figure or that tells what is asked. The slanted square of 65 with the hole
+  marked 9: `{"known": [{"ask": "shaded", "is": 65}]}`, and `area` of one triangle is 14. A rectangle AKPL of 34 m round in a quarter circle of radius 13: `{"ask": "path-length", "path": ["A", "K", "P", "L", "A"], "is": 34}`, and `perimeter` of the triangle AKL is 30.
+- The solver measures the figure as it is drawn, and does not see what the statement leaves out: without `known` it answers 14 just the same. So every number told in words alone goes into `known`.
 - What no solver proves: that the line from K to L is shortest where AP is the height, for the scene draws it there already; that the key is the same for every rectangle in the quarter circle; that an angle told in words is the one drawn. The writer proves these by hand, and checks the angle told against the one in the scene.
 
 ## Not allowed

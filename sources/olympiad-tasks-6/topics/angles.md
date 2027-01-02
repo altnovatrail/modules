@@ -60,7 +60,7 @@ point 2 right and 1 up is 1 left and 2 up, as long as the first ray and at a rig
    Given: `{"ask": "angle"}` (angles), no givens; number options.
 2. **Difficulty 2, `full-turn-outside`.** "A path round a lake is made of straight pieces. It always bends to the left, and the angle between two neighbouring pieces is always 168°. Nina walks round once, back to where she began. How many
    pieces has the path?"
-   No picture and no scene. Solution picture: angles — one bend, 168° between the pieces, the first piece made longer and 12° beside it.
+   No picture and no scene. Solution picture: angles — points A [0, 3], B [5, 3], C [9.4, 1.5], D [9, 3]; lines A–B–D, B–C; ABC 168°, and DBC 12° beside it, on the first piece made longer.
    Answer: 30 (at each bend Nina turns by 180° − 168° = 12°; once round she makes one full turn; 360 ÷ 12). Options: 12, 15, 29, 30, 60.
    Trap: 12 (stopped-early: gives the turn at one bend); 15 (wrong-angle-sum: takes half a turn for once round); 29 (missed-case: leaves out the bend at the place where she began); 60 (wrong-angle-sum: takes two full turns).
    Given: `{"ask": "first-shared", "want": "one", "of": 1}` (enumerate), givens `{"numbers": [12, 360]}`; number options.
@@ -77,8 +77,8 @@ point 2 right and 1 up is 1 left and 2 up, as long as the first ray and at a rig
    Given: `{"ask": "angle"}` (angles), no givens; number options.
 5. **Difficulty 5, `sum-of-grid-angles`.** "Noor draws four angles on squared paper. One side of each runs along a line of the paper to the right, the other side goes up. In the first angle it rises 1 square for every 2 squares to the right. In the
    second it rises 1 for every 3, and in the third 1 for every 4. In the fourth it rises 3 for every 5. How many degrees are the four angles together?"
-   No picture. Hidden scene: angles with `grid` — four corners, O1 [0, 2], O2 [4, 2], O3 [0, 7] and O4 [6, 7], from each a line 2, 3, 4 and 5 squares to the right, and a line to the point 1, 1, 1 and 3 squares above its end, A1 and B1 for the first; four marks of one arc and no label.
-   Solution picture: angles with `grid` — the first angle above a line and the second under it, at one point; the same with the fourth above and the third under it; in both the third side that makes half a square.
+   No picture. Hidden scene: angles with `grid` — four corners, O1 [0, 2], O2 [4, 2], O3 [0, 7] and O4 [6, 7], from each a line 2, 3, 4 and 5 squares to the right, and a line to the point 1, 1, 1 and 3 squares above its end, A1 and B1 for the first; four marks A1–O1–B1 to A4–O4–B4, with no label.
+   Solution picture: angles with `grid` — O [0, 1] with lines to A [3, 1], B [2, 0] and C [3, 2], and K [5, 4] with lines to L [9, 4], M [10, 1] and N [9, 5]: the first angle above its line and the second under it, the fourth above and the third under it; the third sides B–C and M–N, right angles at B and N, equal OB and BC, and KN and NM.
    Answer: 90 (the first and the second carried to one point make 45°; so do the third and the fourth: from 4 right and 1 down to 5 right and 3 up it is 1 right and 4 up, as long as the third ray and at a right angle to it; 45 + 45). Options: 45, 75, 80, 90, 135.
    Trap: 45 (stopped-early: gives one pair); 75 (judged-by-look: adds four angles guessed from a drawing); 80 (judged-by-look: the same with others); 135 (wrong-angle-sum: takes the right angle of one half square for the angle at the point, 90 + 45).
    Given: `{"ask": "sum"}` (angles with `grid`), no givens; number options.
@@ -106,25 +106,24 @@ full turn, always. If two angles will not be found, perhaps only their sum is ne
 half a square. The drawing helps you to see, but it proves nothing.
 
 ## Pictures
-- angles: a figure of straight lines through lettered points with sizes, arcs, strokes for equal sides and one "?". Three to five letters beside the "?" on a phone, at most six lines and seven marks. The kind takes 20 points, 12 lines, 12 marks and three groups of equal sides; a label has seven
-  characters at most, "x+20°" among them. It draws an angle within 10° of its size, so the picture never decides, and points stand apart: an angle of less than 15° cannot be marked.
+- angles: a figure of straight lines through lettered points with sizes, arcs, strokes for equal sides and one "?". On a phone three to six letters beside the "?", at most six lines and seven marks; a walk round five corners may have ten letters. The kind takes 20 points, 12 lines, 12 marks and three groups of equal sides; a label has seven
+  characters at most, "x+20°" among them. It draws an angle within 10° of its size, so the picture never decides, and points stand apart: an angle of less than 15° cannot be marked, on squared paper one of less than 7°.
 - 14 to 19 of the 30 tasks show a picture: nearly all of `outer-angle` and `angle-under-a-letter`, half of `half-of-the-sum` and of `sum-of-grid-angles`, one or two of `full-turn-outside`, where the turns stand outside on sides made longer.
 - No picture shows the outer angle as the sum, a letter x that the child is to choose, two grid angles at one point, or the third side of the half square. All of these are the solution's.
-- On squared paper at most 14 squares in a row, and 8 above one another: the squares must be countable on a phone.
-- A point with a small letter as its name is not lettered in the picture: so stand the ends of sides made longer.
+- On squared paper the kind takes 16 squares across and 12 down; for a phone at most 14 and 8, so that they can be counted. The paper begins at 0, 0 and ends at the farthest point, or a square past it in a direction in which no point stands at 0: let the figure begin at the edge.
+- A point with a small letter as its name is not lettered in the picture: so stands the end of a line that no mark names. The three points of a mark are lettered, so the end of a side made longer has a capital where the turn beside it is marked.
 
 ## Questions
-- `angle` (angles): the size of the angle marked "?", or of `at`, three lettered points with the corner in the middle; for `outer-angle`, `half-of-the-sum`, `angle-under-a-letter` and the drawn walk of `full-turn-outside`. Reads every line, shape, mark and equal side; no givens; {number}. Not proved where the marks leave it open. A "?"
-  in a scene must be settled, and its answer is below 180°.
+- `angle` (angles): the size of the angle marked "?", or of `at`, three lettered points with the corner in the middle; for `outer-angle`, `half-of-the-sum`, `angle-under-a-letter` and the drawn walk of `full-turn-outside`. Reads every line, shape, mark, equal and parallel side; no givens; {number}. Not proved where the marks leave it open. A "?"
+  in a scene must be settled, and its answer is below 180°; `at` goes with a scene that has no "?", which would stay unread. The letters of a solution's picture must be settled too: keep the size that settles them.
 - `letter` (angles): the size of the letter `of` of the labels, as "x"; for difficulties 1 and 2 of `angle-under-a-letter`, where the picture has the letter. {number}.
 - `sum` (angles): the marks with arcs and no label together, two or more, with `arcs` only those with so many; for the five tips of a star and for `sum-of-grid-angles`. {number}.
 - `first-shared` (enumerate), `want` "one", `of` 1: how many equal turns make whole turns; givens `numbers`, the turn and 360. 12 and 360 give 30; 144 and 360 give 5, the star. Reads no scene. The writer takes the inner angle from 180° himself; the solver does not prove that.
 - `most-count` (enumerate): the most corners of less than 90°: givens `sum` 360 and `from` 91, the least whole turn of such a corner, give 3; for less than 120°, `from` 61 gives 5. Reads no scene. It counts different whole numbers, so it serves these two bounds and no narrower turn: under 150° it gives 10 where 11 is right. The statement says that the path
   always bends to the same side; that such a path exists, the solution says in words.
-- lacks member `grid` (angles): `grid: true` draws squared paper behind the figure, a square a unit. Every point then stands at whole coordinates, 0 to 16 across and 0 to 10 down; the angles follow from the points, and no mark or label with a size is needed. A label with a size, a letter, `parallel` and `arcs` above 1 are refused beside it; `right`, `equal`, one arc and "?" stand, and are
-  held to the points exactly. Now an angle under 15° is refused as too thin to mark; with `grid` one from 7° up is marked, its arc farther out, for 1 in 4, 1 in 5 and 1 in 7 are 14°, 11° and 8°. `angle` and `sum` are then worked with whole numbers: each angle is a pair of whole steps, the sum turns one after the other, and the answer is given where it is a whole multiple of 45°, {number}; else the question is refused, for it has no name a child can find. The rays 2 right and 1 up, 3 right and 1 up: 45. Example 5: 90. The rays 1 right and 2 up, 1 right and 3 up: 135. The words say each point by its
-  steps from the corner of its angle, and a point of no marked angle by its squares from the left and from the top of the paper.
-- lacks Russian (angles): the kind has no words in Russian, and the gates refuse each of its scenes for the translation; all the members above and the new ones need them.
+- `angle` and `sum` on squared paper, the member `grid`: `true`, a square a unit. Every point stands at whole coordinates, and the angles follow from the points, so no mark has a size. A label but "?", `parallel`, `lengths`, `arcs` above 1 and a regular shape but a square are refused beside it; `right`, `equal`, one arc and "?" stand, and are held to the points exactly. The arc
+  of a narrow angle stands farther out: 1 in 4, 1 in 5 and 1 in 7 are 14°, 11° and 8°. The answer is worked in whole numbers and given where it is a whole multiple of 45°, {number}; else the question is refused, for it has no name a child can find. A lettered point on no line is a fact nobody reads, and the task is refused. The rays 2 right and 1 up, 3 right and 1 up: 45. Example 5: 90.
+  The rays 1 right and 2 up, 1 right and 3 up: 135. The words say the ends of each marked angle by their steps from its corner, and every other point by its squares from the left and from the top edge of the paper.
 - What no solver proves: that the path bends one way only, and that the half square lies on the squares.
 
 ## Not allowed
