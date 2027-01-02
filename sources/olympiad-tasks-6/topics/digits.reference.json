@@ -1,0 +1,598 @@
+[
+  {
+    "id": "digits-01-points-of-a-card",
+    "topic": "digits",
+    "difficulty": 1,
+    "type": "digits-with-weights",
+    "statement": "Zuri plays a game with number cards. A card brings as many points as the number on it. Then each digit of the number brings its own points too. So a card with 35 brings 35 + 3 + 5 points. Zuri takes a card with a two-digit number, and it brings her 82 points. What number is on her card?",
+    "scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "AB",
+        "A",
+        "B"
+      ],
+      "result": "82"
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "number",
+      "row": 0
+    },
+    "facts": [
+      "The card has a two-digit number.",
+      "The number and its two digits are added.",
+      "The card brings 82 points."
+    ],
+    "options": [
+      {
+        "number": 76
+      },
+      {
+        "number": 72
+      },
+      {
+        "number": 66
+      },
+      {
+        "number": 68
+      },
+      {
+        "number": 75
+      }
+    ],
+    "key": 3,
+    "traps": [
+      {
+        "trap": "place-counted-once",
+        "text": "Does the first digit bring extra points too?"
+      },
+      {
+        "trap": "digit-for-value",
+        "text": "Add the card's digits, not the total's."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is what one digit brings in all."
+      },
+      null,
+      {
+        "trap": "place-counted-once",
+        "text": "Does the last digit bring extra points too?"
+      }
+    ],
+    "solution": "Look at what each digit brings. The first digit brings its tens and then itself once more, so it counts 10 + 1 = 11 times. The last digit brings its ones and then itself once more, so it counts 2 times. Together that is 82. Begin with the first digit, for it counts the most. If it is 7, it brings 77, and 5 points are left. But two equal digits never make 5. If it is 5, it brings 55, and 27 points are left. That is too much, for two nines make only 18. A smaller first digit leaves even more, and 8 × 11 = 88 is too much. So the first digit is 6. It brings 66, and 82 − 66 = 16 points are left. They are 2 × 8, so the last digit is 8. The number is 68. Check: 68 + 6 + 8 = 82.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "68",
+        "6",
+        "8"
+      ],
+      "result": "82",
+      "carries": "2."
+    },
+    "unknown": "The number on Zuri's card.",
+    "leading_question": "Which points of a card come from its first digit?",
+    "simpler_case": "Bruno's parcel has a two-digit number. The number, its first digit and its last digit make 24 together. What is the number on the parcel?",
+    "techniques": [
+      "add-the-worth",
+      "try"
+    ],
+    "leak_phrases": [
+      "68",
+      "sixty-eight",
+      "6 and 8"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "627693bfe7a39ac5bff818887c6d2f9fa6892fa372595b989e4881a44100aff4",
+      "idea": "79f4802f02f31d3d0ceb33ca10be9e71c3e579f24a9bfad295c19e1e9ce4f4a0",
+      "date": "2027-01-02"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "95d00c3483080f6fc64dc0505ff14aaf040fe6387017f3e3fa1c0b52d2f2c95e",
+        "note": "the simpler case's answer: 21"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "95d00c3483080f6fc64dc0505ff14aaf040fe6387017f3e3fa1c0b52d2f2c95e",
+        "note": "original; tone: ok; a number plus its own digits is a common type; the card game and the total 82 are its own, apart from the idea's locker and the catalogue's year of birth"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "95d00c3483080f6fc64dc0505ff14aaf040fe6387017f3e3fa1c0b52d2f2c95e",
+        "note": "chose D, the key is D: A number with tens a and ones b brings 11a + 2b = 82; the ones must be 8 and the tens 6: 68 + 6 + 8 = 82, and no other two-digit number fits.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "digits-07-hand-over-a-magnet",
+    "topic": "digits",
+    "difficulty": 2,
+    "type": "weight-of-place",
+    "statement": "Amara puts four digit magnets, 3, 5, 7 and 8, in a row on the fridge. She may choose any order. Her brother hides the last magnet with his hand and reads the number that the other three make. Then he hides only the first magnet and reads a three-digit number again. He adds his two numbers. What is the smallest sum he can get?",
+    "show_picture": false,
+    "question": {
+      "ask": "best-of-places",
+      "which": "least"
+    },
+    "givens": {
+      "digits": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "numbers": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ]
+    },
+    "facts": [
+      "The magnets are 3, 5, 7 and 8, in any order.",
+      "The first number is made by the first three magnets.",
+      "The second number is made by the last three magnets.",
+      "The two numbers are added."
+    ],
+    "options": [
+      {
+        "number": 935
+      },
+      {
+        "number": 537
+      },
+      {
+        "number": 1093
+      },
+      {
+        "number": 905
+      },
+      {
+        "number": 915
+      }
+    ],
+    "key": 4,
+    "traps": [
+      {
+        "trap": "place-counted-once",
+        "text": "Does the first place really bring the most?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is only one of the two numbers."
+      },
+      {
+        "trap": "place-counted-once",
+        "text": "The front magnet brings hundreds too."
+      },
+      {
+        "trap": "missed-carry",
+        "text": "Add the ones again. What is carried?"
+      },
+      null
+    ],
+    "solution": "Count what each place brings to the sum. The first magnet is read once, as hundreds, so it counts 100 times. The second is read as tens and then as hundreds: 10 + 100 = 110. The third is read as ones and then as tens: 1 + 10 = 11. The last is read once, as ones, so it counts once. The sum is small when the small digits stand where a digit counts most. So 3 goes to the second place and 5 to the first. Then 7 goes to the third place and 8 to the last. The row is 5, 3, 7, 8, and 537 + 378 = 915. If a larger digit stood on a place that counts more, changing these two round would make the sum smaller. So no order is better, and the smallest sum is 915.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "537",
+        "378"
+      ],
+      "result": "915",
+      "carries": "11."
+    },
+    "unknown": "The smallest sum of the two numbers.",
+    "leading_question": "Does her brother read each of the four magnets equally often?",
+    "simpler_case": "Leo lays three tiles with the digits 2, 4 and 9 in a row. He reads the first two tiles as one number and the last two tiles as another. Then he adds the two numbers. What is the smallest sum he can get?",
+    "techniques": [
+      "add-the-worth",
+      "first-place-first"
+    ],
+    "leak_phrases": [
+      "915",
+      "nine hundred and fifteen",
+      "537 + 378"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "627693bfe7a39ac5bff818887c6d2f9fa6892fa372595b989e4881a44100aff4",
+      "idea": "79f4802f02f31d3d0ceb33ca10be9e71c3e579f24a9bfad295c19e1e9ce4f4a0",
+      "date": "2027-01-02"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "02fd78a16c82b0f6748b1bc89189d82b48c5a958bd5e4d8d9bf2548a51b7a875",
+        "note": "the simpler case's answer: 71"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "02fd78a16c82b0f6748b1bc89189d82b48c5a958bd5e4d8d9bf2548a51b7a875",
+        "note": "original; tone: ok; overlapping numbers of a row are a common type; two numbers of three digits, the smallest sum and the hand over a magnet are its own, apart from the catalogue's five digits read two by two and the idea's toy printer"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "02fd78a16c82b0f6748b1bc89189d82b48c5a958bd5e4d8d9bf2548a51b7a875",
+        "note": "chose E, the key is E: For the row a b c d the sum is 100a + 110b + 11c + d, so the second magnet weighs most: b=3, a=5, c=7, d=8 gives 537 + 378 = 915. Starting with 3 gives 357 + 578 = 935, which is more.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "digits-13-code-wheel-sum",
+    "topic": "digits",
+    "difficulty": 3,
+    "type": "carry-in-front",
+    "statement": "Kofi has a code wheel that turns digits into letters. The same digit always becomes the same letter, and different digits become different letters. He writes down a correct sum and turns all its digits into letters. No number in it begins with 0. What number does DB stand for?",
+    "scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "ABC",
+        "DB"
+      ],
+      "result": "CECA"
+    },
+    "show_picture": true,
+    "question": {
+      "ask": "number",
+      "row": 1
+    },
+    "options": [
+      {
+        "number": 38
+      },
+      {
+        "number": 28
+      },
+      {
+        "number": 10
+      },
+      {
+        "number": 47
+      },
+      {
+        "number": 48
+      }
+    ],
+    "key": 0,
+    "traps": [
+      null,
+      {
+        "trap": "missed-carry",
+        "text": "Look at what the tens column makes."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is only how the sum begins."
+      },
+      {
+        "trap": "letter-two-ways",
+        "text": "Is A the same digit in both places?"
+      },
+      {
+        "trap": "letter-two-ways",
+        "text": "Is B the same digit in both numbers?"
+      }
+    ],
+    "solution": "ABC is less than 1000 and DB is less than 100, so the sum is less than 1100. It has four digits, so it begins with 1, and C is 1. This 1 in front can only come from a carry. In the hundreds A stands alone, so A must be 9, with 1 carried from the tens. 9 + 1 = 10, so E is 0. Now look at the ones: B + 1 must end in 9, so B is 8, and nothing is carried. In the tens, 8 + D must end in 1, for C is 1, and it must be 10 or more. So 8 + D = 11, and D is 3. Check: 981 + 38 = 1019. DB stands for 38.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "981",
+        "38"
+      ],
+      "result": "1019",
+      "carries": "11.."
+    },
+    "unknown": "The number DB stands for.",
+    "leading_question": "Why does the sum have one digit more than the number ABC?",
+    "simpler_case": "Ella hides a sum behind letters: KM + M = NPP. Each letter is one digit, different letters are different digits, and no number begins with 0. Which digit does M stand for?",
+    "techniques": [
+      "first-place-first",
+      "ones-first"
+    ],
+    "leak_phrases": [
+      "38",
+      "thirty-eight",
+      "981 + 38",
+      "D is 3"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "627693bfe7a39ac5bff818887c6d2f9fa6892fa372595b989e4881a44100aff4",
+      "idea": "79f4802f02f31d3d0ceb33ca10be9e71c3e579f24a9bfad295c19e1e9ce4f4a0",
+      "date": "2027-01-02"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "865b25e4f059eb32c1a95109fc7e1d8a2f614bdd9511429e4339ef2f20de5f81",
+        "note": "the simpler case's answer: 5"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "865b25e4f059eb32c1a95109fc7e1d8a2f614bdd9511429e4339ef2f20de5f81",
+        "note": "original; tone: ok; a letter sum of its own, ABC + DB = CECA with one filling, 981 + 38 = 1019; not the idea's ABB + CBB, nor the catalogue's word sum, nor a letter sum of grades 3 to 5"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "865b25e4f059eb32c1a95109fc7e1d8a2f614bdd9511429e4339ef2f20de5f81",
+        "note": "chose A, the key is A: The sum has four digits, so C=1, A=9, E=0. Units: 1+B=9, so B=8. Tens: 8+D ends in 1, so D=3. Check: 981 + 38 = 1019.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "digits-24-one-key-too-many",
+    "topic": "digits",
+    "difficulty": 4,
+    "type": "block-as-one-letter",
+    "statement": "Ines and Lola both want to type the same three-digit number. But each girl presses one key too many. Ines types an extra 1 before the number, and Lola types an extra 6 after it. So each of them gets a four-digit number. Lola's number is 78 more than twice Ines's number. What is the sum of the three digits of the right number?",
+    "scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "1ABC",
+        "1ABC",
+        "78"
+      ],
+      "result": "ABC6"
+    },
+    "show_picture": false,
+    "question": {
+      "ask": "hidden-sum",
+      "of": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    "facts": [
+      "The right number has three digits.",
+      "Ines's number has an extra 1 in front.",
+      "Lola's number has an extra 6 at the end.",
+      "Lola's number is 78 more than twice Ines's number."
+    ],
+    "options": [
+      {
+        "number": 8
+      },
+      {
+        "number": 16
+      },
+      {
+        "number": 17
+      },
+      {
+        "number": 7
+      },
+      {
+        "number": 22
+      }
+    ],
+    "key": 1,
+    "traps": [
+      {
+        "trap": "place-counted-once",
+        "text": "Ines's number is taken twice, its front too."
+      },
+      null,
+      {
+        "trap": "stopped-early",
+        "text": "The extra key of Ines does not count."
+      },
+      {
+        "trap": "digit-for-value",
+        "text": "What is the front digit worth there?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "The extra key of Lola does not count."
+      }
+    ],
+    "solution": "The three digits always stand together, so call the right number x. In Ines's number the 1 stands in front of three digits, so it is worth 1000, and her number is 1000 + x. Lola's 6 moves x one place to the left, so her number is 10 × x + 6. Twice Ines's number is 2000 + 2 × x, and 78 more is 2078 + 2 × x. So 10 × x + 6 is the same as 2078 + 2 × x. Take 6 and 2 × x away from both: 8 × x = 2072. So x = 2072 ÷ 8 = 259. Check: 2 × 1259 = 2518, and 2518 + 78 = 2596. The sum of the three digits is 2 + 5 + 9 = 16.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "1259",
+        "1259",
+        "78"
+      ],
+      "result": "2596",
+      "carries": "12."
+    },
+    "unknown": "The sum of the three digits of the right number.",
+    "leading_question": "Which digits stand side by side in both typed numbers?",
+    "simpler_case": "Tom has a two-digit number on a ticket. He writes a 3 after it, and the new number is 219 larger than the old one. What was the number on the ticket?",
+    "techniques": [
+      "name-the-block"
+    ],
+    "leak_phrases": [
+      "259",
+      "sixteen",
+      "2 + 5 + 9"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "627693bfe7a39ac5bff818887c6d2f9fa6892fa372595b989e4881a44100aff4",
+      "idea": "79f4802f02f31d3d0ceb33ca10be9e71c3e579f24a9bfad295c19e1e9ce4f4a0",
+      "date": "2027-01-02"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "db6e5600fe8f48e38eff35b85b3cc118e8428727adc829b4870938657fa63906",
+        "note": "the simpler case's answer: 24"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "db6e5600fe8f48e38eff35b85b3cc118e8428727adc829b4870938657fa63906",
+        "note": "original; tone: ok; a digit written before and a digit written after a block is a common type; two different digits, twice and 78 more, and the slip in typing are its own"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "db6e5600fe8f48e38eff35b85b3cc118e8428727adc829b4870938657fa63906",
+        "note": "chose B, the key is B: With n the right number, 10n + 6 = 2(1000 + n) + 78, so 8n = 2072 and n = 259; 2 + 5 + 9 = 16.; reading: ok"
+      }
+    }
+  },
+  {
+    "id": "digits-30-stamp-with-loose-digits",
+    "topic": "digits",
+    "difficulty": 5,
+    "type": "digits-keep-remainder-nine",
+    "statement": "Hana's rubber stamp prints a number with four digits, but the digits are loose. Every morning she puts the same digits back in a new order and prints the new number. She does this on Monday, Tuesday, Wednesday and Thursday. Then she adds up all her numbers and gets 21 590. She remembers that the stamp has the digits 3, 5 and 8. What is its other digit?",
+    "show_picture": false,
+    "question": {
+      "ask": "which-digit"
+    },
+    "givens": {
+      "number": "64????",
+      "keep": [
+        {
+          "leaves": {
+            "by": 9,
+            "left": 8
+          }
+        }
+      ]
+    },
+    "facts": [
+      "The stamp prints a number with four digits.",
+      "Every morning the same digits stand in a new order.",
+      "The numbers of the four mornings add up to 21 590.",
+      "Three of the digits are 3, 5 and 8."
+    ],
+    "options": [
+      {
+        "number": 1
+      },
+      {
+        "number": 8
+      },
+      {
+        "number": 4
+      },
+      {
+        "number": 2
+      },
+      {
+        "number": 7
+      }
+    ],
+    "key": 2,
+    "traps": [
+      {
+        "trap": "place-counted-once",
+        "text": "How many times does each digit get printed?"
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That is what the total leaves by nine."
+      },
+      null,
+      {
+        "trap": "order-changes-rest",
+        "text": "The order does not change the remainder."
+      },
+      {
+        "trap": "stopped-early",
+        "text": "That comes from all four mornings together."
+      }
+    ],
+    "solution": "Share by nine and look at what is left over. 10, 100 and 1000 each leave 1, so a number leaves the same as the sum of its digits. The order of the digits does not matter. The three digits we know add up to 3 + 5 + 8 = 16. In four numbers they give 4 × 16 = 64, which leaves 1. The total 21 590 has the digit sum 2 + 1 + 5 + 9 + 0 = 17, which leaves 8. So four times the other digit must leave 8 − 1 = 7. Try the digits: 4 × 4 = 16 leaves 7. Four times 0, 1, 2 and 3 leaves 0, 4, 8 and 3. Four times 5, 6, 7, 8 and 9 leaves 2, 6, 1, 5 and 0. So only 4 fits. It can really be so: 5834 + 3845 + 8453 + 3458 = 21 590. The other digit is 4.",
+    "solution_scene": {
+      "kind": "column",
+      "operator": "+",
+      "operands": [
+        "5834",
+        "3845",
+        "8453",
+        "3458"
+      ],
+      "result": "21590",
+      "carries": "212."
+    },
+    "unknown": "The other digit on Hana's stamp.",
+    "leading_question": "What is the same about the four numbers, whatever the order of their digits?",
+    "simpler_case": "Theo lays three digit cards in a row, but he does not tell the order. Two of the cards are 2 and 5. When his number is shared by nine, 1 is left over. What is the third card?",
+    "techniques": [
+      "add-the-digits",
+      "try"
+    ],
+    "leak_phrases": [
+      "other digit is 4",
+      "digit is four",
+      "5834",
+      "the digit 4"
+    ],
+    "made": {
+      "agent": "claude-opus-5-6",
+      "prompt": "627693bfe7a39ac5bff818887c6d2f9fa6892fa372595b989e4881a44100aff4",
+      "idea": "79f4802f02f31d3d0ceb33ca10be9e71c3e579f24a9bfad295c19e1e9ce4f4a0",
+      "date": "2027-01-02"
+    },
+    "gates": {
+      "help": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "a4438d3796a7ce41206a3f7a095c556362ff8321d56b99b8a892694397ef65de",
+        "note": "the simpler case's answer: 3"
+      },
+      "originality": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "a4438d3796a7ce41206a3f7a095c556362ff8321d56b99b8a892694397ef65de",
+        "note": "original; tone: ok; shares with the idea's example the sum of four rows of the same digits, but asks for a digit of the rows, counted four times, not for one of the sum"
+      },
+      "blind": {
+        "passed": true,
+        "agent": "claude-opus-5-6",
+        "date": "2027-01-02",
+        "digest": "a4438d3796a7ce41206a3f7a095c556362ff8321d56b99b8a892694397ef65de",
+        "note": "chose C, the key is C: Every print leaves the same remainder by 9 as its digit sum 16 + x, so 4(16 + x) leaves 8 like 21 590; only x = 4 does, and 5834 + 5438 + 5483 + 4835 = 21 590 shows it can be.; reading: ok"
+      }
+    }
+  }
+]
