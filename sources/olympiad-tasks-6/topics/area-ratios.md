@@ -6,7 +6,7 @@ types: [carry-the-areas, share-of-both-sides, areas-across, scale-area, small-co
 kinds: [shade]
 picture: 55
 solver: shade
-questions: [area, fraction, length, scaled]
+questions: [area, shaded, fraction, length, scaled]
 read_off: []
 answer: both
 ---
@@ -61,9 +61,9 @@ nobody tells. In `three-four-five`, of right-triangle, squares give the length.
    Options: 2/5, 2/3, 3/5, 1/2, 2/15, all texts.
    Trap: 2/3 (one-side-share: takes the share of AB for the part); 3/5 (one-side-share: takes the share of AC); 1/2 (judged-by-look: orange and white seem equal); 2/15 (part-to-part: multiplies what is left of the sides, 1/3 and 2/5).
    Given: `{"ask": "fraction"}` (shade), no givens.
-3. **Difficulty 3, `areas-across`.** "A patch with four corners is sewn on a flag. Two straight seams run from corner to corner and cut the patch into four triangles. The numbers are areas in square centimetres. What is the area of the pink triangle?"
-   Picture: shade — unit cm, `frame` {"rectangle": [12, 11]}, the flag; E [1, 5], F [6, 1], G [11, 5], H ["15/4", 10], P where E–G meets F–H; regions E F P yellow 8, F G P blue 12, G H P green 15, H E P pink "?"; no letters, no lengths. Solution picture: the same with 10.
-   Answer: 10 (yellow and blue have the tip F, so the seam EG is cut at the crossing as 8 : 12 = 2 : 3; pink and green have the tip H and the same two bases, so pink is 2/3 of 15; across from each other 8 × 15 = 12 × 10).
+3. **Difficulty 3, `areas-across`.** "A patch of cloth has four straight sides. Two straight seams run from corner to corner and cut the patch into four triangles. The numbers are areas in square centimetres. What is the area of the pink triangle?"
+   Picture: shade — unit cm, `frame` {"polygon": [[0, 4], [5, 0], [10, 4], ["11/4", 9]]}, P where A–C meets B–D; regions A B P yellow 8, B C P blue 12, C D P green 15, D A P pink "?"; no letters, no lengths. Solution picture: the same with 10.
+   Answer: 10 (yellow and blue have the tip B, so the seam AC is cut at the crossing as 8 : 12 = 2 : 3; pink and green have the tip D and the same two bases, so pink is 2/3 of 15; across from each other 8 × 15 = 12 × 10).
    Options: 10, 11, 12, 15, 35.
    Trap: 11 (added-for-scaled: 4 less than 15, as 8 is 4 less than 12); 12 (judged-by-look: takes the triangles across from each other for equal); 15 (judged-by-look: takes it for as large as the green one); 35 (stopped-early: adds the three).
    Given: `{"ask": "area"}` (shade), no givens; number options.
@@ -74,7 +74,7 @@ nobody tells. In `three-four-five`, of right-triangle, squares give the length.
    Trap: 120 (judged-by-look: thinks the same cheese needs the same wax); 480 (double-side-double-area: gives each small one half of the wax, 60, and takes 8 of them); 60 (double-side-double-area: takes 2 small ones in place of 8); 30 (stopped-early: gives the wax of one).
    Given: `{"ask": "scaled", "want": "area"}` (shade), givens `{"sizes": [2, 1], "amount": 120, "copies": "as-much"}`; number options.
 5. **Difficulty 5, `small-copy`.** "A field has four straight sides. Two of them are parallel, which means that they never meet, however long they are made. They are 20 m and 30 m long. Two paths run from corner to corner and cross. Through the crossing runs a straight hedge, parallel to these two sides. It goes from one edge of the field to the other. How many metres long is the hedge?"
-   No picture. Hidden scene: shade — unit m, `frame` {"rectangle": [30, 15]}; E on A to B at 4/30, F on A to B at 24/30, G on E to D at 2/5, H on F to C at 2/5; lines E–C, F–D, G–H; one white region E F C D; lengths E to F 20, D to C 30, G to H "?". Solution picture: the two triangles at the crossing in two colours, and the left half of the hedge.
+   No picture. Hidden scene: shade — unit m, `frame` {"polygon": [[3, 0], [23, 0], [30, 15], [0, 15]]}; G on A to D at 2/5, H on B to C at 2/5; lines A–C, B–D, G–H; one white region A B C D; lengths A to B 20, D to C 30, G to H "?". Solution picture: the two triangles at the crossing in two colours, and the left half of the hedge.
    Answer: 24 (the triangles on the two parallel sides are copies, as 20 : 30 = 2 : 3, so the crossing cuts each path as 2 : 3; the left half of the hedge cuts a copy off the triangle between the side of 20, the left edge and one path, and this copy is 3/5 as large in length, 12; the right half is 12 in the same way).
    Options: 24, 25, 12, 16, 26.
    Trap: 25 (judged-by-look: takes the hedge for the line half way, the middle of 20 and 30); 12 (stopped-early: gives one half of the hedge); 16 (part-to-part: takes 2/5 in place of 3/5, 8 and 8); 26 (part-to-part: takes 3/5 in place of 2/5 of the way from the side of 20, and adds 6).
@@ -101,20 +101,21 @@ Do not look for a height. Look for two triangles that stand on one line and have
 out of that. Is a whole thing made larger? Think of a square tile: it grows to the right and up, so you multiply twice, and a cube also grows in height, so three times. And where lines are parallel, look for a small triangle that has the same form as a large one.
 
 ## Pictures
-- shade: a figure to scale with lines, coloured regions, areas in the regions and ticks for equal lengths. At least one region, and a list of points that is not empty or is left out; at most 16 points, 10 lines, 10 regions, 8 lengths; on a phone at most seven letters, seven regions, four lengths. The corners of the frame take the letters A to D, or A to C for a triangle, clockwise from the top.
+- shade: a figure to scale with lines, coloured regions, areas in the regions and ticks for equal lengths. At least one region; an empty list of points, lines or lengths is refused, so leave it out; at most 16 points, 10 lines, 10 regions, 8 lengths; on a phone at most seven letters, seven regions, four lengths. The corners of the frame take the letters A to D, or A to C for a triangle, clockwise from the top.
+- A shape with unlike sides, or with two parallel ones, is the frame itself, a `polygon`: 3 to 8 corners in order round it, x to the right and y down, the least of each 0; they are A, B, C … in that order. Refused: three neighbouring corners on one line. Two figures apart, or sides made longer, may stand on a `sheet`: `"sheet": true` beside a square or rectangle as `frame`, which is then not drawn and whose corners have no names.
 - 14 to 19 of the 30 tasks show a picture. `carry-the-areas` and `areas-across` need one; `scale-area` has none in the statement, nor have the poles, the shadows and a hedge told in words.
 - The picture's words say where a point stands on its line, as "two fifths of the way". So a picture that holds the point that is asked for, as the ends of the hedge, gives the share away: such a task has no picture. In `share-of-both-sides` the points are told from the corner that is cut off, and the key is never one of the shares told.
 - Equal parts are shown by ticks or told in words, never both; thirds and fifths are told in words. It shows no length that would let the child count base by height.
 - Never shown: the line to the corner that is missing, a mesh of equal small triangles, a small figure drawn inside the large one as often as it fits.
 
 ## Questions
-- `area` (shade): the region marked "?", or `of`, by index or letter; for `carry-the-areas`, `areas-across`, and a corner whose whole is told. No givens; {number}. Refused where the picture shows no area and no length: one region has to carry its area.
-- `fraction` (shade): what part of the frame the coloured regions, those of `color` or the region `of` cover; for `share-of-both-sides` and a part of a part. No givens; {text} in lowest terms, "2/5"; five such texts, no two of one value.
-- `length` (shade): the length marked "?", along a line that is drawn; for `small-copy`. No givens; {number}. A pole A to D of 12 and one of 6 at the other end of a rectangle 15 wide, the ropes crossed: the crossing stands 4 high, and no distance is marked.
-- lacks question `scaled` (shade): two things of one form, and what goes with them. It reads no scene, and a scene is refused. Member `want`: "length", "area" or "volume", as what the amount grows. Givens: `sizes`, two different whole numbers from 1 to 1000, for the first thing and for the second; `of`, what these two are, "length" when left out, "area" or "volume"; `amount`, 1 to 10 000, what goes
-  with the first thing, 1 when left out; `copies`, how many things like the second, 1 to 1000, or "as-much", as many as the volume of the first one fills, 1 when left out. Let r be how many times longer the second is: the second size over the first, its square root where the sizes are areas, its cube root where they are volumes. The answer is the amount times r, r × r or
-  r × r × r, as `want` says, times the copies: {number}. Refused: an r that is neither a whole number nor a fraction, `as-much` where the small things do not come out whole, an answer that is no whole number or over 10 000. Example 4 gives 240. `want` "area", sizes 20 and 50, amount 40: 250. `want` "length", `of` "area", sizes 4 and 9, amount 10: 15. `want` "area", `of` "volume", sizes 8 and 27, amount 12: 27.
-- lacks frame `polygon` (shade): told in full in the idea of area; here for a shape with unlike sides at a crossing or with its sides made longer, and a field with two parallel sides. Without it the shape stands on a flag or a lawn, as example 3 does: the topic can be written so.
+- `area` (shade): the region marked "?", or `of`, by index or letter; for `carry-the-areas`, `areas-across`, and a corner whose whole is told. Givens `known`, or none; {number}. Refused where no area and no length is shown or `known`.
+- `shaded` (shade): all coloured regions together, or those of `color`; for a whole asked from one piece, every piece a region of its own, for two regions never lie one over the other. Givens as for `area`; {number}. A corner of 24 that is 2/5 of the triangle, and the rest in another colour: 60.
+- `fraction` (shade): what part of the frame the coloured regions, those of `color` or the region `of` cover; for `share-of-both-sides` and a part of a part. No givens; {text} in lowest terms, "2/5"; five such texts, no two of one value. Refused on a `sheet`.
+- `length` (shade): the length marked "?", along a line that is drawn, or how far apart the two points `of` stand, with no line between them; for `small-copy`. Givens as for `area`; {number}. A pole A to D of 12 and one of 6 at the other end of a rectangle 15 wide, the ropes crossed: the crossing stands 4 high, and no distance is marked.
+- `scaled` (shade): two things of one form, and what goes with them; for `scale-area`. It reads no scene, and a scene is refused: the picture of such a task is its solution's alone. Member `want`: "length", "area" or "volume", as what the amount grows. Givens: `sizes`, two different whole numbers from 1 to 1000, for the first thing and for the second; `of`, what these two are, "length" when left out, "area" or "volume"; `amount`, 1 to 10 000, what goes
+  with the first thing, 1 when left out; `copies`, how many things like the second, 1 to 1000, 1 when left out, or "as-much", as many as what fills the first one fills. {number}, whole, at most 10 000. Refused where how many times longer the second is comes to no fraction, and where `as-much` comes to no whole number. `want` "area", sizes 20 and 50, amount 40: 250. `want` "length", `of` "area", sizes 4 and 9, amount 10: 15. `want` "area", `of` "volume", sizes 8 and 27, amount 12: 27.
+- `known`, a given of every question but `scaled`: 1 to 4 facts told in words, as `{"ask": "area", "of": 0, "is": 60}`; `shaded` and `length` tell one too. Where no label gives the size, the first fact does; each of the others, and each one beside a label, has to hold in the figure. Refused where a fact tells what is asked.
 - What no solver proves: that an area does not depend on the form of the triangle, for the scene draws one; that a coat as thick follows the area. The writer makes sure that the numbers shown fix the answer.
 
 ## Not allowed

@@ -6,7 +6,7 @@ types: [slide-the-vertex, strip-between-parallels, sum-of-heights, two-rectangle
 kinds: [shade]
 picture: 65
 solver: shade
-questions: [area, shaded, fraction, length]
+questions: [area, shaded, fraction, length, larger-by]
 read_off: []
 answer: both
 told:
@@ -57,13 +57,13 @@ corners. Where the point is joined to the corners from the start and the shape i
 
 ## Examples
 1. **Difficulty 1, `slide-the-vertex`.** "A window is a rectangle with an upright bar EF. The lines DE and FG are parallel: they never meet, however long they are made. The triangle DEG is made of orange glass. What is the area of the orange glass in square centimetres?"
-   Picture: shade — unit cm, `frame` {"rectangle": [16, 8]}, `letters` D, E, F, G; E on A to B at 5/8, F on D to C at 5/8, G [14, "24/5"]; lines E–F, F–G; one orange region D E G "?"; lengths A to E 10, A to D 8. Solution picture: the triangle D E F coloured, an arrow's way from G to F.
+   Picture: shade — unit cm, `frame` {"rectangle": [16, 8]}, `letters` D, E, F, G; E on A to B at 5/8, F on D to C at 5/8, G [14, "24/5"]; lines E–F, F–G; one orange region D E G "?"; lengths A to E 10, A to D 8. Solution picture: the triangle D E F coloured and marked 40 in place of D E G; the line F–G stays.
    Answer: 40 (G may slide along the line to F, for the line is parallel to the side DE, so the area stays; the triangle DEF is half of the part left of the bar: 10 × 8 ÷ 2).
    Options: 40, 80, 60, 50, 20.
    Trap: 80 (triangle-not-halved: gives the whole part left of the bar); 60 (judged-by-look: takes about half of the whole window); 50 (lean-changes-area: adds something for the tip that leans over the bar); 20 (wrong-operation: halves both sides, 5 × 4).
    Given: `{"ask": "area"}` (shade), no givens; number options.
 2. **Difficulty 2, `strip-between-parallels`.** "A rectangular ribbon is cut in a zigzag from edge to edge into five triangles. The numbers are areas in square centimetres. What is the area of the last yellow triangle?"
-   Picture: shade — unit cm, `frame` {"rectangle": [15, 8]}; E on D to C at 2/15, F on A to B at 9/15, G on D to C at 10/15; regions A E D yellow 8, A F E blue 36, E F G yellow 32, F B G blue 24, G B C yellow "?"; no length. Solution picture: the bases on the lower edge in yellow, those on the upper edge in blue.
+   Picture: shade — unit cm, `frame` {"rectangle": [15, 8]}; E on D to C at 2/15, F on A to B at 9/15, G on D to C at 10/15; regions A E D yellow 8, A F E blue 36, E F G yellow 32, F B G blue 24, G B C yellow "?"; no length. Solution picture: the same with 20 in the last triangle.
    Answer: 20 (all five have one height; the yellow bases fill the lower edge and the blue ones the upper edge, which is as long; so yellow is as much as blue, 36 + 24 = 60, and 60 − 8 − 32).
    Options: 20, 24, 40, 60, 100.
    Trap: 24 (judged-by-look: takes it for as large as the triangle beside it); 40 (stopped-early: gives the two other yellow ones); 60 (stopped-early: gives all the yellow together); 100 (wrong-operation: adds all four numbers).
@@ -75,15 +75,15 @@ corners. Where the point is joined to the corners from the start and the shape i
    Trap: 600 (triangle-not-halved: 25 × 24); 200 (stopped-early: gives the larger triangle); 100 (stopped-early: gives the smaller one); 64 (wrong-operation: takes the two paths for base and height, 8 × 16 ÷ 2).
    Given: `{"ask": "area"}` (shade), no givens; number options.
 4. **Difficulty 4, `two-rectangles-one-triangle`.** "Two rectangular sheets of paper have the corner H in common. The yellow sheet is HKLM, the white one is HEFG. The corner E lies on the side KL, and the corner M lies on the side FG. How many centimetres long is the side EF?"
-   Picture: shade — unit cm, `frame` {"rectangle": [26, 25]}, `letters` E, F, G, H, K, L, M; H [2, 11], K [2, 23], L [22, 23], M [22, 11], E [11, 23], F ["119/5", "67/5"], G ["74/5", "7/5"]; lines round H K L M and round H E F G; one yellow region H K L M; lengths H to K 12, K to L 20, H to E 15, E to F "?".
-   Solution picture: the triangle H E M coloured.
+   Picture: shade — unit cm, a `sheet`, `frame` {"rectangle": [26, 25]}, `letters` E, F, G, H, K, L, M; H [2, 11], K [2, 23], L [22, 23], M [22, 11], E [11, 23], F ["119/5", "67/5"], G ["74/5", "7/5"]; a line round H E F G; one yellow region H K L M; lengths H to K 12, H to M 20, H to E 15. No "?": inside the yellow sheet it would read as an area.
+   Solution picture: both sheets as outlines, the triangle H E M coloured and marked 120, no lengths.
    Answer: 16 (the triangle HEM stands on HM, and E lies on the side across, so it is half of the yellow sheet; it stands on HE as well, and M lies on the side across, so it is half of the white one; both sheets cover 20 × 12 = 240, and 240 ÷ 15).
    Options: 16, 12, 20, 8, 17.
    Trap: 12 (judged-by-look: takes the two sheets for equally wide); 20 (judged-by-look: takes EF for as long as KL); 8 (triangle-not-halved: divides the triangle, 120, by 15); 17 (wrong-operation: keeps the way round and not the area, 32 − 15).
-   Given: `{"ask": "length"}` (shade), no givens; number options.
+   Given: `{"ask": "length", "of": ["E", "F"]}` (shade), no givens; number options.
 5. **Difficulty 5, `midpoints-from-a-point`.** "A garden has five straight sides, and its corners are A, B, C, D and E in this order. From a well P inside, straight paths run to the middles of all five sides. So there are five beds, one at each corner. The beds at A, B, C, D and E cover 26, 30, 39, 34 and 31 square metres. Strings from P to A and from P to B mark a triangle ABP. How many square metres does it cover?"
-   No picture. Hidden scene: shade — unit m, `frame` {"rectangle": [18, 16]}; the garden K [1, 5], L [3, 1], M [13, 1], N [17, 12], Q [5, 15] stands for A to E, P [9, 9], and R, S, T, U, V the middles of its sides from K to L on; a green region K L P "?", white regions S M T P 39, T N U P 34, U Q V P 31.
-   Solution picture: the garden with all ten lines from P, the two halves on each side in one colour.
+   No picture. Hidden scene: shade — unit m, `frame` {"polygon": [[0, 4], [2, 0], [12, 0], [16, 11], [4, 14]]}, whose corners are A to E; P [8, 8], and R, S, T, U, V the middles of the sides from A to B on; a green region A B P "?", white regions S C T P 39, T D U P 34, U E V P 31. The beds at A and B lie under the green one, so they stand in the words alone.
+   Solution picture: the five beds with their numbers, those at A, B and D yellow, those at C and E blue, the lines from P to the corners dashed; letters A to E, for P finds no room.
    Answer: 20 (on each side stand two equal triangles; the beds at A, B and D together hold both triangles on AB and one on each other side; the beds at C and E together hold the second one on each of those four sides; so the first three cover more by the two triangles on AB, which are ABP: 26 + 30 + 34 = 90, 39 + 31 = 70, 90 − 70).
    Options: 20, 10, 28, 32, 56.
    Trap: 10 (stopped-early: gives one of the two halves on AB); 28 (wrong-operation: takes half of the beds at A and B); 32 (judged-by-look: shares the whole garden, 160, into five equal triangles); 56 (shared-once: takes the two beds whole, though each holds a part that belongs to the next side).
@@ -110,8 +110,10 @@ Ask first what does not change. Hold the base still and let the tip run along a 
 becomes triangles, and some of them are equal. And if two shapes lie across each other, look for one triangle that is half of both. Do not be afraid of a length that nobody tells: very often it does not matter.
 
 ## Pictures
-- shade: a figure to scale with lines, coloured regions, areas in the regions and marked lengths. At least one region, and a list of points that is not empty or is left out; at most 16 points, 10 lines, 10 regions, 8 lengths; on a phone at most seven letters, seven regions and four lengths. The corners of the frame take the letters A to D, or A to C for a triangle, clockwise from the top: another shape in
+- shade: a figure to scale with lines, coloured regions, areas in the regions and marked lengths. At least one region; an empty list of points, lines or lengths is refused, so leave it out; at most 16 points, 10 lines, 10 regions, 8 lengths; on a phone at most seven letters, seven regions and four lengths. The corners of the frame take the letters A to D, or A to C for a triangle, clockwise from the top: another shape in
   the frame has other letters, or none.
+- The frame may also be a `polygon`: 3 to 8 corners in order round the shape, x to the right and y down, the least of each 0, as `{"polygon": [[0, 6], [4, 0], [10, 4], [6, 10]]}`. They are A, B, C … in that order. So a shape with slanting or unlike sides is the frame itself. Refused: three neighbouring corners on one line. Figures that stand out of one another go on a `sheet`:
+  `"sheet": true` beside a square or rectangle as `frame`, which is then not drawn and whose corners have no names.
 - 17 to 22 of the 30 tasks show a picture. A number in a region is its area and has no unit: the statement names it. Areas told in words, one a corner, need no picture.
 - The answer of shade comes from the figure itself, not from the numbers shown. So the writer proves by hand that the numbers shown fix the answer, and marks no length that would give it another way: in example 1 the width of the window stays out.
 - Never shown: the line that joins a point to the corners, the place to which the tip slides, the triangle that is half of two shapes. For `slide-the-vertex` the statement says which line is parallel to the base only at difficulty 1 and 2; that the edges of a strip or two sides of a shape are parallel is always said.
@@ -119,15 +121,14 @@ becomes triangles, and some of them are equal. And if two shapes lie across each
 - The picture's words say where each point stands, as "two thirds of the way": no such part may be the key of a `fraction`.
 
 ## Questions
-- `area` (shade): the region marked "?", or `of`, by index or letter; for all five types. No givens; {number}. Refused where no length and no area is shown.
-- `shaded` (shade): all coloured regions together, or those of `color`; for one colour of a zigzag, or a whole garden. No givens; {number}.
-- `fraction` (shade): what part of the frame the coloured regions, those of `color` or the region `of` cover; for a triangle in two squares or in a strip, where no number is told. No givens; {text} in lowest terms, "3/8"; the options are five such texts.
-- `length` (shade): the length marked "?", along a line that is drawn; for a height, a distance or the side of a second sheet. No givens; {number}. A triangle with three equal sides and a height that is a whole number stands in a rectangle: its top at a middle of the upper edge, its sides towards points at 240° and 300° round the top, made to meet the
-  lower edge. With the distances 4, 8 and 3 its height is 15.
-- lacks frame `polygon` (shade): `{"polygon": [[0, 6], [4, 0], [10, 4], [6, 10]]}`, 3 to 8 corners in order round the shape, x to the right and y down, each a number of the kind, 0 to 10 000, the least x and the least y 0; the sides do not cross, and the shape may run in at a corner. The corners take the names A, B, C … in that order, no O; points, lines, regions and lengths
-  are as in the other frames, and `fraction` is the part of this shape. The words open "A shape with four straight sides, ABCD" and say where each corner stands. Refused: three neighbouring corners on one line, an area of 0. The shape above, all of it coloured, with a length of 4 marked from a corner to a point inside: `shaded` gives 52. Without it a shape with two
-  slanting pairs of sides, or with four or five unlike ones, stands on a sheet or a lawn in the form of a rectangle, which example 4 does; so the topic can be written, with one line too many in about ten pictures.
-- What no solver proves: that the area is the same for every size that is not told, for the scene draws one of them; that two lines called parallel are so, which the writer checks by the numbers of the points; that the letters A to E of a statement in words are the scene's K to Q.
+- `area` (shade): the region marked "?", or `of`, by index or letter; for all five types. Givens `known`, or none; {number}. Refused where no length and no area is shown or `known`.
+- `shaded` (shade): all coloured regions together, or those of `color`; for one colour of a zigzag, or a whole garden. Givens as for `area`; {number}.
+- `fraction` (shade): what part of the frame, a polygon too, the coloured regions, those of `color` or the region `of` cover; for a triangle in two squares or in a strip, where no number is told. No givens; {text} in lowest terms, "3/8"; the options are five such texts. Refused on a `sheet`.
+- `length` (shade): the length marked "?", along a line that is drawn, or how far apart the two points `of` stand, with no line between them; for a height, a distance or the side of a second sheet. Givens as for `area`; {number}. A triangle with three equal sides and whole distances stands on a `sheet`: P at two numbers, the feet `around` P at 150°, 30° and 270° with the distances as radii, a second point round each foot at 60°,
+  120° and 0°, and the corners where these lines `meet`. With 4, 8 and 3 the height, `of` the top and the point below it on the base, is 15.
+- `larger-by` (shade): by how much `a` covers more than `b`, each a region by index or letter, a list of them, or a colour; for two missing triangles of a strip, each with a letter in place of its area. Givens `known`; {number}. Refused where `a` is not the larger, or a region stands in both.
+- `known`, a given of every question here: 1 to 4 facts told in words, as `{"ask": "area", "of": 0, "is": 60}`; `shaded` and `length` tell one too. Where no label gives the size, the first fact does; each of the others, and each one beside a label, has to hold in the figure. Refused where a fact tells what is asked.
+- What no solver proves: that the area is the same for every size that is not told, for the scene draws one of them; that two lines called parallel are so, which the writer checks by the numbers of the points; that areas told in words of pieces under another region are right, as the beds at A and B in example 5.
 
 ## Not allowed
 - "parallelogram", "trapezium", "equilateral", "median", "invariant" in a statement; say "two parallel sides", "three equal sides", "the middle of a side"; "parallel" is said in a few words at difficulty 1 and 2: "never meet, however long they are";
