@@ -5,8 +5,8 @@ prerequisites: [colourings, digits]
 types: [three-kinds-at-once, watch-the-marked-places, digits-change-places, as-many-there-as-back, it-only-grows]
 kinds: [groups, round, line, graph]
 picture: 45
-solver: [parity, enumerate, order, graph]
-questions: [can-come, which-keeps, side-by-side, fewest-swaps, repaint]
+solver: [parity, order, graph]
+questions: [can-come, side-by-side, fewest-swaps, repaint]
 read_off: []
 answer: both
 told:
@@ -66,7 +66,7 @@ topic colourings, one paints to count pieces and nothing moves; here the paint i
    Trap: A (fits-so-possible: a number that can be shared proves nothing); B (one-move-judged: looks at the move that takes red and blue, not at the gap); D (wrong-rule: watches the number of all, which stays and does not help); E (few-tries-enough: has not seen a colour run out).
    Given: `{"ask": "can-come", "want": "can"}` (parity), givens `{"does": [[-1, -1, 2], [-1, 2, -1], [2, -1, -1]], "goal": "one-kind"}`; the side is no.
 2. **Difficulty 2, `watch-the-marked-places`.** "Ten lily pads lie in a ring, and a frog sits on each. At every clap exactly two frogs hop, each to a pad next to its own, this way or that. A pad can hold many frogs. What is the largest number of frogs that can ever sit on one pad?"
-   Picture: round — `count` 10, `look` lake, a frog at each place. Solution picture: the same ring, every second place coloured.
+   Picture: round — `count` 10, `look` lake, `animal.frog` at each place. Solution picture: the same ring, every second place coloured.
    Answer: 9 (mark every second pad; each hop changes between a marked and an unmarked pad, and two hop, so the 5 frogs on marked pads stay an odd number, never 10 and never 0; nine together and one beside them can be reached). Options: 5, 7, 8, 9, 10.
    Trap: 5 (wrong-rule: takes the 5 frogs on marked pads for a number that never changes); 7 (few-tries-enough: stops when it does not get on); 8 (odd-for-even: takes the frogs for moving in twos, and so an even number); 10 (fits-so-possible: lets them all come, since they may hop as often as they like).
    Given: `{"ask": "can-come", "want": "most"}` (parity), givens `{"at-once": 2}`; number options.
@@ -74,9 +74,9 @@ topic colourings, one paints to count pieces and nothing moves; here the paint i
    No picture and no scene. Solution picture: line — style `row`, the cards 47, 470, 488, 4880, 4808, 4826, 2468.
    Answer: 2468 (47 leaves 2 when it is shared by nine; 18 more, a 0 at the end and another order all keep this rest; of the five numbers only 2468 leaves 2, and the row 47, 470, 488, 4880, 4808, 4826, 2468 leads there). Options: 1238, 1800, 2468, 3579, 4321.
    Trap: 1238 (wrong-rule: looks at the rest by three, which fits, and not at the rest by nine); 1800 (one-move-judged: sees only the button that adds 18); 3579 (odd-for-even: looks for an odd number, as 47 is); 4321 (order-changes-rest: thinks that another order can give any rest).
-   Given: `{"ask": "which-keeps"}` (enumerate), givens `{"keep": [{"leaves": {"by": 9, "left": 2}}]}`; number options.
+   Given: `{"ask": "can-come", "want": "which"}` (parity), givens `{"number": 47, "does": ["+18", "0 at the end", "reorder"]}`; number options.
 4. **Difficulty 4, `as-many-there-as-back`.** "Lamps stand all the way round a lake, each of them blue or yellow. Mira looks at every two lamps that stand side by side. In 5 places both are blue, and in 17 places both are yellow. There are twice as many yellow lamps as blue ones. How many lamps are there?"
-   No picture and no scene. Solution picture: round — part of the ring, with a change from blue to yellow and one back.
+   No picture and no scene. Solution picture: line — style `row`, balls for a part of the ring: two blue, three yellow, one blue, a change to yellow and one back.
    Answer: 36 (going round, each blue lamp is followed by a blue or a yellow one, each yellow lamp too; there are as many changes to yellow as back to blue, so there are 17 − 5 = 12 more yellow lamps than blue ones; twice as many, so 12 blue and 24 yellow). Options: 22, 29, 35, 36, 37.
    Trap: 22 (one-move-judged: counts only the places where two alike stand); 29 (one-move-judged: counts the 7 changes to yellow and forgets the 7 back); 35, 37 (off-by-one: gives the ring one place fewer or more than it has lamps).
    Given: `{"ask": "side-by-side", "want": "all"}` (parity), givens `{"aa": 5, "bb": 17, "times": 2}`; number options.
@@ -120,24 +120,23 @@ Do not play on and on. Do one move, of each kind, and write down what it has don
 the same? If not, nobody gets there, however long one plays. If it does, that is not yet a way: find one. And round a ring count the changes: who goes out has to come back.
 
 ## Pictures
-- round, look lake or seats: 6 to 10 places with a frog, a lamp or a number card each; a longer ring is told in words. The kind draws at most 24 places.
-- groups: a box with balls of two to four colours, up to 99 of them in packs, for the kinds. line, style row: 5 to 8 number cards or things for swaps.
-- graph: 6 to 12 circles in two colours with their lines, 2 units apart, for the houses; no line runs through a house.
+- round, look lake or seats: 6 to 10 places with a frog, a lamp or a number card each; a longer ring is told in words. A lamp is a ball, yellow when lit, else white: a drawn bulb is always lit.
+- groups: a box with balls of two to four colours, 24 in all at most, for the kinds; larger counts stand in words. line, style row: 5 to 8 number cards or things for swaps.
+- graph: 5 to 12 circles in two colours, 2 units apart, for the houses; no line runs through a house.
 - 11 to 16 of the 30 tasks have a picture: 5 or 6 rings, 3 nets, 2 rows, 2 or 3 boxes. Buttons, heights and long rings stand in words.
 - Never drawn: a mark at every second place, a gap, a rest, a line of one colour made thick, the state after a move. Two colours of lamps or houses that the story has are facts and stay.
 - The solution shows the marks, or a row that leads to the key. No read-off question.
 
 ## Questions
-- lacks question `can-come` (parity): where moves, done as often as one likes, can lead. Member `want`: "can", whether `goal` can come, {truth}; "most", the most there can ever be of one kind or at one place, {number}; "last", the one kind that alone can be left, {text} or {thing}; "which", the one number option that can come, of a number alone, {number}. Not proved where two fit, or past 200 000 states. The start and the moves are one of:
-  - kinds: a scene of groups, one group of two to four kinds, or givens `kinds`, 2 to 4 counts from 0 to 99, with `names`; `does`, 1 to 6 moves, each what it adds to every kind, −9 to 9, in all never more than 0; no count falls below 0. `goal` is "one-kind", or a list of counts with null for any. 4, 6 and 11 with the moves of example 1: no, "most" 20, all 7: no; 4, 7 and 10, all 7: yes; 4, 7 and 9: "last" the third; 5, 6 and 8 with −1, −1, 1 in every order, till one is left: the first.
-  - things at places: a scene of round, one thing at each place, or givens `places`, 3 to 10 counts from 0 to 10, ten in all at most; `at-once`, 1 to 3, how many different things go one place on at each move, either way. `goal` is "one-place". Ten at ten: "most" 9; eight at eight: 8; six at six: 5.
-  - lamps: givens `lamps`, 3 to 16 zeros and ones in a ring, or a scene of round with things of two kinds; `press`, 2 to one fewer than there are, how many side by side change at a move. `goal` is "alike", all lit or all dark. Nine, press 3, one lit: no; eight, press 4, places 1 and 2 lit: no, 1 and 5: yes.
-  - a number: givens `number`, 1 to 10 000, and `does`, 1 to 4 of "+18", "-7", "×4", "÷2", "reorder", "0 at the end"; numbers above 10 000 are not followed, and a "no" is then proved by a divisor, 2 to 100, 3 or 9 beside "reorder", whose rests no move leads to the goal's. `goal` is a number. 47 with the buttons of example 3: 2468 yes, 1238 no; 25 with "+6", "reorder" and "0 at the end": 2527 yes, 2528 no; 4687 with "-9" and "reorder", "which" of 4, 5, 6, 7, 8: 7.
-- `which-keeps` (enumerate): which option leaves the same rest, `{"leaves": {"by": 9, "left": 2}}`; {number}. The writer finds the rest and a row to the key, until `can-come` proves both.
-- lacks question `side-by-side` (parity): a ring, or with `row` true a row, of places, each of the kind A or B. No scene. Givens `first` and `last`, "A" or "B", with `row` only, and two to four of: `all`, `a`, `b`, how many; `aa`, `bb`, `ab`, `ba`, in how many places the next one is so, each 0 to 1000; `times`, 2 to 10, B is so many times A. Member `want`, one of these names or "same", aa and bb together; `which` "most" or "least" where several fit. Every number of changes is tried; {number}; not proved where several fit without `which`.
+- `can-come` (parity): where moves, done as often as one likes, can lead. Its one member is `want`: "can", whether the given `goal` can come, {truth}; "most", the most there can ever be of one kind or at one place, {number}; "last", the one kind that alone can be left, {thing} of a scene, {text} of `names`; "which", the one number option that can come, {number}. Refused where the goal holds at the start; not proved where two fit, or past 200 000 states. All else is givens:
+  - kinds, for "can", "most", "last": a scene of groups, one group of 2 to 4 kinds, or `kinds`, 2 to 4 counts from 0 to 99, with `names`, which "last" needs; `does`, 1 to 6 moves, each what it adds to every kind, −9 to 9, in all never more than 0; no count falls below 0. `goal` is "one-kind", or a list of counts with null for any. 4, 6 and 11 with the moves of example 1: no, "most" 20, all 7: no; 4, 7 and 10, all 7: yes; 4, 7 and 9: "last" the third; 5, 6 and 8 with −1, −1, 1 in every order: "last" the first.
+  - things at places, for "can" and "most": a scene of round, one thing at each place, or `places`, 3 to 10 counts from 0 to 10, ten in all at most; `at-once`, 1 to 3, how many different things go one place on at each move, either way. `goal` is "one-place". Ten at ten: "most" 9; eight at eight: 8; six at six: 5.
+  - lamps, for "can": `lamps`, 3 to 16 zeros and ones in a ring, or a scene of round with things of two kinds; `press`, 2 to one fewer than there are, how many side by side change at a move. `goal` is "alike", all lit or all dark. Nine, press 3, one lit: no; eight, press 4, places 1 and 2 lit: no, 1 and 5: yes.
+  - a number, for "can" and "which", with no scene: `number`, 1 to 10 000, and `does`, 1 to 4 of "+18", "-7" with a hyphen, "×4", "÷2" where nothing is left over, "reorder", "0 at the end"; numbers below 0 and above 10 000 are not followed, and where a way may come back from there, a "no" needs a rest that no move leads to. `goal` is a number. 47 with the buttons of example 3: 2468 yes, 1238 no; 4687 with "-9" and "reorder", "which" of 4, 5, 6, 7, 8: 7.
+- `side-by-side` (parity): a ring of 3 places or more, or a row, each place of the kind A or B. No scene. Members: `want`, a count below or "same", aa and bb together; `which`, "most" or "least", where several fit. Givens: `row` true for a row, with it `first` and `last`, "A" or "B"; and two to four of `all`, `a`, `b`, how many; `aa`, `bb`, `ab`, `ba`, in how many places the next one is so; `times`, 2 to 10, B is so many times A. {number}; not proved where several fit without `which`; refused where the givens tell the answer.
   Example 4: 36. Heights: the places are the gaps, up or down, `ab` the tallest: all 24, ab 5: "same" 14. Row, aa 3, bb 4, ab 6: "ba" most 7, least 5; with first A and last B: 5.
-- `fewest-swaps` (order): a row of number cards and givens `target`: as many as the pairs that stand the wrong way round, so also how often neighbours are put right until all is in order, and the most swaps of any two that stand wrong; {number}. 4, 1, 6, 3, 2, 5: 7.
-- lacks question `repaint` (graph): circles of two colours; a move paints one circle, of whose neighbours more than half have the other colour, in that colour, or with `to` "fewer" one of whose neighbours more than half have its own colour, in the other. Member `want`: "returns", whether moves can lead back to the start, {truth}; "most", how many moves there can be at the most, {number}. No givens; 3 to 12 circles, two colours both shown, no arrows, lengths or highlight; reads every circle and line. The net of example 5: no, "most" 9.
+- `fewest-swaps` (order): a row of number cards and givens `target`, the cards in order, `[{"card": "1"}, {"card": "2"}, …]`: the pairs that stand the wrong way round, so also how often neighbours are put right until all is in order, and the most swaps of any two that stand wrong; {number}. 4, 1, 6, 3, 2, 5: 7.
+- `repaint` (graph): circles of two colours; a move paints one circle, of whose neighbours more than half have the other colour, in that colour, or with `to` "fewer" one more than half of whose neighbours have its own. Member `want`: "returns", whether moves can lead back to the start, {truth}; "most", the most moves there can be, {number}. No givens; 3 to 12 circles, two colours both shown, no dots, things, arrows, lengths or highlight; refused where no circle can be painted at the start. The net of example 5: no, "most" 9.
 - Not proved: what is watched, and each fact of an option but the side. The solution says both.
 
 ## Not allowed

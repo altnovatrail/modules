@@ -3,7 +3,7 @@ id: colourings
 title: Colour it and prove it
 prerequisites: [paths]
 types: [paint-it-yourself, three-paints-and-stripes, odd-and-even-on-a-board, through-every-room, unroll-the-moves]
-kinds: [chess, cut, pieces, trihex, puzzlegrid, graph, grid]
+kinds: [chess, cut, pieces, trihex, puzzlegrid, graph, grid, shade]
 picture: 80
 solver: [chess, cut, pieces, trihex, puzzlegrid, graph, grid]
 questions: [most-dominoes, can-cut, most-copies, solvable, in-cell, can-tour, visit-all, odd-neighbours, fewest-moves, can-reach]
@@ -61,20 +61,20 @@ the colour says what number may stand where. In `watch-the-marked-places`, of th
    "Impossible: three colours laid slantwise are not equally many"
    "Impossible: a row of five squares is no whole number of strips of three"
    Facts:
-   - A: 24 squares are eight times three; true; the side does not follow: the number says nothing of the places.
+   - A: 24 is eight times three; true; the side does not follow: it says nothing of the places.
    - B: 12 dark and 12 light squares are left; true; the side does not follow, for a strip takes two of one colour and one of the other.
    - C: five upright strips fill three rows, and three more the other two; false: only one more finds a place.
    - D: along slanting lines there are 8, 9 and 7 squares of a colour; true; the side follows, for eight strips need 8 of each.
-   - E: 3 does not go into 5; true; the side does not follow: a tray with the handle in the middle has such rows too, and can be covered.
+   - E: 3 does not go into 5; true; the side does not follow: with the handle in the middle the tray has such rows too, and can be covered.
    Trap: A (fits-so-possible: shares the squares and asks no more); B (one-colouring-only: takes the chessboard's silence for a yes); C (missed-case: does not lay the last three); E (missed-case: looks along the rows and forgets that strips may stand upright).
    Given: `{"ask": "can-cut"}` (cut), no givens; the side is no.
 3. **Difficulty 3, `odd-and-even-on-a-board`.** "Each of the numbers 1 to 15 goes into one cell of this board. Any two cells that share a side must have an odd sum. What is the largest sum that the three cells with a question mark can have?"
-   Picture: grid — 4 by 4, the first cell left out (null), "?" in the other three cells of that diagonal, the rest empty. Solution picture: the board in two colours, 14, 12 and 10 in the three cells.
+   Picture: grid — 4 by 4, the first cell left out (null), `{"ask": true}` in the other three cells of that diagonal, the rest "". Solution picture: the board in two colours, 14, 12 and 10 in the three cells.
    Answer: 36 (neighbours are one odd and one even, so the odd numbers lie like one colour of a chessboard; there are 8 odd and 7 even numbers, and the colour of the marked cells has only 7 cells; 14 + 12 + 10). Options: 32, 36, 39, 41, 42.
    Trap: 32 (first-found-not-best: takes the sum of the first board that works); 39 (odd-for-even: puts the three largest odd numbers there); 41 (odd-for-even: lets one of the three be odd, 15 + 14 + 12); 42 (ignored-condition: takes the three largest numbers and forgets the neighbours).
    Given: `{"ask": "odd-neighbours", "want": "most"}` (grid), givens `{"from": 1, "to": 15}`; number options.
-4. **Difficulty 4, `through-every-room`.** "The middle square is cut out of this board. A knight jumps two squares along a row or a column and then one square across. It wants to visit every other square exactly once and come back to its own square with the last jump. Can it do so, and why?"
-   Picture: chess — 5 by 5, `shading` none, c3 `off`, a black knight on b1. Solution picture: graph — the eight squares a1, b3, a5, c4, e5, d3, e1, c2 as a ring.
+4. **Difficulty 4, `through-every-room`.** "No piece may stand on the dark square in the middle of this board. A knight jumps two squares along a row or a column and then one square across. It wants to visit every other square exactly once and come back to its own square with the last jump. Can it do so, and why?"
+   Picture: chess — 5 by 5, `shading` none, c3 `blocked`, a black knight on b1. Solution picture: graph — a ring of eight circles, a1, b3, a5, c4, e5, d3, e1, c2.
    Answer: Impossible: the jumps at the corners close a small ring of their own (a corner has two jumps, and a round needs both; these eight jumps join the corners with b3, c4, d3 and c2, and sixteen squares stay outside).
    Options:
    "Possible: painted like a chessboard, it has as many dark squares as light"
@@ -84,14 +84,14 @@ the colour says what number may stand where. In `watch-the-marked-places`, of th
    "Impossible: with every jump the knight comes to the other colour"
    Facts:
    - A: 12 squares are dark and 12 light; true; the side does not follow: equal colours only do not forbid it.
-   - B: after the ring through the corners it can go on and come home; false: to leave the ring it needs a jump that a corner needs too.
-   - C: the two jumps of each of the four corners make one closed ring of eight squares; true; the side follows, for a round over 24 squares cannot hold a smaller ring.
+   - B: after the corners it can go on and come home; false: to leave their ring it needs a jump that a corner needs too.
+   - C: the two jumps of each corner make one closed ring of eight squares; true; the side follows, for a round over 24 squares holds no smaller ring.
    - D: a corner has one jump; false: it has two, from a1 to b3 and to c2.
    - E: a jump always changes the colour; true; the side does not follow, for 24 jumps lead back to the first colour.
    Trap: A (one-colouring-only: paints once and is content); B (ignored-condition: comes to a square twice); D (missed-case: sees one of the two jumps); E (odd-for-even: takes the change of colour for a ban, though the number of jumps is even).
    Given: `{"ask": "can-tour", "closed": true}` (chess), no givens; the side is no.
 5. **Difficulty 5, `unroll-the-moves`.** "The white and the black knights want to change places, as the second board shows. A knight jumps two squares along a row or a column and then one square across. They jump one at a time, in any order, and never onto a taken square. What is the smallest number of jumps?"
-   Picture: chess — 3 rows, 4 columns, `shading` none, a2 and d2 `off`, white knights on a1 and a3, black ones on d1 and d3, `goal` with the colours changed. Solution picture: graph — a ring of ten circles, a1, c2, a3, b1, c3, d1, b2, d3, c1, b3, those of the knights coloured.
+   Picture: chess — 4 rows, 3 columns, `shading` none, b1 and b4 `off`, white knights on a1 and c1, black ones on a4 and c4, `goal` with the colours changed. Solution picture: graph — a ring of ten circles, a1, c2, a3, c4, b2, a4, c3, a2, c1, b3, those of the knights yellow and blue.
    Answer: 20 (every square has just two jumps, so the board is one ring of ten; nobody can overtake, so all go the same way, five steps each). Options: 10, 12, 16, 20, 24.
    Trap: 10 (missed-case: counts the jumps of one colour only); 12 (ignored-condition: sends each knight its shortest way, three jumps, straight through the others); 16 (missed-case: leaves two squares out of the ring, so that four steps are half of it); 24 (first-found-not-best: finds a way with jumps there and back).
    Given: `{"ask": "fewest-moves"}` (chess), no givens, no `to`; number options.
@@ -118,29 +118,29 @@ Do not try one covering after another. Ask what one piece takes, wherever it lie
 the piece has squares. For a walk, mark the cells that have only two ways, and draw those ways first. Do they close too early? And if pieces jump about, draw a dot for every cell and a line for every jump.
 
 ## Pictures
-- chess, `shading` none: 3 to 6 squares a side; `off` at the edge or in the middle; at most four knights. With a `goal` a second board stands at the right, so at most 4 columns each, or a phone shows the squares too small.
-- cut: a board of at most 10 rows and 12 columns with one `piece` beside it, for "can it be covered". On a phone at most 7 by 7; a larger one is told in words. pieces: the piece over its board, at most 49 squares, for the largest number.
-- trihex, lattice triangle: a triangle of side 3 to 5 or a hexagon of side 2; the cell taken out is grey, which the statement says.
-- puzzlegrid, rule tour: a floor of at most 25 cells, null for no cell. graph: rooms as circles with one letter, at most 16 points and 32 lines, 2 units apart. grid: a board for numbers, at most 5 by 5.
-- 22 to 26 of the 30 tasks have a picture.
+- chess, `shading` none: 3 to 6 squares a side; at most four knights. A square gone is `off` at the edge; in the middle, where that does not show, `blocked`, dark. With a `goal` a second board stands at the right: at most 3 columns each, or a phone shows them too small.
+- cut: a board with one `piece` beside it that goes into its area, for "can it be covered". On a phone at most 7 by 7; a larger one is told in words. pieces: the piece over its board, for the largest number. Words tell of a hole there and in grid.
+- trihex, lattice triangle: a hidden scene only, for the kind has no Russian words. The statement tells the figure, a triangle of side 3 to 5 or a hexagon of side 2, and the cell taken out, its `fill` "gray". The task needs a `solution_scene`, or the hidden one is drawn there and refused: shade, `equilateral` or `hexagon`, with the small triangles of the rarer colour as regions, ten at most.
+- puzzlegrid, rule tour: a floor of at most 25 cells, null, drawn grey, for none. graph: rooms as circles with one letter, or many as dots with `labels` false, at most 16 points and 32 lines, 2 units apart, in steps of a half. grid: a board for numbers, at most 5 by 5; a column of null parts two boards.
+- 22 to 26 of the 30 tasks have a picture, so few are on triangles.
 - Never drawn in a statement: a colour, a mark, a path, a ring of moves, a hint at the cells with two ways. The words of `cut` and `pieces` name how many squares there are, so no task asks for that number.
-- The solution shows the paint, or the moves as a ring; a laying of blocks is told in words. No read-off question.
+- The solution shows the paint, or the moves as a ring; a laying is told in words. No read-off question.
 
 ## Questions
-- `most-dominoes` (chess): the most blocks of two squares on a board of 2 to 8 squares a side with no piece and no mark; no givens; {number}. Example 1: 8.
-- lacks question `most-dominoes` (trihex): the most pieces of two cells that share a side and lie on the board at once. No members, no givens. Lattice triangle or hex; a cell with a `fill` or a thing is left out; refused with a rule, a text, a mark, a "?" or walls. Reads the shape and every listed cell; {number}. Triangles of side 3, 4 and 5: 3, 6 and 10; side 4 without the cells [2, 2] and [4, 4]: 4.
-- `can-cut` (cut): whether copies of the `piece` cover the figure, {truth}, `flip` where pieces may be turned over; no `k` with a piece. 4 by 5 and an L: no; 6 by 10 and a strip of four: no; 5 by 5 without a corner and a strip of three: no, without the middle: yes.
-- `most-copies` (pieces): the most copies on a board of at most 49 squares, squares left bare allowed; {number}. 6 by 6 and the T of four: 8; the L: 8; 5 by 7 and 2 by 2: 6; 6 by 6 without two opposite corners and a strip of three: 10.
-- `solvable` (puzzlegrid, rule tour): whether a walk from side to side visits every cell once, its numbers counted from 1, the numbers shown kept, {truth}. 5 by 5 with 1 beside a corner: no, in the corner: yes; 8 in a corner and 13 in the middle: no. More than 25 cells stop the search.
-- `in-cell` (puzzlegrid, rule tour): the number at the one "?", the same in every such walk; {number}. Rows "####", "##.#", "####", "##..", 1 at the start of the third, "?" in the third place of the first: 9. Not proved where two walks differ.
-- `can-tour` (chess): whether the one knight or king comes to every other square once, `closed` for a round; {truth}; no givens.
-- lacks question `visit-all` (graph): told in full in the idea of paths, one question for both topics. Here with a scene and no givens; `want` "can", "most" or "ends", with `from` or `closed`. The cube's 8 corners and 6 faces, a line from each face to its four corners: "most" 13, "can" no.
-- lacks question `odd-neighbours` (grid): whole numbers stand in the cells, each once, and two cells that share a side have an odd sum. Givens: `from` and `to`, 1 to 100, or `numbers`, 2 to 64 different ones, 1 to 1000; as many as the cells of the board. Reads every cell: "", null for none, a whole number already placed, one to eight "?"; walls, things, a path and labels are refused.
-  Member `want`: "most" and "least", the largest and the smallest sum of the cells with "?", {number}; "can", whether the numbers shown can stand so, with no "?", {truth}. Each connected part of the board is painted in both ways; a way counts where the odd and the even numbers are as many as their cells. No answer where none does, but for "can".
-  Example 3: 36, "least" 12. 3 by 3, 1 to 9: "most" of the middle cell of a side 8; a 4 shown in a corner: "can" no.
-- `fewest-moves` (chess): with a `goal` and no `to`, the fewest moves of all the pieces to it, those of one kind and colour alike, {number}; with `of` and `to`, those of one piece, the others standing still. Example 5: 20. The same board, a knight from a1 to b2: 4, with a black one on b3: 6; white a1 and a3 and black d1, the goal white d1 and d3, black a1: 15.
-- `can-reach` (chess): with a `goal` and no `to`, whether moves, one piece at a time, lead to it at all, {truth}; `fewest-moves` has no answer where none does. 3 by 3, white knights on a1 and a3, black ones on c1 and c3, goal white a1 and c3, black a3 and c1: no.
-- Not proved by any solver: why a paint forbids, and each fact of an option but the side. No wrong option with the right side may begin another proof, as the cells only an upright strip can cover do in example 2. The solution shows one way that reaches the bound.
+- `most-dominoes` (chess): the most blocks of two squares on a board of 2 to 8 squares a side, no piece, no mark; {number}. Example 1: 8.
+- `most-dominoes` (trihex): the same for two cells that share a side; one with a `fill` is left out. {number}. Triangles of side 3, 4 and 5: 3, 6 and 10; side 4 without [2, 2] and [4, 4], row and place from the left: 4; the hexagon without [1, 1], [1, 3] and [3, 1]: 10.
+- `can-cut` (cut): whether copies of the `piece` cover the figure, {truth}, `flip` true where they may be turned over; no `k`. 4 by 5 and an L: no; 6 by 10 and a strip of four: no; 5 by 5 and a strip of three, without a corner: no, without the middle: yes.
+- `most-copies` (pieces): the most copies on a board of at most 49 squares, some left bare; {number}. 6 by 6 and the T or the L of four: 8; 5 by 7 and 2 by 2: 6; 6 by 6 without two opposite corners and a strip of three: 10.
+- `solvable` (puzzlegrid, rule tour): whether a walk over sides visits every cell once, numbered from 1, the numbers shown kept, {truth}. 5 by 5, 1 beside a corner: no, in it: yes; 8 in a corner and 13 in the middle: no.
+- `in-cell` (puzzlegrid, rule tour): the number at the one `{"ask": true}`, the same in every such walk; {number}. "####", "##.#", "####", "##..", 1 at the start of row 3, place 3 of row 1 asked: 9.
+- `can-tour` (chess): whether the one knight or king comes to every other free square once, `closed` true for a round; {truth}.
+- `visit-all` (graph): walks along lines that come to no point twice, in a scene of 4 to 16 points with no arrows or lengths; no givens. `want` "can", whether one walk comes to every point, {truth}, or "most", the most points of one walk, {number}, each with `from`, `to` or `closed`; "ends", the two ends of every walk over all points, {text}, as "A and F", or with `from` the other. The cube's 8 corners and 6 faces, a line from each face to its four corners: "most" 13, "can" no.
+- `odd-neighbours` (grid): whole numbers stand in the cells, each once, and two cells that share a side have an odd sum. Givens: `from` and `to`, 1 to 100, or `numbers`, 2 to 64 different ones, 1 to 1000; as many as the cells of the board. A cell is "", null for none, a number already placed, or `{"ask": true}`, one to eight times; no walls, things, path or labels.
+  `want`: "most" and "least", the largest and the smallest sum of the cells asked, {number}; "can", whether the numbers shown can stand so, none asked, {truth}. Each part of the board is painted in both ways; a way counts where odd and even numbers are as many as their cells. "most" has no answer where none does.
+  Example 3: 36. 3 by 3, 1 to 9: "most" of the middle cell of a side 8; a 4 shown in a corner: "can" no.
+- `fewest-moves` (chess): with a `goal` and no `to`, the fewest moves of all the pieces to it, those of one kind and colour alike, {number}; with `of` and `to`, of one piece, the others standing still. Example 5: 20. The same board, a knight from a1 to b2: 4, with a black one on c2: 6.
+- `can-reach` (chess): with a `goal` and no `to`, whether moves, one piece at a time, lead to it at all, {truth}. 3 by 3, the white ones from side by side to opposite corners: no.
+- Not proved: each fact of an option but the side. No wrong option with the right side may begin another proof, as the cells only an upright strip covers do in example 2.
 
 ## Not allowed
 - a board drawn with its colours, grade 5's; the words colouring argument, parity, invariant, graph in a statement;
