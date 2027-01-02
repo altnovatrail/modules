@@ -242,9 +242,12 @@ export function wordingFindings(
   const out: string[] = [];
   // Of a task the converter writes, the pictures' words and the options it words itself are
   // picture-kit's and the dictionary's, not the translator's: their ending and question marks are
-  // picture-kit's to choose, «знак вопроса» for "?".
-  const theirs = (at: readonly (string | number)[]) =>
-    converted && (at.at(-1) === "alt" || at.includes("options"));
+  // picture-kit's to choose, «знак вопроса» for "?". A task written by hand repeats its words of a
+  // picture, with their points.
+  const freeOf = (at: readonly (string | number)[]) => {
+    const alt = at.at(-1) === "alt";
+    return { ending: converted && (alt || at.includes("options")), signs: alt };
+  };
   const say = (at: (string | number)[], found: readonly Wording[]) => {
     for (const { rule, message } of found) out.push(`${file} ${pointer(at)}: ${rule}: ${message}`);
   };
@@ -257,7 +260,7 @@ export function wordingFindings(
         if (typeof text === "string" && typeof given[i] === "string" && text !== "")
           say(
             Array.isArray(place.base) ? [...place.at, i] : place.at,
-            wordingOf(text, given[i] as string, from, to, dictionary, terms, theirs(place.at)),
+            wordingOf(text, given[i] as string, from, to, dictionary, terms, freeOf(place.at)),
           );
       });
     } else if (place.mark === "words" && Array.isArray(place.given)) {

@@ -15,6 +15,12 @@ export type SourceOption = Option | { scene: Scene };
 /** The trap of a wrong option: the mistake it shows, and what the learner reads, at most 8 words. */
 export type SourceTrap = { trap: string; text: string };
 
+/**
+ * What an option that names a side with a reason leans on: the fact its reason says, whether it is
+ * true in the task, and whether the option's side follows from it.
+ */
+export type Reason = { fact: string; holds: boolean; proves: boolean };
+
 /** Where a task comes from: none of it enters the module. */
 export type Made = { agent: string; prompt: string; idea: string; date: string };
 
@@ -29,6 +35,8 @@ export type SourceTask = {
   id: string;
   topic: string;
   difficulty: number;
+  /** The key step the task needs, one of the types of the topic's idea where the module sets types. */
+  type?: string;
   statement: string;
   scene?: Scene;
   show_picture: boolean;
@@ -52,6 +60,8 @@ export type SourceTask = {
   facts?: string[];
   options: SourceOption[];
   key: number;
+  /** One for each option, where each names a side and its reason. */
+  reasons?: Reason[];
   units?: string[];
   /** One for each option: null for the key. */
   traps: (SourceTrap | null)[];

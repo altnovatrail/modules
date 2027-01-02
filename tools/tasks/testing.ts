@@ -103,6 +103,43 @@ export function sourceTask(change: Partial<SourceTask> = {}): SourceTask {
   };
 }
 
+/**
+ * A task whose options give a side with its reason: whether the apple can be the heavier, which the
+ * balance solver refutes. The key is the second option.
+ */
+export function reasonedTask(change: Partial<SourceTask> = {}): SourceTask {
+  return sourceTask({
+    id: "apple-over-pear",
+    statement: "Can the apple be heavier than the pear?",
+    question: { ask: "heavier", a: "fruit.apple", b: "fruit.pear" },
+    options: [
+      { text: "Possible: the apple's pan is the higher one" },
+      { text: "Impossible: the pear's pan is the lower one" },
+      { text: "Impossible: an apple is never heavier than any pear at all" },
+      { text: "Possible: the balance is level" },
+      { text: "Impossible: the pear is green" },
+    ],
+    key: 1,
+    reasons: [
+      { fact: "The apple's pan is the higher one.", holds: true, proves: false },
+      { fact: "The pear's pan is the lower one.", holds: true, proves: true },
+      { fact: "No apple is heavier than a pear.", holds: false, proves: true },
+      { fact: "The balance is level.", holds: false, proves: false },
+      { fact: "The pear is green.", holds: true, proves: false },
+    ],
+    traps: [
+      { trap: "higher-is-heavier", text: "The lower pan holds the heavier fruit." },
+      null,
+      { trap: "ignored-condition", text: "Some apples are heavier than some pears." },
+      { trap: "level-as-tipped", text: "The balance is not level." },
+      { trap: "ignored-condition", text: "The colour tells nothing of the weight." },
+    ],
+    unknown: "Whether the apple can be heavier than the pear.",
+    leak_phrases: [],
+    ...change,
+  });
+}
+
 /** The task with both gates AI runs passed on its present text, as just tasks record writes them. */
 export function passedAI(task: SourceTask): SourceTask {
   const gate = { passed: true, agent: "a test", date: "2026-11-30", digest: digestOf(task) };

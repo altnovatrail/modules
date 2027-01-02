@@ -4,7 +4,8 @@
 // heuristic only where its comment says so; each finds a fault the module format cannot see.
 
 import { creatures, names } from "@altnovatrail/picture-kit";
-import { numberWord, wordedNumbers, words } from "./gates/text.ts";
+import { numberWord, pointed, wordedNumbers, words } from "./gates/text.ts";
+import { SIDES, sideOf } from "./sides.ts";
 import type { Dictionary } from "./translation.ts";
 
 /** A rule a text of a translation breaks, and why. */
@@ -216,18 +217,45 @@ export function numbersInWords(text: string, lang: string): number[] {
     : wordedNumbers(text, numberWord, "and");
 }
 
+const SUPERSCRIPTS = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
 /**
- * The numbers a text writes in digits: a comma or a full stop between digits makes a fraction, but
- * a space, or in English a comma, before three digits and no more parts thousands, «1 000», "1,000".
+ * The numbers a text writes in digits: a full stop between digits makes a decimal, and in Russian,
+ * where pointed reads it so, a comma; a space, or in English a comma, before three digits and no more
+ * parts thousands, «1 000», "1,000". An English 1,5 is a list, 1 and 5. The exponent of a power is a
+ * number too, 10 of 2¹⁰, and the raised figure of a unit, cm², is none.
  */
 export function numbersInDigits(text: string, lang = "en"): number[] {
   const groups =
     lang === "en"
       ? /(?<=\d)[,\s\u00a0\u202f](?=\d{3}(?!\d))/gu
       : /(?<=\d)[\s\u00a0\u202f](?=\d{3}(?!\d))/gu;
-  return (text.replace(groups, "").match(/\d+(?:[.,]\d+)?/gu) ?? []).map((n) =>
-    Number(n.replace(",", ".")),
-  );
+  const whole = text.replace(groups, "");
+  const digits = (lang === "ru" ? pointed(whole) : whole).match(/\d+(?:\.\d+)?/gu) ?? [];
+  const exponents = text.match(/(?<=[\d)])[⁰¹²³⁴⁵⁶⁷⁸⁹]+/gu) ?? [];
+  const lowered = exponents.map((n) => [...n].map((d) => SUPERSCRIPTS.indexOf(d)).join(""));
+  return [...digits, ...lowered].map(Number);
+}
+
+/** The numbers below zero a text writes, by the sign − right before the digits and after no number or letter. */
+function belowZero(text: string, lang: string): string[] {
+  const whole = lang === "ru" ? pointed(text) : text;
+  return whole.match(/(?<![\p{L}\p{N})\]])−\d+(?:\.\d+)?/gu) ?? [];
+}
+
+/** The numbers below zero a text writes with a hyphen for the sign. */
+const hyphened = (text: string) => text.match(/(?<![^\s(«„])-\d+(?:[.,]\d+)?/gu) ?? [];
+
+/**
+ * The decimals a Russian text writes by a point, 1.5, and the lists it writes with no space after a
+ * comma, 1,2,3, where the learner would read a decimal: what the format reads without a word. A day
+ * and its month, 03.04, and a date, 3.04.2030, are no decimals.
+ */
+export function wrongCommas(text: string): { points: string[]; lists: string[] } {
+  const runs = text.match(/\d+(?:[.,]\d+)+(?:\s?\/\s?\d+)?/gu) ?? [];
+  const points = runs.filter((run) => /^(?:0|[1-9]\d*)\.\d+$/u.test(run));
+  const lists = runs.filter((run) => run.includes(",") && !/^\d+,\d+$/u.test(run));
+  return { points, lists };
 }
 
 /**
@@ -261,6 +289,14 @@ const says = (text: string, stems: readonly string[]) =>
   new RegExp(`(?<!\\p{L})(?:${stems.join("|")})`, "u").test(text);
 
 /**
+ * What a text is free of, since picture-kit words it in the language and not the translator: the
+ * ending and question marks of its base, as of a picture's words and the options of a task the
+ * converter writes; and the signs of decimals and of numbers below zero, as of the words of every
+ * picture, which write a place by a point, (7.5, 2.6), in Russian too.
+ */
+export type Free = { ending?: boolean; signs?: boolean };
+
+/**
  * The rules a translated text breaks against its base's, by the language of each: base in from,
  * given in to. A program reads no meaning, so the rules hold what can be counted and matched.
  */
@@ -271,7 +307,7 @@ export function wordingOf(
   to: string,
   dictionary: Dictionary,
   extraTerms: Dictionary["terms"] = [],
-  picture = false,
+  free: Free = {},
 ): Wording[] {
   const out: Wording[] = [];
   const add = (rule: string, message: string) => out.push({ rule, message });
@@ -288,13 +324,30 @@ export function wordingOf(
       "translation.form",
       `quotation marks of another language: ${to === "ru" ? "«» and „“" : "“” and ‘’"} here`,
     );
+  if (to === "ru" && !free.signs) {
+    const { points, lists } = wrongCommas(given);
+    if (points.length > 0)
+      add(
+        "translation.decimal",
+        `a decimal written with a point, ${points.join(", ")}: Russian writes the comma`,
+      );
+    if (lists.length > 0)
+      add("translation.decimal", `a list with no space after its commas, ${lists.join("; ")}`);
+  }
+  const side = sideOf(base, from);
+  const opens = side && SIDES[to]?.[side];
+  if (opens && !given.startsWith(opens))
+    add(
+      "translation.side",
+      `its base opens as "${SIDES[from]![side]}", and it does not as "${opens}"`,
+    );
   const phrase = dictionary.phrases[base.trim()];
   if (phrase !== undefined && given.trim() !== phrase)
     add("translation.phrase", `the dictionary translates "${base.trim()}" as "${phrase}" alone`);
-  if (!picture && ending(base) !== ending(given))
+  if (!free.ending && ending(base) !== ending(given))
     add("translation.form", `ends as "${ending(given)}", and its base as "${ending(base)}"`);
   const questions = (text: string) => (text.match(/\?/gu) ?? []).length;
-  if (!picture && questions(base) !== questions(given))
+  if (!free.ending && questions(base) !== questions(given))
     add("translation.form", `${questions(given)} question marks, and its base ${questions(base)}`);
   const said = (text: string, lang: string) =>
     new Set([...numbersInDigits(text, lang), ...numbersInWords(text, lang)]);
@@ -311,11 +364,18 @@ export function wordingOf(
       "translation.numbers",
       `writes ${[...new Set(added)].join(", ")}, which its base does not say`,
     );
+  const signed = (list: readonly string[]) => [...new Set(list)].sort().join(", ") || "none";
+  const [below, kept] = [signed(belowZero(base, from)), signed(belowZero(given, to))];
+  if (!free.signs && below !== kept)
+    add("translation.sign", `the numbers below zero are ${kept}, and its base's ${below}`);
+  if (!free.signs && hyphened(given).length > hyphened(base).length)
+    add("translation.sign", `${hyphened(given).join(", ")} with a hyphen: the sign is −`);
   const most = Math.ceil(words(base).length * dictionary.limits.ratio) + dictionary.limits.slack;
-  if (words(given).length > most)
+  const length = words(to === "ru" ? pointed(given) : given).length;
+  if (length > most)
     add(
       "translation.length",
-      `${words(given).length} words, and at most ${most} for the ${words(base).length} of its base`,
+      `${length} words, and at most ${most} for the ${words(base).length} of its base`,
     );
   if (from === "en" && to === "ru") {
     // Dot paper, as a picture's words call it, is no girl named Dot.

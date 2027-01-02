@@ -22,6 +22,7 @@ import {
   gatedSource,
   made,
   mirrorTask,
+  reasonedTask,
   sourceTask,
   BALANCE as TESTING_BALANCE,
   temporary,
@@ -83,6 +84,41 @@ test("the schema refuses a task that breaks it, and says where", () => {
     /\/0\/statement: must match pattern/,
   );
   assert.match(schemaProblems({}, "x: ").join("\n"), /^x: \/: must be array$/m);
+});
+
+test("the schema takes a type and the reasons of five options, whose texts are then longer", () => {
+  assert.deepEqual(problemsOf(sourceTask({ type: "lower-pan" })), []);
+  assert.match(problemsOf(sourceTask({ type: "Lower pan" })).join("\n"), /\/0\/type: must match/);
+  assert.deepEqual(problemsOf(reasonedTask()), []);
+
+  const { reasons, ...bare } = reasonedTask();
+  assert.match(
+    problemsOf(bare).join("\n"),
+    /\/0\/options\/0\/text: must NOT have more than 40 characters/,
+  );
+  const long = reasonedTask();
+  long.options[0] = { text: `Possible: ${"a".repeat(71)}` };
+  assert.match(
+    problemsOf(long).join("\n"),
+    /\/0\/options\/0\/text: must NOT have more than 80 characters/,
+  );
+  assert.match(
+    problemsOf(reasonedTask({ reasons: reasons!.slice(1) })).join("\n"),
+    /\/0\/reasons: must NOT have fewer than 5 items/,
+  );
+  const { proves: _, ...half } = reasons![0]!;
+  assert.match(
+    problemsOf({ ...bare, reasons: [half, ...reasons!.slice(1)] }).join("\n"),
+    /\/0\/reasons\/0: must have required property 'proves'/,
+  );
+});
+
+test("the solver of a task whose options give their reasons is asked for the side, yes or no", () => {
+  const task = reasonedTask();
+  assert.deepEqual(offeredOf(task), { options: [{ truth: true }, { truth: false }] });
+  assert.equal(proofTask(task, "balance").key, 1);
+  assert.equal(proofTask({ ...task, key: 3 }, "balance").key, 0);
+  assert.deepEqual(checkTask(proofTask(task, "balance")), []);
 });
 
 test("every task of the topic balance is proved by picture-kit's balance solver", () => {

@@ -14,6 +14,9 @@ For each task:
 2. Then look for a second reading: words that can be read another way, a picture that can be seen
    another way, a fact that is missing, an option that is also right under a fair reading, or an
    answer that the picture or the words give away without the skill. Name each you find.
+   Where the options give a side with a reason, `Possible: …` or `Impossible: …`, read all five to the
+   end: the right one has the right side, a reason that is true and from which the side follows. Another
+   with a true reason that proves its side is a second reading.
 3. Say whether a child of the grade could read the statement alone, and which words or the picture
    would stop them.
 

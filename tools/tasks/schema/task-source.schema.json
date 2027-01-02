@@ -133,7 +133,8 @@
             "text": {
               "$ref": "#/$defs/line",
               "type": "string",
-              "maxLength": 40
+              "maxLength": 80,
+              "description": "At most 40 characters, and 80, two lines on a phone, in a task whose options give their reasons."
             }
           },
           "required": ["text"],
@@ -192,6 +193,26 @@
         }
       ]
     },
+    "reason": {
+      "type": "object",
+      "properties": {
+        "fact": {
+          "$ref": "#/$defs/line",
+          "description": "What the option's reason says, in full: a sentence that is true or false by itself."
+        },
+        "holds": {
+          "type": "boolean",
+          "description": "Whether the fact is true in the task."
+        },
+        "proves": {
+          "type": "boolean",
+          "description": "Whether the side the option names, possible or impossible, follows from the fact."
+        }
+      },
+      "required": ["fact", "holds", "proves"],
+      "additionalProperties": false,
+      "description": "What an option that gives its side with a reason leans on."
+    },
     "trap": {
       "type": "object",
       "properties": {
@@ -225,6 +246,10 @@
           "minimum": 1,
           "maximum": 5,
           "description": "How hard the task is within its band, from 1 to 5."
+        },
+        "type": {
+          "$ref": "#/$defs/local_id",
+          "description": "The type of the task, by the key step it needs: one of the types of the topic's idea, in a module whose gates.json sets types, and absent in every other."
         },
         "statement": {
           "$ref": "#/$defs/line",
@@ -292,6 +317,15 @@
           "minimum": 0,
           "maximum": 4,
           "description": "The index in options of the option that answers."
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/reason"
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "Where each option names a side and its reason — Possible: … or Impossible: … —, what each leans on, in the order of options; absent in every other task."
         },
         "units": {
           "type": "array",
@@ -430,6 +464,29 @@
       ],
       "additionalProperties": false,
       "allOf": [
+        {
+          "if": {
+            "not": {
+              "required": ["reasons"]
+            }
+          },
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "maxLength": 40
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         {
           "if": {
             "properties": {

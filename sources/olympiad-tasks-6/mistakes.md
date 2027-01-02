@@ -1,0 +1,182 @@
+# Mistakes
+
+The one catalogue of mistakes for olympiad-tasks-6: each id has one meaning, and every topic's Mistakes, and every "Trap:" of its examples, uses only these ids. An id of grades 1 to 5 keeps its meaning here. A line says what the child does wrong, then the topics that use the id.
+
+- off-by-one: lands one place, step or thing too far or too short: counts the start (today, the start hour, the start square) as a step, gives a gap to every post in a line, or misses or adds one when counting on. Topics: clever-counting, count-in-groups, enumeration, games, invariants, motion, remainders, sure-to-get, whole-only.
+- ring-as-line: forgets that a ring closes, so the last place stands next to the first: gives a ring one gap fewer than points, stops at the end of a ring, or does not go on from the first place after the last. Topics: paths, true-and-false.
+- missed-case: leaves out a case: a thing, a kind, a coin, a cube, a way, a number, a figure, a copy of a shape or a weighing that comes out level. Topics: angles, averages, below-zero, chance, colourings, count-in-groups, decimals, enumeration, figure-counting, impossible, into-a-product, isosceles, number-puzzles, paths, primes-and-factors, true-and-false, where-to-start, who-knows-what, whole-only.
+- only-small: counts the small pieces the lines cut and no figure made of several, such as the whole. Topics: figure-counting.
+- double-count: counts one thing twice: a shared side, the child in the middle, a figure from another corner, A with B and B with A. Topics: area, figure-counting, paths, where-to-start.
+- stopped-early: gives a step on the way as the answer: the first of two steps, the things that do not help without the one that must, a part of the sum. Topics: angles, area, area-ratios, below-zero, chance, chases, circles, clever-counting, count-in-groups, digits, into-a-product, isosceles, motion, name-the-unknown, number-puzzles, percents, primes-and-factors, right-triangle, sure-to-get, wheels, work-rate.
+- first-found-not-best: takes the first way that works, not the fewest coins, cuts, moves, trips or weighings or the shortest path. Topics: below-zero, number-puzzles, pouring, views, weighings, whole-only.
+- one-clue-only: answers from one balance, clue, group, card, sign, row or column and ignores the others. Topics: number-puzzles.
+- answered-other-question: gives another number or thing the task names: the other kind, the hour on a clock for how long, the faces in sight, the count before a move. Topics: into-a-product, name-the-unknown, percents.
+- kind-too-narrow: counts or compares only part of the kind asked: only the fish of "animals", only the squares of "rectangles", only the part of a circle outside the middle. Topics: figure-counting.
+- wrong-operation: adds where the task takes away, multiplies or shares, or the other way round: 4 + 6 for 4 boxes of 6, 36 × 3 for 36 shared by 3. Topics: angles, area, into-a-product, name-the-unknown.
+- number-from-text: answers with a number the statement or the picture gives, not one worked out. Topics: percents.
+- reversed-relation: reads a relation the wrong way: heavier as lighter, after as before, upper as lower, most as fewest, the front as the back, left as right, "has" as "has no". Topics: percents.
+- ignored-condition: drops a condition of the task: a "not", a wall or a rock, a card used once only, the change the story makes, a place that stays empty. Topics: colourings, pouring, where-to-start, whole-only.
+- half-checked: makes one of two requirements right and not the other: the row but not the column, the turn but not the colour, the last digit but not the sum of the digits, one remainder but not the other. Topics: decimals, into-a-product, number-puzzles, remainders, sure-to-get, true-and-false, whole-only.
+- judged-by-look: chooses by a look, not by the rule: the biggest half or coin, a blank half, another colour, the thing nearest the walker. Topics: angles, area, area-ratios, circles, isosceles, right-triangle, symmetry, views.
+- turned-is-different: does not take a turned square or a turned piece for the same shape, or a piece turned over for the same where the task allows it. Topics: figure-counting.
+- wrong-rule: goes on with a row by a rule it does not have: adds the same each time where the step itself grows, repeats a shorter part, or takes the wrong thing for the one that a move does not change. Topics: invariants, isosceles.
+- guessed-undecided: picks one of the answers that fit when the clues do not decide, instead of "we cannot tell". Topics: true-and-false, who-knows-what.
+- misread-balance: takes the higher pan for the heavier side, a level balance for a tipped one, or a tipped balance for one that tells nothing. Topics: weighings.
+- counted-only-seen: counts only the cubes in sight and leaves out the cube a cube in the air must rest on, or counts only the faces of a solid that face the reader. Topics: views.
+- years-once: adds the years once for a whole family, not once for each person. Topics: name-the-unknown.
+- odd-for-even: gives an odd place, count or sum where only an even one can be, or the other way round: the light on after 20 taps, an odd number of points with an odd number of lines. Topics: colourings, impossible, invariants, paths.
+- leading-zero: starts a number of two or more digits with 0, as 07, or takes 01 for the smallest number. Topics: count-in-groups, digits, enumeration.
+- missed-carry: leaves out a ten or a hundred made in one column or taken from the next: 347 + 85 as 322. Topics: digits.
+- unequal-parts: takes one of so many parts for that part of the whole though the parts are not equal: one of four strips for a quarter. Topics: area-ratios, symmetry.
+- rest-left-out: counts only the full groups when the things left over need one more, or the other way round. Topics: sure-to-get.
+- opposite-for-next: takes a neighbour for the one opposite, on a cube or round a ring, or the one opposite for a neighbour. Topics: views.
+- trusted-a-liar: takes a sign the rule makes false, or a liar's words, as true. Topics: true-and-false, who-knows-what.
+- rule-unchecked: picks a place or a speaker that makes one sign true without counting the true signs against the rule. Topics: true-and-false.
+- lucky-case: counts on luck and not on the worst that can come: the first weighing finds the coin at once. Topics: sure-to-get, weighings.
+- digit-for-value: takes a digit for what it is worth, or a number for its digits: 3 for the 3 of 305, or 305 for the sum 3 + 0 + 5. Topics: digits.
+- shared-once: forgets that what two circles, two lines or two parts share is counted in both, so it takes the two sums as if nothing were shared: 14 + 12 children for those who swim or draw, the centre of a cross counted once, a cut taken into the way round of one part alone. Topics: area, circles, count-in-groups, number-puzzles.
+- units-mixed: adds or compares numbers of two units as if they were one: 2 metres and 30 centimetres as 32, 1 kilogram less than 300 grams. Topics: chases.
+- parts-miscounted: shares by the wrong number of equal parts: 48 in the ratio 1 : 3 by 3, not by 4; the sum of a mean by the count of before, when one more has joined. Topics: averages, decimals, name-the-unknown.
+- pairs-not-halved: adds up what is counted from both sides and does not halve it: the pairs of a, b and c for the three together, 8 × 7 matches of eight teams, the lines at all the points. Topics: averages, figure-counting, paths, views.
+- hour-as-hundred: takes an hour for 100 minutes: 12:10 less 35 minutes as 11:75, 1 hour 20 minutes as 120 minutes. Topics: motion.
+- month-length: gives a month the wrong number of days: four whole weeks, 30 for 31, the days of the month beside it, or goes on past its last day. Topics: remainders, where-to-start.
+- quotient-for-rest: counts on by the number of whole weeks or turns, not by what is left over: 31 days are 4 weeks and 3 days, so 4 on. Topics: remainders.
+- no-rest-is-first: when nothing is left over, gives the first of the part that repeats, not the last: bead 48 of a part of 4 as bead 1. Topics: remainders.
+- letter-two-ways: gives one letter two different digits or numbers, or gives two letters the same digit where the task says that they differ. Topics: digits, name-the-unknown.
+- wrong-denial: turns a false sentence into the wrong one: "all are red" is false, so "none is red"; "not in the first" is false, so "in the last". Topics: impossible, true-and-false, who-knows-what.
+- one-mover-only: lets one of the two move, work or go wrong and the other stand still, though both do so at once: 12 km from one of them alone, or the minutes of one wrong clock where both are wrong. Topics: chases, motion, work-rate.
+- chase-as-meeting: adds what both go in a minute where one follows the other, or takes one from the other where they come towards each other or go apart. Topics: chases.
+- squares-not-counted: makes a shape of another size than its parts can cover, since it never counts their small squares: 4 pieces of 4 squares as a square of side 5. Topics: colourings.
+- double-side-double-area: thinks that a square with a side twice as long covers only twice as much, or that a cube with such an edge holds only twice as much. Topics: area-ratios.
+- added-for-scaled: adds to one amount as much as was added to the other, though both grow as many times: 3 packets for 12 coins, so 5 packets for 14; 3 : 5 as 6 : 8. Topics: area-ratios, motion, work-rate.
+- lost-zero: loses a zero or adds one when it multiplies or shares tens, hundreds and thousands: 60 × 40 as 240. Topics: clever-counting.
+- inside-forgotten: forgets what is inside: the cubes that the paint does not reach, or counts them as painted; the walls of a hole, or the empty place in it. Topics: views.
+- line-twice: goes along a line twice, or lifts the pencil, and still calls it one stroke. Topics: colourings.
+- one-part-for-several: takes what is known for one part though it is several: 36 is three quarters, so 36 × 4. Topics: percents.
+- went-for-stayed: takes what went away for what stayed, or the other way round: a third went, so the rest is one third. Topics: chance, percents.
+- diagonal-forgotten: makes the rows and the columns right and never adds up a diagonal, which must have the same sum. Topics: number-puzzles.
+- now-for-then: uses an age, a time or a place of now where the task speaks of another moment: Lina's age today where it says "in three years", the place of the first one when the second sets off. Topics: chases.
+- ones-digit-decides: tells by the last digit alone what it does not tell: 23 can be shared by 3, for it ends in 3; 28 by 8; a number that ends in 6 is a square. Topics: impossible.
+- product-not-least: multiplies two numbers for the first number or time they share, though a smaller one serves: 6 and 4 meet at 24, not at 12. Topics: chases, paths.
+- times-added: adds the times of two who work together, or takes the middle of them: 3 hours and 6 hours as 9. Topics: work-rate.
+- and-for-or: judges a sentence with "and" or "or" by one half of it, or reads one of them as the other. Topics: true-and-false.
+- few-tries-enough: says that it cannot be done after a few tries that fail, without a reason why it never can. Topics: colourings, games, impossible, invariants, symmetry.
+- two-heaps-only: splits the coins into the two heaps on the pans, and forgets the heap beside the balance, of which a level balance tells. Topics: weighings.
+- minus-as-plus: adds a number that stands after a minus, or takes one away that stands after a plus, in a long row of both signs: 10 − 4 + 3 as 10 − 7. Topics: clever-counting.
+- names-added: adds, or takes away, the numbers over the line and the numbers under it: 1/2 and 1/4 as 2/6. Topics: clever-counting.
+- mean-of-means: takes the mean of two means though the groups are not equally large: 10 with a mean of 6 and 5 with a mean of 12 as 9, not 8. Topics: averages.
+- percent-of-the-old: takes the second percent of the amount before the first change: 400 up by 20 % and down by 20 % as 400, not 384. Topics: percents.
+- one-counted-as-prime: takes 1, or an odd number such as 9 or 15, for a prime. Topics: primes-and-factors.
+- factor-lost: leaves a prime out, or takes one that stands twice only once: 60 as 2 × 3 × 5. Topics: primes-and-factors.
+- bound-without-example: gives a bound that no example reaches: says that it cannot be more than 12 and answers 12, where the most that can be is 11. Topics: averages, paths, sure-to-get, whole-only.
+- order-counted: counts the same choice again for each order of it: 8 × 7 pairs out of eight children, not half of them. Topics: enumeration, figure-counting.
+- choices-added: adds the choices of the places where they are multiplied: 3 hats and 4 scarves as 7, not 12. Topics: count-in-groups, enumeration, into-a-product, where-to-start.
+- speeds-averaged: adds the two speeds and halves, though the times differ: 3 hours at 10 km and 1 hour at 30 km as 20, not 15. Topics: motion.
+- triangle-not-halved: gives the whole rectangle for the triangle in it: a base of 6 and a height of 4 as 24, not 12. Topics: area, coordinates, right-triangle.
+- rests-not-reduced: gives a rest as large as the number shared by, or larger: rests of 5 and 4 by 7 as 9, not 2. Topics: remainders.
+- wrong-way-turn: turns or moves round the wrong way, against the clock hands, or a half turn for a quarter. Topics: coordinates, symmetry.
+- turn-for-mirror: turns or slides a figure where it is mirrored, or mirrors it where it is turned; takes a piece that is the mirror image for the same piece turned. Topics: symmetry.
+- wrong-jug-emptied: empties the jug that holds what is still needed, or fills the one that should be emptied, and comes back to an earlier state. Topics: pouring.
+- poured-past-full: pours in more than there is room for, or forgets what stays behind in the other jug. Topics: pouring.
+- slanted-as-straight: mirrors over a slanting line as if it stood upright or lay flat: the hole goes straight across the page, not across the line. Topics: symmetry.
+- gears-same-way: thinks two gears that touch turn the same way. Topics: wheels.
+- nobody-comes-back: counts only the trips across, and forgets that somebody must bring the boat back. Topics: pouring.
+- greedy-move: takes as many as the rules allow, and does not look at what is left for the other player. Topics: games.
+- own-turn-only: plans only its own moves, and forgets that the other player answers each of them, and well. Topics: games.
+- wrong-worst: takes the smaller group, or one of each, for the unluckiest handful: 5 red and 7 blue, so 5 + 1. Topics: sure-to-get.
+- place-counted-once: counts what a digit or a letter is worth in one place only, though it stands in several: the letter A of AB and BA as A, not as 11 × A. Topics: count-in-groups, digits.
+- block-as-double: takes a block of digits that is moved or written again for the same block added once more, and forgets what its new place makes of it: 3737 as 37 + 37, not 37 × 101. Topics: digits, primes-and-factors.
+- order-changes-rest: thinks that another order of the digits changes what is left over when the number is shared by three or by nine: 1234 leaves 1 by 9, so 4321 leaves another rest. Topics: digits, invariants.
+- exponents-multiplied: multiplies how often each prime stands in the number, and forgets that a divisor may also take it no time at all: the divisors of 2³ × 3² as 3 × 2, not 4 × 3. Topics: primes-and-factors.
+- both-share-prime: gives a prime factor to both of two numbers that stand next to each other, or splits its copies between them: 8 in the product of 7 and 8 shared as 2 and 4. Topics: primes-and-factors.
+- odd-exponent-square: takes a number for a square or a cube though one of its primes stands in it the wrong number of times: 2³ × 3² as a square. Topics: primes-and-factors.
+- lead-in-counted: counts the numbers that stand before a row begins to repeat as a part of what repeats: 5, 2, 4, 8, 2, 4, 8 as a part of four numbers. Topics: remainders.
+- short-for-over: takes what is missing to a full row for what is left over, or the other way round: one short by 3, by 4 and by 5 as one left over by each. Topics: remainders.
+- shift-not-undone: finds a number that was made larger or smaller to help, and gives it as it stands, without the step back: (a + 1) is 7, so a is 7. Topics: decimals, into-a-product.
+- parity-unchecked: takes any two factors for the difference and the sum of two whole numbers, though one is odd and the other even: 2 × 15 as 30, so the sides are 8 and a half and 6 and a half. Topics: into-a-product.
+- one-not-taken-off: makes an amount round by adding a little to it, and does not take that little off again: 999 × 7 as 7000; 1 + 2 + 4 + 8 as 16. Topics: clever-counting.
+- gap-for-number: takes the fraction that lacks more for the larger one, or gives what is missing in place of the number: 7/8 as less than 6/7, for 1/8 is less than 1/7. Topics: clever-counting.
+- middle-squared: takes the product of two numbers as far from a middle on either side for the square of the middle: 98 × 102 as 100 × 100. Topics: clever-counting.
+- point-misplaced: puts the decimal point in the wrong place, or moves it the wrong way: 0.3 × 0.2 as 0.6; 1.5 × 10 as 1.50. Topics: decimals.
+- longer-is-larger: takes the decimal with more digits after the point for the larger one: 0.35 above 0.4, as 35 is above 4. Topics: decimals.
+- round-one-side: takes a rounded number for the exact one, or lets the true number lie on one side of it only: 3.7 as at least 3.7, not as from 3.65 up to 3.75. Topics: decimals.
+- tail-cut: cuts a decimal that never ends after its first digits, and works with the short one: 0.333… as 0.3. Topics: decimals.
+- below-zero-reversed: takes the number that lies farther below zero for the larger one: −7 above −3. Topics: below-zero, coordinates.
+- zero-not-counted: forgets that zero is a step too when the line is crossed from one side to the other, or counts it twice: from −2 to 3 as three whole numbers in between, without zero. Topics: below-zero.
+- change-once: takes a number off once when its plus becomes a minus, not twice: once to take it away, and once more to go below: 1 + 2 + 3 with a minus before 3 as 3, not as 0. Topics: below-zero.
+- minus-means-minus: thinks that a product with a minus in it is always below zero, or that a minus taken away is still a minus: (−2) × (−3) as −6; 5 − (−2) as 3. Topics: below-zero.
+- one-direction-only: measures a distance from a point, or counts from it, to one side only, though the other side fits as well: 4 steps from 3 as 7 alone, without −1. Topics: below-zero.
+- bound-included: lets "more than" mean the same or more, or "at least" mean more, and is off by a step at the bound: more than 5 as 5 and up. Topics: whole-only.
+- not-whole-accepted: gives an answer, or takes a step, in which a thing or a person is not whole: 3/8 of 20 children. Topics: whole-only.
+- powers-multiplied: multiplies the small numbers of two powers where the powers are multiplied and the small numbers are added: 2³ × 2⁴ as 2¹², not 2⁷. Topics: number-puzzles.
+- outer-for-inner: takes the angle beside the one asked, on the other side of a line, for the angle itself: 110° for 70°. Topics: angles, isosceles.
+- wrong-angle-sum: takes the wrong whole for the angles that stand together: a full turn for a straight line, or the sum of a triangle for every shape: the angles of a five-cornered shape as 360°. Topics: angles, isosceles.
+- top-for-foot: takes the wrong two angles of a triangle with two equal sides for the equal ones: the angle between the equal sides equal to one at the foot. Topics: angles, isosceles.
+- legs-added: adds the two sides of a right angle for the slanted way, which is shorter: sides of 6 and 8 as 14, not 10. Topics: right-triangle, views.
+- square-not-undone: gives the square on a side as the side itself, or the side for its square: 25 for 5. Topics: right-triangle.
+- longest-as-leg: takes the longest side of a right triangle for one of the two at the right angle, and adds where it takes away: a slanted side of 13 and a side of 5 as 169 + 25. Topics: right-triangle.
+- slanted-for-height: takes a slanted side for the height, which stands straight on the base: sides of 5 and 6 and a height of 4 as half of 5 × 6. Topics: area, right-triangle.
+- wrong-side-halved: halves the wrong side of half an equal-sided triangle: not the one across from the smallest angle: the longest side is 10, so the one across from 60° is 5. Topics: right-triangle.
+- lean-changes-area: thinks that a shape that leans, or whose corner slides along a line, covers more or less than before: the longer triangle is the larger one. Topics: area.
+- one-side-share: takes the part cut from one side for the part of the whole area, and forgets the other side: half of one side and a third of the other as a half. Topics: area-ratios, chance.
+- part-to-part: compares a part with the rest where it has to be compared with the whole, or the other way round: 1 red ball to 3 blue ones as a third of all. Topics: area-ratios, chance.
+- radius-for-diameter: takes the radius of a circle for its diameter, or the diameter for the radius: a circle 10 across as one of radius 10. Topics: circles, wheels.
+- round-for-area: takes the way round a circle for what it covers, or the other way round: 2 × π × 5 for a circle's area. Topics: circles, wheels.
+- radius-not-squared: thinks that a circle twice as wide covers only twice as much, or multiplies by the radius once: radius 6 covers twice as much as radius 3. Topics: circles.
+- inside-as-outside: adds two radii where one circle lies inside the other, or takes one from the other where they stand side by side: circles of 2 and 7, one inside, as 9 apart. Topics: circles.
+- more-circles-longer: thinks that many small round ways together are longer, or shorter, than one large one across the same line: four half circles on a line longer than one over all of it. Topics: wheels.
+- centre-path-forgotten: counts the turns of a rolling circle by the edge it rolls on, not by the way of its own centre: a coin round an equal coin as one turn, not two. Topics: wheels.
+- turns-as-teeth: lets the wheel with more teeth turn more often, or lets the wheels in between change the turns: 40 teeth and 10 teeth, so the large one turns four times as often. Topics: wheels.
+- rope-not-shorter: keeps a rope as long as before after it has bent round a corner: a rope of 10 round a wall of 4 as still 10. Topics: wheels.
+- distance-changes-mirror: thinks that one sees more of oneself, or needs a smaller mirror, a step farther away: twice as far, so a mirror of half the size. Topics: symmetry.
+- bounce-forgotten: makes the way straight for one bounce and forgets the next, or lets a ball leave the wall at another angle than it came: three bounces, and only one mirror image of the table. Topics: symmetry.
+- coordinates-swapped: takes the two numbers of a point in the other order: first up, then across: (2, 5) as 5 across and 2 up. Topics: coordinates.
+- axes-mixed: adds steps across and steps up into one number, though each of them changes its own number of the point: 3 across and 4 up as 7 across. Topics: coordinates.
+- halfway-for-end: gives the point half the way for the end of it, or goes the way to the middle once where it is gone twice: from 2 over the middle 5 to 5, not to 8. Topics: chases, coordinates.
+- graph-as-road: reads the line of a graph as a picture of the road: a line that rises as a hill, a level one as a level road: a level piece as walking on flat ground, not as standing still. Topics: coordinates.
+- height-for-slope: takes the higher point of a graph for the faster one, where the steeper piece is the faster: the one who is farther away as the one who walks faster. Topics: coordinates.
+- fits-so-possible: thinks that it can be done because the counts fit, though no way is shown: as many black squares as white ones, so the tiles must cover the board. Topics: colourings, impossible, invariants.
+- one-colouring-only: gives up, or says that it can be done, when one way of painting the board forbids nothing: the chessboard has as many of each colour, so a cover exists. Topics: colourings.
+- one-move-judged: sees what one move does and takes it for what every move does, or forgets a kind of move: the first move changes the sum by 2, so every move does. Topics: invariants.
+- growth-can-return: thinks that a number that only grows can come back to what it was: the sum grows at each step, and after many steps it is 10 again. Topics: invariants.
+- example-as-proof: takes one case that works, or that fails, for all of them: 3 + 5 + 7 can be shared by 3, so every three odd numbers can. Topics: impossible.
+- any-rest-for-square: thinks that a square can leave any rest, and so finds nothing in the way: a square that leaves 2 when it is shared by 3. Topics: impossible.
+- pair-broken: answers the other player's move with one outside its pair, or breaks a pair without need: the other takes the left mirror place, and the answer is somewhere else. Topics: games.
+- winning-losing-swapped: takes a place from which every move helps the other player for a good one, or the other way round: leaves 4 where one may take up to 4, so the other takes them all. Topics: games.
+- skill-changes-count: thinks that clever play changes how many moves there are, though every move does the same to the count: a careful player breaks the bar in fewer breaks. Topics: games.
+- one-threat-only: sees one threat, makes or stops it, and misses the other: blocks one line of three while another is open. Topics: games.
+- rule-read-backwards: reads "if the first, then the second" the other way round, or takes the rule to say something where its first part is not so: "if it rains, he takes a hat", so a hat means rain. Topics: who-knows-what.
+- silence-tells-nothing: takes "I do not know" for no news, and crosses nothing out after it: both say that they do not know, and all the cases stay. Topics: who-knows-what.
+- own-self-counted: counts the speaker among those they see, or leaves them out of the whole: a boy sees 3 boys, so there are 3 boys. Topics: name-the-unknown, who-knows-what.
+- knows-too-much: gives a person in the story what only the reader knows, or what is told later: the first speaker uses the words of the second. Topics: who-knows-what.
+- one-at-a-time: tests the things one after another, though one test could rule out half of them or more: 16 boxes with one prize as 15 questions. Topics: weighings.
+- same-set-twice: gives two things the same set of answers, so that the tests cannot tell them apart: both the red and the blue bottle go into the first cup alone. Topics: weighings.
+- largest-left-out: leaves out the largest weight or coin that still fits, and the smaller ones together cannot make up for it: 21 without the 16, from 8, 4, 2 and 1. Topics: weighings.
+- forgot-it-moves: crosses a place out for good, though what hides may come back to it: the first hole was empty once, so it stays empty. Topics: weighings.
+- slow-apart: sends each slow one over with the fastest, and pays for both of them: 10 and 5 minutes as 10 + 5, not 10 together. Topics: pouring.
+- glass-taken-full: turns a sandglass and counts its whole time, though only a part of the sand was on top: a 7-minute glass turned after 4 minutes as 7 more. Topics: pouring.
+- any-amount-poured: thinks that every amount can be measured with any jugs: 5 litres with jugs of 6 and 9. Topics: pouring.
+- started-at-the-free-one: begins with the one that fits anywhere, and has no place left for the one that has little choice: puts 1 first, though 7 has one neighbour only. Topics: paths, where-to-start.
+- alike-told-apart: counts a new way each time two things alike change places: the words of AAB as six. Topics: enumeration.
+- end-gaps-forgotten: forgets the places before the first and after the last when it puts things into the gaps of a row: 4 in a row as three places, not five. Topics: enumeration.
+- order-not-counted: counts a choice once where its orders are different answers: a captain and a helper out of five as ten ways, not twenty. Topics: enumeration.
+- cases-multiplied: multiplies the numbers of two kinds of endings where they have to be added: 3 ways that end in a short step and 5 in a long one as 15. Topics: where-to-start.
+- free-though-fixed: chooses a place freely though the other places have settled it already: every one of four switches free, though their sum must be even. Topics: where-to-start.
+- mirror-of-itself: halves all the cases though some of them are their own mirror image, or the two halves are not alike: half of 27 numbers, though 2 stands in the middle. Topics: count-in-groups.
+- straight-three-counted: counts three points that stand on one line as a triangle: the middle row of a grid of nine dots as a triangle. Topics: figure-counting.
+- unequal-cases: counts cases that do not come equally often as if they did: the sums of two dice as eleven equal cases. Topics: chance.
+- chance-added: adds the chances of two steps that both must come, or multiplies those of two ways of which one is enough: a half and then a half as a whole. Topics: chance.
+- not-one-fewer: keeps the number of balls the same after one has been taken out and not put back: 3 of 5 and then 3 of 5 again. Topics: chance.
+- promise-misread: reads "among any so many there is a red one" as the number of the red ones: among any 5 there is a red one, so 5 are red. Topics: sure-to-get.
+- middle-misread: takes the middle of a row as it is written, before it is put in order, or the mean, for the median: 7, 1, 4 with the median 1. Topics: averages.
+- lever-swapped: gives the larger share to the amount that lies farther from the mean, where it is the smaller one: 10 % and 40 % to make 20 % as one part to two. Topics: averages.
+- one-rises-other-falls: thinks that when a child changes groups the mean of one rises and the mean of the other must fall: the first mean went up, so the second went down. Topics: averages.
+- percents-added: adds percents, parts or ratios though they are taken of different wholes: 20 % up and then 10 % up as 30 % up. Topics: percents.
+- larger-share-larger-whole: thinks that the whole of which the larger part is taken is the larger one, though the parts are equal: a half of Ama's beads is a third of Ben's, so Ama has more. Topics: name-the-unknown.
+- there-not-back: counts for one way only what happens on the way there and on the way back: turns back 5 minutes earlier and comes home 5 minutes earlier, not 10. Topics: motion.
+- on-the-road-forgotten: counts those who set off later and forgets those who were on the road already: a bus an hour for six hours as six, not twelve. Topics: motion.
+- stream-forgotten: lets the stream help both ways, or hinder both ways, or leaves it out: a boat of 10 in a stream of 2 as 12 there and 12 back. Topics: chases.
+- growth-forgotten: takes a store that grows while it is used for one that stays the same: 10 cows for 20 days as 200 in the field from the start. Topics: work-rate.
+- more-hands-longer: lets more people take longer, or fewer take less time, for the same work: 3 painters take 8 days, so 6 take 16. Topics: work-rate.
+- rate-upside-down: adds or compares "how far on one litre" where it has to be "how many litres for one way", or reads one as the other: 10 km and 20 km on a litre as 15 km on a litre. Topics: work-rate.
+- faster-at-all: gives every job to the one who is faster at each of them, and lets the other wait: Ama is faster at both jobs, so Ama does both. Topics: work-rate.

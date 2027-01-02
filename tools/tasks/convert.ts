@@ -103,7 +103,7 @@ export type Drawn = {
 
 /**
  * A task converted: the YAML of tasks/<id>.yaml and the pictures it shows, with the text of its
- * statement and the words of its five options in the order of the source, as the YAML writes them.
+ * statement and the words of its five options in the order of the source, as the learner reads them.
  */
 export type Converted = {
   id: string;
@@ -139,6 +139,16 @@ function numberText(value: number, where: string, problems: string[]): string {
 }
 
 /**
+ * A number of an option in the words of a language: a number below zero has the sign −, and a
+ * decimal the comma in Russian, 1,5, and the point elsewhere. A check's key and trap values are data,
+ * written by numberText in every language.
+ */
+function shownNumber(text: string, lang: Lang): string {
+  const signed = text.replace(/^-/, "−");
+  return lang === "ru" ? signed.replace(".", ",") : signed;
+}
+
+/**
  * The words of each option, as the learner reads it on its button: a number in digits, a thing by
  * picture-kit's word for it, a text and a letter as they are, a truth as Yes or No, "it cannot be
  * told" as UNDECIDED, and a scene by its letter in the picture of choices.
@@ -160,7 +170,11 @@ export function optionTexts(
     return words ?? text;
   };
   return options.map((option, i) => {
-    if ("number" in option) return numberText(option.number, `${where}options[${i}]`, problems);
+    if ("number" in option)
+      return shownNumber(
+        numberText(option.number, `${where}options[${i}]`, problems),
+        speech?.lang ?? "en",
+      );
     if ("thing" in option) return capital(wordOf(option.thing as Thing, 1, speech?.lang ?? "en"));
     if ("text" in option) return option.text;
     if ("letter" in option) return option.letter;
@@ -230,24 +244,28 @@ function trapValues(texts: readonly string[], task: SourceTask): Yaml[] {
  * with any other options, a choice by tapping one of their texts.
  */
 function answerSlot(task: SourceTask, texts: readonly string[], where: string, problems: string[]) {
-  const key = texts[task.key]!;
   const numbers = task.options.every((option) => "number" in option);
   if (task.units && !numbers)
     problems.push(`${where}units: only five numbers are written with units`);
-  if (numbers)
+  if (numbers) {
+    // optionTexts has told what is wrong with a number already.
+    const values = task.options.map((option) =>
+      "number" in option ? numberText(option.number, where, []) : "",
+    );
     return {
       binding: "anywhere",
       check: {
         kind: "number",
-        key,
+        key: values[task.key]!,
         ...(task.units ? { units: task.units } : {}),
-        trap_values: trapValues(texts, task),
+        trap_values: trapValues(values, task),
       },
     };
+  }
   return {
     binding: "choice",
     options: texts,
-    check: { kind: "choice", key, trap_values: trapValues(texts, task) },
+    check: { kind: "choice", key: texts[task.key]!, trap_values: trapValues(texts, task) },
   };
 }
 

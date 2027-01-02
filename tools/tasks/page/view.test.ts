@@ -6,7 +6,15 @@ import { test } from "node:test";
 import { digestOf, REVIEW } from "../review.ts";
 import type { SourceTask } from "../schema/task-source.ts";
 import { topicOfFile } from "../source.ts";
-import { BALANCE_IDEA, gatedSource, heldToHelp, MADE, passedAI, sourceTask } from "../testing.ts";
+import {
+  BALANCE_IDEA,
+  gatedSource,
+  heldToHelp,
+  MADE,
+  passedAI,
+  reasonedTask,
+  sourceTask,
+} from "../testing.ts";
 import { type Drawings, fingerprint, MEDIA, readView } from "./view.ts";
 
 const scene = (tilt: string) => ({
@@ -246,6 +254,21 @@ test("the gates AI runs are shown with their results on the present text, and a 
       [null, null],
     ],
   );
+});
+
+test("a task is shown with its type and with what each of its options leans on", (t) => {
+  const task = reasonedTask({ type: "lower-pan" });
+  const { source, module } = gatedSource(t, { balance: [task, sourceTask()] });
+  const { tasks } = readView(source, module);
+  const shown = tasks.get("apple-over-pear")!;
+  assert.equal(shown.type, "lower-pan");
+  assert.deepEqual(
+    shown.options.map((option) => option.reason),
+    task.reasons,
+  );
+  const plain = tasks.get("pear-apple")!;
+  assert.equal(plain.type, null);
+  assert.ok(plain.options.every((option) => option.reason === null));
 });
 
 test("G17 is shown where gates.json holds the module to it", (t) => {

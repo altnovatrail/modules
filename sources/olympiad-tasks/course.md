@@ -55,17 +55,17 @@ task and no module.
 | 6 | 25 | 130 | none | 8 |
 
 - The reading grade is Flesch–Kincaid's, with the words of the topic's list counted as one syllable.
-- Grades 1 to 5 are decided, and the `gates.json` of each holds them. Grade 6 is a proposal, which
-  the author confirms or changes when the grade's module is planned; its `gates.json` then holds the
-  figures.
+- The figures are decided, and the `gates.json` of each grade holds them. Where the largest number is
+  none, a text may hold any; what a solver tries and a scene draws stays within 10 000.
 - How many tasks a topic has is each grade's `module.md`: 21 in grade 3, 5 of them reference tasks,
-  and 26 in grades 4 and 5, 5 and a pool of 21. Grade 6 is to be decided.
+  26 in grades 4 and 5, 5 and a pool of 21, and 30 in grade 6, 5 and a pool of 25. In grade 6 a topic
+  has five types of task, each by its key step, with six tasks each.
 - A topic may raise the largest number for a fact it reads off, as a calendar's dates up to 31, by
   its entry under `topics` of `gates.json`; never a count the child works out.
 
 ## Pictures fall with the grade
 - At least this share of a grade's tasks shows a picture in the statement: grade 1 85 %, grade 2
-  70 %, grades 3 and 4 55 %, grade 5 45 %, grade 6 25 %. A child learns to draw a task.
+  70 %, grades 3 and 4 55 %, grade 5 45 %, grade 6 40 %. A child learns to draw a task.
 - Each topic's idea sets its own share, `picture:` of its header, and its tasks keep within
   `picture_spread` points of it; the module's share holds once every skill has tasks.
 - A task with no picture keeps its scene: the solver reads it, the statement gives every fact in
@@ -79,6 +79,8 @@ task and no module.
 - Every task has one answer slot and five options: the key and four wrong ones. A number answer is
   five numbers; a thing named in one word is that word; options that only a picture tells apart are
   the letters A to E of a picture of options.
+- In grade 6 a task that asks whether something can be has five options each of which gives a side and
+  its reason, "Possible: …" or "Impossible: …", as the grade's `rules.md` says: the side alone is a guess.
 - Every wrong option is a mistake a child of the grade makes, with its trap from the module's
   catalogue and a few kind words to the child who taps it. Where no likely mistake is left, the
   option is one the statement rules out, and its words say why.

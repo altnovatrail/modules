@@ -29,6 +29,7 @@ const GATES = {
   G15: "пределы",
   G16: "решение и картинка",
   G17: "помощь",
+  G18: "типы",
 };
 
 const state = {
@@ -348,6 +349,14 @@ function shuffle() {
   renderOptions();
 }
 
+/** What an option that gives its reason leans on, as the source records it, or nothing. */
+function reasonOf({ reason }, i) {
+  if (!reason) return [];
+  const holds = reason.holds ? "верно" : "неверно";
+  const proves = reason.proves ? "доказывает" : "не доказывает";
+  return [[`Довод ${"ABCDE"[i]}`, `${reason.fact} — ${holds}, ${proves}`]];
+}
+
 function facts(list, entries) {
   list.replaceChildren(
     ...entries.flatMap(([name, value]) =>
@@ -394,11 +403,13 @@ function renderTask(task) {
     ],
     ["Ключ", answer ? answer.text : null],
     ["Сложность", task.difficulty === null ? null : String(task.difficulty)],
+    ["Тип", task.type],
     ["Неизвестное", task.unknown],
     ["Наводящий вопрос", task.leading_question],
     ["Случай попроще", task.simpler_case],
     ["Приёмы", task.techniques],
     ["Данные", task.facts],
+    ...task.options.flatMap(reasonOf),
     ["Единицы", task.units],
     ["Утечки", task.leak_phrases],
     ["Написал", task.made ? `${task.made.agent}, ${task.made.date}` : null],

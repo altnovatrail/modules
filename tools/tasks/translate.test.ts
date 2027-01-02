@@ -304,21 +304,22 @@ test("a topic's terms hold its own files, and none every topic shares", async (t
 
 test("a module with no source is gated by its own translations", needsModuleKit, async (t) => {
   const folder = join(temporary(t), "m");
-  cpSync(join(ROOT, "modules", "olympiad-tasks-6"), folder, { recursive: true });
-  const passes = await main([folder, "ru"], { bin: bin! });
+  // A module of no source whose base is Russian; the tests need none of its evaluation sets.
+  const board = join(ROOT, "modules", "check-board");
+  cpSync(board, folder, { recursive: true, filter: (path) => path !== join(board, "eval") });
+  const passes = await main([folder, "en"], { bin: bin! });
   assert.equal(passes.status, 0, passes.err.join("\n"));
-  writeFileSync(
-    join(folder, "translations", "ru", "skill-graph.yaml"),
-    'skills:\n  hello:\n    title: "Greeting"\n    description: "Выбери приветствие среди данных слов."\n',
-  );
-  const refused = await main([folder, "ru"], { bin: bin! });
+  const graph = join(folder, "translations", "en", "skill-graph.yaml");
+  const text = readFileSync(graph, "utf8");
+  writeFileSync(graph, text.replace('"Linear equation"', '"Linear уравнение"'));
+  const refused = await main([folder, "en"], { bin: bin! });
   assert.equal(refused.status, 1);
   assert.match(
     refused.err.join("\n"),
-    /skill-graph\.yaml #\/skills\/hello\/title: translation\.script/,
+    /skill-graph\.yaml #\/skills\/linear-equation\/title: translation\.script/,
   );
   assert.equal(
-    (await main(["--topic", "x", folder, "ru"], { bin: bin! })).status,
+    (await main(["--topic", "x", folder, "en"], { bin: bin! })).status,
     2,
     "a topic needs a source's translation",
   );

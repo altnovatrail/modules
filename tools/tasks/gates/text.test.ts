@@ -9,8 +9,10 @@ import {
   isSigned,
   jaccard,
   longestRun,
+  numberOf,
   numbers,
   numberWord,
+  pointed,
   readingGrade,
   sentences,
   singular,
@@ -270,4 +272,30 @@ test("a phrase stands in a text only as a whole number", () => {
   assert.equal(holdsPhrase("eats 3/4 of it", "eats 3"), false);
   assert.equal(holdsPhrase("the number 7★32", "32"), false);
   assert.equal(holdsPhrase("Then 3, 5 beads", "5 beads"), true);
+});
+
+test("a decimal is one word, one number and one piece of a phrase", () => {
+  assert.deepEqual(words("A rope of 1.5 m, 3.04.2030 and 7."), [
+    "A",
+    "rope",
+    "of",
+    "1.5",
+    "m",
+    "3",
+    "04",
+    "2030",
+    "and",
+    "7",
+  ]);
+  assert.equal(numberOf("1.5"), 1.5);
+  assert.equal(numberOf("3/4"), undefined);
+  assert.ok(holdsPhrase("It holds 1.5 litres.", "1.5 litres"));
+  assert.ok(!holdsPhrase("It holds 1.5 litres.", "5 litres"));
+  assert.ok(!holdsPhrase("It holds 1.5 litres.", "holds 1"));
+});
+
+test("a comma between two runs of digits alone is a decimal point, and any other a list", () => {
+  assert.equal(pointed("1,5 м и 0,25 м"), "1.5 м и 0.25 м");
+  for (const same of ["1, 5", "1,2,3", "2,3/4", "2,3 / 4", "1.5,2", "3.04.2030", "1,5,", "a,5"])
+    assert.equal(pointed(same), same === "1,5," ? "1.5," : same);
 });

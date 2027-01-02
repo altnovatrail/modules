@@ -7,7 +7,9 @@
 // run on into a word, 12 100-gram bars.
 const SPACE = "[ \\u00a0\\u202f]";
 const GROUPED = `(?:\\d{2,3}|\\d(?=(?:${SPACE}\\d{3}){2}))(?:${SPACE}\\d{3})+(?![\\d★]|['’-]\\p{L})`;
-const WHOLE = `(?:${GROUPED}|\\d+)`;
+// A decimal, 1.5: two runs of digits that no point joins to a third, as it does those of a date.
+const DECIMAL = "(?<!\\d|\\d\\.)\\d+\\.\\d+(?!\\d|\\.\\d)";
+const WHOLE = `(?:${DECIMAL}|${GROUPED}|\\d+)`;
 // What a sign makes of digits: a percent, a ratio, a part of a whole, a number with places left open.
 const PERCENT = `${WHOLE}${SPACE}?%`;
 // A ratio with no spaces is told from a time of the clock, 3:05, by its one digit after the colon.
@@ -16,11 +18,17 @@ const PART = "\\d+/\\d+";
 const OPEN = "(?<!\\d)\\d+★[\\d★]*|(?<!★)★+\\d[\\d★]*";
 const SIGNED = `${PERCENT}|${RATIO}|${PART}|${OPEN}`;
 
-const WORD = new RegExp(`${SIGNED}|${GROUPED}|[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*`, "gu");
+const WORD = new RegExp(
+  `${SIGNED}|${DECIMAL}|${GROUPED}|[\\p{L}\\p{N}]+(?:['’-][\\p{L}\\p{N}]+)*`,
+  "gu",
+);
 const ONLY_SIGNED = new RegExp(`^(?:${SIGNED})$`, "u");
+const ONLY_DECIMAL = /^\d+\.\d+$/u;
 const ALL_GROUPED = new RegExp(`(?<!\\d)${GROUPED}`, "gu");
 const ALL_OPEN = new RegExp(OPEN, "gu");
 const SPACES = new RegExp(SPACE, "gu");
+/** Runs of digits joined by commas and points, whole, and followed by no line of a fraction. */
+const DIGIT_RUNS = /(?<!\d|\d[.,])\d+(?:[.,]\d+)+(?!\d|[.,]\d|\s?\/\s?\d)/gu;
 
 /** A word in the one spelling two texts are compared by: 125000 of 125 000, 20% of 20 %, 3 : 5 of 3:5. */
 function spelled(word: string): string {
@@ -32,8 +40,8 @@ function spelled(word: string): string {
 /**
  * The words of a text: letters and digits, with an apostrophe or a hyphen inside a word. What is
  * read as one number is one word, in one spelling however the text spaces it: 125000 for 125 000
- * with its thousands apart, a part of a whole 3/4, a percent 20%, a ratio 3 : 5, and a number whose
- * open digits are stars, 7★32.
+ * with its thousands apart, a decimal 1.5, a part of a whole 3/4, a percent 20%, a ratio 3 : 5, and
+ * a number whose open digits are stars, 7★32.
  */
 export function words(text: string): string[] {
   return (text.match(WORD) ?? []).map(spelled);
@@ -47,6 +55,16 @@ export function isSigned(word: string): boolean {
 /** A text with the thousands of its numbers put together: 125000 for 125 000. */
 export function ungrouped(text: string): string {
   return text.replace(ALL_GROUPED, (number) => number.replace(SPACES, ""));
+}
+
+/**
+ * A text with the decimals it writes by a comma, as Russian does, written by a point: a comma between
+ * two runs of digits that no other comma or point joins to more digits, unless a fraction's line and
+ * digits follow. So 1,5 is 1.5, and 1, 5, a list, and 1,2,3 and 2,3/4, lists with no space, stay as
+ * they are. It is how the module format reads a Russian text from its version 0.13 on.
+ */
+export function pointed(text: string): string {
+  return text.replace(DIGIT_RUNS, (run) => (/^\d+,\d+$/u.test(run) ? run.replace(",", ".") : run));
 }
 
 /** The sentences of a text, each ending at a full stop, a question or an exclamation mark. */
@@ -259,7 +277,7 @@ export function singular(word: string): string {
 /** The number a word of a text is, in digits or in words; none for any other word, a signed one too. */
 export function numberOf(word: string): number | undefined {
   const plain = ungrouped(word);
-  return /^\d+$/.test(plain) ? Number(plain) : numberWord(word);
+  return /^\d+$/.test(plain) || ONLY_DECIMAL.test(plain) ? Number(plain) : numberWord(word);
 }
 
 /** The clauses of a text, between its marks of punctuation, each as its words; the : of a ratio 3 : 5 is no such mark. */
@@ -340,7 +358,7 @@ export function americanWords(
  * Whether a text holds a phrase as words of its own, ignoring case: no letter or digit right before
  * or after it, so "1:00" stands in "at 1:00." and not in "11:00", nor "8 balls" in "18 balls". A
  * number stands only as a whole, however it is spaced: "4 litres" is not in "3/4 litres", nor "200
- * coins" in "11 200 coins", nor "by 20" in "by 20 %".
+ * coins" in "11 200 coins", nor "by 20" in "by 20 %", nor "5 litres" in "1.5 litres".
  */
 export function holdsPhrase(text: string, phrase: string): boolean {
   const spell = (t: string) => t.replace(WORD, spelled);
@@ -348,7 +366,7 @@ export function holdsPhrase(text: string, phrase: string): boolean {
   if (escaped === "") return false;
   const whole = spell(text);
   const signed = [...whole.matchAll(WORD)]
-    .filter(([word]) => isSigned(word))
+    .filter(([word]) => isSigned(word) || ONLY_DECIMAL.test(word))
     .map((m) => [m.index, m.index + m[0].length] as const);
   const cuts = (at: number) => signed.some(([from, to]) => from < at && at < to);
   const found = whole.matchAll(

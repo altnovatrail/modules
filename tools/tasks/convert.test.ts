@@ -157,6 +157,16 @@ test("a decimal is a number too, and a number the check cannot write is refused"
   );
 });
 
+test("a number below zero is shown with its sign and checked with a hyphen", () => {
+  const five = convert(sourceTask({ options: numbers(-4, -1.5, 0, 3, 4) })).yaml;
+  assert.match(five, /kind: number\n {10}key: "-4"/);
+  assert.match(five, /value: "-1\.5"/);
+  assert.deepEqual(optionTexts(numbers(-4, 1.5, 7), "", []), ["−4", "1.5", "7"]);
+  const mixed = sourceTask();
+  mixed.options[1] = { number: -4 };
+  assert.match(convert(mixed).yaml, /- value: "−4"\n/);
+});
+
 test("any other options are a choice by tapping, each option in its words", () => {
   const task = sourceTask({
     options: [

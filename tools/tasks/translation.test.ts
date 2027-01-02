@@ -165,6 +165,23 @@ test("an option the converter words in the language comes from the dictionary's 
   assert.deepEqual(problems, ['w: options[0]: the dictionary of ru has no phrase "Yes"']);
 });
 
+test("a Russian option writes a decimal with a comma, and the check of five numbers keeps the point", async () => {
+  const said = optionTexts([{ number: 1.5 }, { number: -2.5 }, { number: 3 }], "", [], speech);
+  assert.deepEqual(said, ["1,5", "−2,5", "3"]);
+  const w = await walks();
+  const translated = (options: SourceTask["options"]) => {
+    const placed = { task: sourceTask({ options }), file: "topics/balance.tasks.json" };
+    const own = pearApple({ options: options.map(() => null) });
+    return translateTask(placed, own, "m", "grade-1", speech, w).yaml;
+  };
+  const five = translated([1.5, 2, 3, 4, 5].map((number) => ({ number })));
+  assert.doesNotMatch(five, /1[.,]5/, "the key and the trap values are the base's");
+  const choice = parse(
+    translated([{ number: 1.5 }, { number: 2 }, { number: 3 }, { number: 4 }, { undecided: true }]),
+  ) as { items: { answer_slots: { options: string[] }[] }[] };
+  assert.equal(choice.items[0]?.answer_slots[0]?.options[0], "1,5");
+});
+
 test("a task's translation is its texts in the language at the base's places", async () => {
   const w = await walks();
   const placed = { task: sourceTask(), file: "topics/balance.tasks.json" };

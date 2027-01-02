@@ -21,6 +21,10 @@ function cell(value: unknown): [number, number] | undefined {
   return typeof row === "number" && typeof col === "number" ? [row, col] : undefined;
 }
 
+/** A number of a solution's words, whole or a decimal. */
+const NUMBER = "\\d+(?:\\.\\d+)?";
+const ONLY_NUMBER = new RegExp(`^${NUMBER}$`);
+
 /** A way of so many squares in one direction. */
 type Run = { way: string; steps: number };
 
@@ -107,7 +111,7 @@ export function markedRows(scene: unknown): { shape: string; value: number }[][]
     const found: { shape: string; value: number }[] = [];
     for (const item of list(record(row).items).map(record)) {
       if (typeof item.shape !== "string" || typeof item.label !== "string") continue;
-      if (!/^\d+$/.test(item.label) || seen.has(item.shape)) continue;
+      if (!ONLY_NUMBER.test(item.label) || seen.has(item.shape)) continue;
       seen.add(item.shape);
       found.push({ shape: item.shape, value: Number(item.label) });
     }
@@ -127,7 +131,7 @@ export function foundShapes(
   if (shapes.length === 0) return [];
   const names = shapes.map((s) => s.replace(/[^a-z-]/g, "")).join("|");
   const pattern = new RegExp(
-    `\\b(?:the|a|each)\\s+(?:[a-z]+\\s+)?(${names})\\s+is\\s+(\\d+)(?!\\d|\\s+(?:more|less|fewer|times)\\b)(?:(?:\\s*[−+×*-]\\s*\\d+)+\\s*=\\s*(\\d+))?`,
+    `\\b(?:the|a|each)\\s+(?:[a-z]+\\s+)?(${names})\\s+is\\s+(${NUMBER})(?!\\d|\\.\\d|\\s+(?:more|less|fewer|times)\\b)(?:(?:\\s*[−+×*-]\\s*${NUMBER})+\\s*=\\s*(${NUMBER}))?`,
     "giu",
   );
   const out: { shape: string; value: number }[] = [];

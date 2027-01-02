@@ -22,11 +22,12 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { addLines, type Line } from "./attempts.ts";
 import { alike, optionTexts } from "./convert.ts";
 import { AI_GATES, aiGates } from "./gates/task.ts";
-import { numbers } from "./gates/text.ts";
+import { numbers, pointed } from "./gates/text.ts";
 import { readThresholds } from "./gates/thresholds.ts";
 import { type LearnerMap, numbered } from "./learner.ts";
 import { digestOf, today } from "./review.ts";
 import type { Gate, SourceTask } from "./schema/task-source.ts";
+import { reasonOf } from "./sides.ts";
 import { byCode, LETTERS, SourceError, said, schemaProblems, topicFiles } from "./source.ts";
 
 const USAGE = "usage: record.ts <source folder> <results.json> --agent <agent> [--map <map.json>]";
@@ -176,23 +177,37 @@ export function originalityResult(result: Originality): { passed: boolean; note:
 /** The words "it cannot be told", as an agent may say them. */
 const UNTOLD = /\b(?:cannot|can ?not|can't) (?:be told|tell)\b/iu;
 
-/** An answer without what does not tell two apart: an article, the last stop, a comma of thousands. */
+/**
+ * An answer without what does not tell two apart: an article, the last stop, a comma of thousands,
+ * and the comma of a decimal, which an agent that reads the Russian writes.
+ */
 const plain = (answer: string) =>
-  answer
-    .replace(/’/gu, "'")
-    .replace(/(?<=\d),(?=\d{3}(?!\d))/gu, "")
+  pointed(answer.replace(/’/gu, "'").replace(/(?<=\d),(?=\d{3}(?!\d))/gu, ""))
     .replace(/^(?:an?|the)\s+/iu, "")
     .replace(/\.$/u, "");
 
-/** Whether an answer to the simpler case is the answer of the task: its words, or its one number. */
+/** The one number an answer names, a number below zero with its sign; none where it names more or fewer. */
+function oneNumber(answer: string): number | undefined {
+  const [number, ...more] = numbers(answer);
+  if (number === undefined || more.length > 0) return undefined;
+  return /(?<![\p{L}\p{N}])[−-]\d/u.test(answer) ? -number : number;
+}
+
+/**
+ * Whether an answer to the simpler case is the answer of the task: its words, or its one number. Of a
+ * key that gives its reason it is the reason: the side alone is half an answer, and a number in a
+ * reason is none.
+ */
 function isKey(task: SourceTask, answer: string): boolean {
   const key = task.options[task.key]!;
   if ("scene" in key) return false;
+  if ("text" in key && task.reasons)
+    return alike(reasonOf(answer) ?? answer, reasonOf(key.text) ?? key.text);
   const words = plain(optionTexts(task.options, "", [])[task.key]!);
   const said = plain(answer);
   if ("undecided" in key && UNTOLD.test(said)) return true;
-  const [asked, told] = [numbers(words), numbers(said)];
-  if (asked.length === 1 && told.length === 1) return asked[0] === told[0];
+  const [asked, told] = [oneNumber(words), oneNumber(said)];
+  if (asked !== undefined && told !== undefined) return asked === told;
   return alike(said, words);
 }
 

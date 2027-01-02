@@ -31,6 +31,7 @@ export const GATES = {
   G15: "limits",
   G16: "solution",
   G17: "help",
+  G18: "types",
 } as const;
 
 export type GateName = keyof typeof GATES;

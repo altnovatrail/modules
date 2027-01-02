@@ -55,6 +55,12 @@ kinds each drawn, and the questions read off the picture within the module's sha
    choose another option, not another trap —, each with its words to the child — at most 8 words, or G0
    refuses the task; kind, no digit, naming what to look at. One trap ID serves at most two
    options. Place the key so that the topic's places stay even.
+   Where the task asks whether something can be, the side alone is a guess: each option then opens
+   with `Possible: ` or `Impossible: ` and gives its reason, by the section of `rules.md` on an
+   answer with its reason. Record in `reasons`, in the options' order, `{fact, holds, proves}`: the
+   fact each leans on as a full sentence, whether it is true in the task, and whether the option's
+   side follows from it — both of the key's alone. The solver is asked for the side as yes or no:
+   `question` is one of the idea's whose answer is a truth, and G3 proves that side.
 5. Write `solution`, `unknown`, `leading_question`, `simpler_case`, `techniques`, `leak_phrases`
    (every phrase that would give the answer away, the key in words included), and `facts` where the
    statement gives facts to tick. An agent who did not write them reads three of these beside the
@@ -74,9 +80,12 @@ kinds each drawn, and the questions read off the picture within the module's sha
      ways, say why there is no better or no other. End at the key, named.
    Solve your simpler case, answer your leading question and follow your solution yourself before you
    go on: most refusals of a finished task are here.
-6. Fill `made` with your model as `agent` and today's date; `just tasks stamp <file>` writes the
+6. Where the module's `gates.json` has `types`, name in `type` the type of the idea's header whose key
+   step the task needs, and write its ID as `<topic>-<number>-<a few words>`, by the number your brief
+   gives the task: G18 holds the number to the difficulty, and no type twice running.
+7. Fill `made` with your model as `agent` and today's date; `just tasks stamp <file>` writes the
    digests of this prompt and of the topic's idea.
-7. Run `just tasks gates <module> --topic <topic> --agent <your model>` until no gate but G10, G11,
+8. Run `just tasks gates <module> --topic <topic> --agent <your model>` until no gate but G10, G11,
    G14 and G17 finds anything in your tasks. `--agent` records each new text of a task with what
    refused it in `attempts/<topic>.jsonl` of the source, by which the module learns what a good task
    costs: always run it so, never without `--agent` to look first, and never edit that file. Mend

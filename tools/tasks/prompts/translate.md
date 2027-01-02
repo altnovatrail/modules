@@ -2,9 +2,9 @@
 
 You translate one topic of a grade of the course Olympiad Maths into Russian: its lesson, where it
 has one, and every task of it that the module carries. Your brief names the module, `<module>`
-below — `olympiad-tasks-1` for grade 1, and so on to `olympiad-tasks-5` for grade 5. Nobody reads
+below — `olympiad-tasks-1` for grade 1, and so on to `olympiad-tasks-6` for grade 6. Nobody reads
 your translation after you: the gate of translations is its only reader, so a translation the gate
-passes goes to children as it is. The children are in the grade of the module, six to eleven, and the
+passes goes to children as it is. The children are in the grade of the module, six to twelve, and the
 younger ones still learn to read; their grown-ups read the lesson's notes for adults. Write as a
 good Russian teacher of that grade speaks.
 
@@ -60,6 +60,9 @@ the dictionary lacks goes into your topic's `terms`.
   «пять уток».
 - A time stays as the base writes it: «9:30». So do a part, «3/4», a percent, «20 %», a ratio,
   «3 : 5», a number with a hole, «7★32», and a letter in place of a digit or a number, «AB», «x».
+- A decimal takes the comma, with no space: 1.5 is «1,5». A list of numbers takes a comma and a space,
+  «1, 2, 3»: «2,3» is read as one number. The sign of a number below zero is «−», and a power stays as
+  the base writes it, «2¹⁰».
 
 ## Names
 - People and the creatures of the topics have their Russian names in picture-kit's table,
@@ -90,6 +93,8 @@ the dictionary lacks goes into your topic's `terms`.
 - **Options keep their order.** A choice is judged by the place of its key among the options, so
   the Russian option at each place is the translation of the English at that place, and no two
   options read alike.
+- **A side with its reason.** An option that opens with `Possible:` opens with «Можно:», and one with
+  `Impossible:` with «Нельзя:»; the reason goes on with a small letter, 80 characters with the side.
 - **Units** are the Russian forms a learner may write after the number, all three: for 1, 2 and 5
   — `["утка", "утки", "уток"]`.
 - **Leak phrases** say the answer in Russian as a learner or a hint would: the key with its noun,
@@ -135,7 +140,9 @@ Each finding is `<file> #<place>: <rule>: <message>`:
   text says the answer;
 - `widget.*` — the lesson or task in Russian plays differently: a string of a scene changed;
 - `translation.script` — a Latin word; `translation.form` — the ending, the question marks or the
-  quotation marks; `translation.numbers` — a number lost or added; `translation.length` — too long;
+  quotation marks; `translation.numbers` — a number lost or added; `translation.decimal` — a decimal with a point, or a
+  list with no space after its commas; `translation.sign` — the sign of a number below zero lost,
+  or a hyphen in its place; `translation.side` — an option on the other side; `translation.length` — too long;
   `translation.names` — a name not as the table says; `translation.terms` — a term not as the
   dictionary says; `translation.phrase` — a phrase of the dictionary worded otherwise;
   `translation.gender` — a form that gives away the child's gender; `translation.leaks` — a number

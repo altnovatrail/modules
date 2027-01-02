@@ -141,6 +141,28 @@ test("the shapes a picture marks, row by row, each the first time; and those a t
   );
 });
 
+test("a shape's number may be a decimal, in the picture and in the solution", () => {
+  assert.deepEqual(
+    markedRows(
+      shapes([
+        ["star", "1.5"],
+        ["moon", "1.5.2"],
+      ]),
+    ),
+    [[{ shape: "star", value: 1.5 }]],
+  );
+  assert.deepEqual(
+    foundShapes("The star is 1.5. The circle is 4 − 1.5 = 2.5; a star is 2.5 more.", [
+      "star",
+      "circle",
+    ]),
+    [
+      { shape: "star", value: 1.5 },
+      { shape: "circle", value: 2.5 },
+    ],
+  );
+});
+
 test("G16: the solution finds the shapes in the order its picture marks them, each by its number", () => {
   const rows = shapes(
     [

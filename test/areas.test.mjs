@@ -2,7 +2,7 @@
 // written in the format version of spec/ at its tag, as all of them move to a new one together. A
 // skill names its area only where it differs from the fallback area of its module's subject, which
 // spec's format/areas.yaml gives, and the package gives the area of every skill, the fallback filled
-// in. A stub of a grade names no area. It runs the real module-kit, so it runs in the job Modules.
+// in. It runs the real module-kit, so it runs in the job Modules.
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -53,9 +53,6 @@ for (const name of MODULES) {
     for (const [id, skill] of Object.entries(graph.skills)) {
       assert.notEqual(skill.area, fallback, `${id} writes out the fallback area ${fallback}`);
       assert.equal(areas[id], skill.area ?? fallback, `the area of ${id}`);
-    }
-    if (/^olympiad-tasks-6$/.test(name)) {
-      assert.deepEqual(Object.values(areas), [fallback], "a stub's one skill names an area");
     }
   });
 }

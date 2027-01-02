@@ -13,8 +13,8 @@
       "description": "The most words in a statement."
     },
     "largest_number": {
-      "type": "number",
-      "description": "The largest number the learner reads — in the statement, in its facts or as an option —, in digits or in words."
+      "$ref": "#/$defs/largest",
+      "description": "The largest number the learner reads — in the statement, in its facts or as an option —, in digits or in words; null where any may stand there."
     },
     "reading_grade": {
       "type": "number",
@@ -69,6 +69,35 @@
     "key_position_share": {
       "$ref": "#/$defs/percent",
       "description": "The most share, in percent, of a topic's tasks whose key stands at one position of the options."
+    },
+    "types": {
+      "type": "object",
+      "properties": {
+        "of_topic": {
+          "$ref": "#/$defs/count",
+          "description": "How many types a topic has."
+        },
+        "tasks": {
+          "$ref": "#/$defs/count",
+          "description": "How many tasks a type has, one of them a reference task."
+        },
+        "difficulties": {
+          "$ref": "#/$defs/count",
+          "description": "At how many difficulties, at the least, the tasks of a type stand."
+        },
+        "spread": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/count"
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "description": "How many tasks of a topic have each difficulty, from 1 to 5: the numbers in the IDs go up in this order."
+        }
+      },
+      "required": ["of_topic", "tasks", "difficulties", "spread"],
+      "additionalProperties": false,
+      "description": "The types of task of a topic, each by the key step it needs, which a task names in type: how many a topic has, of how many tasks, and how the tasks of the topic are spread. Without it the module's tasks name no type."
     },
     "american_words": {
       "type": "object",
@@ -126,6 +155,9 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "largest": {
+      "type": ["number", "null"]
+    },
     "count": {
       "type": "integer",
       "minimum": 1
@@ -153,7 +185,7 @@
           "$ref": "#/$defs/count"
         },
         "largest_number": {
-          "type": "number"
+          "$ref": "#/$defs/largest"
         },
         "reading_grade": {
           "type": "number"

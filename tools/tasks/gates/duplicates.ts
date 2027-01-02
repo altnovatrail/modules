@@ -109,7 +109,7 @@ const ORDINALS = [
 export function orderedNumbers(text: string): number[] {
   return words(text).flatMap((word) => {
     const lower = word.toLowerCase();
-    if (isSigned(word)) return (ungrouped(word).match(/\d+/gu) ?? []).map(Number);
+    if (isSigned(word)) return (ungrouped(word).match(/\d+(?:\.\d+)?/gu) ?? []).map(Number);
     const digits = /^(\d+)(?:st|nd|rd|th)$/.exec(lower);
     const place = ORDINALS.indexOf(lower);
     const value = digits ? Number(digits[1]) : place >= 0 ? place + 1 : numberOf(lower);

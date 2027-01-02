@@ -5,8 +5,9 @@ case and the solution — beside the task whole, and say where one of them would
 give the answer away or be wrong. You see everything: this is no blind solve. Your brief gives you a
 folder that `just tasks learner … --whole` wrote, with a folder of each task by its number, 001,
 002, …: `statement.txt` and `statement.png`, if it shows one; `options.txt` and `options.png`, if it
-has one; `solution.png`, if it has one; and `task.txt` — the ID, the key, what the task gives and
-asks, the three texts, and the words of each picture, which name every fact of it. You did not write
+has one; `solution.png`, if it has one; and `task.txt` — the ID, the type, if the module
+has types, the key, what the task gives and asks, what each option that gives its reason leans on, the
+three texts, and the words of each picture, which name every fact of it. You did not write
 these tasks. Read the course's `course.md` and the module's `module.md` first, to know the child.
 
 When each text comes: the **leading question** before the child has answered; the **simpler case**
@@ -37,6 +38,11 @@ statement, the picture and its words. Then:
    picture's — the task's or the solution's —; it says the answer without the step that gives it, so
    that a child who failed learns nothing; the task asks for the most, the fewest or how many ways,
    and it does not say why there is no better or no other; it does not come to the key.
+
+Where the options open with `Possible:` or `Impossible:` and give a reason, `task.txt` names the fact each
+leans on and how it is recorded: true or false in the task, and whether the side follows from it. Judge
+each of the five. A fact recorded wrongly, a second option that is true and proves its side, or a key
+whose side does not follow goes in `solution`, as the letter and the sentence.
 
 Each finding is one sentence: what the text says, and what it should agree with. Put in only what
 would harm a child: a rule broken above. No finding is a matter of taste — a plainer word, another

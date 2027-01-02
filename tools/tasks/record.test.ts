@@ -19,7 +19,7 @@ import {
 } from "./record.ts";
 import { digestOf } from "./review.ts";
 import type { SourceTask } from "./schema/task-source.ts";
-import { gatedSource, heldToHelp, sourceTask, temporary } from "./testing.ts";
+import { gatedSource, heldToHelp, reasonedTask, sourceTask, temporary } from "./testing.ts";
 
 const DAY = "2026-12-01";
 
@@ -189,6 +189,14 @@ test("G17 passes a task whose simpler case has one answer, not the task's, and w
   const measured = { options: [{ text: "7 cm" }, ...task.options.slice(1)] };
   assert.ok(same(measured, "7"));
   assert.ok(!same(measured, "8 cm"));
+  const decimal = { options: [{ number: 1.5 }, ...task.options.slice(1)] };
+  assert.ok(same(decimal, "1.5"));
+  assert.ok(same(decimal, "1,5"), "as an agent that reads the Russian writes it");
+  assert.ok(!same(decimal, "15"));
+  const below = { options: [{ number: -4 }, ...task.options.slice(1)] };
+  assert.ok(same(below, "-4"));
+  assert.ok(same(below, "−4 degrees"));
+  assert.ok(!same(below, "4"));
   assert.ok(same({}, "the pear"));
   assert.ok(same({ key: 3 }, "It can’t be told"));
   const drawn = { options: [{ scene: { kind: "balance" } }, ...task.options.slice(1)] };
@@ -303,4 +311,15 @@ test("a run gives its usage, and refuses a source with no topics, unread JSON an
   assert.match(main([source, broken, "--agent", "a"]).err, /broken\.json: /);
   writeFileSync(join(source, "topics", "dice.tasks.json"), "{");
   assert.match(main([source, path, "--agent", "a"]).err, /dice\.tasks\.json: /);
+});
+
+test("the answer of a task whose options give reasons is the key's reason, not its side or a number in it", () => {
+  const task = reasonedTask();
+  task.options[1] = { text: "Impossible: 1 pear pulls its pan down" };
+  const passed = (answer: string) => helpResult(task, help({ simpler_answers: [answer] })).passed;
+  assert.ok(passed("Impossible"));
+  assert.ok(passed("Possible: 1 apple is enough"));
+  assert.ok(passed("1"));
+  assert.ok(!passed("Impossible: 1 pear pulls its pan down"));
+  assert.ok(!passed("1 pear pulls its pan down"));
 });

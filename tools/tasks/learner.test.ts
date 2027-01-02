@@ -9,6 +9,7 @@ import {
   gatedSource,
   MIRROR_IDEA,
   mirrorTask,
+  reasonedTask,
   reviewed,
   sourceTask,
   temporary,
@@ -205,4 +206,21 @@ test("the map of a folder drops its trailing slashes in time linear in the name"
   const started = performance.now();
   assert.equal(mapOf(long), `${long}.map.json`);
   assert.ok(performance.now() - started < 1500, "a name of many slashes is read at once");
+});
+
+test("a whole view names the type of the task and what each option leans on", (t) => {
+  const task = reasonedTask({ type: "lower-pan" });
+  const { source, module } = gatedSource(t, { balance: [task] });
+  const folder = join(temporary(t), "whole");
+  main([source, module, "--topic", "balance", "--whole", folder]);
+  const whole = read(join(folder, "001", "task.txt"));
+  assert.match(whole, /^ID: apple-over-pear\nType: lower-pan\nKey: B, Impossible: the pear's pan/);
+  assert.match(
+    whole,
+    /^Option B leans on: The pear's pan is the lower one\. Recorded as true, and its side follows from it\.$/m,
+  );
+  assert.match(
+    whole,
+    /^Option D leans on: The balance is level\. Recorded as false, and its side does not follow from it\.$/m,
+  );
 });

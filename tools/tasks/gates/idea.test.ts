@@ -54,6 +54,18 @@ test("an idea gives its kinds, share of pictures, solvers, questions and questio
   ]);
 });
 
+test("an idea names its types of task, each once, where its module sets them", () => {
+  const typed = BALANCE_IDEA.replace("answer: both", "types: [lower-pan, swap]\nanswer: both");
+  const given = ideaOf(frontMatter(typed)!, "balance") as { types?: string[] };
+  assert.deepEqual(given.types, ["lower-pan", "swap"]);
+  for (const types of ["[swap, swap]", "swap", "[3]"])
+    assert.deepEqual(
+      ideaOf(frontMatter(typed.replace("[lower-pan, swap]", types))!, "balance"),
+      ["types: must be a list of the topic's types of task, each once"],
+      types,
+    );
+});
+
 const HEAD = "id: a\nkinds: []\npicture: 1\nsolver: s\nquestions: [move-one]\n";
 
 test("an idea gives its limits, each a measure at most a number, and the rules it tells up to a difficulty", () => {

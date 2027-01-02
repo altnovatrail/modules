@@ -181,6 +181,7 @@ test("the numbers of a text are those in digits, in words and as places, in its 
   );
   assert.deepEqual(orderedNumbers("Twenty cats and the twelfth dog, 4th and 1st."), [20, 12, 4, 1]);
   assert.deepEqual(orderedNumbers("No number here, 3x."), []);
+  assert.deepEqual(orderedNumbers("A rope of 1.5 m and 12.5 % more."), [1.5, 12.5]);
   assert.deepEqual(
     orderedNumbers("Of 125 000 beads 3/4 are red, 20 % blue, mixed 3 : 5; the code is 7★32."),
     [125_000, 3, 4, 20, 3, 5, 7, 32],

@@ -16,8 +16,8 @@
 // those tasks alone, as when the tasks a gate refused are mended and judged again.
 //
 // With --whole it is the view of G17, whose agent judges the texts that help beside the task: each
-// folder holds task.txt too — the ID, the key, what the task gives and asks, the leading question, the
-// simpler case, the solution and the words of each picture, which name every fact the solver read —
+// folder holds task.txt too — the ID, the type, the key, what the task gives and asks, the fact each
+// option leans on where the options give their reasons, the leading question, the simpler case, the solution and the words of each picture, which name every fact the solver read —
 // and solution.png, the picture of the solution, where it has one.
 
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
@@ -59,9 +59,14 @@ const SHOWN = [
 function wholeText(task: SourceTask, converted: Converted, pictures: Map<string, string>): string {
   return [
     `ID: ${task.id}`,
+    ...(task.type === undefined ? [] : [`Type: ${task.type}`]),
     `Key: ${LETTERS[task.key]}, ${converted.options[task.key]}`,
     ...(task.facts ?? []).map((fact) => `It gives: ${fact}`),
     `It asks: ${task.unknown}`,
+    ...(task.reasons ?? []).map(
+      ({ fact, holds, proves }, i) =>
+        `Option ${LETTERS[i]} leans on: ${fact} Recorded as ${holds ? "true" : "false"}, and ${proves ? "its side follows" : "its side does not follow"} from it.`,
+    ),
     `Leading question: ${task.leading_question}`,
     `Simpler case: ${task.simpler_case}`,
     `Solution: ${task.solution}`,

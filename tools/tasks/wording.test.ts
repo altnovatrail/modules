@@ -13,6 +13,7 @@ import {
   stemsOf,
   wordingOf,
   wordsOf,
+  wrongCommas,
 } from "./wording.ts";
 
 const ru = emptyDictionary("ru");
@@ -34,7 +35,42 @@ test("a Russian number is read in its forms, and a compound as the sum of its pa
   assert.deepEqual(numbersInWords("двадцать пять уток и три гуся", "ru"), [25, 3]);
   assert.deepEqual(numbersInWords("five ducks and two geese", "en"), [5, 2]);
   assert.deepEqual(numbersInWords("один два", "ru"), [1, 2]);
-  assert.deepEqual(numbersInDigits("9:30, 2,5 и 1.5"), [9, 30, 2.5, 1.5]);
+});
+
+test("a comma makes a decimal in Russian alone, and the exponent of a power is a number", () => {
+  assert.deepEqual(numbersInDigits("9:30, 2,5 и 1.5", "ru"), [9, 30, 2.5, 1.5]);
+  assert.deepEqual(numbersInDigits("числа 1, 5 и 2,3/4", "ru"), [1, 5, 2, 3, 4]);
+  assert.deepEqual(numbersInDigits("boxes 1,5 and 1.5, and 1,000"), [1, 5, 1.5, 1000]);
+  assert.deepEqual(numbersInDigits("2¹⁰ + (3)², 7 cm²"), [2, 3, 7, 10, 2]);
+});
+
+test("a Russian text writes a decimal with a comma, and a list with a space after it", () => {
+  assert.deepEqual(wrongCommas("1,5 и 2, 3; 03.04 и 3.04.2030, в 9:30"), {
+    points: [],
+    lists: [],
+  });
+  assert.deepEqual(wrongCommas("1.5 и 0.25, карточки 1,2,3 и 2,3/4"), {
+    points: ["1.5", "0.25"],
+    lists: ["1,2,3", "2,3/4"],
+  });
+  assert.deepEqual(rules("A rope of 1.5 m.", "Верёвка в 1,5 м."), []);
+  assert.deepEqual(rules("A rope of 1.5 m.", "Верёвка в 1.5 м."), ["translation.decimal"]);
+  assert.deepEqual(rules("Cards 1, 2, 3.", "Карточки 1, 2, 3."), []);
+  assert.deepEqual(rules("Cards 1, 2, 3.", "Карточки 1,2,3."), ["translation.decimal"]);
+  assert.deepEqual(rules("Cards 1 and 5.", "Карточки 1,5."), [
+    "translation.numbers",
+    "translation.numbers",
+  ]);
+  const en = emptyDictionary("en");
+  assert.deepEqual(rules("Верёвка в 1,5 м.", "A rope of 1.5 m.", en, "ru", "en"), []);
+});
+
+test("an option that names a side names the same one in its translation", () => {
+  const base = "Impossible: the sum is odd";
+  assert.deepEqual(rules(base, "Нельзя: сумма нечётная"), []);
+  for (const given of ["Можно: сумма нечётная", "Невозможно: сумма нечётная"])
+    assert.deepEqual(rules(base, given), ["translation.side"], given);
+  assert.deepEqual(rules("Possible: the sum is even", "Можно: сумма чётная"), []);
 });
 
 test("an ending is the class of the last mark, quotation marks and brackets aside", () => {
@@ -220,7 +256,7 @@ test("Russian ordinals are their numbers, and no number joins across a mark", ()
 
 test("the words picture-kit and the converter write keep their own ending and question marks", () => {
   const picture = (base: string, given: string) =>
-    wordingOf(base, given, "en", "ru", ru, [], true).map((w) => w.rule);
+    wordingOf(base, given, "en", "ru", ru, [], { ending: true }).map((w) => w.rule);
   assert.deepEqual(picture("A post is marked ?", "Столб подписан знаком вопроса."), []);
   assert.deepEqual(picture("A post.", "A post."), ["translation.script"]);
 });
@@ -270,4 +306,20 @@ test("a string under a member of words is a word, and one under clues is an ID",
   assert.equal(isSceneWord(["plans", "who"]), true, "who gets in two plans of bars");
   assert.equal(isSceneWord(["plans", "what"]), true, "what two plans of bars share out");
   assert.equal(isSceneWord(["clue", "who"]), false, "who a clue is about");
+});
+
+test("a translation keeps the sign of each number below zero", () => {
+  const base = "The point is −4, and 3 + (−1.5) is 7 − 5.5.";
+  assert.deepEqual(rules(base, "Точка −4, а 3 + (−1,5) — это 7 − 5,5."), []);
+  assert.deepEqual(rules(base, "Точка 4, а 3 + 1,5 — это 7 − 5,5."), ["translation.sign"]);
+  assert.deepEqual(rules("It is −4.", "Это -4."), ["translation.sign", "translation.sign"]);
+  assert.deepEqual(rules("Rooms 7-9 and 4.", "Комнаты 7-9 и −4."), ["translation.sign"]);
+});
+
+test("the words of a picture are picture-kit's, its places with a point", () => {
+  const of = (given: string, free = {}) =>
+    wordingOf("A dot at (7.5, 2)?", given, "en", "ru", ru, [], free).map((w) => w.rule);
+  assert.deepEqual(of("Точка на (7.5, 2)", { ending: true, signs: true }), []);
+  assert.deepEqual(of("Точка на (7.5, 2)", { ending: true }), ["translation.decimal"]);
+  assert.deepEqual(of("Точка на (7.5, 2)?"), ["translation.decimal"]);
 });

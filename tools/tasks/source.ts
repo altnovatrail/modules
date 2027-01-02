@@ -9,6 +9,7 @@ import { basename, join } from "node:path";
 import { type Option, type Sheet, sheets, type Task } from "@altnovatrail/picture-kit";
 import { Ajv2020, type ErrorObject } from "ajv/dist/2020.js";
 import type { Scene, SourceOption, SourceTask } from "./schema/task-source.ts";
+import { sideOf } from "./sides.ts";
 
 /** The suffix of a topic's file of tasks in topics/, the tasks of its pool but for the reference tasks. */
 export const TASKS = ".tasks.json";
@@ -213,15 +214,25 @@ export function solverOptions(options: readonly SourceOption[]): Option[] {
 /**
  * What a task offers its solver: its options as the solver reads them, and the scenes of its
  * picture options, the choices, in the order of their letters — none when it has no scene option.
+ * Where the options give a side each with its reason, the solver is asked for the side alone, as yes
+ * or no: it proves no reason.
  */
 export function offeredOf(task: SourceTask): { options: Option[]; choices?: Scene[] } {
+  if (task.reasons) return { options: [{ truth: true }, { truth: false }] };
   const choices = choicesOf(task.options);
   return { options: solverOptions(task.options), ...(choices.length === 0 ? {} : { choices }) };
 }
 
+/** The place of the key's side among the two offeredOf gives: yes, it can be, and then no. */
+function keySide(task: SourceTask): number {
+  const key = task.options[task.key];
+  return key && "text" in key && sideOf(key.text) === "can" ? 0 : 1;
+}
+
 /**
  * The task as picture-kit's checkTask reads it, by the topic's solver: its options, each scene
- * option a letter and its scene among the choices, which checkTask turns with the options itself.
+ * option a letter and its scene among the choices, which checkTask turns with the options itself;
+ * where the options give their reasons, the key is the key's side.
  */
 export function proofTask(task: SourceTask, solver: string): Task {
   return {
@@ -230,6 +241,6 @@ export function proofTask(task: SourceTask, solver: string): Task {
     question: task.question,
     ...(task.givens === undefined ? {} : { givens: task.givens }),
     ...offeredOf(task),
-    key: task.key,
+    key: task.reasons ? keySide(task) : task.key,
   };
 }

@@ -17,6 +17,7 @@ import { alike, optionTexts } from "../convert.ts";
 import type { Status, Verdict } from "../review.ts";
 import { canonical, digestOf } from "../review.ts";
 import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
+import { reasonOf } from "../sides.ts";
 import { choicesOf, offeredOf, proofTask, solverOptions } from "../source.ts";
 import type { Catalogue, Idea } from "./idea.ts";
 import {
@@ -150,7 +151,7 @@ function copiesChoices(task: SourceTask): boolean {
  * picture-kit's checkTask, which reads every fact of the scene and finds exactly one option
  * matching, the key, in every order the options can be turned to, each picture option's scene
  * moving with its option and lettered anew; and a key "it cannot be told" stands on two candidates
- * of the solver or more among the options.
+ * of the solver or more among the options. Of a key that gives its reason it proves the side alone.
  */
 export function proof(task: SourceTask, idea: Idea | undefined): string[] {
   if (copiesChoices(task))
@@ -427,10 +428,19 @@ function numberLeaks(
 }
 
 /**
+ * What a text would say to give away a key that is a text: the key, or of one with its reason the
+ * reason, for no text opens with its side; none where it is one word, which stands anywhere.
+ */
+function saidKey(key: string): string | undefined {
+  const said = reasonOf(key) ?? key;
+  return words(said).length > 1 || isSigned(said) || /\d\s\d/u.test(said) ? said : undefined;
+}
+
+/**
  * G4: the alternative text of the statement's picture names every fact the solver read, and with no
  * picture shown the statement names every thing; neither the statement nor an alternative text
  * names the key — a number as the count the question asks for, two words or more, a part 3/8 or
- * another signed number, "it cannot be told" — unless the topic reads the question's answer off the
+ * another signed number, the reason of a key that gives one, "it cannot be told" — unless the topic reads the question's answer off the
  * picture; and no leak phrase stands in either.
  */
 export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wide"): string[] {
@@ -468,16 +478,13 @@ export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wi
   ];
   if (!readsOff(task, idea, sheet)) {
     const key = task.options[task.key]!;
+    const said = "text" in key ? saidKey(key.text) : undefined;
     if ("number" in key) out.push(...numberLeaks(task, key.number, texts, found?.reads, sheet));
     for (const { what, text } of texts) {
       if ("undecided" in key && UNDECIDED_WORDS.test(text))
         out.push(`${what} holds the key, that it cannot be told`);
-      if (
-        "text" in key &&
-        (words(key.text).length > 1 || isSigned(key.text) || /\d\s\d/u.test(key.text)) &&
-        holdsPhrase(text, key.text)
-      )
-        out.push(`${what} holds the key, "${key.text}"`);
+      if (said !== undefined && holdsPhrase(text, said))
+        out.push(`${what} holds the key, "${said}"`);
     }
   }
   task.leak_phrases.forEach((phrase, i) => {
@@ -489,7 +496,7 @@ export function alt(task: SourceTask, idea: Idea | undefined, sheet: Sheet = "wi
 
 /**
  * G5: a learner of the module reads the statement alone — words in a sentence and in the statement,
- * the largest number in it, its facts and its options, and its Flesch–Kincaid grade, the module's
+ * the largest number in it, its facts and its options where the module sets one, and its Flesch–Kincaid grade, the module's
  * and the topic's words and the words of the things it shows counted as one syllable —, and reads
  * British English: no word of american_words in the statement, a fact or an option as the converter
  * writes it, a thing by picture-kit's word.
@@ -509,7 +516,7 @@ export function reading(task: SourceTask, limits: Limits): string[] {
     ...task.options.flatMap((option) => ("number" in option ? [option.number] : [])),
   ];
   const largest = Math.max(-Infinity, ...shown);
-  if (largest > limits.largest_number)
+  if (limits.largest_number !== null && largest > limits.largest_number)
     out.push(`the number ${largest} is larger than ${limits.largest_number}`);
   const known = new Set([...limits.words, ...thingWords(task)]);
   const grade = readingGrade(task.statement, known);

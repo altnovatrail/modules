@@ -18,6 +18,7 @@ import { checkFormat, convertAll } from "./format.ts";
 import { withinLimits } from "./limits.ts";
 import { type Entry, type Finding, GATES, type GateName, type Pool, valid } from "./load.ts";
 import { balance, difficulties, modulePictures, pictured, pictures, readOff } from "./pool.ts";
+import { reasoned } from "./reasons.ts";
 import { solutionAgrees } from "./solution.ts";
 import {
   aiGates,
@@ -31,6 +32,7 @@ import {
   scenes,
 } from "./task.ts";
 import { limitsOf } from "./thresholds.ts";
+import { typed, typesOfTopic } from "./types.ts";
 
 /** What a run of the gates is given beyond the pool. */
 export type Options = {
@@ -121,10 +123,11 @@ export function runGates(pool: Pool, options: Options = {}): Report {
         add("G4", entry, alt(task, idea, entry.sheet));
       }
       add("G5", entry, reading(task, limits));
-      add("G6", entry, optionsGate(task, limits));
+      add("G6", entry, [...optionsGate(task, limits), ...reasoned(task)]);
       for (const [gate, name] of ai) add(gate, entry, recorded(task, name, entry.status));
       add("G15", entry, withinLimits(task, idea));
       add("G16", entry, solutionAgrees(task));
+      add("G18", entry, typed(task, idea, pool.thresholds.types));
     }
     add("G14", entry, author(entry.status, pool.verdicts.get(task.id)));
   }
@@ -189,7 +192,8 @@ export function runGates(pool: Pool, options: Options = {}): Report {
 
   const topics = [...new Set([...pool.topics, ...pool.ideas.keys()])].sort(byCode);
   for (const topic of topics) {
-    const tasks = live.filter((e) => e.task.topic === topic).map((e) => e.task);
+    const own = live.filter((e) => e.task.topic === topic);
+    const tasks = own.map((e) => e.task);
     const idea = pool.ideas.get(topic);
     const limits = limitsOf(pool.thresholds, topic);
     const of = (gate: GateName, messages: string[]) => {
@@ -198,6 +202,15 @@ export function runGates(pool: Pool, options: Options = {}): Report {
     of("G9", difficulties(tasks, limits));
     of("G12", pictures(tasks, idea, limits));
     of("G13", balance(tasks, idea, limits, pool.sheet));
+    of(
+      "G18",
+      typesOfTopic(
+        own.map((e) => ({ task: e.task, reference: isReference(e.file) })),
+        idea,
+        limits,
+        pool.thresholds.types,
+      ),
+    );
   }
   const share = modulePictures(
     live.map((e) => e.task),

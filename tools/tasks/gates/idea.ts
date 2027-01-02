@@ -31,6 +31,8 @@ export type Idea = {
   /** The topic's solvers of picture-kit, by name; a task's question selects one. */
   solvers: string[];
   questions: string[];
+  /** The topic's types of task, each by the key step it needs; none in a module that sets no types. */
+  types?: string[];
   /** The questions whose answer is read off the picture: reading it is the skill. */
   readOff: ReadOff[];
   /** What "Not allowed" bounds in numbers, each a measure of the gates at most a number. */
@@ -57,7 +59,8 @@ function names(value: unknown): value is string[] {
 
 /**
  * The idea a header gives, or what is wrong with it: an id that is the file's, picture a share from
- * 0 to 100, solver a name or a list of names, kinds and questions lists of names, and read_off,
+ * 0 to 100, solver a name or a list of names, kinds and questions lists of names; types, when
+ * given, a list of the topic's types of task; and read_off,
  * when given, a list of the topic's questions, each by its name or as a mapping of its name to a
  * condition of READ_OFF_WHEN, `{how-many: alt-counts-key}`; limits, when given, a mapping of
  * measures of limits.ts — or asks: and a question of the topic — to the most each may be, and told,
@@ -73,7 +76,7 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
   }
   if (value === null || typeof value !== "object" || Array.isArray(value))
     return ["the header is no mapping"];
-  const { id, kinds, picture, solver, questions, read_off, limits, told } = value as Record<
+  const { id, kinds, picture, solver, questions, types, read_off, limits, told } = value as Record<
     string,
     unknown
   >;
@@ -86,6 +89,8 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
   if (!names(solvers) || solvers.length === 0)
     problems.push("solver: must be a solver's name or a list of them");
   if (!names(questions)) problems.push("questions: must be a list of questions");
+  if (types !== undefined && (!names(types) || new Set(types).size < types.length))
+    problems.push("types: must be a list of the topic's types of task, each once");
   const readOff = readOffOf(read_off ?? []);
   if (readOff === undefined)
     problems.push(
@@ -103,6 +108,7 @@ export function ideaOf(header: string, topic: string): Idea | string[] {
     picture: picture as number,
     solvers: solvers as string[],
     questions: questions as string[],
+    ...(types === undefined ? {} : { types: types as string[] }),
     readOff: readOff as ReadOff[],
     limits: bounds,
     told: rules,

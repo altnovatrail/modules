@@ -19,6 +19,7 @@ import {
   PICTURE,
   passedAI,
   ROOT,
+  reasonedTask,
   reviewed,
   sourceTask,
   TECHNIQUE_PNG,
@@ -709,4 +710,38 @@ test("G7 finds the tasks of balance valid in the module format", {
     report.findings.filter((f) => f.gate === "G7"),
     [],
   );
+});
+
+test("a module whose gates.json sets types is held to them, and its options' reasons are read", (t) => {
+  const idea = BALANCE_IDEA.replace("answer: both", "types: [lower-pan, swap]\nanswer: both");
+  const first = sourceTask({ id: "balance-01-pear", type: "lower-pan" });
+  const { source, module } = gatedSource(t, { balance: [first] }, { ideas: { balance: idea } });
+  const second = (task: SourceTask) =>
+    writeFileSync(join(source, "topics", "balance.tasks.json"), JSON.stringify([first, task]));
+  const found = () =>
+    run(source, module)
+      .findings.filter((f) => f.gate === "G18")
+      .map((f) => `${f.task ?? f.topic}: ${f.message}`);
+  const unset = "type: the module's gates.json sets no types, so no task names one";
+  assert.deepEqual(found(), [`balance-01-pear: ${unset}`]);
+  const path = join(source, "gates.json");
+  const thresholds = JSON.parse(readFileSync(path, "utf8"));
+  const types = { of_topic: 2, tasks: 2, difficulties: 1, spread: [3, 1, 1, 1, 1] };
+  writeFileSync(path, JSON.stringify({ ...thresholds, largest_number: null, types }));
+  assert.equal("types" in limitsOf(readThresholds(source), "balance"), false);
+  second(reasonedTask({ id: "balance-02-apple", type: "lower-pan" }));
+  assert.deepEqual(found(), [
+    "balance: balance-01-pear and balance-02-apple are both lower-pan, one after the other at difficulty 1",
+  ]);
+  const spoiled = reasonedTask({ id: "balance-02-apple", type: "swap" });
+  spoiled.reasons![2]!.holds = true;
+  second(spoiled);
+  assert.deepEqual(found(), []);
+  const reasons = run(source, module).findings.filter((f) => f.message.startsWith("reasons"));
+  assert.deepEqual(
+    reasons.map((f) => [f.gate, f.task]),
+    [["G6", "balance-02-apple"]],
+  );
+  writeFileSync(path, JSON.stringify({ ...thresholds, types: { ...types, spread: [1, 2] } }));
+  assert.throws(() => readThresholds(source), /types\/spread: must NOT have fewer than 5 items/);
 });

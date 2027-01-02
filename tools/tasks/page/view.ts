@@ -15,7 +15,7 @@ import { type Found, type Report, runGates, type TopicRow } from "../gates/run.t
 import { aiGates, proofOf, resultOf, solverFor } from "../gates/task.ts";
 import { ZOOM } from "../render.ts";
 import type { Filed, Status } from "../review.ts";
-import type { Gate, SourceTask, SourceTrap } from "../schema/task-source.ts";
+import type { Gate, Reason, SourceTask, SourceTrap } from "../schema/task-source.ts";
 import {
   byCode,
   isReference,
@@ -35,8 +35,17 @@ export type GateOptions = { moduleKit?: string | undefined; mathtrail?: string |
  */
 export type Shown = { url: string; alt: string; width: number; height: number };
 
-/** An option of a task: its words on the button, whether it is the key, and its trap. */
-export type ShownOption = { text: string; key: boolean; trap: string | null; says: string | null };
+/**
+ * An option of a task: its words on the button, whether it is the key, its trap, and, where the
+ * options give their reasons, what it leans on.
+ */
+export type ShownOption = {
+  text: string;
+  key: boolean;
+  trap: string | null;
+  says: string | null;
+  reason: Reason | null;
+};
 
 /**
  * A gate AI runs, G10, G11 or G17, as the page shows it for a task: its result on the task's present
@@ -59,6 +68,8 @@ export type TaskView = {
   valid: boolean;
   verdict: Filed | null;
   difficulty: number | null;
+  /** The type of the task, where the module sets types. */
+  type: string | null;
   statement: string;
   /** The pictures of the statement: its scene, and the picture of choices. */
   pictures: Shown[];
@@ -224,7 +235,13 @@ function optionsOf(task: SourceTask): ShownOption[] {
   const texts = optionTexts(task.options, "", []);
   return texts.map((words, i) => {
     const trap = (task.traps[i] ?? null) as SourceTrap | null;
-    return { text: words, key: i === task.key, trap: trap?.trap ?? null, says: trap?.text ?? null };
+    return {
+      text: words,
+      key: i === task.key,
+      trap: trap?.trap ?? null,
+      says: trap?.text ?? null,
+      reason: task.reasons?.[i] ?? null,
+    };
   });
 }
 
@@ -297,6 +314,7 @@ export function readView(
       valid,
       verdict: pool.verdicts.get(task.id) ?? null,
       difficulty: typeof task.difficulty === "number" ? task.difficulty : null,
+      type: text(task.type) || null,
       statement: text(task.statement),
       pictures: [],
       options: [],

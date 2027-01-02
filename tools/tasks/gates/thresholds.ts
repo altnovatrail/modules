@@ -19,7 +19,8 @@ const validate = new Ajv2020({ allErrors: true }).compile(SCHEMA);
 export type Limits = {
   words_per_sentence: number;
   words_per_statement: number;
-  largest_number: number;
+  /** None where any number may stand in a text. */
+  largest_number: number | null;
   reading_grade: number;
   words: string[];
   trap_words: number;
@@ -36,11 +37,24 @@ export type Limits = {
   american_words: Record<string, string>;
 };
 
+/** The types of task a topic of a module has, and how its tasks are spread over them. */
+export type TypeRule = {
+  of_topic: number;
+  /** The tasks of a type, one of them a reference task. */
+  tasks: number;
+  /** The fewest difficulties the tasks of a type stand at. */
+  difficulties: number;
+  /** The tasks of a topic at each difficulty, from 1 to 5. */
+  spread: number[];
+};
+
 /** The thresholds of a module, as gates.json holds them. */
 export type Thresholds = Limits & {
   picture_share: number;
   /** Whether the module's tasks are held to G17, the reading of the texts that help. */
   help_read?: boolean;
+  /** The types of task of every topic; without it no task names a type. */
+  types?: TypeRule;
   /** The grade levels of MathTrail's tasks the module's are compared with; MATHTRAIL_GRADES without it. */
   mathtrail_grades?: string[];
   topics?: Record<string, Partial<Limits>>;
@@ -70,6 +84,7 @@ export function limitsOf(thresholds: Thresholds, topic: string): Limits {
     picture_share: _share,
     help_read: _help,
     mathtrail_grades: _grades,
+    types: _types,
     topics,
     ...module
   } = thresholds;

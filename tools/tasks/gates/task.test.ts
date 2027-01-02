@@ -6,7 +6,7 @@ import { describe } from "@altnovatrail/picture-kit";
 import { optionTexts } from "../convert.ts";
 import { digestOf } from "../review.ts";
 import type { Gate, SourceTask } from "../schema/task-source.ts";
-import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, sourceTask } from "../testing.ts";
+import { MIRROR_IDEA, mirrorTask, PEAR_APPLE, reasonedTask, sourceTask } from "../testing.ts";
 import { comparedTask } from "./duplicates.ts";
 import type { Idea } from "./idea.ts";
 import { ideaOf } from "./idea.ts";
@@ -752,4 +752,31 @@ test("G14 says where a task stands with the author", () => {
   ]);
   assert.deepEqual(author("fix", verdict), ["the author asks for a fix: Shorter."]);
   assert.deepEqual(author("drop", verdict), ["the author dropped it; a build retires its ID"]);
+});
+
+test("G3 of options that give their reasons proves the key's side alone", () => {
+  assert.deepEqual(proof(reasonedTask(), IDEA), []);
+  assert.match(
+    proof(reasonedTask({ key: 0 }), IDEA).join("\n"),
+    /key/,
+    "the solver says the apple cannot be the heavier",
+  );
+  const asked = { ask: "heavier", a: "fruit.pear", b: "fruit.apple" };
+  assert.notDeepEqual(proof(reasonedTask({ question: asked }), IDEA), []);
+  assert.deepEqual(proof(reasonedTask({ question: asked, key: 0 }), IDEA), []);
+});
+
+test("G5 holds no number where the module sets no largest one", () => {
+  const large = sourceTask({ statement: "One pear is worth 9000 coins. Which fruit is heavier?" });
+  assert.ok(reading(large, LIMITS).includes("the number 9000 is larger than 20"));
+  assert.deepEqual(reading(large, { ...LIMITS, words_per_sentence: 20, largest_number: null }), []);
+});
+
+test("G4 finds the reason of a key in the statement, without its side", () => {
+  const held = (statement: string) => alt(reasonedTask({ statement }), { ...IDEA, readOff: [] });
+  assert.deepEqual(held("Can the apple be heavier than the pear?"), []);
+  assert.deepEqual(
+    held("The pear's pan is the lower one. Can the apple be heavier than the pear?"),
+    ['the statement holds the key, "the pear\'s pan is the lower one"'],
+  );
 });
