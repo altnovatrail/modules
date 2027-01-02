@@ -3,10 +3,10 @@ id: pouring
 title: Buckets, glasses, crossings
 prerequisites: []
 types: [the-slowest-go-together, two-sandglasses, what-can-be-poured, back-from-the-goal, gather-then-give-out]
-kinds: [river, containers, graph, line]
+kinds: [river, containers, graph, line, grid]
 picture: 55
 solver: [river, sandglasses, containers, machine, graph]
-questions: [quickest, run-out, cannot-time, fewest-turns, cannot-measure, can-measure, fewest-presses, fewest-calls]
+questions: [quickest, run-out, cannot-time, can-time, fewest-turns, cannot-measure, can-measure, fewest-presses, fewest-calls]
 read_off: []
 answer: both
 told:
@@ -64,7 +64,7 @@ moves leads somewhere, by what stays the same; here one measures, and has to kno
    Trap: 3 (stopped-early: fills one bucket and not the other); 4 (stopped-early: does not pour from bucket to bucket a second time); 9 (poured-past-full: looks for even numbers alone, and forgets what stays in the tank); 11 (poured-past-full: the same).
    Given: `{"ask": "cannot-measure"}` (containers), givens `{"tap": false}`; number options.
 4. **Difficulty 4, `back-from-the-goal`.** "A counting machine has two buttons. The red button adds 2 to the number on the screen. The blue button makes the number 5 times as large. Now the screen shows 1. What is the smallest number of presses that brings it to 287?"
-   No picture and no scene. Solution picture: line — style `row`, the cards 1, 5, 7, 9, 11, 55, 57, 285 and 287.
+   No picture and no scene. Solution picture: grid — three rows of three, 1, 5, 7; 9, 11, 55; 57, 285, 287.
    Answer: 8 (go back from 287: it does not end in 0 or 5, so 2 was added, 285; share by 5, 57; 55; share, 11; then 9, 7, 5 and 1; to share as soon as one can takes off far more than any press of 2). Options: 6, 7, 8, 9, 20.
    Trap: 7 (off-by-one: counts the numbers between 1 and 287); 9 (off-by-one: counts the numbers on the screen, the first one too); 6 (stopped-early: goes back to 7 and stops); 20 (first-found-not-best: begins with two blue presses, and must then add 2 sixteen times).
    Given: `{"ask": "fewest-presses"}` (machine), givens `{"from": 1, "to": 287, "buttons": ["+2", "×5"]}`; number options.
@@ -96,25 +96,26 @@ Do not begin at once with the first plan that comes to you. Ask what costs the m
 move that two others could save?
 
 ## Pictures
-- river: four to six characters with a label of at most 6 letters and their minutes, a boat of 2 or 3 seats; at most 8 characters are drawn. A bridge with a torch is the same task told in words, for the picture is always a river. The solution draws the `log`, up to ten crossings.
+- river: four to six characters, `person.girl`, `person.boy` or `person.child`, with a label of at most 6 letters and their minutes, a boat of 2 or 3 seats; at most 8 characters are drawn. A bridge with a torch is the same task told in words, for the picture is always a river. The solution draws the `log`, up to ten crossings.
 - containers: two or three vessels with a label of one letter and the capacity, no marks; the start alone. A vessel partly full at the start has `amounts`. A solution draws at most three rows.
 - graph: four to seven circles with a letter, and a line where a call can be made; where all can call all there is no picture. An arrow is a letter sent.
-- line: in solutions, the numbers on the screen or the minutes.
+- line and grid: in solutions, the minutes, or the numbers on the screen, more than six of them in rows of a grid.
 - All crossings by boat, most vessels and four or five tasks with calls have a picture, 14 to 19 of the 30. Glasses and buttons are told in words.
 - Never drawn in a statement: who goes first, the sand in a glass at a turn, the common part, the ring of four. Nothing is read off.
 
 ## Questions
 - `quickest` (river): the fewest minutes that bring all across; a crossing takes as long as its slowest rider; no givens; it reads all characters, their `time`, where they stand, and the boat; {number}. Two to eight characters. For a bridge the hidden scene is a river, and the solution draws it as one: say so in its steps.
 - `cannot-measure` (containers): the one number offered that no vessel ever holds; given `tap`; {number}; at most three vessels and a capacity of 20; not proved where two never come. A full tank of 19, with 12 and 4: 3, 4, 7, 8, 11, 12, 15 and 19 come. A tank of 18 that holds 17, with 10 and 4: 1, 12, 14 and 16 never do. The water must be more than both buckets hold together, or the odd rest gets into a bucket and mixes the numbers: that is the step at difficulty 5 alone.
-- lacks question `can-measure` (containers): whether some vessel can come to hold `measure`, a given from 1 to 20, with `tap`; the scene, moves and limits of `fewest-pours`; {truth}. The tank of example 3: 10 no, 9 yes. Full, 19, 12 and 8: 16 yes, by 11, 0, 8; 0, 11, 8; 8, 11, 0; 8, 3, 8; 16, 3, 0. For the tasks with reasons; that all is made of one part is the writer's.
-- lacks solver `sandglasses`: two or three glasses with no marks; a glass runs while sand is on top, and is turned at the start or at a moment when one of them runs out, two at once too. All glasses begin with their sand below. No scene. Givens `glasses`, whole minutes from 1 to 60. Its questions:
-- lacks question `run-out` (sandglasses): given `plan`, 1 to 8 steps of `{"when": "start" or the number of the glass that has just run out, "turn": numbers of glasses}`, in order; one step may have `begin` true: the time counts from there, else from the start. How many minutes until the last glass turned has run out; {number}. Refused: a step whose glass does not run out after the step before. Example 2: 11. 7 and 11, both started, begin when the first has run out, then the second is
+- `can-measure` (containers): whether some vessel can come to hold `measure`, a given from 1 to 20, with `tap`; {truth}; refused where a vessel holds it at the start or none is so large. The tank of example 3: 10 no, 9 yes. Full, 19, 12 and 8: 16 yes, by 11, 0, 8; 0, 11, 8; 8, 11, 0; 8, 3, 8; 16, 3, 0. For the tasks with reasons; that all is made of one part is the writer's.
+- Solver `sandglasses`: two or three glasses with no marks; a glass runs while sand is on top, and is turned at the start or at a moment when one of them runs out, two at once too. All glasses begin with their sand below. No scene. Givens `glasses`, whole minutes from 1 to 60. Its questions:
+- `run-out` (sandglasses): given `plan`, 1 to 8 steps of `{"when": "start" or the number of the glass that has just run out, "turn": numbers of glasses}`, in order; one step may have `begin` true: the time counts from there, else from the start; its `turn` may be `[]`. How many minutes until the glass has run out that the last step turns, just one; {number}. Every moment when a glass runs out is a step, with `turn` `[]` where nothing is done; glasses that run out together share one. Example 2: 11. 7 and 11, both started, begin when the first has run out, then the second is
   turned: 15.
-- lacks question `cannot-time` (sandglasses): which number offered is no moment, counted from the start, at which a glass runs out, whatever is turned; with `can` true and a given `time`, whether it is one, {truth}; else {number}, not proved where two never come. 7 and 9, of 9, 11, 12, 14 and 16: 12. 5 and 7, 9: yes; 8: no.
-- lacks question `fewest-turns` (sandglasses): given `time`: how few single turns, the ones at the start counted, until a glass runs out at just that time; {number}; no answer where it never comes. 3 and 7, 8: 5. 4 and 7, 10: 4.
-- lacks question `fewest-presses` (machine): the fewest presses from one number to another. No scene. Givens `from` and `to`, 1 to 10 000, and `buttons`, two or three different operations as a box writes them, "+2", "-3", "×5", "÷2"; a number stays whole and from 0 to 20 000. Every number that can be reached is tried, the nearest first; {number}; no answer where none leads there. Example 4: 8. 1 to 84, "+1" and "×2": 8. 4 to 17, "-3" and "×2": 5.
-- lacks question `fewest-calls` (graph): each point has its own news, a line can be used for a call again and again, and in a call both learn all that the other knows; how few calls until all know all; {number}. A graph of 3 to 7 points, all joined, at most 10 lines, no lengths; an arrow, a letter: only the one it leads to learns. Or no scene and the given `people`, 3 to 6, where all can call all, and `letters` true for letters. `at-once` true: calls of different
-  people at the same time are one round, and the rounds are counted. With givens `calls`, pairs of names or numbers in order, and `know` true: how many know all at the end. States are tried in order. Example 5: 10. 4 people: 4; 5: 6; 6: 8; 4 with letters: 6; 6 at once: 3. A ring of 5: 7; a ring of 6: 9.
+- `cannot-time` (sandglasses): which number offered, 1 to 120, is no moment, counted from the start, at which a glass runs out, whatever is turned; {number}, no answer where two never come. 7 and 9, of 9, 11, 12, 14 and 16: 12.
+- `can-time` (sandglasses): given `time`, 1 to 120, whether it is such a moment; {truth}. 5 and 7, 9: yes; 8: no.
+- `fewest-turns` (sandglasses): given `time`: how few single turns, the ones at the start counted, until a glass runs out at just that time; {number}; no answer where it never comes. 3 and 7, 8: 5. 4 and 7, 10: 4.
+- `fewest-presses` (machine): the fewest presses from one number to another. No scene. Givens `from` and `to`, 1 to 10 000, and `buttons`, two or three different operations as a box writes them, "+2", "-3", "×5", "÷2"; a number stays whole and from 0 to 20 000. {number}; no answer where none leads there. Example 4: 8. 1 to 84, "+1" and "×2": 8. 4 to 17, "-3" and "×2": 5.
+- `fewest-calls` (graph): each point has its own news, a line can be used for a call again and again, and in a call both learn all that the other knows; how few calls until all know all; {number}. A graph of 3 to 7 points, all joined, at most 10 lines, no lengths; an arrow, a letter: only the one it leads to learns. Or no scene and the given `people`, 3 to 6, where all can call all, and `letters` true for letters. Member `at-once` true: calls of different
+  people at the same time are one round, and the rounds are counted. Or member `know` true, with the given `calls`, pairs in order, of names, or of numbers from 1 with `people`: how many know all at the end. Example 5: 10. 4 people: 4; 5: 6; 6: 8; 4 with letters: 6; 6 at once: 3. A ring of 5: 7; a ring of 6: 9.
 - What no solver proves: that no shorter plan exists for a reason a child can see; the solution says that all orders were tried, or gives the bound.
 
 ## Not allowed
