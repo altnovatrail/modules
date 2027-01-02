@@ -3,13 +3,13 @@ id: number-puzzles
 title: Numbers in cells
 prerequisites: [primes-and-factors]
 types: [overlap-drops-out, cover-by-known-sums, one-from-each-row, strictest-clue-first, exponents-add]
-kinds: [grid, magic, puzzlegrid, pyramid]
+kinds: [grid, magic, puzzlegrid]
 picture: 80
-solver: [grid, magic, puzzlegrid, pyramid]
-questions: [from-windows, one-from-each, asked-sum, slot, line-sum, largest-sum, in-cell, brick]
+solver: [grid, magic, puzzlegrid]
+questions: [from-windows, one-from-each, asked-sum, slot, line-sum, largest-sum, in-cell]
 read_off: []
 answer: number
-limits: {"asks:largest-sum": {most: 0, until: 3}, "wall-rows": 4}
+limits: {"asks:largest-sum": {most: 0, until: 3}}
 ---
 
 ## Idea
@@ -48,9 +48,9 @@ are added along the lines. Where a line can simply be divided out, the step is n
   together; a square of 5 by 5 whose 3 by 3 blocks, middle row, middle column and whole are told: four blocks, less the two lines, less the whole, leave the middle (4)
 - `one-from-each-row`: a block of 3 by 3 days of a calendar (1) → the numbers 3, 6, 9 … 48 in four rows (2) → only the first row and the first column shown; one number smudged (3) → a table of products, where the chosen numbers are multiplied (4) → a table of 1 to 16 in which the 1 and the 16 have changed places, the largest total (5)
 - `strictest-clue-first`: six cards in two rows, products at the edges (1) → eight cards in two rows; a square with each number once and two cages, one of which has one filling (2) → signs or towers, where a tower row seen in full comes first (3) → nine cards (4) → twelve cards 1 to 12 in three rows, with 11, 7 and the two fives (5)
-- `exponents-add`: a cross with 1, 4, 8, 16, 64 where only equal products are told; a wall of bricks that are multiplied, 8192 at the top (2) → nine powers of two in a square with diagonals, two at the sides shown, a corner asked; the numbers 1, 2, 3, 4, 6, 9, 12, 18, 36, where twos and threes are counted apart (3) → a triangle with 1 to 32, the largest product of a side (4) →
+- `exponents-add`: a cross with 1, 4, 8, 16, 64 where only equal products are told; a star of five lines whose products are equal (2) → nine powers of two in a square with diagonals, two at the sides shown, a corner asked; the numbers 1, 2, 3, 4, 6, 9, 12, 18, 36, where twos and threes are counted apart (3) → a triangle with 1 to 32, the largest product of a side (4) →
   a square frame with eight cards, where the best total does not share out (5)
-- stories: baskets, lockers, lamps of a corridor, seats of a boat, a page of a calendar, drawers of a cupboard, tiles with holes, plates round a table, a board of a game, a wall of drums, stalls of a market
+- stories: baskets, lockers, lamps of a corridor, seats of a boat, a page of a calendar, drawers of a cupboard, tiles with holes, plates round a table, a board of a game, stalls of a market
 
 ## Examples
 1. **Difficulty 1, `overlap-drops-out`.** "Eight boxes stand side by side. Any three boxes next to each other hold the same number of marbles together. The picture shows how many marbles are in three of the boxes. How many marbles do three boxes next to each other hold together?"
@@ -105,7 +105,7 @@ number that goes into few products, or write down how many twos are in each. And
 ## Pictures
 - grid: a row of at most eight cells, a table of at most 5 by 5, a number of at most three digits in a cell, an empty cell for an unknown one, a "?" for the asked one; labels to the right and below for sums of rows and columns. The kind has ten columns, but with nine or ten the numbers come out small on a phone: such a row is told in words.
 - magic: a grid of 3 by 3, 2 by 4 or 3 by 4 with the sums or products at its edges, a cross, a triangle or a square frame; at most 12 cards in `pool`. A search of `slot` and `asked-sum` stops after a million tries: 4 by 4 with sums alone is too much, and goes to `from-windows`.
-- puzzlegrid, rule latin: 4 by 4 or 5 by 5, with cages, signs or towers. pyramid: three or four rows, `rule` "product".
+- puzzlegrid, rule latin: 4 by 4 or 5 by 5, with cages, signs or towers.
 - 22 to 26 of the 30 tasks show the figure; the others tell a short row or a frame in words.
 - Never drawn: a window, a cover, an overlap, a cell that equals another, the part of a row or a column, the counts of twos, and a mark at the strictest clue. The statement tells that the lines are multiplied, for the picture's words do not. The solution's picture is the figure filled in.
 - Read-off: none.
@@ -124,7 +124,6 @@ number that goes into few products, or write down how many twos are in each. And
 - `line-sum` (magic): the one product, or sum, that all lines have: the numbers 1, 2, 3, 4, 6, 9, 12, 18, 36 with diagonals: 216. At most nine open places with products.
 - `largest-sum` (magic): the largest or the smallest product that all lines can have, `which`; needs `pool`, at most nine open places; a product is 1 000 000 at most. The triangle with 1 to 32: 512.
 - `in-cell` (puzzlegrid): what stands at the one "?" of a square with each number once; cages, signs and towers as the kind has them.
-- `brick` (pyramid): the asked brick of a wall with products: bottom 8, ?, 4, 2 under 8192 at the top: 2.
 - Not proved by any solver: that the cells may be crossed out or covered so, and in which order the clues are best taken. The writer shows it in the solution.
 
 ## Not allowed
