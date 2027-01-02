@@ -120,9 +120,9 @@ the piece has squares. For a walk, mark the cells that have only two ways, and d
 ## Pictures
 - chess, `shading` none: 3 to 6 squares a side; at most four knights. A square gone is `off` at the edge; in the middle, where that does not show, `blocked`, dark. With a `goal` a second board stands at the right: at most 3 columns each, or a phone shows them too small.
 - cut: a board with one `piece` beside it that goes into its area, for "can it be covered". On a phone at most 7 by 7; a larger one is told in words. pieces: the piece over its board, for the largest number. Words tell of a hole there and in grid.
-- trihex, lattice triangle: a hidden scene only, for the kind has no Russian words. The statement tells the figure, a triangle of side 3 to 5 or a hexagon of side 2, and the cell taken out, its `fill` "gray". The task needs a `solution_scene`, or the hidden one is drawn there and refused: shade, `equilateral` or `hexagon`, with the small triangles of the rarer colour as regions, ten at most.
+- trihex, lattice triangle: shown or hidden: a triangle of side 3 to 5 or a hexagon of side 2, and the cell taken out, its `fill` "gray". A hidden one is told in the statement, and the task needs a `solution_scene`, or the hidden one is drawn there and refused: shade, `equilateral` or `hexagon`, with the small triangles of the rarer colour as regions, ten at most.
 - puzzlegrid, rule tour: a floor of at most 25 cells, null, drawn grey, for none. graph: rooms as circles with one letter, or many as dots with `labels` false, at most 16 points and 32 lines, 2 units apart, in steps of a half. grid: a board for numbers, at most 5 by 5; a column of null parts two boards.
-- 22 to 26 of the 30 tasks have a picture, so few are on triangles.
+- 22 to 26 of the 30 tasks have a picture.
 - Never drawn in a statement: a colour, a mark, a path, a ring of moves, a hint at the cells with two ways. The words of `cut` and `pieces` name how many squares there are, so no task asks for that number.
 - The solution shows the paint, or the moves as a ring; a laying is told in words. No read-off question.
 
