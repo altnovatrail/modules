@@ -196,6 +196,16 @@ test("G17 passes a task whose simpler case has one answer, not the task's, and w
   const below = { options: [{ number: -4 }, ...task.options.slice(1)] };
   assert.ok(same(below, "-4"));
   assert.ok(same(below, "−4 degrees"));
+  for (const said of [
+    "minus 4",
+    "minus four",
+    "Negative four",
+    "4 degrees below zero",
+    "4 below 0",
+  ])
+    assert.ok(same(below, said), said);
+  assert.ok(!same(below, "four"));
+  assert.ok(!same(numbered, "minus 7"));
   assert.ok(!same(below, "4"));
   assert.ok(same({}, "the pear"));
   assert.ok(same({ key: 3 }, "It can’t be told"));

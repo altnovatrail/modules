@@ -886,19 +886,20 @@
 
 — *Consequence:* `modules/olympiad-tasks-2/` and its source, as for the lessons of the foundations.
 
-## Format 0.12
+## Format 0.13
 
-**R60. Every module and the course are in format 0.12, which `module-kit` reads alone, by `module_format_version`, and the releases go in the line 0.8, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course are the majors a move of the format asks while it is v0.** The version brings the withdrawal of one task, which stands in the module index and not in a module, so nothing in a module changes with it: no task, key, picture, lesson or translation.
-- **The same packages.** Built from one source by `module-kit` of 0.11 and of 0.12, a module's device part is the same byte for byte, and its server part and inventory differ by the format version, the module's own version and the digests that follow from them. So an open view keeps its digest, and a sample of the eval set needs no new one.
-- **One major for grade 4.** The move and the new content of `olympiad-tasks-4` come out in one release, so one major carries both.
+**R60. Every module and the course are in format 0.13, which `module-kit` reads alone, by `module_format_version`, and the releases go in the line 0.9, `RELEASE_LINE` of `release.yml`; the versions of the modules and the course are the majors a move of the format asks while it is v0.** The version brings the decimal comma of a Russian text and several right states of a lesson's step. Of the modules only the lesson `weighings` of grade 5 takes the second, and no Russian text of theirs held a number the first reads otherwise, so no other task, key, picture, lesson or translation of grades 1 to 5 changes with it.
+- **The same packages.** Built from one source by `module-kit` of 0.12 and of 0.13, a module's device part is the same byte for byte, and its server part and inventory differ by the format version, the module's own version and the digests that follow from them, and in grade 5 by that lesson. So a task's open view keeps its digest, and a sample of the eval set needs no new one.
+- **One major for a move and new content.** What a release brings with the move goes in the same major: the whole of grade 6 stands in the major after its published module of one task.
 - **The target of a tap** is the format's and `canvas`'s to size, 24 units of the paper or 24 CSS px of the screen, whichever is larger, and nothing in a module says it. On a paper drawn small the target of a small part reaches over a larger one beside it that the step names too, and the nearest middle parts them: on the fork of grade 1's `dominoes`, which names the tiles and the places where they meet, a tap on a tile's end may ring the place, which is what the step asks to ring.
 
 — *Rejected:*
 - the size of a target checked by the gate of widget kinds — it depends on the learner's screen, which the gate does not know;
 - the four short advices of the former solving steps in the lessons or the memo — no screen showed them, and the lessons teach the course of a solution on their own tasks;
-- the line 0.7 with a patch release — a reader of 0.11 takes the newest of its line and reads none of the newest packages.
+- the line 0.8 with a patch release — a reader of 0.12 takes the newest of its line and reads none of the newest packages;
+- a second major of grade 6 for its content — no version between the two would ever be published.
 
-— *Consequence:* `modules/*/manifest.yaml`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the `spec` submodule at the tag of format 0.12, and `MODULE_KIT_VERSION` and `CANVAS_VERSION` with their sums in `.devcontainer/Dockerfile`.
+— *Consequence:* `modules/*/manifest.yaml`, `courses/olympiad-tasks.yaml`, `.github/workflows/release.yml`; at the release, the `spec` submodule at the tag of format 0.13, and `MODULE_KIT_VERSION` and `CANVAS_VERSION` with their sums in `.devcontainer/Dockerfile`.
 
 ## The texts that help and the record of attempts
 
@@ -1286,7 +1287,7 @@
 - **The limit and an example.** The gate reads the heaps a learner lays as things given from the fullest box, rather than the kind's search tries every split: it goes only toward its own example, and any other that fits is as right. The steps that build an example only move things, rather than suppose a box too, which would answer for the child. Recognize says what its cards share in words of its own, rather than by the neighbours' titles: "The fullest box" is what the child has just filled.
 
 - **Place by place.** The Key frames the six flags of one set of colours before the Fork takes the colours without their places, so the child divides by the orders already seen rather than by a rule told in words. The tree grows one branch, with short lines for all like it, rather than every branch: sixty ends fit no phone. The Key's questions with numbers take the number alone, whatever is framed on the sheet. The task of the wagons lays its options in another order than its topic's task, so that the right answers of On your own stand in four places of the row rather than three.
-- **Lighter or heavier?.** The Key is played on two scenes, rather than on one: the balance answers against the child, so level comes by itself and the tilt has to be given. Every other weighing that tells the kind is named among the wrong states and praised there, rather than turned away, since a step expects one state. The log of the Fork and of the crowns has four lines, rather than as many as they need: empty ones would tell the answer, or the trap. The crowns ask both which one it is and which way it differs, rather than the first alone.
+- **Lighter or heavier?.** The Key is played on two scenes, rather than on one: the balance answers against the child, so level comes by itself and the tilt has to be given. Every other weighing that settles the question is right, by `also_right`, as the kind's solver finds them: 16 in the Key's second scene and 4 in the Box, rather than words that praise it and send the child back to the letters. So the praise of the Box says that the odd ring is the one beside, rather than which, for a weighing of B leaves A there; and the next step opens on the weighing of the letters and supposes it, “Say …”, for a child who weighed B against D has just found the odd one heavier, not lighter. The log of the Fork and of the crowns has four lines, rather than as many as they need: empty ones would tell the answer, or the trap. The crowns ask both which one it is and which way it differs, rather than the first alone.
 
 - **Points of all the teams.** A step of the Key names the matches to draw rather than taking any: a step by state expects one table, and the nine other single draws have words of their own, for there too a point is gone. The Box asks the number and its reason rather than a table filled in, as any winners give the same sum. In the task of the chess the panel does not write the sum of the points told, so that the child adds them. The Key ends on a try that checks the answer on the table, since a sum that fits does not show yet that a table does.
 

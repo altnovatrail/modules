@@ -718,6 +718,65 @@ test("a state that is none, one never reached, one that meets no goal, and a ste
   ]);
 });
 
+test("each state of also_right is held to the kind as the state expected, and none is wrong as well", async (t) => {
+  // Three rings, of which A went down against B: C is ordinary, and weighed with either it finds the odd one.
+  const made = { left: [1], right: [2], tilt: "left" };
+  const rings = {
+    alike: { look: { picture: "ring" }, letters: ["A", "B", "C"], odd: "unknown", log: 2 },
+    goal: { possible: 1 },
+  };
+  const found = (left: number, right: number) => ({
+    left: [left],
+    right: [right],
+    weighed: true,
+    log: [made, { left: [left], right: [right], tilt: "level" }],
+  });
+  const laid = { left: [3], right: [1], weighed: false, log: [made] };
+  const tipped = { ...found(2, 3), log: [made, { left: [2], right: [3], tilt: "left" }] };
+  const words = (...states: object[]) => states.map((state) => ({ state, text: "No." }));
+  const { folder } = moduleOf(t, [
+    lessonOn(
+      "rings",
+      "balance",
+      { kind: "balance", scene_schema: 1, scenes: { box: { scene: rings, key: 2 } } },
+      [
+        // Another letter and the pans changed over settle it too, each proved by the solver.
+        stateStep("box", found(3, 1), {
+          also_right: [found(2, 3), found(3, 2), found(1, 3)],
+          wrong: words(laid),
+        }),
+        // Laid and not weighed settles nothing.
+        stateStep("box", found(3, 1), { also_right: [found(2, 3), laid] }),
+        // The balance answers against the learner, and never tips so.
+        stateStep("box", found(3, 1), { also_right: [tipped] }),
+        // No state of the kind at all.
+        stateStep("box", found(3, 1), { also_right: [{ left: 1 }] }),
+        // Words for a state that is right never come, whichever list has it.
+        stateStep("box", found(3, 1), {
+          also_right: [found(2, 3)],
+          wrong: words(found(2, 3), laid, found(3, 1)),
+        }),
+      ],
+    ),
+  ]);
+  const at = "lessons/rings.yaml segment 1 step";
+  const all = await checkModule(folder, widgets, sums);
+  assert.deepEqual(
+    all.map((f) => `${f.where}: ${f.rule}: ${f.message.replace(/\{.*\}/, "…")}`),
+    [
+      `${at} 2: widget.state: the state … meets no goal of its step`,
+      `${at} 3: widget.state: the scene box never reaches the state …`,
+      `${at} 3: widget.state: the state … meets no goal of its step`,
+      `${at} 4: widget.state: no state of the kind: …`,
+      `${at} 5: widget.state: the wrong state … is one the step takes as right, so its words never come`,
+      `${at} 5: widget.state: the wrong state … is one the step takes as right, so its words never come`,
+    ],
+  );
+  assert.ok(all[0]!.message.includes(JSON.stringify(packaged(laid))));
+  assert.ok(all[4]!.message.includes(JSON.stringify(packaged(found(2, 3)))));
+  assert.ok(all[5]!.message.includes(JSON.stringify(packaged(found(3, 1)))));
+});
+
 test("a part is read as its package writes it, the members of each object by the UTF-16 code units of their names", () => {
   assert.equal(
     JSON.stringify(

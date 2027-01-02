@@ -5,9 +5,11 @@
 # heavier. The balance answers against the child, by the kind's own rules, so the Key has two
 # scenes: in the first the pans come out level, and the second gives the first weighing made and
 # tilted, which the child would never see. The program judges each step by the widget's state or by
-# the pick, at once and with no AI; the pen is the child's own and nothing reads it. A step expects
-# one state, compared whole, so the rings are taken by their letters, and every other weighing that
-# answers the question too has words of its own. The first step has a goal of its own, at most four
+# the pick, at once and with no AI; the pen is the child's own and nothing reads it. A step compares
+# the state whole, so the rings are taken by their letters, and its also_right lists every other
+# weighing that settles the question, by the kind's solver: the praise is true after each, and the
+# next step opens on the weighing of the letters, its words on that one alone: another weighing may
+# have shown the other answer. The first step has a goal of its own, at most four
 # rings that can still be the odd one, for the scene's goal needs both weighings and the balance
 # answers to that goal as it does to the scene's. No scene asks the marks under the rings, since
 # they would write the answers of the steps. The scenes are the vectors weighings-5-* of the kinds
@@ -182,6 +184,22 @@ segments:
             hint: {handle: highlight, arguments: {parts: [b1-left]}}
             state:
               state: {left: [1], right: [3], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1], right: [3], tilt: level}]}
+              also_right:
+                - {left: [2], right: [4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2], right: [4], tilt: level}]}
+                - {left: [4], right: [2], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4], right: [2], tilt: level}]}
+                - {left: [3], right: [1], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3], right: [1], tilt: level}]}
+                - {left: [2, 4], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 4], right: [5, 6], tilt: level}]}
+                - {left: [2, 5], right: [4, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 5], right: [4, 6], tilt: level}]}
+                - {left: [2, 6], right: [4, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 6], right: [4, 5], tilt: level}]}
+                - {left: [4, 5], right: [2, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 5], right: [2, 6], tilt: level}]}
+                - {left: [4, 6], right: [2, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 6], right: [2, 5], tilt: level}]}
+                - {left: [5, 6], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [2, 4], tilt: level}]}
+                - {left: [1, 3], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 3], right: [5, 6], tilt: level}]}
+                - {left: [1, 5], right: [3, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 5], right: [3, 6], tilt: level}]}
+                - {left: [1, 6], right: [3, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 6], right: [3, 5], tilt: level}]}
+                - {left: [3, 5], right: [1, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 5], right: [1, 6], tilt: level}]}
+                - {left: [3, 6], right: [1, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 6], right: [1, 5], tilt: level}]}
+                - {left: [5, 6], right: [1, 3], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [1, 3], tilt: level}]}
               wrong:
                 - state: {left: [1, 3], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}]}
                   text: "Tap A, then C: the pans clear by themselves, and each ring goes on a pan."
@@ -189,43 +207,13 @@ segments:
                   text: "One pan is empty. C goes there."
                 - state: {left: [1], right: [3], weighed: false, log: [{left: [1, 3], right: [2, 4], tilt: left}]}
                   text: "They lie on the pans. Now tap “Weigh”."
-                - state: {left: [2], right: [4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2], right: [4], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [4], right: [2], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4], right: [2], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [3], right: [1], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3], right: [1], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [2, 4], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 4], right: [5, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [2, 5], right: [4, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 5], right: [4, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [2, 6], right: [4, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [2, 6], right: [4, 5], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [4, 5], right: [2, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 5], right: [2, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [4, 6], right: [2, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [4, 6], right: [2, 5], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [5, 6], right: [2, 4], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [2, 4], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [1, 3], right: [5, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 3], right: [5, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [1, 5], right: [3, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 5], right: [3, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [1, 6], right: [3, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [1, 6], right: [3, 5], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [3, 5], right: [1, 6], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 5], right: [1, 6], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [3, 6], right: [1, 5], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [3, 6], right: [1, 5], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
-                - state: {left: [5, 6], right: [1, 3], weighed: true, log: [{left: [1, 3], right: [2, 4], tilt: left}, {left: [5, 6], right: [1, 3], tilt: level}]}
-                  text: "That tells it too! Now by the letters: “Start again”, then A, C and “Weigh”."
               otherwise: "Take only the two rings of the lower pan, A and C. “Start again” goes back to the first weighing."
           - stage: key
             role: notice
             statement:
               - text: "Of 6 rings that look alike, the odd one is lighter or heavier than the others. How few weighings are sure to tell lighter from heavier?"
             instruction: "Is the odd ring lighter or heavier?"
-            lines: ["First the left pan was lower. Now A and C are level. Is the odd ring lighter or heavier?"]
+            lines: ["Say the left pan was lower, and then A and C came out level. Is the odd ring lighter or heavier?"]
             leading_question: "The first line of the log: A and C went down, B and D went up. Which two are ordinary now?"
             view: {scene: lower, moves: [{weigh: {left: [1], right: [3]}}]}
             hint: {handle: highlight, arguments: {parts: [log-1]}}
@@ -356,11 +344,15 @@ segments:
             instruction: "Weigh C against A."
             lines: ["The riddle again! A went down and B went up: A is heavier, or B is lighter. C lay beside, so it is ordinary. Let it help."]
             leading_question: "C is ordinary. If A is ordinary too, what will the balance show?"
-            praise: "Level, so A is ordinary too. The odd ring is B, and it is lighter!"
+            praise: "Level, so both rings on the pans are ordinary. The odd one is the ring beside!"
             view: {scene: box, moves: [{weigh: {left: [1], right: [2]}}]}
             hint: {handle: highlight, arguments: {parts: [beside]}}
             state:
               state: {left: [3], right: [1], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [3], right: [1], tilt: level}]}
+              also_right:
+                - {left: [2], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [2], right: [3], tilt: level}]}
+                - {left: [3], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [3], right: [2], tilt: level}]}
+                - {left: [1], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [1], right: [3], tilt: level}]}
               wrong:
                 - state: {left: [1], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: left}]}
                   text: "Tap C, then A: the pans clear by themselves."
@@ -368,12 +360,6 @@ segments:
                   text: "One pan is empty. A goes there."
                 - state: {left: [3], right: [1], weighed: false, log: [{left: [1], right: [2], tilt: left}]}
                   text: "They lie on the pans. Now tap “Weigh”."
-                - state: {left: [2], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [2], right: [3], tilt: level}]}
-                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
-                - state: {left: [3], right: [2], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [3], right: [2], tilt: level}]}
-                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
-                - state: {left: [1], right: [3], weighed: true, log: [{left: [1], right: [2], tilt: left}, {left: [1], right: [3], tilt: level}]}
-                  text: "That finds it too! Now with C first: “Start again”, then C, A and “Weigh”."
               otherwise: "Put C on one pan and A on the other. Then tap “Weigh”."
           - stage: box
             statement:
@@ -391,7 +377,7 @@ segments:
                   right: true
                   feedback: "That’s it! A and B level: it is C. A tilt: ring C helps to tell A from B."
                 - text: "The odd ring is on the lower pan"
-                  feedback: "A was lower, and yet the odd ring is B: it is lighter."
+                  feedback: "Not always: a light ring sends its pan up. Look at this log: A was lower, and yet it is ordinary."
                 - text: "My grown-up knows why already"
                   right: true
                   feedback: "That’s it! A and B level: it is C. A tilt: ring C helps to tell A from B."

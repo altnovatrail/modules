@@ -258,6 +258,19 @@ export function wrongCommas(text: string): { points: string[]; lists: string[] }
   return { points, lists };
 }
 
+/** What parts the two coordinates of a point: in Russian a semicolon, since its comma is the decimal's. */
+const partsPoint = (lang: string) => (lang === "ru" ? ";" : ",");
+// A coordinate: a number, a fraction among them, a letter that stands for one, or a "?".
+const COORDINATE = "−?(?:\\d+(?:[./]\\d+)?|[a-z])|\\?";
+
+/** The points a text in lang writes by their two coordinates, (−2, 3) or in Russian (−2; 3), each as English writes it. */
+function pointsOf(text: string, lang: string): string[] {
+  const point = new RegExp(`\\((${COORDINATE})${partsPoint(lang)}\\s(${COORDINATE})\\)`, "gu");
+  return [...(lang === "ru" ? pointed(text) : text).matchAll(point)].map(
+    ([, x, y]) => `(${x}, ${y})`,
+  );
+}
+
 /**
  * The class of how a text ends, once closing quotation marks and brackets are taken off: a
  * question, an exclamation, an ellipsis, a full stop, a colon, or none of them.
@@ -291,8 +304,8 @@ const says = (text: string, stems: readonly string[]) =>
 /**
  * What a text is free of, since picture-kit words it in the language and not the translator: the
  * ending and question marks of its base, as of a picture's words and the options of a task the
- * converter writes; and the signs of decimals and of numbers below zero, as of the words of every
- * picture, which write a place by a point, (7.5, 2.6), in Russian too.
+ * converter writes; and the signs of decimals, of numbers below zero and of points, as of the words
+ * of every picture, which write a place by a point, (7.5, 2.6), in Russian too.
  */
 export type Free = { ending?: boolean; signs?: boolean };
 
@@ -370,6 +383,13 @@ export function wordingOf(
     add("translation.sign", `the numbers below zero are ${kept}, and its base's ${below}`);
   if (!free.signs && hyphened(given).length > hyphened(base).length)
     add("translation.sign", `${hyphened(given).join(", ")} with a hyphen: the sign is −`);
+  const places = pointsOf(given, to);
+  const unkept = new Set(pointsOf(base, from).filter((point) => !places.includes(point)));
+  if (!free.signs && unkept.size > 0)
+    add(
+      "translation.point",
+      `the point ${[...unkept].join(", ")} of its base is not here: write a point as ${to === "ru" ? "(−2; 3) or (1,5; 4)" : "(−2, 3) or (1.5, 4)"}`,
+    );
   const most = Math.ceil(words(base).length * dictionary.limits.ratio) + dictionary.limits.slack;
   const length = words(to === "ru" ? pointed(given) : given).length;
   if (length > most)

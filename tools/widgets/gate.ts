@@ -20,7 +20,7 @@ import { createRequire } from "node:module";
 import { basename, dirname, join, resolve } from "node:path";
 import { canonicalKey } from "@altnovatrail/widgets/cores/key";
 import type { Json, Kind, SceneError } from "@altnovatrail/widgets/cores/kind";
-import { proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search";
+import { type GraphResult, proofJson, prove, stateGraph } from "@altnovatrail/widgets/cores/search";
 import { Ajv2020, type ValidateFunction } from "ajv/dist/2020.js";
 import { parse, stringify } from "yaml";
 import { type Item, mapsToItem } from "./keys.ts";
@@ -226,6 +226,7 @@ interface Step {
   };
   readonly state?: {
     readonly state: Json;
+    readonly also_right?: readonly Json[];
     readonly wrong?: readonly { readonly state: Json }[];
     readonly goal?: Json;
     readonly key?: Json;
@@ -707,9 +708,23 @@ type Written = (state: Json, start: Json) => readonly Json[] | undefined;
  * the cell the state names, which a fill keeps;
  * `boxes` searches heaps along one line to its answer alone, as every way to lay the things would
  * pass its limits, and a learner puts one thing into any box, the fullest first, for no box may
- * pass the next.
+ * pass the next;
+ * `balance` weighs of things alike one of each way to lay them, the first in the letters' order, and
+ * a learner takes any letters, on either pan: the weighings past those the scene gives are made in
+ * turn, each with the tilt the balance answers, then the things laid and not weighed.
  */
 const WRITTEN: Readonly<Record<string, Written>> = {
+  balance: (state, start) => {
+    const { left, right, weighed, log } = state as { readonly [member: string]: Json };
+    const given = (start as { readonly log?: Json }).log;
+    if (!Array.isArray(log) || !Array.isArray(given)) return undefined;
+    const made = (log as readonly { readonly left: Json; readonly right: Json }[])
+      .slice(given.length)
+      .map((one) => ({ weigh: { left: one.left, right: one.right } }));
+    const put = (things: Json | undefined, on: string) =>
+      (things as readonly Json[]).map((n) => ({ put: n, on }));
+    return weighed === true ? made : [...made, ...put(left, "left"), ...put(right, "right")];
+  },
   boxes: (state) => {
     const { heaps } = state as { readonly heaps?: Json };
     // A heap past any the kind lays, or no count at all, is no state of the widget.
@@ -797,53 +812,32 @@ const inOneOrder = (state: Json): Json => {
     .map(([, v]) => v);
 };
 
-function checkState(
-  expected: NonNullable<Step["state"]>,
-  where: string,
-  sceneName: string,
-  segment: Interactive,
-  loaded: LoadedKind,
-  scene: Proven,
-  out: Finding[],
-): void {
-  for (const state of [expected.state, ...(expected.wrong ?? []).map((w) => w.state)]) {
-    if (!loaded.validState(state)) {
-      out.push({
-        rule: "widget.state",
-        where,
-        message: `no state of the kind: ${JSON.stringify(state)}`,
-      });
-      return;
-    }
-  }
-  let judged = scene;
-  let json = segment.scenes[sceneName]!.scene;
-  if (expected.goal !== undefined) {
-    json = { ...(json as Record<string, Json>), goal: expected.goal };
-    const own = proveScene(loaded, json, `${where} state.goal`, out);
-    if (own === undefined) return;
-    checkKey(own, expected.key, `${where} state.key`, out);
-    judged = own;
-  }
-  const graph = stateGraph(loaded.kind, json, SEED);
-  // The state of the graph that lists the same objects in another order, told in a finding.
-  const reported = (state: Json) => {
-    if (!graph.ok) return undefined;
-    const lists = canonical(inOneOrder(state));
-    if (lists === undefined) return undefined;
-    const node = graph.graph.nodes.find((n) => canonical(inOneOrder(n.state)) === lists);
-    return node && `: the widget reports ${JSON.stringify(node.state)}`;
-  };
-  if (!graph.ok) {
-    out.push({
-      rule: "widget.state",
-      where,
-      message: `the kind solver builds no graph of the scene ${sceneName}'s states (${graph.undecided}), so no state of it is proved reachable`,
-    });
-  } else if (
-    graph.graph.at(expected.state) === undefined &&
-    !(writes((json as { goal?: Json }).goal) && !graph.graph.nodes.some((node) => node.goal)) &&
-    !writtenReaches(segment.kind, loaded, judged, expected.state)
+/** The scene a step's state is judged on, with its state graph or why the solver builds none. */
+interface Judged {
+  readonly kind: string;
+  readonly loaded: LoadedKind;
+  readonly name: string;
+  readonly scene: Proven;
+  readonly goal: Json | undefined;
+  readonly graph: GraphResult<Json, Json>;
+}
+
+/** The state of the graph that lists the same objects in another order, as a finding tells it. */
+function reported({ graph }: Judged, state: Json): string | undefined {
+  const lists = graph.ok ? canonical(inOneOrder(state)) : undefined;
+  if (!graph.ok || lists === undefined) return undefined;
+  const node = graph.graph.nodes.find((n) => canonical(inOneOrder(n.state)) === lists);
+  return node && `: the widget reports ${JSON.stringify(node.state)}`;
+}
+
+/** Holds a state a step takes as right, its own or one of also_right, to the kind: reached, and meeting the goal. */
+function checkRight(judged: Judged, state: Json, where: string, out: Finding[]): void {
+  const { kind, loaded, name, scene, goal, graph } = judged;
+  if (
+    graph.ok &&
+    graph.graph.at(state) === undefined &&
+    !(writes(goal) && !graph.graph.nodes.some((node) => node.goal)) &&
+    !writtenReaches(kind, loaded, scene, state)
   ) {
     // A kind's search plays no move of what a learner writes, as the arrows put on a strip to
     // fill, so its graph holds no state of such writing. A goal that names what is written, and
@@ -853,31 +847,98 @@ function checkState(
     out.push({
       rule: "widget.state",
       where,
-      message: `the scene ${sceneName} never reaches the state ${JSON.stringify(expected.state)}${reported(expected.state) ?? ""}`,
+      message: `the scene ${name} never reaches the state ${JSON.stringify(state)}${reported(judged, state) ?? ""}`,
     });
   }
-  if (graph.ok) {
-    // A wrong state the search lacks may be one the learner writes, so only one that lists a
-    // reached state's objects in another order is refused: app compares lists in order, and its
-    // words would never come.
-    for (const { state } of expected.wrong ?? []) {
-      if (graph.graph.at(state) !== undefined) continue;
-      const other = reported(state);
-      if (other !== undefined && !writtenReaches(segment.kind, loaded, judged, state))
-        out.push({
-          rule: "widget.state",
-          where,
-          message: `the scene ${sceneName} never reaches the wrong state ${JSON.stringify(state)}${other}`,
-        });
-    }
-  }
-  if (!judged.hasGoal || !loaded.kind.meets(judged.scene, expected.state)) {
+  if (!scene.hasGoal || !loaded.kind.meets(scene.scene, state)) {
     out.push({
       rule: "widget.state",
       where,
-      message: `the state ${JSON.stringify(expected.state)} meets no goal of its step`,
+      message: `the state ${JSON.stringify(state)} meets no goal of its step`,
     });
   }
+}
+
+/** Holds a wrong state of a step to the kind, and out of the states the step takes as right. */
+function checkWrong(
+  judged: Judged,
+  state: Json,
+  right: ReadonlySet<string>,
+  where: string,
+  out: Finding[],
+): void {
+  const key = canonical(state);
+  if (key !== undefined && right.has(key)) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the wrong state ${JSON.stringify(state)} is one the step takes as right, so its words never come`,
+    });
+    return;
+  }
+  // A wrong state the search lacks may be one the learner writes, so only one that lists a reached
+  // state's objects in another order is refused: app compares lists in order, and its words would
+  // never come.
+  const { graph } = judged;
+  if (!graph.ok || graph.graph.at(state) !== undefined) return;
+  const other = reported(judged, state);
+  if (other !== undefined && !writtenReaches(judged.kind, judged.loaded, judged.scene, state))
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the scene ${judged.name} never reaches the wrong state ${JSON.stringify(state)}${other}`,
+    });
+}
+
+function checkState(
+  expected: NonNullable<Step["state"]>,
+  where: string,
+  sceneName: string,
+  segment: Interactive,
+  loaded: LoadedKind,
+  scene: Proven,
+  out: Finding[],
+): void {
+  const right = [expected.state, ...(expected.also_right ?? [])];
+  const wrong = (expected.wrong ?? []).map((w) => w.state);
+  const none = [...right, ...wrong].find((state) => !loaded.validState(state));
+  if (none !== undefined) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `no state of the kind: ${JSON.stringify(none)}`,
+    });
+    return;
+  }
+  let own = scene;
+  let json = segment.scenes[sceneName]!.scene;
+  if (expected.goal !== undefined) {
+    json = { ...(json as Record<string, Json>), goal: expected.goal };
+    const proven = proveScene(loaded, json, `${where} state.goal`, out);
+    if (proven === undefined) return;
+    checkKey(proven, expected.key, `${where} state.key`, out);
+    own = proven;
+  }
+  const graph = stateGraph(loaded.kind, json, SEED);
+  if (!graph.ok) {
+    out.push({
+      rule: "widget.state",
+      where,
+      message: `the kind solver builds no graph of the scene ${sceneName}'s states (${graph.undecided}), so no state of it is proved reachable`,
+    });
+  }
+  const judged: Judged = {
+    kind: segment.kind,
+    loaded,
+    name: sceneName,
+    scene: own,
+    goal: (json as { readonly goal?: Json }).goal,
+    graph,
+  };
+  for (const state of right) checkRight(judged, state, where, out);
+  // A state with no canonical form, as one that holds a fraction, equals none by it.
+  const keys = new Set(right.map(canonical).filter((key) => key !== undefined));
+  for (const state of wrong) checkWrong(judged, state, keys, where, out);
 }
 
 /**

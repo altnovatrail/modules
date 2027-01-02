@@ -186,11 +186,15 @@ const plain = (answer: string) =>
     .replace(/^(?:an?|the)\s+/iu, "")
     .replace(/\.$/u, "");
 
+/** What puts a number below zero: the sign before its digits, or the words an agent says it by. */
+const BELOW =
+  /(?<![\p{L}\p{N}])(?:[−-](?=\d)|(?:minus|negative) )|(?<=[\p{L}\p{N}]) below (?:zero|0)(?![\p{L}\p{N}])/iu;
+
 /** The one number an answer names, a number below zero with its sign; none where it names more or fewer. */
 function oneNumber(answer: string): number | undefined {
-  const [number, ...more] = numbers(answer);
+  const [number, ...more] = numbers(answer.replace(BELOW, " "));
   if (number === undefined || more.length > 0) return undefined;
-  return /(?<![\p{L}\p{N}])[−-]\d/u.test(answer) ? -number : number;
+  return BELOW.test(answer) ? -number : number;
 }
 
 /**

@@ -134,7 +134,7 @@
               "$ref": "#/$defs/line",
               "type": "string",
               "maxLength": 80,
-              "description": "At most 40 characters, and 80, two lines on a phone, in a task whose options give their reasons."
+              "description": "At most 40 characters; 60 in a task that asks the outcome of a game, as picture-kit takes them, for its words say whether careless moves can change it; and 80, two lines on a phone, in a task whose options give their reasons."
             }
           },
           "required": ["text"],
@@ -471,15 +471,45 @@
             }
           },
           "then": {
-            "properties": {
-              "options": {
-                "type": "array",
-                "items": {
+            "if": {
+              "properties": {
+                "question": {
                   "type": "object",
                   "properties": {
-                    "text": {
-                      "type": "string",
-                      "maxLength": 40
+                    "ask": {
+                      "const": "outcome"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "maxLength": 60
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
                     }
                   }
                 }

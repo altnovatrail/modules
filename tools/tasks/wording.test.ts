@@ -316,10 +316,39 @@ test("a translation keeps the sign of each number below zero", () => {
   assert.deepEqual(rules("Rooms 7-9 and 4.", "Комнаты 7-9 и −4."), ["translation.sign"]);
 });
 
+test("a point keeps its two coordinates, which Russian parts by a semicolon", () => {
+  const base = "The pin is at (−2, 3).";
+  assert.deepEqual(rules(base, "Булавка в точке (−2; 3)."), []);
+  // The semicolon lost, the comma of a list, and the one of a decimal; the two swapped.
+  for (const given of ["(−2, 3)", "(−2;3)", "(3; −2)", "(−2 и 3)"])
+    assert.deepEqual(rules(base, `Булавка в точке ${given}.`), ["translation.point"], given);
+  assert.deepEqual(rules("(−2, 3)", "(−2; 3)"), []);
+  assert.deepEqual(rules("(−2, 3)", "(−2, 3)"), ["translation.point"]);
+  assert.deepEqual(rules("From (1.5, 4) to (x, 1/2).", "Из (1,5; 4) в (x; 1/2)."), []);
+  assert.deepEqual(rules("From (1.5, 4) to (4, ?).", "Из (1,5; 4) в (4, ?)."), [
+    "translation.point",
+  ]);
+  const [found] = wordingOf("(0, 5) and (0, 5)", "(0, 5) и (0, 5)", "en", "ru", ru);
+  assert.match(
+    found!.message,
+    /^the point \(0, 5\) of its base is not here: write a point as \(−2; 3\)/,
+  );
+
+  // No point: three numbers, and words in brackets. Into English the comma comes back.
+  assert.deepEqual(rules("Cards (1, 2, 3) go.", "Карточки (1, 2, 3) уходят."), []);
+  assert.deepEqual(rules("Rows (2, then 3).", "Ряды (2, потом 3)."), []);
+  const en = emptyDictionary("en");
+  assert.deepEqual(rules("Точка (1,5; 4).", "The point (1.5, 4).", en, "ru", "en"), []);
+  assert.deepEqual(rules("Точка (1,5; 4).", "The point (1.5; 4).", en, "ru", "en"), [
+    "translation.point",
+  ]);
+});
+
 test("the words of a picture are picture-kit's, its places with a point", () => {
   const of = (given: string, free = {}) =>
     wordingOf("A dot at (7.5, 2)?", given, "en", "ru", ru, [], free).map((w) => w.rule);
   assert.deepEqual(of("Точка на (7.5, 2)", { ending: true, signs: true }), []);
-  assert.deepEqual(of("Точка на (7.5, 2)", { ending: true }), ["translation.decimal"]);
-  assert.deepEqual(of("Точка на (7.5, 2)?"), ["translation.decimal"]);
+  const refused = ["translation.decimal", "translation.point"];
+  assert.deepEqual(of("Точка на (7.5, 2)", { ending: true }), refused);
+  assert.deepEqual(of("Точка на (7.5, 2)?"), refused);
 });

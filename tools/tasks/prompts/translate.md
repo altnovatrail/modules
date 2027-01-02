@@ -61,8 +61,9 @@ the dictionary lacks goes into your topic's `terms`.
 - A time stays as the base writes it: «9:30». So do a part, «3/4», a percent, «20 %», a ratio,
   «3 : 5», a number with a hole, «7★32», and a letter in place of a digit or a number, «AB», «x».
 - A decimal takes the comma, with no space: 1.5 is «1,5». A list of numbers takes a comma and a space,
-  «1, 2, 3»: «2,3» is read as one number. The sign of a number below zero is «−», and a power stays as
-  the base writes it, «2¹⁰».
+  «1, 2, 3»: «2,3» is read as one number. A point keeps its two coordinates with a semicolon and a
+  space between them: (−2, 3) is «(−2; 3)», and (1.5, 4) «(1,5; 4)». The sign of a number below
+  zero is «−», and a power stays as the base writes it, «2¹⁰».
 
 ## Names
 - People and the creatures of the topics have their Russian names in picture-kit's table,
@@ -142,7 +143,8 @@ Each finding is `<file> #<place>: <rule>: <message>`:
 - `translation.script` — a Latin word; `translation.form` — the ending, the question marks or the
   quotation marks; `translation.numbers` — a number lost or added; `translation.decimal` — a decimal with a point, or a
   list with no space after its commas; `translation.sign` — the sign of a number below zero lost,
-  or a hyphen in its place; `translation.side` — an option on the other side; `translation.length` — too long;
+  or a hyphen in its place; `translation.point` — a point with no semicolon between its coordinates, or with
+  others; `translation.side` — an option on the other side; `translation.length` — too long;
   `translation.names` — a name not as the table says; `translation.terms` — a term not as the
   dictionary says; `translation.phrase` — a phrase of the dictionary worded otherwise;
   `translation.gender` — a form that gives away the child's gender; `translation.leaks` — a number

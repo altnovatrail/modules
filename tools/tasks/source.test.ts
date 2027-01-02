@@ -102,6 +102,22 @@ test("the schema takes a type and the reasons of five options, whose texts are t
     problemsOf(long).join("\n"),
     /\/0\/options\/0\/text: must NOT have more than 80 characters/,
   );
+  // The outcome of a game is worded longer, and any other question's text is not.
+  const ends = (ask: string, text: string) => {
+    const [, ...options] = sourceTask().options;
+    return problemsOf(sourceTask({ question: { ask }, options: [{ text }, ...options] })).join(
+      "\n",
+    );
+  };
+  const nobody = "Nobody, but careless moves can change that";
+  assert.equal(ends("outcome", nobody), "");
+  assert.equal(ends("outcome", "a".repeat(60)), "");
+  assert.match(
+    ends("outcome", "a".repeat(61)),
+    /\/0\/options\/0\/text: must NOT have more than 60 characters/,
+  );
+  for (const ask of ["winner", "heavier"])
+    assert.match(ends(ask, nobody), /\/0\/options\/0\/text: must NOT have more than 40 characters/);
   assert.match(
     problemsOf(reasonedTask({ reasons: reasons!.slice(1) })).join("\n"),
     /\/0\/reasons: must NOT have fewer than 5 items/,
