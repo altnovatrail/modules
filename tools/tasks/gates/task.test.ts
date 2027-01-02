@@ -304,6 +304,19 @@ test("the solver is the topic's that answers the question on the scene's kind", 
   assert.equal(proofOf(sourceTask(), IDEA)?.proved, true);
 });
 
+test("of two solvers that know the question, the one that takes the givens is the task's", () => {
+  const idea = { ...IDEA, solvers: ["claims", "piles"] };
+  const heaps = sourceTask({
+    question: { ask: "outcome" },
+    givens: { heaps: [3, 4, 5, 6, 9], of: 2, into: 3, players: ["Bea", "Amir"] },
+  });
+  delete heaps.scene;
+  assert.deepEqual(solverFor(heaps, idea), { name: "piles" });
+  const nobodys = { ...heaps, givens: { beads: 3 } };
+  assert.deepEqual(solverFor(nobodys, idea), { name: "claims" });
+  assert.equal(proofOf(nobodys, idea), undefined);
+});
+
 test("a path of picture-kit is its members", () => {
   assert.deepEqual(pathOf("groups[1].items[0]"), ["groups", 1, "items", 0]);
 });

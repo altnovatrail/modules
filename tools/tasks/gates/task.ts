@@ -96,7 +96,11 @@ export function scenes(task: SourceTask, sheet: Sheet = "wide"): string[] {
   );
 }
 
-/** The solver of the topic's idea that answers the task's question on its scene, or why there is none. */
+/**
+ * The solver of the topic's idea that answers the task's question on its scene, or why there is none.
+ * Two solvers may know a question of one name, each with its own givens: the first that takes the
+ * task is its solver, and where none takes it, the first is named, to say what it refuses.
+ */
 export function solverFor(
   task: SourceTask,
   idea: Idea | undefined,
@@ -104,14 +108,15 @@ export function solverFor(
   if (!idea) return { why: `the topic ${task.topic} has no idea to name its solver` };
   const { ask } = task.question;
   const kind = task.scene?.kind;
-  for (const name of idea.solvers) {
+  const able = idea.solvers.filter((name) => {
     const solver = solvers.find((s) => s.name === name);
-    if (
+    return (
       solver?.questions.includes(ask) &&
       (kind === undefined || solver.kinds.length === 0 || solver.kinds.includes(kind))
-    )
-      return { name };
-  }
+    );
+  });
+  const name = able.length > 1 ? (able.find((n) => takenBy(n, task)) ?? able[0]) : able[0];
+  if (name !== undefined) return { name };
   const missing = idea.solvers.filter((name) => !solvers.some((s) => s.name === name));
   const of = kind === undefined ? "" : ` on a scene of ${kind}`;
   return {
@@ -119,6 +124,15 @@ export function solverFor(
       `no solver of the topic, ${idea.solvers.join(", ")}, answers ${ask}${of}` +
       (missing.length > 0 ? `; picture-kit has no solver ${missing.join(", ")} yet` : ""),
   };
+}
+
+function takenBy(name: string, task: SourceTask): boolean {
+  try {
+    prove(name, task.scene, task.question, task.givens, offeredOf(task));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
