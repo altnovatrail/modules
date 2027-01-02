@@ -150,16 +150,16 @@ order does not change: add the digits and take off the nines.
 - `number` (column): the whole number of one row, `row` 0 for the top one or "result"; no givens; reads every row; the answer {number}. For `digits-with-weights`, `carry-in-front`
   and `block-as-one-letter`. Different letters are different digits to the solver: the statement says so, "all its digits are different", or the writer tries the
   equal ones by hand, as in example 1, where two equal digits would count 13 times and 13 does not go into 60. The year on the bell is `"20AB" + "A" + "B" + "5"` = 2043: 2028.
-  A number struck out from its end is `"ABC" + "AB" + "A"` = 388: 350. Blocks that change places are `"ABCD" + "ABCD" + "35" = "CDAB"`: 2143. Refused: a row with no letter. Not proved
+  A number struck out from its end is `"ABC" + "AB" + "A"` = 388: 350. Blocks that change places are `"ABCD" + "ABCD" + "35" = "CDAB"`: 2143. Refused: a row with no letter, and a column with more than two million digits to try. Not proved
   where two fillings hold.
 - `hidden-sum` with `of` (column): what the digits of one to six letters add up to, each once; `{"ask": "hidden-sum", "of": ["A", "B", "C", "D"]}` of example 4 gives 13. The answer {number}.
-- lacks question `best-of-places` (enumerate): cards of one digit are laid on the places of a row, one on each, and several numbers are read from the places and added: the largest or the smallest
-  total. Members: `which`, "most" or "least"; `at`, left out, or a place, 1 to the count of cards: then the answer is the digit there. Givens: `digits`, 3 to 7 digits from 0 to 9, two
-  of which may be alike, as many as the row has places; `numbers`, 2 to 8 lists of places, each list one number read from its first digit on, 1 to 6 places, a place in as many lists as it
-  likes; `less`, left out, or 1 to 4 such lists, whose numbers are taken away. Every order is tried, 5040 at most; an order that begins a number of two places or more with a 0 is left out. Reads no scene and refuses
+- `best-of-places` (enumerate): cards of one digit are laid on the places of a row, one on each, and several numbers are read from the places and added: the largest or the smallest
+  total. Members: `which`, "most" or "least"; `at`, left out, or a place, 1 to the count of cards: then the answer is the digit there. Givens: `digits`, 3 to 7 digits from 0 to 9, some
+  of which may be alike but not all, as many as the row has places; `numbers`, 2 to 8 lists of places, each list one number read from its first digit on, 1 to 6 different places, a place in as many lists as it
+  likes; `less`, left out, or 1 to 4 such lists, whose numbers are taken away, and with it `numbers` may be one list alone. Every order is tried; an order that begins a number of two places or more with a 0 is left out. Reads no scene and refuses
   one; the answer {number}. Refused: a place that stands in no list, cards that are all alike. No answer where every order begins a number with 0, or the best total is below 0. With `at` not proved where two best orders
   put different digits there. `{"digits": [2, 5, 7, 9], "numbers": [[1, 2], [2, 3, 4]]}` gives 1031 for "most", 331 for "least"; "most" `at` 2 gives 9, `at` 1 is not proved. Read two by two, `[[1, 2], [2, 3], [3, 4]]`, the same cards give 228 and 156. `{"digits": [2, 4, 7], "numbers": [[1, 2, 3]], "less": [[3, 2]]}` gives 718. For `weight-of-place`.
-- `which-digit` (enumerate): the digit at every "?" of `number`, a text of up to six digits for a test of nine, so that it keeps the clues of `keep`, here `{"leaves": {"by": 9, "left": r}}`; reads no scene; the answer {number}. The writer finds r from the
+- `which-digit` (enumerate): the digit at every "?" of `number`, a text of two to nine digits with no 0 first, so that it keeps the clues of `keep`, here `{"leaves": {"by": 9, "left": r}}`; reads no scene; the answer {number}. The writer finds r from the
   cards, and the solver proves the digit from it. Not proved where 0 and 9 both fit: choose the sum so that the digit is neither.
 - `rest-of` (enumerate): the rest of a sum, a product or a difference; givens `by` 9, `rests`, one to eight numbers 0 to 10 000, `does`; reads no scene; the answer {number}, 0 to 8. A lost card of the ten 0 to 9: all make 45, three numbers of three cards add up to 1517,
   `{"by": 9, "rests": [45, 1517], "does": "difference"}` gives 4 (102 + 536 + 879); a rest of 0 leaves 0 and 9 open, so it is not asked where both cards are there. All numbers from 1 to 50 in a row: `{"by": 9, "rests": [1275], "does": "sum"}`.
