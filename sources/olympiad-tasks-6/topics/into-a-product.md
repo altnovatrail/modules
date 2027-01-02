@@ -3,13 +3,13 @@ id: into-a-product
 title: The hidden rectangle
 prerequisites: [primes-and-factors, name-the-unknown]
 types: [hidden-product, add-one-and-factor, difference-of-squares-factors, middle-times-count, sum-is-a-product]
-kinds: [rects, net]
+kinds: [rects]
 picture: 45
-solver: [enumerate, rects, pattern, net]
-questions: [factors-of, how-many-numbers, smallest-number, largest-number, any-number, two-numbers, whole-sides, row-from-sum, corner-products, long-value]
+solver: [enumerate, rects, pattern]
+questions: [factors-of, how-many-numbers, smallest-number, largest-number, any-number, two-numbers, whole-sides, row-from-sum, long-value]
 read_off: []
 answer: both
-limits: {"asks:any-number": {most: 0, until: 3}, "asks:corner-products": {most: 0, until: 2}}
+limits: {"asks:any-number": {most: 0, until: 3}}
 ---
 
 ## Idea
@@ -54,9 +54,9 @@ In `one-from-each-row`, of the topic number-puzzles, the chosen numbers are adde
   number times the number 16 larger is a square: how many such numbers (5)
 - `middle-times-count`: 49 in more than two heaps, each one larger than the last (1) → odd numbers in a row that make 85 (2) → in how many ways 45 is made; rows that begin with 5 and hold 110 (3) → the most rows for 90 (4) → can 128 be made, with the reason (5)
 - `sum-is-a-product`: twelve products of a red and a blue card, 2, 5, 8 and 1, 4, 6, 9; a table with the headings on the left shown, 4 and 7, and its products 143 in all (2) → numbers on the corners of a square, the products of its sides 91 together; all the numbers that go into 500 added up (3) →
-  a cube laid flat with three numbers hidden (4) → three boxes, and a condition that decides between several splits (5)
+  a block of four numbers cut out of a times table (4) → three boxes, and a condition that decides between several splits (5)
 - two tasks with reasons, one of difficulty 4 and one of 5; one of the two may turn on a number for which it is possible.
-- stories: a loom, ropes of a climbing net, letters between camps, badges, a yard with a pool, tiles on a floor, a garden bed with grass beside it, a choir on steps, jars on shelves, cans in a shop window, a cube to be folded, cards in boxes
+- stories: a loom, ropes of a climbing net, letters between camps, badges, a yard with a pool, tiles on a floor, a garden bed with grass beside it, a choir on steps, jars on shelves, cans in a shop window, cards in boxes
 
 ## Examples
 1. **Difficulty 1, `hidden-product`.** "A climbing net is made of red ropes and blue ropes. Every red rope crosses every blue rope once. At each crossing hang three small bells. There are 231 bells. The net has more red ropes than blue ropes, and more than one of each. How many red ropes are there?"
@@ -116,8 +116,7 @@ can be true? And do not forget to take away again what you added.
 ## Pictures
 - rects: a figure of two or three parts, or a square on a square yard, sheet or garden, with the area of the whole or the bare area beneath, and the widths of strips marked. At most two columns and two rows of lengths, and no length of the answer. `facts` holds a whole number from 1 on for every square of the grid, so a side drawn 3 squares long is 3 or more. It is
   never to scale, and the statement says so where a side is asked. A figure's empty corner stays empty: it is the step.
-- net: a cube laid flat with three numbers, one of each two opposite faces, and three blank squares. At most one or two tasks.
-- 12 to 14 of the 30 tasks show a picture: four of `add-one-and-factor`, four of `difference-of-squares-factors`, two or three of `hidden-product`, one or two of `sum-is-a-product`; `middle-times-count` none.
+- 11 to 14 of the 30 tasks show a picture: four of `add-one-and-factor`, four of `difference-of-squares-factors`, two or three of `hidden-product`, `sum-is-a-product` and `middle-times-count` none.
 - Never drawn: the completed rectangle, a cut across a yard, a list of factors, a row of numbers with its middle marked. The solution's picture draws them.
 - Read-off: none.
 
@@ -133,7 +132,6 @@ can be true? And do not forget to take away again what you added.
   Reads every label, mark, `square` and `whole`; refuses folds, a "?", and a scene where more than two lengths stay unknown once those shown and equal ones are put in, or two that no area ties. {number}; not proved where several values fit and `which` is left out; "most" and "count" have no answer where nothing bounds the lengths. Example 2: 48. Example 3: 4. A blue square and a yellow part beside it, area 95 together, the width of the yellow one least: 14.
 - `row-from-sum` (pattern): whole numbers, each `step` more than the one before, two or more of them, with a told sum. Members: `want`, "count", "first", "last", "ways" or "can", a {truth}; `which`, "most" or "least", not with ways or can. Givens: `sum`, here 1 to 10 000; `step`, 1 to 100, 1 when left out; `least`, the smallest the first may be, 1 when left out, 0 allowed;
   `first`, its number where it is told, refused beside `least`, `parity` and want first; `parity` of the first, "odd" or "even"; `count`, [fewest, most], from 2. Reads no scene. 90: ways 5, count most 12. 45: ways 5. 85 with step 2 and odd: first 13. `first` 5 and 110: count 11. 128: can, no.
-- `corner-products` (net): the numbers at each corner of the folded cube are multiplied, and the eight products added. Member `want`: "hidden", what the blank faces add up to, "all", what all six do, or "total", the sum itself, with no blank face and no givens. Given `total`, 8 to 10 000. Faces hold a text that is a whole number from 1 on, or nothing, a colour allowed;
   a "?" and pips are refused. A blank face is such a number too. {number}; refused where no filling makes the total, not proved where fillings differ in what is asked. Rows `.#..`, `####`, `.#..` with 4, 2 and 6 on the first three squares, opposite each a blank one, and total 1001: hidden 19.
 - `long-value` (pattern): the sum of at most twelve products as the statement writes them: the red and blue cards 300, the numbers that go into 500 added up 1092. No picture.
 - Not proved by any solver: the reasons of an option beside its side, and that a story means this product.
